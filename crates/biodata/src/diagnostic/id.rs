@@ -99,30 +99,34 @@ crate::checked_id!(
     "Native PMA supplement cell; empty denotes base and never becomes S000."
 );
 
-fn recall(value: &str) -> bool {
+fn numbered<'a>(value: &'a str, prefix: &str) -> (&'a str, &'a str) {
     value
-        .strip_prefix("Z-")
+        .strip_prefix(prefix)
         .and_then(|v| v.split_once('-'))
-        .is_some_and(|(number, year)| digits(number, 4) && digits(year, 4))
+        .unwrap_or_default()
+}
+// FDA numbered device recalls Z-NNNN-YY, with a two-digit year, through 2006.
+fn recall(value: &str) -> bool {
+    let (number, year) = numbered(value, "Z-");
+    digits(number, 4) && (digits(year, 4) || digits(year, 2))
 }
 crate::checked_id!(
     DeviceRecallNumber,
     DiagnosticIdInvalid,
     recall,
-    "^Z-[0-9]{4}-[0-9]{4}$",
-    "Native FDA product recall number, independent of its event number."
+    "^Z-[0-9]{4}-([0-9]{4}|[0-9]{2})$",
+    "Native FDA product recall number, Z-NNNN-YYYY or the older Z-NNNN-YY, independent of its event number."
 );
 
+// FDA numbered drug recalls D-NNN-YYYY, with a three-digit sequence, until about 2015.
 fn drug_recall(value: &str) -> bool {
-    value
-        .strip_prefix("D-")
-        .and_then(|v| v.split_once('-'))
-        .is_some_and(|(number, year)| digits(number, 4) && digits(year, 4))
+    let (number, year) = numbered(value, "D-");
+    (digits(number, 4) || digits(number, 3)) && digits(year, 4)
 }
 crate::checked_id!(
     DrugRecallNumber,
     DiagnosticIdInvalid,
     drug_recall,
-    "^D-[0-9]{4}-[0-9]{4}$",
-    "Native FDA drug recall number, independent of its event number."
+    "^D-[0-9]{3,4}-[0-9]{4}$",
+    "Native FDA drug recall number, D-NNNN-YYYY or the older D-NNN-YYYY, independent of its event number."
 );
