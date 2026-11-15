@@ -1,8 +1,9 @@
 //! Feature diagnostic-types: checked source-owned records before adapters exist.
 use biodata::{
-    CompanionDiagnosticRelation, DiagnosticDeviceId, DiagnosticRecord, FdaDrugApplication,
-    GtrConditionRelation, GtrGeneRelation, GtrMethod, GtrMethodList, GtrTestId, GtrTestType,
-    GtrTestVersion, PmaNumber, PmaSupplement, Statement, WhoIvdProduct, WhoProductId,
+    CompanionDiagnosticRelation, DeviceRecallNumber, DiagnosticDeviceId, DiagnosticRecord,
+    DrugRecallNumber, FdaDrugApplication, GtrConditionRelation, GtrGeneRelation, GtrMethod,
+    GtrMethodList, GtrTestId, GtrTestType, GtrTestVersion, PmaNumber, PmaSupplement, Statement,
+    WhoIvdProduct, WhoProductId,
 };
 use serde_json::{Value, json};
 
@@ -56,6 +57,40 @@ fn native_id_grammars_refuse_wrappers_and_incomplete_identities() {
         "K173492/S001",
     ] {
         assert!(serde_json::from_value::<DiagnosticDeviceId>(json!(value)).is_err());
+    }
+}
+
+#[test]
+fn recall_numbers_accept_current_and_older_fda_forms_only() {
+    for value in ["Z-0001-2026", "Z-0001-03"] {
+        assert_eq!(roundtrip::<DeviceRecallNumber>(json!(value)), value);
+    }
+    for value in [
+        "Z0001-2026",
+        "Z-0001-202",
+        "Z-001-2026",
+        "Z-0001-3",
+        "z-0001-2026",
+        "Z-0001--03",
+        "",
+        "N/A",
+    ] {
+        assert!(serde_json::from_value::<DeviceRecallNumber>(json!(value)).is_err());
+    }
+    for value in ["D-0001-2026", "D-001-2013"] {
+        assert_eq!(roundtrip::<DrugRecallNumber>(json!(value)), value);
+    }
+    for value in [
+        "D0001-2015",
+        "D-001-013",
+        "D-00001-001",
+        "D-00001-1",
+        "D-001-02013",
+        "D-01-2013",
+        "",
+        "N/A",
+    ] {
+        assert!(serde_json::from_value::<DrugRecallNumber>(json!(value)).is_err());
     }
 }
 
