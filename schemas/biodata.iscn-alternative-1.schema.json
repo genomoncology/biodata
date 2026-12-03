@@ -58,8 +58,7 @@
         }
       },
       "required": [
-        "location",
-        "uncertain"
+        "location"
       ],
       "type": "object"
     },

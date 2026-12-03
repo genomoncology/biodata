@@ -6,6 +6,6 @@ type Def_Arm = "p" | "q";
 type Def_Band = { "band"?: number | null; "region": number; "sub"?: number | null; };
 type Def_Breakpoint = { "alternative"?: Def_Alternative | null; "site": Def_Site; };
 type Def_IscnChromosome = { "autosome": number; } | "x" | "y" | "unknown";
-type Def_Site = { "location": Def_SiteKind; "uncertain": boolean; };
+type Def_Site = { "location": Def_SiteKind; "uncertain"?: boolean; };
 type Def_SiteKind = "unknown" | { "band": [Def_Arm, Def_Band]; } | { "arm": Def_Arm; } | { "terminal": Def_Arm; } | "centromere";
 export type Part = { "breakpoints": Array<Def_Breakpoint>; "chromosome": Def_IscnChromosome; };

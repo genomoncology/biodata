@@ -166,8 +166,7 @@
   },
   "required": [
     "system",
-    "bound",
-    "percent"
+    "bound"
   ],
   "title": "Score",
   "type": "object"

@@ -124,8 +124,7 @@
     }
   },
   "required": [
-    "location",
-    "uncertain"
+    "location"
   ],
   "title": "Site",
   "type": "object"

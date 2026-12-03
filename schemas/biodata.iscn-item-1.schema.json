@@ -123,7 +123,6 @@
         }
       },
       "required": [
-        "isoderivative",
         "parts",
         "changes"
       ],
@@ -238,9 +237,6 @@
       },
       "required": [
         "kind",
-        "pseudo",
-        "ring",
-        "uncertain",
         "parts"
       ],
       "type": "object"
@@ -308,8 +304,7 @@
         }
       },
       "required": [
-        "location",
-        "uncertain"
+        "location"
       ],
       "type": "object"
     },

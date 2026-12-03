@@ -115,8 +115,7 @@
         }
       },
       "required": [
-        "count",
-        "composite"
+        "count"
       ],
       "type": "object"
     },
@@ -257,7 +256,6 @@
         }
       },
       "required": [
-        "isoderivative",
         "parts",
         "changes"
       ],
@@ -312,8 +310,6 @@
         }
       },
       "required": [
-        "uncertain",
-        "constitutional",
         "item"
       ],
       "type": "object"
@@ -494,9 +490,6 @@
       },
       "required": [
         "kind",
-        "pseudo",
-        "ring",
-        "uncertain",
         "parts"
       ],
       "type": "object"
@@ -588,8 +581,7 @@
         }
       },
       "required": [
-        "location",
-        "uncertain"
+        "location"
       ],
       "type": "object"
     },
@@ -730,7 +722,6 @@
   "required": [
     "count",
     "sex",
-    "sex_constitutional",
     "events"
   ],
   "title": "Clone",

@@ -3,6 +3,6 @@
 
 type Def_Arm = "p" | "q";
 type Def_Band = { "band"?: number | null; "region": number; "sub"?: number | null; };
-type Def_Site = { "location": Def_SiteKind; "uncertain": boolean; };
+type Def_Site = { "location": Def_SiteKind; "uncertain"?: boolean; };
 type Def_SiteKind = "unknown" | { "band": [Def_Arm, Def_Band]; } | { "arm": Def_Arm; } | { "terminal": Def_Arm; } | "centromere";
 export type Alternative = { "or": Def_Site; } | { "range": Def_Site; };

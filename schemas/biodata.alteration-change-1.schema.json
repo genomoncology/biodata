@@ -1254,8 +1254,7 @@
       },
       "required": [
         "system",
-        "bound",
-        "percent"
+        "bound"
       ],
       "type": "object"
     },

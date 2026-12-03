@@ -15,8 +15,7 @@
     }
   },
   "required": [
-    "count",
-    "composite"
+    "count"
   ],
   "title": "Cells",
   "type": "object"

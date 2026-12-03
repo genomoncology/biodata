@@ -1,0 +1,15 @@
+{
+  "$id": "biodata.ctgov-trial-phase/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Source-native registry value.",
+  "enum": [
+    "EARLY_PHASE1",
+    "PHASE1",
+    "PHASE2",
+    "PHASE3",
+    "PHASE4",
+    "NA"
+  ],
+  "title": "TrialPhase",
+  "type": "string"
+}

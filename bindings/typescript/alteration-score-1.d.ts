@@ -5,4 +5,4 @@ type Def_Comparison = "less_or_equal" | "greater_or_equal" | "equal" | "less" | 
 type Def_Decimal = { "digits": number; "scale": number; };
 type Def_ScoreBound = { "compare": [Def_Comparison, Def_Decimal]; } | { "between": [Def_Decimal, Def_Decimal]; } | { "ihc_grade": [Def_Comparison | null, Def_Decimal]; };
 type Def_ScoringSystem = "tps" | "cps" | "ic" | "tc" | "expression" | "tap" | "tips2_plus" | "ihc";
-export type Score = { "bound": Def_ScoreBound; "percent": boolean; "system": Def_ScoringSystem; };
+export type Score = { "bound": Def_ScoreBound; "percent"?: boolean; "system": Def_ScoringSystem; };

@@ -220,8 +220,7 @@
         }
       },
       "required": [
-        "location",
-        "uncertain"
+        "location"
       ],
       "type": "object"
     },
@@ -320,9 +319,6 @@
   },
   "required": [
     "kind",
-    "pseudo",
-    "ring",
-    "uncertain",
     "parts"
   ],
   "title": "Rearrangement",
