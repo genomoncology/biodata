@@ -1,5 +1,5 @@
 //! adverse-event-types: caller-owned no-I/O report contracts.
-use biodata::{FaersReport, MaudeReport};
+use biodata::{FaersReport, MaudeReport, ReportDate};
 use serde::{Serialize, de::DeserializeOwned};
 use serde_json::{Value, json};
 fn roundtrip<T: Serialize + DeserializeOwned>(value: Value) -> Result<Value, serde_json::Error> {
@@ -38,4 +38,30 @@ fn recorded_fda_facts_keep_date_precision_and_native_values() {
     let maude: Value =
         serde_json::from_str(include_str!("fixtures/adverse-event/maude.json")).unwrap();
     assert_eq!(roundtrip::<Vec<MaudeReport>>(maude.clone()).unwrap(), maude);
+}
+
+#[test]
+fn report_dates_check_precision_and_preserve_unreadable_text() {
+    for (text, format, expected) in [
+        ("0007", Some("602"), Some("0007")),
+        ("202402", Some("610"), Some("2024-02")),
+        ("20240229", Some("102"), Some("2024-02-29")),
+        ("20230229", Some("102"), None),
+        ("2024", Some("102"), None),
+        ("20240229", Some("unknown"), None),
+        ("20240229", None, None),
+        ("", Some("102"), None),
+        ("é024", Some("602"), None),
+    ] {
+        let date = ReportDate::from_e2b(text.into(), format);
+        match expected {
+            Some(expected) => assert_eq!(date, ReportDate::Date(expected.parse().unwrap())),
+            None => assert_eq!(date, ReportDate::SourceText(text.into())),
+        }
+        assert_eq!(date.to_source_text().as_ref(), text);
+    }
+    assert_eq!(
+        ReportDate::from_compact("20240".into(), 5),
+        ReportDate::SourceText("20240".into())
+    );
 }

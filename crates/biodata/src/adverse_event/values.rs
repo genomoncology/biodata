@@ -15,6 +15,50 @@ pub enum ReportDate {
     SourceText(Box<str>),
 }
 
+impl ReportDate {
+    /// Read a compact decimal date of width 4 (year), 6 (month) or 8 (day).
+    /// An unsupported width or invalid date keeps the exact source text.
+    pub fn from_compact(text: Box<str>, width: usize) -> Self {
+        match checked_compact(&text, width) {
+            Some(date) => Self::Date(date),
+            None => Self::SourceText(text),
+        }
+    }
+
+    /// Read an E2B date in format 102 (day), 610 (month) or 602 (year).
+    /// A missing or unrecognized format keeps the exact source text.
+    pub fn from_e2b(text: Box<str>, format: Option<&str>) -> Self {
+        match format {
+            Some("102") => Self::from_compact(text, 8),
+            Some("610") => Self::from_compact(text, 6),
+            Some("602") => Self::from_compact(text, 4),
+            _ => Self::SourceText(text),
+        }
+    }
+
+    /// Recover the original spelling for a date read by either constructor.
+    /// Checked dates use compact digits at their stated precision.
+    pub fn to_source_text(&self) -> Box<str> {
+        match self {
+            Self::Date(date) => date.to_string().replace('-', "").into(),
+            Self::SourceText(text) => text.clone(),
+        }
+    }
+}
+
+fn checked_compact(text: &str, width: usize) -> Option<PartialDate> {
+    if !matches!(width, 4 | 6 | 8)
+        || text.len() != width
+        || !text.bytes().all(|byte| byte.is_ascii_digit())
+    {
+        return None;
+    }
+    let year = text.get(..4)?.parse().ok()?;
+    let month = text.get(4..6).map(str::parse).transpose().ok()?;
+    let day = text.get(6..8).map(str::parse).transpose().ok()?;
+    PartialDate::new(year, month, day).ok()
+}
+
 crate::wire_enum! { described
     /// Meaning of an individual FAERS seriousness flag.
     FaersSeriousnessStatus {
