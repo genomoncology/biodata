@@ -9,3 +9,6 @@ Started 2026-12-03T12:39:18-05:00.
    End 2026-12-03T12:52:08-05:00 | passed j53772, j53773, j53787, j53790 | 409 roots | j53771 requeued with fewer cores, j53779 and j53784 exposed missing dependent schemas, j53785 exposed string-union formatting | about 2m 27s total queue time
 
 3. TypeScript | start 2026-12-03T12:52:08-05:00
+   End 2026-12-03T12:54:00-05:00 | drift check passed j53793 | 409 declarations | compiler absent in j53794, supplemental compiler job j53799 queued
+
+4. Trial identity | start 2026-12-03T12:54:00-05:00
