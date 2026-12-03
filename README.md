@@ -6,6 +6,6 @@ BioData 1.0 merges the data-model crates of two consumers, BioMCP and a second c
 
 Find versioned JSON Schemas and their Rust types in [`schemas/`](schemas/ids.json). Import the corresponding TypeScript types from [`bindings/typescript/`](bindings/typescript/index.d.ts).
 
-After changing a public record, run `make update-schemas update-typescript` to refresh both. `make gate` checks that both are current and compiles the declarations with TypeScript.
+After changing a public record, run `make update-schemas && make update-typescript` to refresh both. New records get IDs automatically. When renaming a Rust type, update its entry in `schemas/ids.json` and keep its ID. `make gate` checks that both sets of files are current and compiles the declarations with TypeScript.
 
 The plan lives in `sdlc/plan.md`. The license is MIT.

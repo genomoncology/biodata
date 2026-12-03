@@ -41,7 +41,7 @@ class CheckedInSchemas(unittest.TestCase):
             root = Path(folder)
             schemas = root / "schemas"
             schemas.mkdir()
-            (schemas / "inherited-ids.json").write_text("{}")
+            (schemas / "ids.json").write_text("{}")
             scripts = root / "scripts"
             scripts.mkdir()
             for name in ("check-schema-compatibility.py", "checked_in_schemas.py"):

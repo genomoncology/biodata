@@ -15,17 +15,9 @@
     "schema_name": "AlleleKey",
     "type": "AlleleKey"
   },
-  "biodata.allele-origin/1": {
-    "schema_name": "ClinvarAlleleOriginCode",
-    "type": "AlleleOrigin"
-  },
   "biodata.allele/3": {
     "schema_name": "Allele",
     "type": "Allele"
-  },
-  "biodata.alteration-alteration/1": {
-    "schema_name": "Alteration",
-    "type": "alteration::Alteration"
   },
   "biodata.alteration-category/1": {
     "schema_name": "Category",
@@ -134,6 +126,10 @@
   "biodata.alteration-star/1": {
     "schema_name": "Star",
     "type": "alteration::Star"
+  },
+  "biodata.alteration/1": {
+    "schema_name": "Alteration",
+    "type": "alteration::Alteration"
   },
   "biodata.amino-acids/1": {
     "schema_name": "AminoAcids",
@@ -287,14 +283,6 @@
     "schema_name": "CivicEvidenceLevelCode",
     "type": "CivicEvidenceLevelCode"
   },
-  "biodata.classification-type/1": {
-    "schema_name": "ClassificationType",
-    "type": "ClassificationType"
-  },
-  "biodata.clin-pgx-accession/1": {
-    "schema_name": "ClinPgxAccession",
-    "type": "ClinPgxAccession"
-  },
   "biodata.clingen-cgc-vicc2022-code/1": {
     "schema_name": "ClingenCgcVicc2022Code",
     "type": "ClingenCgcVicc2022Code"
@@ -311,13 +299,25 @@
     "schema_name": "ClingenLowPenetrance2024Code",
     "type": "ClingenLowPenetrance2024Code"
   },
+  "biodata.clinpgx-accession/1": {
+    "schema_name": "ClinPgxAccession",
+    "type": "ClinPgxAccession"
+  },
   "biodata.clinvar-allele-id/2": {
     "schema_name": "ClinVarAlleleId",
     "type": "ClinVarAlleleId"
   },
+  "biodata.clinvar-allele-origin/1": {
+    "schema_name": "ClinvarAlleleOriginCode",
+    "type": "AlleleOrigin"
+  },
   "biodata.clinvar-classification-code/1": {
     "schema_name": "ClinvarClassificationCode",
     "type": "ClinvarClassificationCode"
+  },
+  "biodata.clinvar-classification-type/1": {
+    "schema_name": "ClassificationType",
+    "type": "ClassificationType"
   },
   "biodata.clinvar-haplotype-member/1": {
     "schema_name": "ClinvarHaplotypeMember",
@@ -326,6 +326,10 @@
   "biodata.clinvar-haplotype/1": {
     "schema_name": "ClinvarHaplotype",
     "type": "ClinvarHaplotype"
+  },
+  "biodata.clinvar-review-status/1": {
+    "schema_name": "ClinvarReviewStatusCode",
+    "type": "ReviewStatus"
   },
   "biodata.clinvar-variation-id/2": {
     "schema_name": "ClinVarVariationId",
@@ -390,6 +394,54 @@
   "biodata.cosmic-id/1": {
     "schema_name": "CosmicId",
     "type": "CosmicId"
+  },
+  "biodata.ctgov-study-type/1": {
+    "schema_name": "StudyType",
+    "type": "StudyType"
+  },
+  "biodata.ctgov-trial-arm-kind/1": {
+    "schema_name": "TrialArmKind",
+    "type": "TrialArmKind"
+  },
+  "biodata.ctgov-trial-contact-role/1": {
+    "schema_name": "TrialContactRole",
+    "type": "TrialContactRole"
+  },
+  "biodata.ctgov-trial-date-kind/1": {
+    "schema_name": "TrialDateKind",
+    "type": "TrialDateKind"
+  },
+  "biodata.ctgov-trial-intervention-kind/1": {
+    "schema_name": "TrialInterventionKind",
+    "type": "TrialInterventionKind"
+  },
+  "biodata.ctgov-trial-official-role/1": {
+    "schema_name": "TrialOfficialRole",
+    "type": "TrialOfficialRole"
+  },
+  "biodata.ctgov-trial-outcome-kind/1": {
+    "schema_name": "TrialOutcomeKind",
+    "type": "TrialOutcomeKind"
+  },
+  "biodata.ctgov-trial-phase/1": {
+    "schema_name": "TrialPhase",
+    "type": "TrialPhase"
+  },
+  "biodata.ctgov-trial-reference-kind/1": {
+    "schema_name": "TrialReferenceKind",
+    "type": "TrialReferenceKind"
+  },
+  "biodata.ctgov-trial-sex/1": {
+    "schema_name": "TrialSex",
+    "type": "TrialSex"
+  },
+  "biodata.ctgov-trial-site-status/1": {
+    "schema_name": "TrialSiteStatus",
+    "type": "TrialSiteStatus"
+  },
+  "biodata.ctgov-trial-status/1": {
+    "schema_name": "TrialStatus",
+    "type": "TrialStatus"
   },
   "biodata.curie/1": {
     "schema_name": "Curie",
@@ -595,10 +647,6 @@
     "schema_name": "GeneLocation",
     "type": "GeneLocation"
   },
-  "biodata.gene-ref/1": {
-    "schema_name": "SymbolGeneRef",
-    "type": "GeneRef"
-  },
   "biodata.gene-ref/3": {
     "schema_name": "GeneRef",
     "type": "SourceGeneRef"
@@ -707,10 +755,6 @@
     "schema_name": "Extension",
     "type": "hgvs::Extension"
   },
-  "biodata.hgvs-hgvs/1": {
-    "schema_name": "Hgvs",
-    "type": "hgvs::Hgvs"
-  },
   "biodata.hgvs-inner/1": {
     "schema_name": "Inner",
     "type": "hgvs::Inner"
@@ -775,6 +819,10 @@
     "schema_name": "Whole",
     "type": "hgvs::Whole"
   },
+  "biodata.hgvs/1": {
+    "schema_name": "Hgvs",
+    "type": "hgvs::Hgvs"
+  },
   "biodata.hp-id/1": {
     "schema_name": "HpId",
     "type": "HpId"
@@ -783,7 +831,7 @@
     "schema_name": "HpoInheritanceCode",
     "type": "HpoInheritanceCode"
   },
-  "biodata.identifier-i64/1": {
+  "biodata.identifier-int64/1": {
     "schema_name": "Identifier_int64",
     "type": "Identifier<i64>"
   },
@@ -791,7 +839,7 @@
     "schema_name": "IdentifierNamespace",
     "type": "IdentifierNamespace"
   },
-  "biodata.identifier-non-zero-u64/1": {
+  "biodata.identifier-nonzero-uint64/1": {
     "schema_name": "Identifier_NonZeroU64",
     "type": "Identifier<std::num::NonZeroU64>"
   },
@@ -799,7 +847,7 @@
     "schema_name": "Identifier_Text",
     "type": "Identifier<biodata::Text>"
   },
-  "biodata.inter-pro-id/1": {
+  "biodata.interpro-id/1": {
     "schema_name": "InterProId",
     "type": "InterProId"
   },
@@ -1287,11 +1335,11 @@
     "schema_name": "ProteinStructureRef",
     "type": "ProteinStructureRef"
   },
-  "biodata.protein-uni-prot-acc/1": {
+  "biodata.protein-uniprot-acc/1": {
     "schema_name": "Protein_UniProtAcc",
     "type": "Protein<biodata::UniProtAcc>"
   },
-  "biodata.protein-uni-prot-isoform/1": {
+  "biodata.protein-uniprot-isoform/1": {
     "schema_name": "Protein_UniProtIsoform",
     "type": "Protein<biodata::UniProtIsoform>"
   },
@@ -1303,7 +1351,7 @@
     "schema_name": "ReactomeId",
     "type": "ReactomeId"
   },
-  "biodata.ref-seq-prefix/1": {
+  "biodata.refseq-prefix/1": {
     "schema_name": "RefSeqPrefix",
     "type": "RefSeqPrefix"
   },
@@ -1326,10 +1374,6 @@
   "biodata.residue/1": {
     "schema_name": "Residue",
     "type": "Residue"
-  },
-  "biodata.review-status/1": {
-    "schema_name": "ClinvarReviewStatusCode",
-    "type": "ReviewStatus"
   },
   "biodata.rs-id/2": {
     "schema_name": "RsId",
@@ -1435,10 +1479,6 @@
     "schema_name": "StudySampleList",
     "type": "StudySampleList"
   },
-  "biodata.study-type/1": {
-    "schema_name": "StudyType",
-    "type": "StudyType"
-  },
   "biodata.study/1": {
     "schema_name": "Study",
     "type": "Study"
@@ -1450,6 +1490,10 @@
   "biodata.summary-source/1": {
     "schema_name": "SummarySource",
     "type": "SummarySource"
+  },
+  "biodata.symbol-gene-ref/1": {
+    "schema_name": "SymbolGeneRef",
+    "type": "GeneRef"
   },
   "biodata.term/1": {
     "schema_name": "Term",
@@ -1475,10 +1519,6 @@
     "schema_name": "TrialAgeBound",
     "type": "TrialAgeBound"
   },
-  "biodata.trial-arm-kind/1": {
-    "schema_name": "TrialArmKind",
-    "type": "TrialArmKind"
-  },
   "biodata.trial-arm/1": {
     "schema_name": "TrialArm",
     "type": "TrialArm"
@@ -1487,10 +1527,6 @@
     "schema_name": "TrialCard",
     "type": "TrialCard"
   },
-  "biodata.trial-contact-role/1": {
-    "schema_name": "TrialContactRole",
-    "type": "TrialContactRole"
-  },
   "biodata.trial-contact/1": {
     "schema_name": "TrialContact",
     "type": "TrialContact"
@@ -1498,10 +1534,6 @@
   "biodata.trial-coordinates/1": {
     "schema_name": "TrialCoordinates",
     "type": "TrialCoordinates"
-  },
-  "biodata.trial-date-kind/1": {
-    "schema_name": "TrialDateKind",
-    "type": "TrialDateKind"
   },
   "biodata.trial-date/1": {
     "schema_name": "TrialDate",
@@ -1515,10 +1547,6 @@
     "schema_name": "TrialEligibility",
     "type": "TrialEligibility"
   },
-  "biodata.trial-intervention-kind/1": {
-    "schema_name": "TrialInterventionKind",
-    "type": "TrialInterventionKind"
-  },
   "biodata.trial-intervention/1": {
     "schema_name": "TrialIntervention",
     "type": "TrialIntervention"
@@ -1527,45 +1555,17 @@
     "schema_name": "TrialLocation",
     "type": "TrialLocation"
   },
-  "biodata.trial-official-role/1": {
-    "schema_name": "TrialOfficialRole",
-    "type": "TrialOfficialRole"
-  },
   "biodata.trial-official/1": {
     "schema_name": "TrialOfficial",
     "type": "TrialOfficial"
-  },
-  "biodata.trial-outcome-kind/1": {
-    "schema_name": "TrialOutcomeKind",
-    "type": "TrialOutcomeKind"
   },
   "biodata.trial-outcome/1": {
     "schema_name": "TrialOutcome",
     "type": "TrialOutcome"
   },
-  "biodata.trial-phase/1": {
-    "schema_name": "TrialPhase",
-    "type": "TrialPhase"
-  },
-  "biodata.trial-reference-kind/1": {
-    "schema_name": "TrialReferenceKind",
-    "type": "TrialReferenceKind"
-  },
   "biodata.trial-reference/1": {
     "schema_name": "TrialReference",
     "type": "TrialReference"
-  },
-  "biodata.trial-sex/1": {
-    "schema_name": "TrialSex",
-    "type": "TrialSex"
-  },
-  "biodata.trial-site-status/1": {
-    "schema_name": "TrialSiteStatus",
-    "type": "TrialSiteStatus"
-  },
-  "biodata.trial-status/1": {
-    "schema_name": "TrialStatus",
-    "type": "TrialStatus"
   },
   "biodata.trial-upload-time/1": {
     "schema_name": "TrialUploadTime",
@@ -1575,21 +1575,21 @@
     "schema_name": "UncertainLocation",
     "type": "UncertainLocation"
   },
-  "biodata.uncertain-span0/1": {
+  "biodata.uncertain-span-0/1": {
     "schema_name": "UncertainSpan0",
     "type": "UncertainSpan0"
-  },
-  "biodata.uni-prot-feature/1": {
-    "schema_name": "UniProtFeature",
-    "type": "UniProtFeature"
-  },
-  "biodata.uni-prot-isoform/1": {
-    "schema_name": "UniProtIsoform",
-    "type": "UniProtIsoform"
   },
   "biodata.uniprot-acc/1": {
     "schema_name": "UniProtAcc",
     "type": "UniProtAcc"
+  },
+  "biodata.uniprot-feature/1": {
+    "schema_name": "UniProtFeature",
+    "type": "UniProtFeature"
+  },
+  "biodata.uniprot-isoform/1": {
+    "schema_name": "UniProtIsoform",
+    "type": "UniProtIsoform"
   },
   "biodata.variant-id/3": {
     "schema_name": "VariantId",
@@ -1623,7 +1623,7 @@
     "schema_name": "WhoProductId",
     "type": "WhoProductId"
   },
-  "biodata.wiki-pathways-id/1": {
+  "biodata.wikipathways-id/1": {
     "schema_name": "WikiPathwaysId",
     "type": "WikiPathwaysId"
   },
@@ -1631,7 +1631,7 @@
     "schema_name": "WithUnit_FiniteNumber_FaersAgeUnit",
     "type": "WithUnit<biodata::FiniteNumber,biodata::FaersAgeUnit>"
   },
-  "biodata.with-unit-finite-number/1": {
+  "biodata.with-unit-finite-number-text/1": {
     "schema_name": "WithUnit_FiniteNumber_Text",
     "type": "WithUnit<biodata::FiniteNumber>"
   }
