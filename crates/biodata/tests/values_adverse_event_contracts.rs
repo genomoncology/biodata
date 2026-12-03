@@ -29,3 +29,13 @@ fn report_records_preserve_array_order_empty_strings_and_missing_reporter_qualif
         assert_eq!(roundtrip::<MaudeReport>(device.clone()).unwrap(), device);
     }
 }
+
+#[test]
+fn recorded_fda_facts_keep_date_precision_and_native_values() {
+    let faers: Value =
+        serde_json::from_str(include_str!("fixtures/adverse-event/faers.json")).unwrap();
+    assert_eq!(roundtrip::<Vec<FaersReport>>(faers.clone()).unwrap(), faers);
+    let maude: Value =
+        serde_json::from_str(include_str!("fixtures/adverse-event/maude.json")).unwrap();
+    assert_eq!(roundtrip::<Vec<MaudeReport>>(maude.clone()).unwrap(), maude);
+}

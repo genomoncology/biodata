@@ -1,0 +1,10 @@
+license = "CC0-1.0"
+origin = "Data provided by the U.S. Food and Drug Administration (https://open.fda.gov), factual projections of recorded FAERS reports 22814945 and 27298481 and MAUDE report 51243987. Source terms: https://open.fda.gov/terms/"
+
+[[file]]
+path = "faers.json"
+sha256 = "dc8251483440ce37970a83a438ec0fc0dd2f2386a1162c493427c3aa3eebdb94"
+
+[[file]]
+path = "maude.json"
+sha256 = "4427c3b23694a2dab082346960e8873b874ed35f0212edabd2b6d2e488c1f75d"
