@@ -536,7 +536,7 @@ This waits for the SDK milestone, as the plan says. No proposal yet.
 | `TrialAgeBound` in `src/trial_detail.rs` | none | MOVE |  | `TrialAgeBound` in `src/trial_detail.rs` |
 | `TrialArm` in `src/trial_detail.rs` | none | MOVE |  | `TrialArm` in `src/trial_detail.rs` |
 | `TrialArmKind` in `src/trial_detail.rs` | none | MOVE |  | `TrialArmKind` in `src/trial_detail.rs` |
-| `TrialCard` in `src/trial_detail.rs` | none | MOVE |  | `TrialCard` in `src/trial_detail.rs` |
+| `TrialCard` in `src/trial_detail.rs` | none | MOVE | Namespaced trial protocol with native registry values. | `TrialProtocol` in `src/trial_detail.rs` |
 | `TrialDate` in `src/trial_detail.rs` | none | MOVE |  | `TrialDate` in `src/trial_detail.rs` |
 | `TrialDateKind` in `src/trial_detail.rs` | none | MOVE |  | `TrialDateKind` in `src/trial_detail.rs` |
 | `TrialEligibility` in `src/trial_detail.rs` | none | MOVE |  | `TrialEligibility` in `src/trial_detail.rs` |
