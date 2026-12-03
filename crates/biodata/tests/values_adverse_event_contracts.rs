@@ -31,13 +31,79 @@ fn report_records_preserve_array_order_empty_strings_and_missing_reporter_qualif
 }
 
 #[test]
-fn recorded_fda_facts_keep_date_precision_and_native_values() {
-    let faers: Value =
+fn recorded_faers_dates_round_trip_to_the_published_text() {
+    let recorded: Vec<Value> =
         serde_json::from_str(include_str!("fixtures/adverse-event/faers.json")).unwrap();
-    assert_eq!(roundtrip::<Vec<FaersReport>>(faers.clone()).unwrap(), faers);
-    let maude: Value =
+    for raw in recorded {
+        let mut report = raw.clone();
+        faers_dates(&mut report, |date, format| {
+            *date =
+                serde_json::to_value(ReportDate::from_e2b(date.as_str().unwrap().into(), format))
+                    .unwrap();
+        });
+        let mut restored = roundtrip::<FaersReport>(report).unwrap();
+        faers_dates(&mut restored, |date, _| restore_date_text(date));
+        assert_eq!(restored, raw);
+    }
+}
+
+fn faers_dates(report: &mut Value, mut visit: impl FnMut(&mut Value, Option<&str>)) {
+    for (field, format) in [
+        ("received", "received_format"),
+        ("latest_received", "latest_received_format"),
+        ("transmitted", "transmitted_format"),
+    ] {
+        visit_e2b_field(report, field, format, &mut visit);
+    }
+    for drug in report["drugs"].as_array_mut().unwrap() {
+        for (field, format) in [
+            ("start_date", "start_date_format"),
+            ("end_date", "end_date_format"),
+        ] {
+            visit_e2b_field(drug, field, format, &mut visit);
+        }
+    }
+}
+
+fn visit_e2b_field(
+    row: &mut Value,
+    field: &str,
+    format: &str,
+    visit: &mut impl FnMut(&mut Value, Option<&str>),
+) {
+    let format = row.get(format).and_then(Value::as_str).map(str::to_owned);
+    if let Some(date) = row.get_mut(field) {
+        visit(date, format.as_deref());
+    }
+}
+
+#[test]
+fn recorded_maude_dates_round_trip_to_the_published_text() {
+    let recorded: Vec<Value> =
         serde_json::from_str(include_str!("fixtures/adverse-event/maude.json")).unwrap();
-    assert_eq!(roundtrip::<Vec<MaudeReport>>(maude.clone()).unwrap(), maude);
+    for raw in recorded {
+        let fields = ["event_date", "received", "reported"];
+        let mut report = raw.clone();
+        for field in fields {
+            let text = raw[field].as_str().unwrap();
+            let date = ReportDate::from_compact(text.into(), 8);
+            assert!(
+                matches!(date, ReportDate::Date(_)),
+                "date must parse: {text}"
+            );
+            report[field] = serde_json::to_value(date).unwrap();
+        }
+        let mut restored = roundtrip::<MaudeReport>(report).unwrap();
+        for field in fields {
+            restore_date_text(&mut restored[field]);
+        }
+        assert_eq!(restored, raw);
+    }
+}
+
+fn restore_date_text(value: &mut Value) {
+    let date: ReportDate = serde_json::from_value(value.take()).unwrap();
+    *value = json!(date.to_source_text());
 }
 
 #[test]

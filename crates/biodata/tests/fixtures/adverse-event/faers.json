@@ -2,18 +2,9 @@
   {
     "report_id": "22814945",
     "report_version": "1",
-    "received": {
-      "kind": "source_text",
-      "value": "20230810"
-    },
-    "latest_received": {
-      "kind": "source_text",
-      "value": "20230810"
-    },
-    "transmitted": {
-      "kind": "date",
-      "value": "2023-10-29"
-    },
+    "received": "20230810",
+    "latest_received": "20230810",
+    "transmitted": "20231029",
     "transmitted_format": "102",
     "serious": "2",
     "seriousness": {
@@ -45,10 +36,7 @@
     "drugs": [
       {
         "product_name": "HYQVIA",
-        "start_date": {
-          "kind": "date",
-          "value": "2022-04"
-        },
+        "start_date": "202204",
         "start_date_format": "610"
       },
       {
@@ -59,20 +47,11 @@
   {
     "report_id": "27298481",
     "report_version": "1",
-    "received": {
-      "kind": "date",
-      "value": "2026-09-22"
-    },
+    "received": "20260922",
     "received_format": "102",
-    "latest_received": {
-      "kind": "date",
-      "value": "2026-09-22"
-    },
+    "latest_received": "20260922",
     "latest_received_format": "102",
-    "transmitted": {
-      "kind": "date",
-      "value": "2026-10-10"
-    },
+    "transmitted": "20261010",
     "transmitted_format": "102",
     "serious": "1",
     "seriousness": {
@@ -104,28 +83,16 @@
     "drugs": [
       {
         "product_name": "ENFORTUMAB VEDOTIN",
-        "start_date": {
-          "kind": "date",
-          "value": "2026-08-03"
-        },
+        "start_date": "20260803",
         "start_date_format": "102",
-        "end_date": {
-          "kind": "date",
-          "value": "2026-08-11"
-        },
+        "end_date": "20260811",
         "end_date_format": "102"
       },
       {
         "product_name": "PEMBROLIZUMAB",
-        "start_date": {
-          "kind": "date",
-          "value": "2026-08-03"
-        },
+        "start_date": "20260803",
         "start_date_format": "102",
-        "end_date": {
-          "kind": "date",
-          "value": "2026-08-03"
-        },
+        "end_date": "20260803",
         "end_date_format": "102"
       }
     ]
