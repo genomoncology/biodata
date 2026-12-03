@@ -5,21 +5,16 @@ use biodata::TrialProtocol;
 use serde_json::json;
 
 #[test]
-fn trial_protocol_keeps_registry_identity_and_native_values() {
+fn trial_protocol_keeps_registry_identity_and_native_values()
+-> Result<(), Box<dyn std::error::Error>> {
     for (namespace, id, status, phase, secondary_ids) in [
-        (
-            "nci",
-            "NCI-2026-00001",
-            "Closed to Accrual",
-            "I_II",
-            json!([]),
-        ),
+        ("nci", "NCI-2026-00001", "Closed to Accrual", "I_II", None),
         (
             "nct",
             "NCT00000001",
             "ACTIVE_NOT_RECRUITING",
             "PHASE1",
-            json!([{"namespace": "sponsor", "id": "SP-00001"}]),
+            Some(json!([{"namespace": "sponsor", "id": "SP-00001"}])),
         ),
     ] {
         let mut data = json!({
@@ -28,10 +23,17 @@ fn trial_protocol_keeps_registry_identity_and_native_values() {
             "phases": [phase],
             "url": "https://example.org/trial"
         });
-        if secondary_ids != json!([]) {
-            data["secondary_ids"] = secondary_ids;
+        if let Some(secondary_ids) = secondary_ids {
+            data.as_object_mut()
+                .ok_or("synthetic trial must be an object")?
+                .insert("secondary_ids".into(), secondary_ids);
         }
-        let trial: TrialProtocol = serde_json::from_value(data.clone()).unwrap();
-        assert_eq!(serde_json::to_value(trial).unwrap(), data);
+        let trial: TrialProtocol = serde_json::from_value(data.clone())?;
+        assert_eq!(
+            serde_json::to_value(trial)?,
+            data,
+            "{namespace} trial changed on round trip"
+        );
     }
+    Ok(())
 }
