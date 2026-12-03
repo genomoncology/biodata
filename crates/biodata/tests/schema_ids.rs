@@ -145,6 +145,7 @@ fn schema_group_2() -> BTreeMap<&'static str, serde_json::Value> {
         Summary,
         SummarySource,
         Text,
+        TrialIdentifier,
         TrialProtocol,
         UniProtAcc,
         Variant,

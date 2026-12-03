@@ -3,6 +3,20 @@ use crate::{Identifier, Markdown, PartialDate, Text, TrialSex};
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};
 crate::serde_object::object_record! {
+    /// A publisher-provided trial cross-reference with its native identifier type.
+    #[derive(Clone, Debug, PartialEq, Eq)]
+    #[cfg_attr(feature = "serde", derive(Serialize))]
+    #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+    pub struct TrialIdentifier {
+        /// Authority and value of the secondary identifier.
+        #[cfg_attr(feature = "serde", serde(flatten))]
+        pub identifier: Identifier<Text>,
+        /// Type reported by the publisher, when provided.
+        #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+        pub kind: Option<Text>,
+    }
+}
+crate::serde_object::object_record! {
     /// Protocol as reported by one trial registry.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
@@ -10,12 +24,10 @@ crate::serde_object::object_record! {
     pub struct TrialProtocol {
         /// Primary identifier in the publisher's registry.
         pub id: Identifier<Text>,
-        /// Additional identifiers in source order, including registry cross-references.
-        #[cfg_attr(
-            feature = "serde",
-            serde(default, skip_serializing_if = "<[_]>::is_empty")
-        )]
-        pub secondary_ids: Box<[Identifier<Text>]>,
+        /// Additional identifiers in source order. An empty list records that the source
+        /// gave none. An absent field means the identifiers were omitted or unavailable.
+        #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Option::is_none"))]
+        pub secondary_ids: Option<Box<[TrialIdentifier]>>,
         /// Source brief title, absent when missing or rejected.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub title: Option<Box<str>>,

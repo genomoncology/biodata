@@ -311,6 +311,10 @@
     "type": "Text",
     "schema_name": "Text"
   },
+  "biodata.trial-identifier/1": {
+    "type": "TrialIdentifier",
+    "schema_name": "TrialIdentifier"
+  },
   "biodata.trial-protocol/1": {
     "type": "TrialProtocol",
     "schema_name": "TrialProtocol"
