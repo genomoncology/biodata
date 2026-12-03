@@ -81,175 +81,98 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "One independent native drug row; no join to a reaction row.",
   "properties": {
-    "actiondrug": {
-      "description": "Native actiondrug string, including a present empty value.",
+    "action_taken": {
+      "description": "Source action taken, retaining present empty text.",
       "type": [
         "string",
         "null"
       ]
     },
-    "drugadditional": {
-      "description": "Native drugadditional string, including a present empty value.",
+    "additional_information": {
+      "description": "Source additional information, retaining present empty text.",
       "type": [
         "string",
         "null"
       ]
     },
-    "drugadministrationroute": {
-      "description": "Native drugadministrationroute string, including a present empty value.",
+    "administration_route": {
+      "description": "Source administration route, retaining present empty text.",
       "type": [
         "string",
         "null"
       ]
     },
-    "drugauthorizationnumb": {
-      "description": "Native drugauthorizationnumb string, including a present empty value.",
+    "authorization_number": {
+      "description": "Source authorization number, retaining present empty text.",
       "type": [
         "string",
         "null"
       ]
     },
-    "drugbatchnumb": {
-      "description": "Native drugbatchnumb string, including a present empty value.",
+    "batch_number": {
+      "description": "Source batch number, retaining present empty text.",
       "type": [
         "string",
         "null"
       ]
     },
-    "drugcharacterization": {
-      "description": "Native drugcharacterization string, including a present empty value.",
+    "cumulative_dose": {
+      "description": "Source cumulative dose, retaining present empty text.",
       "type": [
         "string",
         "null"
       ]
     },
-    "drugcumulativedosagenumb": {
-      "description": "Native drugcumulativedosagenumb string, including a present empty value.",
+    "cumulative_dose_unit": {
+      "description": "Source cumulative dose unit, retaining present empty text.",
       "type": [
         "string",
         "null"
       ]
     },
-    "drugcumulativedosageunit": {
-      "description": "Native drugcumulativedosageunit string, including a present empty value.",
+    "dosage_text": {
+      "description": "Source dosage text, retaining present empty text.",
       "type": [
         "string",
         "null"
       ]
     },
-    "drugdosageform": {
-      "description": "Native drugdosageform string, including a present empty value.",
+    "dose_form": {
+      "description": "Source dose form, retaining present empty text.",
       "type": [
         "string",
         "null"
       ]
     },
-    "drugdosagetext": {
-      "description": "Native drugdosagetext string, including a present empty value.",
+    "dose_interval_definition": {
+      "description": "Source dose interval definition, retaining present empty text.",
       "type": [
         "string",
         "null"
       ]
     },
-    "drugenddate": {
-      "description": "Native drugenddate string, including a present empty value.",
+    "dose_interval_unit_number": {
+      "description": "Source dose interval unit number, retaining present empty text.",
       "type": [
         "string",
         "null"
       ]
     },
-    "drugenddateformat": {
-      "description": "Native drugenddateformat string, including a present empty value.",
+    "end_date": {
+      "description": "Source end date, retaining present empty text.",
       "type": [
         "string",
         "null"
       ]
     },
-    "drugindication": {
-      "description": "Native drugindication string, including a present empty value.",
+    "end_date_format": {
+      "description": "Source end date format, retaining present empty text.",
       "type": [
         "string",
         "null"
       ]
     },
-    "drugintervaldosagedefinition": {
-      "description": "Native drugintervaldosagedefinition string, including a present empty value.",
-      "type": [
-        "string",
-        "null"
-      ]
-    },
-    "drugintervaldosageunitnumb": {
-      "description": "Native drugintervaldosageunitnumb string, including a present empty value.",
-      "type": [
-        "string",
-        "null"
-      ]
-    },
-    "drugrecurreadministration": {
-      "description": "Native drugrecurreadministration string, including a present empty value.",
-      "type": [
-        "string",
-        "null"
-      ]
-    },
-    "drugseparatedosagenumb": {
-      "description": "Native drugseparatedosagenumb string, including a present empty value.",
-      "type": [
-        "string",
-        "null"
-      ]
-    },
-    "drugstartdate": {
-      "description": "Native drugstartdate string, including a present empty value.",
-      "type": [
-        "string",
-        "null"
-      ]
-    },
-    "drugstartdateformat": {
-      "description": "Native drugstartdateformat string, including a present empty value.",
-      "type": [
-        "string",
-        "null"
-      ]
-    },
-    "drugstructuredosagenumb": {
-      "description": "Native drugstructuredosagenumb string, including a present empty value.",
-      "type": [
-        "string",
-        "null"
-      ]
-    },
-    "drugstructuredosageunit": {
-      "description": "Native drugstructuredosageunit string, including a present empty value.",
-      "type": [
-        "string",
-        "null"
-      ]
-    },
-    "drugtreatmentduration": {
-      "description": "Native drugtreatmentduration string, including a present empty value.",
-      "type": [
-        "string",
-        "null"
-      ]
-    },
-    "drugtreatmentdurationunit": {
-      "description": "Native drugtreatmentdurationunit string, including a present empty value.",
-      "type": [
-        "string",
-        "null"
-      ]
-    },
-    "medicinalproduct": {
-      "description": "Native medicinalproduct string, including a present empty value.",
-      "type": [
-        "string",
-        "null"
-      ]
-    },
-    "openfda": {
+    "identifiers": {
       "anyOf": [
         {
           "$ref": "#/$defs/FaersIdentifiers"
@@ -259,6 +182,83 @@
         }
       ],
       "description": "Reviewed harmonized collections owned by this drug row."
+    },
+    "indication": {
+      "description": "Source indication, retaining present empty text.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "product_name": {
+      "description": "Source product name, retaining present empty text.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "readministration_result": {
+      "description": "Source readministration result, retaining present empty text.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "role": {
+      "description": "Source role, retaining present empty text.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "separate_dose_count": {
+      "description": "Source separate dose count, retaining present empty text.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "start_date": {
+      "description": "Source start date, retaining present empty text.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "start_date_format": {
+      "description": "Source start date format, retaining present empty text.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "structured_dose": {
+      "description": "Source structured dose, retaining present empty text.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "structured_dose_unit": {
+      "description": "Source structured dose unit, retaining present empty text.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "treatment_duration": {
+      "description": "Source treatment duration, retaining present empty text.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "treatment_duration_unit": {
+      "description": "Source treatment duration unit, retaining present empty text.",
+      "type": [
+        "string",
+        "null"
+      ]
     }
   },
   "title": "FaersDrug",
