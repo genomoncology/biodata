@@ -9,10 +9,11 @@ Started 2026-12-03T12:39:18-05:00.
    End 2026-12-03T12:52:08-05:00 | passed j53772, j53773, j53787, j53790 | 409 roots | j53771 requeued with fewer cores, j53779 and j53784 exposed missing dependent schemas, j53785 exposed string-union formatting | about 2m 27s total queue time
 
 3. TypeScript | start 2026-12-03T12:52:08-05:00
-   End 2026-12-03T12:54:00-05:00 | drift check passed j53793 | 409 declarations | compiler absent in j53794, supplemental compiler job j53799 queued
+   End 2026-12-03T12:54:00-05:00 | drift check passed j53793 | 409 declarations | compiler absent in j53794, cancelled supplemental compiler job j53799 after 1m 54s waiting
 
 4. Trial identity | start 2026-12-03T12:54:00-05:00
    Blocked 2026-12-03T12:56:48-05:00 | code pushed at db4db5a and j53802 waiting for a build slot. Resume with schema export, TypeScript refresh, and trial tests.
+   End 2026-12-03T13:03:04-05:00 | passed j53802 and j53811 | schema and declarations pushed | 5m 31s across both queues.
 
 5. BioMCP trial adapters | start 2026-12-03T12:56:48-05:00
    Blocked 2026-12-03T13:02:08-05:00 | both adapters pushed. Focused job j53818 could not fit the memory booking and was cancelled. Replacement j53820 is waiting for a build slot. Apply the generated reply schema and run the handoff check after it passes.
