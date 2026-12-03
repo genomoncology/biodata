@@ -190,6 +190,9 @@ def record_rows(text):
 RENAMED = {
     ("biomcp", "GeneRef"): "SourceGeneRef",
     ("biomcp", "TrialCard"): "TrialProtocol",
+    ("biomcp", "StudyType"): "CtgovStudyType",
+    ("biomcp", "TrialPhase"): "CtgovTrialPhase",
+    ("biomcp", "TrialStatus"): "CtgovTrialStatus",
     ("second", "Error"): "SourceShapeError",
     ("biomcp", "ClinvarReviewStatusCode"): "ReviewStatus",
     ("biomcp", "ClinvarAlleleOriginCode"): "AlleleOrigin",

@@ -1,5 +1,5 @@
 //! Source-preserving registry protocol records; no clinical interpretation.
-use crate::{Identifier, Markdown, PartialDate, StudyType, Text, TrialSex};
+use crate::{Identifier, Markdown, PartialDate, Text, TrialSex};
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};
 crate::serde_object::object_record! {
@@ -28,9 +28,9 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
         pub phases: Box<[Box<str>]>,
-        /// Native study type, absent when missing or rejected.
+        /// Exact study type spelling reported by the registry.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
-        pub study_type: Option<StudyType>,
+        pub study_type: Option<Box<str>>,
         /// All registered condition names.
         #[cfg_attr(
             feature = "serde",

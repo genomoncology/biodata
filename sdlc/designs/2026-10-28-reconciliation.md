@@ -529,10 +529,10 @@ This waits for the SDK milestone, as the plan says. No proposal yet.
 | `StudyProfile` in `src/study/sections.rs` | none | MOVE |  | `StudyProfile` in `src/study/sections.rs` |
 | `StudySampleList` in `src/study/sections.rs` | none | MOVE |  | `StudySampleList` in `src/study/sections.rs` |
 | `NctId` in `src/trial.rs` | none | MOVE |  | `NctId` in `src/trial.rs` |
-| `StudyType` in `src/trial.rs` | none | MOVE |  | `StudyType` in `src/trial.rs` |
-| `TrialPhase` in `src/trial.rs` | none | MOVE |  | `TrialPhase` in `src/trial.rs` |
+| `StudyType` in `src/trial.rs` | none | MOVE |  | `CtgovStudyType` in `src/trial.rs` |
+| `TrialPhase` in `src/trial.rs` | none | MOVE |  | `CtgovTrialPhase` in `src/trial.rs` |
 | `TrialSex` in `src/trial.rs` | none | MOVE |  | `TrialSex` in `src/trial.rs` |
-| `TrialStatus` in `src/trial.rs` | none | MOVE |  | `TrialStatus` in `src/trial.rs` |
+| `TrialStatus` in `src/trial.rs` | none | MOVE |  | `CtgovTrialStatus` in `src/trial.rs` |
 | `TrialAgeBound` in `src/trial_detail.rs` | none | MOVE |  | `TrialAgeBound` in `src/trial_detail.rs` |
 | `TrialArm` in `src/trial_detail.rs` | none | MOVE |  | `TrialArm` in `src/trial_detail.rs` |
 | `TrialArmKind` in `src/trial_detail.rs` | none | MOVE |  | `TrialArmKind` in `src/trial_detail.rs` |
