@@ -8,7 +8,7 @@ pub use publication::{
     PublicationRelationKind,
 };
 #[cfg(feature = "serde")]
-use serde::{Deserialize, Serialize};
+use serde::Serialize;
 crate::canonical_enum! {
     /// Publication categories.
     PublicationType, SourceUnknown {

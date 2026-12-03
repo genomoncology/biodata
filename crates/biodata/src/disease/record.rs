@@ -1,6 +1,6 @@
 use crate::{Attribution, Curie, Text};
 #[cfg(feature = "serde")]
-use serde::{Deserialize, Serialize};
+use serde::Serialize;
 
 crate::serde_object::object_record! {
     /// A disease identity whose label and identifier are supplied independently.
