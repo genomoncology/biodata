@@ -1,6 +1,6 @@
 # 0026 — hour-experiment-toward-shared-model
 
-Status: OPEN.
+Status: WITHDRAWN. Experiment done (2026-12-03); its branch feeds 0027-0030 and stays unmerged.
 
 Milestone: 3
 
