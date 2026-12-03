@@ -533,6 +533,7 @@ plain_records! {
     TrialDate => biodata::TrialDate, json!({"date":"2026-01-01","kind":null}), ["date", "kind"];
     TrialDocument => biodata::TrialDocument, json!({"filename":"synthetic text","url":"synthetic text","kind":null,"label":null,"date":null,"uploaded":null,"size":null,"has_protocol":null,"has_sap":null,"has_icf":null,"license":"cc_by"}), ["filename", "url", "kind", "label", "date", "uploaded", "size", "has_protocol", "has_sap", "has_icf", "license"];
     TrialEligibility => biodata::TrialEligibility, json!({"minimum_age":null,"maximum_age":null,"sex":null,"healthy_volunteers":null,"criteria":null}), ["minimum_age", "maximum_age", "sex", "healthy_volunteers", "criteria"];
+    TrialIdentifier => biodata::TrialIdentifier, json!({"namespace":"sponsor","id":"SP-00001","kind":"OTHER"}), ["namespace", "id", "kind"];
     TrialIntervention => biodata::TrialIntervention, json!({"name":null,"kind":null,"description":null,"arm_group_labels":[],"other_names":[]}), ["name", "kind", "description", "arm_group_labels", "other_names"];
     TrialLocation => biodata::TrialLocation, json!({"facility":null,"city":null,"state":null,"zip":null,"country":null,"status":null,"coordinates":null,"contacts":[]}), ["facility", "city", "state", "zip", "country", "status", "coordinates", "contacts"];
     TrialOfficial => biodata::TrialOfficial, json!({"name":null,"affiliation":null,"role":null}), ["name", "affiliation", "role"];
