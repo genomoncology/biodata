@@ -44,6 +44,7 @@ pub struct Clone {
     pub sex: Vec<SexChromosome>,
     /// Whether the sex complement has a constitutional qualifier.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "std::ops::Not::not"))]
+    #[cfg_attr(feature = "schema", schemars(default))]
     pub sex_constitutional: bool,
     /// An unresolved reference to another clone.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
@@ -109,6 +110,7 @@ pub struct Cells {
     pub count: u32,
     /// Whether the cell count is composite, written cp.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "std::ops::Not::not"))]
+    #[cfg_attr(feature = "schema", schemars(default))]
     pub composite: bool,
 }
 
@@ -123,9 +125,11 @@ pub struct Event {
     pub sign: Option<Sign>,
     /// Whether the event is uncertain.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "std::ops::Not::not"))]
+    #[cfg_attr(feature = "schema", schemars(default))]
     pub uncertain: bool,
     /// Whether the event has the constitutional c qualifier.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "std::ops::Not::not"))]
+    #[cfg_attr(feature = "schema", schemars(default))]
     pub constitutional: bool,
     /// A count written before an unidentified marker, double minute or ring.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
@@ -172,12 +176,15 @@ pub struct Rearrangement {
     pub kind: RearrangementKind,
     /// The written pseudo qualifier.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "std::ops::Not::not"))]
+    #[cfg_attr(feature = "schema", schemars(default))]
     pub pseudo: bool,
     /// A ring qualifier on a dicentric or tricentric structure.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "std::ops::Not::not"))]
+    #[cfg_attr(feature = "schema", schemars(default))]
     pub ring: bool,
     /// Whether this structural change is uncertain.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "std::ops::Not::not"))]
+    #[cfg_attr(feature = "schema", schemars(default))]
     pub uncertain: bool,
     /// Chromosomes and their corresponding breakpoint groups.
     pub parts: Vec<Part>,
@@ -261,6 +268,7 @@ pub struct Site {
     pub location: SiteKind,
     /// Whether a question mark qualifies this location.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "std::ops::Not::not"))]
+    #[cfg_attr(feature = "schema", schemars(default))]
     pub uncertain: bool,
 }
 
@@ -332,6 +340,7 @@ impl Band {
 pub struct Derivative {
     /// Whether the derivative is an isoderivative, ider.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "std::ops::Not::not"))]
+    #[cfg_attr(feature = "schema", schemars(default))]
     pub isoderivative: bool,
     /// The chromosomes and optional breakpoints identifying the derivative.
     pub parts: Vec<Part>,

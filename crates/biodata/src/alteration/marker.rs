@@ -62,6 +62,7 @@ pub struct Score {
     pub bound: ScoreBound,
     /// Whether a percent sign was stated.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "std::ops::Not::not"))]
+    #[cfg_attr(feature = "schema", schemars(default))]
     pub percent: bool,
 }
 /// A whole-sample signature, without an inferred threshold or result.

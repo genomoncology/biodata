@@ -14,18 +14,21 @@ fn assert_serialized<T: JsonSchema + Serialize>(
     examples: impl IntoIterator<Item = (&'static str, T)>,
 ) {
     let validator = jsonschema::validator_for(&schemars::schema_for!(T).to_value()).unwrap();
+    let mut differences = Vec::new();
     for (source, example) in examples {
         let wire = serde_json::to_value(&example).unwrap();
-        assert!(
-            validator.is_valid(&wire),
-            "{source} serialized as {wire}: {}",
-            validator
-                .iter_errors(&wire)
-                .map(|error| error.to_string())
-                .collect::<Vec<_>>()
-                .join("; ")
-        );
+        let errors: Vec<_> = validator
+            .iter_errors(&wire)
+            .map(|error| error.to_string())
+            .collect();
+        if !errors.is_empty() {
+            differences.push(format!(
+                "{source} serialized as {wire}: {}",
+                errors.join("; ")
+            ));
+        }
     }
+    assert!(differences.is_empty(), "{}", differences.join("\n"));
 }
 
 #[expect(

@@ -33,6 +33,7 @@ pub fn parse(text: &str) -> Parsed<Hgvs> {
 pub struct Hgvs {
     /// Whether the change is predicted.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "std::ops::Not::not"))]
+    #[cfg_attr(feature = "schema", schemars(default))]
     pub predicted: bool,
     /// The reference sequence, when written.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
