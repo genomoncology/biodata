@@ -3,8 +3,8 @@ origin = "Data provided by the U.S. Food and Drug Administration (https://open.f
 
 [[file]]
 path = "faers.json"
-sha256 = "dc8251483440ce37970a83a438ec0fc0dd2f2386a1162c493427c3aa3eebdb94"
+sha256 = "7a4466017389e4f329b5bb9d3f9dd46242f02b87faad4ab8eb22b42b3ea6cb36"
 
 [[file]]
 path = "maude.json"
-sha256 = "4427c3b23694a2dab082346960e8873b874ed35f0212edabd2b6d2e488c1f75d"
+sha256 = "d6e05bbbbd301ed9d646469ec1ac18604dbceda1319b71740f97d7413b09fa25"

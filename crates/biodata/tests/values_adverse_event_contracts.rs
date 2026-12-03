@@ -14,7 +14,7 @@ fn report_records_preserve_array_order_empty_strings_and_missing_reporter_qualif
         .map(|n| json!({"term":{"label":format!("synthetic reaction {n}")},"outcome":"1"}))
         .collect();
     let report = json!(
-        {"report_id":"26940567","report_version":"1","received":{"date":"2024-01-01"},"received_format":"102","latest_received":{"source_text":"20240201"},"seriousness":{"death":{"status":"recorded","code":"1"},
+        {"report_id":"26940567","report_version":"1","received":{"kind":"date","value":"2024-01-01"},"received_format":"102","latest_received":{"kind":"source_text","value":"20240201"},"seriousness":{"death":{"status":"recorded","code":"1"},
         "hospitalization":{"status":"not_recorded","code":"2"},"other":{"status":"unrecognized","code":""}},"reporter":{"country":""},"patient":{"age":{"value":42.5,"unit":"801"}},"drugs":drugs,"reactions":reactions}
     );
     assert_eq!(roundtrip::<FaersReport>(report.clone()).unwrap(), report);
@@ -22,7 +22,7 @@ fn report_records_preserve_array_order_empty_strings_and_missing_reporter_qualif
         let narrative: Vec<_> = (0..length)
             .map(|n| json!({"kind_code":"N","text":format!("Synthetic narrative {n}")}))
             .collect();
-        let mut device = json!({"report_id":"50952244","received":{"date":"2024-02-29"},"event_date":{"source_text":"20240000"},"devices":[{"brand_name":"","implanted":{"date":"2023"}},{"brand_name":"synthetic"}],"narrative":narrative});
+        let mut device = json!({"report_id":"50952244","received":{"kind":"date","value":"2024-02-29"},"event_date":{"kind":"source_text","value":"20240000"},"devices":[{"brand_name":"","implanted":{"kind":"date","value":"2023"}},{"brand_name":"synthetic"}],"narrative":narrative});
         if length == 0 {
             device.as_object_mut().unwrap().remove("narrative");
         }

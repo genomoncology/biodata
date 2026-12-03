@@ -4,13 +4,16 @@
     "report_number": "3013756811-2026-197913",
     "event_type": "Malfunction",
     "event_date": {
-      "date": "2026-07-18"
+      "kind": "date",
+      "value": "2026-07-18"
     },
     "received": {
-      "date": "2026-10-30"
+      "kind": "date",
+      "value": "2026-10-30"
     },
     "reported": {
-      "date": "2026-10-29"
+      "kind": "date",
+      "value": "2026-10-29"
     }
   }
 ]

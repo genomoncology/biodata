@@ -3,13 +3,16 @@
     "report_id": "22814945",
     "report_version": "1",
     "received": {
-      "source_text": "20230810"
+      "kind": "source_text",
+      "value": "20230810"
     },
     "latest_received": {
-      "source_text": "20230810"
+      "kind": "source_text",
+      "value": "20230810"
     },
     "transmitted": {
-      "date": "2023-10-29"
+      "kind": "date",
+      "value": "2023-10-29"
     },
     "transmitted_format": "102",
     "serious": "2",
@@ -43,7 +46,8 @@
       {
         "product_name": "HYQVIA",
         "start_date": {
-          "date": "2022-04"
+          "kind": "date",
+          "value": "2022-04"
         },
         "start_date_format": "610"
       },
@@ -56,15 +60,18 @@
     "report_id": "27298481",
     "report_version": "1",
     "received": {
-      "date": "2026-09-22"
+      "kind": "date",
+      "value": "2026-09-22"
     },
     "received_format": "102",
     "latest_received": {
-      "date": "2026-09-22"
+      "kind": "date",
+      "value": "2026-09-22"
     },
     "latest_received_format": "102",
     "transmitted": {
-      "date": "2026-10-10"
+      "kind": "date",
+      "value": "2026-10-10"
     },
     "transmitted_format": "102",
     "serious": "1",
@@ -98,22 +105,26 @@
       {
         "product_name": "ENFORTUMAB VEDOTIN",
         "start_date": {
-          "date": "2026-08-03"
+          "kind": "date",
+          "value": "2026-08-03"
         },
         "start_date_format": "102",
         "end_date": {
-          "date": "2026-08-11"
+          "kind": "date",
+          "value": "2026-08-11"
         },
         "end_date_format": "102"
       },
       {
         "product_name": "PEMBROLIZUMAB",
         "start_date": {
-          "date": "2026-08-03"
+          "kind": "date",
+          "value": "2026-08-03"
         },
         "start_date_format": "102",
         "end_date": {
-          "date": "2026-08-03"
+          "kind": "date",
+          "value": "2026-08-03"
         },
         "end_date_format": "102"
       }
