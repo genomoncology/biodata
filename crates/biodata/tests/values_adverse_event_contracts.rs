@@ -40,14 +40,18 @@ fn recorded_faers_dates_round_trip_to_the_published_text() {
             *date =
                 serde_json::to_value(ReportDate::from_e2b(date.as_str().unwrap().into(), format))
                     .unwrap();
-        });
+        })
+        .unwrap();
         let mut restored = roundtrip::<FaersReport>(report).unwrap();
-        faers_dates(&mut restored, |date, _| restore_date_text(date));
+        faers_dates(&mut restored, |date, _| restore_date_text(date).unwrap()).unwrap();
         assert_eq!(restored, raw);
     }
 }
 
-fn faers_dates(report: &mut Value, mut visit: impl FnMut(&mut Value, Option<&str>)) {
+fn faers_dates(
+    report: &mut Value,
+    mut visit: impl FnMut(&mut Value, Option<&str>),
+) -> Result<(), &'static str> {
     for (field, format) in [
         ("received", "received_format"),
         ("latest_received", "latest_received_format"),
@@ -55,7 +59,10 @@ fn faers_dates(report: &mut Value, mut visit: impl FnMut(&mut Value, Option<&str
     ] {
         visit_e2b_field(report, field, format, &mut visit);
     }
-    for drug in report["drugs"].as_array_mut().unwrap() {
+    let drugs = report["drugs"]
+        .as_array_mut()
+        .ok_or("expected recorded FAERS drug rows")?;
+    for drug in drugs {
         for (field, format) in [
             ("start_date", "start_date_format"),
             ("end_date", "end_date_format"),
@@ -63,6 +70,7 @@ fn faers_dates(report: &mut Value, mut visit: impl FnMut(&mut Value, Option<&str
             visit_e2b_field(drug, field, format, &mut visit);
         }
     }
+    Ok(())
 }
 
 fn visit_e2b_field(
@@ -95,15 +103,16 @@ fn recorded_maude_dates_round_trip_to_the_published_text() {
         }
         let mut restored = roundtrip::<MaudeReport>(report).unwrap();
         for field in fields {
-            restore_date_text(&mut restored[field]);
+            restore_date_text(&mut restored[field]).unwrap();
         }
         assert_eq!(restored, raw);
     }
 }
 
-fn restore_date_text(value: &mut Value) {
-    let date: ReportDate = serde_json::from_value(value.take()).unwrap();
+fn restore_date_text(value: &mut Value) -> serde_json::Result<()> {
+    let date: ReportDate = serde_json::from_value(value.take())?;
     *value = json!(date.to_source_text());
+    Ok(())
 }
 
 #[test]
