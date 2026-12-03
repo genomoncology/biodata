@@ -25,7 +25,7 @@
   },
   "biodata.article/1": {
     "type": "Article",
-    "schema_name": "Article_for_Array_of_Text"
+    "schema_name": "Article"
   },
   "biodata.authorization-date/3": {
     "type": "AuthorizationDate",
