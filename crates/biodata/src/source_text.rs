@@ -408,3 +408,10 @@ impl From<crate::TextLiteral> for Text {
         Self(literal.source().trim().into())
     }
 }
+
+impl From<crate::NctId> for crate::Identifier<Text> {
+    fn from(id: crate::NctId) -> Self {
+        // An NCT identifier always formats as a nonempty ten-byte ASCII value.
+        Self::new(Text("nct".into()), Text(id.to_string().into()))
+    }
+}

@@ -1,27 +1,33 @@
 //! Source-preserving registry protocol records; no clinical interpretation.
-use crate::{Markdown, NctId, PartialDate, StudyType, TrialPhase, TrialSex, TrialStatus};
+use crate::{Identifier, Markdown, PartialDate, StudyType, Text, TrialSex};
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};
 crate::serde_object::object_record! {
-    /// Complete default registry card.
+    /// Protocol as reported by one trial registry.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
-    pub struct TrialCard {
-        /// Exact registry identity.
-        pub nct_id: NctId,
-        /// Source brief title, absent when missing or rejected.
-        #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
-        pub title: Option<Box<str>>,
-        /// Source overall status, absent when missing or rejected.
-        #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
-        pub status: Option<TrialStatus>,
-        /// Source phases without inferred defaults.
+    pub struct TrialProtocol {
+        /// Primary identifier in the publisher's registry.
+        pub id: Identifier<Text>,
+        /// Additional identifiers in source order, including registry cross-references.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
-        pub phases: Box<[TrialPhase]>,
+        pub secondary_ids: Box<[Identifier<Text>]>,
+        /// Source brief title, absent when missing or rejected.
+        #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+        pub title: Option<Box<str>>,
+        /// Exact overall status spelling reported by the registry.
+        #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+        pub status: Option<Box<str>>,
+        /// Exact phase spellings reported by the registry.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "<[_]>::is_empty")
+        )]
+        pub phases: Box<[Box<str>]>,
         /// Native study type, absent when missing or rejected.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub study_type: Option<StudyType>,

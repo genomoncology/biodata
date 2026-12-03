@@ -311,6 +311,10 @@
     "type": "Text",
     "schema_name": "Text"
   },
+  "biodata.trial-protocol/1": {
+    "type": "TrialProtocol",
+    "schema_name": "TrialProtocol"
+  },
   "biodata.uniprot-acc/1": {
     "type": "UniProtAcc",
     "schema_name": "UniProtAcc"

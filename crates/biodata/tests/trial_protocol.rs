@@ -1,7 +1,7 @@
 //! A single trial record accepts trial identities and vocabularies from different publishers.
 #![cfg(feature = "serde")]
 
-use biodata::TrialCard;
+use biodata::TrialProtocol;
 use serde_json::json;
 
 #[test]
@@ -25,7 +25,7 @@ fn trial_protocol_keeps_registry_identity_and_native_values() {
         if secondary_ids != json!([]) {
             data["secondary_ids"] = secondary_ids;
         }
-        let trial: TrialCard = serde_json::from_value(data.clone()).unwrap();
+        let trial: TrialProtocol = serde_json::from_value(data.clone()).unwrap();
         assert_eq!(serde_json::to_value(trial).unwrap(), data);
     }
 }

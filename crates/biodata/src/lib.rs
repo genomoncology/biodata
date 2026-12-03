@@ -49,7 +49,7 @@ pub use trial::{NctId, StudyType, TrialPhase, TrialSex, TrialStatus};
 
 mod trial_detail;
 pub use trial_detail::{
-    TrialAgeBound, TrialArm, TrialCard, TrialEligibility, TrialIntervention, TrialOutcome,
+    TrialAgeBound, TrialArm, TrialEligibility, TrialIntervention, TrialOutcome, TrialProtocol,
     TrialOutcomeKind,
 };
 
