@@ -221,6 +221,11 @@ pub struct Part {
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
+#[cfg_attr(
+    feature = "schema",
+    derive(schemars::JsonSchema),
+    schemars(rename = "IscnChromosome")
+)]
 pub enum Chromosome {
     /// An autosome numbered 1 through 22.
     Autosome(u8),
