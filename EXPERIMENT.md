@@ -21,7 +21,7 @@ Started 2026-12-03T12:39:18-05:00.
 
 6. FAERS field names | start 2026-12-03T13:02:08-05:00
    Blocked 2026-12-03T13:05:59-05:00 | shared field names and adapter pushed. BioData schema export j53825 is running and combined adapter check j53830 is queued.
-   Schema and declaration refresh passed j53825 and is pushed. j53836 surfaced a literal-macro lint in the trial identity code, now fixed. Full gate j53841 and combined adapter check j53848 are pending.
+   Schema and declaration refresh passed j53825 and is pushed. j53836 surfaced a literal-macro lint in the trial identity code, now fixed. Full BioData gate j53841 passed at 2026-12-03T13:16:26-05:00. Combined adapter check j53848 is still running.
 
 7. Dropped source fields | start 2026-12-03T13:05:59-05:00
    Tests against all three recordings are pushed. Combined adapter job j53848 will report the observed fields before the inventories are filled in.
