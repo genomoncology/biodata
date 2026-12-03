@@ -1,0 +1,161 @@
+{
+  "$defs": {
+    "Distance": {
+      "description": "A positive distance or an unknown distance.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "The stated distance.",
+          "properties": {
+            "known": {
+              "format": "uint32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "known"
+          ],
+          "type": "object"
+        },
+        {
+          "const": "unknown",
+          "description": "`?`.",
+          "type": "string"
+        }
+      ]
+    },
+    "HgvsProteinSite": {
+      "description": "A numbered reference residue.",
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/Position1",
+          "description": "The position counted from one."
+        },
+        "residue": {
+          "$ref": "#/$defs/Residue",
+          "description": "The reference residue."
+        }
+      },
+      "required": [
+        "residue",
+        "position"
+      ],
+      "type": "object"
+    },
+    "Position1": {
+      "description": "A positive one-based position, without an assembly or biological meaning.",
+      "format": "uint32",
+      "maximum": 4294967295,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "Residue": {
+      "enum": [
+        "Ala",
+        "Arg",
+        "Asn",
+        "Asp",
+        "Cys",
+        "Gln",
+        "Glu",
+        "Gly",
+        "His",
+        "Ile",
+        "Leu",
+        "Lys",
+        "Met",
+        "Phe",
+        "Pro",
+        "Ser",
+        "Thr",
+        "Trp",
+        "Tyr",
+        "Val",
+        "Sec",
+        "Pyl",
+        "Ter",
+        "Asx",
+        "Glx",
+        "Xaa"
+      ],
+      "type": "string"
+    }
+  },
+  "$id": "biodata.hgvs-extension/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "An extension at the start or stop.",
+  "oneOf": [
+    {
+      "additionalProperties": false,
+      "description": "Extension upstream of the initiation site.",
+      "properties": {
+        "start": {
+          "properties": {
+            "site": {
+              "$ref": "#/$defs/HgvsProteinSite",
+              "description": "The reference site."
+            },
+            "to": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Residue"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The replacement, when written."
+            },
+            "upstream": {
+              "$ref": "#/$defs/Distance",
+              "description": "The upstream distance."
+            }
+          },
+          "required": [
+            "site",
+            "upstream"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "start"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "Extension beyond a termination site.",
+      "properties": {
+        "stop": {
+          "properties": {
+            "site": {
+              "$ref": "#/$defs/HgvsProteinSite",
+              "description": "The termination site."
+            },
+            "stop": {
+              "$ref": "#/$defs/Distance",
+              "description": "The distance to the new termination."
+            },
+            "to": {
+              "$ref": "#/$defs/Residue",
+              "description": "The replacement residue."
+            }
+          },
+          "required": [
+            "site",
+            "to",
+            "stop"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "stop"
+      ],
+      "type": "object"
+    }
+  ],
+  "title": "Extension"
+}

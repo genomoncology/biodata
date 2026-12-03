@@ -1,0 +1,17 @@
+{
+  "$id": "biodata.alteration-msi/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A stated microsatellite instability class.",
+  "enum": [
+    "high",
+    "low",
+    "stable"
+  ],
+  "title": "Msi",
+  "type": "string",
+  "x-enum-descriptions": [
+    "High",
+    "Low",
+    "Stable"
+  ]
+}

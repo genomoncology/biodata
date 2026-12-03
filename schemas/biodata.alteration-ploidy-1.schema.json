@@ -1,0 +1,27 @@
+{
+  "$id": "biodata.alteration-ploidy/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A stated ploidy class.",
+  "enum": [
+    "near_diploidy",
+    "near_triploidy",
+    "near_tetraploidy",
+    "hypodiploidy",
+    "hyperdiploidy",
+    "diploidy",
+    "triploidy",
+    "tetraploidy"
+  ],
+  "title": "Ploidy",
+  "type": "string",
+  "x-enum-descriptions": [
+    "Near diploidy",
+    "Near triploidy",
+    "Near tetraploidy",
+    "Hypodiploidy",
+    "Hyperdiploidy",
+    "Diploidy",
+    "Triploidy",
+    "Tetraploidy"
+  ]
+}

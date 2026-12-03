@@ -1,0 +1,19 @@
+{
+  "$id": "biodata.alteration-level/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A stated burden or risk level.",
+  "enum": [
+    "high",
+    "intermediate",
+    "medium",
+    "low"
+  ],
+  "title": "Level",
+  "type": "string",
+  "x-enum-descriptions": [
+    "High",
+    "Intermediate",
+    "Medium",
+    "Low"
+  ]
+}

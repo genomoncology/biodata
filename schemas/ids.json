@@ -11,6 +11,10 @@
     "schema_name": "AcmgAmp2015Code",
     "type": "AcmgAmp2015Code"
   },
+  "biodata.allele-key/1": {
+    "schema_name": "AlleleKey",
+    "type": "AlleleKey"
+  },
   "biodata.allele-origin/1": {
     "schema_name": "ClinvarAlleleOriginCode",
     "type": "AlleleOrigin"
@@ -18,6 +22,118 @@
   "biodata.allele/3": {
     "schema_name": "Allele",
     "type": "Allele"
+  },
+  "biodata.alteration-alteration/1": {
+    "schema_name": "Alteration",
+    "type": "alteration::Alteration"
+  },
+  "biodata.alteration-category/1": {
+    "schema_name": "Category",
+    "type": "alteration::Category"
+  },
+  "biodata.alteration-change/1": {
+    "schema_name": "Change",
+    "type": "alteration::Change"
+  },
+  "biodata.alteration-comparison/1": {
+    "schema_name": "Comparison",
+    "type": "alteration::Comparison"
+  },
+  "biodata.alteration-copy-change/1": {
+    "schema_name": "CopyChange",
+    "type": "alteration::CopyChange"
+  },
+  "biodata.alteration-count-kind/1": {
+    "schema_name": "CountKind",
+    "type": "alteration::CountKind"
+  },
+  "biodata.alteration-cytogenetic/1": {
+    "schema_name": "Cytogenetic",
+    "type": "alteration::Cytogenetic"
+  },
+  "biodata.alteration-decimal/1": {
+    "schema_name": "Decimal",
+    "type": "alteration::Decimal"
+  },
+  "biodata.alteration-effect/1": {
+    "schema_name": "Effect",
+    "type": "alteration::Effect"
+  },
+  "biodata.alteration-expression-state/1": {
+    "schema_name": "ExpressionState",
+    "type": "alteration::ExpressionState"
+  },
+  "biodata.alteration-finding/1": {
+    "schema_name": "Finding",
+    "type": "alteration::Finding"
+  },
+  "biodata.alteration-gene-event/1": {
+    "schema_name": "GeneEvent",
+    "type": "alteration::GeneEvent"
+  },
+  "biodata.alteration-hla-suffix/1": {
+    "schema_name": "HlaSuffix",
+    "type": "alteration::HlaSuffix"
+  },
+  "biodata.alteration-karyotype-class/1": {
+    "schema_name": "KaryotypeClass",
+    "type": "alteration::KaryotypeClass"
+  },
+  "biodata.alteration-kind/1": {
+    "schema_name": "Kind",
+    "type": "alteration::Kind"
+  },
+  "biodata.alteration-level/1": {
+    "schema_name": "Level",
+    "type": "alteration::Level"
+  },
+  "biodata.alteration-mmr/1": {
+    "schema_name": "Mmr",
+    "type": "alteration::Mmr"
+  },
+  "biodata.alteration-msi/1": {
+    "schema_name": "Msi",
+    "type": "alteration::Msi"
+  },
+  "biodata.alteration-origin/1": {
+    "schema_name": "Origin",
+    "type": "alteration::Origin"
+  },
+  "biodata.alteration-ploidy/1": {
+    "schema_name": "Ploidy",
+    "type": "alteration::Ploidy"
+  },
+  "biodata.alteration-scope/1": {
+    "schema_name": "Scope",
+    "type": "alteration::Scope"
+  },
+  "biodata.alteration-score-bound/1": {
+    "schema_name": "ScoreBound",
+    "type": "alteration::ScoreBound"
+  },
+  "biodata.alteration-score/1": {
+    "schema_name": "Score",
+    "type": "alteration::Score"
+  },
+  "biodata.alteration-scoring-system/1": {
+    "schema_name": "ScoringSystem",
+    "type": "alteration::ScoringSystem"
+  },
+  "biodata.alteration-signature/1": {
+    "schema_name": "Signature",
+    "type": "alteration::Signature"
+  },
+  "biodata.alteration-somy/1": {
+    "schema_name": "Somy",
+    "type": "alteration::Somy"
+  },
+  "biodata.alteration-star-suffix/1": {
+    "schema_name": "StarSuffix",
+    "type": "alteration::StarSuffix"
+  },
+  "biodata.alteration-star/1": {
+    "schema_name": "Star",
+    "type": "alteration::Star"
   },
   "biodata.amino-acids/1": {
     "schema_name": "AminoAcids",
@@ -163,9 +279,17 @@
     "schema_name": "Chromosome",
     "type": "Chromosome"
   },
+  "biodata.cigar/1": {
+    "schema_name": "Cigar",
+    "type": "Cigar"
+  },
   "biodata.civic-evidence-level-code/1": {
     "schema_name": "CivicEvidenceLevelCode",
     "type": "CivicEvidenceLevelCode"
+  },
+  "biodata.classification-type/1": {
+    "schema_name": "ClassificationType",
+    "type": "ClassificationType"
   },
   "biodata.clin-pgx-accession/1": {
     "schema_name": "ClinPgxAccession",
@@ -215,6 +339,14 @@
     "schema_name": "Coding",
     "type": "Coding"
   },
+  "biodata.cohort-observation/1": {
+    "schema_name": "CohortObservation",
+    "type": "CohortObservation"
+  },
+  "biodata.cohort-unit/1": {
+    "schema_name": "CohortUnit",
+    "type": "CohortUnit"
+  },
   "biodata.companion-diagnostic-relation/1": {
     "schema_name": "CompanionDiagnosticRelation",
     "type": "CompanionDiagnosticRelation"
@@ -235,9 +367,25 @@
     "schema_name": "Concept",
     "type": "Concept"
   },
+  "biodata.condition-count/1": {
+    "schema_name": "ConditionCount",
+    "type": "ConditionCount"
+  },
   "biodata.contig/1": {
     "schema_name": "Contig",
     "type": "Contig"
+  },
+  "biodata.copy-change/1": {
+    "schema_name": "CopyChange",
+    "type": "CopyChange"
+  },
+  "biodata.copy-number-change/1": {
+    "schema_name": "CopyNumberChange",
+    "type": "CopyNumberChange"
+  },
+  "biodata.copy-number-count/1": {
+    "schema_name": "CopyNumberCount",
+    "type": "CopyNumberCount"
   },
   "biodata.cosmic-id/1": {
     "schema_name": "CosmicId",
@@ -374,6 +522,14 @@
   "biodata.drug-target-relation/7": {
     "schema_name": "DrugTargetRelation",
     "type": "DrugTargetRelation"
+  },
+  "biodata.edit-kind/1": {
+    "schema_name": "EditKind",
+    "type": "EditKind"
+  },
+  "biodata.ensembl-feature/1": {
+    "schema_name": "EnsemblFeature",
+    "type": "EnsemblFeature"
   },
   "biodata.ensembl-gene-id/2": {
     "schema_name": "EnsemblGeneId",
@@ -531,9 +687,93 @@
     "schema_name": "HgncStatus",
     "type": "HgncStatus"
   },
+  "biodata.hgvs-anchor/1": {
+    "schema_name": "Anchor",
+    "type": "hgvs::Anchor"
+  },
+  "biodata.hgvs-bound/1": {
+    "schema_name": "HgvsBound",
+    "type": "hgvs::Bound"
+  },
+  "biodata.hgvs-change/1": {
+    "schema_name": "Change",
+    "type": "hgvs::Change"
+  },
+  "biodata.hgvs-distance/1": {
+    "schema_name": "Distance",
+    "type": "hgvs::Distance"
+  },
+  "biodata.hgvs-extension/1": {
+    "schema_name": "Extension",
+    "type": "hgvs::Extension"
+  },
+  "biodata.hgvs-hgvs/1": {
+    "schema_name": "Hgvs",
+    "type": "hgvs::Hgvs"
+  },
+  "biodata.hgvs-inner/1": {
+    "schema_name": "Inner",
+    "type": "hgvs::Inner"
+  },
+  "biodata.hgvs-location/1": {
+    "schema_name": "Location",
+    "type": "hgvs::Location"
+  },
+  "biodata.hgvs-molecule/1": {
+    "schema_name": "Molecule",
+    "type": "hgvs::Molecule"
+  },
+  "biodata.hgvs-na-body/1": {
+    "schema_name": "NaBody",
+    "type": "hgvs::NaBody"
+  },
+  "biodata.hgvs-na-change/1": {
+    "schema_name": "NaChange",
+    "type": "hgvs::NaChange"
+  },
+  "biodata.hgvs-na-edit/1": {
+    "schema_name": "NaEdit",
+    "type": "hgvs::NaEdit"
+  },
+  "biodata.hgvs-nucleotide/1": {
+    "schema_name": "Nucleotide",
+    "type": "hgvs::Nucleotide"
+  },
+  "biodata.hgvs-nucleotides/1": {
+    "schema_name": "Nucleotides",
+    "type": "hgvs::Nucleotides"
+  },
+  "biodata.hgvs-position-anchor/1": {
+    "schema_name": "PositionAnchor",
+    "type": "hgvs::PositionAnchor"
+  },
+  "biodata.hgvs-position/1": {
+    "schema_name": "Position",
+    "type": "hgvs::Position"
+  },
+  "biodata.hgvs-protein-change/1": {
+    "schema_name": "ProteinChange",
+    "type": "hgvs::ProteinChange"
+  },
+  "biodata.hgvs-protein-range/1": {
+    "schema_name": "ProteinRange",
+    "type": "hgvs::ProteinRange"
+  },
+  "biodata.hgvs-protein-site/1": {
+    "schema_name": "HgvsProteinSite",
+    "type": "hgvs::ProteinSite"
+  },
+  "biodata.hgvs-reference/1": {
+    "schema_name": "Reference",
+    "type": "hgvs::Reference"
+  },
   "biodata.hgvs-text/4": {
     "schema_name": "HgvsText",
     "type": "HgvsText"
+  },
+  "biodata.hgvs-whole/1": {
+    "schema_name": "Whole",
+    "type": "hgvs::Whole"
   },
   "biodata.hp-id/1": {
     "schema_name": "HpId",
@@ -562,6 +802,94 @@
   "biodata.inter-pro-id/1": {
     "schema_name": "InterProId",
     "type": "InterProId"
+  },
+  "biodata.iscn-alternative/1": {
+    "schema_name": "Alternative",
+    "type": "iscn::Alternative"
+  },
+  "biodata.iscn-arm/1": {
+    "schema_name": "Arm",
+    "type": "iscn::Arm"
+  },
+  "biodata.iscn-band/1": {
+    "schema_name": "Band",
+    "type": "iscn::Band"
+  },
+  "biodata.iscn-breakpoint/1": {
+    "schema_name": "Breakpoint",
+    "type": "iscn::Breakpoint"
+  },
+  "biodata.iscn-cells/1": {
+    "schema_name": "Cells",
+    "type": "iscn::Cells"
+  },
+  "biodata.iscn-chromosome/1": {
+    "schema_name": "IscnChromosome",
+    "type": "iscn::Chromosome"
+  },
+  "biodata.iscn-clone-base/1": {
+    "schema_name": "CloneBase",
+    "type": "iscn::CloneBase"
+  },
+  "biodata.iscn-clone/1": {
+    "schema_name": "Clone",
+    "type": "iscn::Clone"
+  },
+  "biodata.iscn-count/1": {
+    "schema_name": "Count",
+    "type": "iscn::Count"
+  },
+  "biodata.iscn-derivative/1": {
+    "schema_name": "Derivative",
+    "type": "iscn::Derivative"
+  },
+  "biodata.iscn-event/1": {
+    "schema_name": "Event",
+    "type": "iscn::Event"
+  },
+  "biodata.iscn-item/1": {
+    "schema_name": "Item",
+    "type": "iscn::Item"
+  },
+  "biodata.iscn-karyotype/1": {
+    "schema_name": "Karyotype",
+    "type": "iscn::Karyotype"
+  },
+  "biodata.iscn-mixture/1": {
+    "schema_name": "Mixture",
+    "type": "iscn::Mixture"
+  },
+  "biodata.iscn-neo/1": {
+    "schema_name": "Neo",
+    "type": "iscn::Neo"
+  },
+  "biodata.iscn-part/1": {
+    "schema_name": "Part",
+    "type": "iscn::Part"
+  },
+  "biodata.iscn-rearrangement-kind/1": {
+    "schema_name": "RearrangementKind",
+    "type": "iscn::RearrangementKind"
+  },
+  "biodata.iscn-rearrangement/1": {
+    "schema_name": "Rearrangement",
+    "type": "iscn::Rearrangement"
+  },
+  "biodata.iscn-sex-chromosome/1": {
+    "schema_name": "SexChromosome",
+    "type": "iscn::SexChromosome"
+  },
+  "biodata.iscn-sign/1": {
+    "schema_name": "Sign",
+    "type": "iscn::Sign"
+  },
+  "biodata.iscn-site-kind/1": {
+    "schema_name": "SiteKind",
+    "type": "iscn::SiteKind"
+  },
+  "biodata.iscn-site/1": {
+    "schema_name": "Site",
+    "type": "iscn::Site"
   },
   "biodata.license/1": {
     "schema_name": "License",
@@ -622,6 +950,10 @@
   "biodata.nct-id/1": {
     "schema_name": "NctId",
     "type": "NctId"
+  },
+  "biodata.nmd-escape-reason/1": {
+    "schema_name": "NmdEscapeReason",
+    "type": "NmdEscapeReason"
   },
   "biodata.omim-id/1": {
     "schema_name": "OmimId",
@@ -971,6 +1303,10 @@
     "schema_name": "ReactomeId",
     "type": "ReactomeId"
   },
+  "biodata.ref-seq-prefix/1": {
+    "schema_name": "RefSeqPrefix",
+    "type": "RefSeqPrefix"
+  },
   "biodata.region-kind/1": {
     "schema_name": "RegionKind",
     "type": "RegionKind"
@@ -986,6 +1322,10 @@
   "biodata.representation/5": {
     "schema_name": "Representation",
     "type": "Representation"
+  },
+  "biodata.residue/1": {
+    "schema_name": "Residue",
+    "type": "Residue"
   },
   "biodata.review-status/1": {
     "schema_name": "ClinvarReviewStatusCode",
@@ -1119,6 +1459,10 @@
     "schema_name": "Text",
     "type": "Text"
   },
+  "biodata.transcript-consequence/1": {
+    "schema_name": "TranscriptConsequence",
+    "type": "TranscriptConsequence"
+  },
   "biodata.transcript-id/1": {
     "schema_name": "TranscriptId",
     "type": "TranscriptId"
@@ -1226,6 +1570,10 @@
   "biodata.trial-upload-time/1": {
     "schema_name": "TrialUploadTime",
     "type": "TrialUploadTime"
+  },
+  "biodata.uncertain-location/1": {
+    "schema_name": "UncertainLocation",
+    "type": "UncertainLocation"
   },
   "biodata.uncertain-span0/1": {
     "schema_name": "UncertainSpan0",

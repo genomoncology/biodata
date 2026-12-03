@@ -1,0 +1,69 @@
+{
+  "$id": "biodata.iscn-count/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "An exact, approximate or inclusive chromosome count.",
+  "oneOf": [
+    {
+      "additionalProperties": false,
+      "description": "An exact chromosome count.",
+      "properties": {
+        "exact": {
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "exact"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "An inclusive count range.",
+      "properties": {
+        "range": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "format": "uint8",
+              "maximum": 255,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "format": "uint8",
+              "maximum": 255,
+              "minimum": 0,
+              "type": "integer"
+            }
+          ],
+          "type": "array"
+        }
+      },
+      "required": [
+        "range"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "An approximate count, written with a leading tilde.",
+      "properties": {
+        "about": {
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "about"
+      ],
+      "type": "object"
+    }
+  ],
+  "title": "Count"
+}
