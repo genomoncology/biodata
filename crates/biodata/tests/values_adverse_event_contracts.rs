@@ -8,21 +8,21 @@ fn roundtrip<T: Serialize + DeserializeOwned>(value: Value) -> Result<Value, ser
 #[test]
 fn report_records_preserve_array_order_empty_strings_and_missing_reporter_qualification() {
     let drugs: Vec<_> = (0..19)
-        .map(|n| json!({"medicinalproduct":format!("synthetic-{n}"),"openfda":{"unii":["A","B"]}}))
+        .map(|n| json!({"product_name":format!("synthetic-{n}"),"identifiers":{"unii":["A","B"]}}))
         .collect();
     let reactions: Vec<_> = (0..22)
         .map(|n| json!({"term":{"label":format!("synthetic reaction {n}")},"outcome":"1"}))
         .collect();
     let report = json!(
-        {"safetyreportid":"26940567","safetyreportversion":"1","receivedate":"20240101","receiptdate":"20240201","seriousness":{"death":"1",
-        "hospitalization":"1"},"reporter":{"country":""},"patient":{"age":{"value":42.5,"unit":"801"}},"drugs":drugs,"reactions":reactions}
+        {"report_id":"26940567","report_version":"1","received":{"date":"2024-01-01"},"received_format":"102","latest_received":{"source_text":"20240201"},"seriousness":{"death":{"status":"recorded","code":"1"},
+        "hospitalization":{"status":"not_recorded","code":"2"},"other":{"status":"unrecognized","code":""}},"reporter":{"country":""},"patient":{"age":{"value":42.5,"unit":"801"}},"drugs":drugs,"reactions":reactions}
     );
     assert_eq!(roundtrip::<FaersReport>(report.clone()).unwrap(), report);
     for length in [0, 5] {
         let narrative: Vec<_> = (0..length)
-            .map(|n| json!({"text_type_code":"N","text":format!("Synthetic narrative {n}")}))
+            .map(|n| json!({"kind_code":"N","text":format!("Synthetic narrative {n}")}))
             .collect();
-        let mut device = json!({"mdr_report_key":"50952244","devices":[{"brand_name":""},{"brand_name":"synthetic"}],"narrative":narrative});
+        let mut device = json!({"report_id":"50952244","received":{"date":"2024-02-29"},"event_date":{"source_text":"20240000"},"devices":[{"brand_name":"","implanted":{"date":"2023"}},{"brand_name":"synthetic"}],"narrative":narrative});
         if length == 0 {
             device.as_object_mut().unwrap().remove("narrative");
         }
