@@ -45,7 +45,7 @@ pub use variant::{Expression, ExpressionError, ExpressionSyntax};
 
 mod trial;
 
-pub use trial::{NctId, StudyType, TrialPhase, TrialSex, TrialStatus};
+pub use trial::{NctId, StudyType, TrialLifecycleStatus, TrialPhase, TrialSex, TrialStatus};
 
 mod trial_detail;
 pub use trial_detail::{

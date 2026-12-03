@@ -1,5 +1,7 @@
 //! Source-preserving registry protocol records; no clinical interpretation.
-use crate::{Markdown, NctId, PartialDate, StudyType, TrialPhase, TrialSex, TrialStatus};
+use crate::{
+    Identifier, Markdown, PartialDate, StudyType, Text, TrialLifecycleStatus, TrialPhase, TrialSex,
+};
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};
 crate::serde_object::object_record! {
@@ -8,14 +10,23 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct TrialCard {
-        /// Exact registry identity.
-        pub nct_id: NctId,
+        /// Primary identifier in the publisher's registry.
+        pub id: Identifier<Text>,
+        /// Additional identifiers in source order, including registry cross-references.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "<[_]>::is_empty")
+        )]
+        pub secondary_ids: Box<[Identifier<Text>]>,
         /// Source brief title, absent when missing or rejected.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub title: Option<Box<str>>,
-        /// Source overall status, absent when missing or rejected.
+        /// Exact overall status spelling reported by the registry.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
-        pub status: Option<TrialStatus>,
+        pub status: Option<Box<str>>,
+        /// Shared status when the registry's value has a supported equivalent.
+        #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+        pub lifecycle_status: Option<TrialLifecycleStatus>,
         /// Source phases without inferred defaults.
         #[cfg_attr(
             feature = "serde",

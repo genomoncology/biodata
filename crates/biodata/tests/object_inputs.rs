@@ -528,7 +528,7 @@ plain_records! {
     Summary => biodata::Summary, json!({"text":"synthetic text","source":"refseq","dated":null}), ["text", "source", "dated"];
     Term => biodata::Term, json!({"label":"synthetic text","codings":[]}), ["label", "codings"];
     TrialArm => biodata::TrialArm, json!({"label":null,"kind":null,"description":null,"intervention_names":[]}), ["label", "kind", "description", "intervention_names"];
-    TrialCard => biodata::TrialCard, json!({"nct_id":"NCT00000001","title":null,"status":null,"phases":[],"study_type":null,"conditions":[],"interventions":[],"sponsor":null,"start":null,"primary_completion":null,"completion":null,"updated":null,"updated_kind":null,"brief_summary":null,"url":"synthetic text"}), ["nct_id", "title", "status", "phases", "study_type", "conditions", "interventions", "sponsor", "start", "primary_completion", "completion", "updated", "updated_kind", "brief_summary", "url"];
+    TrialCard => biodata::TrialCard, json!({"id":{"namespace":"nct","id":"NCT00000001"},"secondary_ids":[{"namespace":"nci","id":"NCI-2026-00001"}],"title":null,"status":"Active","lifecycle_status":"recruiting","phases":[],"study_type":null,"conditions":[],"interventions":[],"sponsor":null,"start":null,"primary_completion":null,"completion":null,"updated":null,"updated_kind":null,"brief_summary":null,"url":"synthetic text"}), ["id", "secondary_ids", "title", "status", "lifecycle_status", "phases", "study_type", "conditions", "interventions", "sponsor", "start", "primary_completion", "completion", "updated", "updated_kind", "brief_summary", "url"];
     TrialContact => biodata::TrialContact, json!({"name":null,"role":null,"phone":null,"phone_ext":null,"email":null}), ["name", "role", "phone", "phone_ext", "email"];
     TrialDate => biodata::TrialDate, json!({"date":"2026-01-01","kind":null}), ["date", "kind"];
     TrialDocument => biodata::TrialDocument, json!({"filename":"synthetic text","url":"synthetic text","kind":null,"label":null,"date":null,"uploaded":null,"size":null,"has_protocol":null,"has_sap":null,"has_icf":null,"license":"cc_by"}), ["filename", "url", "kind", "label", "date", "uploaded", "size", "has_protocol", "has_sap", "has_icf", "license"];
@@ -544,4 +544,25 @@ plain_records! {
     WhoIvdProduct => biodata::WhoIvdProduct, json!({"id":"0001-001-00","native_rows":[]}), ["id", "native_rows"];
     WhoIvdRow => biodata::WhoIvdRow, json!({"product_name":"synthetic text","product_code":"synthetic text","assay_format":"synthetic text","manufacturer":"synthetic text","marker":"synthetic text","regulatory_version":"synthetic text","prequalification_year":"synthetic text"}), ["product_name", "product_code", "assay_format", "manufacturer", "marker", "regulatory_version", "prequalification_year"];
     WithUnit => biodata::WithUnit<i64>, json!({"value":1,"unit":null}), ["value", "unit"];
+}
+
+#[test]
+fn trial_identity_keeps_registry_authority_and_native_status() {
+    use biodata::{Identifier, NctId, Text, TrialCard, TrialLifecycleStatus, TrialStatus};
+
+    let card: TrialCard = serde_json::from_value(json!({
+        "id": {"namespace": "nci", "id": "NCI-2026-00001"},
+        "secondary_ids": [{"namespace": "nct", "id": "NCT00000001"}],
+        "status": "Complete",
+        "lifecycle_status": "completed",
+        "url": "https://example.org/trial/NCI-2026-00001"
+    }))
+    .unwrap();
+    let nct: NctId = "NCT00000001".parse().unwrap();
+    let cross_reference = Identifier::<Text>::from(nct);
+    assert_eq!(card.id.to_string(), "nci:NCI-2026-00001");
+    assert_eq!(&*card.secondary_ids, &[cross_reference]);
+    assert_eq!(card.status.as_deref(), Some("Complete"));
+    assert_eq!(card.lifecycle_status, Some(TrialStatus::Completed.into()));
+    assert_eq!(card.lifecycle_status, Some(TrialLifecycleStatus::Completed));
 }

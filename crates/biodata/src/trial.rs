@@ -108,3 +108,58 @@ crate::wire_enum! {
         Male => "MALE",
     }
 }
+
+crate::wire_enum! {
+    /// Registry-independent lifecycle status.
+    TrialLifecycleStatus {
+        /// Underway and closed to recruitment.
+        ActiveNotRecruiting => "active_not_recruiting",
+        /// Completed as planned.
+        Completed => "completed",
+        /// Enrollment is by invitation.
+        EnrollingByInvitation => "enrolling_by_invitation",
+        /// Recruitment has yet to start.
+        NotYetRecruiting => "not_yet_recruiting",
+        /// Open to recruitment.
+        Recruiting => "recruiting",
+        /// Temporarily stopped.
+        Suspended => "suspended",
+        /// Stopped after it began.
+        Terminated => "terminated",
+        /// Withdrawn before it began.
+        Withdrawn => "withdrawn",
+        /// Expanded access is available.
+        Available => "available",
+        /// Expanded access has ended.
+        NoLongerAvailable => "no_longer_available",
+        /// Expanded access is temporarily unavailable.
+        TemporarilyNotAvailable => "temporarily_not_available",
+        /// The expanded access product was approved for marketing.
+        ApprovedForMarketing => "approved_for_marketing",
+        /// Expanded access is withheld.
+        Withheld => "withheld",
+        /// The registry records the status as unknown.
+        Unknown => "unknown",
+    }
+}
+
+impl From<TrialStatus> for TrialLifecycleStatus {
+    fn from(status: TrialStatus) -> Self {
+        match status {
+            TrialStatus::ActiveNotRecruiting => Self::ActiveNotRecruiting,
+            TrialStatus::Completed => Self::Completed,
+            TrialStatus::EnrollingByInvitation => Self::EnrollingByInvitation,
+            TrialStatus::NotYetRecruiting => Self::NotYetRecruiting,
+            TrialStatus::Recruiting => Self::Recruiting,
+            TrialStatus::Suspended => Self::Suspended,
+            TrialStatus::Terminated => Self::Terminated,
+            TrialStatus::Withdrawn => Self::Withdrawn,
+            TrialStatus::Available => Self::Available,
+            TrialStatus::NoLongerAvailable => Self::NoLongerAvailable,
+            TrialStatus::TemporarilyNotAvailable => Self::TemporarilyNotAvailable,
+            TrialStatus::ApprovedForMarketing => Self::ApprovedForMarketing,
+            TrialStatus::Withheld => Self::Withheld,
+            TrialStatus::Unknown => Self::Unknown,
+        }
+    }
+}
