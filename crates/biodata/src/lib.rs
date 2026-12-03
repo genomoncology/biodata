@@ -104,7 +104,8 @@ pub use drug::{
 mod adverse_event;
 pub use adverse_event::{
     FaersAgeUnit, FaersDrug, FaersIdentifiers, FaersPatient, FaersReaction, FaersReport,
-    FaersReporter, FaersSeriousness, MaudeDevice, MaudeNarrative, MaudeReport, ReportId,
+    FaersReporter, FaersSeriousness, FaersSeriousnessFlag, FaersSeriousnessStatus, MaudeDevice,
+    MaudeNarrative, MaudeReport, ReportDate, ReportId,
 };
 
 mod pgx;
