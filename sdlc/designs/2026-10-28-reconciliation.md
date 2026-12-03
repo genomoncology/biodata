@@ -771,6 +771,18 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `TextLiteral` in `src/text_literal.rs` | A checked static input token; its const constructor returns the same errors as Text's runtime constructor. Conversion to Text trims and allocates without a runtime refusal. |
 | `text` in `src/text_literal.rs` | `text!(literal)` forces validation during const evaluation; invalid literals cannot compile. |
 | `ProteinRangeError` in `src/hgvs/protein.rs` | Ticket 0024: `ProteinRange::new(first, last)` refuses a last position that does not lie after the first, with code `hgvs.protein_range.order`. One site is written through `ProteinRange::from(site)`. The HGVS parser checks range order through this constructor and still reports a disordered range as `hgvs.protein_edit.invalid`, so this code never reaches a parse result. The error type has no schema and is never serialized. |
+| `Article` in `src/article.rs` | Publication content with at least one checked identifier. |
+| `ArticleCitation` in `src/article.rs` | Bibliographic metadata. |
+| `ArticleIdentity` in `src/article/identity.rs` | Checked identifiers for a publication. |
+| `PublicationType` in `src/article.rs` | Publication category. |
+| `AbstractPart` in `src/article/publication.rs` | Source-labelled abstract paragraph. |
+| `MeshHeading` in `src/article/publication.rs` | MeSH descriptor with its major-topic flag and qualifiers. |
+| `MeshQualifier` in `src/article/publication.rs` | MeSH qualifier with its own major-topic flag. |
+| `PublicationRelation` in `src/article/publication.rs` | Publisher-stated relationship between publications. |
+| `PublicationRelationDirection` in `src/article/publication.rs` | Direction of a publication relationship. |
+| `PublicationRelationKind` in `src/article/publication.rs` | Category of a publication relationship. |
+| `Disease` in `src/disease/record.rs` | Publisher disease record and its attribution. |
+| `DiseaseConcept` in `src/disease/record.rs` | Optional source identifier and label for a disease. |
 
 ## Approved author namespace removal
 

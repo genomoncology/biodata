@@ -1,7 +1,7 @@
 use crate::{Doi, Error, EuropePmcId, Pmcid, Pmid};
 
 macro_rules! identity {
-    ($( $(#[$attr:meta])* $field:ident: $ty:ty, )*) => {
+    ($( $(#[$doc:meta])* $field:ident: $ty:ident => $schema:literal, )*) => {
         /// The checked identifiers of a publication, at least one of which is present.
         #[derive(Clone, Debug, PartialEq, Eq)]
         #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
@@ -11,13 +11,21 @@ macro_rules! identity {
             $({"required": [stringify!($field)]}),*
         ])))]
         pub struct ArticleIdentity {
-            $( $(#[$attr])* $field: $ty, )*
+            $(
+                $(#[$doc])*
+                #[cfg_attr(feature = "serde", serde(default, deserialize_with = "super::publication::present", skip_serializing_if = "Option::is_none"))]
+                #[cfg_attr(feature = "schema", schemars(with = $schema))]
+                $field: Option<$ty>,
+            )*
         }
 
         #[cfg(feature = "serde")]
         #[derive(serde::Deserialize)]
         struct IdentityFields {
-            $( $(#[$attr])* $field: $ty, )*
+            $(
+                #[serde(default, deserialize_with = "super::publication::present")]
+                $field: Option<$ty>,
+            )*
         }
 
         #[cfg(feature = "serde")]
@@ -30,7 +38,7 @@ macro_rules! identity {
 
         impl ArticleIdentity {
             /// Build an identity from the identifiers supplied by the source.
-            pub fn new($( $field: $ty ),*) -> Result<Self, Error> {
+            pub fn new($( $field: Option<$ty> ),*) -> Result<Self, Error> {
                 if $( $field.is_none() )&&* {
                     return Err(Error::ArticleIdentityRequired);
                 }
@@ -41,22 +49,14 @@ macro_rules! identity {
 }
 
 identity! {
-        /// Checked EuropePmcId when supplied.
-        #[cfg_attr(feature = "serde", serde(default, deserialize_with = "super::publication::present", skip_serializing_if = "Option::is_none"))]
-        #[cfg_attr(feature = "schema", schemars(with = "EuropePmcId"))]
-        europepmc_id: Option<EuropePmcId>,
-        /// Checked Pmid when supplied.
-        #[cfg_attr(feature = "serde", serde(default, deserialize_with = "super::publication::present", skip_serializing_if = "Option::is_none"))]
-        #[cfg_attr(feature = "schema", schemars(with = "Pmid"))]
-        pmid: Option<Pmid>,
-        /// Checked Doi when supplied.
-        #[cfg_attr(feature = "serde", serde(default, deserialize_with = "super::publication::present", skip_serializing_if = "Option::is_none"))]
-        #[cfg_attr(feature = "schema", schemars(with = "Doi"))]
-        doi: Option<Doi>,
-        /// Checked Pmcid when supplied.
-        #[cfg_attr(feature = "serde", serde(default, deserialize_with = "super::publication::present", skip_serializing_if = "Option::is_none"))]
-        #[cfg_attr(feature = "schema", schemars(with = "Pmcid"))]
-        pmcid: Option<Pmcid>,
+    /// Checked Europe PMC identifier when supplied.
+    europepmc_id: EuropePmcId => "EuropePmcId",
+    /// Checked PubMed identifier when supplied.
+    pmid: Pmid => "Pmid",
+    /// Checked DOI when supplied.
+    doi: Doi => "Doi",
+    /// Checked PMC identifier when supplied.
+    pmcid: Pmcid => "Pmcid",
 }
 
 impl ArticleIdentity {
