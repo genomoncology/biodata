@@ -9,7 +9,7 @@ Started 2026-12-03T12:39:18-05:00.
    End 2026-12-03T12:52:08-05:00 | passed j53772, j53773, j53787, j53790 | 409 roots | j53771 requeued with fewer cores, j53779 and j53784 exposed missing dependent schemas, j53785 exposed string-union formatting | about 2m 27s total queue time
 
 3. TypeScript | start 2026-12-03T12:52:08-05:00
-   End 2026-12-03T12:54:00-05:00 | drift check passed j53793 | 409 declarations | compiler absent in j53794, cancelled supplemental compiler job j53799 after 1m 54s waiting
+   End 2026-12-03T12:54:00-05:00 | drift check passed j53793 | 409 declarations | compiler absent in j53794, cancelled supplemental compiler job j53799 after 1m 54s waiting. Compiler check passed later in j53865 on the refreshed declarations.
 
 4. Trial identity | start 2026-12-03T12:54:00-05:00
    Blocked 2026-12-03T12:56:48-05:00 | code pushed at db4db5a and j53802 waiting for a build slot. Resume with schema export, TypeScript refresh, and trial tests.
@@ -21,7 +21,7 @@ Started 2026-12-03T12:39:18-05:00.
 
 6. FAERS field names | start 2026-12-03T13:02:08-05:00
    Blocked 2026-12-03T13:05:59-05:00 | shared field names and adapter pushed. BioData schema export j53825 is running and combined adapter check j53830 is queued.
-   Schema and declaration refresh passed j53825 and is pushed. j53836 surfaced a literal-macro lint in the trial identity code, now fixed. Full BioData gate j53841 passed at 2026-12-03T13:16:26-05:00. Combined adapter check j53848 is still running.
+   Schema and declaration refresh passed j53825 and is pushed. j53836 surfaced a literal-macro lint in the trial identity code, now fixed. Full BioData gate j53841 passed at 2026-12-03T13:16:26-05:00. The adapter and report contract tests passed in j53848 before its dropped-field test hit a bad fixture path, fixed in the next revision. The latest focused check is j53871.
 
 7. Dropped source fields | start 2026-12-03T13:05:59-05:00
-   Tests against all three recordings are pushed. Combined adapter job j53848 will report the observed fields before the inventories are filled in.
+   Tests against all three recordings are pushed. The inventory test reported the expected mismatch in j53860. Pushed 65 ClinicalTrials.gov paths, 86 NCI paths, and 18 FAERS paths. Focused check j53871 and full handoff j53866 are queued on the same commit.
