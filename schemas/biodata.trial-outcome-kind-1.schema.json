@@ -1,0 +1,12 @@
+{
+  "$id": "biodata.trial-outcome-kind/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Registry outcome collection.",
+  "enum": [
+    "primary",
+    "secondary",
+    "other"
+  ],
+  "title": "TrialOutcomeKind",
+  "type": "string"
+}

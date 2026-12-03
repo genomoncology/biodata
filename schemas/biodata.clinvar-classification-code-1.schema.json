@@ -1,0 +1,11 @@
+{
+  "$id": "biodata.clinvar-classification-code/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "enum": [
+    "germline",
+    "somatic_clinical_impact",
+    "oncogenicity"
+  ],
+  "title": "ClinvarClassificationCode",
+  "type": "string"
+}

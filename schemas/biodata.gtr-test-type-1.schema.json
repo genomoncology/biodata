@@ -1,0 +1,12 @@
+{
+  "$id": "biodata.gtr-test-type/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Native GTR relation test category, not an offering or authorization judgment.",
+  "enum": [
+    "Clinical",
+    "Research",
+    "Clinical microbial"
+  ],
+  "title": "GtrTestType",
+  "type": "string"
+}

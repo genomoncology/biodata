@@ -1,0 +1,19 @@
+{
+  "$id": "biodata.phenotype-synonym-class/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Publisher synonym relationship class.",
+  "enum": [
+    "exact",
+    "broad",
+    "narrow",
+    "related"
+  ],
+  "title": "PhenotypeSynonymClass",
+  "type": "string",
+  "x-enum-descriptions": [
+    " Native exact synonym.",
+    " Native broad synonym.",
+    " Native narrow synonym.",
+    " Native related synonym."
+  ]
+}

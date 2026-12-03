@@ -1,0 +1,66 @@
+{
+  "$defs": {
+    "GeneSymbol": {
+      "description": "Source spelling of a gene symbol, with ASCII case-insensitive identity.",
+      "pattern": "^[A-Za-z][A-Za-z0-9._/@-]{0,254}$",
+      "type": "string"
+    },
+    "PgxGuidelineGene": {
+      "description": "Source-native PgxGuidelineGene fields; no clinical interpretation.",
+      "properties": {
+        "symbol": {
+          "$ref": "#/$defs/GeneSymbol",
+          "description": "Native `symbol`; literal source value."
+        },
+        "url": {
+          "description": "Native `url`; literal source value.",
+          "format": "uri",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "symbol"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "biodata.pgx-guideline-reference/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Source-native PgxGuidelineReference fields; no clinical interpretation.",
+  "properties": {
+    "drugs": {
+      "description": "Native `drugs`; literal source value.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "genes": {
+      "description": "Native `genes`; literal source value.",
+      "items": {
+        "$ref": "#/$defs/PgxGuidelineGene"
+      },
+      "type": "array"
+    },
+    "guideline_name": {
+      "description": "Native `guideline_name`; literal source value.",
+      "type": "string"
+    },
+    "guideline_url": {
+      "description": "Native `guideline_url`; literal source value.",
+      "format": "uri",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "guideline_name"
+  ],
+  "title": "PgxGuidelineReference",
+  "type": "object"
+}

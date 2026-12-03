@@ -1,0 +1,16 @@
+{
+  "$id": "biodata.trial-arm-kind/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Native registry arm group type from the publisher enum metadata.",
+  "enum": [
+    "EXPERIMENTAL",
+    "ACTIVE_COMPARATOR",
+    "PLACEBO_COMPARATOR",
+    "SHAM_COMPARATOR",
+    "NO_INTERVENTION",
+    "OTHER"
+  ],
+  "title": "TrialArmKind",
+  "type": "string",
+  "x-enum-open": true
+}

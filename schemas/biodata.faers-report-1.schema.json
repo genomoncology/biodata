@@ -1,0 +1,594 @@
+{
+  "$defs": {
+    "Concept": {
+      "description": "One source concept with its optional ontology identifier.",
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Curie"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source-stated concept identifier."
+        },
+        "label": {
+          "$ref": "#/$defs/Text",
+          "description": "Original concept label."
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "type": "object"
+    },
+    "Curie": {
+      "description": "Checked prefix:local ontology identifier.",
+      "pattern": "^[A-Za-z0-9_.-]+:[^:/\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\x00-\\x1f\\x7f-\\x9f][^:\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\x00-\\x1f\\x7f-\\x9f]*$",
+      "type": "string"
+    },
+    "FaersAgeUnit": {
+      "description": "Exact openFDA patientonsetageunit codes.",
+      "enum": [
+        "800",
+        "801",
+        "802",
+        "803",
+        "804",
+        "805"
+      ],
+      "type": "string"
+    },
+    "FaersDrug": {
+      "description": "One independent native drug row; no join to a reaction row.",
+      "properties": {
+        "actiondrug": {
+          "description": "Native actiondrug string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "drugadditional": {
+          "description": "Native drugadditional string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "drugadministrationroute": {
+          "description": "Native drugadministrationroute string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "drugauthorizationnumb": {
+          "description": "Native drugauthorizationnumb string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "drugbatchnumb": {
+          "description": "Native drugbatchnumb string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "drugcharacterization": {
+          "description": "Native drugcharacterization string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "drugcumulativedosagenumb": {
+          "description": "Native drugcumulativedosagenumb string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "drugcumulativedosageunit": {
+          "description": "Native drugcumulativedosageunit string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "drugdosageform": {
+          "description": "Native drugdosageform string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "drugdosagetext": {
+          "description": "Native drugdosagetext string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "drugenddate": {
+          "description": "Native drugenddate string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "drugenddateformat": {
+          "description": "Native drugenddateformat string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "drugindication": {
+          "description": "Native drugindication string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "drugintervaldosagedefinition": {
+          "description": "Native drugintervaldosagedefinition string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "drugintervaldosageunitnumb": {
+          "description": "Native drugintervaldosageunitnumb string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "drugrecurreadministration": {
+          "description": "Native drugrecurreadministration string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "drugseparatedosagenumb": {
+          "description": "Native drugseparatedosagenumb string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "drugstartdate": {
+          "description": "Native drugstartdate string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "drugstartdateformat": {
+          "description": "Native drugstartdateformat string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "drugstructuredosagenumb": {
+          "description": "Native drugstructuredosagenumb string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "drugstructuredosageunit": {
+          "description": "Native drugstructuredosageunit string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "drugtreatmentduration": {
+          "description": "Native drugtreatmentduration string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "drugtreatmentdurationunit": {
+          "description": "Native drugtreatmentdurationunit string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "medicinalproduct": {
+          "description": "Native medicinalproduct string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "openfda": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FaersIdentifiers"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Reviewed harmonized collections owned by this drug row."
+        }
+      },
+      "type": "object"
+    },
+    "FaersIdentifiers": {
+      "description": "Only the seven reviewed harmonized identifier collections; no administered-product inference.",
+      "properties": {
+        "application_number": {
+          "description": "Ordered native application_number strings; missing differs from empty.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "package_ndc": {
+          "description": "Ordered native package_ndc strings; missing differs from empty.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "product_ndc": {
+          "description": "Ordered native product_ndc strings; missing differs from empty.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "rxcui": {
+          "description": "Ordered native rxcui strings; missing differs from empty.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "spl_id": {
+          "description": "Ordered native spl_id strings; missing differs from empty.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "spl_set_id": {
+          "description": "Ordered native spl_set_id strings; missing differs from empty.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "unii": {
+          "description": "Ordered native unii strings; missing differs from empty.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "FaersPatient": {
+      "description": "Native patient age and independently supplied sex and weight fields.",
+      "properties": {
+        "age": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WithUnit_FiniteNumber_FaersAgeUnit"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Native numeric age with the exact publisher unit code, when stated."
+        },
+        "sex": {
+          "description": "Native sex string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "weight": {
+          "description": "Native weight string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "FaersReaction": {
+      "description": "Native reaction term with separate vocabulary version and outcome.",
+      "properties": {
+        "outcome": {
+          "description": "Native outcome string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "term": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Concept"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Native label without an invented CURIE."
+        },
+        "vocabulary_version": {
+          "description": "Native vocabulary_version string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "FaersReporter": {
+      "description": "Source reporter fields; qualification may be absent.",
+      "properties": {
+        "country": {
+          "description": "Native country string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "qualification": {
+          "description": "Native qualification string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "FaersSeriousness": {
+      "description": "Independent overlapping report-level flags; no CTCAE or reaction-outcome conversion.",
+      "properties": {
+        "congenitalanomali": {
+          "description": "Native congenitalanomali string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "death": {
+          "description": "Native death string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "disabling": {
+          "description": "Native disabling string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "hospitalization": {
+          "description": "Native hospitalization string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lifethreatening": {
+          "description": "Native lifethreatening string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "other": {
+          "description": "Native other string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "FiniteNumber": {
+      "description": "A finite decimal that JSON can represent without losing its value to null.",
+      "format": "double",
+      "type": "number"
+    },
+    "ReportId": {
+      "description": "Opaque published digits with source carried separately, never a prefixed wrapper.",
+      "pattern": "^[0-9]+$",
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "WithUnit_FiniteNumber_FaersAgeUnit": {
+      "description": "A source number with its explicitly stated unit; missing units stay absent.",
+      "properties": {
+        "unit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FaersAgeUnit"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Publisher unit or code, without conversion or inference."
+        },
+        "value": {
+          "$ref": "#/$defs/FiniteNumber",
+          "description": "Unchanged numeric source value."
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "biodata.faers-report/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Neutral kept FAERS facts with independent ordered drug and reaction arrays.",
+  "properties": {
+    "drugs": {
+      "description": "Complete ordered source drug array.",
+      "items": {
+        "$ref": "#/$defs/FaersDrug"
+      },
+      "type": "array"
+    },
+    "patient": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FaersPatient"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Native patient fields."
+    },
+    "reactions": {
+      "description": "Complete ordered source reaction array.",
+      "items": {
+        "$ref": "#/$defs/FaersReaction"
+      },
+      "type": "array"
+    },
+    "receiptdate": {
+      "description": "Native receiptdate string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "receiptdateformat": {
+      "description": "Native receiptdateformat string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "receivedate": {
+      "description": "Native receivedate string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "receivedateformat": {
+      "description": "Native receivedateformat string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reporter": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FaersReporter"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Native primary-source reporter fields."
+    },
+    "safetyreportid": {
+      "$ref": "#/$defs/ReportId",
+      "description": "Opaque published report identifier."
+    },
+    "safetyreportversion": {
+      "description": "Native safetyreportversion string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "serious": {
+      "description": "Native serious string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "seriousness": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FaersSeriousness"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Independent report-level native flags."
+    },
+    "transmissiondate": {
+      "description": "Native transmissiondate string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "transmissiondateformat": {
+      "description": "Native transmissiondateformat string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "safetyreportid"
+  ],
+  "title": "FaersReport",
+  "type": "object"
+}

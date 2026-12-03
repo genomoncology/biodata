@@ -1,0 +1,49 @@
+{
+  "$defs": {
+    "GtrMethodList": {
+      "description": "Independent native GTR method lists.",
+      "enum": [
+        "method_categories",
+        "methods",
+        "platforms"
+      ],
+      "type": "string"
+    },
+    "GtrTestId": {
+      "description": "Complete native GTR accession and positive version.",
+      "pattern": "^GTR[0-9]{9}\\.[1-9][0-9]*$",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.gtr-method/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One entry from one independent native method list.",
+  "properties": {
+    "index": {
+      "description": "Zero-based native list position.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "list": {
+      "$ref": "#/$defs/GtrMethodList",
+      "description": "Independent source list; lists are never positionally paired."
+    },
+    "test_id": {
+      "$ref": "#/$defs/GtrTestId",
+      "description": "Complete owning test accession/version."
+    },
+    "value": {
+      "description": "Complete unmodified source entry.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "test_id",
+    "list",
+    "index",
+    "value"
+  ],
+  "title": "GtrMethod",
+  "type": "object"
+}

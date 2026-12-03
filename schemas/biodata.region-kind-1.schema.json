@@ -1,0 +1,15 @@
+{
+  "$id": "biodata.region-kind/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "An exon or intron in a source transcript annotation.",
+  "enum": [
+    "exon",
+    "intron"
+  ],
+  "title": "RegionKind",
+  "type": "string",
+  "x-enum-descriptions": [
+    "Exon in transcript order.",
+    "Intron in transcript order."
+  ]
+}

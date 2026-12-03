@@ -1,0 +1,560 @@
+{
+  "$defs": {
+    "ClinPgxAccession": {
+      "description": "A ClinPGx object accession, distinct from the protein allele namespace PaId.",
+      "pattern": "^PA[1-9][0-9]*$",
+      "type": "string"
+    },
+    "FiniteNumber": {
+      "description": "A finite decimal that JSON can represent without losing its value to null.",
+      "format": "double",
+      "type": "number"
+    },
+    "IdentifierNamespace": {
+      "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "Identifier_int64": {
+      "description": "An authority and its unchanged native identifier; unknown means the authority was not stated.",
+      "properties": {
+        "id": {
+          "description": "Native identifier value, with its original scalar type and precision.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "namespace": {
+          "$ref": "#/$defs/IdentifierNamespace",
+          "description": "Native authority spelling; the literal unknown carries an unstated authority."
+        }
+      },
+      "required": [
+        "namespace",
+        "id"
+      ],
+      "type": "object",
+      "x-identifier": true
+    },
+    "PgxAllelePhenotype": {
+      "description": "Source-native PgxAllelePhenotype fields; no clinical interpretation.",
+      "properties": {
+        "allele": {
+          "description": "Native `allele`; literal source value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "$ref": "#/$defs/Identifier_int64",
+          "description": "Native `id`; literal source value."
+        },
+        "limitedEvidence": {
+          "description": "Native `limitedEvidence`; literal source value.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "phenotype": {
+          "description": "Native `phenotype`; literal source value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "PgxAnnotationHistory": {
+      "description": "Source-native PgxAnnotationHistory fields; no clinical interpretation.",
+      "properties": {
+        "date": {
+          "description": "Native `date`; literal source value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "description": "Native `description` when supplied.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "$ref": "#/$defs/Identifier_int64",
+          "description": "Native `id`; literal source value."
+        },
+        "type": {
+          "description": "Native `type`; literal source value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "version": {
+          "description": "Native `version`; literal source value.",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "PgxCrossReference": {
+      "description": "Source-native PgxCrossReference fields; no clinical interpretation.",
+      "properties": {
+        "_url": {
+          "description": "Native `_url`; literal source value.",
+          "format": "uri",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "$ref": "#/$defs/Identifier_int64",
+          "description": "Native `id`; literal source value."
+        },
+        "name": {
+          "description": "Native `name` when supplied.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "resource": {
+          "description": "Native `resource`; literal source value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "resourceId": {
+          "description": "Native `resourceId`; literal source value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "PgxDiplotypeReference": {
+      "description": "Native location diplotype reference; its numeric ID is not a ClinPGx accession.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Identifier_int64",
+          "description": "Native `id`; no expression, phase or phenotype is inferred."
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "PgxEvidenceTerm": {
+      "description": "Source-native PgxEvidenceTerm fields; no clinical interpretation.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Identifier_int64",
+          "description": "Native `id`; literal source value."
+        },
+        "resource": {
+          "description": "Native `resource`; literal source value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "synonyms": {
+          "description": "Native `synonyms` when supplied.",
+          "items": {
+            "$ref": "#/$defs/PgxUnobserved"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "term": {
+          "description": "Native `term`; literal source value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "termId": {
+          "description": "Native `termId`; literal source value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "valid": {
+          "description": "Native `valid` when supplied.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "PgxLocation": {
+      "description": "Source-native PgxLocation fields; no clinical interpretation.",
+      "properties": {
+        "buildVersion": {
+          "description": "Native `buildVersion` when supplied.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "chromosomeId": {
+          "description": "Native `chromosomeId` when supplied.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "chromosomeName": {
+          "description": "Native `chromosomeName` when supplied.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "copyNumber": {
+          "description": "Native `copyNumber`; literal source value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "diplotypes": {
+          "description": "Native `diplotypes`; literal source value.",
+          "items": {
+            "$ref": "#/$defs/PgxDiplotypeReference"
+          },
+          "type": "array"
+        },
+        "displayName": {
+          "description": "Native `displayName`; literal source value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "genes": {
+          "description": "Native `genes`; literal source value.",
+          "items": {
+            "$ref": "#/$defs/PgxObjectReference"
+          },
+          "type": "array"
+        },
+        "gpPosition": {
+          "description": "Native `gpPosition`; literal source value.",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "haplotypes": {
+          "description": "Native `haplotypes`; literal source value.",
+          "items": {
+            "$ref": "#/$defs/PgxObjectReference"
+          },
+          "type": "array"
+        },
+        "id": {
+          "$ref": "#/$defs/Identifier_int64",
+          "description": "Native `id`; literal source value."
+        },
+        "linkedObjects": {
+          "description": "Native `linkedObjects`; literal source value.",
+          "items": {
+            "$ref": "#/$defs/PgxObjectReference"
+          },
+          "type": "array"
+        },
+        "refSeqCrossReference": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PgxCrossReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Native `refSeqCrossReference` when supplied."
+        },
+        "refSeqPosition": {
+          "description": "Native `refSeqPosition`; literal source value.",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "rsid": {
+          "description": "Native `rsid` when supplied.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tagGene": {
+          "description": "Native `tagGene`; literal source value.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "type": {
+          "description": "Native `type`; literal source value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "variant": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PgxObjectReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Native `variant` when supplied."
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "PgxObjectReference": {
+      "description": "Source-native PgxObjectReference fields; no clinical interpretation.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/ClinPgxAccession",
+          "description": "Native `id`; literal source value."
+        },
+        "name": {
+          "description": "Native `name` when supplied.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "objCls": {
+          "description": "Native `objCls` when supplied.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "symbol": {
+          "description": "Native `symbol` when supplied.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "PgxUnobserved": {
+      "description": "No element shape was captured for these empty arrays. Populated values require new source proof.",
+      "not": {}
+    }
+  },
+  "$id": "biodata.pgx-annotation-detail/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Source-native PgxAnnotationDetail fields; no clinical interpretation.",
+  "properties": {
+    "accessionId": {
+      "$ref": "#/$defs/ClinPgxAccession",
+      "description": "Native `accessionId`; literal source value."
+    },
+    "allelePhenotypes": {
+      "description": "Native `allelePhenotypes`; literal source value.",
+      "items": {
+        "$ref": "#/$defs/PgxAllelePhenotype"
+      },
+      "type": "array"
+    },
+    "conflictingVariantAnnotationIds": {
+      "description": "Native `conflictingVariantAnnotationIds`; literal source value.",
+      "items": {
+        "$ref": "#/$defs/Identifier_int64"
+      },
+      "type": "array"
+    },
+    "history": {
+      "description": "Native `history`; literal source value.",
+      "items": {
+        "$ref": "#/$defs/PgxAnnotationHistory"
+      },
+      "type": "array"
+    },
+    "id": {
+      "$ref": "#/$defs/Identifier_int64",
+      "description": "Native `id`; literal source value."
+    },
+    "levelOfEvidence": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PgxEvidenceTerm"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Native `levelOfEvidence`; literal source value."
+    },
+    "location": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PgxLocation"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Native `location`; literal source value."
+    },
+    "name": {
+      "description": "Native `name`; literal source value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "objCls": {
+      "description": "Native `objCls`; literal source value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "overrideLevel": {
+      "description": "Native `overrideLevel`; literal source value.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "overrideLevelDescription": {
+      "description": "Native `overrideLevelDescription` when supplied.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pediatric": {
+      "description": "Native `pediatric`; literal source value.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "relatedAlleles": {
+      "description": "Native `relatedAlleles`; literal source value.",
+      "items": {
+        "$ref": "#/$defs/PgxObjectReference"
+      },
+      "type": "array"
+    },
+    "relatedChemicals": {
+      "description": "Native `relatedChemicals`; literal source value.",
+      "items": {
+        "$ref": "#/$defs/PgxObjectReference"
+      },
+      "type": "array"
+    },
+    "relatedChemicalsLogic": {
+      "description": "Native `relatedChemicalsLogic`; literal source value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "relatedDiseases": {
+      "description": "Native `relatedDiseases`; literal source value.",
+      "items": {
+        "$ref": "#/$defs/PgxObjectReference"
+      },
+      "type": "array"
+    },
+    "relatedGuidelines": {
+      "description": "Native `relatedGuidelines`; literal source value.",
+      "items": {
+        "$ref": "#/$defs/PgxObjectReference"
+      },
+      "type": "array"
+    },
+    "relatedLabels": {
+      "description": "Native `relatedLabels`; literal source value.",
+      "items": {
+        "$ref": "#/$defs/PgxObjectReference"
+      },
+      "type": "array"
+    },
+    "score": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FiniteNumber"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Native `score`; literal source value."
+    },
+    "scoreDetails": {
+      "description": "Native `scoreDetails`; literal source value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "types": {
+      "description": "Native `types`; literal source value.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "accessionId"
+  ],
+  "title": "PgxAnnotationDetail",
+  "type": "object"
+}

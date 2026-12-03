@@ -1,0 +1,8 @@
+{
+  "$id": "biodata.cellosaurus-accession/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A checked Cellosaurus accession; primary identity is verified by the adapter.",
+  "pattern": "^CVCL_[A-Z0-9]{4}$",
+  "title": "CellosaurusAccession",
+  "type": "string"
+}

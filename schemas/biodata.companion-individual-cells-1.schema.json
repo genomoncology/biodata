@@ -1,0 +1,84 @@
+{
+  "$defs": {
+    "DiagnosticCell": {
+      "description": "Whole physical source-table cell and its own links.",
+      "properties": {
+        "links": {
+          "description": "Only links physically owned by this cell, in native order.",
+          "items": {
+            "$ref": "#/$defs/DiagnosticCellLink"
+          },
+          "type": "array"
+        },
+        "text": {
+          "description": "Original complete text, including empty strings and line breaks.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "type": "object"
+    },
+    "DiagnosticCellLink": {
+      "description": "Source link without a name-based identity inference.",
+      "properties": {
+        "href": {
+          "description": "Original source URL.",
+          "format": "uri-reference",
+          "type": "string"
+        },
+        "label": {
+          "description": "Native label when the capture supplies one.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "href"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "biodata.companion-individual-cells/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Known native individual-table cells keyed by their exact source headers.",
+  "properties": {
+    "Biomarker(s)": {
+      "$ref": "#/$defs/DiagnosticCell",
+      "description": "Complete original biomarker cell."
+    },
+    "Biomarker(s) (Details)": {
+      "$ref": "#/$defs/DiagnosticCell",
+      "description": "Complete original details cell."
+    },
+    "Diagnostic Name (Manufacturer)": {
+      "$ref": "#/$defs/DiagnosticCell",
+      "description": "Complete original diagnostic cell."
+    },
+    "Drug Trade Name (Generic) NDA / BLA": {
+      "$ref": "#/$defs/DiagnosticCell",
+      "description": "Complete original drug cell."
+    },
+    "Indication - Sample Type": {
+      "$ref": "#/$defs/DiagnosticCell",
+      "description": "Complete original indication cell."
+    },
+    "PMA / 510(k) /\n513(f)(2) / HDE (Approval / Clearance / Grant Date)": {
+      "$ref": "#/$defs/DiagnosticCell",
+      "description": "Complete original device cell."
+    }
+  },
+  "required": [
+    "Diagnostic Name (Manufacturer)",
+    "Indication - Sample Type",
+    "Drug Trade Name (Generic) NDA / BLA",
+    "Biomarker(s)",
+    "Biomarker(s) (Details)",
+    "PMA / 510(k) /\n513(f)(2) / HDE (Approval / Clearance / Grant Date)"
+  ],
+  "title": "CompanionIndividualCells",
+  "type": "object"
+}

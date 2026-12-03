@@ -1,0 +1,14 @@
+{
+  "$id": "biodata.civic-evidence-level-code/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Source-defined CIViC evidence levels.",
+  "enum": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e"
+  ],
+  "title": "CivicEvidenceLevelCode",
+  "type": "string"
+}

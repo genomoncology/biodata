@@ -1,0 +1,177 @@
+{
+  "$id": "biodata.maude-device/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Native device facts; administrative addresses are outside the reviewed projection.",
+  "properties": {
+    "brand_name": {
+      "description": "Native brand_name string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "catalog_number": {
+      "description": "Native catalog_number string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "combination_product_flag": {
+      "description": "Native combination_product_flag string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "date_received": {
+      "description": "Native date_received string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "date_removed_flag": {
+      "description": "Native date_removed_flag string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "date_removed_year": {
+      "description": "Native date_removed_year string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "device_age_text": {
+      "description": "Native device_age_text string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "device_availability": {
+      "description": "Native device_availability string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "device_evaluated_by_manufacturer": {
+      "description": "Native device_evaluated_by_manufacturer string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "device_event_key": {
+      "description": "Native device_event_key string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "device_operator": {
+      "description": "Native device_operator string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "device_report_product_code": {
+      "description": "Native device_report_product_code string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "device_sequence_number": {
+      "description": "Native device_sequence_number string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "expiration_date_of_device": {
+      "description": "Native expiration_date_of_device string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "generic_name": {
+      "description": "Native generic_name string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "implant_date_year": {
+      "description": "Native implant_date_year string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "implant_flag": {
+      "description": "Native implant_flag string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "lot_number": {
+      "description": "Native lot_number string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "manufacturer_d_name": {
+      "description": "Native manufacturer_d_name string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "model_number": {
+      "description": "Native model_number string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "other_id_number": {
+      "description": "Native other_id_number string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "serviced_by_3rd_party_flag": {
+      "description": "Native serviced_by_3rd_party_flag string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "udi_di": {
+      "description": "Native udi_di string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "udi_public": {
+      "description": "Native udi_public string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "title": "MaudeDevice",
+  "type": "object"
+}

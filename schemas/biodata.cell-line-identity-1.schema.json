@@ -1,0 +1,155 @@
+{
+  "$defs": {
+    "CellLineSex": {
+      "description": "Native publisher vocabulary; new values are retained unchanged. Known values: Female; Male; Mixed sex; Sex ambiguous; Sex unspecified; ",
+      "type": "string"
+    },
+    "CellLineXref": {
+      "description": "One complete native cross-reference; database and accession form the source identity.",
+      "properties": {
+        "category": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Native source category when supplied."
+        },
+        "discontinued": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Native discontinuation qualifier, including values such as probable."
+        },
+        "id": {
+          "$ref": "#/$defs/Text",
+          "description": "Native accession, including any internal prefix."
+        },
+        "iri": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Native IRI when supplied."
+        },
+        "label": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Native display label when supplied."
+        },
+        "namespace": {
+          "$ref": "#/$defs/Text",
+          "description": "Native database name; no fixed vocabulary."
+        },
+        "url": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Native source URL when supplied.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "namespace",
+        "id"
+      ],
+      "type": "object",
+      "x-identifier": true
+    },
+    "CellosaurusAccession": {
+      "description": "A checked Cellosaurus accession; primary identity is verified by the adapter.",
+      "pattern": "^CVCL_[A-Z0-9]{4}$",
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.cell-line-identity/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One source cell identity with complete independently scoped species and disease collections.",
+  "properties": {
+    "accession": {
+      "$ref": "#/$defs/CellosaurusAccession",
+      "description": "Primary source accession."
+    },
+    "age": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Native age expression without conversion."
+    },
+    "category": {
+      "$ref": "#/$defs/Text",
+      "description": "Native source category."
+    },
+    "diseases": {
+      "description": "Complete native disease references; NCIt and ORDO stay separate.",
+      "items": {
+        "$ref": "#/$defs/CellLineXref"
+      },
+      "type": "array"
+    },
+    "name": {
+      "$ref": "#/$defs/Text",
+      "description": "Recommended display name, never a join key."
+    },
+    "sex": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CellLineSex"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Native sex label without classification."
+    },
+    "species": {
+      "description": "Complete native species references.",
+      "items": {
+        "$ref": "#/$defs/CellLineXref"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "accession",
+    "name",
+    "category"
+  ],
+  "title": "CellLineIdentity",
+  "type": "object"
+}

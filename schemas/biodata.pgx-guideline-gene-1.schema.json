@@ -1,0 +1,31 @@
+{
+  "$defs": {
+    "GeneSymbol": {
+      "description": "Source spelling of a gene symbol, with ASCII case-insensitive identity.",
+      "pattern": "^[A-Za-z][A-Za-z0-9._/@-]{0,254}$",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.pgx-guideline-gene/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Source-native PgxGuidelineGene fields; no clinical interpretation.",
+  "properties": {
+    "symbol": {
+      "$ref": "#/$defs/GeneSymbol",
+      "description": "Native `symbol`; literal source value."
+    },
+    "url": {
+      "description": "Native `url`; literal source value.",
+      "format": "uri",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "symbol"
+  ],
+  "title": "PgxGuidelineGene",
+  "type": "object"
+}

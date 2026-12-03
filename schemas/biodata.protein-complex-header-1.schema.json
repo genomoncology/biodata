@@ -1,0 +1,73 @@
+{
+  "$defs": {
+    "ComplexPortalId": {
+      "description": "An exact Complex Portal accession.",
+      "pattern": "^CPX-[1-9][0-9]*$",
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.protein-complex-header/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Exact source complex header admitted by a native participant identity.",
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/ComplexPortalId",
+      "description": "Native complex accession."
+    },
+    "matched_participant": {
+      "$ref": "#/$defs/Text",
+      "description": "Exact native participant identifier supporting admission."
+    },
+    "name": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Native source name."
+    },
+    "participant_total": {
+      "description": "Actual participants in this exact complex, never a complex search total.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "predicted": {
+      "description": "Literal native predictedComplex flag.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "taxon": {
+      "description": "Source taxonomy identifier.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "url": {
+      "$ref": "#/$defs/Text",
+      "description": "Native complex record URL.",
+      "format": "uri"
+    }
+  },
+  "required": [
+    "id",
+    "taxon",
+    "participant_total",
+    "matched_participant",
+    "url"
+  ],
+  "title": "ProteinComplexHeader",
+  "type": "object"
+}

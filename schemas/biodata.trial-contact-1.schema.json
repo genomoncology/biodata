@@ -1,0 +1,61 @@
+{
+  "$defs": {
+    "TrialContactRole": {
+      "description": "Native contact role.",
+      "enum": [
+        "CONTACT",
+        "STUDY_CHAIR",
+        "STUDY_DIRECTOR",
+        "PRINCIPAL_INVESTIGATOR",
+        "SUB_INVESTIGATOR"
+      ],
+      "type": "string"
+    }
+  },
+  "$id": "biodata.trial-contact/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A registry contact with its source role and original contact details.",
+  "properties": {
+    "email": {
+      "description": "Source email address.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "name": {
+      "description": "Source name.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "phone": {
+      "description": "Source telephone number, without normalization.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "phone_ext": {
+      "description": "Source extension, kept separate from the number.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "role": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TrialContactRole"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Source contact role, absent if the registry omitted it."
+    }
+  },
+  "title": "TrialContact",
+  "type": "object"
+}

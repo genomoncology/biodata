@@ -1,0 +1,68 @@
+{
+  "$defs": {
+    "ProteinStructureProperty": {
+      "description": "A native cross-reference property pair.",
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/Text",
+          "description": "Native property key."
+        },
+        "value": {
+          "$ref": "#/$defs/Text",
+          "description": "Native property value, without interpreting residue coverage."
+        }
+      },
+      "required": [
+        "key",
+        "value"
+      ],
+      "type": "object"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.protein-structure-ref/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A source structure cross-reference link; no residue coverage claim.",
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/Text",
+      "description": "Native cross-reference identifier."
+    },
+    "namespace": {
+      "$ref": "#/$defs/Text",
+      "description": "Native cross-reference database."
+    },
+    "properties": {
+      "description": "All native property pairs, including method, resolution and chains.",
+      "items": {
+        "$ref": "#/$defs/ProteinStructureProperty"
+      },
+      "type": "array"
+    },
+    "url": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Publisher link; no structure file is retrieved.",
+      "format": "uri"
+    }
+  },
+  "required": [
+    "namespace",
+    "id"
+  ],
+  "title": "ProteinStructureRef",
+  "type": "object",
+  "x-identifier": true
+}

@@ -1,0 +1,12 @@
+{
+  "$id": "biodata.study-type/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Source-native registry value.",
+  "enum": [
+    "INTERVENTIONAL",
+    "OBSERVATIONAL",
+    "EXPANDED_ACCESS"
+  ],
+  "title": "StudyType",
+  "type": "string"
+}

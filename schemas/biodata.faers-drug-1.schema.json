@@ -1,0 +1,266 @@
+{
+  "$defs": {
+    "FaersIdentifiers": {
+      "description": "Only the seven reviewed harmonized identifier collections; no administered-product inference.",
+      "properties": {
+        "application_number": {
+          "description": "Ordered native application_number strings; missing differs from empty.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "package_ndc": {
+          "description": "Ordered native package_ndc strings; missing differs from empty.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "product_ndc": {
+          "description": "Ordered native product_ndc strings; missing differs from empty.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "rxcui": {
+          "description": "Ordered native rxcui strings; missing differs from empty.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "spl_id": {
+          "description": "Ordered native spl_id strings; missing differs from empty.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "spl_set_id": {
+          "description": "Ordered native spl_set_id strings; missing differs from empty.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "unii": {
+          "description": "Ordered native unii strings; missing differs from empty.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    }
+  },
+  "$id": "biodata.faers-drug/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One independent native drug row; no join to a reaction row.",
+  "properties": {
+    "actiondrug": {
+      "description": "Native actiondrug string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "drugadditional": {
+      "description": "Native drugadditional string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "drugadministrationroute": {
+      "description": "Native drugadministrationroute string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "drugauthorizationnumb": {
+      "description": "Native drugauthorizationnumb string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "drugbatchnumb": {
+      "description": "Native drugbatchnumb string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "drugcharacterization": {
+      "description": "Native drugcharacterization string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "drugcumulativedosagenumb": {
+      "description": "Native drugcumulativedosagenumb string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "drugcumulativedosageunit": {
+      "description": "Native drugcumulativedosageunit string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "drugdosageform": {
+      "description": "Native drugdosageform string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "drugdosagetext": {
+      "description": "Native drugdosagetext string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "drugenddate": {
+      "description": "Native drugenddate string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "drugenddateformat": {
+      "description": "Native drugenddateformat string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "drugindication": {
+      "description": "Native drugindication string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "drugintervaldosagedefinition": {
+      "description": "Native drugintervaldosagedefinition string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "drugintervaldosageunitnumb": {
+      "description": "Native drugintervaldosageunitnumb string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "drugrecurreadministration": {
+      "description": "Native drugrecurreadministration string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "drugseparatedosagenumb": {
+      "description": "Native drugseparatedosagenumb string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "drugstartdate": {
+      "description": "Native drugstartdate string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "drugstartdateformat": {
+      "description": "Native drugstartdateformat string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "drugstructuredosagenumb": {
+      "description": "Native drugstructuredosagenumb string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "drugstructuredosageunit": {
+      "description": "Native drugstructuredosageunit string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "drugtreatmentduration": {
+      "description": "Native drugtreatmentduration string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "drugtreatmentdurationunit": {
+      "description": "Native drugtreatmentdurationunit string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "medicinalproduct": {
+      "description": "Native medicinalproduct string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "openfda": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FaersIdentifiers"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Reviewed harmonized collections owned by this drug row."
+    }
+  },
+  "title": "FaersDrug",
+  "type": "object"
+}

@@ -1,0 +1,102 @@
+{
+  "$defs": {
+    "AuthorCountScope": {
+      "description": "Scope of source-reported bibliographic counts.",
+      "enum": [
+        "provider_record"
+      ],
+      "type": "string"
+    },
+    "AuthorCounts": {
+      "description": "Counts describe only this provider record, never a global publication corpus.",
+      "properties": {
+        "citation_count": {
+          "description": "Native citations to this record’s indexed papers.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "h_index": {
+          "description": "Native h-index for this record’s indexed papers.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "paper_count": {
+          "description": "Native indexed paper count.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "scope": {
+          "$ref": "#/$defs/AuthorCountScope",
+          "description": "Counts apply only to this provider record."
+        }
+      },
+      "required": [
+        "scope"
+      ],
+      "type": "object"
+    },
+    "AuthorId": {
+      "description": "One provider record. Semantic Scholar emits semantic-scholar:ID. ORCID checksums are checked. Variants imply no relationship.",
+      "pattern": "^(semantic-scholar:[1-9][0-9]*|orcid:[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X])$",
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.author-header/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One source candidate; absent affiliations differ from an empty source collection.",
+  "properties": {
+    "affiliations": {
+      "description": "Native affiliation labels; no employment claim.",
+      "items": {
+        "$ref": "#/$defs/Text"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "counts": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AuthorCounts"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Source record counts when supplied."
+    },
+    "id": {
+      "$ref": "#/$defs/AuthorId",
+      "description": "Exact qualified provider record."
+    },
+    "name": {
+      "$ref": "#/$defs/Text",
+      "description": "Source display name, never a join key."
+    }
+  },
+  "required": [
+    "id"
+  ],
+  "title": "AuthorHeader",
+  "type": "object"
+}

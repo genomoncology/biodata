@@ -1,0 +1,39 @@
+{
+  "$id": "biodata.trial-age-bound/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Source age limit; absence is explicit and never a fabricated number.",
+  "oneOf": [
+    {
+      "description": "Registry supplied no limit.",
+      "properties": {
+        "state": {
+          "const": "no_limit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "state"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Unchanged source value; no local age conversion.",
+      "properties": {
+        "raw": {
+          "description": "Registry age expression.",
+          "type": "string"
+        },
+        "state": {
+          "const": "source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "state",
+        "raw"
+      ],
+      "type": "object"
+    }
+  ],
+  "title": "TrialAgeBound"
+}
