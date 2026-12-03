@@ -14,13 +14,14 @@ fn trial_protocol_keeps_registry_identity_and_native_values()
             "NCT00000001",
             "ACTIVE_NOT_RECRUITING",
             "PHASE1",
-            Some(json!([{"namespace": "sponsor", "id": "SP-00001"}])),
+            Some(json!([{"namespace": "sponsor", "id": "SP-00001", "kind": "OTHER"}])),
         ),
     ] {
         let mut data = json!({
             "id": {"namespace": namespace, "id": id},
             "status": status,
             "phases": [phase],
+            "study_type": "Registry-specific design",
             "url": "https://example.org/trial"
         });
         if let Some(secondary_ids) = secondary_ids {
