@@ -20,7 +20,7 @@ gate:
 	cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
 	cargo test --workspace --all-features --locked
 	$(PYTHON) scripts/check-macro-callers.py
-	$(PYTHON) scripts/check-schema-compatibility.py --choices-only --output $(SCHEMA_EXPORT)
+	$(MAKE) check-public-schemas
 	$(MAKE) check-dependencies
 
 .PHONY: check-dependencies
@@ -49,3 +49,13 @@ check-transcript-schemas:
 check-subject-schema:
 	$(PYTHON) -m unittest discover -s scripts -p 'test_schema_choices.py'
 	cargo test -p biodata --features schema --locked --test subject_schema --test source_shapes
+
+.PHONY: check-public-schemas update-schemas export-schema-bundle
+check-public-schemas:
+	$(PYTHON) scripts/check-schema-compatibility.py --choices-only --output $(SCHEMA_EXPORT) --checked-in check
+
+update-schemas:
+	$(PYTHON) scripts/check-schema-compatibility.py --choices-only --output $(SCHEMA_EXPORT) --checked-in write
+
+export-schema-bundle:
+	$(PYTHON) scripts/check-schema-compatibility.py --choices-only --output $(SCHEMA_EXPORT) --checked-in bundle

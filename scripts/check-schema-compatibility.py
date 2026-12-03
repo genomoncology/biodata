@@ -8,6 +8,8 @@ from pathlib import Path
 import subprocess
 import tempfile
 
+from checked_in_schemas import checked_in_schemas
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -301,6 +303,7 @@ def main():
     parser.add_argument("--baseline")
     parser.add_argument("--choices-only", action="store_true")
     parser.add_argument("--input", type=Path, help="Validate a retained raw export without rebuilding")
+    parser.add_argument("--checked-in", choices=["check", "write", "bundle"])
     parser.add_argument("--gate", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -318,6 +321,8 @@ def main():
         current = json.loads(args.input.read_text()) if args.input else export(ROOT, ROOT / "target")
     check_choices(current)
     (args.output / "candidate.json").write_text(json.dumps(current, sort_keys=True, indent=2) + "\n")
+    if args.checked_in:
+        checked_in_schemas(ROOT / "schemas", current, args.checked_in)
     if args.choices_only:
         return
     with tempfile.TemporaryDirectory(prefix="biodata-schema-baseline-") as folder:
