@@ -84,7 +84,6 @@ fn alteration_schema_accepts_gene_cytogenetic_and_score_records() {
 }
 
 #[test]
-#[expect(clippy::unwrap_used, reason = "the synthetic position must be valid")]
 fn position_anchor_schema_accepts_each_serialized_form() {
     let one = Position1::new(1).unwrap();
     assert_serialized([
