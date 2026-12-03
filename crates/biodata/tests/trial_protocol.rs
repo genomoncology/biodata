@@ -14,7 +14,7 @@ fn trial_protocol_keeps_registry_identity_and_native_values()
             "NCT00000001",
             "ACTIVE_NOT_RECRUITING",
             "PHASE1",
-            Some(json!([{"namespace": "sponsor", "id": "SP-00001", "kind": "OTHER"}])),
+            Some(json!([{"namespace": "sponsor", "id": "SP-00001", "id_type": "OTHER"}])),
         ),
     ] {
         let mut data = json!({

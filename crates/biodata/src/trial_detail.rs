@@ -15,16 +15,16 @@ crate::serde_object::object_record! {
         pub id: Text,
         /// Type reported by the publisher, when provided.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
-        pub kind: Option<Text>,
+        pub id_type: Option<Text>,
     }
 }
 impl TrialIdentifier {
     /// Attach the publisher's type to a namespaced identifier.
-    pub fn new(identifier: Identifier<Text>, kind: Option<Text>) -> Self {
+    pub fn new(identifier: Identifier<Text>, id_type: Option<Text>) -> Self {
         Self {
             namespace: identifier.namespace,
             id: identifier.id,
-            kind,
+            id_type,
         }
     }
 }
