@@ -21,6 +21,7 @@ gate:
 	cargo test --workspace --all-features --locked
 	$(PYTHON) scripts/check-macro-callers.py
 	$(MAKE) check-public-schemas
+	$(MAKE) check-typescript
 	$(MAKE) check-dependencies
 
 .PHONY: check-dependencies
@@ -59,3 +60,10 @@ update-schemas:
 
 export-schema-bundle:
 	$(PYTHON) scripts/check-schema-compatibility.py --choices-only --output $(SCHEMA_EXPORT) --checked-in bundle
+
+.PHONY: check-typescript update-typescript
+check-typescript:
+	$(PYTHON) scripts/generate-typescript.py --check
+
+update-typescript:
+	$(PYTHON) scripts/generate-typescript.py
