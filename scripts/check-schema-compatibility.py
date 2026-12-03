@@ -57,7 +57,7 @@ def public_schema_types(doc):
             schemas.add(str(target["id"]))
     # Compare the concrete forms already used by public fields and aliases.
     representatives = {
-        "Identifier": ["Identifier<i64>", "Identifier<std::num::NonZeroU64>"],
+        "Identifier": ["Identifier<biodata::Text>", "Identifier<i64>", "Identifier<std::num::NonZeroU64>"],
         "Protein": ["Protein<biodata::UniProtAcc>", "Protein<biodata::UniProtIsoform>"],
         "WithUnit": ["WithUnit<biodata::FiniteNumber>", "WithUnit<biodata::FiniteNumber,biodata::FaersAgeUnit>"],
     }

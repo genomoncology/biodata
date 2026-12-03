@@ -21,7 +21,7 @@ def default_id(name):
 
 
 def schema_files(directory, exported):
-    owners = json.loads((directory / "ids.json").read_text())
+    owners = json.loads((directory / "inherited-ids.json").read_text())
     by_type = {}
     for schema_id, owner in owners.items():
         if not re.fullmatch(r"biodata\.[a-z0-9-]+/[1-9][0-9]*", schema_id):

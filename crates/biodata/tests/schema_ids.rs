@@ -14,7 +14,7 @@ struct Owner {
 fn inherited_schema_ids_resolve_to_unique_public_value_types() {
     let owners: BTreeMap<String, Owner> = serde_json::from_str(include_str!(concat!(
         env!("CARGO_MANIFEST_DIR"),
-        "/../../schemas/ids.json"
+        "/../../schemas/inherited-ids.json"
     )))
     .unwrap();
     let mut schemas = schema_group_0();
