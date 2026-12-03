@@ -15,3 +15,6 @@ Started 2026-12-03T12:39:18-05:00.
    Blocked 2026-12-03T12:56:48-05:00 | code pushed at db4db5a and j53802 waiting for a build slot. Resume with schema export, TypeScript refresh, and trial tests.
 
 5. BioMCP trial adapters | start 2026-12-03T12:56:48-05:00
+   Blocked 2026-12-03T13:02:08-05:00 | both adapters pushed. Focused job j53818 could not fit the memory booking and was cancelled. Replacement j53820 is waiting for a build slot. Apply the generated reply schema and run the handoff check after it passes.
+
+6. FAERS field names | start 2026-12-03T13:02:08-05:00
