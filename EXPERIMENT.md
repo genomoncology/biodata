@@ -17,8 +17,11 @@ Started 2026-12-03T12:39:18-05:00.
 
 5. BioMCP trial adapters | start 2026-12-03T12:56:48-05:00
    Blocked 2026-12-03T13:02:08-05:00 | both adapters pushed. Focused job j53818 could not fit the memory booking and was cancelled. Replacement j53820 is waiting for a build slot. Apply the generated reply schema and run the handoff check after it passes.
+   Adapter queue retries j53820, j53830 and j53844 were cancelled. j53839 reached compilation and found a moved NCI field, fixed in the next revision.
 
 6. FAERS field names | start 2026-12-03T13:02:08-05:00
    Blocked 2026-12-03T13:05:59-05:00 | shared field names and adapter pushed. BioData schema export j53825 is running and combined adapter check j53830 is queued.
+   Schema and declaration refresh passed j53825 and is pushed. j53836 surfaced a literal-macro lint in the trial identity code, now fixed. Full gate j53841 and combined adapter check j53848 are pending.
 
 7. Dropped source fields | start 2026-12-03T13:05:59-05:00
+   Tests against all three recordings are pushed. Combined adapter job j53848 will report the observed fields before the inventories are filled in.
