@@ -12,3 +12,6 @@ Started 2026-12-03T12:39:18-05:00.
    End 2026-12-03T12:54:00-05:00 | drift check passed j53793 | 409 declarations | compiler absent in j53794, supplemental compiler job j53799 queued
 
 4. Trial identity | start 2026-12-03T12:54:00-05:00
+   Blocked 2026-12-03T12:56:48-05:00 | code pushed at db4db5a and j53802 waiting for a build slot. Resume with schema export, TypeScript refresh, and trial tests.
+
+5. BioMCP trial adapters | start 2026-12-03T12:56:48-05:00
