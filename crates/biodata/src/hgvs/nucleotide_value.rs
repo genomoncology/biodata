@@ -16,6 +16,8 @@ impl RnaBase {
 }
 /// A nucleotide in an HGVS DNA or RNA expression.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schema", schemars(with = "String"))]
 pub enum Nucleotide {
     /// DNA base.
     Dna(Base),
@@ -52,6 +54,8 @@ impl fmt::Display for Nucleotide {
 }
 /// A nonempty sequence of HGVS nucleotides.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schema", schemars(with = "String"))]
 pub struct Nucleotides(Box<[Nucleotide]>);
 impl Nucleotides {
     /// Construct a DNA edit sequence, refusing an empty edit.

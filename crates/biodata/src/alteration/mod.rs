@@ -26,6 +26,7 @@ use winnow::combinator::{alt, cut_err, opt};
 /// One alteration and its stated origin.
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct Alteration {
     /// The subject and change.
     pub kind: Kind,
@@ -41,6 +42,7 @@ crate::table::text_table!(Origin, "The stated source of an alteration.", Caseles
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub enum Kind {
     /// A stated chromosome finding.
     Cytogenetic(Cytogenetic),
@@ -58,6 +60,7 @@ pub enum Kind {
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub enum Change {
     /// A stated coding or noncoding nucleotide change.
     Coding(NaChange),

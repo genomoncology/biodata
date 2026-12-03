@@ -28,6 +28,7 @@ impl std::error::Error for ClinVarValueError {}
 /// The kind of classification reported by ClinVar.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub enum ClassificationType {
     /// Germline disease classification.
     Germline,

@@ -6,6 +6,7 @@ crate::serde_object::object_record! {
     #[derive(Clone, Copy, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(serde::Serialize))]
     #[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
+    #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct CopyNumberCount {
         /// The sequence and possibly uncertain span being counted.
         pub location: UncertainLocation,
@@ -18,6 +19,7 @@ crate::serde_object::object_record! {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub enum CopyChange {
     /// Entire genome is absent.
     CompleteGenomicLoss,
@@ -58,6 +60,7 @@ crate::serde_object::object_record! {
     #[derive(Clone, Copy, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(serde::Serialize))]
     #[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
+    #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct CopyNumberChange {
         /// The sequence and possibly uncertain span.
         pub location: UncertainLocation,

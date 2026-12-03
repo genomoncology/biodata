@@ -13,6 +13,7 @@ use winnow::token::one_of;
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub enum ProteinChange {
     /// A replacement residue.
     Substitution {
@@ -83,6 +84,7 @@ pub struct ProteinSite {
 /// that order, and the parser refuses text that breaks it.
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct ProteinRange {
     /// The first site.
     pub start: ProteinSite,
@@ -150,6 +152,7 @@ fn same_location<S: serde::Serializer>(
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub enum Extension {
     /// Extension upstream of the initiation site.
     Start {
@@ -175,6 +178,7 @@ pub enum Extension {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub enum Distance {
     /// The stated distance.
     Known(u32),

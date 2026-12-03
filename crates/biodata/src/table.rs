@@ -31,6 +31,7 @@ macro_rules! text_table {
         #[doc = $doc]
         #[derive(Clone, Copy, Debug, PartialEq, Eq $(, $extra)*)]
         #[cfg_attr(feature = "serde", derive(serde::Serialize), serde(rename_all = $case))]
+        #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
         pub enum $name { $(#[doc = $text] $variant),+ }
         impl $name {
             pub(crate) fn parse(input: &mut crate::parse::Input<'_>) -> crate::parse::Result<Self> {

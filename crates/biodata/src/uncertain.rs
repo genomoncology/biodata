@@ -89,6 +89,7 @@ crate::serde_object::object_record! {
     #[derive(Clone, Copy, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(serde::Serialize))]
     #[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
+    #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct UncertainLocation {
         /// Versioned source sequence.
         pub sequence: Accession,

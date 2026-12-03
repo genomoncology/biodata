@@ -326,6 +326,8 @@ impl std::error::Error for AlignmentError {}
 
 /// Parsed CIGAR operations with the genome as reference.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schema", schemars(with = "String"))]
 pub struct Cigar(Box<[CigarOp]>);
 impl Cigar {
     /// Construct a checked genome-reference CIGAR from parsed operations.

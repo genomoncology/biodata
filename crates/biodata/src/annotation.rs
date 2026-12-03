@@ -125,6 +125,8 @@ impl Consequence {
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(try_from = "TranscriptConsequenceFields"))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schema", schemars(!try_from))]
 pub struct TranscriptConsequence {
     transcript: Accession,
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
@@ -284,6 +286,7 @@ impl NmdRuleId {
 /// A reason for predicting escape from nonsense-mediated decay.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub enum NmdEscapeReason {
     /// Premature stop in the last exon.
     #[cfg_attr(feature = "serde", serde(rename = "last_exon"))]

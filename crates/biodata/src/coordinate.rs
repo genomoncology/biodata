@@ -281,6 +281,7 @@ crate::serde_object::object_record! {
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(serde::Serialize))]
     #[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
+    #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct AlleleKey {
         build: Build,
         allele: Allele,

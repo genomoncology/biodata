@@ -244,6 +244,7 @@ impl std::error::Error for NumberError {}
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub enum CohortUnit {
     /// Count of samples.
     Samples,
@@ -258,6 +259,7 @@ crate::serde_object::object_record! {
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(serde::Serialize))]
     #[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
+    #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct ConditionCount {
         /// Source condition.
         pub condition: Concept,
@@ -274,6 +276,7 @@ crate::serde_object::object_record! {
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(serde::Serialize))]
     #[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
+    #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct CohortObservation {
         /// Source variant or category.
         pub subject: VariantRef,
