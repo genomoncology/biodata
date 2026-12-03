@@ -411,7 +411,7 @@ impl From<crate::TextLiteral> for Text {
 
 impl From<crate::NctId> for crate::Identifier<Text> {
     fn from(id: crate::NctId) -> Self {
-        // An NCT identifier always formats as a nonempty ten-byte ASCII value.
+        // An NCT identifier always formats as a nonempty ASCII value.
         Self::new(Text("nct".into()), Text(id.to_string().into()))
     }
 }
