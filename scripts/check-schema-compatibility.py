@@ -17,7 +17,7 @@ def run(args, root, env, **kwargs):
     return subprocess.run(args, cwd=root, env=env, check=True, **kwargs)
 
 
-def public_schema_types(doc):
+def public_schema_types(doc, require_record_schemas=False):
     index = doc["index"]
     paths = {}
 
@@ -46,15 +46,29 @@ def public_schema_types(doc):
     visit(doc["root"], ())
     schemas = set()
     generic_schemas = set()
+    serialized_records = set()
     for item in index.values():
         impl = item["inner"].get("impl")
-        if not impl or not impl.get("trait") or impl["trait"]["path"].split("::")[-1] != "JsonSchema":
+        if not impl or not impl.get("trait"):
             continue
         target = impl["for"].get("resolved_path")
-        if target and str(target["id"]) in paths:
+        if not target or str(target["id"]) not in paths:
+            continue
+        ident = str(target["id"])
+        trait = impl["trait"]["path"].split("::")[-1]
+        if trait == "JsonSchema":
+            schemas.add(ident)
             if impl["generics"]["params"]:
-                generic_schemas.add(str(target["id"]))
-            schemas.add(str(target["id"]))
+                generic_schemas.add(ident)
+        if trait == "Serialize":
+            shape = index[ident]["inner"].get("struct", {}).get("kind")
+            if isinstance(shape, dict) and "plain" in shape:
+                serialized_records.add(ident)
+    if require_record_schemas:
+        missing = sorted(min(paths[ident]) for ident in serialized_records - schemas
+                         if paths[ident] != {"Parsed"})  # Generic parser outcome envelope.
+        if missing:
+            raise SystemExit("Public records without schemas: " + ", ".join(missing))
     # Compare the concrete forms already used by public fields and aliases.
     representatives = {
         "Identifier": ["Identifier<biodata::Text>", "Identifier<i64>", "Identifier<std::num::NonZeroU64>"],
@@ -73,11 +87,12 @@ def public_schema_types(doc):
     return sorted(names)
 
 
-def export(root, target):
+def export(root, target, require_record_schemas=False):
     env = {**os.environ, "RUSTC_BOOTSTRAP": "1", "CARGO_TARGET_DIR": str(target)}
     run(["cargo", "rustdoc", "--quiet", "-p", "biodata", "--lib", "--all-features", "--locked", "--",
          "-Zunstable-options", "--output-format", "json", "--document-hidden-items"], root, env)
-    names = public_schema_types(json.loads((target / "doc/biodata.json").read_text()))
+    names = public_schema_types(json.loads((target / "doc/biodata.json").read_text()),
+                                require_record_schemas)
     example = root / "crates/biodata/examples/schema_comparison.rs"
     example.parent.mkdir(exist_ok=True)
     values = []
@@ -318,7 +333,7 @@ def main():
         run(["make", "gate", "SCHEMA_EXPORT=" + str(args.output.resolve())], ROOT, os.environ)
         current = json.loads((args.output / "candidate.json").read_text())
     else:
-        current = json.loads(args.input.read_text()) if args.input else export(ROOT, ROOT / "target")
+        current = json.loads(args.input.read_text()) if args.input else export(ROOT, ROOT / "target", bool(args.checked_in))
     check_choices(current)
     (args.output / "candidate.json").write_text(json.dumps(current, sort_keys=True, indent=2) + "\n")
     if args.checked_in:
