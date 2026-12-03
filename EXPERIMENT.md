@@ -25,3 +25,20 @@ Started 2026-12-03T12:39:18-05:00.
 
 7. Dropped source fields | start 2026-12-03T13:05:59-05:00
    Tests against all three recordings are pushed. The inventory test reported the expected mismatch in j53860. Pushed 65 ClinicalTrials.gov paths, 86 NCI paths, and 18 FAERS paths. Focused check j53883 and full handoff j53882 are queued on the final revision.
+
+## Final result
+
+Recorded 2026-12-03T13:36:20-05:00 after 57m 02s. Both experiment branches are pushed.
+
+| Item | Start | End or checkpoint | Wall time | Result | Checks and work left |
+| --- | --- | --- | --- | --- | --- |
+| README | 2026-12-03T12:39:46-05:00 | 2026-12-03T12:40:31-05:00 | 0m 45s | Passed | j53766 passed. |
+| Public schemas | 2026-12-03T12:40:31-05:00 | 2026-12-03T12:52:08-05:00 | 11m 37s | Passed | j53790 passed. 409 roots at this item. |
+| TypeScript | 2026-12-03T12:52:08-05:00 | 2026-12-03T12:54:00-05:00 | 1m 52s | Passed | j53793 drift check and j53865 compiler check passed. |
+| Trial identity | 2026-12-03T12:54:00-05:00 | 2026-12-03T13:03:04-05:00 | 9m 04s | Passed | j53802 and j53811 passed. |
+| BioMCP trial adapters | 2026-12-03T12:56:48-05:00 | 2026-12-03T13:36:20-05:00 | 39m 32s | Partial | Adapters and reply schema pushed. Full handoff j53882 running. Last finished stage secrets (exit 0). |
+| FAERS field names | 2026-12-03T13:02:08-05:00 | 2026-12-03T13:36:20-05:00 | 34m 12s | Partial | Both implementations and schemas pushed. BioData gate j53841 passed. Final adapter check j53893 running. Earlier focused checks passed in j53871. Test the final BioMCP revision. |
+| Dropped source fields | 2026-12-03T13:05:59-05:00 | 2026-12-03T13:36:20-05:00 | 30m 21s | Partial | All 169 paths and the tests pushed. Final check j53893 running. Earlier focused checks passed in j53871. Test the final BioMCP revision. |
+
+Queue time overlapped work on later items. At minute 56, queue windows totaled 31m 18s and job windows including setup totaled 36m 54s. Jobs overlapped one another as well as implementation.
+The main implementation delays were filling gaps in schema coverage, aligning source mappings, and correcting the first handoff's adapter diagnostics. BioData's full gate also spent 3m 18s compiling its dependency checker.
