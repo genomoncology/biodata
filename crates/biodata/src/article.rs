@@ -1,0 +1,206 @@
+//! Bibliographic records and publication relations.
+mod identity;
+mod publication;
+use crate::{Doi, EuropePmcId, PartialDate, Pmcid, Pmid, Text};
+pub use identity::ArticleIdentity;
+pub use publication::{
+    AbstractPart, MeshHeading, MeshQualifier, PublicationRelation, PublicationRelationDirection,
+    PublicationRelationKind,
+};
+#[cfg(feature = "serde")]
+use serde::{Deserialize, Serialize};
+crate::canonical_enum! {
+    /// Publication categories.
+    PublicationType, SourceUnknown {
+        /// Randomized controlled trial.
+        RandomizedControlledTrial => "randomized-controlled-trial",
+        /// Clinical trial.
+        ClinicalTrial => "clinical-trial",
+        /// Phase one trial.
+        ClinicalTrialPhase1 => "clinical-trial-phase-1",
+        /// Phase two trial.
+        ClinicalTrialPhase2 => "clinical-trial-phase-2",
+        /// Phase three trial.
+        ClinicalTrialPhase3 => "clinical-trial-phase-3",
+        /// Phase four trial.
+        ClinicalTrialPhase4 => "clinical-trial-phase-4",
+        /// Meta-analysis.
+        MetaAnalysis => "meta-analysis",
+        /// Systematic review.
+        SystematicReview => "systematic-review",
+        /// Review.
+        Review => "review",
+        /// Practice guideline.
+        PracticeGuideline => "practice-guideline",
+        /// Guideline.
+        Guideline => "guideline",
+        /// Case report.
+        CaseReport => "case-report",
+        /// Observational study.
+        ObservationalStudy => "observational-study",
+        /// Multicenter study.
+        MulticenterStudy => "multicenter-study",
+        /// Letter.
+        Letter => "letter",
+        /// Comment.
+        Comment => "comment",
+        /// Editorial.
+        Editorial => "editorial",
+        /// Preprint.
+        Preprint => "preprint",
+        /// Retracted publication.
+        RetractedPublication => "retracted-publication",
+        /// Retraction notice.
+        RetractionNotice => "retraction-notice",
+        /// Erratum.
+        Erratum => "erratum",
+    }
+}
+/// Bibliographic metadata for a publication.
+#[derive(Clone, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+pub struct ArticleCitation {
+    /// Checked PubMed identity.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Option::is_none")
+    )]
+    #[cfg_attr(feature = "schema", schemars(with = "Pmid"))]
+    pub pmid: Option<Pmid>,
+    /// Checked DOI, when supplied.
+    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+    pub doi: Option<Doi>,
+    /// Checked PMC identity, when supplied.
+    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+    pub pmcid: Option<Pmcid>,
+    /// Europe PMC source-local identity.
+    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+    pub europepmc_id: Option<EuropePmcId>,
+    /// Whole source title.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Option::is_none")
+    )]
+    #[cfg_attr(feature = "schema", schemars(with = "Text"))]
+    pub title: Option<Text>,
+    /// Journal name.
+    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+    pub journal: Option<Text>,
+    /// Publication date at source precision.
+    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+    pub date: Option<PartialDate>,
+    /// Electronic publication date when different from the publication date.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Option::is_none")
+    )]
+    pub electronic_date: Option<PartialDate>,
+    /// Clinical publication types.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "<[_]>::is_empty")
+    )]
+    pub types: Box<[PublicationType]>,
+    /// The provider does not supply checked publication types.
+    #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "is_false"))]
+    pub types_unknown: bool,
+    /// First author in source order.
+    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+    pub first_author: Option<Text>,
+    /// Semantic Scholar ID for the first author, when supplied.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Option::is_none")
+    )]
+    pub first_author_id: Option<crate::SemanticScholarAuthorId>,
+    /// Whole source author count.
+    pub author_count: u32,
+}
+
+#[cfg(feature = "serde")]
+fn is_false(value: &bool) -> bool {
+    !value
+}
+
+/// A publication with a checked identity and source bibliographic content.
+#[derive(Clone, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+pub struct Article<A = Box<[Text]>> {
+    /// Checked identifiers supplied for this publication.
+    #[cfg_attr(feature = "serde", serde(flatten))]
+    pub identity: ArticleIdentity,
+    /// Whole title with inline text preserved.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Option::is_none")
+    )]
+    #[cfg_attr(feature = "schema", schemars(with = "Text"))]
+    pub title: Option<Text>,
+    /// Title of the containing book for a PubMed chapter.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Option::is_none")
+    )]
+    #[cfg_attr(feature = "schema", schemars(with = "Text"))]
+    pub book_title: Option<Text>,
+    /// The NCBI Bookshelf chapter identified by the PubMed book accession.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Option::is_none")
+    )]
+    #[cfg_attr(feature = "schema", schemars(with = "Text", extend("format" = "uri")))]
+    pub bookshelf_url: Option<Text>,
+    /// Journal name.
+    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+    pub journal: Option<Text>,
+    /// Publication date at source precision.
+    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+    pub date: Option<PartialDate>,
+    /// Electronic publication date when different from the publication date.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Option::is_none")
+    )]
+    pub electronic_date: Option<PartialDate>,
+    /// Publication categories supplied by the source.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "<[_]>::is_empty")
+    )]
+    pub types: Box<[PublicationType]>,
+    /// Publisher-stated relationships to other publications.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "<[_]>::is_empty")
+    )]
+    pub corrections: Box<[PublicationRelation]>,
+    /// Authors in source order.
+    pub authors: A,
+    /// Whole abstract, preserving labels and source order.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "<[_]>::is_empty")
+    )]
+    pub abstract_parts: Box<[AbstractPart]>,
+}
+
+impl<A> Article<A> {
+    /// Transform the author collection while preserving the publication content.
+    pub fn map_authors<B>(self, map: impl FnOnce(A) -> B) -> Article<B> {
+        Article {
+            identity: self.identity,
+            title: self.title,
+            book_title: self.book_title,
+            bookshelf_url: self.bookshelf_url,
+            journal: self.journal,
+            date: self.date,
+            electronic_date: self.electronic_date,
+            types: self.types,
+            corrections: self.corrections,
+            authors: map(self.authors),
+            abstract_parts: self.abstract_parts,
+        }
+    }
+}

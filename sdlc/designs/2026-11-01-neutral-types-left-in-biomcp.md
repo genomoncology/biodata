@@ -38,12 +38,6 @@ Paths are under each crate's `src/`, and adapter paths say so. "Dependents" name
 
 | BioMCP path and type | BioData module | BioData type it duplicates or extends | BioMCP dependents | Reason |
 |---|---|---|---|---|
-| `biomcp-types` `article.rs` `ArticleHeader` | new `article` module beside `id::article` | Overlaps `AuthorPaperHeader`. | `ArticleItem` | It is a bibliographic header with checked identifiers, title, journal, dates and publication types. |
-| `biomcp-types` `article/card.rs` `Article` | `article` | Extends `AuthorPaperDetail`. | `ArticleResolution`, `FetchedArticle` (adapter) | It holds PubMed article facts and requires one checked identity. |
-| `biomcp-types` `article/card.rs` `AbstractPart` | `article` | None. | `Article` | It is one labeled abstract paragraph. |
-| `biomcp-types` `article/card.rs` `Correction` | `article` | None. | `Article` | It links a retraction, erratum or concern notice to a PMID. |
-| `biomcp-types` `article/indexing.rs` `MeshHeading` | `article` | None. | `Indexing` (wrapper) | It is a MeSH descriptor with its major flag and qualifiers. |
-| `biomcp-types` `article/indexing.rs` `MeshQualifier` | `article` | None. | `MeshHeading` | It is a MeSH qualifier with its major flag. |
 | `biomcp-types` `article/input.rs` `ArticleInput` | `id::article` | Extends `Pmid`, `Pmcid`, `Doi` and `EuropePmcId` as one union, as `AuthorId` does for authors. | `ArticleCardItem`, `ArticlePdf` | Each variant is an article identifier. |
 | `biomcp-types` `response/article.rs` `ArticleKey` | `id::article` | Overlaps `ArticleInput` and adds `SemanticScholarId`. | `ArticleItem` | Each variant is an article identifier. |
 | `biomcp-types` `response/article_sections.rs` `Tldr` | `article` | Overlaps the citation counts in `AuthorPaperDetail`. | `ArticleSections` | It holds a paper's published summary, its model, and the publisher's citation counts, with no request, page, index or fetch status. |
@@ -80,7 +74,6 @@ Paths are under each crate's `src/`, and adapter paths say so. "Dependents" name
 | `biomcp-types` `response/diagnostic.rs` `DiagnosticPmaHeader` | `diagnostic::regulatory` | Duplicates part of `DeviceSubmission`. | `DiagnosticPmaCard`, `DiagnosticRegulatoryFragment`, `DiagnosticSupplements` (macro) | It is a PMA submission header. |
 | `biomcp-types` `response/diagnostic.rs` `DiagnosticPmaRegulatory` | `diagnostic::regulatory` | Duplicates the remaining fields of `DeviceSubmission`. | `DiagnosticRegulatoryFragment` | It holds PMA dates, committee and supplement fields. |
 | `biomcp-types` `response/diagnostic.rs` `DiagnosticClearance` | `diagnostic::regulatory` | Extends `DiagnosticDeviceId`, parallel to `DeviceSubmission`. | `DiagnosticCard` | It is a 510(k) clearance record. |
-| `biomcp-types` `response/disease.rs` `DiseaseConcept` | `disease` | Duplicates `Concept` except that its label is optional. | `DiseaseCard`, `DiseaseHeader`, `TrialConditionResolution` | It is a disease CURIE and label. |
 | `biomcp-types` `response/disease.rs` `DiseaseSite` | `disease` | None. | `DiseaseSites` (macro) | It is a SEER cancer site code and label. |
 | `biomcp-types` `response/gene/constraint.rs` `Constraint` | `gene::annotations` | None. | gnomad `GeneConstraint` (adapter), `GeneSections` | It holds gene constraint scores for one transcript. |
 | `biomcp-types` `response/gene/clingen.rs` `ClinGenValidity` | `disease` | Extends `DiseaseAssociation`. | `ClinGenGene` | It is a curated gene-disease validity classification. |
@@ -144,7 +137,7 @@ The group holds 10 types.
 
 Some vocabularies in `biomcp-types` are written with BioData's `canonical_enum!`, `native_enum!` or `wire_enum!` macros, so the `pub enum` count below does not see them. A separate scan found 16 neutral vocabularies among them:
 
-- `PublicationType` (`article.rs`), `CorrectionKind` and `CorrectionRelation` (`article/card.rs`), `CitationIntent` (`response/article.rs`) and `OpenAccessStatus` (`response/article/pdf.rs`).
+- `CitationIntent` (`response/article.rs`) and `OpenAccessStatus` (`response/article/pdf.rs`).
 - `AnnotationKind` (`response/article_sections.rs`), which names gene, variant, disease and chemical mentions. Its declared order is BioMCP's tie order, which a move would not keep.
 - `CivicStatus`, `CivicKind` and `CivicSignificance` (`response/civic_vocabulary.rs`).
 - `AssertionKind` (`response/variant_assertions.rs`), which names the VCV, RCV, SCV and expert-panel record scopes. `AssertionDomain` (same file), which names the germline, somatic clinical impact and oncogenicity classification domains.
@@ -153,6 +146,11 @@ Some vocabularies in `biomcp-types` are written with BioData's `canonical_enum!`
 - `NciTrialPhase` (`response/nci_phase.rs`) and `NciBiomarkerUse` (`query/trial/biomarker.rs`), which names inclusion and exclusion use of a trial biomarker.
 
 `AlphaGenomeStrand` duplicates BioData's `Strand` in a publisher's spelling. This review checked `AlphaGenomeBiosampleType` and `AlphaGenomeOntologyType` and left them out. They describe the tracks of a prediction model's output, not a biomedical entity, and the ontology names they hold already appear among BioData's identifier namespaces. The scan did not classify the other macro-written types, most of which are section, selector and filter words.
+
+## Moved records
+
+- Articles use `ArticleCitation` for bibliographic metadata and `Article` for a publication with checked identifiers. `AbstractPart`, `MeshHeading`, `MeshQualifier`, `PublicationType`, and `PublicationRelation` (with its kind and direction) are BioData values.
+- Diseases use `Disease` for publisher content and `DiseaseConcept` for the source identifier and label.
 
 ## Counts
 

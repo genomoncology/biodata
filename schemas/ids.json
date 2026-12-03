@@ -1,4 +1,8 @@
 {
+  "biodata.abstract-part/1": {
+    "type": "AbstractPart",
+    "schema_name": "AbstractPart"
+  },
   "biodata.accession-base/2": {
     "type": "AccessionBase",
     "schema_name": "AccessionBase"
@@ -10,6 +14,18 @@
   "biodata.allele/3": {
     "type": "Allele",
     "schema_name": "Allele"
+  },
+  "biodata.article-citation/1": {
+    "type": "ArticleCitation",
+    "schema_name": "ArticleCitation"
+  },
+  "biodata.article-identity/1": {
+    "type": "ArticleIdentity",
+    "schema_name": "ArticleIdentity"
+  },
+  "biodata.article/1": {
+    "type": "Article",
+    "schema_name": "Article_for_Array_of_Text"
   },
   "biodata.authorization-date/3": {
     "type": "AuthorizationDate",
@@ -67,6 +83,10 @@
     "type": "DiseaseAssociation",
     "schema_name": "DiseaseAssociation"
   },
+  "biodata.disease-concept/1": {
+    "type": "DiseaseConcept",
+    "schema_name": "DiseaseConcept"
+  },
   "biodata.disease-endpoint/3": {
     "type": "DiseaseEndpoint",
     "schema_name": "DiseaseEndpoint"
@@ -82,6 +102,10 @@
   "biodata.disease-synonym/3": {
     "type": "DiseaseSynonym",
     "schema_name": "DiseaseSynonym"
+  },
+  "biodata.disease/1": {
+    "type": "Disease",
+    "schema_name": "Disease"
   },
   "biodata.doi/2": {
     "type": "Doi",
@@ -223,6 +247,14 @@
     "type": "MatchKind",
     "schema_name": "MatchKind"
   },
+  "biodata.mesh-heading/1": {
+    "type": "MeshHeading",
+    "schema_name": "MeshHeading"
+  },
+  "biodata.mesh-qualifier/1": {
+    "type": "MeshQualifier",
+    "schema_name": "MeshQualifier"
+  },
   "biodata.mondo-id/1": {
     "type": "MondoId",
     "schema_name": "MondoId"
@@ -266,6 +298,22 @@
   "biodata.position1/1": {
     "type": "Position1",
     "schema_name": "Position1"
+  },
+  "biodata.publication-relation-direction/1": {
+    "type": "PublicationRelationDirection",
+    "schema_name": "PublicationRelationDirection"
+  },
+  "biodata.publication-relation-kind/1": {
+    "type": "PublicationRelationKind",
+    "schema_name": "PublicationRelationKind"
+  },
+  "biodata.publication-relation/1": {
+    "type": "PublicationRelation",
+    "schema_name": "PublicationRelation"
+  },
+  "biodata.publication-type/1": {
+    "type": "PublicationType",
+    "schema_name": "PublicationType"
   },
   "biodata.rcv-id/2": {
     "type": "RcvId",

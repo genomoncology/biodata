@@ -20,6 +20,7 @@ fn inherited_schema_ids_resolve_to_unique_public_value_types() {
     let mut schemas = schema_group_0();
     schemas.extend(schema_group_1());
     schemas.extend(schema_group_2());
+    schemas.extend(schema_group_records());
     assert_eq!(
         owners.len(),
         schemas.len(),
@@ -150,5 +151,22 @@ fn schema_group_2() -> BTreeMap<&'static str, serde_json::Value> {
         VariantId,
         VcvId,
         VrsId
+    )
+}
+
+fn schema_group_records() -> BTreeMap<&'static str, serde_json::Value> {
+    group!(
+        AbstractPart,
+        Article,
+        ArticleCitation,
+        ArticleIdentity,
+        Disease,
+        DiseaseConcept,
+        MeshHeading,
+        MeshQualifier,
+        PublicationRelation,
+        PublicationRelationDirection,
+        PublicationRelationKind,
+        PublicationType,
     )
 }
