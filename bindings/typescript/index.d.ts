@@ -380,6 +380,7 @@ export type { TrialDocument } from "./trial-document-1";
 export type { TrialEligibility } from "./trial-eligibility-1";
 export type { TrialIntervention } from "./trial-intervention-1";
 export type { TrialInterventionKind } from "./trial-intervention-kind-1";
+export type { TrialLifecycleStatus } from "./trial-lifecycle-status-1";
 export type { TrialLocation } from "./trial-location-1";
 export type { TrialOfficial } from "./trial-official-1";
 export type { TrialOfficialRole } from "./trial-official-role-1";

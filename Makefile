@@ -67,3 +67,7 @@ check-typescript:
 
 update-typescript:
 	$(PYTHON) scripts/generate-typescript.py
+
+.PHONY: check-trial-model
+check-trial-model: check-public-schemas check-typescript
+	cargo test -p biodata --all-features --locked --test object_inputs --test schema_ids

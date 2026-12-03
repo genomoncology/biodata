@@ -1523,6 +1523,10 @@
     "schema_name": "TrialIntervention",
     "type": "TrialIntervention"
   },
+  "biodata.trial-lifecycle-status/1": {
+    "schema_name": "TrialLifecycleStatus",
+    "type": "TrialLifecycleStatus"
+  },
   "biodata.trial-location/1": {
     "schema_name": "TrialLocation",
     "type": "TrialLocation"

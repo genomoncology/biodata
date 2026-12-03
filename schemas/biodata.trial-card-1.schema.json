@@ -1,16 +1,37 @@
 {
   "$defs": {
+    "IdentifierNamespace": {
+      "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "Identifier_Text": {
+      "description": "An authority and its unchanged native identifier; unknown means the authority was not stated.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Text",
+          "description": "Native identifier value, with its original scalar type and precision."
+        },
+        "namespace": {
+          "$ref": "#/$defs/IdentifierNamespace",
+          "description": "Native authority spelling; the literal unknown carries an unstated authority."
+        }
+      },
+      "required": [
+        "namespace",
+        "id"
+      ],
+      "type": "object",
+      "x-identifier": true
+    },
     "Markdown": {
       "description": "Nonempty source Markdown retains LF, CR and tab formatting; unsafe controls use visible escapes. The parser additionally rejects whitespace-only values.",
       "format": "markdown",
       "maxLength": 1048576,
       "minLength": 1,
       "pattern": "^(?![\\s\\S]*[\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
-      "type": "string"
-    },
-    "NctId": {
-      "description": "Canonical ClinicalTrials.gov identifier.",
-      "pattern": "^NCT(?!00000000)[0-9]{8}$",
       "type": "string"
     },
     "PartialDate": {
@@ -25,6 +46,13 @@
         "OBSERVATIONAL",
         "EXPANDED_ACCESS"
       ],
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
       "type": "string"
     },
     "TrialDate": {
@@ -59,6 +87,26 @@
       ],
       "type": "string"
     },
+    "TrialLifecycleStatus": {
+      "description": "Registry-independent lifecycle status.",
+      "enum": [
+        "active_not_recruiting",
+        "completed",
+        "enrolling_by_invitation",
+        "not_yet_recruiting",
+        "recruiting",
+        "suspended",
+        "terminated",
+        "withdrawn",
+        "available",
+        "no_longer_available",
+        "temporarily_not_available",
+        "approved_for_marketing",
+        "withheld",
+        "unknown"
+      ],
+      "type": "string"
+    },
     "TrialPhase": {
       "description": "Source-native registry value.",
       "enum": [
@@ -68,26 +116,6 @@
         "PHASE3",
         "PHASE4",
         "NA"
-      ],
-      "type": "string"
-    },
-    "TrialStatus": {
-      "description": "Publisher Status enum for OverallStatus from\n<https://clinicaltrials.gov/api/v2/studies/enums>.",
-      "enum": [
-        "ACTIVE_NOT_RECRUITING",
-        "COMPLETED",
-        "ENROLLING_BY_INVITATION",
-        "NOT_YET_RECRUITING",
-        "RECRUITING",
-        "SUSPENDED",
-        "TERMINATED",
-        "WITHDRAWN",
-        "AVAILABLE",
-        "NO_LONGER_AVAILABLE",
-        "TEMPORARILY_NOT_AVAILABLE",
-        "APPROVED_FOR_MARKETING",
-        "WITHHELD",
-        "UNKNOWN"
       ],
       "type": "string"
     }
@@ -125,6 +153,10 @@
       },
       "type": "array"
     },
+    "id": {
+      "$ref": "#/$defs/Identifier_Text",
+      "description": "Primary identifier in the publisher's registry."
+    },
     "interventions": {
       "description": "All registered intervention names.",
       "items": {
@@ -132,9 +164,16 @@
       },
       "type": "array"
     },
-    "nct_id": {
-      "$ref": "#/$defs/NctId",
-      "description": "Exact registry identity."
+    "lifecycle_status": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TrialLifecycleStatus"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Shared status when the registry's value has a supported equivalent."
     },
     "phases": {
       "description": "Source phases without inferred defaults.",
@@ -153,6 +192,13 @@
         }
       ],
       "description": "Source primary completion date, when present."
+    },
+    "secondary_ids": {
+      "description": "Additional identifiers in source order, including registry cross-references.",
+      "items": {
+        "$ref": "#/$defs/Identifier_Text"
+      },
+      "type": "array"
     },
     "sponsor": {
       "description": "Lead sponsor as registered.",
@@ -173,15 +219,11 @@
       "description": "Source start date, when present."
     },
     "status": {
-      "anyOf": [
-        {
-          "$ref": "#/$defs/TrialStatus"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "description": "Source overall status, absent when missing or rejected."
+      "description": "Exact overall status spelling reported by the registry.",
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "study_type": {
       "anyOf": [
@@ -230,7 +272,7 @@
     }
   },
   "required": [
-    "nct_id",
+    "id",
     "url"
   ],
   "title": "TrialCard",

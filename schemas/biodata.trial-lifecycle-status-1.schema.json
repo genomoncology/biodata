@@ -1,0 +1,23 @@
+{
+  "$id": "biodata.trial-lifecycle-status/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Registry-independent lifecycle status.",
+  "enum": [
+    "active_not_recruiting",
+    "completed",
+    "enrolling_by_invitation",
+    "not_yet_recruiting",
+    "recruiting",
+    "suspended",
+    "terminated",
+    "withdrawn",
+    "available",
+    "no_longer_available",
+    "temporarily_not_available",
+    "approved_for_marketing",
+    "withheld",
+    "unknown"
+  ],
+  "title": "TrialLifecycleStatus",
+  "type": "string"
+}
