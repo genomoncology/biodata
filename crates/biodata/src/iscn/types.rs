@@ -21,6 +21,7 @@ pub struct Karyotype {
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schema", schemars(transform = crate::schema_pattern::closed_choice))]
 pub enum Mixture {
     /// A mosaic, written mos.
     Mosaic,
@@ -76,6 +77,7 @@ pub enum Count {
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schema", schemars(transform = crate::schema_pattern::closed_choice))]
 pub enum SexChromosome {
     /// An X chromosome.
     X,

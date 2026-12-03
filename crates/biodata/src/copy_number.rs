@@ -20,6 +20,7 @@ crate::serde_object::object_record! {
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schema", schemars(transform = crate::schema_pattern::closed_choice))]
 pub enum CopyChange {
     /// Entire genome is absent.
     CompleteGenomicLoss,

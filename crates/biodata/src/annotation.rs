@@ -287,6 +287,7 @@ impl NmdRuleId {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schema", schemars(transform = crate::schema_pattern::closed_choice))]
 pub enum NmdEscapeReason {
     /// Premature stop in the last exon.
     #[cfg_attr(feature = "serde", serde(rename = "last_exon"))]
