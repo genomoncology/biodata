@@ -15,18 +15,16 @@ pub enum ReportDate {
     SourceText(Box<str>),
 }
 
-/// Meaning of an individual FAERS seriousness flag.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
-#[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
-pub enum FaersSeriousnessStatus {
-    /// Code 1 records the outcome.
-    Recorded,
-    /// Code 2 leaves the outcome unrecorded.
-    NotRecorded,
-    /// Any other code, including an empty string.
-    Unrecognized,
+crate::wire_enum! { described
+    /// Meaning of an individual FAERS seriousness flag.
+    FaersSeriousnessStatus {
+        /// Code 1 records the outcome.
+        Recorded => "recorded",
+        /// Code 2 leaves the outcome unrecorded.
+        NotRecorded => "not_recorded",
+        /// Any other code, including an empty string.
+        Unrecognized => "unrecognized",
+    }
 }
 
 /// A FAERS seriousness flag with its original code and meaning.
