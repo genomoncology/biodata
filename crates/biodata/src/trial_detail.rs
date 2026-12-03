@@ -1,5 +1,5 @@
 //! Source-preserving registry protocol records; no clinical interpretation.
-use crate::{Identifier, Markdown, PartialDate, Text, TrialSex};
+use crate::{Identifier, IdentifierNamespace, Markdown, PartialDate, Text, TrialSex};
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};
 crate::serde_object::object_record! {
@@ -7,15 +7,28 @@ crate::serde_object::object_record! {
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+    #[cfg_attr(feature = "schema", schemars(extend("x-identifier" = true)))]
     pub struct TrialIdentifier {
-        /// Authority and value of the secondary identifier.
-        #[cfg_attr(feature = "serde", serde(flatten))]
-        pub identifier: Identifier<Text>,
+        /// Native authority spelling; the literal unknown carries an unstated authority.
+        pub namespace: IdentifierNamespace,
+        /// Native identifier value, with its original scalar type and precision.
+        pub id: Text,
         /// Type reported by the publisher, when provided.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub kind: Option<Text>,
     }
 }
+impl TrialIdentifier {
+    /// Attach the publisher's type to a namespaced identifier.
+    pub fn new(identifier: Identifier<Text>, kind: Option<Text>) -> Self {
+        Self {
+            namespace: identifier.namespace,
+            id: identifier.id,
+            kind,
+        }
+    }
+}
+
 crate::serde_object::object_record! {
     /// Protocol as reported by one trial registry.
     #[derive(Clone, Debug, PartialEq, Eq)]
