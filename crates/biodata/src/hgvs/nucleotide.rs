@@ -77,6 +77,11 @@ pub enum Location {
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
+#[cfg_attr(
+    feature = "schema",
+    derive(schemars::JsonSchema),
+    schemars(rename = "HgvsBound")
+)]
 pub enum Bound {
     /// An exact bound.
     Exact(Position),
