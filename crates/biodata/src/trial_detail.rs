@@ -64,9 +64,10 @@ crate::serde_object::object_record! {
         /// Whole brief summary, preserving whitespace.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub brief_summary: Option<Markdown>,
-        /// Canonical publisher record URL.
+        /// Canonical publisher record URL, when available.
+        #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         #[cfg_attr(feature = "schema", schemars(extend("format" = "uri")))]
-        pub url: Box<str>,
+        pub url: Option<Box<str>>,
     }
 }
 /// Source age limit; absence is explicit and never a fabricated number.
