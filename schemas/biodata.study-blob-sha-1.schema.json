@@ -1,0 +1,8 @@
+{
+  "$id": "biodata.study-blob-sha/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "GitHub repository blob revision, not a data-content checksum.",
+  "pattern": "^[0-9a-f]{40}$",
+  "title": "StudyBlobSha",
+  "type": "string"
+}

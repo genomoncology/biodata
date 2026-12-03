@@ -1,0 +1,2749 @@
+{
+  "$defs": {
+    "Alternative": {
+      "description": "An explicitly written alternative breakpoint.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "Either site may apply.",
+          "properties": {
+            "or": {
+              "$ref": "#/$defs/Site"
+            }
+          },
+          "required": [
+            "or"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "The site lies within the written endpoints.",
+          "properties": {
+            "range": {
+              "$ref": "#/$defs/Site"
+            }
+          },
+          "required": [
+            "range"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Arm": {
+      "description": "The short or long chromosome arm.",
+      "enum": [
+        "p",
+        "q"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "p",
+        "q"
+      ]
+    },
+    "Band": {
+      "description": "A numbered chromosome band, with an optional one or two digit sub-band.",
+      "properties": {
+        "band": {
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "region": {
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "sub": {
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "region"
+      ],
+      "type": "object"
+    },
+    "Breakpoint": {
+      "description": "A site with uncertainty and an optional alternative.",
+      "properties": {
+        "alternative": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Alternative"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "An alternative site or a range of sites."
+        },
+        "site": {
+          "$ref": "#/$defs/Site",
+          "description": "The site of the breakpoint."
+        }
+      },
+      "required": [
+        "site"
+      ],
+      "type": "object"
+    },
+    "Category": {
+      "description": "A stated gene-event category.",
+      "enum": [
+        "mutation",
+        "missense",
+        "nonsense",
+        "frameshift",
+        "deletion",
+        "insertion",
+        "substitution",
+        "splice_site",
+        "stop_loss",
+        "skipping",
+        "biallelic_mutation",
+        "somatic_hypermutation",
+        "promoter",
+        "fusion",
+        "itd",
+        "ptd",
+        "kdd",
+        "amplification",
+        "loss",
+        "synonymous",
+        "non_exonic",
+        "splice_region",
+        "exon_spanning",
+        "rearrangement",
+        "cnv_equivocal"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "Mutation",
+        "Missense",
+        "Nonsense",
+        "Frameshift",
+        "Deletion",
+        "Insertion",
+        "Substitution",
+        "Splice Site",
+        "Stop Loss",
+        "Skipping",
+        "Biallelic Mutation",
+        "Somatic Hypermutation",
+        "Promoter",
+        "Fusion",
+        "ITD",
+        "PTD",
+        "KDD",
+        "Amplification",
+        "Loss",
+        "(=)",
+        "Non-Exonic",
+        "Splice Region",
+        "Exon-Spanning",
+        "Rearrangement",
+        "CNV Equivocal"
+      ]
+    },
+    "Change": {
+      "description": "A change stated for a gene.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "A stated coding or noncoding nucleotide change.",
+          "properties": {
+            "coding": {
+              "$ref": "#/$defs/NaChange"
+            }
+          },
+          "required": [
+            "coding"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A named splice variant number.",
+          "properties": {
+            "splice_variant": {
+              "format": "uint8",
+              "maximum": 255,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "splice_variant"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A stated promoter methylation finding.",
+          "properties": {
+            "promoter_methylation": {
+              "$ref": "#/$defs/Finding"
+            }
+          },
+          "required": [
+            "promoter_methylation"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A stated expression result and optional exact score.",
+          "properties": {
+            "expression": {
+              "properties": {
+                "score": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Score"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "An optional score, without derived thresholds."
+                },
+                "state": {
+                  "$ref": "#/$defs/ExpressionState",
+                  "description": "The expression result."
+                }
+              },
+              "required": [
+                "state"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "expression"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A stated category with an optional scope and effect.",
+          "properties": {
+            "event": {
+              "$ref": "#/$defs/GeneEvent"
+            }
+          },
+          "required": [
+            "event"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A protein change, optionally paired with a coding change.",
+          "properties": {
+            "protein": {
+              "properties": {
+                "coding": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/NaChange"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "A stated coding change, added by the coding grammar."
+                },
+                "protein": {
+                  "$ref": "#/$defs/ProteinChange",
+                  "description": "The protein change shared with HGVS."
+                }
+              },
+              "required": [
+                "protein"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "protein"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "One star allele or a two-allele genotype.",
+          "properties": {
+            "star_alleles": {
+              "properties": {
+                "first": {
+                  "$ref": "#/$defs/Star",
+                  "description": "The first or single allele."
+                },
+                "second": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Star"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "The second allele, when a genotype is stated."
+                }
+              },
+              "required": [
+                "first"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "star_alleles"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "An HLA allele with up to four ordered fields.",
+          "properties": {
+            "hla": {
+              "properties": {
+                "fields": {
+                  "description": "Numeric fields in written order; unused trailing slots are absent.",
+                  "items": {
+                    "format": "uint16",
+                    "maximum": 65535,
+                    "minimum": 0,
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "type": "array"
+                },
+                "suffix": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/HlaSuffix"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "The stated expression or protein group suffix."
+                }
+              },
+              "required": [
+                "fields"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "hla"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Change2": {
+      "description": "The change a description states.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "A change to a nucleotide sequence.",
+          "properties": {
+            "nucleotide": {
+              "$ref": "#/$defs/NaChange"
+            }
+          },
+          "required": [
+            "nucleotide"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A change to a protein.",
+          "properties": {
+            "protein": {
+              "$ref": "#/$defs/ProteinChange"
+            }
+          },
+          "required": [
+            "protein"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Comparison": {
+      "description": "An exact score comparison.",
+      "enum": [
+        "less_or_equal",
+        "greater_or_equal",
+        "equal",
+        "less",
+        "greater"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "<=",
+        ">=",
+        "=",
+        "<",
+        ">"
+      ]
+    },
+    "CopyChange": {
+      "description": "A stated copy change.",
+      "enum": [
+        "gain",
+        "loss"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "Gain",
+        "Loss"
+      ]
+    },
+    "Count": {
+      "description": "An exact, approximate or inclusive chromosome count.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "An exact chromosome count.",
+          "properties": {
+            "exact": {
+              "format": "uint8",
+              "maximum": 255,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "exact"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "An inclusive count range.",
+          "properties": {
+            "range": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "format": "uint8",
+                  "maximum": 255,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "format": "uint8",
+                  "maximum": 255,
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            }
+          },
+          "required": [
+            "range"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "An approximate count, written with a leading tilde.",
+          "properties": {
+            "about": {
+              "format": "uint8",
+              "maximum": 255,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "about"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "CountKind": {
+      "description": "The subject of an aberration count.",
+      "enum": [
+        "chromosome",
+        "numerical",
+        "structural",
+        "total"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "ChrCount",
+        "NumVarCount",
+        "StrucVarCount",
+        "TotalVarCount"
+      ]
+    },
+    "Cytogenetic": {
+      "description": "A cytogenetic alteration without interpretation.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "A stated ploidy class.",
+          "properties": {
+            "ploidy": {
+              "$ref": "#/$defs/Ploidy"
+            }
+          },
+          "required": [
+            "ploidy"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A stated whole-chromosome copy class.",
+          "properties": {
+            "somy": {
+              "properties": {
+                "chromosome": {
+                  "$ref": "#/$defs/IscnChromosome",
+                  "description": "The chromosome."
+                },
+                "somy": {
+                  "$ref": "#/$defs/Somy",
+                  "description": "The copy class."
+                }
+              },
+              "required": [
+                "somy",
+                "chromosome"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "somy"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A stated karyotype class.",
+          "properties": {
+            "karyotype": {
+              "$ref": "#/$defs/KaryotypeClass"
+            }
+          },
+          "required": [
+            "karyotype"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "An inclusive aberration count.",
+          "properties": {
+            "count": {
+              "properties": {
+                "high": {
+                  "description": "The upper bound, equal to low for an exact count.",
+                  "format": "uint16",
+                  "maximum": 65535,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "kind": {
+                  "$ref": "#/$defs/CountKind",
+                  "description": "The count's subject."
+                },
+                "low": {
+                  "description": "The lower bound.",
+                  "format": "uint16",
+                  "maximum": 65535,
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "kind",
+                "low",
+                "high"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "count"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A standalone ISCN event.",
+          "properties": {
+            "event": {
+              "$ref": "#/$defs/Event"
+            }
+          },
+          "required": [
+            "event"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "An arm short form such as del(5q).",
+          "properties": {
+            "arm_deletion": {
+              "properties": {
+                "arm": {
+                  "$ref": "#/$defs/Arm",
+                  "description": "The arm."
+                },
+                "chromosome": {
+                  "$ref": "#/$defs/IscnChromosome",
+                  "description": "The chromosome."
+                }
+              },
+              "required": [
+                "chromosome",
+                "arm"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "arm_deletion"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A stated arm gain or loss.",
+          "properties": {
+            "arm_copy": {
+              "properties": {
+                "arm": {
+                  "$ref": "#/$defs/Arm",
+                  "description": "The arm."
+                },
+                "change": {
+                  "$ref": "#/$defs/CopyChange",
+                  "description": "The copy change."
+                },
+                "chromosome": {
+                  "$ref": "#/$defs/IscnChromosome",
+                  "description": "The chromosome."
+                }
+              },
+              "required": [
+                "change",
+                "chromosome",
+                "arm"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "arm_copy"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A stated segment gain or loss.",
+          "properties": {
+            "segment": {
+              "properties": {
+                "change": {
+                  "$ref": "#/$defs/CopyChange",
+                  "description": "The copy change."
+                },
+                "part": {
+                  "$ref": "#/$defs/Part",
+                  "description": "The chromosome and breakpoints, shared with ISCN."
+                }
+              },
+              "required": [
+                "change",
+                "part"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "segment"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Decimal": {
+      "description": "An exact nonnegative decimal, normalized by the parser without trailing fractional zeros.",
+      "properties": {
+        "digits": {
+          "description": "All significant decimal digits as an integer.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "scale": {
+          "description": "The number of fractional places.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "digits",
+        "scale"
+      ],
+      "type": "object"
+    },
+    "Derivative": {
+      "description": "A derivative and the rearrangements written after it.",
+      "properties": {
+        "changes": {
+          "description": "Structural changes, in written order.",
+          "items": {
+            "$ref": "#/$defs/Rearrangement"
+          },
+          "type": "array"
+        },
+        "isoderivative": {
+          "description": "Whether the derivative is an isoderivative, ider.",
+          "type": "boolean"
+        },
+        "parts": {
+          "description": "The chromosomes and optional breakpoints identifying the derivative.",
+          "items": {
+            "$ref": "#/$defs/Part"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "isoderivative",
+        "parts",
+        "changes"
+      ],
+      "type": "object"
+    },
+    "Distance": {
+      "description": "A positive distance or an unknown distance.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "The stated distance.",
+          "properties": {
+            "known": {
+              "format": "uint32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "known"
+          ],
+          "type": "object"
+        },
+        {
+          "const": "unknown",
+          "description": "`?`.",
+          "type": "string"
+        }
+      ]
+    },
+    "Effect": {
+      "description": "A stated effect without inferring it from sequence.",
+      "enum": [
+        "activating",
+        "inactivating"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "Activating",
+        "Inactivating"
+      ]
+    },
+    "Event": {
+      "description": "One chromosome finding with its written modifiers.",
+      "properties": {
+        "constitutional": {
+          "description": "Whether the event has the constitutional c qualifier.",
+          "type": "boolean"
+        },
+        "copies": {
+          "description": "An exact copy multiplier written after x or ×.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 1,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "item": {
+          "$ref": "#/$defs/Item",
+          "description": "The chromosome finding."
+        },
+        "prefix_count": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Count"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "A count written before an unidentified marker, double minute or ring."
+        },
+        "sign": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Sign"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "A gain or loss qualifier on the whole item."
+        },
+        "uncertain": {
+          "description": "Whether the event is uncertain.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "uncertain",
+        "constitutional",
+        "item"
+      ],
+      "type": "object"
+    },
+    "ExpressionState": {
+      "description": "The stated expression result.",
+      "enum": [
+        "high",
+        "low",
+        "absent",
+        "over",
+        "deficient",
+        "positive",
+        "negative",
+        "equivocal",
+        "expression"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "High Expression",
+        "Low Expression",
+        "No Expression",
+        "Overexpression",
+        "Deficient Expression",
+        "Positive",
+        "Negative",
+        "Equivocal",
+        "Expression"
+      ]
+    },
+    "Extension": {
+      "description": "An extension at the start or stop.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "Extension upstream of the initiation site.",
+          "properties": {
+            "start": {
+              "properties": {
+                "site": {
+                  "$ref": "#/$defs/HgvsProteinSite",
+                  "description": "The reference site."
+                },
+                "to": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Residue"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "The replacement, when written."
+                },
+                "upstream": {
+                  "$ref": "#/$defs/Distance",
+                  "description": "The upstream distance."
+                }
+              },
+              "required": [
+                "site",
+                "upstream"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "start"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Extension beyond a termination site.",
+          "properties": {
+            "stop": {
+              "properties": {
+                "site": {
+                  "$ref": "#/$defs/HgvsProteinSite",
+                  "description": "The termination site."
+                },
+                "stop": {
+                  "$ref": "#/$defs/Distance",
+                  "description": "The distance to the new termination."
+                },
+                "to": {
+                  "$ref": "#/$defs/Residue",
+                  "description": "The replacement residue."
+                }
+              },
+              "required": [
+                "site",
+                "to",
+                "stop"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "stop"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Finding": {
+      "description": "A stated positive or negative finding.",
+      "enum": [
+        "positive",
+        "negative"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "Positive",
+        "Negative"
+      ]
+    },
+    "GeneEvent": {
+      "description": "A stated category with an optional region and effect.",
+      "properties": {
+        "category": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Category"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The stated category."
+        },
+        "detail": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Change2"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "A stated molecular detail."
+        },
+        "effect": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Effect"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The stated activating or inactivating effect."
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Scope"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The stated region."
+        }
+      },
+      "type": "object"
+    },
+    "GeneSymbol": {
+      "description": "Source spelling of a gene symbol, with ASCII case-insensitive identity.",
+      "pattern": "^[A-Za-z][A-Za-z0-9._/@-]{0,254}$",
+      "type": "string"
+    },
+    "HgvsBound": {
+      "description": "One bound of a location.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "An exact bound.",
+          "properties": {
+            "exact": {
+              "$ref": "#/$defs/Position"
+            }
+          },
+          "required": [
+            "exact"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A bound between two positions.",
+          "properties": {
+            "between": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "$ref": "#/$defs/Position"
+                },
+                {
+                  "$ref": "#/$defs/Position"
+                }
+              ],
+              "type": "array"
+            }
+          },
+          "required": [
+            "between"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "HgvsProteinSite": {
+      "description": "A numbered reference residue.",
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/Position1",
+          "description": "The position counted from one."
+        },
+        "residue": {
+          "$ref": "#/$defs/Residue",
+          "description": "The reference residue."
+        }
+      },
+      "required": [
+        "residue",
+        "position"
+      ],
+      "type": "object"
+    },
+    "HlaSuffix": {
+      "description": "An HLA expression or protein group suffix.",
+      "enum": [
+        "N",
+        "L",
+        "S",
+        "C",
+        "A",
+        "Q",
+        "P"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "N",
+        "L",
+        "S",
+        "C",
+        "A",
+        "Q",
+        "P"
+      ]
+    },
+    "IscnChromosome": {
+      "description": "An autosome, sex chromosome or unknown chromosome.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "An autosome numbered 1 through 22.",
+          "properties": {
+            "autosome": {
+              "format": "uint8",
+              "maximum": 255,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "autosome"
+          ],
+          "type": "object"
+        },
+        {
+          "const": "x",
+          "description": "The X chromosome.",
+          "type": "string"
+        },
+        {
+          "const": "y",
+          "description": "The Y chromosome.",
+          "type": "string"
+        },
+        {
+          "const": "unknown",
+          "description": "An unknown chromosome, written ?.",
+          "type": "string"
+        }
+      ]
+    },
+    "Item": {
+      "description": "The chromosome finding inside an event.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "A whole chromosome.",
+          "properties": {
+            "whole": {
+              "$ref": "#/$defs/IscnChromosome"
+            }
+          },
+          "required": [
+            "whole"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A structural rearrangement.",
+          "properties": {
+            "rearrangement": {
+              "$ref": "#/$defs/Rearrangement"
+            }
+          },
+          "required": [
+            "rearrangement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A derivative with its ordered structural changes.",
+          "properties": {
+            "derivative": {
+              "$ref": "#/$defs/Derivative"
+            }
+          },
+          "required": [
+            "derivative"
+          ],
+          "type": "object"
+        },
+        {
+          "const": "marker",
+          "description": "An unidentified marker chromosome.",
+          "type": "string"
+        },
+        {
+          "const": "dmin",
+          "description": "Double minutes.",
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A neocentromere with its written path.",
+          "properties": {
+            "neo": {
+              "$ref": "#/$defs/Neo"
+            }
+          },
+          "required": [
+            "neo"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "KaryotypeClass": {
+      "description": "A stated karyotype class.",
+      "enum": [
+        "very_complex",
+        "complex",
+        "monosomal",
+        "normal"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "Very Complex karyotype",
+        "Complex karyotype",
+        "Monosomal karyotype",
+        "Normal karyotype"
+      ]
+    },
+    "Kind": {
+      "description": "What an alteration describes.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "A stated chromosome finding.",
+          "properties": {
+            "cytogenetic": {
+              "$ref": "#/$defs/Cytogenetic"
+            }
+          },
+          "required": [
+            "cytogenetic"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A whole-sample signature.",
+          "properties": {
+            "signature": {
+              "$ref": "#/$defs/Signature"
+            }
+          },
+          "required": [
+            "signature"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A whole gene subject and its stated change.",
+          "properties": {
+            "gene": {
+              "properties": {
+                "change": {
+                  "$ref": "#/$defs/Change",
+                  "description": "The stated change."
+                },
+                "subject": {
+                  "$ref": "#/$defs/GeneSymbol",
+                  "description": "The subject, without alias resolution or splitting."
+                }
+              },
+              "required": [
+                "subject",
+                "change"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "gene"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Level": {
+      "description": "A stated burden or risk level.",
+      "enum": [
+        "high",
+        "intermediate",
+        "medium",
+        "low"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "High",
+        "Intermediate",
+        "Medium",
+        "Low"
+      ]
+    },
+    "Location": {
+      "description": "Where an edit applies.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "One position.",
+          "properties": {
+            "point": {
+              "$ref": "#/$defs/Position"
+            }
+          },
+          "required": [
+            "point"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "An exact range.",
+          "properties": {
+            "range": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "$ref": "#/$defs/Position"
+                },
+                {
+                  "$ref": "#/$defs/Position"
+                }
+              ],
+              "type": "array"
+            }
+          },
+          "required": [
+            "range"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A range with uncertain bounds.",
+          "properties": {
+            "uncertain": {
+              "properties": {
+                "end": {
+                  "$ref": "#/$defs/HgvsBound",
+                  "description": "End bound."
+                },
+                "start": {
+                  "$ref": "#/$defs/HgvsBound",
+                  "description": "Start bound."
+                }
+              },
+              "required": [
+                "start",
+                "end"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "uncertain"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Mmr": {
+      "description": "A stated DNA mismatch repair finding.",
+      "enum": [
+        "deficient",
+        "proficient"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "Deficient DNA Mismatch Repair (dMMR)",
+        "Proficient DNA Mismatch Repair (pMMR)"
+      ]
+    },
+    "Molecule": {
+      "description": "The kind of sequence.",
+      "enum": [
+        "genomic",
+        "coding",
+        "noncoding",
+        "rna",
+        "mitochondrial",
+        "circular"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "g.",
+        "c.",
+        "n.",
+        "r.",
+        "m.",
+        "o."
+      ]
+    },
+    "Msi": {
+      "description": "A stated microsatellite instability class.",
+      "enum": [
+        "high",
+        "low",
+        "stable"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "High",
+        "Low",
+        "Stable"
+      ]
+    },
+    "NaBody": {
+      "description": "What a nucleotide description states.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "An edit at a location.",
+          "properties": {
+            "edit": {
+              "properties": {
+                "edit": {
+                  "$ref": "#/$defs/NaEdit",
+                  "description": "The sequence edit."
+                },
+                "location": {
+                  "$ref": "#/$defs/Location",
+                  "description": "The edited positions."
+                }
+              },
+              "required": [
+                "location",
+                "edit"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "edit"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A whole sequence outcome.",
+          "properties": {
+            "whole": {
+              "$ref": "#/$defs/Whole"
+            }
+          },
+          "required": [
+            "whole"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "NaChange": {
+      "description": "A nucleotide change.",
+      "properties": {
+        "body": {
+          "$ref": "#/$defs/NaBody",
+          "description": "What changed."
+        },
+        "molecule": {
+          "$ref": "#/$defs/Molecule",
+          "description": "The sequence kind."
+        }
+      },
+      "required": [
+        "molecule",
+        "body"
+      ],
+      "type": "object"
+    },
+    "NaEdit": {
+      "description": "A nucleotide edit.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "One base replaced by another.",
+          "properties": {
+            "substitution": {
+              "properties": {
+                "from": {
+                  "$ref": "#/$defs/Nucleotide",
+                  "description": "Reference base."
+                },
+                "to": {
+                  "$ref": "#/$defs/Nucleotide",
+                  "description": "Replacement base."
+                }
+              },
+              "required": [
+                "from",
+                "to"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "substitution"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Deleted bases, if stated.",
+          "properties": {
+            "deletion": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Nucleotides"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "deletion"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Duplicated bases, if stated.",
+          "properties": {
+            "duplication": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Nucleotides"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "duplication"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Inserted bases.",
+          "properties": {
+            "insertion": {
+              "$ref": "#/$defs/Nucleotides"
+            }
+          },
+          "required": [
+            "insertion"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Replacement bases.",
+          "properties": {
+            "delins": {
+              "properties": {
+                "deleted": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Nucleotides"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Deleted bases, when stated."
+                },
+                "inserted": {
+                  "$ref": "#/$defs/Nucleotides",
+                  "description": "Inserted replacement bases."
+                }
+              },
+              "required": [
+                "inserted"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "delins"
+          ],
+          "type": "object"
+        },
+        {
+          "const": "inversion",
+          "description": "Inverted sequence.",
+          "type": "string"
+        },
+        {
+          "const": "same",
+          "description": "Unchanged sequence.",
+          "type": "string"
+        },
+        {
+          "const": "unknown",
+          "description": "Unknown change.",
+          "type": "string"
+        }
+      ]
+    },
+    "Neo": {
+      "description": "A neocentromere and its written path endpoints.",
+      "properties": {
+        "chromosome": {
+          "$ref": "#/$defs/IscnChromosome",
+          "description": "The chromosome bearing the path."
+        },
+        "end": {
+          "$ref": "#/$defs/Site",
+          "description": "The path's end, followed by a colon in this notation."
+        },
+        "start": {
+          "$ref": "#/$defs/Site",
+          "description": "The path's start."
+        }
+      },
+      "required": [
+        "chromosome",
+        "start",
+        "end"
+      ],
+      "type": "object"
+    },
+    "Nucleotide": {
+      "description": "A nucleotide in an HGVS DNA or RNA expression.",
+      "type": "string"
+    },
+    "Nucleotides": {
+      "description": "A nonempty sequence of HGVS nucleotides.",
+      "type": "string"
+    },
+    "Origin": {
+      "description": "The stated source of an alteration.",
+      "enum": [
+        "germline",
+        "somatic"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "germline",
+        "somatic"
+      ]
+    },
+    "Part": {
+      "description": "One chromosome and its ordered breakpoints.",
+      "properties": {
+        "breakpoints": {
+          "description": "Its breakpoints in written order.",
+          "items": {
+            "$ref": "#/$defs/Breakpoint"
+          },
+          "type": "array"
+        },
+        "chromosome": {
+          "$ref": "#/$defs/IscnChromosome",
+          "description": "The chromosome involved."
+        }
+      },
+      "required": [
+        "chromosome",
+        "breakpoints"
+      ],
+      "type": "object"
+    },
+    "Ploidy": {
+      "description": "A stated ploidy class.",
+      "enum": [
+        "near_diploidy",
+        "near_triploidy",
+        "near_tetraploidy",
+        "hypodiploidy",
+        "hyperdiploidy",
+        "diploidy",
+        "triploidy",
+        "tetraploidy"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "Near diploidy",
+        "Near triploidy",
+        "Near tetraploidy",
+        "Hypodiploidy",
+        "Hyperdiploidy",
+        "Diploidy",
+        "Triploidy",
+        "Tetraploidy"
+      ]
+    },
+    "Position": {
+      "description": "One position.",
+      "properties": {
+        "anchor": {
+          "$ref": "#/$defs/PositionAnchor",
+          "description": "The anchor."
+        },
+        "offset": {
+          "description": "A nonzero intronic offset.",
+          "format": "int32",
+          "not": {
+            "const": 0
+          },
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "anchor"
+      ],
+      "type": "object"
+    },
+    "Position1": {
+      "description": "A positive one-based position, without an assembly or biological meaning.",
+      "format": "uint32",
+      "maximum": 4294967295,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "PositionAnchor": {
+      "description": "A checked coding or noncoding transcript anchor.",
+      "oneOf": [
+        {
+          "description": "A position before the coding start.",
+          "properties": {
+            "distance": {
+              "$ref": "#/$defs/Position1",
+              "description": "One-based distance before the coding start."
+            },
+            "kind": {
+              "const": "upstream",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "distance"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A position inside the coding sequence.",
+          "properties": {
+            "kind": {
+              "const": "coding",
+              "type": "string"
+            },
+            "position": {
+              "$ref": "#/$defs/Position1",
+              "description": "One-based coding position."
+            }
+          },
+          "required": [
+            "kind",
+            "position"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A position after the coding stop.",
+          "properties": {
+            "distance": {
+              "$ref": "#/$defs/Position1",
+              "description": "One-based distance after the coding stop."
+            },
+            "kind": {
+              "const": "downstream",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "distance"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A position on a noncoding transcript.",
+          "properties": {
+            "kind": {
+              "const": "noncoding",
+              "type": "string"
+            },
+            "position": {
+              "$ref": "#/$defs/Position1",
+              "description": "One-based noncoding transcript position."
+            }
+          },
+          "required": [
+            "kind",
+            "position"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "number": {
+              "$ref": "#/$defs/Position1"
+            }
+          },
+          "required": [
+            "number"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "upstream": {
+              "$ref": "#/$defs/Position1"
+            }
+          },
+          "required": [
+            "upstream"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "after_stop": {
+              "$ref": "#/$defs/Position1"
+            }
+          },
+          "required": [
+            "after_stop"
+          ],
+          "type": "object"
+        },
+        {
+          "const": "unknown"
+        }
+      ]
+    },
+    "ProteinChange": {
+      "description": "A protein change with no spelling choices retained.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "A replacement residue.",
+          "properties": {
+            "substitution": {
+              "properties": {
+                "site": {
+                  "$ref": "#/$defs/HgvsProteinSite",
+                  "description": "The reference site."
+                },
+                "to": {
+                  "$ref": "#/$defs/Residue",
+                  "description": "The replacement."
+                }
+              },
+              "required": [
+                "site",
+                "to"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "substitution"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A deleted site or range.",
+          "properties": {
+            "deletion": {
+              "$ref": "#/$defs/ProteinRange"
+            }
+          },
+          "required": [
+            "deletion"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A duplicated site or range.",
+          "properties": {
+            "duplication": {
+              "$ref": "#/$defs/ProteinRange"
+            }
+          },
+          "required": [
+            "duplication"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Residues inserted between two sites.",
+          "properties": {
+            "insertion": {
+              "properties": {
+                "after": {
+                  "$ref": "#/$defs/HgvsProteinSite",
+                  "description": "The left flank."
+                },
+                "before": {
+                  "$ref": "#/$defs/HgvsProteinSite",
+                  "description": "The right flank."
+                },
+                "inserted": {
+                  "description": "The inserted sequence.",
+                  "items": {
+                    "$ref": "#/$defs/Residue"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "after",
+                "before",
+                "inserted"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "insertion"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A replacement sequence.",
+          "properties": {
+            "delins": {
+              "properties": {
+                "inserted": {
+                  "description": "The replacement sequence.",
+                  "items": {
+                    "$ref": "#/$defs/Residue"
+                  },
+                  "type": "array"
+                },
+                "range": {
+                  "$ref": "#/$defs/ProteinRange",
+                  "description": "The replaced range."
+                }
+              },
+              "required": [
+                "range",
+                "inserted"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "delins"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A shifted reading frame.",
+          "properties": {
+            "frameshift": {
+              "properties": {
+                "site": {
+                  "$ref": "#/$defs/HgvsProteinSite",
+                  "description": "The first changed site."
+                },
+                "stop": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Distance"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "The distance to termination, if specified."
+                },
+                "to": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Residue"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "The new residue, if specified."
+                }
+              },
+              "required": [
+                "site"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "frameshift"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A longer protein at either end.",
+          "properties": {
+            "extension": {
+              "$ref": "#/$defs/Extension"
+            }
+          },
+          "required": [
+            "extension"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "No change at a site, over a range, or across the protein.\n\nHGVS writes `p.Ala2=`, `p.Ala2_Gly3=` and `p.=`. A one-site\nlocation serializes as the site itself, as it always has; a range\nserializes with `start` and `end`, as a deletion's range does.",
+          "properties": {
+            "same": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/SameLocation"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "same"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "An unknown change, either at a site or across the protein.",
+          "properties": {
+            "unknown": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/HgvsProteinSite"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "unknown"
+          ],
+          "type": "object"
+        },
+        {
+          "const": "no_protein",
+          "description": "No protein product.",
+          "type": "string"
+        }
+      ]
+    },
+    "ProteinRange": {
+      "description": "One site or an inclusive range.\n\nA written last site lies after the first. [`ProteinRange::new`] checks\nthat order, and the parser refuses text that breaks it.",
+      "properties": {
+        "end": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/HgvsProteinSite"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The last site, when written."
+        },
+        "start": {
+          "$ref": "#/$defs/HgvsProteinSite",
+          "description": "The first site."
+        }
+      },
+      "required": [
+        "start"
+      ],
+      "type": "object"
+    },
+    "Rearrangement": {
+      "description": "A structural change over ordered chromosome parts.",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/RearrangementKind",
+          "description": "The structural family."
+        },
+        "parts": {
+          "description": "Chromosomes and their corresponding breakpoint groups.",
+          "items": {
+            "$ref": "#/$defs/Part"
+          },
+          "type": "array"
+        },
+        "pseudo": {
+          "description": "The written pseudo qualifier.",
+          "type": "boolean"
+        },
+        "ring": {
+          "description": "A ring qualifier on a dicentric or tricentric structure.",
+          "type": "boolean"
+        },
+        "uncertain": {
+          "description": "Whether this structural change is uncertain.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "pseudo",
+        "ring",
+        "uncertain",
+        "parts"
+      ],
+      "type": "object"
+    },
+    "RearrangementKind": {
+      "description": "The structural change named by an ISCN marker.",
+      "enum": [
+        "tricentric",
+        "triplication",
+        "quadruplication",
+        "pulverization",
+        "homogeneously_staining_region",
+        "fragile_site",
+        "fission",
+        "chromatid_break",
+        "chromatid_exchange",
+        "chromatid_gap",
+        "dicentric",
+        "isodicentric",
+        "robertsonian",
+        "ring",
+        "translocation",
+        "deletion",
+        "duplication",
+        "inversion",
+        "insertion",
+        "isochromosome",
+        "additional_material"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "trc",
+        "trp",
+        "qdp",
+        "pvz",
+        "hsr",
+        "fra",
+        "fis",
+        "chtb",
+        "chte",
+        "chtg",
+        "dic",
+        "idic",
+        "rob",
+        "r",
+        "t",
+        "del",
+        "dup",
+        "inv",
+        "ins",
+        "i",
+        "add"
+      ]
+    },
+    "Residue": {
+      "enum": [
+        "Ala",
+        "Arg",
+        "Asn",
+        "Asp",
+        "Cys",
+        "Gln",
+        "Glu",
+        "Gly",
+        "His",
+        "Ile",
+        "Leu",
+        "Lys",
+        "Met",
+        "Phe",
+        "Pro",
+        "Ser",
+        "Thr",
+        "Trp",
+        "Tyr",
+        "Val",
+        "Sec",
+        "Pyl",
+        "Ter",
+        "Asx",
+        "Glx",
+        "Xaa"
+      ],
+      "type": "string"
+    },
+    "SameLocation": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/HgvsProteinSite"
+        },
+        {
+          "$ref": "#/$defs/ProteinRange"
+        }
+      ]
+    },
+    "Scope": {
+      "description": "The region to which an event applies.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "An inclusive coding interval.",
+          "properties": {
+            "coding_span": {
+              "properties": {
+                "first": {
+                  "description": "First coding position.",
+                  "format": "uint32",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "last": {
+                  "description": "Last coding position.",
+                  "format": "uint32",
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "first",
+                "last"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "coding_span"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "One exon or an inclusive range.",
+          "properties": {
+            "exons": {
+              "properties": {
+                "first": {
+                  "description": "The first exon.",
+                  "format": "uint16",
+                  "maximum": 65535,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "last": {
+                  "description": "The last exon in a range.",
+                  "format": "uint16",
+                  "maximum": 65535,
+                  "minimum": 0,
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "first"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "exons"
+          ],
+          "type": "object"
+        },
+        {
+          "const": "unnumbered_exon",
+          "description": "An exon without a stated number.",
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A stated codon number.",
+          "properties": {
+            "codon": {
+              "format": "uint32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "codon"
+          ],
+          "type": "object"
+        },
+        {
+          "const": "tkd",
+          "description": "The tyrosine kinase domain.",
+          "type": "string"
+        }
+      ]
+    },
+    "Score": {
+      "description": "A score preserves its stated system, bound and percentage unit.",
+      "properties": {
+        "bound": {
+          "$ref": "#/$defs/ScoreBound",
+          "description": "Its exact bound."
+        },
+        "percent": {
+          "description": "Whether a percent sign was stated.",
+          "type": "boolean"
+        },
+        "system": {
+          "$ref": "#/$defs/ScoringSystem",
+          "description": "The stated scoring system."
+        }
+      },
+      "required": [
+        "system",
+        "bound",
+        "percent"
+      ],
+      "type": "object"
+    },
+    "ScoreBound": {
+      "description": "A comparison, inclusive range, or IHC grade.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "A comparison with one exact decimal.",
+          "properties": {
+            "compare": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "$ref": "#/$defs/Comparison"
+                },
+                {
+                  "$ref": "#/$defs/Decimal"
+                }
+              ],
+              "type": "array"
+            }
+          },
+          "required": [
+            "compare"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Inclusive bounds, written with an equals sign.",
+          "properties": {
+            "between": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "$ref": "#/$defs/Decimal"
+                },
+                {
+                  "$ref": "#/$defs/Decimal"
+                }
+              ],
+              "type": "array"
+            }
+          },
+          "required": [
+            "between"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "An IHC grade with an optional comparison.",
+          "properties": {
+            "ihc_grade": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Comparison"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "$ref": "#/$defs/Decimal"
+                }
+              ],
+              "type": "array"
+            }
+          },
+          "required": [
+            "ihc_grade"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ScoringSystem": {
+      "description": "The written expression scoring system.",
+      "enum": [
+        "tps",
+        "cps",
+        "ic",
+        "tc",
+        "expression",
+        "tap",
+        "tips2_plus",
+        "ihc"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "TPS",
+        "CPS",
+        "IC",
+        "TC",
+        "Expression",
+        "TAP",
+        "TIPS2+",
+        "IHC"
+      ]
+    },
+    "Sign": {
+      "description": "An explicitly written gain or loss sign.",
+      "enum": [
+        "plus",
+        "minus"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "+",
+        "-"
+      ]
+    },
+    "Signature": {
+      "description": "A whole-sample signature, without an inferred threshold or result.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "Microsatellite instability.",
+          "properties": {
+            "msi": {
+              "$ref": "#/$defs/Msi"
+            }
+          },
+          "required": [
+            "msi"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "DNA mismatch repair.",
+          "properties": {
+            "mmr": {
+              "$ref": "#/$defs/Mmr"
+            }
+          },
+          "required": [
+            "mmr"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Tumor mutation burden.",
+          "properties": {
+            "tmb": {
+              "$ref": "#/$defs/Level"
+            }
+          },
+          "required": [
+            "tmb"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Polygenic risk.",
+          "properties": {
+            "polygenic_risk": {
+              "$ref": "#/$defs/Level"
+            }
+          },
+          "required": [
+            "polygenic_risk"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Homologous recombination deficiency.",
+          "properties": {
+            "hrd": {
+              "$ref": "#/$defs/Finding"
+            }
+          },
+          "required": [
+            "hrd"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Genomic loss of heterozygosity.",
+          "properties": {
+            "genomic_loh": {
+              "$ref": "#/$defs/Finding"
+            }
+          },
+          "required": [
+            "genomic_loh"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Circulating tumor DNA.",
+          "properties": {
+            "ctdna": {
+              "$ref": "#/$defs/Finding"
+            }
+          },
+          "required": [
+            "ctdna"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Site": {
+      "description": "A chromosome site and its stated uncertainty.",
+      "properties": {
+        "location": {
+          "$ref": "#/$defs/SiteKind",
+          "description": "The chromosome location."
+        },
+        "uncertain": {
+          "description": "Whether a question mark qualifies this location.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "location",
+        "uncertain"
+      ],
+      "type": "object"
+    },
+    "SiteKind": {
+      "description": "A chromosome band, arm, terminal, centromere or unknown location.",
+      "oneOf": [
+        {
+          "const": "unknown",
+          "description": "An unknown breakpoint, written ?.",
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A numbered band on an arm.",
+          "properties": {
+            "band": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "$ref": "#/$defs/Arm"
+                },
+                {
+                  "$ref": "#/$defs/Band"
+                }
+              ],
+              "type": "array"
+            }
+          },
+          "required": [
+            "band"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "An arm with no known band.",
+          "properties": {
+            "arm": {
+              "$ref": "#/$defs/Arm"
+            }
+          },
+          "required": [
+            "arm"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "The terminal end of an arm.",
+          "properties": {
+            "terminal": {
+              "$ref": "#/$defs/Arm"
+            }
+          },
+          "required": [
+            "terminal"
+          ],
+          "type": "object"
+        },
+        {
+          "const": "centromere",
+          "description": "The centromere, written cen.",
+          "type": "string"
+        }
+      ]
+    },
+    "Somy": {
+      "description": "A stated chromosome copy class.",
+      "enum": [
+        "nullisomy",
+        "monosomy",
+        "trisomy",
+        "tetrasomy",
+        "pentasomy",
+        "polysomy"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "Nullisomy",
+        "Monosomy",
+        "Trisomy",
+        "Tetrasomy",
+        "Pentasomy",
+        "Polysomy"
+      ]
+    },
+    "Star": {
+      "description": "A numbered star allele and its optional suffix.",
+      "properties": {
+        "number": {
+          "description": "The allele number as written, without interpretation.",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "suffix": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StarSuffix"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "A letter or decimal suballele number."
+        }
+      },
+      "required": [
+        "number"
+      ],
+      "type": "object"
+    },
+    "StarSuffix": {
+      "description": "A suffix on a star allele.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "An uppercase ASCII letter.",
+          "properties": {
+            "letter": {
+              "format": "uint8",
+              "maximum": 255,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "letter"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A decimal suballele number, rendered with at least three digits.",
+          "properties": {
+            "sub": {
+              "format": "uint16",
+              "maximum": 65535,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "sub"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Whole": {
+      "description": "A whole sequence outcome.",
+      "enum": [
+        "unknown",
+        "same",
+        "no_product",
+        "splice"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "?",
+        "=",
+        "0",
+        "spl"
+      ]
+    }
+  },
+  "$id": "biodata.alteration-alteration/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One alteration and its stated origin.",
+  "properties": {
+    "kind": {
+      "$ref": "#/$defs/Kind",
+      "description": "The subject and change."
+    },
+    "origin": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Origin"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The stated origin, when given."
+    }
+  },
+  "required": [
+    "kind"
+  ],
+  "title": "Alteration",
+  "type": "object"
+}

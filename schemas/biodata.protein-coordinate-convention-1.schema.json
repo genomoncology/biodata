@@ -1,0 +1,10 @@
+{
+  "$id": "biodata.protein-coordinate-convention/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Coordinate convention on the native feature before conversion.",
+  "enum": [
+    "one_based_inclusive"
+  ],
+  "title": "ProteinCoordinateConvention",
+  "type": "string"
+}

@@ -1,0 +1,62 @@
+{
+  "$defs": {
+    "Curie": {
+      "description": "Checked prefix:local ontology identifier.",
+      "pattern": "^[A-Za-z0-9_.-]+:[^:/\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\x00-\\x1f\\x7f-\\x9f][^:\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\x00-\\x1f\\x7f-\\x9f]*$",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.phenotype-association-count/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Native collection counts, without summing scopes or counting patients.",
+  "properties": {
+    "category": {
+      "$ref": "#/$defs/Curie",
+      "description": "Native category."
+    },
+    "count": {
+      "description": "Native closure-expanded count.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "count_direct": {
+      "description": "Native direct count.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "count_with_orthologs": {
+      "description": "Native count including orthologs, only when supplied.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "key": {
+      "$ref": "#/$defs/Curie",
+      "description": "Native category key."
+    },
+    "label": {
+      "description": "Native scope label.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "key",
+    "category"
+  ],
+  "title": "PhenotypeAssociationCount",
+  "type": "object"
+}

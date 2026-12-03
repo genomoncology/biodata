@@ -1,0 +1,91 @@
+{
+  "$defs": {
+    "ProteinIsoformStatus": {
+      "description": "Native UniProt alternative-product sequence status.",
+      "enum": [
+        "Displayed",
+        "Described",
+        "External"
+      ],
+      "type": "string"
+    },
+    "ProteinSequenceAvailability": {
+      "description": "Direct sequence availability is a retrieval fact, never constructed from another entry.",
+      "enum": [
+        "available",
+        "not_available",
+        "not_checked"
+      ],
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "UniProtIsoform": {
+      "description": "A stated UniProt accession with an optional positive isoform number; never imputes -1.",
+      "pattern": "^([OPQ][0-9][A-Z0-9]{3}[0-9]|[A-NR-Z][0-9]([A-Z][A-Z0-9]{2}[0-9]){1,2})(-[1-9][0-9]*)?$",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.protein-isoform/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One source alternative-product row; all stated identifiers stay together.",
+  "properties": {
+    "direct_sequence": {
+      "$ref": "#/$defs/ProteinSequenceAvailability",
+      "description": "Explicit direct-sequence retrieval state, independent of descriptive status."
+    },
+    "ids": {
+      "description": "All source-stated isoform identifiers, including External base identities.",
+      "items": {
+        "$ref": "#/$defs/UniProtIsoform"
+      },
+      "type": "array"
+    },
+    "name": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Source isoform name."
+    },
+    "sequence_ids": {
+      "description": "Source VSP sequence identifiers.",
+      "items": {
+        "$ref": "#/$defs/Text"
+      },
+      "type": "array"
+    },
+    "sequence_status": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ProteinIsoformStatus"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Native sequence status; no sequence is inferred from it."
+    },
+    "synonyms": {
+      "description": "Every source synonym.",
+      "items": {
+        "$ref": "#/$defs/Text"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "direct_sequence"
+  ],
+  "title": "ProteinIsoform",
+  "type": "object"
+}

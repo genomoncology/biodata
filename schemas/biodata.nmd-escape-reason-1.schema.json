@@ -1,0 +1,19 @@
+{
+  "$id": "biodata.nmd-escape-reason/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A reason for predicting escape from nonsense-mediated decay.",
+  "enum": [
+    "last_exon",
+    "near_last_junction",
+    "near_coding_start",
+    "long_exon"
+  ],
+  "title": "NmdEscapeReason",
+  "type": "string",
+  "x-enum-descriptions": [
+    "Premature stop in the last exon.",
+    "Premature stop near the last exon junction.",
+    "Premature stop near the coding start.",
+    "Premature stop in a long exon."
+  ]
+}

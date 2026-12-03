@@ -14,6 +14,15 @@ macro_rules! residues {
             $(#[doc = concat!("`", stringify!($variant), "`.")]
             $variant,)+
         }
+        #[cfg(feature = "schema")]
+        impl schemars::JsonSchema for Residue {
+            fn schema_name() -> std::borrow::Cow<'static, str> {
+                "Residue".into()
+            }
+            fn json_schema(_: &mut schemars::SchemaGenerator) -> schemars::Schema {
+                schemars::json_schema!({ "type": "string", "enum": [$(stringify!($variant)),+] })
+            }
+        }
         impl fmt::Display for Residue {
             fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
                 if f.alternate() {

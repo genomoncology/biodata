@@ -1,0 +1,36 @@
+{
+  "$id": "biodata.iscn-band/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A numbered chromosome band, with an optional one or two digit sub-band.",
+  "properties": {
+    "band": {
+      "format": "uint8",
+      "maximum": 255,
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "region": {
+      "format": "uint8",
+      "maximum": 255,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "sub": {
+      "format": "uint8",
+      "maximum": 255,
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "region"
+  ],
+  "title": "Band",
+  "type": "object"
+}

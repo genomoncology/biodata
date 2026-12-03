@@ -11,6 +11,7 @@ use winnow::token::one_of;
 /// A numbered star allele and its optional suffix.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct Star {
     /// The allele number as written, without interpretation.
     pub number: u16,
@@ -22,6 +23,7 @@ pub struct Star {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub enum StarSuffix {
     /// An uppercase ASCII letter.
     Letter(u8),

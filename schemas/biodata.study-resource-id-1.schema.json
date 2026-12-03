@@ -1,0 +1,8 @@
+{
+  "$id": "biodata.study-resource-id/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Exact cBioPortal resource identity scoped to one study.",
+  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+  "title": "StudyResourceId",
+  "type": "string"
+}

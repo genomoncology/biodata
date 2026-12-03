@@ -1,0 +1,13 @@
+{
+  "$id": "biodata.amp-asco-cap2017-level-code/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Checked AmpAscoCap2017Level codes.",
+  "enum": [
+    "level_a",
+    "level_b",
+    "level_c",
+    "level_d"
+  ],
+  "title": "AmpAscoCap2017LevelCode",
+  "type": "string"
+}

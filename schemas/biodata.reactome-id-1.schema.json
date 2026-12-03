@@ -1,0 +1,8 @@
+{
+  "$id": "biodata.reactome-id/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A checked human Reactome stable pathway identifier.",
+  "pattern": "^R-HSA-[1-9][0-9]*$",
+  "title": "ReactomeId",
+  "type": "string"
+}

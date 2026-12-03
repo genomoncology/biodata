@@ -1,0 +1,21 @@
+{
+  "$id": "biodata.trial-intervention-kind/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Native registry intervention type from the publisher enum metadata.",
+  "enum": [
+    "BEHAVIORAL",
+    "BIOLOGICAL",
+    "COMBINATION_PRODUCT",
+    "DEVICE",
+    "DIAGNOSTIC_TEST",
+    "DIETARY_SUPPLEMENT",
+    "DRUG",
+    "GENETIC",
+    "PROCEDURE",
+    "RADIATION",
+    "OTHER"
+  ],
+  "title": "TrialInterventionKind",
+  "type": "string",
+  "x-enum-open": true
+}

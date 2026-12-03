@@ -13,6 +13,7 @@ use winnow::token::one_of;
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub enum ProteinChange {
     /// A replacement residue.
     Substitution {
@@ -61,6 +62,7 @@ pub enum ProteinChange {
     /// serializes with `start` and `end`, as a deletion's range does.
     Same(
         #[cfg_attr(feature = "serde", serde(serialize_with = "same_location"))]
+        #[cfg_attr(feature = "schema", schemars(with = "Option<SameLocation<'static>>"))]
         Option<ProteinRange>,
     ),
     /// An unknown change, either at a site or across the protein.
@@ -71,6 +73,11 @@ pub enum ProteinChange {
 /// A numbered reference residue.
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
+#[cfg_attr(
+    feature = "schema",
+    derive(schemars::JsonSchema),
+    schemars(rename = "HgvsProteinSite")
+)]
 pub struct ProteinSite {
     /// The reference residue.
     pub residue: Residue,
@@ -83,6 +90,7 @@ pub struct ProteinSite {
 /// that order, and the parser refuses text that breaks it.
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct ProteinRange {
     /// The first site.
     pub start: ProteinSite,
@@ -129,6 +137,15 @@ impl fmt::Display for ProteinRangeError {
     }
 }
 impl std::error::Error for ProteinRangeError {}
+#[cfg(feature = "serde")]
+#[derive(serde::Serialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(untagged)]
+enum SameLocation<'a> {
+    Site(&'a ProteinSite),
+    Range(&'a ProteinRange),
+}
+
 /// Serialize an identity's location: a one-site range as the bare site,
 /// which keeps the bytes of `p.Ala2=`, and a longer range in full.
 #[cfg(feature = "serde")]
@@ -140,16 +157,17 @@ fn same_location<S: serde::Serializer>(
     location: &Option<ProteinRange>,
     serializer: S,
 ) -> std::result::Result<S::Ok, S::Error> {
-    match location {
-        None => serializer.serialize_none(),
-        Some(ProteinRange { start, end: None }) => serializer.serialize_some(start),
-        Some(range) => serializer.serialize_some(range),
-    }
+    let wire = location.as_ref().map(|range| match range {
+        ProteinRange { start, end: None } => SameLocation::Site(start),
+        _ => SameLocation::Range(range),
+    });
+    serde::Serialize::serialize(&wire, serializer)
 }
 /// An extension at the start or stop.
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub enum Extension {
     /// Extension upstream of the initiation site.
     Start {
@@ -175,6 +193,7 @@ pub enum Extension {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub enum Distance {
     /// The stated distance.
     Known(u32),

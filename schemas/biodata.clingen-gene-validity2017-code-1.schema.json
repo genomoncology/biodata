@@ -1,0 +1,15 @@
+{
+  "$id": "biodata.clingen-gene-validity2017-code/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "enum": [
+    "definitive",
+    "strong",
+    "moderate",
+    "limited",
+    "disputed",
+    "refuted",
+    "no_known_disease_relationship"
+  ],
+  "title": "ClingenGeneValidity2017Code",
+  "type": "string"
+}

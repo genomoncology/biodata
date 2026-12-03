@@ -1,0 +1,73 @@
+{
+  "$defs": {
+    "WhoIvdRow": {
+      "description": "One original WHO CSV row; each repeated field retains its own row scope.",
+      "properties": {
+        "assay_format": {
+          "description": "Complete native assay format cell; no interpretation or inferred date.",
+          "type": "string"
+        },
+        "manufacturer": {
+          "description": "Complete native manufacturer cell; no interpretation or inferred date.",
+          "type": "string"
+        },
+        "marker": {
+          "description": "Complete native marker cell; no interpretation or inferred date.",
+          "type": "string"
+        },
+        "prequalification_year": {
+          "description": "Complete native prequalification year cell; no interpretation or inferred date.",
+          "type": "string"
+        },
+        "product_code": {
+          "description": "Complete native product code cell; no interpretation or inferred date.",
+          "type": "string"
+        },
+        "product_name": {
+          "description": "Complete native product name cell; no interpretation or inferred date.",
+          "type": "string"
+        },
+        "regulatory_version": {
+          "description": "Complete native regulatory version cell; no interpretation or inferred date.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "product_name",
+        "product_code",
+        "assay_format",
+        "manufacturer",
+        "marker",
+        "regulatory_version",
+        "prequalification_year"
+      ],
+      "type": "object"
+    },
+    "WhoProductId": {
+      "description": "WHO product listing identity, independent of product codes.",
+      "pattern": "^[0-9]{4,5}-([0-9]{3}|[0-9]{5})-[0-9]{2}$",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.who-ivd-product/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Whole WHO listing, retaining each original product-code row in source order.",
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/WhoProductId",
+      "description": "Native product listing identity."
+    },
+    "native_rows": {
+      "description": "All original rows belonging to this exact product, without clipping.",
+      "items": {
+        "$ref": "#/$defs/WhoIvdRow"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "id"
+  ],
+  "title": "WhoIvdProduct",
+  "type": "object"
+}

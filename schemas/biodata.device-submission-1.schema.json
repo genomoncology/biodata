@@ -1,0 +1,144 @@
+{
+  "$defs": {
+    "PmaNumber": {
+      "description": "Native FDA PMA base application number.",
+      "pattern": "^P[0-9]{6}$",
+      "type": "string"
+    },
+    "PmaSupplementCell": {
+      "description": "Native PMA supplement cell; empty denotes base and never becomes S000.",
+      "pattern": "^($|S(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2}))$",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.device-submission/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One FDA PMA record; an absent supplement differs from a native empty base cell.",
+  "properties": {
+    "advisory_committee": {
+      "description": "Native advisory_committee; explicit empty and absent remain distinct.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "advisory_committee_description": {
+      "description": "Native advisory_committee_description; explicit empty and absent remain distinct.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "ao_statement": {
+      "description": "Native ao_statement; explicit empty and absent remain distinct.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "applicant": {
+      "description": "Native applicant; explicit empty and absent remain distinct.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "date_received": {
+      "description": "Native date_received; explicit empty and absent remain distinct.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "decision_code": {
+      "description": "Native decision_code; explicit empty and absent remain distinct.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "decision_date": {
+      "description": "Native decision_date; explicit empty and absent remain distinct.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "docket_number": {
+      "description": "Native docket_number; explicit empty and absent remain distinct.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "expedited_review_flag": {
+      "description": "Native expedited_review_flag; explicit empty and absent remain distinct.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "fed_reg_notice_date": {
+      "description": "Native fed_reg_notice_date; explicit empty and absent remain distinct.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "generic_name": {
+      "description": "Native generic_name; explicit empty and absent remain distinct.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pma_number": {
+      "$ref": "#/$defs/PmaNumber",
+      "description": "Native base application."
+    },
+    "product_code": {
+      "description": "Native product_code; explicit empty and absent remain distinct.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "supplement_number": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PmaSupplementCell"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Native supplement cell; Some(\"\") denotes the captured base, None denotes absent."
+    },
+    "supplement_reason": {
+      "description": "Native supplement_reason; explicit empty and absent remain distinct.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "supplement_type": {
+      "description": "Native supplement_type; explicit empty and absent remain distinct.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "trade_name": {
+      "description": "Native trade_name; explicit empty and absent remain distinct.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "pma_number"
+  ],
+  "title": "DeviceSubmission",
+  "type": "object"
+}

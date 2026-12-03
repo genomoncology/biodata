@@ -1,0 +1,7 @@
+{
+  "$id": "biodata.source-text/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Unchanged free source text, including empty values and surrounding whitespace.",
+  "title": "SourceText",
+  "type": "string"
+}

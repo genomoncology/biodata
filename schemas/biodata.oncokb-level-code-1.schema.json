@@ -1,0 +1,22 @@
+{
+  "$id": "biodata.oncokb-level-code/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Source-defined OncoKB vocabulary.",
+  "enum": [
+    "level_1",
+    "level_2",
+    "level_3a",
+    "level_3b",
+    "level_4",
+    "level_r1",
+    "level_r2",
+    "level_dx1",
+    "level_dx2",
+    "level_dx3",
+    "level_px1",
+    "level_px2",
+    "level_px3"
+  ],
+  "title": "OncokbLevelCode",
+  "type": "string"
+}

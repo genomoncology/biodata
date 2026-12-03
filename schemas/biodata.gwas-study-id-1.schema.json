@@ -1,0 +1,8 @@
+{
+  "$id": "biodata.gwas-study-id/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Exact Catalog study accession; case and leading zeros survive.",
+  "pattern": "^GCST(?=[0-9]{6,}$)[0-9]*[1-9][0-9]*$",
+  "title": "GwasStudyId",
+  "type": "string"
+}

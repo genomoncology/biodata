@@ -1,0 +1,11 @@
+{
+  "$id": "biodata.population-sex/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Sex stratum stated by a population source.",
+  "enum": [
+    "xx",
+    "xy"
+  ],
+  "title": "PopulationSex",
+  "type": "string"
+}

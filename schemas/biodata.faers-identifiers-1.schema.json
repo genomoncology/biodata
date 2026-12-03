@@ -1,0 +1,79 @@
+{
+  "$id": "biodata.faers-identifiers/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Only the seven reviewed harmonized identifier collections; no administered-product inference.",
+  "properties": {
+    "application_number": {
+      "description": "Ordered native application_number strings; missing differs from empty.",
+      "items": {
+        "type": "string"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "package_ndc": {
+      "description": "Ordered native package_ndc strings; missing differs from empty.",
+      "items": {
+        "type": "string"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "product_ndc": {
+      "description": "Ordered native product_ndc strings; missing differs from empty.",
+      "items": {
+        "type": "string"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "rxcui": {
+      "description": "Ordered native rxcui strings; missing differs from empty.",
+      "items": {
+        "type": "string"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "spl_id": {
+      "description": "Ordered native spl_id strings; missing differs from empty.",
+      "items": {
+        "type": "string"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "spl_set_id": {
+      "description": "Ordered native spl_set_id strings; missing differs from empty.",
+      "items": {
+        "type": "string"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "unii": {
+      "description": "Ordered native unii strings; missing differs from empty.",
+      "items": {
+        "type": "string"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    }
+  },
+  "title": "FaersIdentifiers",
+  "type": "object"
+}

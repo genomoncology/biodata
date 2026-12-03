@@ -1,0 +1,12 @@
+{
+  "$id": "biodata.trial-sex/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Source-native registry value.",
+  "enum": [
+    "ALL",
+    "FEMALE",
+    "MALE"
+  ],
+  "title": "TrialSex",
+  "type": "string"
+}

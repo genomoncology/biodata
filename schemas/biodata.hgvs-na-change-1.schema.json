@@ -1,0 +1,501 @@
+{
+  "$defs": {
+    "HgvsBound": {
+      "description": "One bound of a location.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "An exact bound.",
+          "properties": {
+            "exact": {
+              "$ref": "#/$defs/Position"
+            }
+          },
+          "required": [
+            "exact"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A bound between two positions.",
+          "properties": {
+            "between": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "$ref": "#/$defs/Position"
+                },
+                {
+                  "$ref": "#/$defs/Position"
+                }
+              ],
+              "type": "array"
+            }
+          },
+          "required": [
+            "between"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Location": {
+      "description": "Where an edit applies.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "One position.",
+          "properties": {
+            "point": {
+              "$ref": "#/$defs/Position"
+            }
+          },
+          "required": [
+            "point"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "An exact range.",
+          "properties": {
+            "range": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "$ref": "#/$defs/Position"
+                },
+                {
+                  "$ref": "#/$defs/Position"
+                }
+              ],
+              "type": "array"
+            }
+          },
+          "required": [
+            "range"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A range with uncertain bounds.",
+          "properties": {
+            "uncertain": {
+              "properties": {
+                "end": {
+                  "$ref": "#/$defs/HgvsBound",
+                  "description": "End bound."
+                },
+                "start": {
+                  "$ref": "#/$defs/HgvsBound",
+                  "description": "Start bound."
+                }
+              },
+              "required": [
+                "start",
+                "end"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "uncertain"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Molecule": {
+      "description": "The kind of sequence.",
+      "enum": [
+        "genomic",
+        "coding",
+        "noncoding",
+        "rna",
+        "mitochondrial",
+        "circular"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "g.",
+        "c.",
+        "n.",
+        "r.",
+        "m.",
+        "o."
+      ]
+    },
+    "NaBody": {
+      "description": "What a nucleotide description states.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "An edit at a location.",
+          "properties": {
+            "edit": {
+              "properties": {
+                "edit": {
+                  "$ref": "#/$defs/NaEdit",
+                  "description": "The sequence edit."
+                },
+                "location": {
+                  "$ref": "#/$defs/Location",
+                  "description": "The edited positions."
+                }
+              },
+              "required": [
+                "location",
+                "edit"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "edit"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A whole sequence outcome.",
+          "properties": {
+            "whole": {
+              "$ref": "#/$defs/Whole"
+            }
+          },
+          "required": [
+            "whole"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "NaEdit": {
+      "description": "A nucleotide edit.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "One base replaced by another.",
+          "properties": {
+            "substitution": {
+              "properties": {
+                "from": {
+                  "$ref": "#/$defs/Nucleotide",
+                  "description": "Reference base."
+                },
+                "to": {
+                  "$ref": "#/$defs/Nucleotide",
+                  "description": "Replacement base."
+                }
+              },
+              "required": [
+                "from",
+                "to"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "substitution"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Deleted bases, if stated.",
+          "properties": {
+            "deletion": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Nucleotides"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "deletion"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Duplicated bases, if stated.",
+          "properties": {
+            "duplication": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Nucleotides"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "duplication"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Inserted bases.",
+          "properties": {
+            "insertion": {
+              "$ref": "#/$defs/Nucleotides"
+            }
+          },
+          "required": [
+            "insertion"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Replacement bases.",
+          "properties": {
+            "delins": {
+              "properties": {
+                "deleted": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Nucleotides"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Deleted bases, when stated."
+                },
+                "inserted": {
+                  "$ref": "#/$defs/Nucleotides",
+                  "description": "Inserted replacement bases."
+                }
+              },
+              "required": [
+                "inserted"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "delins"
+          ],
+          "type": "object"
+        },
+        {
+          "const": "inversion",
+          "description": "Inverted sequence.",
+          "type": "string"
+        },
+        {
+          "const": "same",
+          "description": "Unchanged sequence.",
+          "type": "string"
+        },
+        {
+          "const": "unknown",
+          "description": "Unknown change.",
+          "type": "string"
+        }
+      ]
+    },
+    "Nucleotide": {
+      "description": "A nucleotide in an HGVS DNA or RNA expression.",
+      "type": "string"
+    },
+    "Nucleotides": {
+      "description": "A nonempty sequence of HGVS nucleotides.",
+      "type": "string"
+    },
+    "Position": {
+      "description": "One position.",
+      "properties": {
+        "anchor": {
+          "$ref": "#/$defs/PositionAnchor",
+          "description": "The anchor."
+        },
+        "offset": {
+          "description": "A nonzero intronic offset.",
+          "format": "int32",
+          "not": {
+            "const": 0
+          },
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "anchor"
+      ],
+      "type": "object"
+    },
+    "Position1": {
+      "description": "A positive one-based position, without an assembly or biological meaning.",
+      "format": "uint32",
+      "maximum": 4294967295,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "PositionAnchor": {
+      "description": "A checked coding or noncoding transcript anchor.",
+      "oneOf": [
+        {
+          "description": "A position before the coding start.",
+          "properties": {
+            "distance": {
+              "$ref": "#/$defs/Position1",
+              "description": "One-based distance before the coding start."
+            },
+            "kind": {
+              "const": "upstream",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "distance"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A position inside the coding sequence.",
+          "properties": {
+            "kind": {
+              "const": "coding",
+              "type": "string"
+            },
+            "position": {
+              "$ref": "#/$defs/Position1",
+              "description": "One-based coding position."
+            }
+          },
+          "required": [
+            "kind",
+            "position"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A position after the coding stop.",
+          "properties": {
+            "distance": {
+              "$ref": "#/$defs/Position1",
+              "description": "One-based distance after the coding stop."
+            },
+            "kind": {
+              "const": "downstream",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "distance"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A position on a noncoding transcript.",
+          "properties": {
+            "kind": {
+              "const": "noncoding",
+              "type": "string"
+            },
+            "position": {
+              "$ref": "#/$defs/Position1",
+              "description": "One-based noncoding transcript position."
+            }
+          },
+          "required": [
+            "kind",
+            "position"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "number": {
+              "$ref": "#/$defs/Position1"
+            }
+          },
+          "required": [
+            "number"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "upstream": {
+              "$ref": "#/$defs/Position1"
+            }
+          },
+          "required": [
+            "upstream"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "after_stop": {
+              "$ref": "#/$defs/Position1"
+            }
+          },
+          "required": [
+            "after_stop"
+          ],
+          "type": "object"
+        },
+        {
+          "const": "unknown"
+        }
+      ]
+    },
+    "Whole": {
+      "description": "A whole sequence outcome.",
+      "enum": [
+        "unknown",
+        "same",
+        "no_product",
+        "splice"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "?",
+        "=",
+        "0",
+        "spl"
+      ]
+    }
+  },
+  "$id": "biodata.hgvs-na-change/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A nucleotide change.",
+  "properties": {
+    "body": {
+      "$ref": "#/$defs/NaBody",
+      "description": "What changed."
+    },
+    "molecule": {
+      "$ref": "#/$defs/Molecule",
+      "description": "The sequence kind."
+    }
+  },
+  "required": [
+    "molecule",
+    "body"
+  ],
+  "title": "NaChange",
+  "type": "object"
+}

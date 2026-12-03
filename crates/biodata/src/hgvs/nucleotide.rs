@@ -13,6 +13,7 @@ use winnow::token::{any, one_of};
 /// A nucleotide change.
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct NaChange {
     /// The sequence kind.
     pub molecule: Molecule,
@@ -33,6 +34,7 @@ crate::table::text_table!(Molecule, "The kind of sequence.", |text| text, {
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub enum NaBody {
     /// An edit at a location.
     Edit {
@@ -56,6 +58,7 @@ crate::table::text_table!(Whole, "A whole sequence outcome.", |text| text, {
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub enum Location {
     /// One position.
     Point(Position),
@@ -74,6 +77,11 @@ pub enum Location {
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
+#[cfg_attr(
+    feature = "schema",
+    derive(schemars::JsonSchema),
+    schemars(rename = "HgvsBound")
+)]
 pub enum Bound {
     /// An exact bound.
     Exact(Position),
@@ -84,6 +92,7 @@ pub enum Bound {
 /// One position.
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct Position {
     /// The anchor.
     pub anchor: PositionAnchor,
@@ -96,6 +105,7 @@ pub struct Position {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(tag = "kind", rename_all = "snake_case"))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub enum Anchor {
     /// A position before the coding start.
     Upstream {
@@ -140,6 +150,39 @@ pub enum PositionAnchor {
     Unknown,
 }
 
+#[cfg(feature = "schema")]
+impl schemars::JsonSchema for PositionAnchor {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "PositionAnchor".into()
+    }
+
+    fn json_schema(generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        // Transcript anchors already have tagged object shapes. Add the
+        // other wire forms alongside those objects in the same union.
+        let mut schema = Anchor::json_schema(generator);
+        if let Some(choices) = schema
+            .get_mut("oneOf")
+            .and_then(|value| value.as_array_mut())
+        {
+            for field in ["number", "upstream", "after_stop"] {
+                let mut properties = std::collections::BTreeMap::new();
+                properties.insert(field, generator.subschema_for::<Position1>());
+                choices.push(
+                    schemars::json_schema!({
+                        "type": "object",
+                        "properties": properties,
+                        "required": [field],
+                        "additionalProperties": false
+                    })
+                    .to_value(),
+                );
+            }
+            choices.push(schemars::json_schema!({ "const": "unknown" }).to_value());
+        }
+        schema
+    }
+}
+
 #[cfg(feature = "serde")]
 #[cfg(feature = "serde")]
 impl serde::Serialize for PositionAnchor {
@@ -165,6 +208,7 @@ impl serde::Serialize for PositionAnchor {
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub enum NaEdit {
     /// One base replaced by another.
     Substitution {

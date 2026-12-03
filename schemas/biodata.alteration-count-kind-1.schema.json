@@ -1,0 +1,19 @@
+{
+  "$id": "biodata.alteration-count-kind/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The subject of an aberration count.",
+  "enum": [
+    "chromosome",
+    "numerical",
+    "structural",
+    "total"
+  ],
+  "title": "CountKind",
+  "type": "string",
+  "x-enum-descriptions": [
+    "ChrCount",
+    "NumVarCount",
+    "StrucVarCount",
+    "TotalVarCount"
+  ]
+}

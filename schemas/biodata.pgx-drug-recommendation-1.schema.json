@@ -1,0 +1,186 @@
+{
+  "$defs": {
+    "Curie": {
+      "description": "Checked prefix:local ontology identifier.",
+      "pattern": "^[A-Za-z0-9_.-]+:[^:/\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\x00-\\x1f\\x7f-\\x9f][^:\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\x00-\\x1f\\x7f-\\x9f]*$",
+      "type": "string"
+    },
+    "IdentifierNamespace": {
+      "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "Identifier_int64": {
+      "description": "An authority and its unchanged native identifier; unknown means the authority was not stated.",
+      "properties": {
+        "id": {
+          "description": "Native identifier value, with its original scalar type and precision.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "namespace": {
+          "$ref": "#/$defs/IdentifierNamespace",
+          "description": "Native authority spelling; the literal unknown carries an unstated authority."
+        }
+      },
+      "required": [
+        "namespace",
+        "id"
+      ],
+      "type": "object",
+      "x-identifier": true
+    }
+  },
+  "$id": "biodata.pgx-drug-recommendation/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Source-native PgxDrugRecommendation fields; no clinical interpretation.",
+  "properties": {
+    "activityscore": {
+      "additionalProperties": false,
+      "description": "Native `activityscore`; literal source value.",
+      "patternProperties": {
+        "^[A-Za-z][A-Za-z0-9._/@-]{0,254}$": {
+          "type": "string"
+        }
+      },
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "allelestatus": {
+      "additionalProperties": false,
+      "description": "Native `allelestatus`; literal source value.",
+      "patternProperties": {
+        "^[A-Za-z][A-Za-z0-9._/@-]{0,254}$": {
+          "type": "string"
+        }
+      },
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "alternatedrugavailable": {
+      "description": "Native `alternatedrugavailable`; literal source value.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "classification": {
+      "description": "Native `classification`; literal source value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "comments": {
+      "description": "Native `comments`; literal source value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "dosinginformation": {
+      "description": "Native `dosinginformation`; literal source value.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "drugid": {
+      "$ref": "#/$defs/Curie",
+      "description": "Native `drugid`; literal source value."
+    },
+    "drugrecommendation": {
+      "description": "Native `drugrecommendation`; literal source value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "guidelineid": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Identifier_int64"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Native `guidelineid`; literal source value."
+    },
+    "id": {
+      "$ref": "#/$defs/Identifier_int64",
+      "description": "Native `id`; literal source value."
+    },
+    "implications": {
+      "additionalProperties": false,
+      "description": "Native `implications`; literal source value.",
+      "patternProperties": {
+        "^[A-Za-z][A-Za-z0-9._/@-]{0,254}$": {
+          "type": "string"
+        }
+      },
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "lookupkey": {
+      "additionalProperties": false,
+      "description": "Native `lookupkey`; literal source value.",
+      "patternProperties": {
+        "^[A-Za-z][A-Za-z0-9._/@-]{0,254}$": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "otherprescribingguidance": {
+      "description": "Native `otherprescribingguidance`; literal source value.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "phenotypes": {
+      "additionalProperties": false,
+      "description": "Native `phenotypes`; literal source value.",
+      "patternProperties": {
+        "^[A-Za-z][A-Za-z0-9._/@-]{0,254}$": {
+          "type": "string"
+        }
+      },
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "population": {
+      "description": "Native `population`; literal source value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "version": {
+      "description": "Native `version`; literal source value.",
+      "format": "int64",
+      "type": [
+        "integer",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "drugid",
+    "lookupkey"
+  ],
+  "title": "PgxDrugRecommendation",
+  "type": "object"
+}

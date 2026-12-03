@@ -1,0 +1,122 @@
+{
+  "$defs": {
+    "GeneSymbol": {
+      "description": "Source spelling of a gene symbol, with ASCII case-insensitive identity.",
+      "pattern": "^[A-Za-z][A-Za-z0-9._/@-]{0,254}$",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.pgx-diplotype-result/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Source-native PgxDiplotypeResult fields; no clinical interpretation.\n```compile_fail\nfn interpret(value: biodata::PgxDiplotypeResult) -> biodata::Statement { value }\n```",
+  "properties": {
+    "activityvalue1": {
+      "description": "Native `activityvalue1`; literal source value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "activityvalue2": {
+      "description": "Native `activityvalue2`; literal source value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "consultationtext": {
+      "description": "Native `consultationtext`; literal source value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "description": {
+      "description": "Native `description`; literal source value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "diplotype": {
+      "description": "Native `diplotype`; literal source value.",
+      "type": "string"
+    },
+    "diplotypekey": {
+      "additionalProperties": false,
+      "description": "Native `diplotypekey`; literal source value.",
+      "patternProperties": {
+        "^[A-Za-z][A-Za-z0-9._/@-]{0,254}$": {
+          "additionalProperties": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "object"
+        }
+      },
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "ehrpriority": {
+      "description": "Native `ehrpriority`; literal source value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "function1": {
+      "description": "Native `function1`; literal source value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "function2": {
+      "description": "Native `function2`; literal source value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "generesult": {
+      "description": "Native `generesult`; literal source value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "genesymbol": {
+      "$ref": "#/$defs/GeneSymbol",
+      "description": "Native `genesymbol`; literal source value."
+    },
+    "lookupkey": {
+      "additionalProperties": false,
+      "description": "Native `lookupkey`; literal source value.",
+      "patternProperties": {
+        "^[A-Za-z][A-Za-z0-9._/@-]{0,254}$": {
+          "type": "string"
+        }
+      },
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "totalactivityscore": {
+      "description": "Native `totalactivityscore`; literal source value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "genesymbol",
+    "diplotype"
+  ],
+  "title": "PgxDiplotypeResult",
+  "type": "object"
+}

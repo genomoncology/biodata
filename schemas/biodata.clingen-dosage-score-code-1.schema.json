@@ -1,0 +1,14 @@
+{
+  "$id": "biodata.clingen-dosage-score-code/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "enum": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "30",
+    "40"
+  ],
+  "title": "ClingenDosageScoreCode",
+  "type": "string"
+}
