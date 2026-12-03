@@ -1,7 +1,7 @@
 //! Public article identity and publication relation contracts.
 #![cfg(feature = "schema")]
 
-use biodata::{Article, MeshHeading};
+use biodata::{Article, ArticleIdentity, MeshHeading};
 
 #[test]
 fn an_article_requires_a_checked_identity_and_retains_correction_direction() {
@@ -11,6 +11,11 @@ fn an_article_requires_a_checked_identity_and_retains_correction_direction() {
     });
     let mut record = serde_json::json!({"authors": [], "corrections": [correction]});
     assert!(!schema.is_valid(&record));
+    assert!(
+        serde_json::from_value::<ArticleIdentity>(serde_json::json!([null, "1", null, null]))
+            .is_err(),
+        "standalone identity rejects positional JSON"
+    );
     assert!(serde_json::from_value::<Article>(record.clone()).is_err());
 
     record["pmid"] = serde_json::json!("1");

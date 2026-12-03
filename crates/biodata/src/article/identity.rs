@@ -4,10 +4,9 @@ macro_rules! identity {
     ($( $(#[$doc:meta])* $field:ident: $ty:ident => $schema:literal, )*) => {
         /// The checked identifiers of a publication, at least one of which is present.
         #[derive(Clone, Debug, PartialEq, Eq)]
-        #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
-        #[cfg_attr(feature = "serde", serde(try_from = "IdentityFields"))]
+        #[cfg_attr(feature = "serde", derive(serde::Serialize))]
         #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
-        #[cfg_attr(feature = "schema", schemars(!try_from, extend("anyOf" = [
+        #[cfg_attr(feature = "schema", schemars(extend("anyOf" = [
             $({"required": [stringify!($field)]}),*
         ])))]
         pub struct ArticleIdentity {
@@ -27,6 +26,9 @@ macro_rules! identity {
                 $field: Option<$ty>,
             )*
         }
+
+        #[cfg(feature = "serde")]
+        crate::serde_object::object_deserialize!(ArticleIdentity, IdentityFields);
 
         #[cfg(feature = "serde")]
         impl TryFrom<IdentityFields> for ArticleIdentity {
