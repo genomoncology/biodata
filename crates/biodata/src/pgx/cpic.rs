@@ -46,10 +46,10 @@ crate::serde_object::object_record! {
         pub drugname: Option<Box<str>>,
         /// Gene symbol supplied by CPIC.
         pub genesymbol: GeneSymbol,
-        /// Name of the guideline.
+        /// Title of the CPIC prescribing guideline covering the record.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub guidelinename: Option<Box<str>>,
-        /// URL of the guideline.
+        /// Web address of the published CPIC prescribing guideline.
         #[cfg_attr(feature = "schema", schemars(extend("format" = "uri")))]
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub guidelineurl: Option<Box<str>>,
@@ -89,10 +89,10 @@ crate::serde_object::object_record! {
         /// Name of the drug to which the record applies.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub drugname: Option<Box<str>>,
-        /// Name of the guideline.
+        /// Title of the CPIC prescribing guideline covering the record.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub guidelinename: Option<Box<str>>,
-        /// URL of the guideline.
+        /// Web address of the published CPIC prescribing guideline.
         #[cfg_attr(feature = "schema", schemars(extend("format" = "uri")))]
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub guidelineurl: Option<Box<str>>,
@@ -192,9 +192,9 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct PgxGuidelineReference {
-        /// Name of the guideline.
+        /// Title of the CPIC prescribing guideline covering the record.
         pub guideline_name: Box<str>,
-        /// URL of the guideline.
+        /// Web address of the published CPIC prescribing guideline.
         #[cfg_attr(feature = "schema", schemars(extend("format" = "uri")))]
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub guideline_url: Option<Box<str>>,

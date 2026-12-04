@@ -38,14 +38,14 @@ crate::serde_object::object_record! {
     pub struct PgxCrossReference {
         /// Published record identifier.
         pub id: crate::Identifier<i64>,
-        /// Resource name as text.
+        /// Name of the registry or database that owns the linked record.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub resource: Option<Box<str>>,
         /// Identifier within the named resource from ClinPGx's `resourceId`.
         #[cfg_attr(feature = "serde", serde(rename = "resourceId"))]
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub resource_id: Option<Box<str>>,
-        /// Source URL.
+        /// Web address supplied for the external cross-reference.
         #[cfg_attr(feature = "schema", schemars(extend("format" = "uri")))]
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub _url: Option<Box<str>>,
@@ -174,7 +174,7 @@ crate::serde_object::object_record! {
     pub struct PgxEvidenceTerm {
         /// Published record identifier.
         pub id: crate::Identifier<i64>,
-        /// Resource name as text.
+        /// Name of the registry or database that owns the linked record.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub resource: Option<Box<str>>,
         /// Label used to display this evidence rating.
