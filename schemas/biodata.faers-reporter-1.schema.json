@@ -4,7 +4,7 @@
   "description": "Source reporter fields; qualification may be absent.",
   "properties": {
     "country": {
-      "description": "Native country string, including a present empty value.",
+      "description": "Reporter's country code as text, retaining empty strings from FDA FAERS's `reportercountry`.",
       "type": [
         "string",
         "null"

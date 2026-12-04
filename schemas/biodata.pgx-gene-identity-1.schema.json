@@ -39,7 +39,7 @@
           "type": "null"
         }
       ],
-      "description": "Native `clinpgxid`; literal source value."
+      "description": "ClinPGx accession."
     },
     "ensemblid": {
       "anyOf": [
@@ -50,7 +50,7 @@
           "type": "null"
         }
       ],
-      "description": "Native `ensemblid`; literal source value."
+      "description": "Ensembl gene accession."
     },
     "hgncid": {
       "anyOf": [
@@ -61,10 +61,10 @@
           "type": "null"
         }
       ],
-      "description": "Native `hgncid`; literal source value."
+      "description": "HGNC gene identifier."
     },
     "lookupmethod": {
-      "description": "Native `lookupmethod`; literal source value.",
+      "description": "Lookup method label.",
       "type": [
         "string",
         "null"
@@ -79,14 +79,14 @@
           "type": "null"
         }
       ],
-      "description": "Native `ncbiid`; literal source value."
+      "description": "Numeric NCBI Gene identifier."
     },
     "symbol": {
       "$ref": "#/$defs/GeneSymbol",
-      "description": "Native `symbol`; literal source value."
+      "description": "Gene symbol supplied by CPIC."
     },
     "version": {
-      "description": "Native `version`; literal source value.",
+      "description": "Reported integer version.",
       "format": "int64",
       "type": [
         "integer",

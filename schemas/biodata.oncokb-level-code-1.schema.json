@@ -1,7 +1,7 @@
 {
   "$id": "biodata.oncokb-level-code/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "Source-defined OncoKB vocabulary.",
+  "description": "Evidence level code used by OncoKB.",
   "enum": [
     "level_1",
     "level_2",
@@ -18,5 +18,20 @@
     "level_px3"
   ],
   "title": "OncokbLevelCode",
-  "type": "string"
+  "type": "string",
+  "x-enum-descriptions": [
+    "OncoKB evidence level 1.",
+    "OncoKB evidence level 2.",
+    "OncoKB evidence level 3A.",
+    "OncoKB evidence level 3B.",
+    "OncoKB evidence level 4.",
+    "OncoKB evidence level R1.",
+    "OncoKB evidence level R2.",
+    "OncoKB evidence level DX1.",
+    "OncoKB evidence level DX2.",
+    "OncoKB evidence level DX3.",
+    "OncoKB evidence level PX1.",
+    "OncoKB evidence level PX2.",
+    "OncoKB evidence level PX3."
+  ]
 }

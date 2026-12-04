@@ -16,6 +16,7 @@
       "description": "A numbered chromosome band, with an optional one or two digit sub-band.",
       "properties": {
         "band": {
+          "description": "Second digit of the band, from 0 to 9 when known.",
           "format": "uint8",
           "maximum": 255,
           "minimum": 0,
@@ -25,12 +26,14 @@
           ]
         },
         "region": {
+          "description": "First digit of the band, from 1 to 9.",
           "format": "uint8",
           "maximum": 255,
           "minimum": 0,
           "type": "integer"
         },
         "sub": {
+          "description": "Sub-band number, from 1 to 99 when supplied.",
           "format": "uint8",
           "maximum": 255,
           "minimum": 0,
@@ -75,6 +78,7 @@
           "description": "A numbered band on an arm.",
           "properties": {
             "band": {
+              "description": "A numbered band on an arm.",
               "maxItems": 2,
               "minItems": 2,
               "prefixItems": [
@@ -98,7 +102,8 @@
           "description": "An arm with no known band.",
           "properties": {
             "arm": {
-              "$ref": "#/$defs/Arm"
+              "$ref": "#/$defs/Arm",
+              "description": "An arm with no known band."
             }
           },
           "required": [
@@ -111,7 +116,8 @@
           "description": "The terminal end of an arm.",
           "properties": {
             "terminal": {
-              "$ref": "#/$defs/Arm"
+              "$ref": "#/$defs/Arm",
+              "description": "The terminal end of an arm."
             }
           },
           "required": [
@@ -136,7 +142,8 @@
       "description": "Either site may apply.",
       "properties": {
         "or": {
-          "$ref": "#/$defs/Site"
+          "$ref": "#/$defs/Site",
+          "description": "Either site may apply."
         }
       },
       "required": [
@@ -149,7 +156,8 @@
       "description": "The site lies within the written endpoints.",
       "properties": {
         "range": {
-          "$ref": "#/$defs/Site"
+          "$ref": "#/$defs/Site",
+          "description": "The site lies within the written endpoints."
         }
       },
       "required": [

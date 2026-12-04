@@ -15,6 +15,7 @@
       "properties": {
         "operator": {
           "const": "member",
+          "description": "Tag identifying the `member` form.",
           "type": "string"
         },
         "record": {
@@ -40,6 +41,7 @@
         },
         "operator": {
           "const": "and",
+          "description": "Tag identifying the `and` form.",
           "type": "string"
         }
       },
@@ -61,6 +63,7 @@
         },
         "operator": {
           "const": "or",
+          "description": "Tag identifying the `or` form.",
           "type": "string"
         }
       },
@@ -79,6 +82,7 @@
         },
         "operator": {
           "const": "not",
+          "description": "Tag identifying the `not` form.",
           "type": "string"
         }
       },

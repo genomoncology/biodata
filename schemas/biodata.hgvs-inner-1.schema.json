@@ -20,7 +20,8 @@
       "description": "An accession, such as a transcript on a genomic reference.",
       "properties": {
         "accession": {
-          "$ref": "#/$defs/Accession"
+          "$ref": "#/$defs/Accession",
+          "description": "An accession, such as a transcript on a genomic reference."
         }
       },
       "required": [
@@ -33,7 +34,8 @@
       "description": "A gene symbol.",
       "properties": {
         "gene": {
-          "$ref": "#/$defs/GeneSymbol"
+          "$ref": "#/$defs/GeneSymbol",
+          "description": "A gene symbol."
         }
       },
       "required": [

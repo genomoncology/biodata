@@ -8,7 +8,8 @@
           "description": "Either site may apply.",
           "properties": {
             "or": {
-              "$ref": "#/$defs/Site"
+              "$ref": "#/$defs/Site",
+              "description": "Either site may apply."
             }
           },
           "required": [
@@ -21,7 +22,8 @@
           "description": "The site lies within the written endpoints.",
           "properties": {
             "range": {
-              "$ref": "#/$defs/Site"
+              "$ref": "#/$defs/Site",
+              "description": "The site lies within the written endpoints."
             }
           },
           "required": [
@@ -47,6 +49,7 @@
       "description": "A numbered chromosome band, with an optional one or two digit sub-band.",
       "properties": {
         "band": {
+          "description": "Second digit of the band, from 0 to 9 when known.",
           "format": "uint8",
           "maximum": 255,
           "minimum": 0,
@@ -56,12 +59,14 @@
           ]
         },
         "region": {
+          "description": "First digit of the band, from 1 to 9.",
           "format": "uint8",
           "maximum": 255,
           "minimum": 0,
           "type": "integer"
         },
         "sub": {
+          "description": "Sub-band number, from 1 to 99 when supplied.",
           "format": "uint8",
           "maximum": 255,
           "minimum": 0,
@@ -132,6 +137,7 @@
           "description": "The stemline.",
           "properties": {
             "sl": {
+              "description": "The stemline.",
               "format": "uint8",
               "maximum": 255,
               "minimum": 0,
@@ -151,6 +157,7 @@
           "description": "A sideline, optionally numbered.",
           "properties": {
             "sdl": {
+              "description": "A sideline, optionally numbered.",
               "format": "uint8",
               "maximum": 255,
               "minimum": 0,
@@ -175,6 +182,7 @@
           "description": "An exact chromosome count.",
           "properties": {
             "exact": {
+              "description": "An exact chromosome count.",
               "format": "uint8",
               "maximum": 255,
               "minimum": 0,
@@ -191,6 +199,7 @@
           "description": "An inclusive count range.",
           "properties": {
             "range": {
+              "description": "An inclusive count range.",
               "maxItems": 2,
               "minItems": 2,
               "prefixItems": [
@@ -220,6 +229,7 @@
           "description": "An approximate count, written with a leading tilde.",
           "properties": {
             "about": {
+              "description": "An approximate count, written with a leading tilde.",
               "format": "uint8",
               "maximum": 255,
               "minimum": 0,
@@ -322,6 +332,7 @@
           "description": "An autosome numbered 1 through 22.",
           "properties": {
             "autosome": {
+              "description": "An autosome numbered 1 through 22.",
               "format": "uint8",
               "maximum": 255,
               "minimum": 0,
@@ -358,7 +369,8 @@
           "description": "A whole chromosome.",
           "properties": {
             "whole": {
-              "$ref": "#/$defs/IscnChromosome"
+              "$ref": "#/$defs/IscnChromosome",
+              "description": "A whole chromosome."
             }
           },
           "required": [
@@ -371,7 +383,8 @@
           "description": "A structural rearrangement.",
           "properties": {
             "rearrangement": {
-              "$ref": "#/$defs/Rearrangement"
+              "$ref": "#/$defs/Rearrangement",
+              "description": "A structural rearrangement."
             }
           },
           "required": [
@@ -384,7 +397,8 @@
           "description": "A derivative with its ordered structural changes.",
           "properties": {
             "derivative": {
-              "$ref": "#/$defs/Derivative"
+              "$ref": "#/$defs/Derivative",
+              "description": "A derivative with its ordered structural changes."
             }
           },
           "required": [
@@ -407,7 +421,8 @@
           "description": "A neocentromere with its written path.",
           "properties": {
             "neo": {
-              "$ref": "#/$defs/Neo"
+              "$ref": "#/$defs/Neo",
+              "description": "A neocentromere with its written path."
             }
           },
           "required": [
@@ -598,6 +613,7 @@
           "description": "A numbered band on an arm.",
           "properties": {
             "band": {
+              "description": "A numbered band on an arm.",
               "maxItems": 2,
               "minItems": 2,
               "prefixItems": [
@@ -621,7 +637,8 @@
           "description": "An arm with no known band.",
           "properties": {
             "arm": {
-              "$ref": "#/$defs/Arm"
+              "$ref": "#/$defs/Arm",
+              "description": "An arm with no known band."
             }
           },
           "required": [
@@ -634,7 +651,8 @@
           "description": "The terminal end of an arm.",
           "properties": {
             "terminal": {
-              "$ref": "#/$defs/Arm"
+              "$ref": "#/$defs/Arm",
+              "description": "The terminal end of an arm."
             }
           },
           "required": [

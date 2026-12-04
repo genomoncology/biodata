@@ -89,10 +89,12 @@
           "properties": {
             "kind": {
               "const": "date",
+              "description": "Tag identifying the `date` form.",
               "type": "string"
             },
             "value": {
-              "$ref": "#/$defs/PartialDate"
+              "$ref": "#/$defs/PartialDate",
+              "description": "Checked calendar date."
             }
           },
           "required": [
@@ -106,9 +108,11 @@
           "properties": {
             "kind": {
               "const": "source_text",
+              "description": "Tag identifying the `source_text` form.",
               "type": "string"
             },
             "value": {
+              "description": "Unchanged text, including a present empty value.",
               "type": "string"
             }
           },
@@ -126,77 +130,77 @@
   "description": "One independent native drug row; no join to a reaction row.",
   "properties": {
     "action_taken": {
-      "description": "Source action taken, retaining present empty text.",
+      "description": "Reported action taken with the drug, as a code string from FDA FAERS's `actiondrug`.",
       "type": [
         "string",
         "null"
       ]
     },
     "additional_information": {
-      "description": "Source additional information, retaining present empty text.",
+      "description": "Additional drug information code as text from FDA FAERS's `drugadditional`.",
       "type": [
         "string",
         "null"
       ]
     },
     "administration_route": {
-      "description": "Source administration route, retaining present empty text.",
+      "description": "Route of administration code as text from FDA FAERS's `drugadministrationroute`.",
       "type": [
         "string",
         "null"
       ]
     },
     "authorization_number": {
-      "description": "Source authorization number, retaining present empty text.",
+      "description": "Reported drug authorization number as text from FDA FAERS's `drugauthorizationnumb`.",
       "type": [
         "string",
         "null"
       ]
     },
     "batch_number": {
-      "description": "Source batch number, retaining present empty text.",
+      "description": "Reported batch number as text from FDA FAERS's `drugbatchnumb`.",
       "type": [
         "string",
         "null"
       ]
     },
     "cumulative_dose": {
-      "description": "Source cumulative dose, retaining present empty text.",
+      "description": "Reported cumulative dose as text from FDA FAERS's `drugcumulativedosagenumb`.",
       "type": [
         "string",
         "null"
       ]
     },
     "cumulative_dose_unit": {
-      "description": "Source cumulative dose unit, retaining present empty text.",
+      "description": "Unit code for the cumulative dose as text from FDA FAERS's `drugcumulativedosageunit`.",
       "type": [
         "string",
         "null"
       ]
     },
     "dosage_text": {
-      "description": "Source dosage text, retaining present empty text.",
+      "description": "Free text describing the dose from FDA FAERS's `drugdosagetext`.",
       "type": [
         "string",
         "null"
       ]
     },
     "dose_form": {
-      "description": "Source dose form, retaining present empty text.",
+      "description": "Reported dosage form as text from FDA FAERS's `drugdosageform`.",
       "type": [
         "string",
         "null"
       ]
     },
     "dose_interval_definition": {
-      "description": "Source dose interval definition, retaining present empty text.",
+      "description": "Reported definition of the dose interval as text from FDA FAERS's `drugintervaldosagedefinition`.",
       "type": [
         "string",
         "null"
       ]
     },
     "dose_interval_unit_number": {
-      "description": "Source dose interval unit number, retaining present empty text.",
+      "description": "Reported number of units in the dose interval as text from FDA FAERS's `drugintervaldosageunitnumb`.",
       "type": [
         "string",
         "null"
@@ -211,10 +215,10 @@
           "type": "null"
         }
       ],
-      "description": "Source end date, retaining present empty text."
+      "description": "Date drug use ended, or the supplied text if the date cannot be parsed from FDA FAERS's `drugenddate`."
     },
     "end_date_format": {
-      "description": "Source end date format, retaining present empty text.",
+      "description": "E2B format code for the end date as text from FDA FAERS's `drugenddateformat`.",
       "type": [
         "string",
         "null"
@@ -229,38 +233,38 @@
           "type": "null"
         }
       ],
-      "description": "Reviewed harmonized collections owned by this drug row."
+      "description": "Harmonized identifier lists attached to this drug row from FDA FAERS's `openfda`."
     },
     "indication": {
-      "description": "Source indication, retaining present empty text.",
+      "description": "Reported reason for using the drug as text from FDA FAERS's `drugindication`.",
       "type": [
         "string",
         "null"
       ]
     },
     "product_name": {
-      "description": "Source product name, retaining present empty text.",
+      "description": "Reported medicinal product name as text from FDA FAERS's `medicinalproduct`.",
       "type": [
         "string",
         "null"
       ]
     },
     "readministration_result": {
-      "description": "Source readministration result, retaining present empty text.",
+      "description": "Reported recurrence code after giving the drug again from FDA FAERS's `drugrecurreadministration`.",
       "type": [
         "string",
         "null"
       ]
     },
     "role": {
-      "description": "Source role, retaining present empty text.",
+      "description": "Code for the drug's reported role as text from FDA FAERS's `drugcharacterization`.",
       "type": [
         "string",
         "null"
       ]
     },
     "separate_dose_count": {
-      "description": "Source separate dose count, retaining present empty text.",
+      "description": "Reported number of separate doses as text from FDA FAERS's `drugseparatedosagenumb`.",
       "type": [
         "string",
         "null"
@@ -275,38 +279,38 @@
           "type": "null"
         }
       ],
-      "description": "Source start date, retaining present empty text."
+      "description": "Date drug use started, or the supplied text if the date cannot be parsed from FDA FAERS's `drugstartdate`."
     },
     "start_date_format": {
-      "description": "Source start date format, retaining present empty text.",
+      "description": "E2B format code for the start date as text from FDA FAERS's `drugstartdateformat`.",
       "type": [
         "string",
         "null"
       ]
     },
     "structured_dose": {
-      "description": "Source structured dose, retaining present empty text.",
+      "description": "Reported structured dose amount as text from FDA FAERS's `drugstructuredosagenumb`.",
       "type": [
         "string",
         "null"
       ]
     },
     "structured_dose_unit": {
-      "description": "Source structured dose unit, retaining present empty text.",
+      "description": "Unit code for the structured dose as text from FDA FAERS's `drugstructuredosageunit`.",
       "type": [
         "string",
         "null"
       ]
     },
     "treatment_duration": {
-      "description": "Source treatment duration, retaining present empty text.",
+      "description": "Reported length of treatment as text from FDA FAERS's `drugtreatmentduration`.",
       "type": [
         "string",
         "null"
       ]
     },
     "treatment_duration_unit": {
-      "description": "Source treatment duration unit, retaining present empty text.",
+      "description": "Unit code for the length of treatment as text from FDA FAERS's `drugtreatmentdurationunit`.",
       "type": [
         "string",
         "null"

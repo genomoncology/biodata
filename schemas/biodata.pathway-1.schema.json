@@ -35,10 +35,12 @@
           "description": "Human Reactome stable identity without a version suffix.",
           "properties": {
             "id": {
-              "$ref": "#/$defs/ReactomeId"
+              "$ref": "#/$defs/ReactomeId",
+              "description": "Human Reactome stable identity without a version suffix."
             },
             "namespace": {
               "const": "reactome",
+              "description": "Tag identifying the `reactome` form.",
               "type": "string"
             }
           },
@@ -52,10 +54,12 @@
           "description": "WikiPathways identity without a revision suffix.",
           "properties": {
             "id": {
-              "$ref": "#/$defs/WikiPathwaysId"
+              "$ref": "#/$defs/WikiPathwaysId",
+              "description": "WikiPathways identity without a revision suffix."
             },
             "namespace": {
               "const": "wikipathways",
+              "description": "Tag identifying the `wikipathways` form.",
               "type": "string"
             }
           },
@@ -170,7 +174,7 @@
   "description": "Neutral pathway facts, without display sections or source calls.",
   "properties": {
     "cited_in": {
-      "description": "WikiPathways catalog citedIn cell, including a native empty cell.",
+      "description": "Catalog citation text from WikiPathways' `citedIn`, which can be empty.",
       "type": [
         "string",
         "null"
@@ -242,7 +246,7 @@
           "type": "null"
         }
       ],
-      "description": "Whole native Reactome stIdVersion, separate from stable identity."
+      "description": "Complete versioned identifier from Reactome's `stIdVersion`."
     }
   },
   "required": [

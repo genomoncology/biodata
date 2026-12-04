@@ -48,14 +48,14 @@
   "description": "Source-native PgxPair fields; no clinical interpretation.",
   "properties": {
     "clinpgxlevel": {
-      "description": "Native `clinpgxlevel`; literal source value.",
+      "description": "Reported ClinPGx level.",
       "type": [
         "string",
         "null"
       ]
     },
     "cpiclevel": {
-      "description": "Native `cpiclevel`; literal source value.",
+      "description": "Reported CPIC level.",
       "type": [
         "string",
         "null"
@@ -70,10 +70,10 @@
           "type": "null"
         }
       ],
-      "description": "Native `drugid`; literal source value."
+      "description": "Drug identifier in prefix:local form."
     },
     "drugname": {
-      "description": "Native `drugname`; literal source value.",
+      "description": "Reported drug name.",
       "type": [
         "string",
         "null"
@@ -81,17 +81,17 @@
     },
     "genesymbol": {
       "$ref": "#/$defs/GeneSymbol",
-      "description": "Native `genesymbol`; literal source value."
+      "description": "Gene symbol supplied by CPIC."
     },
     "guidelinename": {
-      "description": "Native `guidelinename`; literal source value.",
+      "description": "Name of the guideline.",
       "type": [
         "string",
         "null"
       ]
     },
     "guidelineurl": {
-      "description": "Native `guidelineurl`; literal source value.",
+      "description": "URL of the guideline.",
       "format": "uri",
       "type": [
         "string",
@@ -100,17 +100,17 @@
     },
     "pairid": {
       "$ref": "#/$defs/Identifier_int64",
-      "description": "Native `pairid`; literal source value."
+      "description": "Numeric identifier for the gene-drug pair."
     },
     "pgxtesting": {
-      "description": "Native `pgxtesting`; literal source value.",
+      "description": "Reported pharmacogenetic testing text.",
       "type": [
         "string",
         "null"
       ]
     },
     "pmids": {
-      "description": "Native `pmids`; literal source value.",
+      "description": "PubMed identifiers cited for the pair.",
       "items": {
         "$ref": "#/$defs/Pmid"
       },
@@ -120,14 +120,14 @@
       ]
     },
     "provisional": {
-      "description": "Native `provisional`; literal source value.",
+      "description": "Flag indicating whether the pair is provisional.",
       "type": [
         "boolean",
         "null"
       ]
     },
     "usedforrecommendation": {
-      "description": "Native `usedforrecommendation`; literal source value.",
+      "description": "Source text indicating use in a recommendation.",
       "type": [
         "string",
         "null"

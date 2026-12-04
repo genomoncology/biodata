@@ -88,7 +88,7 @@
           "type": "null"
         }
       ],
-      "description": "Independent native MedGen identity from GTR_identifier."
+      "description": "Separate MedGen identifier from NCBI GTR's `GTR_identifier`."
     },
     "object_name": {
       "description": "Full source object_name without interpretation.",

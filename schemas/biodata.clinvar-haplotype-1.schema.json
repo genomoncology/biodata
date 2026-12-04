@@ -60,7 +60,8 @@
       "description": "Native ClinVar variation identity."
     },
     "kind": {
-      "$ref": "#/$defs/ClinvarHaplotypeKind"
+      "$ref": "#/$defs/ClinvarHaplotypeKind",
+      "description": "Record kind identifying a ClinVar haplotype."
     },
     "members": {
       "description": "Complete member identities in native order.",
@@ -71,7 +72,7 @@
     },
     "number_of_chromosomes": {
       "$ref": "#/$defs/Text",
-      "description": "Literal NumberOfChromosomes supplied by ClinVar."
+      "description": "Reported chromosome count as text from ClinVar's `NumberOfChromosomes`."
     },
     "version": {
       "$ref": "#/$defs/Text",

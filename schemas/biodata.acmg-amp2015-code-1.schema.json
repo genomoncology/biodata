@@ -1,7 +1,7 @@
 {
   "$id": "biodata.acmg-amp2015-code/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "Checked AcmgAmp2015 codes.",
+  "description": "Variant classification code from the 2015 ACMG/AMP guidelines.",
   "enum": [
     "pathogenic",
     "likely_pathogenic",
@@ -10,5 +10,12 @@
     "benign"
   ],
   "title": "AcmgAmp2015Code",
-  "type": "string"
+  "type": "string",
+  "x-enum-descriptions": [
+    "Pathogenic.",
+    "Likely pathogenic.",
+    "Classification of uncertain significance.",
+    "Likely benign.",
+    "Benign."
+  ]
 }

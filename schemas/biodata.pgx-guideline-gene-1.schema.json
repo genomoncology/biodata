@@ -12,10 +12,10 @@
   "properties": {
     "symbol": {
       "$ref": "#/$defs/GeneSymbol",
-      "description": "Native `symbol`; literal source value."
+      "description": "Gene symbol supplied by CPIC."
     },
     "url": {
-      "description": "Native `url`; literal source value.",
+      "description": "URL for the gene's guideline entry.",
       "format": "uri",
       "type": [
         "string",

@@ -19,6 +19,7 @@
             },
             "kind": {
               "const": "upstream",
+              "description": "Tag identifying the `upstream` form.",
               "type": "string"
             }
           },
@@ -33,6 +34,7 @@
           "properties": {
             "kind": {
               "const": "coding",
+              "description": "Tag identifying the `coding` form.",
               "type": "string"
             },
             "position": {
@@ -55,6 +57,7 @@
             },
             "kind": {
               "const": "downstream",
+              "description": "Tag identifying the `downstream` form.",
               "type": "string"
             }
           },
@@ -69,6 +72,7 @@
           "properties": {
             "kind": {
               "const": "noncoding",
+              "description": "Tag identifying the `noncoding` form.",
               "type": "string"
             },
             "position": {
@@ -86,7 +90,8 @@
           "additionalProperties": false,
           "properties": {
             "number": {
-              "$ref": "#/$defs/Position1"
+              "$ref": "#/$defs/Position1",
+              "description": "Written one-based nucleotide position."
             }
           },
           "required": [
@@ -98,7 +103,8 @@
           "additionalProperties": false,
           "properties": {
             "upstream": {
-              "$ref": "#/$defs/Position1"
+              "$ref": "#/$defs/Position1",
+              "description": "Number of nucleotides before the reference point."
             }
           },
           "required": [
@@ -110,7 +116,8 @@
           "additionalProperties": false,
           "properties": {
             "after_stop": {
-              "$ref": "#/$defs/Position1"
+              "$ref": "#/$defs/Position1",
+              "description": "Number of nucleotides after the stop."
             }
           },
           "required": [

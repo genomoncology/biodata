@@ -8,7 +8,8 @@
           "description": "Either site may apply.",
           "properties": {
             "or": {
-              "$ref": "#/$defs/Site"
+              "$ref": "#/$defs/Site",
+              "description": "Either site may apply."
             }
           },
           "required": [
@@ -21,7 +22,8 @@
           "description": "The site lies within the written endpoints.",
           "properties": {
             "range": {
-              "$ref": "#/$defs/Site"
+              "$ref": "#/$defs/Site",
+              "description": "The site lies within the written endpoints."
             }
           },
           "required": [
@@ -47,6 +49,7 @@
       "description": "A numbered chromosome band, with an optional one or two digit sub-band.",
       "properties": {
         "band": {
+          "description": "Second digit of the band, from 0 to 9 when known.",
           "format": "uint8",
           "maximum": 255,
           "minimum": 0,
@@ -56,12 +59,14 @@
           ]
         },
         "region": {
+          "description": "First digit of the band, from 1 to 9.",
           "format": "uint8",
           "maximum": 255,
           "minimum": 0,
           "type": "integer"
         },
         "sub": {
+          "description": "Sub-band number, from 1 to 99 when supplied.",
           "format": "uint8",
           "maximum": 255,
           "minimum": 0,
@@ -166,7 +171,8 @@
           "description": "A stated coding or noncoding nucleotide change.",
           "properties": {
             "coding": {
-              "$ref": "#/$defs/NaChange"
+              "$ref": "#/$defs/NaChange",
+              "description": "A stated coding or noncoding nucleotide change."
             }
           },
           "required": [
@@ -179,6 +185,7 @@
           "description": "A named splice variant number.",
           "properties": {
             "splice_variant": {
+              "description": "A named splice variant number.",
               "format": "uint8",
               "maximum": 255,
               "minimum": 0,
@@ -195,7 +202,8 @@
           "description": "A stated promoter methylation finding.",
           "properties": {
             "promoter_methylation": {
-              "$ref": "#/$defs/Finding"
+              "$ref": "#/$defs/Finding",
+              "description": "A stated promoter methylation finding."
             }
           },
           "required": [
@@ -208,6 +216,7 @@
           "description": "A stated expression result and optional exact score.",
           "properties": {
             "expression": {
+              "description": "A stated expression result and optional exact score.",
               "properties": {
                 "score": {
                   "anyOf": [
@@ -241,7 +250,8 @@
           "description": "A stated category with an optional scope and effect.",
           "properties": {
             "event": {
-              "$ref": "#/$defs/GeneEvent"
+              "$ref": "#/$defs/GeneEvent",
+              "description": "A stated category with an optional scope and effect."
             }
           },
           "required": [
@@ -254,6 +264,7 @@
           "description": "A protein change, optionally paired with a coding change.",
           "properties": {
             "protein": {
+              "description": "A protein change, optionally paired with a coding change.",
               "properties": {
                 "coding": {
                   "anyOf": [
@@ -287,6 +298,7 @@
           "description": "One star allele or a two-allele genotype.",
           "properties": {
             "star_alleles": {
+              "description": "One star allele or a two-allele genotype.",
               "properties": {
                 "first": {
                   "$ref": "#/$defs/Star",
@@ -320,6 +332,7 @@
           "description": "An HLA allele with up to four ordered fields.",
           "properties": {
             "hla": {
+              "description": "An HLA allele with up to four ordered fields.",
               "properties": {
                 "fields": {
                   "description": "Numeric fields in written order; unused trailing slots are absent.",
@@ -369,7 +382,8 @@
           "description": "A change to a nucleotide sequence.",
           "properties": {
             "nucleotide": {
-              "$ref": "#/$defs/NaChange"
+              "$ref": "#/$defs/NaChange",
+              "description": "A change to a nucleotide sequence."
             }
           },
           "required": [
@@ -382,7 +396,8 @@
           "description": "A change to a protein.",
           "properties": {
             "protein": {
-              "$ref": "#/$defs/ProteinChange"
+              "$ref": "#/$defs/ProteinChange",
+              "description": "A change to a protein."
             }
           },
           "required": [
@@ -430,6 +445,7 @@
           "description": "An exact chromosome count.",
           "properties": {
             "exact": {
+              "description": "An exact chromosome count.",
               "format": "uint8",
               "maximum": 255,
               "minimum": 0,
@@ -446,6 +462,7 @@
           "description": "An inclusive count range.",
           "properties": {
             "range": {
+              "description": "An inclusive count range.",
               "maxItems": 2,
               "minItems": 2,
               "prefixItems": [
@@ -475,6 +492,7 @@
           "description": "An approximate count, written with a leading tilde.",
           "properties": {
             "about": {
+              "description": "An approximate count, written with a leading tilde.",
               "format": "uint8",
               "maximum": 255,
               "minimum": 0,
@@ -512,7 +530,8 @@
           "description": "A stated ploidy class.",
           "properties": {
             "ploidy": {
-              "$ref": "#/$defs/Ploidy"
+              "$ref": "#/$defs/Ploidy",
+              "description": "A stated ploidy class."
             }
           },
           "required": [
@@ -525,6 +544,7 @@
           "description": "A stated whole-chromosome copy class.",
           "properties": {
             "somy": {
+              "description": "A stated whole-chromosome copy class.",
               "properties": {
                 "chromosome": {
                   "$ref": "#/$defs/IscnChromosome",
@@ -552,7 +572,8 @@
           "description": "A stated karyotype class.",
           "properties": {
             "karyotype": {
-              "$ref": "#/$defs/KaryotypeClass"
+              "$ref": "#/$defs/KaryotypeClass",
+              "description": "A stated karyotype class."
             }
           },
           "required": [
@@ -565,6 +586,7 @@
           "description": "An inclusive aberration count.",
           "properties": {
             "count": {
+              "description": "An inclusive aberration count.",
               "properties": {
                 "high": {
                   "description": "The upper bound, equal to low for an exact count.",
@@ -603,7 +625,8 @@
           "description": "A standalone ISCN event.",
           "properties": {
             "event": {
-              "$ref": "#/$defs/Event"
+              "$ref": "#/$defs/Event",
+              "description": "A standalone ISCN event."
             }
           },
           "required": [
@@ -616,6 +639,7 @@
           "description": "An arm short form such as del(5q).",
           "properties": {
             "arm_deletion": {
+              "description": "An arm short form such as del(5q).",
               "properties": {
                 "arm": {
                   "$ref": "#/$defs/Arm",
@@ -643,6 +667,7 @@
           "description": "A stated arm gain or loss.",
           "properties": {
             "arm_copy": {
+              "description": "A stated arm gain or loss.",
               "properties": {
                 "arm": {
                   "$ref": "#/$defs/Arm",
@@ -675,6 +700,7 @@
           "description": "A stated segment gain or loss.",
           "properties": {
             "segment": {
+              "description": "A stated segment gain or loss.",
               "properties": {
                 "change": {
                   "$ref": "#/$defs/CopyChange",
@@ -758,6 +784,7 @@
           "description": "The stated distance.",
           "properties": {
             "known": {
+              "description": "The stated distance.",
               "format": "uint32",
               "minimum": 0,
               "type": "integer"
@@ -874,6 +901,7 @@
           "description": "Extension upstream of the initiation site.",
           "properties": {
             "start": {
+              "description": "Extension upstream of the initiation site.",
               "properties": {
                 "site": {
                   "$ref": "#/$defs/HgvsProteinSite",
@@ -912,6 +940,7 @@
           "description": "Extension beyond a termination site.",
           "properties": {
             "stop": {
+              "description": "Extension beyond a termination site.",
               "properties": {
                 "site": {
                   "$ref": "#/$defs/HgvsProteinSite",
@@ -1016,7 +1045,8 @@
           "description": "An exact bound.",
           "properties": {
             "exact": {
-              "$ref": "#/$defs/Position"
+              "$ref": "#/$defs/Position",
+              "description": "An exact bound."
             }
           },
           "required": [
@@ -1029,6 +1059,7 @@
           "description": "A bound between two positions.",
           "properties": {
             "between": {
+              "description": "A bound between two positions.",
               "maxItems": 2,
               "minItems": 2,
               "prefixItems": [
@@ -1097,6 +1128,7 @@
           "description": "An autosome numbered 1 through 22.",
           "properties": {
             "autosome": {
+              "description": "An autosome numbered 1 through 22.",
               "format": "uint8",
               "maximum": 255,
               "minimum": 0,
@@ -1133,7 +1165,8 @@
           "description": "A whole chromosome.",
           "properties": {
             "whole": {
-              "$ref": "#/$defs/IscnChromosome"
+              "$ref": "#/$defs/IscnChromosome",
+              "description": "A whole chromosome."
             }
           },
           "required": [
@@ -1146,7 +1179,8 @@
           "description": "A structural rearrangement.",
           "properties": {
             "rearrangement": {
-              "$ref": "#/$defs/Rearrangement"
+              "$ref": "#/$defs/Rearrangement",
+              "description": "A structural rearrangement."
             }
           },
           "required": [
@@ -1159,7 +1193,8 @@
           "description": "A derivative with its ordered structural changes.",
           "properties": {
             "derivative": {
-              "$ref": "#/$defs/Derivative"
+              "$ref": "#/$defs/Derivative",
+              "description": "A derivative with its ordered structural changes."
             }
           },
           "required": [
@@ -1182,7 +1217,8 @@
           "description": "A neocentromere with its written path.",
           "properties": {
             "neo": {
-              "$ref": "#/$defs/Neo"
+              "$ref": "#/$defs/Neo",
+              "description": "A neocentromere with its written path."
             }
           },
           "required": [
@@ -1216,7 +1252,8 @@
           "description": "A stated chromosome finding.",
           "properties": {
             "cytogenetic": {
-              "$ref": "#/$defs/Cytogenetic"
+              "$ref": "#/$defs/Cytogenetic",
+              "description": "A stated chromosome finding."
             }
           },
           "required": [
@@ -1229,7 +1266,8 @@
           "description": "A whole-sample signature.",
           "properties": {
             "signature": {
-              "$ref": "#/$defs/Signature"
+              "$ref": "#/$defs/Signature",
+              "description": "A whole-sample signature."
             }
           },
           "required": [
@@ -1242,6 +1280,7 @@
           "description": "A whole gene subject and its stated change.",
           "properties": {
             "gene": {
+              "description": "A whole gene subject and its stated change.",
               "properties": {
                 "change": {
                   "$ref": "#/$defs/Change",
@@ -1290,7 +1329,8 @@
           "description": "One position.",
           "properties": {
             "point": {
-              "$ref": "#/$defs/Position"
+              "$ref": "#/$defs/Position",
+              "description": "One position."
             }
           },
           "required": [
@@ -1303,6 +1343,7 @@
           "description": "An exact range.",
           "properties": {
             "range": {
+              "description": "An exact range.",
               "maxItems": 2,
               "minItems": 2,
               "prefixItems": [
@@ -1326,6 +1367,7 @@
           "description": "A range with uncertain bounds.",
           "properties": {
             "uncertain": {
+              "description": "A range with uncertain bounds.",
               "properties": {
                 "end": {
                   "$ref": "#/$defs/HgvsBound",
@@ -1404,6 +1446,7 @@
           "description": "An edit at a location.",
           "properties": {
             "edit": {
+              "description": "An edit at a location.",
               "properties": {
                 "edit": {
                   "$ref": "#/$defs/NaEdit",
@@ -1431,7 +1474,8 @@
           "description": "A whole sequence outcome.",
           "properties": {
             "whole": {
-              "$ref": "#/$defs/Whole"
+              "$ref": "#/$defs/Whole",
+              "description": "A whole sequence outcome."
             }
           },
           "required": [
@@ -1467,6 +1511,7 @@
           "description": "One base replaced by another.",
           "properties": {
             "substitution": {
+              "description": "One base replaced by another.",
               "properties": {
                 "from": {
                   "$ref": "#/$defs/Nucleotide",
@@ -1501,7 +1546,8 @@
                 {
                   "type": "null"
                 }
-              ]
+              ],
+              "description": "Deleted bases, if stated."
             }
           },
           "required": [
@@ -1521,7 +1567,8 @@
                 {
                   "type": "null"
                 }
-              ]
+              ],
+              "description": "Duplicated bases, if stated."
             }
           },
           "required": [
@@ -1534,7 +1581,8 @@
           "description": "Inserted bases.",
           "properties": {
             "insertion": {
-              "$ref": "#/$defs/Nucleotides"
+              "$ref": "#/$defs/Nucleotides",
+              "description": "Inserted bases."
             }
           },
           "required": [
@@ -1547,6 +1595,7 @@
           "description": "Replacement bases.",
           "properties": {
             "delins": {
+              "description": "Replacement bases.",
               "properties": {
                 "deleted": {
                   "anyOf": [
@@ -1723,6 +1772,7 @@
             },
             "kind": {
               "const": "upstream",
+              "description": "Tag identifying the `upstream` form.",
               "type": "string"
             }
           },
@@ -1737,6 +1787,7 @@
           "properties": {
             "kind": {
               "const": "coding",
+              "description": "Tag identifying the `coding` form.",
               "type": "string"
             },
             "position": {
@@ -1759,6 +1810,7 @@
             },
             "kind": {
               "const": "downstream",
+              "description": "Tag identifying the `downstream` form.",
               "type": "string"
             }
           },
@@ -1773,6 +1825,7 @@
           "properties": {
             "kind": {
               "const": "noncoding",
+              "description": "Tag identifying the `noncoding` form.",
               "type": "string"
             },
             "position": {
@@ -1790,7 +1843,8 @@
           "additionalProperties": false,
           "properties": {
             "number": {
-              "$ref": "#/$defs/Position1"
+              "$ref": "#/$defs/Position1",
+              "description": "Written one-based nucleotide position."
             }
           },
           "required": [
@@ -1802,7 +1856,8 @@
           "additionalProperties": false,
           "properties": {
             "upstream": {
-              "$ref": "#/$defs/Position1"
+              "$ref": "#/$defs/Position1",
+              "description": "Number of nucleotides before the reference point."
             }
           },
           "required": [
@@ -1814,7 +1869,8 @@
           "additionalProperties": false,
           "properties": {
             "after_stop": {
-              "$ref": "#/$defs/Position1"
+              "$ref": "#/$defs/Position1",
+              "description": "Number of nucleotides after the stop."
             }
           },
           "required": [
@@ -1835,6 +1891,7 @@
           "description": "A replacement residue.",
           "properties": {
             "substitution": {
+              "description": "A replacement residue.",
               "properties": {
                 "site": {
                   "$ref": "#/$defs/HgvsProteinSite",
@@ -1862,7 +1919,8 @@
           "description": "A deleted site or range.",
           "properties": {
             "deletion": {
-              "$ref": "#/$defs/ProteinRange"
+              "$ref": "#/$defs/ProteinRange",
+              "description": "A deleted site or range."
             }
           },
           "required": [
@@ -1875,7 +1933,8 @@
           "description": "A duplicated site or range.",
           "properties": {
             "duplication": {
-              "$ref": "#/$defs/ProteinRange"
+              "$ref": "#/$defs/ProteinRange",
+              "description": "A duplicated site or range."
             }
           },
           "required": [
@@ -1888,6 +1947,7 @@
           "description": "Residues inserted between two sites.",
           "properties": {
             "insertion": {
+              "description": "Residues inserted between two sites.",
               "properties": {
                 "after": {
                   "$ref": "#/$defs/HgvsProteinSite",
@@ -1923,6 +1983,7 @@
           "description": "A replacement sequence.",
           "properties": {
             "delins": {
+              "description": "A replacement sequence.",
               "properties": {
                 "inserted": {
                   "description": "The replacement sequence.",
@@ -1953,6 +2014,7 @@
           "description": "A shifted reading frame.",
           "properties": {
             "frameshift": {
+              "description": "A shifted reading frame.",
               "properties": {
                 "site": {
                   "$ref": "#/$defs/HgvsProteinSite",
@@ -1997,7 +2059,8 @@
           "description": "A longer protein at either end.",
           "properties": {
             "extension": {
-              "$ref": "#/$defs/Extension"
+              "$ref": "#/$defs/Extension",
+              "description": "A longer protein at either end."
             }
           },
           "required": [
@@ -2017,7 +2080,8 @@
                 {
                   "type": "null"
                 }
-              ]
+              ],
+              "description": "No change at a site, over a range, or across the protein.\n\nHGVS writes `p.Ala2=`, `p.Ala2_Gly3=` and `p.=`. A one-site\nlocation serializes as the site itself, as it always has; a range\nserializes with `start` and `end`, as a deletion's range does."
             }
           },
           "required": [
@@ -2037,7 +2101,8 @@
                 {
                   "type": "null"
                 }
-              ]
+              ],
+              "description": "An unknown change, either at a site or across the protein."
             }
           },
           "required": [
@@ -2208,6 +2273,7 @@
           "description": "An inclusive coding interval.",
           "properties": {
             "coding_span": {
+              "description": "An inclusive coding interval.",
               "properties": {
                 "first": {
                   "description": "First coding position.",
@@ -2239,6 +2305,7 @@
           "description": "One exon or an inclusive range.",
           "properties": {
             "exons": {
+              "description": "One exon or an inclusive range.",
               "properties": {
                 "first": {
                   "description": "The first exon.",
@@ -2279,6 +2346,7 @@
           "description": "A stated codon number.",
           "properties": {
             "codon": {
+              "description": "A stated codon number.",
               "format": "uint32",
               "minimum": 0,
               "type": "integer"
@@ -2326,6 +2394,7 @@
           "description": "A comparison with one exact decimal.",
           "properties": {
             "compare": {
+              "description": "A comparison with one exact decimal.",
               "maxItems": 2,
               "minItems": 2,
               "prefixItems": [
@@ -2349,6 +2418,7 @@
           "description": "Inclusive bounds, written with an equals sign.",
           "properties": {
             "between": {
+              "description": "Inclusive bounds, written with an equals sign.",
               "maxItems": 2,
               "minItems": 2,
               "prefixItems": [
@@ -2372,6 +2442,7 @@
           "description": "An IHC grade with an optional comparison.",
           "properties": {
             "ihc_grade": {
+              "description": "An IHC grade with an optional comparison.",
               "maxItems": 2,
               "minItems": 2,
               "prefixItems": [
@@ -2443,7 +2514,8 @@
           "description": "Microsatellite instability.",
           "properties": {
             "msi": {
-              "$ref": "#/$defs/Msi"
+              "$ref": "#/$defs/Msi",
+              "description": "Microsatellite instability."
             }
           },
           "required": [
@@ -2456,7 +2528,8 @@
           "description": "DNA mismatch repair.",
           "properties": {
             "mmr": {
-              "$ref": "#/$defs/Mmr"
+              "$ref": "#/$defs/Mmr",
+              "description": "DNA mismatch repair."
             }
           },
           "required": [
@@ -2469,7 +2542,8 @@
           "description": "Tumor mutation burden.",
           "properties": {
             "tmb": {
-              "$ref": "#/$defs/Level"
+              "$ref": "#/$defs/Level",
+              "description": "Tumor mutation burden."
             }
           },
           "required": [
@@ -2482,7 +2556,8 @@
           "description": "Polygenic risk.",
           "properties": {
             "polygenic_risk": {
-              "$ref": "#/$defs/Level"
+              "$ref": "#/$defs/Level",
+              "description": "Polygenic risk."
             }
           },
           "required": [
@@ -2495,7 +2570,8 @@
           "description": "Homologous recombination deficiency.",
           "properties": {
             "hrd": {
-              "$ref": "#/$defs/Finding"
+              "$ref": "#/$defs/Finding",
+              "description": "Homologous recombination deficiency."
             }
           },
           "required": [
@@ -2508,7 +2584,8 @@
           "description": "Genomic loss of heterozygosity.",
           "properties": {
             "genomic_loh": {
-              "$ref": "#/$defs/Finding"
+              "$ref": "#/$defs/Finding",
+              "description": "Genomic loss of heterozygosity."
             }
           },
           "required": [
@@ -2521,7 +2598,8 @@
           "description": "Circulating tumor DNA.",
           "properties": {
             "ctdna": {
-              "$ref": "#/$defs/Finding"
+              "$ref": "#/$defs/Finding",
+              "description": "Circulating tumor DNA."
             }
           },
           "required": [
@@ -2561,6 +2639,7 @@
           "description": "A numbered band on an arm.",
           "properties": {
             "band": {
+              "description": "A numbered band on an arm.",
               "maxItems": 2,
               "minItems": 2,
               "prefixItems": [
@@ -2584,7 +2663,8 @@
           "description": "An arm with no known band.",
           "properties": {
             "arm": {
-              "$ref": "#/$defs/Arm"
+              "$ref": "#/$defs/Arm",
+              "description": "An arm with no known band."
             }
           },
           "required": [
@@ -2597,7 +2677,8 @@
           "description": "The terminal end of an arm.",
           "properties": {
             "terminal": {
-              "$ref": "#/$defs/Arm"
+              "$ref": "#/$defs/Arm",
+              "description": "The terminal end of an arm."
             }
           },
           "required": [
@@ -2667,6 +2748,7 @@
           "description": "An uppercase ASCII letter.",
           "properties": {
             "letter": {
+              "description": "An uppercase ASCII letter.",
               "format": "uint8",
               "maximum": 255,
               "minimum": 0,
@@ -2683,6 +2765,7 @@
           "description": "A decimal suballele number, rendered with at least three digits.",
           "properties": {
             "sub": {
+              "description": "A decimal suballele number, rendered with at least three digits.",
               "format": "uint16",
               "maximum": 65535,
               "minimum": 0,

@@ -55,17 +55,17 @@
           "type": "null"
         }
       ],
-      "description": "Native numeric age with the exact publisher unit code, when stated."
+      "description": "Numeric age at onset with the reported unit code from FDA FAERS's `patientonsetage` and `patientonsetageunit`."
     },
     "sex": {
-      "description": "Native sex string, including a present empty value.",
+      "description": "Reported sex code as text, retaining empty strings from FDA FAERS's `patientsex`.",
       "type": [
         "string",
         "null"
       ]
     },
     "weight": {
-      "description": "Native weight string, including a present empty value.",
+      "description": "Reported weight as text, retaining empty strings from FDA FAERS's `patientweight`.",
       "type": [
         "string",
         "null"

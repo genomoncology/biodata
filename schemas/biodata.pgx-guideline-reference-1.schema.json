@@ -10,10 +10,10 @@
       "properties": {
         "symbol": {
           "$ref": "#/$defs/GeneSymbol",
-          "description": "Native `symbol`; literal source value."
+          "description": "Gene symbol supplied by CPIC."
         },
         "url": {
-          "description": "Native `url`; literal source value.",
+          "description": "URL for the gene's guideline entry.",
           "format": "uri",
           "type": [
             "string",
@@ -32,25 +32,25 @@
   "description": "Source-native PgxGuidelineReference fields; no clinical interpretation.",
   "properties": {
     "drugs": {
-      "description": "Native `drugs`; literal source value.",
+      "description": "Drug names listed for the guideline.",
       "items": {
         "type": "string"
       },
       "type": "array"
     },
     "genes": {
-      "description": "Native `genes`; literal source value.",
+      "description": "Gene entries listed for the guideline.",
       "items": {
         "$ref": "#/$defs/PgxGuidelineGene"
       },
       "type": "array"
     },
     "guideline_name": {
-      "description": "Native `guideline_name`; literal source value.",
+      "description": "Name of the guideline.",
       "type": "string"
     },
     "guideline_url": {
-      "description": "Native `guideline_url`; literal source value.",
+      "description": "URL of the guideline.",
       "format": "uri",
       "type": [
         "string",

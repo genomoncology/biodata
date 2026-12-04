@@ -13,10 +13,12 @@
           "properties": {
             "kind": {
               "const": "date",
+              "description": "Tag identifying the `date` form.",
               "type": "string"
             },
             "value": {
-              "$ref": "#/$defs/PartialDate"
+              "$ref": "#/$defs/PartialDate",
+              "description": "Checked calendar date."
             }
           },
           "required": [
@@ -30,9 +32,11 @@
           "properties": {
             "kind": {
               "const": "source_text",
+              "description": "Tag identifying the `source_text` form.",
               "type": "string"
             },
             "value": {
+              "description": "Unchanged text, including a present empty value.",
               "type": "string"
             }
           },
@@ -50,7 +54,7 @@
   "description": "Native device facts; administrative addresses are outside the reviewed projection.",
   "properties": {
     "availability": {
-      "description": "Source availability, retaining present empty text.",
+      "description": "Reported device availability as text from FDA MAUDE's `device_availability`.",
       "type": [
         "string",
         "null"
@@ -85,7 +89,7 @@
       ]
     },
     "device_event_id": {
-      "description": "Source device event id, retaining present empty text.",
+      "description": "Opaque identifier for the device event from FDA MAUDE's `device_event_key`.",
       "type": [
         "string",
         "null"
@@ -107,7 +111,7 @@
           "type": "null"
         }
       ],
-      "description": "Source expiration date, with the original text when the date cannot be checked."
+      "description": "Reported device expiration date, or the supplied text if it cannot be parsed from FDA MAUDE's `expiration_date_of_device`."
     },
     "generic_name": {
       "description": "Source generic name, retaining present empty text.",
@@ -132,7 +136,7 @@
           "type": "null"
         }
       ],
-      "description": "Source implanted, with the original text when the date cannot be checked."
+      "description": "Reported implant date or year, or the supplied text if it cannot be parsed from FDA MAUDE's `implant_date_year`."
     },
     "lot_number": {
       "description": "Source lot number, retaining present empty text.",
@@ -142,14 +146,14 @@
       ]
     },
     "manufacturer": {
-      "description": "Source manufacturer, retaining present empty text.",
+      "description": "Reported name of the device manufacturer from FDA MAUDE's `manufacturer_d_name`.",
       "type": [
         "string",
         "null"
       ]
     },
     "manufacturer_evaluation": {
-      "description": "Source manufacturer evaluation, retaining present empty text.",
+      "description": "Reported indication of whether the manufacturer evaluated the device from FDA MAUDE's `device_evaluated_by_manufacturer`.",
       "type": [
         "string",
         "null"
@@ -163,14 +167,14 @@
       ]
     },
     "other_id": {
-      "description": "Source other id, retaining present empty text.",
+      "description": "Other reported device identifier as text from FDA MAUDE's `other_id_number`.",
       "type": [
         "string",
         "null"
       ]
     },
     "product_code": {
-      "description": "Source product code, retaining present empty text.",
+      "description": "Reported device product code from FDA MAUDE's `device_report_product_code`.",
       "type": [
         "string",
         "null"
@@ -185,10 +189,10 @@
           "type": "null"
         }
       ],
-      "description": "Source received, with the original text when the date cannot be checked."
+      "description": "Date the device record was received, or the supplied text if it cannot be parsed from FDA MAUDE's `date_received`."
     },
     "removal_flag": {
-      "description": "Source removal flag, retaining present empty text.",
+      "description": "Flag associated with the reported removal date from FDA MAUDE's `date_removed_flag`.",
       "type": [
         "string",
         "null"
@@ -203,17 +207,17 @@
           "type": "null"
         }
       ],
-      "description": "Source removed, with the original text when the date cannot be checked."
+      "description": "Reported removal date or year, or the supplied text if it cannot be parsed from FDA MAUDE's `date_removed_year`."
     },
     "sequence": {
-      "description": "Source sequence, retaining present empty text.",
+      "description": "Device row sequence number as text from FDA MAUDE's `device_sequence_number`.",
       "type": [
         "string",
         "null"
       ]
     },
     "third_party_service_flag": {
-      "description": "Source third party service flag, retaining present empty text.",
+      "description": "Flag indicating reported service by a third party from FDA MAUDE's `serviced_by_3rd_party_flag`.",
       "type": [
         "string",
         "null"

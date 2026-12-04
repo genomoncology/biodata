@@ -15,7 +15,7 @@
   "description": "Source-native PgxAnnotationReference fields; no clinical interpretation.",
   "properties": {
     "crossReferences": {
-      "description": "Native `crossReferences`; literal source value.",
+      "description": "List of raw cross-reference values from ClinPGx's `crossReferences`.",
       "items": {
         "$ref": "#/$defs/PgxUnobserved"
       },
@@ -23,17 +23,17 @@
     },
     "id": {
       "$ref": "#/$defs/ClinPgxAccession",
-      "description": "Native `id`; literal source value."
+      "description": "Published record identifier."
     },
     "name": {
-      "description": "Native `name`; literal source value.",
+      "description": "Display name supplied by the source.",
       "type": [
         "string",
         "null"
       ]
     },
     "objCls": {
-      "description": "Native `objCls`; literal source value.",
+      "description": "Source object class label from ClinPGx's `objCls`.",
       "type": "string"
     }
   },

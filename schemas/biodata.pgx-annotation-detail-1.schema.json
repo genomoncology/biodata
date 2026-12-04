@@ -41,7 +41,7 @@
       "description": "Source-native PgxAllelePhenotype fields; no clinical interpretation.",
       "properties": {
         "allele": {
-          "description": "Native `allele`; literal source value.",
+          "description": "Reported allele label.",
           "type": [
             "string",
             "null"
@@ -49,17 +49,17 @@
         },
         "id": {
           "$ref": "#/$defs/Identifier_int64",
-          "description": "Native `id`; literal source value."
+          "description": "Published record identifier."
         },
         "limitedEvidence": {
-          "description": "Native `limitedEvidence`; literal source value.",
+          "description": "Flag indicating that the evidence is limited from ClinPGx's `limitedEvidence`.",
           "type": [
             "boolean",
             "null"
           ]
         },
         "phenotype": {
-          "description": "Native `phenotype`; literal source value.",
+          "description": "Reported phenotype text.",
           "type": [
             "string",
             "null"
@@ -75,14 +75,14 @@
       "description": "Source-native PgxAnnotationHistory fields; no clinical interpretation.",
       "properties": {
         "date": {
-          "description": "Native `date`; literal source value.",
+          "description": "Date of the history entry as text.",
           "type": [
             "string",
             "null"
           ]
         },
         "description": {
-          "description": "Native `description` when supplied.",
+          "description": "Text describing the history entry.",
           "type": [
             "string",
             "null"
@@ -90,17 +90,17 @@
         },
         "id": {
           "$ref": "#/$defs/Identifier_int64",
-          "description": "Native `id`; literal source value."
+          "description": "Published record identifier."
         },
         "type": {
-          "description": "Native `type`; literal source value.",
+          "description": "Source category as text from ClinPGx's `type`.",
           "type": [
             "string",
             "null"
           ]
         },
         "version": {
-          "description": "Native `version`; literal source value.",
+          "description": "Reported integer version.",
           "format": "int64",
           "type": [
             "integer",
@@ -117,7 +117,7 @@
       "description": "Source-native PgxCrossReference fields; no clinical interpretation.",
       "properties": {
         "_url": {
-          "description": "Native `_url`; literal source value.",
+          "description": "Source URL.",
           "format": "uri",
           "type": [
             "string",
@@ -126,24 +126,24 @@
         },
         "id": {
           "$ref": "#/$defs/Identifier_int64",
-          "description": "Native `id`; literal source value."
+          "description": "Published record identifier."
         },
         "name": {
-          "description": "Native `name` when supplied.",
+          "description": "Display name supplied by the source.",
           "type": [
             "string",
             "null"
           ]
         },
         "resource": {
-          "description": "Native `resource`; literal source value.",
+          "description": "Resource name as text.",
           "type": [
             "string",
             "null"
           ]
         },
         "resourceId": {
-          "description": "Native `resourceId`; literal source value.",
+          "description": "Identifier within the named resource from ClinPGx's `resourceId`.",
           "type": [
             "string",
             "null"
@@ -160,7 +160,7 @@
       "properties": {
         "id": {
           "$ref": "#/$defs/Identifier_int64",
-          "description": "Native `id`; no expression, phase or phenotype is inferred."
+          "description": "Published record identifier."
         }
       },
       "required": [
@@ -173,17 +173,17 @@
       "properties": {
         "id": {
           "$ref": "#/$defs/Identifier_int64",
-          "description": "Native `id`; literal source value."
+          "description": "Published record identifier."
         },
         "resource": {
-          "description": "Native `resource`; literal source value.",
+          "description": "Resource name as text.",
           "type": [
             "string",
             "null"
           ]
         },
         "synonyms": {
-          "description": "Native `synonyms` when supplied.",
+          "description": "List of raw synonym values.",
           "items": {
             "$ref": "#/$defs/PgxUnobserved"
           },
@@ -193,21 +193,21 @@
           ]
         },
         "term": {
-          "description": "Native `term`; literal source value.",
+          "description": "Evidence term label.",
           "type": [
             "string",
             "null"
           ]
         },
         "termId": {
-          "description": "Native `termId`; literal source value.",
+          "description": "Identifier for the evidence term from ClinPGx's `termId`.",
           "type": [
             "string",
             "null"
           ]
         },
         "valid": {
-          "description": "Native `valid` when supplied.",
+          "description": "Source flag for the validity of the term.",
           "type": [
             "boolean",
             "null"
@@ -223,56 +223,56 @@
       "description": "Source-native PgxLocation fields; no clinical interpretation.",
       "properties": {
         "buildVersion": {
-          "description": "Native `buildVersion` when supplied.",
+          "description": "Version text for the reference assembly from ClinPGx's `buildVersion`.",
           "type": [
             "string",
             "null"
           ]
         },
         "chromosomeId": {
-          "description": "Native `chromosomeId` when supplied.",
+          "description": "Source chromosome identifier from ClinPGx's `chromosomeId`.",
           "type": [
             "string",
             "null"
           ]
         },
         "chromosomeName": {
-          "description": "Native `chromosomeName` when supplied.",
+          "description": "Source chromosome name from ClinPGx's `chromosomeName`.",
           "type": [
             "string",
             "null"
           ]
         },
         "copyNumber": {
-          "description": "Native `copyNumber`; literal source value.",
+          "description": "Reported copy number as text from ClinPGx's `copyNumber`.",
           "type": [
             "string",
             "null"
           ]
         },
         "diplotypes": {
-          "description": "Native `diplotypes`; literal source value.",
+          "description": "Diplotype references for this location.",
           "items": {
             "$ref": "#/$defs/PgxDiplotypeReference"
           },
           "type": "array"
         },
         "displayName": {
-          "description": "Native `displayName`; literal source value.",
+          "description": "Display label for the location from ClinPGx's `displayName`.",
           "type": [
             "string",
             "null"
           ]
         },
         "genes": {
-          "description": "Native `genes`; literal source value.",
+          "description": "Gene references for this location.",
           "items": {
             "$ref": "#/$defs/PgxObjectReference"
           },
           "type": "array"
         },
         "gpPosition": {
-          "description": "Native `gpPosition`; literal source value.",
+          "description": "Integer position supplied with the location from ClinPGx's `gpPosition`.",
           "format": "int64",
           "type": [
             "integer",
@@ -280,7 +280,7 @@
           ]
         },
         "haplotypes": {
-          "description": "Native `haplotypes`; literal source value.",
+          "description": "Haplotype references for this location.",
           "items": {
             "$ref": "#/$defs/PgxObjectReference"
           },
@@ -288,10 +288,10 @@
         },
         "id": {
           "$ref": "#/$defs/Identifier_int64",
-          "description": "Native `id`; literal source value."
+          "description": "Published record identifier."
         },
         "linkedObjects": {
-          "description": "Native `linkedObjects`; literal source value.",
+          "description": "Other objects linked to this location from ClinPGx's `linkedObjects`.",
           "items": {
             "$ref": "#/$defs/PgxObjectReference"
           },
@@ -306,10 +306,10 @@
               "type": "null"
             }
           ],
-          "description": "Native `refSeqCrossReference` when supplied."
+          "description": "Cross-reference to a RefSeq record from ClinPGx's `refSeqCrossReference`."
         },
         "refSeqPosition": {
-          "description": "Native `refSeqPosition`; literal source value.",
+          "description": "Reported integer position on the RefSeq reference from ClinPGx's `refSeqPosition`.",
           "format": "int64",
           "type": [
             "integer",
@@ -317,21 +317,21 @@
           ]
         },
         "rsid": {
-          "description": "Native `rsid` when supplied.",
+          "description": "dbSNP identifier as reported.",
           "type": [
             "string",
             "null"
           ]
         },
         "tagGene": {
-          "description": "Native `tagGene`; literal source value.",
+          "description": "Flag associated with the location's gene from ClinPGx's `tagGene`.",
           "type": [
             "boolean",
             "null"
           ]
         },
         "type": {
-          "description": "Native `type`; literal source value.",
+          "description": "Source category as text from ClinPGx's `type`.",
           "type": [
             "string",
             "null"
@@ -346,7 +346,7 @@
               "type": "null"
             }
           ],
-          "description": "Native `variant` when supplied."
+          "description": "Linked variant reference."
         }
       },
       "required": [
@@ -359,24 +359,24 @@
       "properties": {
         "id": {
           "$ref": "#/$defs/ClinPgxAccession",
-          "description": "Native `id`; literal source value."
+          "description": "Published record identifier."
         },
         "name": {
-          "description": "Native `name` when supplied.",
+          "description": "Display name supplied by the source.",
           "type": [
             "string",
             "null"
           ]
         },
         "objCls": {
-          "description": "Native `objCls` when supplied.",
+          "description": "Source object class label from ClinPGx's `objCls`.",
           "type": [
             "string",
             "null"
           ]
         },
         "symbol": {
-          "description": "Native `symbol` when supplied.",
+          "description": "Gene symbol supplied by the source.",
           "type": [
             "string",
             "null"
@@ -399,24 +399,24 @@
   "properties": {
     "accessionId": {
       "$ref": "#/$defs/ClinPgxAccession",
-      "description": "Native `accessionId`; literal source value."
+      "description": "ClinPGx accession for the annotation from ClinPGx's `accessionId`."
     },
     "allelePhenotypes": {
-      "description": "Native `allelePhenotypes`; literal source value.",
+      "description": "Reported allele and phenotype rows from ClinPGx's `allelePhenotypes`.",
       "items": {
         "$ref": "#/$defs/PgxAllelePhenotype"
       },
       "type": "array"
     },
     "conflictingVariantAnnotationIds": {
-      "description": "Native `conflictingVariantAnnotationIds`; literal source value.",
+      "description": "Numeric IDs of variant annotations marked as conflicting from ClinPGx's `conflictingVariantAnnotationIds`.",
       "items": {
         "$ref": "#/$defs/Identifier_int64"
       },
       "type": "array"
     },
     "history": {
-      "description": "Native `history`; literal source value.",
+      "description": "Annotation history entries.",
       "items": {
         "$ref": "#/$defs/PgxAnnotationHistory"
       },
@@ -424,7 +424,7 @@
     },
     "id": {
       "$ref": "#/$defs/Identifier_int64",
-      "description": "Native `id`; literal source value."
+      "description": "Published record identifier."
     },
     "levelOfEvidence": {
       "anyOf": [
@@ -435,7 +435,7 @@
           "type": "null"
         }
       ],
-      "description": "Native `levelOfEvidence`; literal source value."
+      "description": "Reported level of evidence from ClinPGx's `levelOfEvidence`."
     },
     "location": {
       "anyOf": [
@@ -446,80 +446,80 @@
           "type": "null"
         }
       ],
-      "description": "Native `location`; literal source value."
+      "description": "Reported annotation location."
     },
     "name": {
-      "description": "Native `name`; literal source value.",
+      "description": "Display name supplied by the source.",
       "type": [
         "string",
         "null"
       ]
     },
     "objCls": {
-      "description": "Native `objCls`; literal source value.",
+      "description": "Source object class label from ClinPGx's `objCls`.",
       "type": [
         "string",
         "null"
       ]
     },
     "overrideLevel": {
-      "description": "Native `overrideLevel`; literal source value.",
+      "description": "Flag indicating an override of the evidence level from ClinPGx's `overrideLevel`.",
       "type": [
         "boolean",
         "null"
       ]
     },
     "overrideLevelDescription": {
-      "description": "Native `overrideLevelDescription` when supplied.",
+      "description": "Text describing the evidence level override from ClinPGx's `overrideLevelDescription`.",
       "type": [
         "string",
         "null"
       ]
     },
     "pediatric": {
-      "description": "Native `pediatric`; literal source value.",
+      "description": "Pediatric flag as reported.",
       "type": [
         "boolean",
         "null"
       ]
     },
     "relatedAlleles": {
-      "description": "Native `relatedAlleles`; literal source value.",
+      "description": "References to related alleles from ClinPGx's `relatedAlleles`.",
       "items": {
         "$ref": "#/$defs/PgxObjectReference"
       },
       "type": "array"
     },
     "relatedChemicals": {
-      "description": "Native `relatedChemicals`; literal source value.",
+      "description": "References to related chemicals from ClinPGx's `relatedChemicals`.",
       "items": {
         "$ref": "#/$defs/PgxObjectReference"
       },
       "type": "array"
     },
     "relatedChemicalsLogic": {
-      "description": "Native `relatedChemicalsLogic`; literal source value.",
+      "description": "Text describing how the related chemicals are grouped from ClinPGx's `relatedChemicalsLogic`.",
       "type": [
         "string",
         "null"
       ]
     },
     "relatedDiseases": {
-      "description": "Native `relatedDiseases`; literal source value.",
+      "description": "References to related diseases from ClinPGx's `relatedDiseases`.",
       "items": {
         "$ref": "#/$defs/PgxObjectReference"
       },
       "type": "array"
     },
     "relatedGuidelines": {
-      "description": "Native `relatedGuidelines`; literal source value.",
+      "description": "References to related guidelines from ClinPGx's `relatedGuidelines`.",
       "items": {
         "$ref": "#/$defs/PgxObjectReference"
       },
       "type": "array"
     },
     "relatedLabels": {
-      "description": "Native `relatedLabels`; literal source value.",
+      "description": "References to related drug labels from ClinPGx's `relatedLabels`.",
       "items": {
         "$ref": "#/$defs/PgxObjectReference"
       },
@@ -534,17 +534,17 @@
           "type": "null"
         }
       ],
-      "description": "Native `score`; literal source value."
+      "description": "Reported finite numeric score."
     },
     "scoreDetails": {
-      "description": "Native `scoreDetails`; literal source value.",
+      "description": "Text describing the score from ClinPGx's `scoreDetails`.",
       "type": [
         "string",
         "null"
       ]
     },
     "types": {
-      "description": "Native `types`; literal source value.",
+      "description": "Annotation type labels.",
       "items": {
         "type": "string"
       },

@@ -1,7 +1,7 @@
 {
   "$defs": {
     "AcmgAmp2015Code": {
-      "description": "Checked AcmgAmp2015 codes.",
+      "description": "Variant classification code from the 2015 ACMG/AMP guidelines.",
       "enum": [
         "pathogenic",
         "likely_pathogenic",
@@ -9,7 +9,14 @@
         "likely_benign",
         "benign"
       ],
-      "type": "string"
+      "type": "string",
+      "x-enum-descriptions": [
+        "Pathogenic.",
+        "Likely pathogenic.",
+        "Classification of uncertain significance.",
+        "Likely benign.",
+        "Benign."
+      ]
     },
     "AminoAcids": {
       "description": "Nonempty uppercase standard residues plus U, O and X.",
@@ -17,24 +24,36 @@
       "type": "string"
     },
     "AmpAscoCap2017LevelCode": {
-      "description": "Checked AmpAscoCap2017Level codes.",
+      "description": "Evidence level code from the 2017 AMP/ASCO/CAP guidelines.",
       "enum": [
         "level_a",
         "level_b",
         "level_c",
         "level_d"
       ],
-      "type": "string"
+      "type": "string",
+      "x-enum-descriptions": [
+        "Evidence level A.",
+        "Evidence level B.",
+        "Evidence level C.",
+        "Evidence level D."
+      ]
     },
     "AmpAscoCap2017TierCode": {
-      "description": "Checked AmpAscoCap2017Tier codes.",
+      "description": "Tier code from the 2017 AMP/ASCO/CAP guidelines.",
       "enum": [
         "tier_i",
         "tier_ii",
         "tier_iii",
         "tier_iv"
       ],
-      "type": "string"
+      "type": "string",
+      "x-enum-descriptions": [
+        "Tier I.",
+        "Tier II.",
+        "Tier III.",
+        "Tier IV."
+      ]
     },
     "Bound": {
       "anyOf": [
@@ -52,6 +71,7 @@
       "description": "A bounded source range; equal min and max denote an exact boundary.",
       "properties": {
         "max": {
+          "description": "Highest possible coordinate for the boundary, when known.",
           "format": "uint32",
           "minimum": 0,
           "type": [
@@ -60,6 +80,7 @@
           ]
         },
         "min": {
+          "description": "Lowest possible coordinate for the boundary, when known.",
           "format": "uint32",
           "minimum": 0,
           "type": [
@@ -71,7 +92,7 @@
       "type": "object"
     },
     "CivicEvidenceLevelCode": {
-      "description": "Source-defined CIViC evidence levels.",
+      "description": "Evidence level code used by CIViC.",
       "enum": [
         "a",
         "b",
@@ -79,10 +100,17 @@
         "d",
         "e"
       ],
-      "type": "string"
+      "type": "string",
+      "x-enum-descriptions": [
+        "CIViC evidence level A.",
+        "CIViC evidence level B.",
+        "CIViC evidence level C.",
+        "CIViC evidence level D.",
+        "CIViC evidence level E."
+      ]
     },
     "ClingenCgcVicc2022Code": {
-      "description": "Checked ClingenCgcVicc2022 codes.",
+      "description": "Somatic variant classification code from the 2022 ClinGen/CGC/VICC guidelines.",
       "enum": [
         "oncogenic",
         "likely_oncogenic",
@@ -90,9 +118,17 @@
         "likely_benign",
         "benign"
       ],
-      "type": "string"
+      "type": "string",
+      "x-enum-descriptions": [
+        "Oncogenic.",
+        "Likely oncogenic.",
+        "Classification of uncertain significance.",
+        "Likely benign.",
+        "Benign."
+      ]
     },
     "ClingenDosageScoreCode": {
+      "description": "Dosage sensitivity score code used by ClinGen.",
       "enum": [
         "0",
         "1",
@@ -101,9 +137,18 @@
         "30",
         "40"
       ],
-      "type": "string"
+      "type": "string",
+      "x-enum-descriptions": [
+        "Dosage sensitivity score 0.",
+        "Dosage sensitivity score 1.",
+        "Dosage sensitivity score 2.",
+        "Dosage sensitivity score 3.",
+        "Dosage sensitivity score 30.",
+        "Dosage sensitivity score 40."
+      ]
     },
     "ClingenGeneValidity2017Code": {
+      "description": "Gene-disease validity classification code used by ClinGen.",
       "enum": [
         "definitive",
         "strong",
@@ -113,10 +158,19 @@
         "refuted",
         "no_known_disease_relationship"
       ],
-      "type": "string"
+      "type": "string",
+      "x-enum-descriptions": [
+        "Definitive.",
+        "Strong.",
+        "Moderate.",
+        "Limited.",
+        "Disputed.",
+        "Refuted.",
+        "No known disease relationship."
+      ]
     },
     "ClingenLowPenetrance2024Code": {
-      "description": "Checked ClingenLowPenetrance2024 codes.",
+      "description": "Variant classification code from the 2024 ClinGen guidance on low penetrance and risk alleles.",
       "enum": [
         "pathogenic_low_penetrance",
         "likely_pathogenic_low_penetrance",
@@ -124,7 +178,14 @@
         "likely_risk_allele",
         "uncertain_risk_allele"
       ],
-      "type": "string"
+      "type": "string",
+      "x-enum-descriptions": [
+        "Pathogenic, low penetrance.",
+        "Likely pathogenic, low penetrance.",
+        "Established risk allele.",
+        "Likely risk allele.",
+        "Uncertain risk allele."
+      ]
     },
     "ClinvarAlleleOriginCode": {
       "description": "Checked ClinVar allele origin codes.",
@@ -172,10 +233,12 @@
           "description": "ClinVar publisher review status.",
           "properties": {
             "code": {
-              "$ref": "#/$defs/ClinvarReviewStatusCode"
+              "$ref": "#/$defs/ClinvarReviewStatusCode",
+              "description": "ClinVar publisher review status."
             },
             "system": {
               "const": "clinvar_review_status",
+              "description": "Tag identifying the `clinvar_review_status` form.",
               "type": "string"
             }
           },
@@ -189,10 +252,12 @@
           "description": "ClinVar publisher allele origin.",
           "properties": {
             "code": {
-              "$ref": "#/$defs/ClinvarAlleleOriginCode"
+              "$ref": "#/$defs/ClinvarAlleleOriginCode",
+              "description": "ClinVar publisher allele origin."
             },
             "system": {
               "const": "clinvar_allele_origin",
+              "description": "Tag identifying the `clinvar_allele_origin` form.",
               "type": "string"
             }
           },
@@ -206,10 +271,12 @@
           "description": "OncoKB oncogenicity vocabulary.",
           "properties": {
             "code": {
-              "$ref": "#/$defs/OncokbOncogenicityCode"
+              "$ref": "#/$defs/OncokbOncogenicityCode",
+              "description": "OncoKB oncogenicity vocabulary."
             },
             "system": {
               "const": "oncokb_oncogenicity",
+              "description": "Tag identifying the `oncokb_oncogenicity` form.",
               "type": "string"
             }
           },
@@ -223,10 +290,12 @@
           "description": "OncoKB evidence levels.",
           "properties": {
             "code": {
-              "$ref": "#/$defs/OncokbLevelCode"
+              "$ref": "#/$defs/OncokbLevelCode",
+              "description": "OncoKB evidence levels."
             },
             "system": {
               "const": "oncokb_level",
+              "description": "Tag identifying the `oncokb_level` form.",
               "type": "string"
             }
           },
@@ -240,10 +309,12 @@
           "description": "CIViC evidence level.",
           "properties": {
             "code": {
-              "$ref": "#/$defs/CivicEvidenceLevelCode"
+              "$ref": "#/$defs/CivicEvidenceLevelCode",
+              "description": "CIViC evidence level."
             },
             "system": {
               "const": "civic_evidence_level",
+              "description": "Tag identifying the `civic_evidence_level` form.",
               "type": "string"
             }
           },
@@ -257,10 +328,12 @@
           "description": "acmg_amp_2015 vocabulary.",
           "properties": {
             "code": {
-              "$ref": "#/$defs/AcmgAmp2015Code"
+              "$ref": "#/$defs/AcmgAmp2015Code",
+              "description": "acmg_amp_2015 vocabulary."
             },
             "system": {
               "const": "acmg_amp_2015",
+              "description": "Tag identifying the `acmg_amp_2015` form.",
               "type": "string"
             }
           },
@@ -274,10 +347,12 @@
           "description": "clingen_low_penetrance_2024 vocabulary.",
           "properties": {
             "code": {
-              "$ref": "#/$defs/ClingenLowPenetrance2024Code"
+              "$ref": "#/$defs/ClingenLowPenetrance2024Code",
+              "description": "clingen_low_penetrance_2024 vocabulary."
             },
             "system": {
               "const": "clingen_low_penetrance_2024",
+              "description": "Tag identifying the `clingen_low_penetrance_2024` form.",
               "type": "string"
             }
           },
@@ -291,10 +366,12 @@
           "description": "amp_asco_cap_2017_tier vocabulary.",
           "properties": {
             "code": {
-              "$ref": "#/$defs/AmpAscoCap2017TierCode"
+              "$ref": "#/$defs/AmpAscoCap2017TierCode",
+              "description": "amp_asco_cap_2017_tier vocabulary."
             },
             "system": {
               "const": "amp_asco_cap_2017_tier",
+              "description": "Tag identifying the `amp_asco_cap_2017_tier` form.",
               "type": "string"
             }
           },
@@ -308,10 +385,12 @@
           "description": "amp_asco_cap_2017_level vocabulary.",
           "properties": {
             "code": {
-              "$ref": "#/$defs/AmpAscoCap2017LevelCode"
+              "$ref": "#/$defs/AmpAscoCap2017LevelCode",
+              "description": "amp_asco_cap_2017_level vocabulary."
             },
             "system": {
               "const": "amp_asco_cap_2017_level",
+              "description": "Tag identifying the `amp_asco_cap_2017_level` form.",
               "type": "string"
             }
           },
@@ -325,10 +404,12 @@
           "description": "clingen_cgc_vicc_2022 vocabulary.",
           "properties": {
             "code": {
-              "$ref": "#/$defs/ClingenCgcVicc2022Code"
+              "$ref": "#/$defs/ClingenCgcVicc2022Code",
+              "description": "clingen_cgc_vicc_2022 vocabulary."
             },
             "system": {
               "const": "clingen_cgc_vicc_2022",
+              "description": "Tag identifying the `clingen_cgc_vicc_2022` form.",
               "type": "string"
             }
           },
@@ -342,10 +423,12 @@
           "description": "ClinVar classification type.",
           "properties": {
             "code": {
-              "$ref": "#/$defs/ClinvarClassificationCode"
+              "$ref": "#/$defs/ClinvarClassificationCode",
+              "description": "ClinVar classification type."
             },
             "system": {
               "const": "clinvar_classification_type",
+              "description": "Tag identifying the `clinvar_classification_type` form.",
               "type": "string"
             }
           },
@@ -359,10 +442,12 @@
           "description": "Sequence Ontology consequence or edit.",
           "properties": {
             "code": {
-              "$ref": "#/$defs/SoCode"
+              "$ref": "#/$defs/SoCode",
+              "description": "Sequence Ontology consequence or edit."
             },
             "system": {
               "const": "so",
+              "description": "Tag identifying the `so` form.",
               "type": "string"
             }
           },
@@ -376,10 +461,12 @@
           "description": "HPO mode of inheritance.",
           "properties": {
             "code": {
-              "$ref": "#/$defs/HpoInheritanceCode"
+              "$ref": "#/$defs/HpoInheritanceCode",
+              "description": "HPO mode of inheritance."
             },
             "system": {
               "const": "hpo",
+              "description": "Tag identifying the `hpo` form.",
               "type": "string"
             }
           },
@@ -393,10 +480,12 @@
           "description": "ClinGen gene validity.",
           "properties": {
             "code": {
-              "$ref": "#/$defs/ClingenGeneValidity2017Code"
+              "$ref": "#/$defs/ClingenGeneValidity2017Code",
+              "description": "ClinGen gene validity."
             },
             "system": {
               "const": "clingen_gene_validity_2017",
+              "description": "Tag identifying the `clingen_gene_validity_2017` form.",
               "type": "string"
             }
           },
@@ -410,10 +499,12 @@
           "description": "ClinGen dosage score.",
           "properties": {
             "code": {
-              "$ref": "#/$defs/ClingenDosageScoreCode"
+              "$ref": "#/$defs/ClingenDosageScoreCode",
+              "description": "ClinGen dosage score."
             },
             "system": {
               "const": "clingen_dosage_score",
+              "description": "Tag identifying the `clingen_dosage_score` form.",
               "type": "string"
             }
           },
@@ -426,6 +517,7 @@
       ]
     },
     "HpoInheritanceCode": {
+      "description": "Mode of inheritance identified by a Human Phenotype Ontology accession.",
       "enum": [
         "HP:0000006",
         "HP:0000007",
@@ -433,10 +525,17 @@
         "HP:0001427",
         "HP:0032113"
       ],
-      "type": "string"
+      "type": "string",
+      "x-enum-descriptions": [
+        "Autosomal dominant inheritance.",
+        "Autosomal recessive inheritance.",
+        "X-linked inheritance.",
+        "Mitochondrial inheritance.",
+        "Semidominant inheritance."
+      ]
     },
     "OncokbLevelCode": {
-      "description": "Source-defined OncoKB vocabulary.",
+      "description": "Evidence level code used by OncoKB.",
       "enum": [
         "level_1",
         "level_2",
@@ -452,10 +551,25 @@
         "level_px2",
         "level_px3"
       ],
-      "type": "string"
+      "type": "string",
+      "x-enum-descriptions": [
+        "OncoKB evidence level 1.",
+        "OncoKB evidence level 2.",
+        "OncoKB evidence level 3A.",
+        "OncoKB evidence level 3B.",
+        "OncoKB evidence level 4.",
+        "OncoKB evidence level R1.",
+        "OncoKB evidence level R2.",
+        "OncoKB evidence level DX1.",
+        "OncoKB evidence level DX2.",
+        "OncoKB evidence level DX3.",
+        "OncoKB evidence level PX1.",
+        "OncoKB evidence level PX2.",
+        "OncoKB evidence level PX3."
+      ]
     },
     "OncokbOncogenicityCode": {
-      "description": "Source-defined OncoKB vocabulary.",
+      "description": "Oncogenicity code used by OncoKB.",
       "enum": [
         "oncogenic",
         "likely_oncogenic",
@@ -464,7 +578,15 @@
         "resistance",
         "unknown"
       ],
-      "type": "string"
+      "type": "string",
+      "x-enum-descriptions": [
+        "Oncogenic.",
+        "Likely oncogenic.",
+        "Likely neutral.",
+        "Inconclusive.",
+        "Resistance.",
+        "Unknown."
+      ]
     },
     "SoCode": {
       "enum": [
@@ -523,10 +645,12 @@
       "description": "Zero-based interbase span retaining uncertain boundary ranges.",
       "properties": {
         "end": {
-          "$ref": "#/$defs/Bound"
+          "$ref": "#/$defs/Bound",
+          "description": "Range for the excluded end boundary in zero-based interbase coordinates."
         },
         "start": {
-          "$ref": "#/$defs/Bound"
+          "$ref": "#/$defs/Bound",
+          "description": "Range for the included start boundary in zero-based interbase coordinates."
         }
       },
       "required": [

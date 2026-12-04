@@ -15,10 +15,12 @@
       "properties": {
         "kind": {
           "const": "date",
+          "description": "Tag identifying the `date` form.",
           "type": "string"
         },
         "value": {
-          "$ref": "#/$defs/PartialDate"
+          "$ref": "#/$defs/PartialDate",
+          "description": "Checked calendar date."
         }
       },
       "required": [
@@ -32,9 +34,11 @@
       "properties": {
         "kind": {
           "const": "source_text",
+          "description": "Tag identifying the `source_text` form.",
           "type": "string"
         },
         "value": {
+          "description": "Unchanged text, including a present empty value.",
           "type": "string"
         }
       },

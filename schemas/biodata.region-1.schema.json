@@ -25,13 +25,16 @@
   "description": "A numbered exon or intron with its stated total.",
   "properties": {
     "kind": {
-      "$ref": "#/$defs/RegionKind"
+      "$ref": "#/$defs/RegionKind",
+      "description": "Whether the numbered region is an exon or an intron."
     },
     "number": {
-      "$ref": "#/$defs/Position1"
+      "$ref": "#/$defs/Position1",
+      "description": "One-based position of the region in the stated series."
     },
     "total": {
-      "$ref": "#/$defs/Position1"
+      "$ref": "#/$defs/Position1",
+      "description": "Total number of exons or introns in the stated series."
     }
   },
   "required": [

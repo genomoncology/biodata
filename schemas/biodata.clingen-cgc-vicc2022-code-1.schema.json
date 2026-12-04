@@ -1,7 +1,7 @@
 {
   "$id": "biodata.clingen-cgc-vicc2022-code/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "Checked ClingenCgcVicc2022 codes.",
+  "description": "Somatic variant classification code from the 2022 ClinGen/CGC/VICC guidelines.",
   "enum": [
     "oncogenic",
     "likely_oncogenic",
@@ -10,5 +10,12 @@
     "benign"
   ],
   "title": "ClingenCgcVicc2022Code",
-  "type": "string"
+  "type": "string",
+  "x-enum-descriptions": [
+    "Oncogenic.",
+    "Likely oncogenic.",
+    "Classification of uncertain significance.",
+    "Likely benign.",
+    "Benign."
+  ]
 }

@@ -8,6 +8,7 @@
           "description": "The stated distance.",
           "properties": {
             "known": {
+              "description": "The stated distance.",
               "format": "uint32",
               "minimum": 0,
               "type": "integer"
@@ -33,6 +34,7 @@
           "description": "Extension upstream of the initiation site.",
           "properties": {
             "start": {
+              "description": "Extension upstream of the initiation site.",
               "properties": {
                 "site": {
                   "$ref": "#/$defs/HgvsProteinSite",
@@ -71,6 +73,7 @@
           "description": "Extension beyond a termination site.",
           "properties": {
             "stop": {
+              "description": "Extension beyond a termination site.",
               "properties": {
                 "site": {
                   "$ref": "#/$defs/HgvsProteinSite",
@@ -200,6 +203,7 @@
       "description": "A replacement residue.",
       "properties": {
         "substitution": {
+          "description": "A replacement residue.",
           "properties": {
             "site": {
               "$ref": "#/$defs/HgvsProteinSite",
@@ -227,7 +231,8 @@
       "description": "A deleted site or range.",
       "properties": {
         "deletion": {
-          "$ref": "#/$defs/ProteinRange"
+          "$ref": "#/$defs/ProteinRange",
+          "description": "A deleted site or range."
         }
       },
       "required": [
@@ -240,7 +245,8 @@
       "description": "A duplicated site or range.",
       "properties": {
         "duplication": {
-          "$ref": "#/$defs/ProteinRange"
+          "$ref": "#/$defs/ProteinRange",
+          "description": "A duplicated site or range."
         }
       },
       "required": [
@@ -253,6 +259,7 @@
       "description": "Residues inserted between two sites.",
       "properties": {
         "insertion": {
+          "description": "Residues inserted between two sites.",
           "properties": {
             "after": {
               "$ref": "#/$defs/HgvsProteinSite",
@@ -288,6 +295,7 @@
       "description": "A replacement sequence.",
       "properties": {
         "delins": {
+          "description": "A replacement sequence.",
           "properties": {
             "inserted": {
               "description": "The replacement sequence.",
@@ -318,6 +326,7 @@
       "description": "A shifted reading frame.",
       "properties": {
         "frameshift": {
+          "description": "A shifted reading frame.",
           "properties": {
             "site": {
               "$ref": "#/$defs/HgvsProteinSite",
@@ -362,7 +371,8 @@
       "description": "A longer protein at either end.",
       "properties": {
         "extension": {
-          "$ref": "#/$defs/Extension"
+          "$ref": "#/$defs/Extension",
+          "description": "A longer protein at either end."
         }
       },
       "required": [
@@ -382,7 +392,8 @@
             {
               "type": "null"
             }
-          ]
+          ],
+          "description": "No change at a site, over a range, or across the protein.\n\nHGVS writes `p.Ala2=`, `p.Ala2_Gly3=` and `p.=`. A one-site\nlocation serializes as the site itself, as it always has; a range\nserializes with `start` and `end`, as a deletion's range does."
         }
       },
       "required": [
@@ -402,7 +413,8 @@
             {
               "type": "null"
             }
-          ]
+          ],
+          "description": "An unknown change, either at a site or across the protein."
         }
       },
       "required": [

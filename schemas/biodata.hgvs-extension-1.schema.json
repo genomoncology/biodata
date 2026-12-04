@@ -8,6 +8,7 @@
           "description": "The stated distance.",
           "properties": {
             "known": {
+              "description": "The stated distance.",
               "format": "uint32",
               "minimum": 0,
               "type": "integer"
@@ -91,6 +92,7 @@
       "description": "Extension upstream of the initiation site.",
       "properties": {
         "start": {
+          "description": "Extension upstream of the initiation site.",
           "properties": {
             "site": {
               "$ref": "#/$defs/HgvsProteinSite",
@@ -129,6 +131,7 @@
       "description": "Extension beyond a termination site.",
       "properties": {
         "stop": {
+          "description": "Extension beyond a termination site.",
           "properties": {
             "site": {
               "$ref": "#/$defs/HgvsProteinSite",

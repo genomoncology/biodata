@@ -1,7 +1,7 @@
 {
   "$id": "biodata.amp-asco-cap2017-level-code/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "Checked AmpAscoCap2017Level codes.",
+  "description": "Evidence level code from the 2017 AMP/ASCO/CAP guidelines.",
   "enum": [
     "level_a",
     "level_b",
@@ -9,5 +9,11 @@
     "level_d"
   ],
   "title": "AmpAscoCap2017LevelCode",
-  "type": "string"
+  "type": "string",
+  "x-enum-descriptions": [
+    "Evidence level A.",
+    "Evidence level B.",
+    "Evidence level C.",
+    "Evidence level D."
+  ]
 }

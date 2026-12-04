@@ -8,102 +8,102 @@
   },
   "$id": "biodata.gtr-test-version/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "One complete GTR test-version row; repeated identities remain separate records.",
+  "description": "One complete GTR test-version row. Text cells retain empty strings and pipe-separated values.",
   "properties": {
     "CLIA_number": {
-      "description": "Native `CLIA_number` cell; an empty string stays explicit and pipe values stay whole.",
+      "description": "Laboratory CLIA number as text from NCBI GTR's `CLIA_number`.",
       "type": "string"
     },
     "condition_identifiers": {
-      "description": "Native `condition_identifiers` cell; an empty string stays explicit and pipe values stay whole.",
+      "description": "Condition identifiers as reported.",
       "type": "string"
     },
     "drug_responses": {
-      "description": "Native `drug_responses` cell; an empty string stays explicit and pipe values stay whole.",
+      "description": "Drug responses listed for the test as text.",
       "type": "string"
     },
     "facility_country": {
-      "description": "Native `facility_country` cell; an empty string stays explicit and pipe values stay whole.",
+      "description": "Country of the facility as text.",
       "type": "string"
     },
     "facility_postcode": {
-      "description": "Native `facility_postcode` cell; an empty string stays explicit and pipe values stay whole.",
+      "description": "Postal code for the facility as text.",
       "type": "string"
     },
     "facility_state": {
-      "description": "Native `facility_state` cell; an empty string stays explicit and pipe values stay whole.",
+      "description": "State of the facility as text.",
       "type": "string"
     },
     "genes": {
-      "description": "Native `genes` cell; an empty string stays explicit and pipe values stay whole.",
+      "description": "Genes listed for the test as text.",
       "type": "string"
     },
     "indication_types": {
-      "description": "Native `indication_types` cell; an empty string stays explicit and pipe values stay whole.",
+      "description": "Indication types as reported.",
       "type": "string"
     },
     "inheritances": {
-      "description": "Native `inheritances` cell; an empty string stays explicit and pipe values stay whole.",
+      "description": "Inheritance labels as reported.",
       "type": "string"
     },
     "lab_currStat": {
-      "description": "Native `lab_currStat` cell; an empty string stays explicit and pipe values stay whole.",
+      "description": "Whether the laboratory is marked current, as text from NCBI GTR's `lab_currStat`.",
       "type": "string"
     },
     "lab_id": {
-      "description": "Native `lab_id` cell; an empty string stays explicit and pipe values stay whole.",
+      "description": "Laboratory identifier as text.",
       "type": "string"
     },
     "lab_pubStat": {
-      "description": "Native `lab_pubStat` cell; an empty string stays explicit and pipe values stay whole.",
+      "description": "Whether the laboratory is marked public, as text from NCBI GTR's `lab_pubStat`.",
       "type": "string"
     },
     "lab_test_id": {
-      "description": "Native `lab_test_id` cell; an empty string stays explicit and pipe values stay whole.",
+      "description": "Laboratory's own test identifier as text.",
       "type": "string"
     },
     "lab_test_name": {
-      "description": "Native `lab_test_name` cell; an empty string stays explicit and pipe values stay whole.",
+      "description": "Laboratory's name for the test.",
       "type": "string"
     },
     "last_touch_date": {
-      "description": "Native `last_touch_date` cell; an empty string stays explicit and pipe values stay whole.",
+      "description": "Reported last update date as text.",
       "type": "string"
     },
     "manufacturer_test_name": {
-      "description": "Native `manufacturer_test_name` cell; an empty string stays explicit and pipe values stay whole.",
+      "description": "Manufacturer's name for the test.",
       "type": "string"
     },
     "method_categories": {
-      "description": "Native `method_categories` cell; an empty string stays explicit and pipe values stay whole.",
+      "description": "Test method categories as reported.",
       "type": "string"
     },
     "methods": {
-      "description": "Native `methods` cell; an empty string stays explicit and pipe values stay whole.",
+      "description": "Test methods as reported.",
       "type": "string"
     },
     "name_of_institution": {
-      "description": "Native `name_of_institution` cell; an empty string stays explicit and pipe values stay whole.",
+      "description": "Name of the institution as reported.",
       "type": "string"
     },
     "name_of_laboratory": {
-      "description": "Native `name_of_laboratory` cell; an empty string stays explicit and pipe values stay whole.",
+      "description": "Laboratory name as reported.",
       "type": "string"
     },
     "now_current": {
-      "description": "Native `now_current` cell; an empty string stays explicit and pipe values stay whole.",
+      "description": "Current status as text.",
       "type": "string"
     },
     "platforms": {
-      "description": "Native `platforms` cell; an empty string stays explicit and pipe values stay whole.",
+      "description": "Test platforms as reported.",
       "type": "string"
     },
     "state_license_numbers": {
-      "description": "Native `state_license_numbers` cell; an empty string stays explicit and pipe values stay whole.",
+      "description": "State license numbers as text.",
       "type": "string"
     },
     "state_licenses": {
-      "description": "Native `state_licenses` cell; an empty string stays explicit and pipe values stay whole.",
+      "description": "State licenses as reported.",
       "type": "string"
     },
     "test_accession_ver": {
@@ -111,27 +111,27 @@
       "description": "Complete accession and version."
     },
     "test_create_date": {
-      "description": "Native `test_create_date` cell; an empty string stays explicit and pipe values stay whole.",
+      "description": "Test creation date as text.",
       "type": "string"
     },
     "test_currStat": {
-      "description": "Native `test_currStat` cell; an empty string stays explicit and pipe values stay whole.",
+      "description": "Whether the test is marked current, as text from NCBI GTR's `test_currStat`.",
       "type": "string"
     },
     "test_deletion_date": {
-      "description": "Native `test_deletion_date` cell; an empty string stays explicit and pipe values stay whole.",
+      "description": "Test deletion date as text.",
       "type": "string"
     },
     "test_development": {
-      "description": "Native `test_development` cell; an empty string stays explicit and pipe values stay whole.",
+      "description": "Reported test development category as text.",
       "type": "string"
     },
     "test_order_code": {
-      "description": "Native `test_order_code` cell; an empty string stays explicit and pipe values stay whole.",
+      "description": "Lab's code for ordering the test as text.",
       "type": "string"
     },
     "test_pubStat": {
-      "description": "Native `test_pubStat` cell; an empty string stays explicit and pipe values stay whole.",
+      "description": "Whether the test is marked public, as text from NCBI GTR's `test_pubStat`.",
       "type": "string"
     }
   },

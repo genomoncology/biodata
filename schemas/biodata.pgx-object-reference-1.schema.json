@@ -12,24 +12,24 @@
   "properties": {
     "id": {
       "$ref": "#/$defs/ClinPgxAccession",
-      "description": "Native `id`; literal source value."
+      "description": "Published record identifier."
     },
     "name": {
-      "description": "Native `name` when supplied.",
+      "description": "Display name supplied by the source.",
       "type": [
         "string",
         "null"
       ]
     },
     "objCls": {
-      "description": "Native `objCls` when supplied.",
+      "description": "Source object class label from ClinPGx's `objCls`.",
       "type": [
         "string",
         "null"
       ]
     },
     "symbol": {
-      "description": "Native `symbol` when supplied.",
+      "description": "Gene symbol supplied by the source.",
       "type": [
         "string",
         "null"

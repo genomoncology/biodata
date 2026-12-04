@@ -4,21 +4,21 @@
   "description": "One unchanged native narrative; never truncate an oversized row.",
   "properties": {
     "kind_code": {
-      "description": "Source kind code, retaining present empty text.",
+      "description": "Code for the kind of narrative text from FDA MAUDE's `text_type_code`.",
       "type": [
         "string",
         "null"
       ]
     },
     "narrative_id": {
-      "description": "Source narrative id, retaining present empty text.",
+      "description": "Opaque identifier for the narrative row from FDA MAUDE's `mdr_text_key`.",
       "type": [
         "string",
         "null"
       ]
     },
     "patient_sequence": {
-      "description": "Source patient sequence, retaining present empty text.",
+      "description": "Sequence number of the patient row as text from FDA MAUDE's `patient_sequence_number`.",
       "type": [
         "string",
         "null"

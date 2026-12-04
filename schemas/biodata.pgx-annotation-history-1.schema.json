@@ -33,14 +33,14 @@
   "description": "Source-native PgxAnnotationHistory fields; no clinical interpretation.",
   "properties": {
     "date": {
-      "description": "Native `date`; literal source value.",
+      "description": "Date of the history entry as text.",
       "type": [
         "string",
         "null"
       ]
     },
     "description": {
-      "description": "Native `description` when supplied.",
+      "description": "Text describing the history entry.",
       "type": [
         "string",
         "null"
@@ -48,17 +48,17 @@
     },
     "id": {
       "$ref": "#/$defs/Identifier_int64",
-      "description": "Native `id`; literal source value."
+      "description": "Published record identifier."
     },
     "type": {
-      "description": "Native `type`; literal source value.",
+      "description": "Source category as text from ClinPGx's `type`.",
       "type": [
         "string",
         "null"
       ]
     },
     "version": {
-      "description": "Native `version`; literal source value.",
+      "description": "Reported integer version.",
       "format": "int64",
       "type": [
         "integer",

@@ -1,7 +1,7 @@
 {
   "$id": "biodata.oncokb-oncogenicity-code/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "Source-defined OncoKB vocabulary.",
+  "description": "Oncogenicity code used by OncoKB.",
   "enum": [
     "oncogenic",
     "likely_oncogenic",
@@ -11,5 +11,13 @@
     "unknown"
   ],
   "title": "OncokbOncogenicityCode",
-  "type": "string"
+  "type": "string",
+  "x-enum-descriptions": [
+    "Oncogenic.",
+    "Likely oncogenic.",
+    "Likely neutral.",
+    "Inconclusive.",
+    "Resistance.",
+    "Unknown."
+  ]
 }

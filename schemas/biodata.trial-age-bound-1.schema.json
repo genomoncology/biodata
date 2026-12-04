@@ -8,6 +8,7 @@
       "properties": {
         "state": {
           "const": "no_limit",
+          "description": "Tag identifying the `no_limit` form.",
           "type": "string"
         }
       },
@@ -25,6 +26,7 @@
         },
         "state": {
           "const": "source",
+          "description": "Tag identifying the `source` form.",
           "type": "string"
         }
       },

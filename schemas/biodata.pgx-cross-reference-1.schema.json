@@ -33,7 +33,7 @@
   "description": "Source-native PgxCrossReference fields; no clinical interpretation.",
   "properties": {
     "_url": {
-      "description": "Native `_url`; literal source value.",
+      "description": "Source URL.",
       "format": "uri",
       "type": [
         "string",
@@ -42,24 +42,24 @@
     },
     "id": {
       "$ref": "#/$defs/Identifier_int64",
-      "description": "Native `id`; literal source value."
+      "description": "Published record identifier."
     },
     "name": {
-      "description": "Native `name` when supplied.",
+      "description": "Display name supplied by the source.",
       "type": [
         "string",
         "null"
       ]
     },
     "resource": {
-      "description": "Native `resource`; literal source value.",
+      "description": "Resource name as text.",
       "type": [
         "string",
         "null"
       ]
     },
     "resourceId": {
-      "description": "Native `resourceId`; literal source value.",
+      "description": "Identifier within the named resource from ClinPGx's `resourceId`.",
       "type": [
         "string",
         "null"

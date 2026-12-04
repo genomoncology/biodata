@@ -8,6 +8,7 @@
       "description": "The stated distance.",
       "properties": {
         "known": {
+          "description": "The stated distance.",
           "format": "uint32",
           "minimum": 0,
           "type": "integer"

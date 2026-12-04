@@ -170,6 +170,7 @@
         },
         "kind": {
           "const": "individual",
+          "description": "Tag identifying the `individual` form.",
           "type": "string"
         },
         "snapshot": {
@@ -214,6 +215,7 @@
         },
         "kind": {
           "const": "group",
+          "description": "Tag identifying the `group` form.",
           "type": "string"
         },
         "snapshot": {

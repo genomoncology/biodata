@@ -8,6 +8,7 @@
       "description": "An autosome numbered 1 through 22.",
       "properties": {
         "autosome": {
+          "description": "An autosome numbered 1 through 22.",
           "format": "uint8",
           "maximum": 255,
           "minimum": 0,

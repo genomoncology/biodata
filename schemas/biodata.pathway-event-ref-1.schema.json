@@ -54,6 +54,7 @@
         },
         "kind": {
           "const": "database",
+          "description": "Tag identifying the `database` form.",
           "type": "string"
         }
       },
@@ -83,6 +84,7 @@
         },
         "kind": {
           "const": "object",
+          "description": "Tag identifying the `object` form.",
           "type": "string"
         },
         "name": {
@@ -128,7 +130,7 @@
               "type": "null"
             }
           ],
-          "description": "Whole native stIdVersion, separate from the event stable identity."
+          "description": "Complete versioned event identifier from Reactome's `stIdVersion`."
         }
       },
       "required": [

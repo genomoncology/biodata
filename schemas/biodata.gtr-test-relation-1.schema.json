@@ -123,7 +123,7 @@
               "type": "null"
             }
           ],
-          "description": "Independent native MedGen identity from GTR_identifier."
+          "description": "Separate MedGen identifier from NCBI GTR's `GTR_identifier`."
         },
         "object_name": {
           "description": "Full source object_name without interpretation.",
@@ -228,10 +228,12 @@
       "properties": {
         "kind": {
           "const": "gene",
+          "description": "Tag identifying the `gene` form.",
           "type": "string"
         },
         "relation": {
-          "$ref": "#/$defs/GtrGeneRelation"
+          "$ref": "#/$defs/GtrGeneRelation",
+          "description": "Native gene relation row."
         }
       },
       "required": [
@@ -245,10 +247,12 @@
       "properties": {
         "kind": {
           "const": "condition",
+          "description": "Tag identifying the `condition` form.",
           "type": "string"
         },
         "relation": {
-          "$ref": "#/$defs/GtrConditionRelation"
+          "$ref": "#/$defs/GtrConditionRelation",
+          "description": "Native condition relation row."
         }
       },
       "required": [
@@ -262,10 +266,12 @@
       "properties": {
         "kind": {
           "const": "method",
+          "description": "Tag identifying the `method` form.",
           "type": "string"
         },
         "relation": {
-          "$ref": "#/$defs/GtrMethod"
+          "$ref": "#/$defs/GtrMethod",
+          "description": "One independent method-list entry."
         }
       },
       "required": [

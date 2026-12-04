@@ -1,6 +1,7 @@
 {
   "$id": "biodata.clingen-dosage-score-code/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Dosage sensitivity score code used by ClinGen.",
   "enum": [
     "0",
     "1",
@@ -10,5 +11,13 @@
     "40"
   ],
   "title": "ClingenDosageScoreCode",
-  "type": "string"
+  "type": "string",
+  "x-enum-descriptions": [
+    "Dosage sensitivity score 0.",
+    "Dosage sensitivity score 1.",
+    "Dosage sensitivity score 2.",
+    "Dosage sensitivity score 3.",
+    "Dosage sensitivity score 30.",
+    "Dosage sensitivity score 40."
+  ]
 }

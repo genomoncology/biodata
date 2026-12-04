@@ -19,10 +19,12 @@
       "description": "Human Reactome stable identity without a version suffix.",
       "properties": {
         "id": {
-          "$ref": "#/$defs/ReactomeId"
+          "$ref": "#/$defs/ReactomeId",
+          "description": "Human Reactome stable identity without a version suffix."
         },
         "namespace": {
           "const": "reactome",
+          "description": "Tag identifying the `reactome` form.",
           "type": "string"
         }
       },
@@ -36,10 +38,12 @@
       "description": "WikiPathways identity without a revision suffix.",
       "properties": {
         "id": {
-          "$ref": "#/$defs/WikiPathwaysId"
+          "$ref": "#/$defs/WikiPathwaysId",
+          "description": "WikiPathways identity without a revision suffix."
         },
         "namespace": {
           "const": "wikipathways",
+          "description": "Tag identifying the `wikipathways` form.",
           "type": "string"
         }
       },

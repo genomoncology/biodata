@@ -51,6 +51,7 @@
       "description": "A comparison with one exact decimal.",
       "properties": {
         "compare": {
+          "description": "A comparison with one exact decimal.",
           "maxItems": 2,
           "minItems": 2,
           "prefixItems": [
@@ -74,6 +75,7 @@
       "description": "Inclusive bounds, written with an equals sign.",
       "properties": {
         "between": {
+          "description": "Inclusive bounds, written with an equals sign.",
           "maxItems": 2,
           "minItems": 2,
           "prefixItems": [
@@ -97,6 +99,7 @@
       "description": "An IHC grade with an optional comparison.",
       "properties": {
         "ihc_grade": {
+          "description": "An IHC grade with an optional comparison.",
           "maxItems": 2,
           "minItems": 2,
           "prefixItems": [

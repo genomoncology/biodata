@@ -1,7 +1,7 @@
 {
   "$id": "biodata.clingen-low-penetrance2024-code/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "Checked ClingenLowPenetrance2024 codes.",
+  "description": "Variant classification code from the 2024 ClinGen guidance on low penetrance and risk alleles.",
   "enum": [
     "pathogenic_low_penetrance",
     "likely_pathogenic_low_penetrance",
@@ -10,5 +10,12 @@
     "uncertain_risk_allele"
   ],
   "title": "ClingenLowPenetrance2024Code",
-  "type": "string"
+  "type": "string",
+  "x-enum-descriptions": [
+    "Pathogenic, low penetrance.",
+    "Likely pathogenic, low penetrance.",
+    "Established risk allele.",
+    "Likely risk allele.",
+    "Uncertain risk allele."
+  ]
 }

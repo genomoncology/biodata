@@ -6,7 +6,7 @@
       "type": "string"
     },
     "AcmgAmp2015Code": {
-      "description": "Checked AcmgAmp2015 codes.",
+      "description": "Variant classification code from the 2015 ACMG/AMP guidelines.",
       "enum": [
         "pathogenic",
         "likely_pathogenic",
@@ -14,27 +14,46 @@
         "likely_benign",
         "benign"
       ],
-      "type": "string"
+      "type": "string",
+      "x-enum-descriptions": [
+        "Pathogenic.",
+        "Likely pathogenic.",
+        "Classification of uncertain significance.",
+        "Likely benign.",
+        "Benign."
+      ]
     },
     "AmpAscoCap2017LevelCode": {
-      "description": "Checked AmpAscoCap2017Level codes.",
+      "description": "Evidence level code from the 2017 AMP/ASCO/CAP guidelines.",
       "enum": [
         "level_a",
         "level_b",
         "level_c",
         "level_d"
       ],
-      "type": "string"
+      "type": "string",
+      "x-enum-descriptions": [
+        "Evidence level A.",
+        "Evidence level B.",
+        "Evidence level C.",
+        "Evidence level D."
+      ]
     },
     "AmpAscoCap2017TierCode": {
-      "description": "Checked AmpAscoCap2017Tier codes.",
+      "description": "Tier code from the 2017 AMP/ASCO/CAP guidelines.",
       "enum": [
         "tier_i",
         "tier_ii",
         "tier_iii",
         "tier_iv"
       ],
-      "type": "string"
+      "type": "string",
+      "x-enum-descriptions": [
+        "Tier I.",
+        "Tier II.",
+        "Tier III.",
+        "Tier IV."
+      ]
     },
     "Attribution": {
       "description": "Provenance for one source record.",
@@ -159,7 +178,7 @@
       ]
     },
     "CivicEvidenceLevelCode": {
-      "description": "Source-defined CIViC evidence levels.",
+      "description": "Evidence level code used by CIViC.",
       "enum": [
         "a",
         "b",
@@ -167,7 +186,14 @@
         "d",
         "e"
       ],
-      "type": "string"
+      "type": "string",
+      "x-enum-descriptions": [
+        "CIViC evidence level A.",
+        "CIViC evidence level B.",
+        "CIViC evidence level C.",
+        "CIViC evidence level D.",
+        "CIViC evidence level E."
+      ]
     },
     "ClinVarAlleleId": {
       "description": " An allele identifier inside a ClinVar record, not a variant identifier.",
@@ -180,7 +206,7 @@
       "type": "string"
     },
     "ClingenCgcVicc2022Code": {
-      "description": "Checked ClingenCgcVicc2022 codes.",
+      "description": "Somatic variant classification code from the 2022 ClinGen/CGC/VICC guidelines.",
       "enum": [
         "oncogenic",
         "likely_oncogenic",
@@ -188,9 +214,17 @@
         "likely_benign",
         "benign"
       ],
-      "type": "string"
+      "type": "string",
+      "x-enum-descriptions": [
+        "Oncogenic.",
+        "Likely oncogenic.",
+        "Classification of uncertain significance.",
+        "Likely benign.",
+        "Benign."
+      ]
     },
     "ClingenDosageScoreCode": {
+      "description": "Dosage sensitivity score code used by ClinGen.",
       "enum": [
         "0",
         "1",
@@ -199,9 +233,18 @@
         "30",
         "40"
       ],
-      "type": "string"
+      "type": "string",
+      "x-enum-descriptions": [
+        "Dosage sensitivity score 0.",
+        "Dosage sensitivity score 1.",
+        "Dosage sensitivity score 2.",
+        "Dosage sensitivity score 3.",
+        "Dosage sensitivity score 30.",
+        "Dosage sensitivity score 40."
+      ]
     },
     "ClingenGeneValidity2017Code": {
+      "description": "Gene-disease validity classification code used by ClinGen.",
       "enum": [
         "definitive",
         "strong",
@@ -211,10 +254,19 @@
         "refuted",
         "no_known_disease_relationship"
       ],
-      "type": "string"
+      "type": "string",
+      "x-enum-descriptions": [
+        "Definitive.",
+        "Strong.",
+        "Moderate.",
+        "Limited.",
+        "Disputed.",
+        "Refuted.",
+        "No known disease relationship."
+      ]
     },
     "ClingenLowPenetrance2024Code": {
-      "description": "Checked ClingenLowPenetrance2024 codes.",
+      "description": "Variant classification code from the 2024 ClinGen guidance on low penetrance and risk alleles.",
       "enum": [
         "pathogenic_low_penetrance",
         "likely_pathogenic_low_penetrance",
@@ -222,7 +274,14 @@
         "likely_risk_allele",
         "uncertain_risk_allele"
       ],
-      "type": "string"
+      "type": "string",
+      "x-enum-descriptions": [
+        "Pathogenic, low penetrance.",
+        "Likely pathogenic, low penetrance.",
+        "Established risk allele.",
+        "Likely risk allele.",
+        "Uncertain risk allele."
+      ]
     },
     "ClinvarAlleleOriginCode": {
       "description": "Checked ClinVar allele origin codes.",
@@ -294,10 +353,12 @@
           "description": "ClinVar publisher review status.",
           "properties": {
             "code": {
-              "$ref": "#/$defs/ClinvarReviewStatusCode"
+              "$ref": "#/$defs/ClinvarReviewStatusCode",
+              "description": "ClinVar publisher review status."
             },
             "system": {
               "const": "clinvar_review_status",
+              "description": "Tag identifying the `clinvar_review_status` form.",
               "type": "string"
             }
           },
@@ -311,10 +372,12 @@
           "description": "ClinVar publisher allele origin.",
           "properties": {
             "code": {
-              "$ref": "#/$defs/ClinvarAlleleOriginCode"
+              "$ref": "#/$defs/ClinvarAlleleOriginCode",
+              "description": "ClinVar publisher allele origin."
             },
             "system": {
               "const": "clinvar_allele_origin",
+              "description": "Tag identifying the `clinvar_allele_origin` form.",
               "type": "string"
             }
           },
@@ -328,10 +391,12 @@
           "description": "OncoKB oncogenicity vocabulary.",
           "properties": {
             "code": {
-              "$ref": "#/$defs/OncokbOncogenicityCode"
+              "$ref": "#/$defs/OncokbOncogenicityCode",
+              "description": "OncoKB oncogenicity vocabulary."
             },
             "system": {
               "const": "oncokb_oncogenicity",
+              "description": "Tag identifying the `oncokb_oncogenicity` form.",
               "type": "string"
             }
           },
@@ -345,10 +410,12 @@
           "description": "OncoKB evidence levels.",
           "properties": {
             "code": {
-              "$ref": "#/$defs/OncokbLevelCode"
+              "$ref": "#/$defs/OncokbLevelCode",
+              "description": "OncoKB evidence levels."
             },
             "system": {
               "const": "oncokb_level",
+              "description": "Tag identifying the `oncokb_level` form.",
               "type": "string"
             }
           },
@@ -362,10 +429,12 @@
           "description": "CIViC evidence level.",
           "properties": {
             "code": {
-              "$ref": "#/$defs/CivicEvidenceLevelCode"
+              "$ref": "#/$defs/CivicEvidenceLevelCode",
+              "description": "CIViC evidence level."
             },
             "system": {
               "const": "civic_evidence_level",
+              "description": "Tag identifying the `civic_evidence_level` form.",
               "type": "string"
             }
           },
@@ -379,10 +448,12 @@
           "description": "acmg_amp_2015 vocabulary.",
           "properties": {
             "code": {
-              "$ref": "#/$defs/AcmgAmp2015Code"
+              "$ref": "#/$defs/AcmgAmp2015Code",
+              "description": "acmg_amp_2015 vocabulary."
             },
             "system": {
               "const": "acmg_amp_2015",
+              "description": "Tag identifying the `acmg_amp_2015` form.",
               "type": "string"
             }
           },
@@ -396,10 +467,12 @@
           "description": "clingen_low_penetrance_2024 vocabulary.",
           "properties": {
             "code": {
-              "$ref": "#/$defs/ClingenLowPenetrance2024Code"
+              "$ref": "#/$defs/ClingenLowPenetrance2024Code",
+              "description": "clingen_low_penetrance_2024 vocabulary."
             },
             "system": {
               "const": "clingen_low_penetrance_2024",
+              "description": "Tag identifying the `clingen_low_penetrance_2024` form.",
               "type": "string"
             }
           },
@@ -413,10 +486,12 @@
           "description": "amp_asco_cap_2017_tier vocabulary.",
           "properties": {
             "code": {
-              "$ref": "#/$defs/AmpAscoCap2017TierCode"
+              "$ref": "#/$defs/AmpAscoCap2017TierCode",
+              "description": "amp_asco_cap_2017_tier vocabulary."
             },
             "system": {
               "const": "amp_asco_cap_2017_tier",
+              "description": "Tag identifying the `amp_asco_cap_2017_tier` form.",
               "type": "string"
             }
           },
@@ -430,10 +505,12 @@
           "description": "amp_asco_cap_2017_level vocabulary.",
           "properties": {
             "code": {
-              "$ref": "#/$defs/AmpAscoCap2017LevelCode"
+              "$ref": "#/$defs/AmpAscoCap2017LevelCode",
+              "description": "amp_asco_cap_2017_level vocabulary."
             },
             "system": {
               "const": "amp_asco_cap_2017_level",
+              "description": "Tag identifying the `amp_asco_cap_2017_level` form.",
               "type": "string"
             }
           },
@@ -447,10 +524,12 @@
           "description": "clingen_cgc_vicc_2022 vocabulary.",
           "properties": {
             "code": {
-              "$ref": "#/$defs/ClingenCgcVicc2022Code"
+              "$ref": "#/$defs/ClingenCgcVicc2022Code",
+              "description": "clingen_cgc_vicc_2022 vocabulary."
             },
             "system": {
               "const": "clingen_cgc_vicc_2022",
+              "description": "Tag identifying the `clingen_cgc_vicc_2022` form.",
               "type": "string"
             }
           },
@@ -464,10 +543,12 @@
           "description": "ClinVar classification type.",
           "properties": {
             "code": {
-              "$ref": "#/$defs/ClinvarClassificationCode"
+              "$ref": "#/$defs/ClinvarClassificationCode",
+              "description": "ClinVar classification type."
             },
             "system": {
               "const": "clinvar_classification_type",
+              "description": "Tag identifying the `clinvar_classification_type` form.",
               "type": "string"
             }
           },
@@ -481,10 +562,12 @@
           "description": "Sequence Ontology consequence or edit.",
           "properties": {
             "code": {
-              "$ref": "#/$defs/SoCode"
+              "$ref": "#/$defs/SoCode",
+              "description": "Sequence Ontology consequence or edit."
             },
             "system": {
               "const": "so",
+              "description": "Tag identifying the `so` form.",
               "type": "string"
             }
           },
@@ -498,10 +581,12 @@
           "description": "HPO mode of inheritance.",
           "properties": {
             "code": {
-              "$ref": "#/$defs/HpoInheritanceCode"
+              "$ref": "#/$defs/HpoInheritanceCode",
+              "description": "HPO mode of inheritance."
             },
             "system": {
               "const": "hpo",
+              "description": "Tag identifying the `hpo` form.",
               "type": "string"
             }
           },
@@ -515,10 +600,12 @@
           "description": "ClinGen gene validity.",
           "properties": {
             "code": {
-              "$ref": "#/$defs/ClingenGeneValidity2017Code"
+              "$ref": "#/$defs/ClingenGeneValidity2017Code",
+              "description": "ClinGen gene validity."
             },
             "system": {
               "const": "clingen_gene_validity_2017",
+              "description": "Tag identifying the `clingen_gene_validity_2017` form.",
               "type": "string"
             }
           },
@@ -532,10 +619,12 @@
           "description": "ClinGen dosage score.",
           "properties": {
             "code": {
-              "$ref": "#/$defs/ClingenDosageScoreCode"
+              "$ref": "#/$defs/ClingenDosageScoreCode",
+              "description": "ClinGen dosage score."
             },
             "system": {
               "const": "clingen_dosage_score",
+              "description": "Tag identifying the `clingen_dosage_score` form.",
               "type": "string"
             }
           },
@@ -636,7 +725,8 @@
             {
               "type": "null"
             }
-          ]
+          ],
+          "description": "Ensembl gene identifier with an `ENSG` prefix."
         },
         "hgnc_id": {
           "anyOf": [
@@ -646,10 +736,12 @@
             {
               "type": "null"
             }
-          ]
+          ],
+          "description": "HGNC gene identifier in `HGNC:<number>` form."
         },
         "label": {
-          "$ref": "#/$defs/Text"
+          "$ref": "#/$defs/Text",
+          "description": "Gene label supplied by the source."
         },
         "ncbi_gene_id": {
           "anyOf": [
@@ -659,7 +751,8 @@
             {
               "type": "null"
             }
-          ]
+          ],
+          "description": "Positive numeric NCBI Gene identifier."
         }
       },
       "required": [
@@ -683,6 +776,7 @@
       "type": "string"
     },
     "HpoInheritanceCode": {
+      "description": "Mode of inheritance identified by a Human Phenotype Ontology accession.",
       "enum": [
         "HP:0000006",
         "HP:0000007",
@@ -690,7 +784,14 @@
         "HP:0001427",
         "HP:0032113"
       ],
-      "type": "string"
+      "type": "string",
+      "x-enum-descriptions": [
+        "Autosomal dominant inheritance.",
+        "Autosomal recessive inheritance.",
+        "X-linked inheritance.",
+        "Mitochondrial inheritance.",
+        "Semidominant inheritance."
+      ]
     },
     "NcbiGeneId": {
       "description": "A positive NCBI Gene identifier in canonical decimal text.",
@@ -698,7 +799,7 @@
       "type": "string"
     },
     "OncokbLevelCode": {
-      "description": "Source-defined OncoKB vocabulary.",
+      "description": "Evidence level code used by OncoKB.",
       "enum": [
         "level_1",
         "level_2",
@@ -714,10 +815,25 @@
         "level_px2",
         "level_px3"
       ],
-      "type": "string"
+      "type": "string",
+      "x-enum-descriptions": [
+        "OncoKB evidence level 1.",
+        "OncoKB evidence level 2.",
+        "OncoKB evidence level 3A.",
+        "OncoKB evidence level 3B.",
+        "OncoKB evidence level 4.",
+        "OncoKB evidence level R1.",
+        "OncoKB evidence level R2.",
+        "OncoKB evidence level DX1.",
+        "OncoKB evidence level DX2.",
+        "OncoKB evidence level DX3.",
+        "OncoKB evidence level PX1.",
+        "OncoKB evidence level PX2.",
+        "OncoKB evidence level PX3."
+      ]
     },
     "OncokbOncogenicityCode": {
-      "description": "Source-defined OncoKB vocabulary.",
+      "description": "Oncogenicity code used by OncoKB.",
       "enum": [
         "oncogenic",
         "likely_oncogenic",
@@ -726,7 +842,15 @@
         "resistance",
         "unknown"
       ],
-      "type": "string"
+      "type": "string",
+      "x-enum-descriptions": [
+        "Oncogenic.",
+        "Likely oncogenic.",
+        "Likely neutral.",
+        "Inconclusive.",
+        "Resistance.",
+        "Unknown."
+      ]
     },
     "PartialDate": {
       "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
@@ -744,10 +868,12 @@
       "description": "Exact source text together with its parsed Boolean tree.",
       "properties": {
         "source": {
-          "$ref": "#/$defs/Text"
+          "$ref": "#/$defs/Text",
+          "description": "Original Boolean expression from CIViC's `rawName`."
         },
         "tree": {
-          "$ref": "#/$defs/ProfileNode"
+          "$ref": "#/$defs/ProfileNode",
+          "description": "Parsed tree of variant references and Boolean operators."
         }
       },
       "required": [
@@ -764,6 +890,7 @@
           "properties": {
             "operator": {
               "const": "member",
+              "description": "Tag identifying the `member` form.",
               "type": "string"
             },
             "record": {
@@ -789,6 +916,7 @@
             },
             "operator": {
               "const": "and",
+              "description": "Tag identifying the `and` form.",
               "type": "string"
             }
           },
@@ -810,6 +938,7 @@
             },
             "operator": {
               "const": "or",
+              "description": "Tag identifying the `or` form.",
               "type": "string"
             }
           },
@@ -828,6 +957,7 @@
             },
             "operator": {
               "const": "not",
+              "description": "Tag identifying the `not` form.",
               "type": "string"
             }
           },
@@ -905,13 +1035,16 @@
       "description": "A numbered exon or intron with its stated total.",
       "properties": {
         "kind": {
-          "$ref": "#/$defs/RegionKind"
+          "$ref": "#/$defs/RegionKind",
+          "description": "Whether the numbered region is an exon or an intron."
         },
         "number": {
-          "$ref": "#/$defs/Position1"
+          "$ref": "#/$defs/Position1",
+          "description": "One-based position of the region in the stated series."
         },
         "total": {
-          "$ref": "#/$defs/Position1"
+          "$ref": "#/$defs/Position1",
+          "description": "Total number of exons or introns in the stated series."
         }
       },
       "required": [
@@ -971,7 +1104,8 @@
             {
               "type": "null"
             }
-          ]
+          ],
+          "description": "Unversioned Ensembl gene accession in `ENSG` followed by eleven digits."
         },
         "hgnc_id": {
           "anyOf": [
@@ -981,10 +1115,12 @@
             {
               "type": "null"
             }
-          ]
+          ],
+          "description": "HGNC gene identifier in `HGNC:<number>` form."
         },
         "label": {
-          "$ref": "#/$defs/GeneSymbol"
+          "$ref": "#/$defs/GeneSymbol",
+          "description": "Gene symbol supplied by the source."
         },
         "ncbi_gene_id": {
           "anyOf": [
@@ -994,7 +1130,8 @@
             {
               "type": "null"
             }
-          ]
+          ],
+          "description": "Positive numeric NCBI Gene identifier."
         }
       },
       "required": [
@@ -1025,7 +1162,8 @@
         {
           "properties": {
             "category": {
-              "$ref": "#/$defs/Category"
+              "$ref": "#/$defs/Category",
+              "description": "Kind of gene-level change named by the source."
             },
             "edit": {
               "anyOf": [
@@ -1035,16 +1173,20 @@
                 {
                   "type": "null"
                 }
-              ]
+              ],
+              "description": "Sequence Ontology code for the stated exon edit."
             },
             "gene": {
-              "$ref": "#/$defs/GeneRef"
+              "$ref": "#/$defs/GeneRef",
+              "description": "Gene named by the source."
             },
             "label": {
-              "$ref": "#/$defs/Text"
+              "$ref": "#/$defs/Text",
+              "description": "Original label for the gene-level change."
             },
             "level": {
               "const": "categorical",
+              "description": "Tag identifying the `categorical` form.",
               "type": "string"
             },
             "partner": {
@@ -1055,7 +1197,8 @@
                 {
                   "type": "null"
                 }
-              ]
+              ],
+              "description": "Other gene in a stated fusion."
             },
             "region": {
               "anyOf": [
@@ -1065,7 +1208,8 @@
                 {
                   "type": "null"
                 }
-              ]
+              ],
+              "description": "Numbered exon or intron named by the source."
             },
             "site": {
               "anyOf": [
@@ -1075,7 +1219,8 @@
                 {
                   "type": "null"
                 }
-              ]
+              ],
+              "description": "Protein site named by the source."
             }
           },
           "required": [
@@ -1113,6 +1258,7 @@
             },
             "level": {
               "const": "allele",
+              "description": "Tag identifying the `allele` form.",
               "type": "string"
             }
           },
@@ -1152,6 +1298,7 @@
             },
             "level": {
               "const": "protein",
+              "description": "Tag identifying the `protein` form.",
               "type": "string"
             }
           },
@@ -1173,10 +1320,12 @@
               "description": "Native ClinVar variation identity."
             },
             "kind": {
-              "$ref": "#/$defs/ClinvarHaplotypeKind"
+              "$ref": "#/$defs/ClinvarHaplotypeKind",
+              "description": "Record kind identifying a ClinVar haplotype."
             },
             "level": {
               "const": "haplotype",
+              "description": "Tag identifying the `haplotype` form.",
               "type": "string"
             },
             "members": {
@@ -1188,7 +1337,7 @@
             },
             "number_of_chromosomes": {
               "$ref": "#/$defs/Text",
-              "description": "Literal NumberOfChromosomes supplied by ClinVar."
+              "description": "Reported chromosome count as text from ClinVar's `NumberOfChromosomes`."
             },
             "version": {
               "$ref": "#/$defs/Text",
@@ -1210,7 +1359,8 @@
           "description": "Native source variant with optional source-stated forms.",
           "properties": {
             "feature": {
-              "$ref": "#/$defs/Text"
+              "$ref": "#/$defs/Text",
+              "description": "Source label for the variant feature."
             },
             "feature_record": {
               "anyOf": [
@@ -1220,9 +1370,11 @@
                 {
                   "type": "null"
                 }
-              ]
+              ],
+              "description": "Source feature identifier in prefix:local form, when given separately."
             },
             "forms": {
+              "description": "Allele or protein forms stated by the source.",
               "items": {
                 "oneOf": [
                   {
@@ -1251,6 +1403,7 @@
                       },
                       "level": {
                         "const": "allele",
+                        "description": "Tag identifying the `allele` form.",
                         "type": "string"
                       }
                     },
@@ -1289,6 +1442,7 @@
                       },
                       "level": {
                         "const": "protein",
+                        "description": "Tag identifying the `protein` form.",
                         "type": "string"
                       }
                     },
@@ -1304,10 +1458,12 @@
             },
             "level": {
               "const": "source",
+              "description": "Tag identifying the `source` form.",
               "type": "string"
             },
             "record": {
-              "$ref": "#/$defs/Curie"
+              "$ref": "#/$defs/Curie",
+              "description": "Source variant identifier in prefix:local form."
             }
           },
           "required": [
@@ -1337,6 +1493,7 @@
             },
             "level": {
               "const": "profile",
+              "description": "Tag identifying the `profile` form.",
               "type": "string"
             },
             "members": {
@@ -1369,6 +1526,7 @@
                       },
                       "level": {
                         "const": "allele",
+                        "description": "Tag identifying the `allele` form.",
                         "type": "string"
                       }
                     },
@@ -1407,6 +1565,7 @@
                       },
                       "level": {
                         "const": "protein",
+                        "description": "Tag identifying the `protein` form.",
                         "type": "string"
                       }
                     },
@@ -1419,7 +1578,8 @@
                   {
                     "properties": {
                       "feature": {
-                        "$ref": "#/$defs/Text"
+                        "$ref": "#/$defs/Text",
+                        "description": "Source label for the variant feature."
                       },
                       "feature_record": {
                         "anyOf": [
@@ -1429,9 +1589,11 @@
                           {
                             "type": "null"
                           }
-                        ]
+                        ],
+                        "description": "Source feature identifier in prefix:local form, when given separately."
                       },
                       "forms": {
+                        "description": "Allele or protein forms stated by the source.",
                         "items": {
                           "oneOf": [
                             {
@@ -1460,6 +1622,7 @@
                                 },
                                 "level": {
                                   "const": "allele",
+                                  "description": "Tag identifying the `allele` form.",
                                   "type": "string"
                                 }
                               },
@@ -1498,6 +1661,7 @@
                                 },
                                 "level": {
                                   "const": "protein",
+                                  "description": "Tag identifying the `protein` form.",
                                   "type": "string"
                                 }
                               },
@@ -1513,10 +1677,12 @@
                       },
                       "level": {
                         "const": "source",
+                        "description": "Tag identifying the `source` form.",
                         "type": "string"
                       },
                       "record": {
-                        "$ref": "#/$defs/Curie"
+                        "$ref": "#/$defs/Curie",
+                        "description": "Source variant identifier in prefix:local form."
                       }
                     },
                     "required": [

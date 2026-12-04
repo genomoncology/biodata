@@ -33,7 +33,7 @@
   "description": "Source-native PgxAllelePhenotype fields; no clinical interpretation.",
   "properties": {
     "allele": {
-      "description": "Native `allele`; literal source value.",
+      "description": "Reported allele label.",
       "type": [
         "string",
         "null"
@@ -41,17 +41,17 @@
     },
     "id": {
       "$ref": "#/$defs/Identifier_int64",
-      "description": "Native `id`; literal source value."
+      "description": "Published record identifier."
     },
     "limitedEvidence": {
-      "description": "Native `limitedEvidence`; literal source value.",
+      "description": "Flag indicating that the evidence is limited from ClinPGx's `limitedEvidence`.",
       "type": [
         "boolean",
         "null"
       ]
     },
     "phenotype": {
-      "description": "Native `phenotype`; literal source value.",
+      "description": "Reported phenotype text.",
       "type": [
         "string",
         "null"

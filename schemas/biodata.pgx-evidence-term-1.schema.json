@@ -38,17 +38,17 @@
   "properties": {
     "id": {
       "$ref": "#/$defs/Identifier_int64",
-      "description": "Native `id`; literal source value."
+      "description": "Published record identifier."
     },
     "resource": {
-      "description": "Native `resource`; literal source value.",
+      "description": "Resource name as text.",
       "type": [
         "string",
         "null"
       ]
     },
     "synonyms": {
-      "description": "Native `synonyms` when supplied.",
+      "description": "List of raw synonym values.",
       "items": {
         "$ref": "#/$defs/PgxUnobserved"
       },
@@ -58,21 +58,21 @@
       ]
     },
     "term": {
-      "description": "Native `term`; literal source value.",
+      "description": "Evidence term label.",
       "type": [
         "string",
         "null"
       ]
     },
     "termId": {
-      "description": "Native `termId`; literal source value.",
+      "description": "Identifier for the evidence term from ClinPGx's `termId`.",
       "type": [
         "string",
         "null"
       ]
     },
     "valid": {
-      "description": "Native `valid` when supplied.",
+      "description": "Source flag for the validity of the term.",
       "type": [
         "boolean",
         "null"

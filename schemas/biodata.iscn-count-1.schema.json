@@ -8,6 +8,7 @@
       "description": "An exact chromosome count.",
       "properties": {
         "exact": {
+          "description": "An exact chromosome count.",
           "format": "uint8",
           "maximum": 255,
           "minimum": 0,
@@ -24,6 +25,7 @@
       "description": "An inclusive count range.",
       "properties": {
         "range": {
+          "description": "An inclusive count range.",
           "maxItems": 2,
           "minItems": 2,
           "prefixItems": [
@@ -53,6 +55,7 @@
       "description": "An approximate count, written with a leading tilde.",
       "properties": {
         "about": {
+          "description": "An approximate count, written with a leading tilde.",
           "format": "uint8",
           "maximum": 255,
           "minimum": 0,

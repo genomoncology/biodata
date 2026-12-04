@@ -34,7 +34,7 @@
   "properties": {
     "id": {
       "$ref": "#/$defs/Identifier_int64",
-      "description": "Native `id`; no expression, phase or phenotype is inferred."
+      "description": "Published record identifier."
     }
   },
   "required": [

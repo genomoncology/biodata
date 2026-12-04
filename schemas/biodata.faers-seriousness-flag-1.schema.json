@@ -20,10 +20,12 @@
   "description": "A FAERS seriousness flag with its original code and meaning.",
   "properties": {
     "code": {
+      "description": "Original FAERS flag string, including an empty or unrecognized string.",
       "type": "string"
     },
     "status": {
-      "$ref": "#/$defs/FaersSeriousnessStatus"
+      "$ref": "#/$defs/FaersSeriousnessStatus",
+      "description": "Meaning assigned to the code, including an unrecognized status."
     }
   },
   "required": [

@@ -64,7 +64,8 @@
       "description": "Microsatellite instability.",
       "properties": {
         "msi": {
-          "$ref": "#/$defs/Msi"
+          "$ref": "#/$defs/Msi",
+          "description": "Microsatellite instability."
         }
       },
       "required": [
@@ -77,7 +78,8 @@
       "description": "DNA mismatch repair.",
       "properties": {
         "mmr": {
-          "$ref": "#/$defs/Mmr"
+          "$ref": "#/$defs/Mmr",
+          "description": "DNA mismatch repair."
         }
       },
       "required": [
@@ -90,7 +92,8 @@
       "description": "Tumor mutation burden.",
       "properties": {
         "tmb": {
-          "$ref": "#/$defs/Level"
+          "$ref": "#/$defs/Level",
+          "description": "Tumor mutation burden."
         }
       },
       "required": [
@@ -103,7 +106,8 @@
       "description": "Polygenic risk.",
       "properties": {
         "polygenic_risk": {
-          "$ref": "#/$defs/Level"
+          "$ref": "#/$defs/Level",
+          "description": "Polygenic risk."
         }
       },
       "required": [
@@ -116,7 +120,8 @@
       "description": "Homologous recombination deficiency.",
       "properties": {
         "hrd": {
-          "$ref": "#/$defs/Finding"
+          "$ref": "#/$defs/Finding",
+          "description": "Homologous recombination deficiency."
         }
       },
       "required": [
@@ -129,7 +134,8 @@
       "description": "Genomic loss of heterozygosity.",
       "properties": {
         "genomic_loh": {
-          "$ref": "#/$defs/Finding"
+          "$ref": "#/$defs/Finding",
+          "description": "Genomic loss of heterozygosity."
         }
       },
       "required": [
@@ -142,7 +148,8 @@
       "description": "Circulating tumor DNA.",
       "properties": {
         "ctdna": {
-          "$ref": "#/$defs/Finding"
+          "$ref": "#/$defs/Finding",
+          "description": "Circulating tumor DNA."
         }
       },
       "required": [

@@ -39,7 +39,7 @@
   "properties": {
     "activityscore": {
       "additionalProperties": false,
-      "description": "Native `activityscore`; literal source value.",
+      "description": "Reported activity scores as text, keyed by gene.",
       "patternProperties": {
         "^[A-Za-z][A-Za-z0-9._/@-]{0,254}$": {
           "type": "string"
@@ -52,7 +52,7 @@
     },
     "allelestatus": {
       "additionalProperties": false,
-      "description": "Native `allelestatus`; literal source value.",
+      "description": "Allele status text keyed by gene.",
       "patternProperties": {
         "^[A-Za-z][A-Za-z0-9._/@-]{0,254}$": {
           "type": "string"
@@ -64,28 +64,28 @@
       ]
     },
     "alternatedrugavailable": {
-      "description": "Native `alternatedrugavailable`; literal source value.",
+      "description": "Flag indicating whether an alternate drug is available.",
       "type": [
         "boolean",
         "null"
       ]
     },
     "classification": {
-      "description": "Native `classification`; literal source value.",
+      "description": "Reported recommendation classification.",
       "type": [
         "string",
         "null"
       ]
     },
     "comments": {
-      "description": "Native `comments`; literal source value.",
+      "description": "Comments supplied by CPIC.",
       "type": [
         "string",
         "null"
       ]
     },
     "dosinginformation": {
-      "description": "Native `dosinginformation`; literal source value.",
+      "description": "Flag indicating whether dosing information is available.",
       "type": [
         "boolean",
         "null"
@@ -93,10 +93,10 @@
     },
     "drugid": {
       "$ref": "#/$defs/Curie",
-      "description": "Native `drugid`; literal source value."
+      "description": "Drug identifier in prefix:local form."
     },
     "drugrecommendation": {
-      "description": "Native `drugrecommendation`; literal source value.",
+      "description": "Drug recommendation text.",
       "type": [
         "string",
         "null"
@@ -111,15 +111,15 @@
           "type": "null"
         }
       ],
-      "description": "Native `guidelineid`; literal source value."
+      "description": "Numeric guideline identifier."
     },
     "id": {
       "$ref": "#/$defs/Identifier_int64",
-      "description": "Native `id`; literal source value."
+      "description": "Numeric recommendation row identifier."
     },
     "implications": {
       "additionalProperties": false,
-      "description": "Native `implications`; literal source value.",
+      "description": "Implication text keyed by gene.",
       "patternProperties": {
         "^[A-Za-z][A-Za-z0-9._/@-]{0,254}$": {
           "type": "string"
@@ -132,7 +132,7 @@
     },
     "lookupkey": {
       "additionalProperties": false,
-      "description": "Native `lookupkey`; literal source value.",
+      "description": "Lookup keys as text, keyed by gene.",
       "patternProperties": {
         "^[A-Za-z][A-Za-z0-9._/@-]{0,254}$": {
           "type": "string"
@@ -141,7 +141,7 @@
       "type": "object"
     },
     "otherprescribingguidance": {
-      "description": "Native `otherprescribingguidance`; literal source value.",
+      "description": "Flag indicating whether other prescribing guidance is available.",
       "type": [
         "boolean",
         "null"
@@ -149,7 +149,7 @@
     },
     "phenotypes": {
       "additionalProperties": false,
-      "description": "Native `phenotypes`; literal source value.",
+      "description": "Phenotype labels keyed by gene.",
       "patternProperties": {
         "^[A-Za-z][A-Za-z0-9._/@-]{0,254}$": {
           "type": "string"
@@ -161,14 +161,14 @@
       ]
     },
     "population": {
-      "description": "Native `population`; literal source value.",
+      "description": "Reported population text.",
       "type": [
         "string",
         "null"
       ]
     },
     "version": {
-      "description": "Native `version`; literal source value.",
+      "description": "Reported integer version.",
       "format": "int64",
       "type": [
         "integer",

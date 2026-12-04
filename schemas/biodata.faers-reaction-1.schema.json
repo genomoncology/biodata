@@ -42,7 +42,7 @@
   "description": "Native reaction term with separate vocabulary version and outcome.",
   "properties": {
     "outcome": {
-      "description": "Native outcome string, including a present empty value.",
+      "description": "Reported reaction outcome code as text from FDA FAERS's `reactionoutcome`.",
       "type": [
         "string",
         "null"
@@ -57,10 +57,10 @@
           "type": "null"
         }
       ],
-      "description": "Native label without an invented CURIE."
+      "description": "Source reaction label as a concept from FDA FAERS's `reactionmeddrapt`."
     },
     "vocabulary_version": {
-      "description": "Native vocabulary_version string, including a present empty value.",
+      "description": "Reported MedDRA version for the reaction term as text from FDA FAERS's `reactionmeddraversionpt`.",
       "type": [
         "string",
         "null"

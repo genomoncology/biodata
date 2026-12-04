@@ -4,10 +4,12 @@
       "description": "A FAERS seriousness flag with its original code and meaning.",
       "properties": {
         "code": {
+          "description": "Original FAERS flag string, including an empty or unrecognized string.",
           "type": "string"
         },
         "status": {
-          "$ref": "#/$defs/FaersSeriousnessStatus"
+          "$ref": "#/$defs/FaersSeriousnessStatus",
+          "description": "Meaning assigned to the code, including an unrecognized status."
         }
       },
       "required": [
@@ -44,7 +46,7 @@
           "type": "null"
         }
       ],
-      "description": "Whether a congenital anomaly was recorded."
+      "description": "Flag for a reported congenital anomaly from FDA FAERS's `seriousnesscongenitalanomali`."
     },
     "death": {
       "anyOf": [
@@ -55,7 +57,7 @@
           "type": "null"
         }
       ],
-      "description": "Whether death was recorded."
+      "description": "Flag for reported death from FDA FAERS's `seriousnessdeath`."
     },
     "disability": {
       "anyOf": [
@@ -66,7 +68,7 @@
           "type": "null"
         }
       ],
-      "description": "Whether disability was recorded."
+      "description": "Flag for reported disability from FDA FAERS's `seriousnessdisabling`."
     },
     "hospitalization": {
       "anyOf": [
@@ -77,7 +79,7 @@
           "type": "null"
         }
       ],
-      "description": "Whether hospitalization was recorded."
+      "description": "Flag for reported hospitalization from FDA FAERS's `seriousnesshospitalization`."
     },
     "life_threatening": {
       "anyOf": [
@@ -88,7 +90,7 @@
           "type": "null"
         }
       ],
-      "description": "Whether a life-threatening condition was recorded."
+      "description": "Flag for a reported life-threatening event from FDA FAERS's `seriousnesslifethreatening`."
     },
     "other": {
       "anyOf": [
@@ -99,7 +101,7 @@
           "type": "null"
         }
       ],
-      "description": "Whether another serious outcome was recorded."
+      "description": "Flag for another reported serious outcome from FDA FAERS's `seriousnessother`."
     }
   },
   "title": "FaersSeriousness",

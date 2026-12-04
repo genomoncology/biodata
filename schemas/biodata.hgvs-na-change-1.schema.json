@@ -8,7 +8,8 @@
           "description": "An exact bound.",
           "properties": {
             "exact": {
-              "$ref": "#/$defs/Position"
+              "$ref": "#/$defs/Position",
+              "description": "An exact bound."
             }
           },
           "required": [
@@ -21,6 +22,7 @@
           "description": "A bound between two positions.",
           "properties": {
             "between": {
+              "description": "A bound between two positions.",
               "maxItems": 2,
               "minItems": 2,
               "prefixItems": [
@@ -49,7 +51,8 @@
           "description": "One position.",
           "properties": {
             "point": {
-              "$ref": "#/$defs/Position"
+              "$ref": "#/$defs/Position",
+              "description": "One position."
             }
           },
           "required": [
@@ -62,6 +65,7 @@
           "description": "An exact range.",
           "properties": {
             "range": {
+              "description": "An exact range.",
               "maxItems": 2,
               "minItems": 2,
               "prefixItems": [
@@ -85,6 +89,7 @@
           "description": "A range with uncertain bounds.",
           "properties": {
             "uncertain": {
+              "description": "A range with uncertain bounds.",
               "properties": {
                 "end": {
                   "$ref": "#/$defs/HgvsBound",
@@ -137,6 +142,7 @@
           "description": "An edit at a location.",
           "properties": {
             "edit": {
+              "description": "An edit at a location.",
               "properties": {
                 "edit": {
                   "$ref": "#/$defs/NaEdit",
@@ -164,7 +170,8 @@
           "description": "A whole sequence outcome.",
           "properties": {
             "whole": {
-              "$ref": "#/$defs/Whole"
+              "$ref": "#/$defs/Whole",
+              "description": "A whole sequence outcome."
             }
           },
           "required": [
@@ -182,6 +189,7 @@
           "description": "One base replaced by another.",
           "properties": {
             "substitution": {
+              "description": "One base replaced by another.",
               "properties": {
                 "from": {
                   "$ref": "#/$defs/Nucleotide",
@@ -216,7 +224,8 @@
                 {
                   "type": "null"
                 }
-              ]
+              ],
+              "description": "Deleted bases, if stated."
             }
           },
           "required": [
@@ -236,7 +245,8 @@
                 {
                   "type": "null"
                 }
-              ]
+              ],
+              "description": "Duplicated bases, if stated."
             }
           },
           "required": [
@@ -249,7 +259,8 @@
           "description": "Inserted bases.",
           "properties": {
             "insertion": {
-              "$ref": "#/$defs/Nucleotides"
+              "$ref": "#/$defs/Nucleotides",
+              "description": "Inserted bases."
             }
           },
           "required": [
@@ -262,6 +273,7 @@
           "description": "Replacement bases.",
           "properties": {
             "delins": {
+              "description": "Replacement bases.",
               "properties": {
                 "deleted": {
                   "anyOf": [
@@ -358,6 +370,7 @@
             },
             "kind": {
               "const": "upstream",
+              "description": "Tag identifying the `upstream` form.",
               "type": "string"
             }
           },
@@ -372,6 +385,7 @@
           "properties": {
             "kind": {
               "const": "coding",
+              "description": "Tag identifying the `coding` form.",
               "type": "string"
             },
             "position": {
@@ -394,6 +408,7 @@
             },
             "kind": {
               "const": "downstream",
+              "description": "Tag identifying the `downstream` form.",
               "type": "string"
             }
           },
@@ -408,6 +423,7 @@
           "properties": {
             "kind": {
               "const": "noncoding",
+              "description": "Tag identifying the `noncoding` form.",
               "type": "string"
             },
             "position": {
@@ -425,7 +441,8 @@
           "additionalProperties": false,
           "properties": {
             "number": {
-              "$ref": "#/$defs/Position1"
+              "$ref": "#/$defs/Position1",
+              "description": "Written one-based nucleotide position."
             }
           },
           "required": [
@@ -437,7 +454,8 @@
           "additionalProperties": false,
           "properties": {
             "upstream": {
-              "$ref": "#/$defs/Position1"
+              "$ref": "#/$defs/Position1",
+              "description": "Number of nucleotides before the reference point."
             }
           },
           "required": [
@@ -449,7 +467,8 @@
           "additionalProperties": false,
           "properties": {
             "after_stop": {
-              "$ref": "#/$defs/Position1"
+              "$ref": "#/$defs/Position1",
+              "description": "Number of nucleotides after the stop."
             }
           },
           "required": [

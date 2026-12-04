@@ -8,6 +8,7 @@
       "description": "An inclusive coding interval.",
       "properties": {
         "coding_span": {
+          "description": "An inclusive coding interval.",
           "properties": {
             "first": {
               "description": "First coding position.",
@@ -39,6 +40,7 @@
       "description": "One exon or an inclusive range.",
       "properties": {
         "exons": {
+          "description": "One exon or an inclusive range.",
           "properties": {
             "first": {
               "description": "The first exon.",
@@ -79,6 +81,7 @@
       "description": "A stated codon number.",
       "properties": {
         "codon": {
+          "description": "A stated codon number.",
           "format": "uint32",
           "minimum": 0,
           "type": "integer"
