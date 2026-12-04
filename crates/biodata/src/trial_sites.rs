@@ -11,7 +11,7 @@ crate::serde_object::object_record! {
         /// Source facility name, absent only when not supplied.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub facility: Option<Box<str>>,
-        /// Source city.
+        /// City in which the study site is located.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub city: Option<Box<str>>,
         /// Source state or region.
@@ -20,7 +20,7 @@ crate::serde_object::object_record! {
         /// Source postal code.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub zip: Option<Box<str>>,
-        /// Source country.
+        /// Country in which the study site is located.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub country: Option<Box<str>>,
         /// Recruitment status reported for the individual site.
@@ -43,7 +43,7 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct TrialContact {
-        /// Source name.
+        /// Name of the person or office listed as the study contact.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub name: Option<Box<str>>,
         /// Source contact role, absent if the registry omitted it.
@@ -101,7 +101,7 @@ crate::wire_enum! {
     }
 }
 crate::wire_enum! {
-    /// Whether the person is the primary or backup contact.
+    /// Role assigned to the named contact, such as study chair or investigator.
     TrialContactRole {
         /// Named contact.
         Contact => "CONTACT",
