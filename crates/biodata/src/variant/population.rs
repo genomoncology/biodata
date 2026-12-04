@@ -315,7 +315,7 @@ impl PopulationFrequency {
         self.0.hemizygote_count = hemizygote_count;
         self.0.try_into()
     }
-    /// Preserve every source filter in native order.
+    /// Retain the filter labels in the order the dataset supplied them.
     pub fn with_filters(mut self, filters: Box<[Text]>) -> Self {
         self.0.filters = filters;
         self

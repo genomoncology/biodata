@@ -71,7 +71,7 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub condition: Option<Concept>,
-        /// Source therapies in their native order.
+        /// Therapies named in the statement, in the publisher's order.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[ _ ]>::is_empty")
@@ -157,7 +157,7 @@ crate::serde_object::object_record! {
         pub published: Option<PartialDate>,
         /// Source responsible for the claim.
         pub source: Text,
-        /// Native assertion record.
+        /// Identifier of the record in which the publisher made the assertion.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -239,7 +239,7 @@ crate::wire_enum! {
     }
 }
 crate::wire_enum! {
-    /// VA-Spec 1.1 proposition relationships in native snake_case.
+    /// Relationship between the subject and object of a VA-Spec 1.1 proposition.
 
     #[cfg_attr(feature = "schema", schemars(extend("x-enum-open" = true)))]
     Predicate {

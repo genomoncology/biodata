@@ -76,17 +76,17 @@ enum Fields {
     Allele(AlleleRef),
     /// Protein-level assertion, without genomic conversion.
     Protein(ProteinRef),
-    /// Native ClinVar haplotype and its complete source member identities.
+    /// ClinVar haplotype and the full list of member identifiers it supplies.
     Haplotype(ClinvarHaplotype),
-    /// Native source variant with optional source-stated forms.
+    /// Variant identified by its publisher, with any additional representations that publisher supplies.
     Source(SourceRef),
     /// Compound source profile, without inferred allele identity or phase.
     Profile {
-        /// Native profile ID.
+        /// Identifier of the compound variant profile assigned by its source.
         record: Text,
         /// Complete source label.
         label: Text,
-        /// Source member references in their native order.
+        /// Variants listed as members, in the publisher's order.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[ _ ]>::is_empty")
@@ -176,11 +176,11 @@ impl TryFrom<Fields> for VariantRef {
     }
 }
 impl VariantRef {
-    /// Preserve a native ClinVar haplotype without deriving an allele or phase.
+    /// Keep the ClinVar haplotype and member identities without deriving phase.
     pub fn clinvar_haplotype(value: ClinvarHaplotype) -> Result<Self, crate::Error> {
         Fields::Haplotype(value).try_into()
     }
-    /// Borrow native ClinVar haplotype grouping and ordered member identities.
+    /// Borrow the grouping and ordered members that ClinVar supplied.
     pub fn haplotype(&self) -> Option<&ClinvarHaplotype> {
         match &self.0 {
             Fields::Haplotype(value) => Some(value),
@@ -217,7 +217,7 @@ impl VariantRef {
             _ => None,
         }
     }
-    /// Borrow the profile's native record identifier.
+    /// Borrow the identifier assigned to the profile by its publisher.
     pub fn record(&self) -> Option<&Text> {
         match &self.0 {
             Fields::Profile { record, .. } => Some(record),
@@ -232,7 +232,7 @@ impl VariantRef {
         };
         members.iter().cloned()
     }
-    /// Borrow a native source variant identifier.
+    /// Borrow the variant's identifier within the publisher's database.
     pub fn source_record(&self) -> Option<&Curie> {
         match &self.0 {
             Fields::Source(SourceRef { record, .. }) => Some(record),
@@ -280,7 +280,7 @@ impl VariantRef {
         })
         .try_into()
     }
-    /// Borrow the source-native feature identifier without gene inference.
+    /// Borrow the publisher-assigned identifier for the feature.
     pub fn feature_record(&self) -> Option<&Curie> {
         match &self.0 {
             Fields::Source(SourceRef { feature_record, .. }) => feature_record.as_ref(),
@@ -342,7 +342,7 @@ impl VariantRef {
             label,
         }))
     }
-    /// Preserve a compound profile and its native member references.
+    /// Keep a compound profile together with the members it lists.
     pub fn profile(record: Text, label: Text, members: Box<[Self]>) -> Result<Self, crate::Error> {
         Fields::Profile {
             record,

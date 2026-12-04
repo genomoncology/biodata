@@ -10,9 +10,9 @@ use std::collections::BTreeSet;
 #[cfg_attr(feature = "serde", serde(tag = "operator", rename_all = "snake_case"))]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub enum ProfileNode {
-    /// One source-native variant reference.
+    /// One variant referenced by the Boolean expression.
     Member {
-        /// Source-native variant identifier.
+        /// Variant identifier used in the expression, in prefix:local form.
         record: Curie,
     },
     /// Every operand is required by the source expression.

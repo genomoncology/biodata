@@ -3,14 +3,14 @@ use crate::{ClinVarAlleleId, ClinVarVariationId, Error, Text, VcvId};
 use serde::{Deserialize, Serialize};
 
 crate::serde_object::object_record! {
-    /// One source-stated member of a native ClinVar haplotype.
+    /// One variant or allele listed by ClinVar as a member of a haplotype.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct ClinvarHaplotypeMember {
-        /// Native ClinVar variation identity.
+        /// ClinVar Variation ID for this member, in decimal digits.
         pub id: ClinVarVariationId,
-        /// Native ClinVar allele identity.
+        /// ClinVar Allele ID for this member, in decimal digits.
         pub allele_id: ClinVarAlleleId,
     }
 }
@@ -23,7 +23,7 @@ enum ClinvarHaplotypeKind {
 }
 
 crate::serde_object::object_record! {
-    /// A native ClinVar haplotype, without inferred allele identity or phase.
+    /// A group of variants that ClinVar records as a haplotype, with its stated members.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -31,15 +31,15 @@ crate::serde_object::object_record! {
     pub struct ClinvarHaplotype {
         /// Record kind identifying a ClinVar haplotype.
         kind: ClinvarHaplotypeKind,
-        /// Native ClinVar variation identity.
+        /// ClinVar Variation ID for the haplotype record, in decimal digits.
         pub id: ClinVarVariationId,
-        /// Native unversioned VCV accession.
+        /// ClinVar variation accession beginning with VCV, without the version suffix.
         pub accession: VcvId,
-        /// Explicit native accession version.
+        /// Version suffix published for the ClinVar accession.
         pub version: Text,
         /// Reported chromosome count as text from ClinVar's `NumberOfChromosomes`.
         pub number_of_chromosomes: Text,
-        /// Complete member identities in native order.
+        /// All listed haplotype members in the order supplied by ClinVar.
         pub members: Box<[ClinvarHaplotypeMember]>,
     }
 }
