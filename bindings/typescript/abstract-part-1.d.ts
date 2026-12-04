@@ -7,7 +7,7 @@ type Def_Markdown = string;
 type Def_Text = string;
 /** One source-labelled abstract paragraph. */
 export type AbstractPart = {
-  /** Source label, when supplied. */
+  /** Heading that identifies the abstract section, such as Methods or Results. */
   "label"?: Def_Text | null;
   /** Whole paragraph text. */
   "text": Def_Markdown;

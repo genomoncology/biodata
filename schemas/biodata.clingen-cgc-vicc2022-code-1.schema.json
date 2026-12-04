@@ -12,10 +12,10 @@
   "title": "ClingenCgcVicc2022Code",
   "type": "string",
   "x-enum-descriptions": [
-    "Oncogenic.",
-    "Likely oncogenic.",
-    "Classification of uncertain significance.",
-    "Likely benign.",
-    "Benign."
+    "The evidence meets the framework's threshold for a cancer-promoting effect.",
+    "The evidence favors a cancer-promoting effect below the framework's oncogenic threshold.",
+    "The framework's evidence does not establish a cancer-promoting or benign effect.",
+    "The evidence favors a benign effect below the framework's benign threshold.",
+    "The evidence meets the framework's threshold for a benign somatic effect."
   ]
 }

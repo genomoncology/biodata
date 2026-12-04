@@ -4,7 +4,7 @@
 /** Source spelling of a gene symbol, with ASCII case-insensitive identity. */
 type Def_GeneSymbol = string;
 /**
- * Source-native PgxDiplotypeResult fields; no clinical interpretation.
+ * CPIC lookup result describing a diplotype, its allele functions and the resulting gene-level activity or phenotype.
  * ```compile_fail
  * fn interpret(value: biodata::PgxDiplotypeResult) -> biodata::Statement { value }
  * ```
@@ -18,7 +18,7 @@ export type PgxDiplotypeResult = {
   "consultationtext"?: string | null;
   /** Description of the diplotype result. */
   "description"?: string | null;
-  /** Reported diplotype text. */
+  /** Pair of alleles used for the CPIC lookup. */
   "diplotype": string;
   /** Allele counts grouped by gene and allele label. */
   "diplotypekey"?: {
@@ -32,7 +32,7 @@ export type PgxDiplotypeResult = {
   "function1"?: string | null;
   /** Function label for the second allele. */
   "function2"?: string | null;
-  /** Reported gene result text. */
+  /** Gene-level result associated with the diplotype, such as a metabolizer phenotype. */
   "generesult"?: string | null;
   /** Gene symbol supplied by CPIC. */
   "genesymbol": Def_GeneSymbol;
@@ -40,6 +40,6 @@ export type PgxDiplotypeResult = {
   "lookupkey"?: {
     [key: string]: string;
   } | null;
-  /** Reported total activity score as text. */
+  /** Combined activity score for the two alleles, stored as text. */
   "totalactivityscore"?: string | null;
 };

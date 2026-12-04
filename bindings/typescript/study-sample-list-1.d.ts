@@ -9,16 +9,16 @@ type Def_StudySampleListId = string;
 type Def_Text = string;
 /** Sample-list metadata without a representation for member sample IDs. */
 export type StudySampleList = {
-  /** Extensible native list category. */
+  /** Category that cBioPortal assigned to the sample list. */
   "category"?: Def_Text | null;
-  /** Native list description. */
+  /** Text explaining which samples the list covers. */
   "description"?: string | null;
-  /** Native list name. */
+  /** Name used to display the sample list. */
   "name"?: string | null;
   /** Number of samples reported for the list from cBioPortal's `sampleCount`. */
   "sampleCount"?: number | null;
-  /** Exact native list ID. */
+  /** Identifier assigned to this sample list by cBioPortal. */
   "sampleListId": Def_StudySampleListId;
-  /** Native study scope. */
+  /** Identifier of the study that owns the sample list. */
   "studyId": Def_StudyId;
 };

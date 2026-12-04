@@ -9,6 +9,6 @@ type Def_Text = string;
 export type Concept = {
   /** Source-stated concept identifier. */
   "id"?: Def_Curie | null;
-  /** Original concept label. */
+  /** Name used for the concept in the source, which can be supplied without an identifier. */
   "label": Def_Text;
 };

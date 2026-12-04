@@ -11,7 +11,7 @@ type Def_GeneSymbol = string;
 type Def_HgncId = string;
 /** A positive NCBI Gene identifier in canonical decimal text. */
 type Def_NcbiGeneId = string;
-/** Source-native PgxGeneIdentity fields; no clinical interpretation. */
+/** CPIC gene symbol, database cross-references and the lookup method associated with the gene. */
 export type PgxGeneIdentity = {
   /** ClinPGx accession. */
   "clinpgxid"?: Def_ClinPgxAccession | null;
@@ -19,12 +19,12 @@ export type PgxGeneIdentity = {
   "ensemblid"?: Def_EnsemblGeneId | null;
   /** HGNC gene identifier. */
   "hgncid"?: Def_HgncId | null;
-  /** Lookup method label. */
+  /** Method CPIC uses to look up the gene result for prescribing guidance. */
   "lookupmethod"?: string | null;
   /** Numeric NCBI Gene identifier. */
   "ncbiid"?: Def_NcbiGeneId | null;
   /** Gene symbol supplied by CPIC. */
   "symbol": Def_GeneSymbol;
-  /** Reported integer version. */
+  /** Integer revision of this CPIC record. */
   "version"?: number | null;
 };

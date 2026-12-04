@@ -44,7 +44,7 @@
   },
   "$id": "biodata.faers-patient/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "Native patient age and independently supplied sex and weight fields.",
+  "description": "Patient age at onset, sex and weight as recorded independently in the report.",
   "properties": {
     "age": {
       "anyOf": [
@@ -65,7 +65,7 @@
       ]
     },
     "weight": {
-      "description": "Reported weight as text, retaining empty strings from FDA FAERS's `patientweight`.",
+      "description": "Patient weight in kilograms as text from FDA FAERS's `patientweight`.",
       "type": [
         "string",
         "null"

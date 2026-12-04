@@ -11,7 +11,7 @@ type Def_CompanionDiagnosticRelation = {
   "drug_applications"?: Array<Def_DiagnosticDrugApplication>;
   /** Zero-based physical data-row index in its table. */
   "index": number;
-  /** Tag identifying the `individual` form. */
+  /** Selects whether the FDA table row covers an individual or a group. This branch uses `individual`. */
   "kind": "individual";
   /** Immutable local snapshot revision, not a publisher row ID. */
   "snapshot": string;
@@ -24,12 +24,12 @@ type Def_CompanionDiagnosticRelation = {
   "drug_applications"?: Array<Def_DiagnosticDrugApplication>;
   /** Zero-based physical data-row index in its table. */
   "index": number;
-  /** Tag identifying the `group` form. */
+  /** Selects whether the FDA table row covers an individual or a group. This branch uses `group`. */
   "kind": "group";
   /** Immutable local snapshot revision, not a publisher row ID. */
   "snapshot": string;
 };
-/** Known native group-table cells keyed by their exact source headers. */
+/** Captured cells in a row from the FDA companion diagnostic group table, keyed by column heading. */
 type Def_CompanionGroupCells = {
   /** Complete drug group cell as text. */
   "Device Indication for a Specific Group of Oncology Therapeutic Products and Trade Name (Generic) \u2013 NDA/BLA": Def_DiagnosticCell;
@@ -40,7 +40,7 @@ type Def_CompanionGroupCells = {
   /** Complete original device cell. */
   "PMA (Approval Date)": Def_DiagnosticCell;
 };
-/** Known native individual-table cells keyed by their exact source headers. */
+/** Captured cells in a row from the FDA individual companion diagnostic table, keyed by column heading. */
 type Def_CompanionIndividualCells = {
   /** Complete original biomarker cell. */
   "Biomarker(s)": Def_DiagnosticCell;
@@ -57,46 +57,46 @@ type Def_CompanionIndividualCells = {
 };
 /** Checked prefix:local ontology identifier. */
 type Def_Curie = string;
-/** One FDA PMA record; an absent supplement differs from a native empty base cell. */
+/** An FDA premarket approval submission. A blank supplement cell identifies the base application, while an absent cell leaves the supplement unknown. */
 type Def_DeviceSubmission = {
-  /** Advisory committee as text. An empty string differs from an absent value. */
+  /** Code for the FDA review panel for the device category. An empty string differs from an absent value. */
   "advisory_committee"?: string | null;
-  /** Advisory committee description as text. An empty string differs from an absent value. */
+  /** Full name of the FDA review panel for the device category. An empty string differs from an absent value. */
   "advisory_committee_description"?: string | null;
-  /** Ao statement as text. An empty string differs from an absent value. */
+  /** Approval order statement explaining the reason for FDA approval. An empty string differs from an absent value. */
   "ao_statement"?: string | null;
   /** Applicant as text. An empty string differs from an absent value. */
   "applicant"?: string | null;
-  /** Date received as text. An empty string differs from an absent value. */
+  /** Date the FDA received the submission, in YYYY-MM-DD in openFDA. An empty string differs from an absent value. */
   "date_received"?: string | null;
-  /** Decision code as text. An empty string differs from an absent value. */
+  /** FDA code for the outcome of the submission, such as approval or withdrawal. An empty string differs from an absent value. */
   "decision_code"?: string | null;
-  /** Decision date as text. An empty string differs from an absent value. */
+  /** Date of the FDA's decision, in YYYY-MM-DD in openFDA. An empty string differs from an absent value. */
   "decision_date"?: string | null;
   /** Docket number as text. An empty string differs from an absent value. */
   "docket_number"?: string | null;
   /** Expedited review flag as text. An empty string differs from an absent value. */
   "expedited_review_flag"?: string | null;
-  /** Fed reg notice date as text. An empty string differs from an absent value. */
+  /** Date of the Federal Register notice, in YYYY-MM-DD in openFDA. An empty string differs from an absent value. */
   "fed_reg_notice_date"?: string | null;
   /** Generic name as text. An empty string differs from an absent value. */
   "generic_name"?: string | null;
-  /** Native base application. */
+  /** FDA identifier for the premarket approval application. */
   "pma_number": Def_PmaNumber;
-  /** Product code as text. An empty string differs from an absent value. */
+  /** FDA's three-letter code for the device category. An empty string differs from an absent value. */
   "product_code"?: string | null;
-  /** Native supplement cell; Some("") denotes the captured base, None denotes absent. */
+  /** Supplement number reported by FDA. A blank value identifies the base application and an absent value means the field was omitted. */
   "supplement_number"?: Def_PmaSupplementCell | null;
-  /** Supplement reason as text. An empty string differs from an absent value. */
+  /** Reason for the supplement, such as a change in labeling. An empty string differs from an absent value. */
   "supplement_reason"?: string | null;
-  /** Supplement type as text. An empty string differs from an absent value. */
+  /** Review track or category for the supplement. An empty string differs from an absent value. */
   "supplement_type"?: string | null;
   /** Trade name as text. An empty string differs from an absent value. */
   "trade_name"?: string | null;
 };
 /** Whole physical source-table cell and its own links. */
 type Def_DiagnosticCell = {
-  /** Only links physically owned by this cell, in native order. */
+  /** Links present in this cell, in their published order. */
   "links"?: Array<Def_DiagnosticCellLink>;
   /** Original complete text, including empty strings and line breaks. */
   "text": string;
@@ -105,7 +105,7 @@ type Def_DiagnosticCell = {
 type Def_DiagnosticCellLink = {
   /** Original source URL. */
   "href": string;
-  /** Native label when the capture supplies one. */
+  /** Text displayed for the link in the table cell, when supplied. */
   "label"?: string | null;
 };
 /** Source device identifier; DEN and H identifiers imply no executable get. */
@@ -119,38 +119,38 @@ type Def_DiagnosticDrugApplication = {
 };
 /** Cell-owned drug application preserving native NDA/BLA prefix and leading zeros. */
 type Def_FdaDrugApplication = string;
-/** A checked native MedGen target with independently optional source label. */
+/** MedGen identifier and optional display label for a condition named in a test row. */
 type Def_GtrConditionReference = {
-  /** Native MedGen identity from the condition relation. */
+  /** Checked MedGen identifier from the condition row. */
   "id": Def_Curie;
-  /** Native source label. */
+  /** Display label for the condition when the row supplies one. */
   "label"?: Def_Text | null;
 };
-/** Native condition membership; SNOMED cells never become GeneID. */
+/** One GTR condition row for a test version, with the condition's identifier and label. */
 type Def_GtrConditionRelation = {
   /** Shared MedGen concept with source label. */
   "condition": Def_GtrConditionReference;
-  /** Native MIM cell, including empty. */
+  /** Mendelian Inheritance in Man identifier cell, which can be blank. */
   "mim_number": string;
-  /** Native SNOMED CT cell, including empty; never a gene ID. */
+  /** SNOMED CT identifier for the condition, including a blank cell. */
   "snomed_ct_id": string;
   /** Complete owning test accession/version. */
   "test_id": Def_GtrTestId;
-  /** Native source test type. */
+  /** Test category reported on the condition relation row. */
   "test_type"?: Def_GtrTestType | null;
 };
-/** Independently retained native gene target fields; mapping requires at least one usable key. */
+/** Gene identifier and symbol from a GTR test row. At least one usable value is required. */
 type Def_GtrGeneReference = {
   /** Source gene symbol, absent when only the source GeneID survives. */
   "label"?: Def_Text | null;
   /** Gene identifier from NCBI GTR's `GeneID` in a gene relation. */
   "ncbi_gene_id"?: Def_NcbiGeneId | null;
 };
-/** Native gene relation; its numeric ID comes only from the gene row. */
+/** One GTR gene row for a test version. Its numeric gene identifier comes from that row. */
 type Def_GtrGeneRelation = {
   /** Gene identifier and symbol from NCBI GTR's `GeneID` and `gene_symbol`, when supplied. */
   "gene": Def_GtrGeneReference;
-  /** Native MIM cell, including empty. */
+  /** Mendelian Inheritance in Man identifier cell, which can be blank. */
   "mim_number": string;
   /** Unchanged nonempty text from NCBI GTR's `gene_or_SNOMED_CT_ID` when it does not parse as an NCBI Gene identifier. */
   "native_gene_or_snomed_ct_id"?: string | null;
@@ -160,12 +160,12 @@ type Def_GtrGeneRelation = {
   "object_name": string;
   /** Complete owning test accession/version. */
   "test_id": Def_GtrTestId;
-  /** Native source test type. */
+  /** Test category reported on the gene relation row. */
   "test_type"?: Def_GtrTestType | null;
 };
-/** One entry from one independent native method list. */
+/** An entry in a test's method category, method or platform list. */
 type Def_GtrMethod = {
-  /** Zero-based native list position. */
+  /** Zero-based position of the entry within its list. */
   "index": number;
   /** Independent source list; lists are never positionally paired. */
   "list": Def_GtrMethodList;
@@ -174,46 +174,46 @@ type Def_GtrMethod = {
   /** Complete unmodified source entry. */
   "value": string;
 };
-/** Independent native GTR method lists. */
+/** The three separately supplied lists of test method categories, methods and platforms. */
 type Def_GtrMethodList = "method_categories" | "methods" | "platforms";
 /** Complete native GTR accession and positive version. */
 type Def_GtrTestId = string;
-/** Source-owned native membership or one independent method-list entry. */
+/** Test membership for a gene or condition, or an entry from one of the test's method lists. */
 type Def_GtrTestRelation = {
-  /** Tag identifying the `gene` form. */
+  /** Selects whether the test row links a gene, condition or method. This branch uses `gene`. */
   "kind": "gene";
-  /** Native gene relation row. */
+  /** Links one test version to a gene listed for it. */
   "relation": Def_GtrGeneRelation;
 } | {
-  /** Tag identifying the `condition` form. */
+  /** Selects whether the test row links a gene, condition or method. This branch uses `condition`. */
   "kind": "condition";
-  /** Native condition relation row. */
+  /** Links one test version to a condition listed for it. */
   "relation": Def_GtrConditionRelation;
 } | {
-  /** Tag identifying the `method` form. */
+  /** Selects whether the test row links a gene, condition or method. This branch uses `method`. */
   "kind": "method";
   /** One independent method-list entry. */
   "relation": Def_GtrMethod;
 };
-/** Native GTR relation test category, not an offering or authorization judgment. */
+/** GTR's category for the test named in a relation row, such as clinical or research. */
 type Def_GtrTestType = "Clinical" | "Research" | "Clinical microbial";
 /** One complete GTR test-version row. Text cells retain empty strings and pipe-separated values. */
 type Def_GtrTestVersion = {
   /** Laboratory CLIA number as text from NCBI GTR's `CLIA_number`. */
   "CLIA_number": string;
-  /** Condition identifiers as reported. */
+  /** Identifying codes for conditions associated with the test, retained as one cell. */
   "condition_identifiers": string;
   /** Drug responses listed for the test as text. */
   "drug_responses": string;
-  /** Country of the facility as text. */
+  /** Country in which the laboratory facility operates. */
   "facility_country": string;
   /** Postal code for the facility as text. */
   "facility_postcode": string;
-  /** State of the facility as text. */
+  /** State or province of the laboratory's facility. */
   "facility_state": string;
   /** Genes listed for the test as text. */
   "genes": string;
-  /** Indication types as reported. */
+  /** Categories of clinical indications attached to the test. */
   "indication_types": string;
   /** Inheritance labels as reported. */
   "inheritances": string;
@@ -227,7 +227,7 @@ type Def_GtrTestVersion = {
   "lab_test_id": string;
   /** Laboratory's name for the test. */
   "lab_test_name": string;
-  /** Reported last update date as text. */
+  /** Date the test record was last updated, in YYYY-MM-DD when supplied. */
   "last_touch_date": string;
   /** Manufacturer's name for the test. */
   "manufacturer_test_name": string;
@@ -235,25 +235,25 @@ type Def_GtrTestVersion = {
   "method_categories": string;
   /** Test methods as reported. */
   "methods": string;
-  /** Name of the institution as reported. */
+  /** Institution associated with the laboratory offering this test. */
   "name_of_institution": string;
-  /** Laboratory name as reported. */
+  /** Name of the laboratory that offers this test. */
   "name_of_laboratory": string;
-  /** Current status as text. */
+  /** GTR flag for whether this row is the current version of the test. A value of 1 marks the current version. */
   "now_current": string;
   /** Test platforms as reported. */
   "platforms": string;
-  /** State license numbers as text. */
+  /** Identifiers assigned to the laboratory's state licenses, retained as one cell. */
   "state_license_numbers": string;
-  /** State licenses as reported. */
+  /** State licensing information reported for the laboratory, as a single cell. */
   "state_licenses": string;
   /** Complete accession and version. */
   "test_accession_ver": Def_GtrTestId;
-  /** Test creation date as text. */
+  /** Date this test record was created, in YYYY-MM-DD when supplied. */
   "test_create_date": string;
   /** Whether the test is marked current, as text from NCBI GTR's `test_currStat`. */
   "test_currStat": string;
-  /** Test deletion date as text. */
+  /** Date this test record was deleted, in YYYY-MM-DD when supplied. */
   "test_deletion_date": string;
   /** Reported test development category as text. */
   "test_development": string;
@@ -272,51 +272,51 @@ type Def_PmaSupplementCell = string;
 type Def_Text = string;
 /** One original WHO CSV row; each repeated field retains its own row scope. */
 type Def_WhoIvdRow = {
-  /** Complete native assay format cell; no interpretation or inferred date. */
+  /** Assay format text from the product listing. */
   "assay_format": string;
-  /** Complete native manufacturer cell; no interpretation or inferred date. */
+  /** Manufacturer named in this product listing row. */
   "manufacturer": string;
-  /** Complete native marker cell; no interpretation or inferred date. */
+  /** Marker text as recorded on the WHO listing row. */
   "marker": string;
-  /** Complete native prequalification year cell; no interpretation or inferred date. */
+  /** Year of prequalification written in the WHO listing cell. */
   "prequalification_year": string;
-  /** Complete native product code cell; no interpretation or inferred date. */
+  /** Product code on this WHO listing row. */
   "product_code": string;
-  /** Complete native product name cell; no interpretation or inferred date. */
+  /** Full name under which the product is listed by WHO. */
   "product_name": string;
-  /** Complete native regulatory version cell; no interpretation or inferred date. */
+  /** Regulatory version label on the WHO listing row. */
   "regulatory_version": string;
 };
 /** WHO product listing identity, independent of product codes. */
 type Def_WhoProductId = string;
 /** Source-owned inventory or regulatory records; none is a clinical Statement. */
 export type DiagnosticRecord = {
-  /** Tag identifying the `gtr_test_version` form. */
+  /** Selects which kind of diagnostic record this object holds. This branch uses `gtr_test_version`. */
   "kind": "gtr_test_version";
   /** Original GTR test-version row, including independently retained conflicts. */
   "record": Def_GtrTestVersion;
 } | {
-  /** Tag identifying the `gtr_test_relation` form. */
+  /** Selects which kind of diagnostic record this object holds. This branch uses `gtr_test_relation`. */
   "kind": "gtr_test_relation";
-  /** One native GTR membership or method row. */
+  /** One GTR gene, condition or test method relation. */
   "record": Def_GtrTestRelation;
 } | {
-  /** Tag identifying the `who_ivd_product` form. */
+  /** Selects which kind of diagnostic record this object holds. This branch uses `who_ivd_product`. */
   "kind": "who_ivd_product";
   /** Whole WHO listing, retaining each original product-code row in source order. */
   "record": {
-    /** Native product listing identity. */
+    /** Identifier for the WHO product listing. */
     "id": Def_WhoProductId;
     /** All original rows belonging to this exact product, without clipping. */
     "native_rows"?: Array<Def_WhoIvdRow>;
   };
 } | {
-  /** Tag identifying the `device_submission` form. */
+  /** Selects which kind of diagnostic record this object holds. This branch uses `device_submission`. */
   "kind": "device_submission";
   /** Exact FDA regulatory submission. */
   "record": Def_DeviceSubmission;
 } | {
-  /** Tag identifying the `companion_diagnostic_relation` form. */
+  /** Selects which kind of diagnostic record this object holds. This branch uses `companion_diagnostic_relation`. */
   "kind": "companion_diagnostic_relation";
   /** Complete scoped companion table row. */
   "record": Def_CompanionDiagnosticRelation;

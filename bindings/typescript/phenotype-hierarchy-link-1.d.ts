@@ -3,30 +3,30 @@
 
 /** Provenance for one source record. */
 type Def_Attribution = {
-  /** Source approval date. */
+  /** Date the publisher approved the record, with its supplied calendar precision. */
   "approved"?: Def_PartialDate | null;
-  /** Source evaluation date. */
+  /** Date the claim was evaluated by the source, with its supplied calendar precision. */
   "evaluated"?: Def_PartialDate | null;
-  /** Source publication date. */
+  /** Date the record was made public, with its supplied calendar precision. */
   "published"?: Def_PartialDate | null;
-  /** Native assertion record. */
+  /** Identifier of the record in which the publisher made the assertion. */
   "record"?: Def_Text | null;
-  /** Dataset release. */
+  /** Release of the publisher's dataset that contained this record. */
   "release"?: Def_Text | null;
   /** Source responsible for the claim. */
   "source": Def_Text;
   /** Source submitter or panel. */
   "submitter"?: Def_Text | null;
-  /** Source record link. */
+  /** URL for the published record that supports this attribution. */
   "url"?: Def_Text | null;
-  /** Record version. */
+  /** Version identifier assigned to the particular source record. */
   "version"?: Def_Text | null;
 };
 /** Checked prefix:local ontology identifier. */
 type Def_Curie = string;
 /** A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years. */
 type Def_PartialDate = string;
-/** Native hierarchy collection that supplies the link. */
+/** Whether Monarch supplies the link under its parent or child collection. */
 type Def_PhenotypeHierarchyRelation = (
   /**  Direct parent from Monarch's `super_classes`. */
   | "super_classes"
@@ -35,11 +35,11 @@ type Def_PhenotypeHierarchyRelation = (
 );
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
-/** One native direct hierarchy link, without traversal or inferred equivalence. */
+/** One direct parent or child link reported for a phenotype term. */
 export type PhenotypeHierarchyLink = {
   /** Publisher provenance. */
   "attribution": Def_Attribution;
-  /** Exact related term identifier; native parents can be outside HP. */
+  /** Identifier of the related term. A parent may come from outside the Human Phenotype Ontology. */
   "id": Def_Curie;
   /** Whole related term label. */
   "label"?: string | null;

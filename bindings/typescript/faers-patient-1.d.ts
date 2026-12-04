@@ -12,12 +12,12 @@ type Def_WithUnit_FiniteNumber_FaersAgeUnit = {
   /** Unchanged numeric source value. */
   "value": Def_FiniteNumber;
 };
-/** Native patient age and independently supplied sex and weight fields. */
+/** Patient age at onset, sex and weight as recorded independently in the report. */
 export type FaersPatient = {
   /** Numeric age at onset with the reported unit code from FDA FAERS's `patientonsetage` and `patientonsetageunit`. */
   "age"?: Def_WithUnit_FiniteNumber_FaersAgeUnit | null;
   /** Reported sex code as text, retaining empty strings from FDA FAERS's `patientsex`. */
   "sex"?: string | null;
-  /** Reported weight as text, retaining empty strings from FDA FAERS's `patientweight`. */
+  /** Patient weight in kilograms as text from FDA FAERS's `patientweight`. */
   "weight"?: string | null;
 };

@@ -5,10 +5,10 @@
 type Def_Curie = string;
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
-/** A checked native MedGen target with independently optional source label. */
+/** MedGen identifier and optional display label for a condition named in a test row. */
 export type GtrConditionReference = {
-  /** Native MedGen identity from the condition relation. */
+  /** Checked MedGen identifier from the condition row. */
   "id": Def_Curie;
-  /** Native source label. */
+  /** Display label for the condition when the row supplies one. */
   "label"?: Def_Text | null;
 };

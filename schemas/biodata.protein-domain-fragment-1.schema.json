@@ -64,7 +64,7 @@
   },
   "$id": "biodata.protein-domain-fragment/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "One native match fragment after coordinate conversion.",
+  "description": "One matched protein segment expressed in BioData coordinates.",
   "properties": {
     "dc_status": {
       "anyOf": [

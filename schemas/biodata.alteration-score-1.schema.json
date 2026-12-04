@@ -156,7 +156,7 @@
   "properties": {
     "bound": {
       "$ref": "#/$defs/ScoreBound",
-      "description": "Its exact bound."
+      "description": "Exact decimal comparison, range or grade used to state the score."
     },
     "percent": {
       "description": "Whether a percent sign was stated.",

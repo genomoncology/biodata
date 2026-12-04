@@ -28,7 +28,7 @@
   },
   "$id": "biodata.pgx-gene-identity/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "Source-native PgxGeneIdentity fields; no clinical interpretation.",
+  "description": "CPIC gene symbol, database cross-references and the lookup method associated with the gene.",
   "properties": {
     "clinpgxid": {
       "anyOf": [
@@ -64,7 +64,7 @@
       "description": "HGNC gene identifier."
     },
     "lookupmethod": {
-      "description": "Lookup method label.",
+      "description": "Method CPIC uses to look up the gene result for prescribing guidance.",
       "type": [
         "string",
         "null"
@@ -86,7 +86,7 @@
       "description": "Gene symbol supplied by CPIC."
     },
     "version": {
-      "description": "Reported integer version.",
+      "description": "Integer revision of this CPIC record.",
       "format": "int64",
       "type": [
         "integer",

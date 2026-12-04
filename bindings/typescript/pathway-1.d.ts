@@ -3,43 +3,43 @@
 
 /** A source-stated authority or an explicit unknown authority, represented by the string unknown. */
 type Def_IdentifierNamespace = string;
-/** An authority and its unchanged native identifier; unknown means the authority was not stated. */
+/** Identifier paired with its issuing authority. The unknown namespace means no authority was stated. */
 type Def_Identifier_NonZeroU64 = {
-  /** Native identifier value, with its original scalar type and precision. */
+  /** Identifier as supplied, preserving its scalar type and precision. */
   "id": number;
-  /** Native authority spelling; the literal unknown carries an unstated authority. */
+  /** Issuing authority as written. The literal unknown represents an unstated authority. */
   "namespace": Def_IdentifierNamespace;
 };
 /** Source-owned pathway identity; equal names never merge sources. */
 type Def_PathwayId = {
   /** Human Reactome stable identity without a version suffix. */
   "id": Def_ReactomeId;
-  /** Tag identifying the `reactome` form. */
+  /** Selects which database assigned the pathway identifier. This branch uses `reactome`. */
   "namespace": "reactome";
 } | {
   /** WikiPathways identity without a revision suffix. */
   "id": Def_WikiPathwaysId;
-  /** Tag identifying the `wikipathways` form. */
+  /** Selects which database assigned the pathway identifier. This branch uses `wikipathways`. */
   "namespace": "wikipathways";
 };
-/** A native pathway-level literature reference; never inferred from prose. */
+/** A paper or other reference explicitly linked to the whole pathway. */
 type Def_PathwayLiteratureRef = {
-  /** Native literature database reference. */
+  /** Reactome database identifier for the literature record. */
   "db_id": Def_Identifier_NonZeroU64;
-  /** Native PubMed identifier when supplied. */
+  /** PubMed identifier in decimal digits, when supplied. */
   "pubmed"?: Def_Pmid | null;
-  /** Native title when supplied. */
+  /** Title of the publication when supplied. */
   "title"?: Def_Text | null;
   /** Source record URL when supplied. */
   "url"?: Def_Text | null;
 };
 /** Source-stated human species; no species inference from a title. */
 type Def_PathwaySpecies = "Homo sapiens";
-/** One native summation, with its own database identity and whole text. */
+/** One Reactome summary record with its own identifier and text. */
 type Def_PathwaySummation = {
-  /** Native summation database identity, not the pathway identity. */
+  /** Reactome database identifier assigned to the summary record. */
   "db_id": Def_Identifier_NonZeroU64;
-  /** Complete native text; no sentence clipping or reference reassignment. */
+  /** Full summary text as supplied by Reactome. */
   "text"?: string | null;
 };
 /** Positive PubMed identifier. */
@@ -54,19 +54,19 @@ type Def_WikiPathwaysId = string;
 export type Pathway = {
   /** Catalog citation text from WikiPathways' `citedIn`, which can be empty. */
   "cited_in"?: string | null;
-  /** Complete native description when present; empty is distinct from absent. */
+  /** Full description supplied for the pathway. An empty string remains distinct from an absent field. */
   "description"?: string | null;
   /** Checked source-owned identity. */
   "id": Def_PathwayId;
-  /** Whole native pathway name. */
+  /** Name assigned to the pathway by its publisher. */
   "name"?: Def_Text | null;
-  /** Native pathway-level literature references, separate from each summation. */
+  /** References cited for the pathway as a whole, separate from summaries. */
   "references"?: Array<Def_PathwayLiteratureRef> | null;
-  /** WikiPathways native revision, separate from identity. */
+  /** WikiPathways revision identifier, independent of the pathway identifier itself. */
   "revision"?: Def_Text | null;
   /** Explicit source-stated human species. */
   "species": Def_PathwaySpecies;
-  /** Native Reactome summation objects in source order; not concatenated. */
+  /** Reactome summary entries for the pathway, in the order listed. */
   "summations"?: Array<Def_PathwaySummation> | null;
   /** Complete versioned identifier from Reactome's `stIdVersion`. */
   "version"?: Def_Text | null;

@@ -5,19 +5,19 @@
 type Def_AminoAcids = string;
 /** A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years. */
 type Def_PartialDate = string;
-/** Native source audit metadata, independent from local retrieval metadata. */
+/** Entry and sequence revision details supplied by the protein database, independent of retrieval time. */
 type Def_ProteinAudit = {
-  /** Native entry version, never an isoform version. */
+  /** Version number of the published entry as a whole. */
   "entry_version"?: number | null;
-  /** Native first-public date. */
+  /** Date the protein entry was first made public, at the supplied precision. */
   "first_public"?: Def_PartialDate | null;
-  /** Native annotation update date. */
+  /** Date the entry's annotations were last updated, at the supplied precision. */
   "last_annotation_update"?: Def_PartialDate | null;
-  /** Native sequence update date. */
+  /** Date the amino acid sequence was last updated, at the supplied precision. */
   "last_sequence_update"?: Def_PartialDate | null;
-  /** Native release when supplied. */
+  /** Release identifier supplied by the protein database. */
   "release"?: Def_Text | null;
-  /** Native sequence version when supplied. */
+  /** Version number of the entry's amino acid sequence. */
   "sequence_version"?: number | null;
 };
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
@@ -28,13 +28,13 @@ type Def_UniProtIsoform = string;
 export type ProteinSequence = {
   /** Exact returned accession; never replaced by the requested base entry. */
   "accession": Def_UniProtIsoform;
-  /** Native audit facts for this record. */
+  /** Entry and sequence release dates and version numbers for this record. */
   "audit": Def_ProteinAudit;
-  /** Native checksum when supplied. */
+  /** CRC-64 checksum of the sequence, with its original spelling. */
   "crc64"?: Def_Text | null;
-  /** Native sequence length. */
+  /** Total number of amino acid residues in the sequence. */
   "length": number;
-  /** Native checksum when supplied. */
+  /** MD5 digest of the sequence, with its original spelling. */
   "md5"?: Def_Text | null;
   /** Source residues, never constructed from another entry. */
   "sequence": Def_AminoAcids;

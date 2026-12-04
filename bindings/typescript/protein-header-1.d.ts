@@ -20,9 +20,9 @@ type Def_Protein_UniProtIsoform = {
 type Def_Text = string;
 /** A stated UniProt accession with an optional positive isoform number; never imputes -1. */
 type Def_UniProtIsoform = string;
-/** Native entry metadata wrapping the same Protein identity used by the gene slice. */
+/** Protein identity with the entry name, organism and review status supplied by UniProt. */
 export type ProteinHeader = {
-  /** Native source entry name. */
+  /** Entry name assigned by UniProt, separately from the accession. */
   "entry_id"?: Def_Text | null;
   /** Only identifiers explicitly supplied by the source. */
   "gene_ids"?: Array<Def_Curie>;
@@ -30,9 +30,9 @@ export type ProteinHeader = {
   "gene_names"?: Array<Def_Text>;
   /** Shared gene/protein identity fields; never independently restated. */
   "protein": Def_Protein_UniProtIsoform;
-  /** Native reviewed status. */
+  /** Whether UniProt marks this entry as manually reviewed. */
   "reviewed": boolean;
-  /** Native source taxonomy identifier. */
+  /** NCBI taxonomy number for the entry's organism. */
   "taxon": number;
   /** Source entry URL. */
   "url": Def_Text;

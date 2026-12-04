@@ -1,7 +1,7 @@
 {
   "$id": "biodata.ctgov-trial-site-status/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "Native site recruitment status, distinct from overall trial status.",
+  "description": "Recruitment status of an individual site in the trial.",
   "enum": [
     "NOT_YET_RECRUITING",
     "RECRUITING",

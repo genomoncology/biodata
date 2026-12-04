@@ -5,13 +5,13 @@
 type Def_ClinPgxAccession = string;
 /** No element shape was captured for these empty arrays. Populated values require new source proof. */
 type Def_PgxUnobserved = never;
-/** Source-native PgxAnnotationReference fields; no clinical interpretation. */
+/** Reference to a ClinPGx annotation without its full evidence and location details. */
 export type PgxAnnotationReference = {
   /** List of raw cross-reference values from ClinPGx's `crossReferences`. */
   "crossReferences"?: Array<Def_PgxUnobserved>;
   /** Published record identifier. */
   "id": Def_ClinPgxAccession;
-  /** Display name supplied by the source. */
+  /** Title of the annotation being referenced. */
   "name"?: string | null;
   /** Source object class label from ClinPGx's `objCls`. */
   "objCls": string;

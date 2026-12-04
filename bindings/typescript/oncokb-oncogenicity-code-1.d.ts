@@ -3,16 +3,16 @@
 
 /** Oncogenicity code used by OncoKB. */
 export type OncokbOncogenicityCode = (
-  /** Oncogenic. */
+  /** OncoKB classifies the alteration as having a cancer-promoting effect. */
   | "oncogenic"
-  /** Likely oncogenic. */
+  /** OncoKB considers a cancer-promoting effect likely given the available evidence. */
   | "likely_oncogenic"
-  /** Likely neutral. */
+  /** OncoKB considers the alteration likely to lack an oncogenic effect. */
   | "likely_neutral"
-  /** Inconclusive. */
+  /** Available evidence does not establish an oncogenic or neutral effect. */
   | "inconclusive"
-  /** Resistance. */
+  /** OncoKB records an association with resistance to therapy. */
   | "resistance"
-  /** Unknown. */
+  /** OncoKB has not assigned an oncogenic effect. */
   | "unknown"
 );

@@ -15,7 +15,7 @@
   },
   "$id": "biodata.gtr-gene-reference/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "Independently retained native gene target fields; mapping requires at least one usable key.",
+  "description": "Gene identifier and symbol from a GTR test row. At least one usable value is required.",
   "properties": {
     "label": {
       "anyOf": [

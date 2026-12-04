@@ -3,10 +3,10 @@
 
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
-/** A native cross-reference property pair. */
+/** One property attached to the protein structure cross-reference. */
 export type ProteinStructureProperty = {
-  /** Native property key. */
+  /** Name of the property, such as method or resolution. */
   "key": Def_Text;
-  /** Native property value, without interpreting residue coverage. */
+  /** Value written for the property, including any stated unit or range. */
   "value": Def_Text;
 };

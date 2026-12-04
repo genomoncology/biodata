@@ -3,12 +3,12 @@
 
 /** Evidence level code from the 2017 AMP/ASCO/CAP guidelines. */
 export type AmpAscoCap2017LevelCode = (
-  /** Evidence level A. */
+  /** Supported by an FDA approval or included in professional practice guidelines. */
   | "level_a"
-  /** Evidence level B. */
+  /** Supported by adequately powered studies and agreement among experts. */
   | "level_b"
-  /** Evidence level C. */
+  /** Supported by investigational use, approval in another tumor type, or several small studies with some consensus. */
   | "level_c"
-  /** Evidence level D. */
+  /** Supported by preclinical research or a few case reports without expert consensus. */
   | "level_d"
 );

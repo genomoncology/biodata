@@ -6,11 +6,11 @@
       "type": "string"
     },
     "GtrConditionReference": {
-      "description": "A checked native MedGen target with independently optional source label.",
+      "description": "MedGen identifier and optional display label for a condition named in a test row.",
       "properties": {
         "id": {
           "$ref": "#/$defs/Curie",
-          "description": "Native MedGen identity from the condition relation."
+          "description": "Checked MedGen identifier from the condition row."
         },
         "label": {
           "anyOf": [
@@ -21,7 +21,7 @@
               "type": "null"
             }
           ],
-          "description": "Native source label."
+          "description": "Display label for the condition when the row supplies one."
         }
       },
       "required": [
@@ -35,7 +35,7 @@
       "type": "string"
     },
     "GtrTestType": {
-      "description": "Native GTR relation test category, not an offering or authorization judgment.",
+      "description": "GTR's category for the test named in a relation row, such as clinical or research.",
       "enum": [
         "Clinical",
         "Research",
@@ -53,18 +53,18 @@
   },
   "$id": "biodata.gtr-condition-relation/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "Native condition membership; SNOMED cells never become GeneID.",
+  "description": "One GTR condition row for a test version, with the condition's identifier and label.",
   "properties": {
     "condition": {
       "$ref": "#/$defs/GtrConditionReference",
       "description": "Shared MedGen concept with source label."
     },
     "mim_number": {
-      "description": "Native MIM cell, including empty.",
+      "description": "Mendelian Inheritance in Man identifier cell, which can be blank.",
       "type": "string"
     },
     "snomed_ct_id": {
-      "description": "Native SNOMED CT cell, including empty; never a gene ID.",
+      "description": "SNOMED CT identifier for the condition, including a blank cell.",
       "type": "string"
     },
     "test_id": {
@@ -80,7 +80,7 @@
           "type": "null"
         }
       ],
-      "description": "Native source test type."
+      "description": "Test category reported on the condition relation row."
     }
   },
   "required": [

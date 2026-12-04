@@ -9,11 +9,11 @@ type Def_WikiPathwaysId = string;
 export type PathwayId = {
   /** Human Reactome stable identity without a version suffix. */
   "id": Def_ReactomeId;
-  /** Tag identifying the `reactome` form. */
+  /** Selects which database assigned the pathway identifier. This branch uses `reactome`. */
   "namespace": "reactome";
 } | {
   /** WikiPathways identity without a revision suffix. */
   "id": Def_WikiPathwaysId;
-  /** Tag identifying the `wikipathways` form. */
+  /** Selects which database assigned the pathway identifier. This branch uses `wikipathways`. */
   "namespace": "wikipathways";
 };

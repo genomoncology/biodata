@@ -5,39 +5,39 @@
 type Def_PmaNumber = string;
 /** Native PMA supplement cell; empty denotes base and never becomes S000. */
 type Def_PmaSupplementCell = string;
-/** One FDA PMA record; an absent supplement differs from a native empty base cell. */
+/** An FDA premarket approval submission. A blank supplement cell identifies the base application, while an absent cell leaves the supplement unknown. */
 export type DeviceSubmission = {
-  /** Advisory committee as text. An empty string differs from an absent value. */
+  /** Code for the FDA review panel for the device category. An empty string differs from an absent value. */
   "advisory_committee"?: string | null;
-  /** Advisory committee description as text. An empty string differs from an absent value. */
+  /** Full name of the FDA review panel for the device category. An empty string differs from an absent value. */
   "advisory_committee_description"?: string | null;
-  /** Ao statement as text. An empty string differs from an absent value. */
+  /** Approval order statement explaining the reason for FDA approval. An empty string differs from an absent value. */
   "ao_statement"?: string | null;
   /** Applicant as text. An empty string differs from an absent value. */
   "applicant"?: string | null;
-  /** Date received as text. An empty string differs from an absent value. */
+  /** Date the FDA received the submission, in YYYY-MM-DD in openFDA. An empty string differs from an absent value. */
   "date_received"?: string | null;
-  /** Decision code as text. An empty string differs from an absent value. */
+  /** FDA code for the outcome of the submission, such as approval or withdrawal. An empty string differs from an absent value. */
   "decision_code"?: string | null;
-  /** Decision date as text. An empty string differs from an absent value. */
+  /** Date of the FDA's decision, in YYYY-MM-DD in openFDA. An empty string differs from an absent value. */
   "decision_date"?: string | null;
   /** Docket number as text. An empty string differs from an absent value. */
   "docket_number"?: string | null;
   /** Expedited review flag as text. An empty string differs from an absent value. */
   "expedited_review_flag"?: string | null;
-  /** Fed reg notice date as text. An empty string differs from an absent value. */
+  /** Date of the Federal Register notice, in YYYY-MM-DD in openFDA. An empty string differs from an absent value. */
   "fed_reg_notice_date"?: string | null;
   /** Generic name as text. An empty string differs from an absent value. */
   "generic_name"?: string | null;
-  /** Native base application. */
+  /** FDA identifier for the premarket approval application. */
   "pma_number": Def_PmaNumber;
-  /** Product code as text. An empty string differs from an absent value. */
+  /** FDA's three-letter code for the device category. An empty string differs from an absent value. */
   "product_code"?: string | null;
-  /** Native supplement cell; Some("") denotes the captured base, None denotes absent. */
+  /** Supplement number reported by FDA. A blank value identifies the base application and an absent value means the field was omitted. */
   "supplement_number"?: Def_PmaSupplementCell | null;
-  /** Supplement reason as text. An empty string differs from an absent value. */
+  /** Reason for the supplement, such as a change in labeling. An empty string differs from an absent value. */
   "supplement_reason"?: string | null;
-  /** Supplement type as text. An empty string differs from an absent value. */
+  /** Review track or category for the supplement. An empty string differs from an absent value. */
   "supplement_type"?: string | null;
   /** Trade name as text. An empty string differs from an absent value. */
   "trade_name"?: string | null;

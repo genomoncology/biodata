@@ -5,27 +5,27 @@
 type Def_HgncId = string;
 /** A source-stated authority or an explicit unknown authority, represented by the string unknown. */
 type Def_IdentifierNamespace = string;
-/** An authority and its unchanged native identifier; unknown means the authority was not stated. */
+/** Identifier paired with its issuing authority. The unknown namespace means no authority was stated. */
 type Def_Identifier_NonZeroU64 = {
-  /** Native identifier value, with its original scalar type and precision. */
+  /** Identifier as supplied, preserving its scalar type and precision. */
   "id": number;
-  /** Native authority spelling; the literal unknown carries an unstated authority. */
+  /** Issuing authority as written. The literal unknown represents an unstated authority. */
   "namespace": Def_IdentifierNamespace;
 };
-/** One native physical entity carrying a membership reference. */
+/** Physical entity in the pathway with the record to which it points. */
 type Def_PathwayParticipant = {
-  /** Native physical entity database identity, distinct from reference identity. */
+  /** Reactome database identifier for the physical entity itself. */
   "db_id": Def_Identifier_NonZeroU64;
   /** Whole physical entity label, including source-stated modification context. */
   "name"?: Def_Text | null;
-  /** Native physical entity schema class, separate from reference schema class. */
+  /** Reactome class of the physical entity, independent of the referenced record's class. */
   "schema_class"?: Def_Text | null;
 };
-/** An open source namespace paired with its complete native identifier. */
+/** Identifier within a named provider or database, with its original namespace retained. */
 type Def_PathwaySourceRef = {
-  /** Complete namespace-local identifier, including native isoform suffixes. */
+  /** Identifier in the named database, including any isoform suffix. */
   "id": Def_Text;
-  /** Native namespace; never discarded during a gene join. */
+  /** Name of the database or scheme that owns the reference identifier. */
   "namespace": Def_IdentifierNamespace;
 };
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
@@ -34,18 +34,18 @@ type Def_Text = string;
 export type PathwayMember = {
   /** Exact resolved gene identifier, absent when no checked join exists. */
   "gene"?: Def_HgncId | null;
-  /** Native label, never interpreted as a gene symbol. */
+  /** Label displayed for the node or record in the pathway. */
   "name"?: Def_Text | null;
-  /** Native data-node identity; repeated references remain separate nodes. */
+  /** Identifier of the data node in the pathway diagram. Several nodes can point to the same entry. */
   "node_id"?: Def_Text | null;
   /** Complete physical contexts, disclosed only by the explicit details view. */
   "participants"?: Array<Def_PathwayParticipant> | null;
   /** Number of source physical entity contexts carrying this exact reference. */
   "physical_context_count": number;
-  /** Namespaced native reference. */
+  /** Identifier and namespace of the record linked from the diagram. */
   "reference": Def_PathwaySourceRef;
-  /** Native reference schema class. */
+  /** Publisher's classification of the referenced record. */
   "schema_class"?: Def_Text | null;
-  /** Native reference URL, including therapeutic references without a drug action. */
+  /** Link to the external record, which can describe a therapeutic without specifying its action. */
   "source_url"?: Def_Text | null;
 };

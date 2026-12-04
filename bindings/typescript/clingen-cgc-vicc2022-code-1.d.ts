@@ -3,14 +3,14 @@
 
 /** Somatic variant classification code from the 2022 ClinGen/CGC/VICC guidelines. */
 export type ClingenCgcVicc2022Code = (
-  /** Oncogenic. */
+  /** The evidence meets the framework's threshold for a cancer-promoting effect. */
   | "oncogenic"
-  /** Likely oncogenic. */
+  /** The evidence favors a cancer-promoting effect below the framework's oncogenic threshold. */
   | "likely_oncogenic"
-  /** Classification of uncertain significance. */
+  /** The framework's evidence does not establish a cancer-promoting or benign effect. */
   | "uncertain_significance"
-  /** Likely benign. */
+  /** The evidence favors a benign effect below the framework's benign threshold. */
   | "likely_benign"
-  /** Benign. */
+  /** The evidence meets the framework's threshold for a benign somatic effect. */
   | "benign"
 );

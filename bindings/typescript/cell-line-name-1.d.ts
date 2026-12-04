@@ -3,10 +3,10 @@
 
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
-/** One native display name entry, never an identity key. */
+/** One name under which the line is listed or known. */
 export type CellLineName = {
-  /** Native name type, preserving identifier and synonym labels. */
+  /** Kind of name, such as the primary identifier or a synonym. */
   "kind": Def_Text;
-  /** Native name spelling and punctuation. */
+  /** Name as written in Cellosaurus, with its spelling and punctuation. */
   "value": Def_Text;
 };

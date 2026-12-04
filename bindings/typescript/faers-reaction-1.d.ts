@@ -5,14 +5,14 @@
 type Def_Concept = {
   /** Source-stated concept identifier. */
   "id"?: Def_Curie | null;
-  /** Original concept label. */
+  /** Name used for the concept in the source, which can be supplied without an identifier. */
   "label": Def_Text;
 };
 /** Checked prefix:local ontology identifier. */
 type Def_Curie = string;
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
-/** Native reaction term with separate vocabulary version and outcome. */
+/** Reaction term, MedDRA release and reported outcome for one reaction entry. */
 export type FaersReaction = {
   /** Reported reaction outcome code as text from FDA FAERS's `reactionoutcome`. */
   "outcome"?: string | null;

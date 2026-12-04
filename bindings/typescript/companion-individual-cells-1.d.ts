@@ -3,7 +3,7 @@
 
 /** Whole physical source-table cell and its own links. */
 type Def_DiagnosticCell = {
-  /** Only links physically owned by this cell, in native order. */
+  /** Links present in this cell, in their published order. */
   "links"?: Array<Def_DiagnosticCellLink>;
   /** Original complete text, including empty strings and line breaks. */
   "text": string;
@@ -12,10 +12,10 @@ type Def_DiagnosticCell = {
 type Def_DiagnosticCellLink = {
   /** Original source URL. */
   "href": string;
-  /** Native label when the capture supplies one. */
+  /** Text displayed for the link in the table cell, when supplied. */
   "label"?: string | null;
 };
-/** Known native individual-table cells keyed by their exact source headers. */
+/** Captured cells in a row from the FDA individual companion diagnostic table, keyed by column heading. */
 export type CompanionIndividualCells = {
   /** Complete original biomarker cell. */
   "Biomarker(s)": Def_DiagnosticCell;

@@ -1,7 +1,7 @@
 {
   "$id": "biodata.ctgov-trial-contact-role/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "Native contact role.",
+  "description": "Role assigned to the named contact, such as study chair or investigator.",
   "enum": [
     "CONTACT",
     "STUDY_CHAIR",

@@ -3,13 +3,13 @@
 
 /** Positive PubMed identifier. */
 type Def_Pmid = string;
-/** Native ClinicalTrials.gov reference classification. */
+/** ClinicalTrials.gov's classification of a study citation, such as background or results. */
 type Def_TrialReferenceKind = "BACKGROUND" | "RESULT" | "DERIVED";
 /** An unchanged registry reference in source order. */
 export type TrialReference = {
-  /** Original citation text. */
+  /** Complete bibliographic citation as supplied by the registry. */
   "citation"?: string | null;
-  /** Native reference classification, from the registry vocabulary. */
+  /** Registry category for why the citation is attached to the study. */
   "kind"?: Def_TrialReferenceKind | null;
   /** Registry-supplied PubMed identity, when present. */
   "pmid"?: Def_Pmid | null;

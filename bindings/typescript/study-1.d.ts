@@ -11,13 +11,13 @@ type Def_StudyHeader = {
   "allSampleCount"?: number | null;
   /** cBioPortal namespace only; no ontology inference. */
   "cancerTypeId"?: Def_CbioportalCancerTypeId | null;
-  /** Native citation, absent for unpublished records. */
+  /** Citation text for a publication associated with the study. */
   "citation"?: string | null;
-  /** Native study name. */
+  /** Title of the study in cBioPortal. */
   "name"?: Def_Text | null;
-  /** Every validated source PMID in native order, including repetitions; absent remains absent. */
+  /** PubMed identifiers in the order supplied by cBioPortal, including any repetitions. */
   "pmids"?: Array<Def_Pmid> | null;
-  /** Native study metadata label, never a coordinate assembly. */
+  /** Reference genome label on the study card, separate from assembly-qualified coordinates. */
   "referenceGenome"?: Def_Text | null;
   /** Exact case-sensitive source identity. */
   "studyId": Def_StudyId;
@@ -26,25 +26,25 @@ type Def_StudyHeader = {
 type Def_StudyId = string;
 /** Native study import timestamp with unstated timezone; never an acquisition time. The parser additionally validates the calendar day, including leap years. */
 type Def_StudyImportTime = string;
-/** One native resource scope; counts remain attached to its study and resource. */
+/** Counts and display metadata attached to one resource within a study. */
 type Def_StudyResourceCount = {
   /** Exact resource study scope. */
   "cancerStudyIdentifier": Def_StudyId;
-  /** Native resource description. */
+  /** Text explaining what the study resource contains. */
   "description"?: string | null;
-  /** Native resource display name. */
+  /** Label used to display the resource in cBioPortal. */
   "displayName"?: string | null;
-  /** Native access/display setting, not a reuse license. */
+  /** Whether cBioPortal opens this resource by default. */
   "openByDefault": boolean;
-  /** Native patient count within this resource only. */
+  /** Number of patients counted within this resource alone. */
   "patientCount"?: number | null;
-  /** Native priority string, without numeric reinterpretation. */
+  /** Source priority setting as text, with its original spelling. */
   "priority"?: Def_Text | null;
-  /** Native resource ID. */
+  /** cBioPortal identifier for the resource within the study. */
   "resourceId": Def_StudyResourceId;
-  /** Extensible native resource type, not a derived count unit. */
+  /** Category assigned to the resource by cBioPortal, independent of the units of its counts. */
   "resourceType"?: Def_Text | null;
-  /** Native count within this resource only. */
+  /** Number of samples counted within this resource alone. */
   "sampleCount"?: number | null;
 };
 /** Exact cBioPortal resource identity scoped to one study. */
@@ -55,26 +55,26 @@ type Def_Text = string;
 export type Study = {
   /** Number of samples reported for copy-number analysis from cBioPortal's `cnaSampleCount`. */
   "cnaSampleCount"?: number | null;
-  /** Native description. */
+  /** Text describing the purpose and contents of the study. */
   "description"?: string | null;
-  /** Native access groups, possibly empty; not a reuse license. */
+  /** Access group names or codes recorded on the study card. These do not grant data reuse rights. */
   "groups": string;
   /** Compact study identity and publication references. */
   "header": Def_StudyHeader;
-  /** Native timezone-unstated import time. */
+  /** Date and time when the study was imported. cBioPortal's value does not specify a timezone. */
   "importDate"?: Def_StudyImportTime | null;
   /** Number of patients when reported by cBioPortal's `patientCount`. */
   "patientCount"?: number | null;
-  /** Native public-study access metadata. */
+  /** Whether the study card marks the study as publicly accessible in cBioPortal. */
   "publicStudy": boolean;
-  /** Native access metadata; not a reuse license. */
+  /** Whether the study card grants read access in cBioPortal. Read access does not establish reuse rights. */
   "readPermission": boolean;
   /** Independent resource-scoped counts, never summed into study totals. */
   "resourceCounts"?: Array<Def_StudyResourceCount>;
   /** Number of sequenced samples from cBioPortal's `sequencedSampleCount`. */
   "sequencedSampleCount"?: number | null;
-  /** Reported count from cBioPortal's `structuralVariantCount`. */
+  /** Count from cBioPortal's `structuralVariantCount`. The field does not establish whether the count is of variants or samples. */
   "structuralVariantCount"?: number | null;
-  /** Reported count from cBioPortal's `treatmentCount`. */
+  /** Count from cBioPortal's `treatmentCount` in the publisher's units. The count is not converted to a number of patients or samples. */
   "treatmentCount"?: number | null;
 };

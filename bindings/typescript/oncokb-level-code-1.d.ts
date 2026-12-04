@@ -3,30 +3,30 @@
 
 /** Evidence level code used by OncoKB. */
 export type OncokbLevelCode = (
-  /** OncoKB evidence level 1. */
+  /** The FDA recognizes the biomarker as predicting response to an approved therapy for this indication. */
   | "level_1"
-  /** OncoKB evidence level 2. */
+  /** Professional guidelines recommend the biomarker to predict response to an FDA-approved therapy for this indication. */
   | "level_2"
-  /** OncoKB evidence level 3A. */
+  /** Compelling clinical data support the biomarker as a predictor of drug response in this indication. */
   | "level_3a"
-  /** OncoKB evidence level 3B. */
+  /** The biomarker predicts response to an approved or investigational drug in a different indication. */
   | "level_3b"
-  /** OncoKB evidence level 4. */
+  /** Compelling biological data support the biomarker as a predictor of drug response. */
   | "level_4"
-  /** OncoKB evidence level R1. */
+  /** A standard-of-care biomarker predicts resistance to an FDA-approved therapy for this indication. */
   | "level_r1"
-  /** OncoKB evidence level R2. */
+  /** Compelling clinical evidence supports an investigational biomarker for drug resistance. */
   | "level_r2"
-  /** OncoKB evidence level DX1. */
+  /** The FDA or professional guidelines recognize this biomarker as required to diagnose the disease. */
   | "level_dx1"
-  /** OncoKB evidence level DX2. */
+  /** The FDA or professional guidelines recognize this biomarker as supporting the diagnosis. */
   | "level_dx2"
-  /** OncoKB evidence level DX3. */
+  /** Clinical evidence suggests that the biomarker may help diagnose the disease. */
   | "level_dx3"
-  /** OncoKB evidence level PX1. */
+  /** The FDA or professional guidelines recognize a prognostic association supported by adequately powered studies. */
   | "level_px1"
-  /** OncoKB evidence level PX2. */
+  /** The FDA or professional guidelines recognize a prognostic association supported by one or more small studies. */
   | "level_px2"
-  /** OncoKB evidence level PX3. */
+  /** Adequately powered clinical studies support the biomarker's prognostic association. */
   | "level_px3"
 );

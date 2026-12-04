@@ -3,17 +3,17 @@
 
 /** A source-stated authority or an explicit unknown authority, represented by the string unknown. */
 type Def_IdentifierNamespace = string;
-/** An authority and its unchanged native identifier; unknown means the authority was not stated. */
+/** Identifier paired with its issuing authority. The unknown namespace means no authority was stated. */
 type Def_Identifier_NonZeroU64 = {
-  /** Native identifier value, with its original scalar type and precision. */
+  /** Identifier as supplied, preserving its scalar type and precision. */
   "id": number;
-  /** Native authority spelling; the literal unknown carries an unstated authority. */
+  /** Issuing authority as written. The literal unknown represents an unstated authority. */
   "namespace": Def_IdentifierNamespace;
 };
-/** One native summation, with its own database identity and whole text. */
+/** One Reactome summary record with its own identifier and text. */
 export type PathwaySummation = {
-  /** Native summation database identity, not the pathway identity. */
+  /** Reactome database identifier assigned to the summary record. */
   "db_id": Def_Identifier_NonZeroU64;
-  /** Complete native text; no sentence clipping or reference reassignment. */
+  /** Full summary text as supplied by Reactome. */
   "text"?: string | null;
 };

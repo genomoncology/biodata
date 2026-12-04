@@ -3,18 +3,18 @@
 
 /** Gene-disease validity classification code used by ClinGen. */
 export type ClingenGeneValidity2017Code = (
-  /** Definitive. */
+  /** Strong evidence for the gene-disease relationship has been replicated over time. */
   | "definitive"
-  /** Strong. */
+  /** Substantial genetic and supporting evidence connects the gene and disease. */
   | "strong"
-  /** Moderate. */
+  /** Several lines of evidence support the relationship without reaching the strong category. */
   | "moderate"
-  /** Limited. */
+  /** Some evidence supports the relationship, but the evidence base is small. */
   | "limited"
-  /** Disputed. */
+  /** Contradictory evidence calls the reported gene-disease relationship into question. */
   | "disputed"
-  /** Refuted. */
+  /** Contradictory evidence outweighs support for the reported gene-disease relationship. */
   | "refuted"
-  /** No known disease relationship. */
+  /** ClinGen has found no convincing reported evidence connecting the gene and disease. */
   | "no_known_disease_relationship"
 );

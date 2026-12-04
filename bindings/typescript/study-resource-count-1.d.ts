@@ -7,24 +7,24 @@ type Def_StudyId = string;
 type Def_StudyResourceId = string;
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
-/** One native resource scope; counts remain attached to its study and resource. */
+/** Counts and display metadata attached to one resource within a study. */
 export type StudyResourceCount = {
   /** Exact resource study scope. */
   "cancerStudyIdentifier": Def_StudyId;
-  /** Native resource description. */
+  /** Text explaining what the study resource contains. */
   "description"?: string | null;
-  /** Native resource display name. */
+  /** Label used to display the resource in cBioPortal. */
   "displayName"?: string | null;
-  /** Native access/display setting, not a reuse license. */
+  /** Whether cBioPortal opens this resource by default. */
   "openByDefault": boolean;
-  /** Native patient count within this resource only. */
+  /** Number of patients counted within this resource alone. */
   "patientCount"?: number | null;
-  /** Native priority string, without numeric reinterpretation. */
+  /** Source priority setting as text, with its original spelling. */
   "priority"?: Def_Text | null;
-  /** Native resource ID. */
+  /** cBioPortal identifier for the resource within the study. */
   "resourceId": Def_StudyResourceId;
-  /** Extensible native resource type, not a derived count unit. */
+  /** Category assigned to the resource by cBioPortal, independent of the units of its counts. */
   "resourceType"?: Def_Text | null;
-  /** Native count within this resource only. */
+  /** Number of samples counted within this resource alone. */
   "sampleCount"?: number | null;
 };

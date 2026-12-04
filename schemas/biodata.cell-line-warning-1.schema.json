@@ -10,11 +10,11 @@
   },
   "$id": "biodata.cell-line-warning/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "Complete source warning with its native scope; no stock classifier is derived.",
+  "description": "Cellosaurus warning text with the category to which it applies.",
   "properties": {
     "scope": {
       "$ref": "#/$defs/Text",
-      "description": "Native warning category, such as Problematic cell line."
+      "description": "Category of the warning, such as a problematic cell line."
     },
     "text": {
       "$ref": "#/$defs/Text",

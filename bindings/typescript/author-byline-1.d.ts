@@ -9,6 +9,6 @@ type Def_Text = string;
 export type AuthorByline = {
   /** Source author ID when supplied. */
   "id"?: Def_SemanticScholarAuthorId | null;
-  /** Native display name. */
+  /** Name shown for this author on the byline. */
   "name"?: Def_Text | null;
 };

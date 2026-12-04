@@ -3,40 +3,40 @@
 
 /** Provenance for one source record. */
 type Def_Attribution = {
-  /** Source approval date. */
+  /** Date the publisher approved the record, with its supplied calendar precision. */
   "approved"?: Def_PartialDate | null;
-  /** Source evaluation date. */
+  /** Date the claim was evaluated by the source, with its supplied calendar precision. */
   "evaluated"?: Def_PartialDate | null;
-  /** Source publication date. */
+  /** Date the record was made public, with its supplied calendar precision. */
   "published"?: Def_PartialDate | null;
-  /** Native assertion record. */
+  /** Identifier of the record in which the publisher made the assertion. */
   "record"?: Def_Text | null;
-  /** Dataset release. */
+  /** Release of the publisher's dataset that contained this record. */
   "release"?: Def_Text | null;
   /** Source responsible for the claim. */
   "source": Def_Text;
   /** Source submitter or panel. */
   "submitter"?: Def_Text | null;
-  /** Source record link. */
+  /** URL for the published record that supports this attribution. */
   "url"?: Def_Text | null;
-  /** Record version. */
+  /** Version identifier assigned to the particular source record. */
   "version"?: Def_Text | null;
 };
 /** A published native drug record identifier, without a consumer source prefix. */
 type Def_DrugId = string;
 /** One source record identity, without any equivalence or authorization claim. */
 type Def_DrugIdentity = {
-  /** Published native record identifier. */
+  /** Identifier of the published drug record. */
   "id": Def_DrugId;
   /** Level established by the endpoint or record type; unknown stays unknown. */
   "identity_level": Def_DrugIdentityLevel;
-  /** Original source name. */
+  /** Drug or product name as displayed by the publisher. */
   "name"?: Def_Text;
   /** Source responsible for this identity. */
   "namespace": Def_Text;
-  /** Native record type, without local classification. */
+  /** Publisher's category for this kind of drug record. */
   "type"?: Def_Text | null;
-  /** Native record URL. */
+  /** Web address of the original drug record. */
   "url"?: Def_Text | null;
 };
 /** Identity level established by the source endpoint or record type, never inferred from ID shape. */
@@ -72,20 +72,20 @@ type Def_DrugIdentityLevel = (
 type Def_DrugNativeReference = {
   /** Source reference identifier, when supplied. */
   "ref_id"?: Def_Text | null;
-  /** Native reference type. */
+  /** Category assigned to the linked record by the source. */
   "ref_type": Def_Text;
   /** Source reference link, when supplied. */
   "ref_url"?: Def_Text | null;
 };
-/** One source-native target identity, without inventing a gene label. */
+/** Target identified by the publisher, with its name and link if supplied. */
 type Def_DrugNativeTarget = {
   /** Exact published target identifier. */
   "id": Def_Text;
-  /** Native target label, only when supplied. */
+  /** Display label given for the drug target, when supplied. */
   "label"?: Def_Text | null;
-  /** Source responsible for the native identifier. */
+  /** Namespace of the publisher or database that assigned the identifier. */
   "namespace": Def_Text;
-  /** Native target link, only when supplied. */
+  /** Web address for the drug target record, when supplied. */
   "url"?: Def_Text | null;
 };
 /**  A human Ensembl gene stable identifier with a separately retained version. */
@@ -109,23 +109,23 @@ type Def_NcbiGeneId = string;
 type Def_PartialDate = string;
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
-/** A native target or mechanism relation, without an indication inference. */
+/** A published relation between a drug and a target, with any statement about mechanism. */
 export type DrugTargetRelation = ({
   "target": unknown;
 } | {
   "native_target": unknown;
 }) & ({
-  /** Native relation provenance. */
+  /** Publisher and source record for the relation. */
   "attribution": Def_Attribution;
   /** Source drug identity. */
   "drug": Def_DrugIdentity;
-  /** Native mechanism wording, only when supplied. */
+  /** Publisher's wording about how the drug acts on its target. */
   "mechanism"?: Def_Text | null;
-  /** Native target identity independent of a gene reference. */
+  /** Target identifier supplied by the publisher, which can exist independently of a gene reference. */
   "native_target"?: Def_DrugNativeTarget;
-  /** Source-native supporting references. */
+  /** Supporting records or publications explicitly linked to the relation. */
   "references"?: Array<Def_DrugNativeReference>;
-  /** Native relationship label. */
+  /** Label describing how the publisher links the drug and target. */
   "relation"?: Def_Text | null;
   /** Source-stated target gene, without using mechanism text as a gene label. */
   "target"?: Def_GeneRef;

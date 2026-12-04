@@ -37,7 +37,7 @@
       "type": "object"
     },
     "ProteinDomainFragment": {
-      "description": "One native match fragment after coordinate conversion.",
+      "description": "One matched protein segment expressed in BioData coordinates.",
       "properties": {
         "dc_status": {
           "anyOf": [
@@ -88,10 +88,10 @@
   },
   "$id": "biodata.interpro-domain-location/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "One native InterPro location group retaining all discontinuous fragments.",
+  "description": "One location group from InterPro, including any separated fragments.",
   "properties": {
     "fragments": {
-      "description": "All native fragments; never reduced to a min/max hull.",
+      "description": "All fragments belonging to this location, with gaps between them preserved.",
       "items": {
         "$ref": "#/$defs/ProteinDomainFragment"
       },

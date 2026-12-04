@@ -1,7 +1,7 @@
 {
   "$defs": {
     "TrialContactRole": {
-      "description": "Native contact role.",
+      "description": "Role assigned to the named contact, such as study chair or investigator.",
       "enum": [
         "CONTACT",
         "STUDY_CHAIR",
@@ -24,7 +24,7 @@
       ]
     },
     "name": {
-      "description": "Source name.",
+      "description": "Name of the person or office listed as the study contact.",
       "type": [
         "string",
         "null"

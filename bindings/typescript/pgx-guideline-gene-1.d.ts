@@ -3,7 +3,7 @@
 
 /** Source spelling of a gene symbol, with ASCII case-insensitive identity. */
 type Def_GeneSymbol = string;
-/** Source-native PgxGuidelineGene fields; no clinical interpretation. */
+/** Gene listed for a CPIC guideline, with a link when supplied. */
 export type PgxGuidelineGene = {
   /** Gene symbol supplied by CPIC. */
   "symbol": Def_GeneSymbol;

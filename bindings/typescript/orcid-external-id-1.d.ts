@@ -5,14 +5,14 @@
 type Def_IdentifierNamespace = string;
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
-/** Native ORCID external identifier before any article pivot. */
+/** Identifier for a work in a database outside ORCID, with its relationship to the work. */
 export type OrcidExternalId = {
-  /** Unchanged native identifier value. */
+  /** Identifier as written in the external database's scheme. */
   "id": Def_Text;
-  /** Open native external-id-type. */
+  /** Identifier scheme assigned in ORCID's `external-id-type`, such as DOI. */
   "namespace": Def_IdentifierNamespace;
-  /** Open native relationship, including self and part-of. */
+  /** How the identifier relates to the work, such as identifying the work itself or a containing work. */
   "relationship"?: Def_Text;
-  /** Native identifier URL. */
+  /** Link to the record named by the external identifier. */
   "url"?: Def_Text | null;
 };

@@ -3,21 +3,21 @@
 
 /** A source-stated authority or an explicit unknown authority, represented by the string unknown. */
 type Def_IdentifierNamespace = string;
-/** An authority and its unchanged native identifier; unknown means the authority was not stated. */
+/** Identifier paired with its issuing authority. The unknown namespace means no authority was stated. */
 type Def_Identifier_NonZeroU64 = {
-  /** Native identifier value, with its original scalar type and precision. */
+  /** Identifier as supplied, preserving its scalar type and precision. */
   "id": number;
-  /** Native authority spelling; the literal unknown carries an unstated authority. */
+  /** Issuing authority as written. The literal unknown represents an unstated authority. */
   "namespace": Def_IdentifierNamespace;
 };
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
-/** One native physical entity carrying a membership reference. */
+/** Physical entity in the pathway with the record to which it points. */
 export type PathwayParticipant = {
-  /** Native physical entity database identity, distinct from reference identity. */
+  /** Reactome database identifier for the physical entity itself. */
   "db_id": Def_Identifier_NonZeroU64;
   /** Whole physical entity label, including source-stated modification context. */
   "name"?: Def_Text | null;
-  /** Native physical entity schema class, separate from reference schema class. */
+  /** Reactome class of the physical entity, independent of the referenced record's class. */
   "schema_class"?: Def_Text | null;
 };

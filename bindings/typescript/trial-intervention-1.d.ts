@@ -3,17 +3,17 @@
 
 /** Nonempty source Markdown retains LF, CR and tab formatting; unsafe controls use visible escapes. The parser additionally rejects whitespace-only values. */
 type Def_Markdown = string;
-/** Native registry intervention type from the publisher enum metadata. */
+/** Category assigned to a treatment or procedure by the trial registry. */
 type Def_TrialInterventionKind = "BEHAVIORAL" | "BIOLOGICAL" | "COMBINATION_PRODUCT" | "DEVICE" | "DIAGNOSTIC_TEST" | "DIETARY_SUPPLEMENT" | "DRUG" | "GENETIC" | "PROCEDURE" | "RADIATION" | "OTHER";
 /** Registry intervention, retaining aliases and arm labels. */
 export type TrialIntervention = {
   /** Source arm relationships. */
   "arm_group_labels"?: Array<string>;
-  /** Original description. */
+  /** Registry explanation of what the intervention involves. */
   "description"?: Def_Markdown | null;
-  /** Native intervention type. */
+  /** Registry category of the intervention, such as drug or procedure. */
   "kind"?: Def_TrialInterventionKind | null;
-  /** Exact source name. */
+  /** Intervention name exactly as listed by the registry. */
   "name"?: string | null;
   /** Source aliases, without invented expansion. */
   "other_names"?: Array<string>;

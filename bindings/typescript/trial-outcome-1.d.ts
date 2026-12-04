@@ -7,12 +7,12 @@ type Def_Markdown = string;
 type Def_TrialOutcomeKind = "primary" | "secondary" | "other";
 /** One whole registered outcome with its attached time frame. */
 export type TrialOutcome = {
-  /** Original description. */
+  /** Registry explanation of how the outcome is defined or measured. */
   "description"?: Def_Markdown | null;
   /** Source collection. */
   "kind": Def_TrialOutcomeKind;
-  /** Original measure text. */
+  /** Name of the outcome or endpoint measured in the trial. */
   "measure"?: string | null;
-  /** Original time frame. */
+  /** When the outcome is assessed, in the registry's original wording. */
   "time_frame"?: string | null;
 };

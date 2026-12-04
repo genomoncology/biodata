@@ -37,7 +37,7 @@
           "type": "null"
         }
       ],
-      "description": "Native display name."
+      "description": "Name shown for this author on the byline."
     }
   },
   "title": "AuthorByline",

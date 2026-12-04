@@ -15,15 +15,15 @@
   },
   "$id": "biodata.disease-association-qualifier/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "A named native qualifier without an inferred role.",
+  "description": "An additional descriptor attached to the association, with its role as supplied.",
   "properties": {
     "field": {
       "$ref": "#/$defs/Text",
-      "description": "Original native qualifier field."
+      "description": "Name of the association field that supplies this qualifier."
     },
     "id": {
       "$ref": "#/$defs/Curie",
-      "description": "Native qualifier identity."
+      "description": "Namespaced identifier assigned to the qualifier term."
     },
     "label": {
       "anyOf": [
@@ -34,7 +34,7 @@
           "type": "null"
         }
       ],
-      "description": "Native label when supplied."
+      "description": "Display label supplied for the qualifier term."
     }
   },
   "required": [

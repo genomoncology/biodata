@@ -5,14 +5,14 @@
 type Def_Concept = {
   /** Source-stated concept identifier. */
   "id"?: Def_Curie | null;
-  /** Original concept label. */
+  /** Name used for the concept in the source, which can be supplied without an identifier. */
   "label": Def_Text;
 };
 /** Checked prefix:local ontology identifier. */
 type Def_Curie = string;
 /** Units of age at onset from openFDA's `patientonsetageunit` code. */
 type Def_FaersAgeUnit = "800" | "801" | "802" | "803" | "804" | "805";
-/** One independent native drug row; no join to a reaction row. */
+/** One report entry for a drug, recorded separately from the reaction entries. */
 type Def_FaersDrug = {
   /** Reported action taken with the drug, as a code string from FDA FAERS's `actiondrug`. */
   "action_taken"?: string | null;
@@ -36,7 +36,7 @@ type Def_FaersDrug = {
   "dose_interval_definition"?: string | null;
   /** Reported number of units in the dose interval as text from FDA FAERS's `drugintervaldosageunitnumb`. */
   "dose_interval_unit_number"?: string | null;
-  /** Date drug use ended, or the supplied text if the date cannot be parsed from FDA FAERS's `drugenddate`. */
+  /** Date drug use ended from FDA FAERS's `drugenddate`. If parsing fails, this holds the supplied text. */
   "end_date"?: Def_ReportDate | null;
   /** E2B format code for the end date as text from FDA FAERS's `drugenddateformat`. */
   "end_date_format"?: string | null;
@@ -52,7 +52,7 @@ type Def_FaersDrug = {
   "role"?: string | null;
   /** Reported number of separate doses as text from FDA FAERS's `drugseparatedosagenumb`. */
   "separate_dose_count"?: string | null;
-  /** Date drug use started, or the supplied text if the date cannot be parsed from FDA FAERS's `drugstartdate`. */
+  /** Date drug use started from FDA FAERS's `drugstartdate`. If parsing fails, this holds the supplied text. */
   "start_date"?: Def_ReportDate | null;
   /** E2B format code for the start date as text from FDA FAERS's `drugstartdateformat`. */
   "start_date_format"?: string | null;
@@ -82,16 +82,16 @@ type Def_FaersIdentifiers = {
   /** Unique Ingredient Identifiers in source order. An absent list differs from an empty one. */
   "unii"?: Array<string> | null;
 };
-/** Native patient age and independently supplied sex and weight fields. */
+/** Patient age at onset, sex and weight as recorded independently in the report. */
 type Def_FaersPatient = {
   /** Numeric age at onset with the reported unit code from FDA FAERS's `patientonsetage` and `patientonsetageunit`. */
   "age"?: Def_WithUnit_FiniteNumber_FaersAgeUnit | null;
   /** Reported sex code as text, retaining empty strings from FDA FAERS's `patientsex`. */
   "sex"?: string | null;
-  /** Reported weight as text, retaining empty strings from FDA FAERS's `patientweight`. */
+  /** Patient weight in kilograms as text from FDA FAERS's `patientweight`. */
   "weight"?: string | null;
 };
-/** Native reaction term with separate vocabulary version and outcome. */
+/** Reaction term, MedDRA release and reported outcome for one reaction entry. */
 type Def_FaersReaction = {
   /** Reported reaction outcome code as text from FDA FAERS's `reactionoutcome`. */
   "outcome"?: string | null;
@@ -104,7 +104,7 @@ type Def_FaersReaction = {
 type Def_FaersReporter = {
   /** Reporter's country code as text, retaining empty strings from FDA FAERS's `reportercountry`. */
   "country"?: string | null;
-  /** Native qualification string, including a present empty value. */
+  /** Reporter qualification code as supplied, including an empty string. */
   "qualification"?: string | null;
 };
 /** Independent overlapping report-level flags; no CTCAE or reaction-outcome conversion. */
@@ -144,12 +144,12 @@ type Def_FiniteNumber = number;
 type Def_PartialDate = string;
 /** An adverse-event date at its stated precision, or source text that could not be parsed. */
 type Def_ReportDate = {
-  /** Tag identifying the `date` form. */
+  /** Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `date`. */
   "kind": "date";
   /** Checked calendar date. */
   "value": Def_PartialDate;
 } | {
-  /** Tag identifying the `source_text` form. */
+  /** Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `source_text`. */
   "kind": "source_text";
   /** Unchanged text, including a present empty value. */
   "value": string;
@@ -169,11 +169,11 @@ type Def_WithUnit_FiniteNumber_FaersAgeUnit = {
 export type FaersReport = {
   /** Drug rows in source order from FDA FAERS's `drug`. */
   "drugs"?: Array<Def_FaersDrug>;
-  /** Date the latest information was received, or the supplied text if the date cannot be parsed from FDA FAERS's `receiptdate`. */
+  /** Date the latest information was received from FDA FAERS's `receiptdate`. If parsing fails, this holds the supplied text. */
   "latest_received"?: Def_ReportDate | null;
   /** E2B format code for the latest receipt date as text from FDA FAERS's `receiptdateformat`. */
   "latest_received_format"?: string | null;
-  /** Native patient fields. */
+  /** Patient's age at onset, sex and weight, when supplied. */
   "patient"?: Def_FaersPatient | null;
   /** Reaction rows in source order from FDA FAERS's `reaction`. */
   "reactions"?: Array<Def_FaersReaction>;
@@ -187,11 +187,11 @@ export type FaersReport = {
   "report_version"?: string | null;
   /** Details about the primary reporter from FDA FAERS's `primarysource`. */
   "reporter"?: Def_FaersReporter | null;
-  /** Native serious string, including a present empty value. */
+  /** Report-level seriousness code as supplied, including an empty string. */
   "serious"?: string | null;
-  /** Independent report-level native flags. */
+  /** Separate flags for the outcomes used to report seriousness. */
   "seriousness"?: Def_FaersSeriousness | null;
-  /** Date the report was transmitted, or the supplied text if the date cannot be parsed from FDA FAERS's `transmissiondate`. */
+  /** Date the report was transmitted from FDA FAERS's `transmissiondate`. If parsing fails, this holds the supplied text. */
   "transmitted"?: Def_ReportDate | null;
   /** E2B format code for the transmission date as text from FDA FAERS's `transmissiondateformat`. */
   "transmitted_format"?: string | null;

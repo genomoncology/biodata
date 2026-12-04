@@ -3,12 +3,12 @@
 
 /** Tier code from the 2017 AMP/ASCO/CAP guidelines. */
 export type AmpAscoCap2017TierCode = (
-  /** Tier I. */
+  /** Strong clinical significance for treatment, diagnosis or prognosis, supported by level A or B evidence. */
   | "tier_i"
-  /** Tier II. */
+  /** Potential clinical significance for treatment, diagnosis or prognosis, supported by level C or D evidence. */
   | "tier_ii"
-  /** Tier III. */
+  /** The available evidence leaves the variant's clinical significance uncertain. */
   | "tier_iii"
-  /** Tier IV. */
+  /** The evidence supports a benign or likely benign classification. */
   | "tier_iv"
 );

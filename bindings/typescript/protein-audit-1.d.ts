@@ -5,18 +5,18 @@
 type Def_PartialDate = string;
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
-/** Native source audit metadata, independent from local retrieval metadata. */
+/** Entry and sequence revision details supplied by the protein database, independent of retrieval time. */
 export type ProteinAudit = {
-  /** Native entry version, never an isoform version. */
+  /** Version number of the published entry as a whole. */
   "entry_version"?: number | null;
-  /** Native first-public date. */
+  /** Date the protein entry was first made public, at the supplied precision. */
   "first_public"?: Def_PartialDate | null;
-  /** Native annotation update date. */
+  /** Date the entry's annotations were last updated, at the supplied precision. */
   "last_annotation_update"?: Def_PartialDate | null;
-  /** Native sequence update date. */
+  /** Date the amino acid sequence was last updated, at the supplied precision. */
   "last_sequence_update"?: Def_PartialDate | null;
-  /** Native release when supplied. */
+  /** Release identifier supplied by the protein database. */
   "release"?: Def_Text | null;
-  /** Native sequence version when supplied. */
+  /** Version number of the entry's amino acid sequence. */
   "sequence_version"?: number | null;
 };

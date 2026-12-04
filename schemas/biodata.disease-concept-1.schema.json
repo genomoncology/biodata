@@ -30,7 +30,7 @@
     },
     "label": {
       "$ref": "#/$defs/Text",
-      "description": "Native label when supplied and valid."
+      "description": "Display label of the concept referenced by the record, when supplied."
     }
   },
   "title": "DiseaseConcept",

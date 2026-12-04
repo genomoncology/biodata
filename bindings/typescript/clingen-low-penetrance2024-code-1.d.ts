@@ -3,14 +3,14 @@
 
 /** Variant classification code from the 2024 ClinGen guidance on low penetrance and risk alleles. */
 export type ClingenLowPenetrance2024Code = (
-  /** Pathogenic, low penetrance. */
+  /** A disease-causing variant that manifests in only a fraction of carriers. */
   | "pathogenic_low_penetrance"
-  /** Likely pathogenic, low penetrance. */
+  /** A variant likely to cause disease, with disease manifesting in only a fraction of carriers. */
   | "likely_pathogenic_low_penetrance"
-  /** Established risk allele. */
+  /** Association studies provide strong evidence that the allele increases disease risk. */
   | "established_risk_allele"
-  /** Likely risk allele. */
+  /** Association studies support an increase in disease risk with intermediate confidence. */
   | "likely_risk_allele"
-  /** Uncertain risk allele. */
+  /** Some evidence links the allele to increased disease risk, with low confidence in the association. */
   | "uncertain_risk_allele"
 );

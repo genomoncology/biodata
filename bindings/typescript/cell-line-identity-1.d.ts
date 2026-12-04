@@ -3,21 +3,21 @@
 
 /** Native publisher vocabulary; new values are retained unchanged. Known values: Female; Male; Mixed sex; Sex ambiguous; Sex unspecified; */
 type Def_CellLineSex = string;
-/** One complete native cross-reference; database and accession form the source identity. */
+/** Cross-reference to an external database record. The database and accession identify the record together. */
 type Def_CellLineXref = {
-  /** Native source category when supplied. */
+  /** Category assigned to the cross-reference by Cellosaurus. */
   "category"?: Def_Text | null;
-  /** Native discontinuation qualifier, including values such as probable. */
+  /** Qualifier for a discontinued entry, such as probable discontinuation. */
   "discontinued"?: Def_Text | null;
-  /** Native accession, including any internal prefix. */
+  /** Accession within that database, with any internal prefix. */
   "id": Def_Text;
-  /** Native IRI when supplied. */
+  /** Internationalized Resource Identifier of the linked entry, when supplied. */
   "iri"?: Def_Text | null;
-  /** Native display label when supplied. */
+  /** Label for the linked database entry, when supplied. */
   "label"?: Def_Text | null;
-  /** Native database name; no fixed vocabulary. */
+  /** Name of the database that owns the accession. */
   "namespace": Def_Text;
-  /** Native source URL when supplied. */
+  /** Web address of the linked entry, when supplied. */
   "url"?: Def_Text | null;
 };
 /** A checked Cellosaurus accession; primary identity is verified by the adapter. */
@@ -28,16 +28,16 @@ type Def_Text = string;
 export type CellLineIdentity = {
   /** Primary source accession. */
   "accession": Def_CellosaurusAccession;
-  /** Native age expression without conversion. */
+  /** Age at sampling as written, including any unit specified by Cellosaurus. */
   "age"?: Def_Text | null;
-  /** Native source category. */
+  /** Category of cell line assigned by Cellosaurus. */
   "category": Def_Text;
-  /** Complete native disease references; NCIt and ORDO stay separate. */
+  /** References to diseases associated with the cell line. Each database's accession is retained separately. */
   "diseases"?: Array<Def_CellLineXref>;
   /** Recommended display name, never a join key. */
   "name": Def_Text;
-  /** Native sex label without classification. */
+  /** Sex label recorded for the cell line's donor or source. */
   "sex"?: Def_CellLineSex | null;
-  /** Complete native species references. */
+  /** Taxonomy references for the organisms from which the cell line was derived. */
   "species"?: Array<Def_CellLineXref>;
 };

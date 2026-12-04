@@ -7,20 +7,20 @@ type Def_Position1 = number;
 export type Anchor = {
   /** One-based distance before the coding start. */
   "distance": Def_Position1;
-  /** Tag identifying the `upstream` form. */
+  /** Selects where the transcript position is measured from. This branch uses `upstream`. */
   "kind": "upstream";
 } | {
-  /** Tag identifying the `coding` form. */
+  /** Selects where the transcript position is measured from. This branch uses `coding`. */
   "kind": "coding";
   /** One-based coding position. */
   "position": Def_Position1;
 } | {
   /** One-based distance after the coding stop. */
   "distance": Def_Position1;
-  /** Tag identifying the `downstream` form. */
+  /** Selects where the transcript position is measured from. This branch uses `downstream`. */
   "kind": "downstream";
 } | {
-  /** Tag identifying the `noncoding` form. */
+  /** Selects where the transcript position is measured from. This branch uses `noncoding`. */
   "kind": "noncoding";
   /** One-based noncoding transcript position. */
   "position": Def_Position1;

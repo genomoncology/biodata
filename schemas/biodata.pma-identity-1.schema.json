@@ -17,7 +17,7 @@
   "properties": {
     "pma_number": {
       "$ref": "#/$defs/PmaNumber",
-      "description": "Native base application number."
+      "description": "FDA identifier for the underlying premarket approval application."
     },
     "supplement_number": {
       "anyOf": [
@@ -28,7 +28,7 @@
           "type": "null"
         }
       ],
-      "description": "Explicit native supplement when present; no S000 alias."
+      "description": "FDA supplement number when a particular supplement is identified."
     }
   },
   "required": [

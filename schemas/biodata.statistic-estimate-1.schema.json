@@ -42,7 +42,7 @@
   "description": "Source estimate and uncertainty without computed quantities.",
   "properties": {
     "count": {
-      "description": "Native count; no inferred denominator.",
+      "description": "Number reported in the row's count column. Its denominator is not derived here.",
       "format": "uint64",
       "minimum": 0,
       "type": [
@@ -59,7 +59,7 @@
           "type": "null"
         }
       ],
-      "description": "Native lower confidence bound."
+      "description": "Lower limit of the reported confidence interval, with its published unit."
     },
     "standard_error": {
       "anyOf": [
@@ -70,7 +70,7 @@
           "type": "null"
         }
       ],
-      "description": "Native standard error."
+      "description": "Standard error of the estimate, with its published unit."
     },
     "upper_ci": {
       "anyOf": [
@@ -81,7 +81,7 @@
           "type": "null"
         }
       ],
-      "description": "Native upper confidence bound."
+      "description": "Upper limit of the reported confidence interval, with its published unit."
     },
     "value": {
       "anyOf": [
@@ -92,7 +92,7 @@
           "type": "null"
         }
       ],
-      "description": "Native estimate."
+      "description": "Numerical estimate with the unit supplied by the publisher."
     }
   },
   "title": "StatisticEstimate",

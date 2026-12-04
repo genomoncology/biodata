@@ -10,11 +10,11 @@
   },
   "$id": "biodata.cell-line-reference/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "One native internal publication reference, without requiring PubMed.",
+  "description": "Publication reference as written in the Cellosaurus record.",
   "properties": {
     "resource_internal_ref": {
       "$ref": "#/$defs/Text",
-      "description": "Complete native resource reference, for example PubMed=9305600."
+      "description": "Database and identifier in the Cellosaurus resource notation, such as PubMed=9305600."
     }
   },
   "required": [

@@ -1,7 +1,7 @@
 {
   "$id": "biodata.ctgov-trial-sex/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "Source-native registry value.",
+  "description": "Sex eligibility category supplied by the trial registry.",
   "enum": [
     "ALL",
     "FEMALE",

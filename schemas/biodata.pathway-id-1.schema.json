@@ -24,7 +24,7 @@
         },
         "namespace": {
           "const": "reactome",
-          "description": "Tag identifying the `reactome` form.",
+          "description": "Selects which database assigned the pathway identifier. This branch uses `reactome`.",
           "type": "string"
         }
       },
@@ -43,7 +43,7 @@
         },
         "namespace": {
           "const": "wikipathways",
-          "description": "Tag identifying the `wikipathways` form.",
+          "description": "Selects which database assigned the pathway identifier. This branch uses `wikipathways`.",
           "type": "string"
         }
       },

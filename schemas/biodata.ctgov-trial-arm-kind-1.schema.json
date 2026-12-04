@@ -1,7 +1,7 @@
 {
   "$id": "biodata.ctgov-trial-arm-kind/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "Native registry arm group type from the publisher enum metadata.",
+  "description": "Category assigned to a group of participants by the trial registry.",
   "enum": [
     "EXPERIMENTAL",
     "ACTIVE_COMPARATOR",

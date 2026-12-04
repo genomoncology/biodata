@@ -11,7 +11,7 @@
       ]
     },
     "qualification": {
-      "description": "Native qualification string, including a present empty value.",
+      "description": "Reporter qualification code as supplied, including an empty string.",
       "type": [
         "string",
         "null"

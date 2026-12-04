@@ -548,7 +548,7 @@
               "properties": {
                 "chromosome": {
                   "$ref": "#/$defs/IscnChromosome",
-                  "description": "The chromosome."
+                  "description": "Chromosome affected by the stated copy or arm change."
                 },
                 "somy": {
                   "$ref": "#/$defs/Somy",
@@ -643,11 +643,11 @@
               "properties": {
                 "arm": {
                   "$ref": "#/$defs/Arm",
-                  "description": "The arm."
+                  "description": "Short arm (p) or long arm (q) of the named chromosome."
                 },
                 "chromosome": {
                   "$ref": "#/$defs/IscnChromosome",
-                  "description": "The chromosome."
+                  "description": "Chromosome affected by the stated copy or arm change."
                 }
               },
               "required": [
@@ -671,7 +671,7 @@
               "properties": {
                 "arm": {
                   "$ref": "#/$defs/Arm",
-                  "description": "The arm."
+                  "description": "Short arm (p) or long arm (q) of the named chromosome."
                 },
                 "change": {
                   "$ref": "#/$defs/CopyChange",
@@ -679,7 +679,7 @@
                 },
                 "chromosome": {
                   "$ref": "#/$defs/IscnChromosome",
-                  "description": "The chromosome."
+                  "description": "Chromosome affected by the stated copy or arm change."
                 }
               },
               "required": [
@@ -1279,10 +1279,10 @@
         },
         {
           "additionalProperties": false,
-          "description": "An exact range.",
+          "description": "A range with two definite nucleotide endpoints.",
           "properties": {
             "range": {
-              "description": "An exact range.",
+              "description": "A range with two definite nucleotide endpoints.",
               "maxItems": 2,
               "minItems": 2,
               "prefixItems": [
@@ -1661,10 +1661,10 @@
       "properties": {
         "anchor": {
           "$ref": "#/$defs/PositionAnchor",
-          "description": "The anchor."
+          "description": "The written nucleotide coordinate before applying any intronic offset."
         },
         "offset": {
-          "description": "A nonzero intronic offset.",
+          "description": "Signed distance in nucleotides from the anchor into an intron, when written.",
           "format": "int32",
           "not": {
             "const": 0
@@ -1699,7 +1699,7 @@
             },
             "kind": {
               "const": "upstream",
-              "description": "Tag identifying the `upstream` form.",
+              "description": "Selects where the transcript position is measured from. This branch uses `upstream`.",
               "type": "string"
             }
           },
@@ -1714,7 +1714,7 @@
           "properties": {
             "kind": {
               "const": "coding",
-              "description": "Tag identifying the `coding` form.",
+              "description": "Selects where the transcript position is measured from. This branch uses `coding`.",
               "type": "string"
             },
             "position": {
@@ -1737,7 +1737,7 @@
             },
             "kind": {
               "const": "downstream",
-              "description": "Tag identifying the `downstream` form.",
+              "description": "Selects where the transcript position is measured from. This branch uses `downstream`.",
               "type": "string"
             }
           },
@@ -1752,7 +1752,7 @@
           "properties": {
             "kind": {
               "const": "noncoding",
-              "description": "Tag identifying the `noncoding` form.",
+              "description": "Selects where the transcript position is measured from. This branch uses `noncoding`.",
               "type": "string"
             },
             "position": {
@@ -2296,7 +2296,7 @@
       "properties": {
         "bound": {
           "$ref": "#/$defs/ScoreBound",
-          "description": "Its exact bound."
+          "description": "Exact decimal comparison, range or grade used to state the score."
         },
         "percent": {
           "description": "Whether a percent sign was stated.",
@@ -2480,11 +2480,11 @@
         },
         {
           "additionalProperties": false,
-          "description": "Polygenic risk.",
+          "description": "Stated genetic risk based on the combined effects of multiple variants.",
           "properties": {
             "polygenic_risk": {
               "$ref": "#/$defs/Level",
-              "description": "Polygenic risk."
+              "description": "Stated genetic risk based on the combined effects of multiple variants."
             }
           },
           "required": [

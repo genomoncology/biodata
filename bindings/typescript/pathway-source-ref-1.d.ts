@@ -5,10 +5,10 @@
 type Def_IdentifierNamespace = string;
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
-/** An open source namespace paired with its complete native identifier. */
+/** Identifier within a named provider or database, with its original namespace retained. */
 export type PathwaySourceRef = {
-  /** Complete namespace-local identifier, including native isoform suffixes. */
+  /** Identifier in the named database, including any isoform suffix. */
   "id": Def_Text;
-  /** Native namespace; never discarded during a gene join. */
+  /** Name of the database or scheme that owns the reference identifier. */
   "namespace": Def_IdentifierNamespace;
 };

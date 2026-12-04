@@ -6,7 +6,7 @@
       "type": "string"
     },
     "TrialReferenceKind": {
-      "description": "Native ClinicalTrials.gov reference classification.",
+      "description": "ClinicalTrials.gov's classification of a study citation, such as background or results.",
       "enum": [
         "BACKGROUND",
         "RESULT",
@@ -20,7 +20,7 @@
   "description": "An unchanged registry reference in source order.",
   "properties": {
     "citation": {
-      "description": "Original citation text.",
+      "description": "Complete bibliographic citation as supplied by the registry.",
       "type": [
         "string",
         "null"
@@ -35,7 +35,7 @@
           "type": "null"
         }
       ],
-      "description": "Native reference classification, from the registry vocabulary."
+      "description": "Registry category for why the citation is attached to the study."
     },
     "pmid": {
       "anyOf": [

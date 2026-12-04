@@ -16,7 +16,7 @@
         },
         "label": {
           "$ref": "#/$defs/Text",
-          "description": "Original concept label."
+          "description": "Name used for the concept in the source, which can be supplied without an identifier."
         }
       },
       "required": [
@@ -39,7 +39,7 @@
   },
   "$id": "biodata.faers-reaction/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "Native reaction term with separate vocabulary version and outcome.",
+  "description": "Reaction term, MedDRA release and reported outcome for one reaction entry.",
   "properties": {
     "outcome": {
       "description": "Reported reaction outcome code as text from FDA FAERS's `reactionoutcome`.",

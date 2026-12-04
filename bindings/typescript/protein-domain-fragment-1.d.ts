@@ -21,7 +21,7 @@ type Def_UncertainSpan0 = {
   /** Range for the included start boundary in zero-based interbase coordinates. */
   "start": Def_Bound;
 };
-/** One native match fragment after coordinate conversion. */
+/** One matched protein segment expressed in BioData coordinates. */
 export type ProteinDomainFragment = {
   /** Literal discontinuity status supplied by InterPro. */
   "dc_status"?: Def_Text | null;

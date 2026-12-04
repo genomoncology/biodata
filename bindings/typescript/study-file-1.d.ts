@@ -3,21 +3,21 @@
 
 /** GitHub repository blob revision, not a data-content checksum. */
 type Def_StudyBlobSha = string;
-/** Native GitHub contents entry kind. */
+/** GitHub's type of entry in a repository contents response. */
 type Def_StudyFileKind = "file" | "dir";
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
 /** Publisher file reference; repository blob bytes never mean data-content bytes. */
 export type StudyFile = {
-  /** Native download link, absent for directory entries. */
+  /** URL for downloading the file contents, when present. */
   "downloadUrl"?: Def_Text | null;
   /** Publisher browser link. */
   "htmlUrl": Def_Text;
-  /** Native file or directory kind. */
+  /** Whether the GitHub contents entry is a file, directory or other reported kind. */
   "kind": Def_StudyFileKind;
-  /** Native repository entry name. */
+  /** Name of the file or directory in GitHub. */
   "name": Def_Text;
-  /** Exact native repository path. */
+  /** Path of the entry relative to the repository root. */
   "path": Def_Text;
   /** GitHub size in repository blob bytes; LFS content size is unknown. */
   "repositoryBlobSize": number;

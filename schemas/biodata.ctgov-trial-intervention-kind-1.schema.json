@@ -1,7 +1,7 @@
 {
   "$id": "biodata.ctgov-trial-intervention-kind/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "Native registry intervention type from the publisher enum metadata.",
+  "description": "Category assigned to a treatment or procedure by the trial registry.",
   "enum": [
     "BEHAVIORAL",
     "BIOLOGICAL",

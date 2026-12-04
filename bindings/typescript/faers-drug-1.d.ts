@@ -22,17 +22,17 @@ type Def_FaersIdentifiers = {
 type Def_PartialDate = string;
 /** An adverse-event date at its stated precision, or source text that could not be parsed. */
 type Def_ReportDate = {
-  /** Tag identifying the `date` form. */
+  /** Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `date`. */
   "kind": "date";
   /** Checked calendar date. */
   "value": Def_PartialDate;
 } | {
-  /** Tag identifying the `source_text` form. */
+  /** Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `source_text`. */
   "kind": "source_text";
   /** Unchanged text, including a present empty value. */
   "value": string;
 };
-/** One independent native drug row; no join to a reaction row. */
+/** One report entry for a drug, recorded separately from the reaction entries. */
 export type FaersDrug = {
   /** Reported action taken with the drug, as a code string from FDA FAERS's `actiondrug`. */
   "action_taken"?: string | null;
@@ -56,7 +56,7 @@ export type FaersDrug = {
   "dose_interval_definition"?: string | null;
   /** Reported number of units in the dose interval as text from FDA FAERS's `drugintervaldosageunitnumb`. */
   "dose_interval_unit_number"?: string | null;
-  /** Date drug use ended, or the supplied text if the date cannot be parsed from FDA FAERS's `drugenddate`. */
+  /** Date drug use ended from FDA FAERS's `drugenddate`. If parsing fails, this holds the supplied text. */
   "end_date"?: Def_ReportDate | null;
   /** E2B format code for the end date as text from FDA FAERS's `drugenddateformat`. */
   "end_date_format"?: string | null;
@@ -72,7 +72,7 @@ export type FaersDrug = {
   "role"?: string | null;
   /** Reported number of separate doses as text from FDA FAERS's `drugseparatedosagenumb`. */
   "separate_dose_count"?: string | null;
-  /** Date drug use started, or the supplied text if the date cannot be parsed from FDA FAERS's `drugstartdate`. */
+  /** Date drug use started from FDA FAERS's `drugstartdate`. If parsing fails, this holds the supplied text. */
   "start_date"?: Def_ReportDate | null;
   /** E2B format code for the start date as text from FDA FAERS's `drugstartdateformat`. */
   "start_date_format"?: string | null;

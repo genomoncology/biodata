@@ -255,7 +255,7 @@ export type Cytogenetic = {
 } | {
   /** A stated whole-chromosome copy class. */
   "somy": {
-    /** The chromosome. */
+    /** Chromosome affected by the stated copy or arm change. */
     "chromosome": Def_IscnChromosome;
     /** The copy class. */
     "somy": Def_Somy;
@@ -279,19 +279,19 @@ export type Cytogenetic = {
 } | {
   /** An arm short form such as del(5q). */
   "arm_deletion": {
-    /** The arm. */
+    /** Short arm (p) or long arm (q) of the named chromosome. */
     "arm": Def_Arm;
-    /** The chromosome. */
+    /** Chromosome affected by the stated copy or arm change. */
     "chromosome": Def_IscnChromosome;
   };
 } | {
   /** A stated arm gain or loss. */
   "arm_copy": {
-    /** The arm. */
+    /** Short arm (p) or long arm (q) of the named chromosome. */
     "arm": Def_Arm;
     /** The copy change. */
     "change": Def_CopyChange;
-    /** The chromosome. */
+    /** Chromosome affected by the stated copy or arm change. */
     "chromosome": Def_IscnChromosome;
   };
 } | {

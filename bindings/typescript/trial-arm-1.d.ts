@@ -3,15 +3,15 @@
 
 /** Nonempty source Markdown retains LF, CR and tab formatting; unsafe controls use visible escapes. The parser additionally rejects whitespace-only values. */
 type Def_Markdown = string;
-/** Native registry arm group type from the publisher enum metadata. */
+/** Category assigned to a group of participants by the trial registry. */
 type Def_TrialArmKind = "EXPERIMENTAL" | "ACTIVE_COMPARATOR" | "PLACEBO_COMPARATOR" | "SHAM_COMPARATOR" | "NO_INTERVENTION" | "OTHER";
 /** Registry arm with source intervention relationships. */
 export type TrialArm = {
   /** Original arm description. */
   "description"?: Def_Markdown | null;
-  /** Source intervention names, including their native prefixes. */
+  /** Intervention names assigned to this arm, with any published prefixes. */
   "intervention_names"?: Array<string>;
-  /** Native arm type. */
+  /** Registry category of the study arm, such as experimental or active comparator. */
   "kind"?: Def_TrialArmKind | null;
   /** Exact arm label. */
   "label"?: string | null;

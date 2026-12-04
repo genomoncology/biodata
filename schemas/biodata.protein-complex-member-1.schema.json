@@ -20,11 +20,11 @@
   },
   "$id": "biodata.protein-complex-member/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "A native participant; names never establish a protein identity.",
+  "description": "Member listed in the complex, with the identifier and type supplied by Complex Portal.",
   "properties": {
     "id": {
       "$ref": "#/$defs/Text",
-      "description": "Native participant identifier, including non-protein identifiers."
+      "description": "Identifier of the participating entity, which can name a protein or another kind of member."
     },
     "name": {
       "anyOf": [
@@ -35,7 +35,7 @@
           "type": "null"
         }
       ],
-      "description": "Native display name."
+      "description": "Label displayed for the participant in the complex."
     },
     "organism": {
       "anyOf": [
@@ -50,7 +50,7 @@
     },
     "participant_type": {
       "$ref": "#/$defs/Text",
-      "description": "Literal native participant type; non-protein members remain source facts."
+      "description": "Class of participating entity, such as a protein or small molecule."
     },
     "protein": {
       "anyOf": [
@@ -72,10 +72,10 @@
           "type": "null"
         }
       ],
-      "description": "Native stoichiometry text; no numeric imputation."
+      "description": "Stoichiometry as written, such as the number of copies of the member in the complex."
     },
     "taxon": {
-      "description": "Native taxonomy identifier when supplied.",
+      "description": "NCBI taxonomy number reported for the participant.",
       "format": "uint32",
       "minimum": 0,
       "type": [

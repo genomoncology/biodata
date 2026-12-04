@@ -702,7 +702,7 @@
           "properties": {
             "chromosome": {
               "$ref": "#/$defs/IscnChromosome",
-              "description": "The chromosome."
+              "description": "Chromosome affected by the stated copy or arm change."
             },
             "somy": {
               "$ref": "#/$defs/Somy",
@@ -797,11 +797,11 @@
           "properties": {
             "arm": {
               "$ref": "#/$defs/Arm",
-              "description": "The arm."
+              "description": "Short arm (p) or long arm (q) of the named chromosome."
             },
             "chromosome": {
               "$ref": "#/$defs/IscnChromosome",
-              "description": "The chromosome."
+              "description": "Chromosome affected by the stated copy or arm change."
             }
           },
           "required": [
@@ -825,7 +825,7 @@
           "properties": {
             "arm": {
               "$ref": "#/$defs/Arm",
-              "description": "The arm."
+              "description": "Short arm (p) or long arm (q) of the named chromosome."
             },
             "change": {
               "$ref": "#/$defs/CopyChange",
@@ -833,7 +833,7 @@
             },
             "chromosome": {
               "$ref": "#/$defs/IscnChromosome",
-              "description": "The chromosome."
+              "description": "Chromosome affected by the stated copy or arm change."
             }
           },
           "required": [

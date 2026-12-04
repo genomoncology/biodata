@@ -9,7 +9,7 @@
       "type": "string"
     },
     "TrialArmKind": {
-      "description": "Native registry arm group type from the publisher enum metadata.",
+      "description": "Category assigned to a group of participants by the trial registry.",
       "enum": [
         "EXPERIMENTAL",
         "ACTIVE_COMPARATOR",
@@ -38,7 +38,7 @@
       "description": "Original arm description."
     },
     "intervention_names": {
-      "description": "Source intervention names, including their native prefixes.",
+      "description": "Intervention names assigned to this arm, with any published prefixes.",
       "items": {
         "type": "string"
       },
@@ -53,7 +53,7 @@
           "type": "null"
         }
       ],
-      "description": "Native arm type."
+      "description": "Registry category of the study arm, such as experimental or active comparator."
     },
     "label": {
       "description": "Exact arm label.",

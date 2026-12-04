@@ -8,7 +8,7 @@
   },
   "$id": "biodata.pgx-diplotype-result/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "Source-native PgxDiplotypeResult fields; no clinical interpretation.\n```compile_fail\nfn interpret(value: biodata::PgxDiplotypeResult) -> biodata::Statement { value }\n```",
+  "description": "CPIC lookup result describing a diplotype, its allele functions and the resulting gene-level activity or phenotype.\n```compile_fail\nfn interpret(value: biodata::PgxDiplotypeResult) -> biodata::Statement { value }\n```",
   "properties": {
     "activityvalue1": {
       "description": "Activity value for the first allele as text.",
@@ -39,7 +39,7 @@
       ]
     },
     "diplotype": {
-      "description": "Reported diplotype text.",
+      "description": "Pair of alleles used for the CPIC lookup.",
       "type": "string"
     },
     "diplotypekey": {
@@ -82,7 +82,7 @@
       ]
     },
     "generesult": {
-      "description": "Reported gene result text.",
+      "description": "Gene-level result associated with the diplotype, such as a metabolizer phenotype.",
       "type": [
         "string",
         "null"
@@ -106,7 +106,7 @@
       ]
     },
     "totalactivityscore": {
-      "description": "Reported total activity score as text.",
+      "description": "Combined activity score for the two alleles, stored as text.",
       "type": [
         "string",
         "null"

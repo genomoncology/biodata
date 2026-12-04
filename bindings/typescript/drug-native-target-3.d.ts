@@ -3,14 +3,14 @@
 
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
-/** One source-native target identity, without inventing a gene label. */
+/** Target identified by the publisher, with its name and link if supplied. */
 export type DrugNativeTarget = {
   /** Exact published target identifier. */
   "id": Def_Text;
-  /** Native target label, only when supplied. */
+  /** Display label given for the drug target, when supplied. */
   "label"?: Def_Text | null;
-  /** Source responsible for the native identifier. */
+  /** Namespace of the publisher or database that assigned the identifier. */
   "namespace": Def_Text;
-  /** Native target link, only when supplied. */
+  /** Web address for the drug target record, when supplied. */
   "url"?: Def_Text | null;
 };

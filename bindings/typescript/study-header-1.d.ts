@@ -15,13 +15,13 @@ export type StudyHeader = {
   "allSampleCount"?: number | null;
   /** cBioPortal namespace only; no ontology inference. */
   "cancerTypeId"?: Def_CbioportalCancerTypeId | null;
-  /** Native citation, absent for unpublished records. */
+  /** Citation text for a publication associated with the study. */
   "citation"?: string | null;
-  /** Native study name. */
+  /** Title of the study in cBioPortal. */
   "name"?: Def_Text | null;
-  /** Every validated source PMID in native order, including repetitions; absent remains absent. */
+  /** PubMed identifiers in the order supplied by cBioPortal, including any repetitions. */
   "pmids"?: Array<Def_Pmid> | null;
-  /** Native study metadata label, never a coordinate assembly. */
+  /** Reference genome label on the study card, separate from assembly-qualified coordinates. */
   "referenceGenome"?: Def_Text | null;
   /** Exact case-sensitive source identity. */
   "studyId": Def_StudyId;

@@ -5,11 +5,11 @@
 type Def_AuthorCountScope = "provider_record";
 /** Counts describe only this provider record, never a global publication corpus. */
 export type AuthorCounts = {
-  /** Native citations to this record’s indexed papers. */
+  /** Number of citations Semantic Scholar counts for the author's indexed papers. */
   "citation_count"?: number | null;
-  /** Native h-index for this record’s indexed papers. */
+  /** The author's h-index computed by Semantic Scholar over its indexed papers. */
   "h_index"?: number | null;
-  /** Native indexed paper count. */
+  /** Number of papers indexed by Semantic Scholar for this author. */
   "paper_count"?: number | null;
   /** Counts apply only to this provider record. */
   "scope": Def_AuthorCountScope;

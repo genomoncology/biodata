@@ -5,64 +5,64 @@
 type Def_PartialDate = string;
 /** An adverse-event date at its stated precision, or source text that could not be parsed. */
 type Def_ReportDate = {
-  /** Tag identifying the `date` form. */
+  /** Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `date`. */
   "kind": "date";
   /** Checked calendar date. */
   "value": Def_PartialDate;
 } | {
-  /** Tag identifying the `source_text` form. */
+  /** Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `source_text`. */
   "kind": "source_text";
   /** Unchanged text, including a present empty value. */
   "value": string;
 };
-/** Native device facts; administrative addresses are outside the reviewed projection. */
+/** One device entry with its identifiers and details about use, removal and evaluation. */
 export type MaudeDevice = {
   /** Reported device availability as text from FDA MAUDE's `device_availability`. */
   "availability"?: string | null;
-  /** Source brand name, retaining present empty text. */
+  /** Trade or proprietary name of the device. */
   "brand_name"?: string | null;
-  /** Source catalog number, retaining present empty text. */
+  /** Catalog number for ordering or identifying the device. */
   "catalog_number"?: string | null;
-  /** Source combination product flag, retaining present empty text. */
+  /** Indicates whether the reporter identified it as a combination product. */
   "combination_product_flag"?: string | null;
-  /** Source device age text, retaining present empty text. */
+  /** Device age as supplied, including any unit written in the text. */
   "device_age_text"?: string | null;
   /** Opaque identifier for the device event from FDA MAUDE's `device_event_key`. */
   "device_event_id"?: string | null;
-  /** Source device operator, retaining present empty text. */
+  /** Reporter's code for who operated the device. */
   "device_operator"?: string | null;
-  /** Reported device expiration date, or the supplied text if it cannot be parsed from FDA MAUDE's `expiration_date_of_device`. */
+  /** Reported device expiration date from FDA MAUDE's `expiration_date_of_device`. If parsing fails, this holds the supplied text. */
   "expiration_date"?: Def_ReportDate | null;
-  /** Source generic name, retaining present empty text. */
+  /** Common name of the device as recorded by the reporter. */
   "generic_name"?: string | null;
-  /** Source implant flag, retaining present empty text. */
+  /** Reported flag for whether the device was implanted. */
   "implant_flag"?: string | null;
-  /** Reported implant date or year, or the supplied text if it cannot be parsed from FDA MAUDE's `implant_date_year`. */
+  /** Reported implant date or year from FDA MAUDE's `implant_date_year`. If parsing fails, this holds the supplied text. */
   "implanted"?: Def_ReportDate | null;
-  /** Source lot number, retaining present empty text. */
+  /** Lot or batch number of the device. */
   "lot_number"?: string | null;
   /** Reported name of the device manufacturer from FDA MAUDE's `manufacturer_d_name`. */
   "manufacturer"?: string | null;
   /** Reported indication of whether the manufacturer evaluated the device from FDA MAUDE's `device_evaluated_by_manufacturer`. */
   "manufacturer_evaluation"?: string | null;
-  /** Source model number, retaining present empty text. */
+  /** Manufacturer's model designation for the device. */
   "model_number"?: string | null;
   /** Other reported device identifier as text from FDA MAUDE's `other_id_number`. */
   "other_id"?: string | null;
   /** Reported device product code from FDA MAUDE's `device_report_product_code`. */
   "product_code"?: string | null;
-  /** Date the device record was received, or the supplied text if it cannot be parsed from FDA MAUDE's `date_received`. */
+  /** Date the device record was received from FDA MAUDE's `date_received`. If parsing fails, this holds the supplied text. */
   "received"?: Def_ReportDate | null;
   /** Flag associated with the reported removal date from FDA MAUDE's `date_removed_flag`. */
   "removal_flag"?: string | null;
-  /** Reported removal date or year, or the supplied text if it cannot be parsed from FDA MAUDE's `date_removed_year`. */
+  /** Reported removal date or year from FDA MAUDE's `date_removed_year`. If parsing fails, this holds the supplied text. */
   "removed"?: Def_ReportDate | null;
   /** Device row sequence number as text from FDA MAUDE's `device_sequence_number`. */
   "sequence"?: string | null;
   /** Flag indicating reported service by a third party from FDA MAUDE's `serviced_by_3rd_party_flag`. */
   "third_party_service_flag"?: string | null;
-  /** Source udi di, retaining present empty text. */
+  /** Device identifier portion of the Unique Device Identifier, from FDA MAUDE's `udi_di`. */
   "udi_di"?: string | null;
-  /** Source udi public, retaining present empty text. */
+  /** Public Unique Device Identifier text from FDA MAUDE's `udi_public`. */
   "udi_public"?: string | null;
 };

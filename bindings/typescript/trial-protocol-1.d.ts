@@ -3,11 +3,11 @@
 
 /** A source-stated authority or an explicit unknown authority, represented by the string unknown. */
 type Def_IdentifierNamespace = string;
-/** An authority and its unchanged native identifier; unknown means the authority was not stated. */
+/** Identifier paired with its issuing authority. The unknown namespace means no authority was stated. */
 type Def_Identifier_Text = {
-  /** Native identifier value, with its original scalar type and precision. */
+  /** Identifier as supplied, preserving its scalar type and precision. */
   "id": Def_Text;
-  /** Native authority spelling; the literal unknown carries an unstated authority. */
+  /** Issuing authority as written. The literal unknown represents an unstated authority. */
   "namespace": Def_IdentifierNamespace;
 };
 /** Nonempty source Markdown retains LF, CR and tab formatting; unsafe controls use visible escapes. The parser additionally rejects whitespace-only values. */
@@ -25,13 +25,13 @@ type Def_TrialDate = {
 };
 /** Registry date qualifier, without local interpretation. */
 type Def_TrialDateKind = "ACTUAL" | "ESTIMATED";
-/** A publisher-provided trial cross-reference with its native identifier type. */
+/** A trial cross-reference with its publisher-assigned identifier and issuing authority. */
 type Def_TrialIdentifier = {
-  /** Native identifier value, with its original scalar type and precision. */
+  /** Identifier assigned by that authority, with the original scalar type preserved. */
   "id": Def_Text;
   /** Type reported by the publisher, when provided. */
   "id_type"?: Def_Text | null;
-  /** Native authority spelling; the literal unknown carries an unstated authority. */
+  /** Name of the issuing authority as supplied, or unknown if the authority was unstated. */
   "namespace": Def_IdentifierNamespace;
 };
 /** Protocol as reported by one trial registry. */
@@ -67,7 +67,7 @@ export type TrialProtocol = {
   "title"?: string | null;
   /** Last posted registry update, absent when missing or rejected. */
   "updated"?: Def_PartialDate | null;
-  /** Native qualifier for the posted update date, absent when the registry omitted it. */
+  /** Qualifier attached to the posted update date when the registry supplies one. */
   "updated_kind"?: Def_TrialDateKind | null;
   /** Canonical publisher record URL, when available. */
   "url"?: string | null;

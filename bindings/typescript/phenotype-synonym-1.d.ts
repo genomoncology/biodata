@@ -3,45 +3,45 @@
 
 /** Provenance for one source record. */
 type Def_Attribution = {
-  /** Source approval date. */
+  /** Date the publisher approved the record, with its supplied calendar precision. */
   "approved"?: Def_PartialDate | null;
-  /** Source evaluation date. */
+  /** Date the claim was evaluated by the source, with its supplied calendar precision. */
   "evaluated"?: Def_PartialDate | null;
-  /** Source publication date. */
+  /** Date the record was made public, with its supplied calendar precision. */
   "published"?: Def_PartialDate | null;
-  /** Native assertion record. */
+  /** Identifier of the record in which the publisher made the assertion. */
   "record"?: Def_Text | null;
-  /** Dataset release. */
+  /** Release of the publisher's dataset that contained this record. */
   "release"?: Def_Text | null;
   /** Source responsible for the claim. */
   "source": Def_Text;
   /** Source submitter or panel. */
   "submitter"?: Def_Text | null;
-  /** Source record link. */
+  /** URL for the published record that supports this attribution. */
   "url"?: Def_Text | null;
-  /** Record version. */
+  /** Version identifier assigned to the particular source record. */
   "version"?: Def_Text | null;
 };
 /** A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years. */
 type Def_PartialDate = string;
 /** Publisher synonym relationship class. */
 type Def_PhenotypeSynonymClass = (
-  /**  Native exact synonym. */
+  /**  The synonym denotes the same concept as the primary term. */
   | "exact"
-  /**  Native broad synonym. */
+  /**  The synonym describes a broader concept than the primary term. */
   | "broad"
-  /**  Native narrow synonym. */
+  /**  The synonym describes a narrower concept than the primary term. */
   | "narrow"
-  /**  Native related synonym. */
+  /**  The synonym describes a related concept without an exact, broader or narrower classification. */
   | "related"
 );
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
-/** One native synonym; HPO values remain unclassified. */
+/** One alternative label for a phenotype term. HPO labels need not have a relationship class. */
 export type PhenotypeSynonym = {
   /** Publisher provenance. */
   "attribution": Def_Attribution;
-  /** Native Monarch relationship class; absent for HPO. */
+  /** Relationship of the synonym to the primary term as assigned by Monarch. */
   "relationship"?: Def_PhenotypeSynonymClass | null;
   /** Whole source text. */
   "value": string;

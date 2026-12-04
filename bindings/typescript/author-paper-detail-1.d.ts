@@ -5,38 +5,38 @@
 type Def_AuthorByline = {
   /** Source author ID when supplied. */
   "id"?: Def_SemanticScholarAuthorId | null;
-  /** Native display name. */
+  /** Name shown for this author on the byline. */
   "name"?: Def_Text | null;
 };
-/** Native access metadata; access does not establish reuse rights. */
+/** Access status and links for the paper as recorded by Semantic Scholar. Reuse rights depend on the license. */
 type Def_AuthorPaperAccess = {
-  /** Native source disclaimer. */
+  /** Text describing caveats on the PDF or its availability. */
   "disclaimer"?: Def_Text | null;
-  /** Native license label. */
+  /** License label supplied for the PDF. */
   "license"?: Def_Text | null;
-  /** Open native access status. */
+  /** Access category for the PDF as recorded by Semantic Scholar. */
   "status"?: Def_Text | null;
-  /** Native PDF URL. */
+  /** Web address for the paper's PDF. */
   "url"?: Def_Text | null;
 };
-/** An open native identifier namespace and value; no identity inference. */
+/** Identifier for a paper in a named external service or database. */
 type Def_AuthorPaperExternalId = {
-  /** Native namespace and identifier. */
+  /** External identifier in namespace:local form. */
   "id": Def_Curie;
-  /** Explicit native namespace supplied with the external identifier. */
+  /** Name of the identifier scheme used by the external service. */
   "namespace": Def_Text;
 };
 /** One indexed paper in source order; identifiers come only from that source. */
 type Def_AuthorPaperHeader = {
-  /** Exact native DOI. */
+  /** Digital Object Identifier assigned to the publication. */
   "doi"?: Def_Doi | null;
-  /** Every other native paper identifier. */
+  /** Other external identifiers supplied for the paper. */
   "external_ids"?: Array<Def_AuthorPaperExternalId>;
-  /** Native source paper ID. */
+  /** Semantic Scholar's identifier for the paper in its index. */
   "paper_id": Def_SemanticScholarId;
-  /** Exact native PMCID. */
+  /** PubMed Central accession for the paper, beginning with PMC. */
   "pmcid"?: Def_Pmcid | null;
-  /** Exact native PMID. */
+  /** PubMed identifier for the paper, written as decimal digits. */
   "pmid"?: Def_Pmid | null;
   /** Whole source title. */
   "title"?: Def_Text | null;
@@ -61,28 +61,28 @@ type Def_SemanticScholarAuthorId = string;
 type Def_SemanticScholarId = string;
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
-/** Detailed indexed paper metadata for the same native paper page. */
+/** Detailed metadata for an indexed paper, including publication and citation information. */
 export type AuthorPaperDetail = {
   /** Source abstract when available. */
   "abstract_text"?: Def_Text | null;
-  /** Native ordered byline; completeness is unknown. */
+  /** Authors in byline order as indexed. The list may be incomplete. */
   "authors"?: Array<Def_AuthorByline> | null;
-  /** Native citations to this paper. */
+  /** Number of citations to this paper counted by Semantic Scholar. */
   "citation_count"?: number | null;
-  /** Native study labels. */
+  /** Subject areas assigned to the paper by Semantic Scholar. */
   "fields_of_study"?: Array<Def_Text> | null;
   /** Same compact paper identity. */
   "header": Def_AuthorPaperHeader;
-  /** Native influential citations to this paper. */
+  /** Number of citations to this paper classified as influential by Semantic Scholar. */
   "influential_citation_count"?: number | null;
-  /** Native open-access flag. */
+  /** Whether Semantic Scholar marks the paper as open access. */
   "is_open_access"?: boolean | null;
-  /** Native access metadata. */
+  /** Access status, license and URL for the PDF when supplied. */
   "open_access_pdf"?: Def_AuthorPaperAccess | null;
-  /** Native publication date. */
+  /** Publication date with the precision supplied by Semantic Scholar. */
   "publication_date"?: Def_PartialDate | null;
-  /** Native publication type labels. */
+  /** Publication categories for the paper, such as journal article or review. */
   "publication_types"?: Array<Def_Text> | null;
-  /** Native references on this paper. */
+  /** Number of references cited by this paper that Semantic Scholar counts. */
   "reference_count"?: number | null;
 };

@@ -3,40 +3,40 @@
 
 /** Provenance for one source record. */
 type Def_Attribution = {
-  /** Source approval date. */
+  /** Date the publisher approved the record, with its supplied calendar precision. */
   "approved"?: Def_PartialDate | null;
-  /** Source evaluation date. */
+  /** Date the claim was evaluated by the source, with its supplied calendar precision. */
   "evaluated"?: Def_PartialDate | null;
-  /** Source publication date. */
+  /** Date the record was made public, with its supplied calendar precision. */
   "published"?: Def_PartialDate | null;
-  /** Native assertion record. */
+  /** Identifier of the record in which the publisher made the assertion. */
   "record"?: Def_Text | null;
-  /** Dataset release. */
+  /** Release of the publisher's dataset that contained this record. */
   "release"?: Def_Text | null;
   /** Source responsible for the claim. */
   "source": Def_Text;
   /** Source submitter or panel. */
   "submitter"?: Def_Text | null;
-  /** Source record link. */
+  /** URL for the published record that supports this attribution. */
   "url"?: Def_Text | null;
-  /** Record version. */
+  /** Version identifier assigned to the particular source record. */
   "version"?: Def_Text | null;
 };
 /** A published native drug record identifier, without a consumer source prefix. */
 type Def_DrugId = string;
 /** One source record identity, without any equivalence or authorization claim. */
 type Def_DrugIdentity = {
-  /** Published native record identifier. */
+  /** Identifier of the published drug record. */
   "id": Def_DrugId;
   /** Level established by the endpoint or record type; unknown stays unknown. */
   "identity_level": Def_DrugIdentityLevel;
-  /** Original source name. */
+  /** Drug or product name as displayed by the publisher. */
   "name"?: Def_Text;
   /** Source responsible for this identity. */
   "namespace": Def_Text;
-  /** Native record type, without local classification. */
+  /** Publisher's category for this kind of drug record. */
   "type"?: Def_Text | null;
-  /** Native record URL. */
+  /** Web address of the original drug record. */
   "url"?: Def_Text | null;
 };
 /** Identity level established by the source endpoint or record type, never inferred from ID shape. */
@@ -72,16 +72,16 @@ type Def_DrugIdentityLevel = (
 type Def_PartialDate = string;
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
-/** One native interaction pair and level, without invented management advice. */
+/** A published drug interaction pair with the source's description of its level. */
 export type DrugInteractionClaim = {
   /** Further distinct provenance, excluding the primary attribution. */
   "additional_attributions"?: Array<Def_Attribution>;
-  /** Selected native anchor ID and name. */
+  /** Drug selected as the starting point for the interaction record. */
   "anchor": Def_DrugIdentity;
   /** Primary pair record and bundle provenance. */
   "attribution": Def_Attribution;
-  /** Original native level, without a computed severity. */
+  /** Source label for the interaction level, without a calculated severity. */
   "level"?: Def_Text | null;
-  /** Native partner ID and name. */
+  /** Other drug named in the interaction pair. */
   "partner": Def_DrugIdentity;
 };

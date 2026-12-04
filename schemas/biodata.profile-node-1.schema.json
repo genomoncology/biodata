@@ -11,16 +11,16 @@
   "description": "Source-stated Boolean relations. No node implies same-allele phase.",
   "oneOf": [
     {
-      "description": "One source-native variant reference.",
+      "description": "One variant referenced by the Boolean expression.",
       "properties": {
         "operator": {
           "const": "member",
-          "description": "Tag identifying the `member` form.",
+          "description": "Selects how the variant references in this expression are combined. This branch uses `member`.",
           "type": "string"
         },
         "record": {
           "$ref": "#/$defs/Curie",
-          "description": "Source-native variant identifier."
+          "description": "Variant identifier used in the expression, in prefix:local form."
         }
       },
       "required": [
@@ -41,7 +41,7 @@
         },
         "operator": {
           "const": "and",
-          "description": "Tag identifying the `and` form.",
+          "description": "Selects how the variant references in this expression are combined. This branch uses `and`.",
           "type": "string"
         }
       },
@@ -63,7 +63,7 @@
         },
         "operator": {
           "const": "or",
-          "description": "Tag identifying the `or` form.",
+          "description": "Selects how the variant references in this expression are combined. This branch uses `or`.",
           "type": "string"
         }
       },
@@ -82,7 +82,7 @@
         },
         "operator": {
           "const": "not",
-          "description": "Tag identifying the `not` form.",
+          "description": "Selects how the variant references in this expression are combined. This branch uses `not`.",
           "type": "string"
         }
       },

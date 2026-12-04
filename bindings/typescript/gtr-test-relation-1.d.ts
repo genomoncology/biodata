@@ -3,38 +3,38 @@
 
 /** Checked prefix:local ontology identifier. */
 type Def_Curie = string;
-/** A checked native MedGen target with independently optional source label. */
+/** MedGen identifier and optional display label for a condition named in a test row. */
 type Def_GtrConditionReference = {
-  /** Native MedGen identity from the condition relation. */
+  /** Checked MedGen identifier from the condition row. */
   "id": Def_Curie;
-  /** Native source label. */
+  /** Display label for the condition when the row supplies one. */
   "label"?: Def_Text | null;
 };
-/** Native condition membership; SNOMED cells never become GeneID. */
+/** One GTR condition row for a test version, with the condition's identifier and label. */
 type Def_GtrConditionRelation = {
   /** Shared MedGen concept with source label. */
   "condition": Def_GtrConditionReference;
-  /** Native MIM cell, including empty. */
+  /** Mendelian Inheritance in Man identifier cell, which can be blank. */
   "mim_number": string;
-  /** Native SNOMED CT cell, including empty; never a gene ID. */
+  /** SNOMED CT identifier for the condition, including a blank cell. */
   "snomed_ct_id": string;
   /** Complete owning test accession/version. */
   "test_id": Def_GtrTestId;
-  /** Native source test type. */
+  /** Test category reported on the condition relation row. */
   "test_type"?: Def_GtrTestType | null;
 };
-/** Independently retained native gene target fields; mapping requires at least one usable key. */
+/** Gene identifier and symbol from a GTR test row. At least one usable value is required. */
 type Def_GtrGeneReference = {
   /** Source gene symbol, absent when only the source GeneID survives. */
   "label"?: Def_Text | null;
   /** Gene identifier from NCBI GTR's `GeneID` in a gene relation. */
   "ncbi_gene_id"?: Def_NcbiGeneId | null;
 };
-/** Native gene relation; its numeric ID comes only from the gene row. */
+/** One GTR gene row for a test version. Its numeric gene identifier comes from that row. */
 type Def_GtrGeneRelation = {
   /** Gene identifier and symbol from NCBI GTR's `GeneID` and `gene_symbol`, when supplied. */
   "gene": Def_GtrGeneReference;
-  /** Native MIM cell, including empty. */
+  /** Mendelian Inheritance in Man identifier cell, which can be blank. */
   "mim_number": string;
   /** Unchanged nonempty text from NCBI GTR's `gene_or_SNOMED_CT_ID` when it does not parse as an NCBI Gene identifier. */
   "native_gene_or_snomed_ct_id"?: string | null;
@@ -44,12 +44,12 @@ type Def_GtrGeneRelation = {
   "object_name": string;
   /** Complete owning test accession/version. */
   "test_id": Def_GtrTestId;
-  /** Native source test type. */
+  /** Test category reported on the gene relation row. */
   "test_type"?: Def_GtrTestType | null;
 };
-/** One entry from one independent native method list. */
+/** An entry in a test's method category, method or platform list. */
 type Def_GtrMethod = {
-  /** Zero-based native list position. */
+  /** Zero-based position of the entry within its list. */
   "index": number;
   /** Independent source list; lists are never positionally paired. */
   "list": Def_GtrMethodList;
@@ -58,29 +58,29 @@ type Def_GtrMethod = {
   /** Complete unmodified source entry. */
   "value": string;
 };
-/** Independent native GTR method lists. */
+/** The three separately supplied lists of test method categories, methods and platforms. */
 type Def_GtrMethodList = "method_categories" | "methods" | "platforms";
 /** Complete native GTR accession and positive version. */
 type Def_GtrTestId = string;
-/** Native GTR relation test category, not an offering or authorization judgment. */
+/** GTR's category for the test named in a relation row, such as clinical or research. */
 type Def_GtrTestType = "Clinical" | "Research" | "Clinical microbial";
 /** A positive NCBI Gene identifier in canonical decimal text. */
 type Def_NcbiGeneId = string;
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
-/** Source-owned native membership or one independent method-list entry. */
+/** Test membership for a gene or condition, or an entry from one of the test's method lists. */
 export type GtrTestRelation = {
-  /** Tag identifying the `gene` form. */
+  /** Selects whether the test row links a gene, condition or method. This branch uses `gene`. */
   "kind": "gene";
-  /** Native gene relation row. */
+  /** Links one test version to a gene listed for it. */
   "relation": Def_GtrGeneRelation;
 } | {
-  /** Tag identifying the `condition` form. */
+  /** Selects whether the test row links a gene, condition or method. This branch uses `condition`. */
   "kind": "condition";
-  /** Native condition relation row. */
+  /** Links one test version to a condition listed for it. */
   "relation": Def_GtrConditionRelation;
 } | {
-  /** Tag identifying the `method` form. */
+  /** Selects whether the test row links a gene, condition or method. This branch uses `method`. */
   "kind": "method";
   /** One independent method-list entry. */
   "relation": Def_GtrMethod;

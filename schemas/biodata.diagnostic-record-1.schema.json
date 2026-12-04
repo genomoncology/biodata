@@ -4,7 +4,7 @@
       "description": "A physical companion-table row; the two table layouts cannot acquire each other’s cells.",
       "oneOf": [
         {
-          "description": "One complete native individual table row.",
+          "description": "One row of the FDA table of individual companion diagnostics.",
           "properties": {
             "cells": {
               "$ref": "#/$defs/CompanionIndividualCells",
@@ -32,7 +32,7 @@
             },
             "kind": {
               "const": "individual",
-              "description": "Tag identifying the `individual` form.",
+              "description": "Selects whether the FDA table row covers an individual or a group. This branch uses `individual`.",
               "type": "string"
             },
             "snapshot": {
@@ -49,7 +49,7 @@
           "type": "object"
         },
         {
-          "description": "One complete native group table row.",
+          "description": "One row of the FDA table of companion diagnostic groups.",
           "properties": {
             "cells": {
               "$ref": "#/$defs/CompanionGroupCells",
@@ -77,7 +77,7 @@
             },
             "kind": {
               "const": "group",
-              "description": "Tag identifying the `group` form.",
+              "description": "Selects whether the FDA table row covers an individual or a group. This branch uses `group`.",
               "type": "string"
             },
             "snapshot": {
@@ -96,7 +96,7 @@
       ]
     },
     "CompanionGroupCells": {
-      "description": "Known native group-table cells keyed by their exact source headers.",
+      "description": "Captured cells in a row from the FDA companion diagnostic group table, keyed by column heading.",
       "properties": {
         "Device Indication for a Specific Group of Oncology Therapeutic Products and Trade Name (Generic) – NDA/BLA": {
           "$ref": "#/$defs/DiagnosticCell",
@@ -124,7 +124,7 @@
       "type": "object"
     },
     "CompanionIndividualCells": {
-      "description": "Known native individual-table cells keyed by their exact source headers.",
+      "description": "Captured cells in a row from the FDA individual companion diagnostic table, keyed by column heading.",
       "properties": {
         "Biomarker(s)": {
           "$ref": "#/$defs/DiagnosticCell",
@@ -167,24 +167,24 @@
       "type": "string"
     },
     "DeviceSubmission": {
-      "description": "One FDA PMA record; an absent supplement differs from a native empty base cell.",
+      "description": "An FDA premarket approval submission. A blank supplement cell identifies the base application, while an absent cell leaves the supplement unknown.",
       "properties": {
         "advisory_committee": {
-          "description": "Advisory committee as text. An empty string differs from an absent value.",
+          "description": "Code for the FDA review panel for the device category. An empty string differs from an absent value.",
           "type": [
             "string",
             "null"
           ]
         },
         "advisory_committee_description": {
-          "description": "Advisory committee description as text. An empty string differs from an absent value.",
+          "description": "Full name of the FDA review panel for the device category. An empty string differs from an absent value.",
           "type": [
             "string",
             "null"
           ]
         },
         "ao_statement": {
-          "description": "Ao statement as text. An empty string differs from an absent value.",
+          "description": "Approval order statement explaining the reason for FDA approval. An empty string differs from an absent value.",
           "type": [
             "string",
             "null"
@@ -198,21 +198,21 @@
           ]
         },
         "date_received": {
-          "description": "Date received as text. An empty string differs from an absent value.",
+          "description": "Date the FDA received the submission, in YYYY-MM-DD in openFDA. An empty string differs from an absent value.",
           "type": [
             "string",
             "null"
           ]
         },
         "decision_code": {
-          "description": "Decision code as text. An empty string differs from an absent value.",
+          "description": "FDA code for the outcome of the submission, such as approval or withdrawal. An empty string differs from an absent value.",
           "type": [
             "string",
             "null"
           ]
         },
         "decision_date": {
-          "description": "Decision date as text. An empty string differs from an absent value.",
+          "description": "Date of the FDA's decision, in YYYY-MM-DD in openFDA. An empty string differs from an absent value.",
           "type": [
             "string",
             "null"
@@ -233,7 +233,7 @@
           ]
         },
         "fed_reg_notice_date": {
-          "description": "Fed reg notice date as text. An empty string differs from an absent value.",
+          "description": "Date of the Federal Register notice, in YYYY-MM-DD in openFDA. An empty string differs from an absent value.",
           "type": [
             "string",
             "null"
@@ -248,10 +248,10 @@
         },
         "pma_number": {
           "$ref": "#/$defs/PmaNumber",
-          "description": "Native base application."
+          "description": "FDA identifier for the premarket approval application."
         },
         "product_code": {
-          "description": "Product code as text. An empty string differs from an absent value.",
+          "description": "FDA's three-letter code for the device category. An empty string differs from an absent value.",
           "type": [
             "string",
             "null"
@@ -266,17 +266,17 @@
               "type": "null"
             }
           ],
-          "description": "Native supplement cell; Some(\"\") denotes the captured base, None denotes absent."
+          "description": "Supplement number reported by FDA. A blank value identifies the base application and an absent value means the field was omitted."
         },
         "supplement_reason": {
-          "description": "Supplement reason as text. An empty string differs from an absent value.",
+          "description": "Reason for the supplement, such as a change in labeling. An empty string differs from an absent value.",
           "type": [
             "string",
             "null"
           ]
         },
         "supplement_type": {
-          "description": "Supplement type as text. An empty string differs from an absent value.",
+          "description": "Review track or category for the supplement. An empty string differs from an absent value.",
           "type": [
             "string",
             "null"
@@ -299,7 +299,7 @@
       "description": "Whole physical source-table cell and its own links.",
       "properties": {
         "links": {
-          "description": "Only links physically owned by this cell, in native order.",
+          "description": "Links present in this cell, in their published order.",
           "items": {
             "$ref": "#/$defs/DiagnosticCellLink"
           },
@@ -324,7 +324,7 @@
           "type": "string"
         },
         "label": {
-          "description": "Native label when the capture supplies one.",
+          "description": "Text displayed for the link in the table cell, when supplied.",
           "type": [
             "string",
             "null"
@@ -366,11 +366,11 @@
       "type": "string"
     },
     "GtrConditionReference": {
-      "description": "A checked native MedGen target with independently optional source label.",
+      "description": "MedGen identifier and optional display label for a condition named in a test row.",
       "properties": {
         "id": {
           "$ref": "#/$defs/Curie",
-          "description": "Native MedGen identity from the condition relation."
+          "description": "Checked MedGen identifier from the condition row."
         },
         "label": {
           "anyOf": [
@@ -381,7 +381,7 @@
               "type": "null"
             }
           ],
-          "description": "Native source label."
+          "description": "Display label for the condition when the row supplies one."
         }
       },
       "required": [
@@ -390,18 +390,18 @@
       "type": "object"
     },
     "GtrConditionRelation": {
-      "description": "Native condition membership; SNOMED cells never become GeneID.",
+      "description": "One GTR condition row for a test version, with the condition's identifier and label.",
       "properties": {
         "condition": {
           "$ref": "#/$defs/GtrConditionReference",
           "description": "Shared MedGen concept with source label."
         },
         "mim_number": {
-          "description": "Native MIM cell, including empty.",
+          "description": "Mendelian Inheritance in Man identifier cell, which can be blank.",
           "type": "string"
         },
         "snomed_ct_id": {
-          "description": "Native SNOMED CT cell, including empty; never a gene ID.",
+          "description": "SNOMED CT identifier for the condition, including a blank cell.",
           "type": "string"
         },
         "test_id": {
@@ -417,7 +417,7 @@
               "type": "null"
             }
           ],
-          "description": "Native source test type."
+          "description": "Test category reported on the condition relation row."
         }
       },
       "required": [
@@ -429,7 +429,7 @@
       "type": "object"
     },
     "GtrGeneReference": {
-      "description": "Independently retained native gene target fields; mapping requires at least one usable key.",
+      "description": "Gene identifier and symbol from a GTR test row. At least one usable value is required.",
       "properties": {
         "label": {
           "anyOf": [
@@ -457,14 +457,14 @@
       "type": "object"
     },
     "GtrGeneRelation": {
-      "description": "Native gene relation; its numeric ID comes only from the gene row.",
+      "description": "One GTR gene row for a test version. Its numeric gene identifier comes from that row.",
       "properties": {
         "gene": {
           "$ref": "#/$defs/GtrGeneReference",
           "description": "Gene identifier and symbol from NCBI GTR's `GeneID` and `gene_symbol`, when supplied."
         },
         "mim_number": {
-          "description": "Native MIM cell, including empty.",
+          "description": "Mendelian Inheritance in Man identifier cell, which can be blank.",
           "type": "string"
         },
         "native_gene_or_snomed_ct_id": {
@@ -502,7 +502,7 @@
               "type": "null"
             }
           ],
-          "description": "Native source test type."
+          "description": "Test category reported on the gene relation row."
         }
       },
       "required": [
@@ -514,10 +514,10 @@
       "type": "object"
     },
     "GtrMethod": {
-      "description": "One entry from one independent native method list.",
+      "description": "An entry in a test's method category, method or platform list.",
       "properties": {
         "index": {
-          "description": "Zero-based native list position.",
+          "description": "Zero-based position of the entry within its list.",
           "format": "uint32",
           "minimum": 0,
           "type": "integer"
@@ -544,7 +544,7 @@
       "type": "object"
     },
     "GtrMethodList": {
-      "description": "Independent native GTR method lists.",
+      "description": "The three separately supplied lists of test method categories, methods and platforms.",
       "enum": [
         "method_categories",
         "methods",
@@ -558,19 +558,19 @@
       "type": "string"
     },
     "GtrTestRelation": {
-      "description": "Source-owned native membership or one independent method-list entry.",
+      "description": "Test membership for a gene or condition, or an entry from one of the test's method lists.",
       "oneOf": [
         {
-          "description": "Native gene relation row.",
+          "description": "Links one test version to a gene listed for it.",
           "properties": {
             "kind": {
               "const": "gene",
-              "description": "Tag identifying the `gene` form.",
+              "description": "Selects whether the test row links a gene, condition or method. This branch uses `gene`.",
               "type": "string"
             },
             "relation": {
               "$ref": "#/$defs/GtrGeneRelation",
-              "description": "Native gene relation row."
+              "description": "Links one test version to a gene listed for it."
             }
           },
           "required": [
@@ -580,16 +580,16 @@
           "type": "object"
         },
         {
-          "description": "Native condition relation row.",
+          "description": "Links one test version to a condition listed for it.",
           "properties": {
             "kind": {
               "const": "condition",
-              "description": "Tag identifying the `condition` form.",
+              "description": "Selects whether the test row links a gene, condition or method. This branch uses `condition`.",
               "type": "string"
             },
             "relation": {
               "$ref": "#/$defs/GtrConditionRelation",
-              "description": "Native condition relation row."
+              "description": "Links one test version to a condition listed for it."
             }
           },
           "required": [
@@ -603,7 +603,7 @@
           "properties": {
             "kind": {
               "const": "method",
-              "description": "Tag identifying the `method` form.",
+              "description": "Selects whether the test row links a gene, condition or method. This branch uses `method`.",
               "type": "string"
             },
             "relation": {
@@ -620,7 +620,7 @@
       ]
     },
     "GtrTestType": {
-      "description": "Native GTR relation test category, not an offering or authorization judgment.",
+      "description": "GTR's category for the test named in a relation row, such as clinical or research.",
       "enum": [
         "Clinical",
         "Research",
@@ -636,7 +636,7 @@
           "type": "string"
         },
         "condition_identifiers": {
-          "description": "Condition identifiers as reported.",
+          "description": "Identifying codes for conditions associated with the test, retained as one cell.",
           "type": "string"
         },
         "drug_responses": {
@@ -644,7 +644,7 @@
           "type": "string"
         },
         "facility_country": {
-          "description": "Country of the facility as text.",
+          "description": "Country in which the laboratory facility operates.",
           "type": "string"
         },
         "facility_postcode": {
@@ -652,7 +652,7 @@
           "type": "string"
         },
         "facility_state": {
-          "description": "State of the facility as text.",
+          "description": "State or province of the laboratory's facility.",
           "type": "string"
         },
         "genes": {
@@ -660,7 +660,7 @@
           "type": "string"
         },
         "indication_types": {
-          "description": "Indication types as reported.",
+          "description": "Categories of clinical indications attached to the test.",
           "type": "string"
         },
         "inheritances": {
@@ -688,7 +688,7 @@
           "type": "string"
         },
         "last_touch_date": {
-          "description": "Reported last update date as text.",
+          "description": "Date the test record was last updated, in YYYY-MM-DD when supplied.",
           "type": "string"
         },
         "manufacturer_test_name": {
@@ -704,15 +704,15 @@
           "type": "string"
         },
         "name_of_institution": {
-          "description": "Name of the institution as reported.",
+          "description": "Institution associated with the laboratory offering this test.",
           "type": "string"
         },
         "name_of_laboratory": {
-          "description": "Laboratory name as reported.",
+          "description": "Name of the laboratory that offers this test.",
           "type": "string"
         },
         "now_current": {
-          "description": "Current status as text.",
+          "description": "GTR flag for whether this row is the current version of the test. A value of 1 marks the current version.",
           "type": "string"
         },
         "platforms": {
@@ -720,11 +720,11 @@
           "type": "string"
         },
         "state_license_numbers": {
-          "description": "State license numbers as text.",
+          "description": "Identifiers assigned to the laboratory's state licenses, retained as one cell.",
           "type": "string"
         },
         "state_licenses": {
-          "description": "State licenses as reported.",
+          "description": "State licensing information reported for the laboratory, as a single cell.",
           "type": "string"
         },
         "test_accession_ver": {
@@ -732,7 +732,7 @@
           "description": "Complete accession and version."
         },
         "test_create_date": {
-          "description": "Test creation date as text.",
+          "description": "Date this test record was created, in YYYY-MM-DD when supplied.",
           "type": "string"
         },
         "test_currStat": {
@@ -740,7 +740,7 @@
           "type": "string"
         },
         "test_deletion_date": {
-          "description": "Test deletion date as text.",
+          "description": "Date this test record was deleted, in YYYY-MM-DD when supplied.",
           "type": "string"
         },
         "test_development": {
@@ -817,31 +817,31 @@
       "description": "One original WHO CSV row; each repeated field retains its own row scope.",
       "properties": {
         "assay_format": {
-          "description": "Complete native assay format cell; no interpretation or inferred date.",
+          "description": "Assay format text from the product listing.",
           "type": "string"
         },
         "manufacturer": {
-          "description": "Complete native manufacturer cell; no interpretation or inferred date.",
+          "description": "Manufacturer named in this product listing row.",
           "type": "string"
         },
         "marker": {
-          "description": "Complete native marker cell; no interpretation or inferred date.",
+          "description": "Marker text as recorded on the WHO listing row.",
           "type": "string"
         },
         "prequalification_year": {
-          "description": "Complete native prequalification year cell; no interpretation or inferred date.",
+          "description": "Year of prequalification written in the WHO listing cell.",
           "type": "string"
         },
         "product_code": {
-          "description": "Complete native product code cell; no interpretation or inferred date.",
+          "description": "Product code on this WHO listing row.",
           "type": "string"
         },
         "product_name": {
-          "description": "Complete native product name cell; no interpretation or inferred date.",
+          "description": "Full name under which the product is listed by WHO.",
           "type": "string"
         },
         "regulatory_version": {
-          "description": "Complete native regulatory version cell; no interpretation or inferred date.",
+          "description": "Regulatory version label on the WHO listing row.",
           "type": "string"
         }
       },
@@ -871,7 +871,7 @@
       "properties": {
         "kind": {
           "const": "gtr_test_version",
-          "description": "Tag identifying the `gtr_test_version` form.",
+          "description": "Selects which kind of diagnostic record this object holds. This branch uses `gtr_test_version`.",
           "type": "string"
         },
         "record": {
@@ -886,16 +886,16 @@
       "type": "object"
     },
     {
-      "description": "One native GTR membership or method row.",
+      "description": "One GTR gene, condition or test method relation.",
       "properties": {
         "kind": {
           "const": "gtr_test_relation",
-          "description": "Tag identifying the `gtr_test_relation` form.",
+          "description": "Selects which kind of diagnostic record this object holds. This branch uses `gtr_test_relation`.",
           "type": "string"
         },
         "record": {
           "$ref": "#/$defs/GtrTestRelation",
-          "description": "One native GTR membership or method row."
+          "description": "One GTR gene, condition or test method relation."
         }
       },
       "required": [
@@ -909,7 +909,7 @@
       "properties": {
         "kind": {
           "const": "who_ivd_product",
-          "description": "Tag identifying the `who_ivd_product` form.",
+          "description": "Selects which kind of diagnostic record this object holds. This branch uses `who_ivd_product`.",
           "type": "string"
         },
         "record": {
@@ -917,7 +917,7 @@
           "properties": {
             "id": {
               "$ref": "#/$defs/WhoProductId",
-              "description": "Native product listing identity."
+              "description": "Identifier for the WHO product listing."
             },
             "native_rows": {
               "description": "All original rows belonging to this exact product, without clipping.",
@@ -944,7 +944,7 @@
       "properties": {
         "kind": {
           "const": "device_submission",
-          "description": "Tag identifying the `device_submission` form.",
+          "description": "Selects which kind of diagnostic record this object holds. This branch uses `device_submission`.",
           "type": "string"
         },
         "record": {
@@ -963,7 +963,7 @@
       "properties": {
         "kind": {
           "const": "companion_diagnostic_relation",
-          "description": "Tag identifying the `companion_diagnostic_relation` form.",
+          "description": "Selects which kind of diagnostic record this object holds. This branch uses `companion_diagnostic_relation`.",
           "type": "string"
         },
         "record": {

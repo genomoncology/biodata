@@ -8,14 +8,14 @@
   },
   "$id": "biodata.phenotype-association-count/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "Native collection counts, without summing scopes or counting patients.",
+  "description": "Counts for one association collection and category. The counts describe associations, not patients.",
   "properties": {
     "category": {
       "$ref": "#/$defs/Curie",
-      "description": "Native category."
+      "description": "Ontology identifier naming the category of associations counted."
     },
     "count": {
-      "description": "Native closure-expanded count.",
+      "description": "Number of associations after applying the source's ontology closure.",
       "format": "uint64",
       "minimum": 0,
       "type": [
@@ -24,7 +24,7 @@
       ]
     },
     "count_direct": {
-      "description": "Native direct count.",
+      "description": "Number of directly linked associations in the collection.",
       "format": "uint64",
       "minimum": 0,
       "type": [
@@ -33,7 +33,7 @@
       ]
     },
     "count_with_orthologs": {
-      "description": "Native count including orthologs, only when supplied.",
+      "description": "Number of associations after the source includes orthologs.",
       "format": "uint64",
       "minimum": 0,
       "type": [
@@ -43,10 +43,10 @@
     },
     "key": {
       "$ref": "#/$defs/Curie",
-      "description": "Native category key."
+      "description": "Identifier of the counted category in the source result."
     },
     "label": {
-      "description": "Native scope label.",
+      "description": "Display label of the collection or scope counted.",
       "type": [
         "string",
         "null"

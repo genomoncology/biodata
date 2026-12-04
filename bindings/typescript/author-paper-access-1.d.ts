@@ -3,14 +3,14 @@
 
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
-/** Native access metadata; access does not establish reuse rights. */
+/** Access status and links for the paper as recorded by Semantic Scholar. Reuse rights depend on the license. */
 export type AuthorPaperAccess = {
-  /** Native source disclaimer. */
+  /** Text describing caveats on the PDF or its availability. */
   "disclaimer"?: Def_Text | null;
-  /** Native license label. */
+  /** License label supplied for the PDF. */
   "license"?: Def_Text | null;
-  /** Open native access status. */
+  /** Access category for the PDF as recorded by Semantic Scholar. */
   "status"?: Def_Text | null;
-  /** Native PDF URL. */
+  /** Web address for the paper's PDF. */
   "url"?: Def_Text | null;
 };

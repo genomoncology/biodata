@@ -3,29 +3,29 @@
 
 /** Checked prefix:local ontology identifier. */
 type Def_Curie = string;
-/** A checked native MedGen target with independently optional source label. */
+/** MedGen identifier and optional display label for a condition named in a test row. */
 type Def_GtrConditionReference = {
-  /** Native MedGen identity from the condition relation. */
+  /** Checked MedGen identifier from the condition row. */
   "id": Def_Curie;
-  /** Native source label. */
+  /** Display label for the condition when the row supplies one. */
   "label"?: Def_Text | null;
 };
 /** Complete native GTR accession and positive version. */
 type Def_GtrTestId = string;
-/** Native GTR relation test category, not an offering or authorization judgment. */
+/** GTR's category for the test named in a relation row, such as clinical or research. */
 type Def_GtrTestType = "Clinical" | "Research" | "Clinical microbial";
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
-/** Native condition membership; SNOMED cells never become GeneID. */
+/** One GTR condition row for a test version, with the condition's identifier and label. */
 export type GtrConditionRelation = {
   /** Shared MedGen concept with source label. */
   "condition": Def_GtrConditionReference;
-  /** Native MIM cell, including empty. */
+  /** Mendelian Inheritance in Man identifier cell, which can be blank. */
   "mim_number": string;
-  /** Native SNOMED CT cell, including empty; never a gene ID. */
+  /** SNOMED CT identifier for the condition, including a blank cell. */
   "snomed_ct_id": string;
   /** Complete owning test accession/version. */
   "test_id": Def_GtrTestId;
-  /** Native source test type. */
+  /** Test category reported on the condition relation row. */
   "test_type"?: Def_GtrTestType | null;
 };

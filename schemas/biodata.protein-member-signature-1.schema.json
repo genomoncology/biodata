@@ -14,7 +14,7 @@
   "properties": {
     "id": {
       "$ref": "#/$defs/Text",
-      "description": "Native signature accession."
+      "description": "Accession assigned to the signature by the member database."
     },
     "name": {
       "anyOf": [
@@ -25,11 +25,11 @@
           "type": "null"
         }
       ],
-      "description": "Native member signature name."
+      "description": "Name assigned to the signature by the member database."
     },
     "namespace": {
       "$ref": "#/$defs/Text",
-      "description": "Native member database name."
+      "description": "Name of the InterPro member database that owns this signature."
     }
   },
   "required": [

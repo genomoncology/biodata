@@ -9,7 +9,7 @@
       "type": "string"
     },
     "label": {
-      "description": "Native label when the capture supplies one.",
+      "description": "Text displayed for the link in the table cell, when supplied.",
       "type": [
         "string",
         "null"

@@ -14,7 +14,7 @@ type Def_Location = {
   /** One position. */
   "point": Def_Position;
 } | {
-  /** An exact range. */
+  /** A range with two definite nucleotide endpoints. */
   "range": [Def_Position, Def_Position];
 } | {
   /** A range with uncertain bounds. */
@@ -86,9 +86,9 @@ type Def_Nucleotide = string;
 type Def_Nucleotides = string;
 /** One position. */
 type Def_Position = {
-  /** The anchor. */
+  /** The written nucleotide coordinate before applying any intronic offset. */
   "anchor": Def_PositionAnchor;
-  /** A nonzero intronic offset. */
+  /** Signed distance in nucleotides from the anchor into an intron, when written. */
   "offset"?: number | null;
 };
 /** A positive one-based position, without an assembly or biological meaning. */
@@ -97,20 +97,20 @@ type Def_Position1 = number;
 type Def_PositionAnchor = {
   /** One-based distance before the coding start. */
   "distance": Def_Position1;
-  /** Tag identifying the `upstream` form. */
+  /** Selects where the transcript position is measured from. This branch uses `upstream`. */
   "kind": "upstream";
 } | {
-  /** Tag identifying the `coding` form. */
+  /** Selects where the transcript position is measured from. This branch uses `coding`. */
   "kind": "coding";
   /** One-based coding position. */
   "position": Def_Position1;
 } | {
   /** One-based distance after the coding stop. */
   "distance": Def_Position1;
-  /** Tag identifying the `downstream` form. */
+  /** Selects where the transcript position is measured from. This branch uses `downstream`. */
   "kind": "downstream";
 } | {
-  /** Tag identifying the `noncoding` form. */
+  /** Selects where the transcript position is measured from. This branch uses `noncoding`. */
   "kind": "noncoding";
   /** One-based noncoding transcript position. */
   "position": Def_Position1;

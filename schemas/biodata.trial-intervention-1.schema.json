@@ -9,7 +9,7 @@
       "type": "string"
     },
     "TrialInterventionKind": {
-      "description": "Native registry intervention type from the publisher enum metadata.",
+      "description": "Category assigned to a treatment or procedure by the trial registry.",
       "enum": [
         "BEHAVIORAL",
         "BIOLOGICAL",
@@ -47,7 +47,7 @@
           "type": "null"
         }
       ],
-      "description": "Original description."
+      "description": "Registry explanation of what the intervention involves."
     },
     "kind": {
       "anyOf": [
@@ -58,10 +58,10 @@
           "type": "null"
         }
       ],
-      "description": "Native intervention type."
+      "description": "Registry category of the intervention, such as drug or procedure."
     },
     "name": {
-      "description": "Exact source name.",
+      "description": "Intervention name exactly as listed by the registry.",
       "type": [
         "string",
         "null"

@@ -12,10 +12,10 @@
   "title": "CivicEvidenceLevelCode",
   "type": "string",
   "x-enum-descriptions": [
-    "CIViC evidence level A.",
-    "CIViC evidence level B.",
-    "CIViC evidence level C.",
-    "CIViC evidence level D.",
-    "CIViC evidence level E."
+    "A clinically validated association, such as one supporting regulatory approval or a practice guideline.",
+    "An association supported by a clinical study more informative than a series of individual cases.",
+    "An association documented in one or more individual patient case reports.",
+    "A direct association observed in preclinical work, such as an experiment in a model system.",
+    "An association inferred indirectly from results that did not directly test the claim."
   ]
 }

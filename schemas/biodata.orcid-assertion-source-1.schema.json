@@ -31,7 +31,7 @@
           "type": "null"
         }
       ],
-      "description": "Native origin client ID."
+      "description": "Identifier of the client application identified as the assertion's origin."
     },
     "assertion_origin_name": {
       "anyOf": [
@@ -42,7 +42,7 @@
           "type": "null"
         }
       ],
-      "description": "Native origin display name."
+      "description": "Name displayed for the origin of the work assertion."
     },
     "assertion_origin_orcid": {
       "anyOf": [
@@ -53,7 +53,7 @@
           "type": "null"
         }
       ],
-      "description": "Native assertion origin ORCID iD."
+      "description": "ORCID iD of the person identified as the origin of the assertion."
     },
     "source_client_id": {
       "anyOf": [
@@ -64,7 +64,7 @@
           "type": "null"
         }
       ],
-      "description": "Native ORCID client ID; no person identity."
+      "description": "Identifier of the ORCID client application that supplied the assertion."
     },
     "source_name": {
       "anyOf": [
@@ -75,7 +75,7 @@
           "type": "null"
         }
       ],
-      "description": "Native source display name."
+      "description": "Name displayed for the person or application supplying the assertion."
     },
     "source_orcid": {
       "anyOf": [
@@ -86,7 +86,7 @@
           "type": "null"
         }
       ],
-      "description": "Native source ORCID iD."
+      "description": "ORCID iD of the person who supplied the work assertion."
     }
   },
   "title": "OrcidAssertionSource",

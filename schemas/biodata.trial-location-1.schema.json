@@ -16,7 +16,7 @@
           ]
         },
         "name": {
-          "description": "Source name.",
+          "description": "Name of the person or office listed as the study contact.",
           "type": [
             "string",
             "null"
@@ -51,7 +51,7 @@
       "type": "object"
     },
     "TrialContactRole": {
-      "description": "Native contact role.",
+      "description": "Role assigned to the named contact, such as study chair or investigator.",
       "enum": [
         "CONTACT",
         "STUDY_CHAIR",
@@ -80,7 +80,7 @@
       "type": "object"
     },
     "TrialSiteStatus": {
-      "description": "Native site recruitment status, distinct from overall trial status.",
+      "description": "Recruitment status of an individual site in the trial.",
       "enum": [
         "NOT_YET_RECRUITING",
         "RECRUITING",
@@ -100,7 +100,7 @@
   "description": "One source site, kept whole during pagination.",
   "properties": {
     "city": {
-      "description": "Source city.",
+      "description": "City in which the study site is located.",
       "type": [
         "string",
         "null"
@@ -125,7 +125,7 @@
       "description": "Registry coordinates without a derived distance."
     },
     "country": {
-      "description": "Source country.",
+      "description": "Country in which the study site is located.",
       "type": [
         "string",
         "null"
@@ -154,7 +154,7 @@
           "type": "null"
         }
       ],
-      "description": "This site's native status; never copied from the overall trial status."
+      "description": "Recruitment status reported for the individual site."
     },
     "zip": {
       "description": "Source postal code.",

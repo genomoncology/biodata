@@ -5,10 +5,10 @@
 type Def_ClinVarAlleleId = string;
 /**  A ClinVar variation record, which may represent a compound. */
 type Def_ClinVarVariationId = string;
-/** One source-stated member of a native ClinVar haplotype. */
+/** One variant or allele listed by ClinVar as a member of a haplotype. */
 export type ClinvarHaplotypeMember = {
-  /** Native ClinVar allele identity. */
+  /** ClinVar Allele ID for this member, in decimal digits. */
   "allele_id": Def_ClinVarAlleleId;
-  /** Native ClinVar variation identity. */
+  /** ClinVar Variation ID for this member, in decimal digits. */
   "id": Def_ClinVarVariationId;
 };

@@ -4,7 +4,7 @@
       "description": "Whole physical source-table cell and its own links.",
       "properties": {
         "links": {
-          "description": "Only links physically owned by this cell, in native order.",
+          "description": "Links present in this cell, in their published order.",
           "items": {
             "$ref": "#/$defs/DiagnosticCellLink"
           },
@@ -29,7 +29,7 @@
           "type": "string"
         },
         "label": {
-          "description": "Native label when the capture supplies one.",
+          "description": "Text displayed for the link in the table cell, when supplied.",
           "type": [
             "string",
             "null"
@@ -44,7 +44,7 @@
   },
   "$id": "biodata.companion-group-cells/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "Known native group-table cells keyed by their exact source headers.",
+  "description": "Captured cells in a row from the FDA companion diagnostic group table, keyed by column heading.",
   "properties": {
     "Device Indication for a Specific Group of Oncology Therapeutic Products and Trade Name (Generic) – NDA/BLA": {
       "$ref": "#/$defs/DiagnosticCell",

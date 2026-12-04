@@ -7,7 +7,7 @@ type Def_FiniteNumber = number;
 type Def_TrialContact = {
   /** Source email address. */
   "email"?: string | null;
-  /** Source name. */
+  /** Name of the person or office listed as the study contact. */
   "name"?: string | null;
   /** Source telephone number, without normalization. */
   "phone"?: string | null;
@@ -16,7 +16,7 @@ type Def_TrialContact = {
   /** Source contact role, absent if the registry omitted it. */
   "role"?: Def_TrialContactRole | null;
 };
-/** Native contact role. */
+/** Role assigned to the named contact, such as study chair or investigator. */
 type Def_TrialContactRole = "CONTACT" | "STUDY_CHAIR" | "STUDY_DIRECTOR" | "PRINCIPAL_INVESTIGATOR" | "SUB_INVESTIGATOR";
 /** Checked geographic coordinates in degrees; no genomic coordinate type is involved. */
 type Def_TrialCoordinates = {
@@ -25,23 +25,23 @@ type Def_TrialCoordinates = {
   /** Longitude in degrees. */
   "longitude": Def_FiniteNumber;
 };
-/** Native site recruitment status, distinct from overall trial status. */
+/** Recruitment status of an individual site in the trial. */
 type Def_TrialSiteStatus = "NOT_YET_RECRUITING" | "RECRUITING" | "ENROLLING_BY_INVITATION" | "ACTIVE_NOT_RECRUITING" | "SUSPENDED" | "TERMINATED" | "COMPLETED" | "WITHDRAWN" | "AVAILABLE";
 /** One source site, kept whole during pagination. */
 export type TrialLocation = {
-  /** Source city. */
+  /** City in which the study site is located. */
   "city"?: string | null;
   /** Contacts belong only to this site, in source order. */
   "contacts"?: Array<Def_TrialContact>;
   /** Registry coordinates without a derived distance. */
   "coordinates"?: Def_TrialCoordinates | null;
-  /** Source country. */
+  /** Country in which the study site is located. */
   "country"?: string | null;
   /** Source facility name, absent only when not supplied. */
   "facility"?: string | null;
   /** Source state or region. */
   "state"?: string | null;
-  /** This site's native status; never copied from the overall trial status. */
+  /** Recruitment status reported for the individual site. */
   "status"?: Def_TrialSiteStatus | null;
   /** Source postal code. */
   "zip"?: string | null;

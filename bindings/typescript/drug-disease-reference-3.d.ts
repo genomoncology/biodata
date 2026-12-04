@@ -3,7 +3,7 @@
 
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
-/** One native disease identifier and its own source label. */
+/** Disease ID from the source, with the label that accompanies it. */
 export type DrugDiseaseReference = {
   /** Exact identifier spelling, without CURIE conversion. */
   "id": Def_Text;

@@ -1,7 +1,7 @@
 {
   "$id": "biodata.ctgov-trial-reference-kind/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "Native ClinicalTrials.gov reference classification.",
+  "description": "ClinicalTrials.gov's classification of a study citation, such as background or results.",
   "enum": [
     "BACKGROUND",
     "RESULT",

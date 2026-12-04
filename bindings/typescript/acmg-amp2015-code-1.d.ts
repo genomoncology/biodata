@@ -3,14 +3,14 @@
 
 /** Variant classification code from the 2015 ACMG/AMP guidelines. */
 export type AcmgAmp2015Code = (
-  /** Pathogenic. */
+  /** The evidence supports a disease-causing effect in the stated condition. */
   | "pathogenic"
-  /** Likely pathogenic. */
+  /** The evidence favors a disease-causing effect but does not reach the pathogenic classification. */
   | "likely_pathogenic"
-  /** Classification of uncertain significance. */
+  /** Available evidence cannot establish a disease-causing or benign effect. */
   | "uncertain_significance"
-  /** Likely benign. */
+  /** The evidence favors a benign effect but does not reach the benign classification. */
   | "likely_benign"
-  /** Benign. */
+  /** The evidence supports that the variant does not cause the stated condition. */
   | "benign"
 );

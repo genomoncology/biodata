@@ -3,16 +3,16 @@
 
 /** Dosage sensitivity score code used by ClinGen. */
 export type ClingenDosageScoreCode = (
-  /** Dosage sensitivity score 0. */
+  /** No published evidence supports a phenotype caused by losing or gaining a copy, as scored. */
   | "0"
-  /** Dosage sensitivity score 1. */
+  /** Little evidence supports the effect of the copy loss or gain being scored. */
   | "1"
-  /** Dosage sensitivity score 2. */
+  /** Emerging evidence supports the effect of the copy loss or gain being scored. */
   | "2"
-  /** Dosage sensitivity score 3. */
+  /** Sufficient evidence supports the effect of the copy loss or gain being scored. */
   | "3"
-  /** Dosage sensitivity score 30. */
+  /** The gene is associated with an autosomal recessive phenotype. */
   | "30"
-  /** Dosage sensitivity score 40. */
+  /** Evidence argues against a phenotype caused by the copy loss or gain being scored. */
   | "40"
 );

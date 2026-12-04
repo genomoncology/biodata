@@ -15,11 +15,11 @@
   },
   "$id": "biodata.gtr-condition-reference/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "A checked native MedGen target with independently optional source label.",
+  "description": "MedGen identifier and optional display label for a condition named in a test row.",
   "properties": {
     "id": {
       "$ref": "#/$defs/Curie",
-      "description": "Native MedGen identity from the condition relation."
+      "description": "Checked MedGen identifier from the condition row."
     },
     "label": {
       "anyOf": [
@@ -30,7 +30,7 @@
           "type": "null"
         }
       ],
-      "description": "Native source label."
+      "description": "Display label for the condition when the row supplies one."
     }
   },
   "required": [

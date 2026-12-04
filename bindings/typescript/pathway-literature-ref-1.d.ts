@@ -3,24 +3,24 @@
 
 /** A source-stated authority or an explicit unknown authority, represented by the string unknown. */
 type Def_IdentifierNamespace = string;
-/** An authority and its unchanged native identifier; unknown means the authority was not stated. */
+/** Identifier paired with its issuing authority. The unknown namespace means no authority was stated. */
 type Def_Identifier_NonZeroU64 = {
-  /** Native identifier value, with its original scalar type and precision. */
+  /** Identifier as supplied, preserving its scalar type and precision. */
   "id": number;
-  /** Native authority spelling; the literal unknown carries an unstated authority. */
+  /** Issuing authority as written. The literal unknown represents an unstated authority. */
   "namespace": Def_IdentifierNamespace;
 };
 /** Positive PubMed identifier. */
 type Def_Pmid = string;
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
-/** A native pathway-level literature reference; never inferred from prose. */
+/** A paper or other reference explicitly linked to the whole pathway. */
 export type PathwayLiteratureRef = {
-  /** Native literature database reference. */
+  /** Reactome database identifier for the literature record. */
   "db_id": Def_Identifier_NonZeroU64;
-  /** Native PubMed identifier when supplied. */
+  /** PubMed identifier in decimal digits, when supplied. */
   "pubmed"?: Def_Pmid | null;
-  /** Native title when supplied. */
+  /** Title of the publication when supplied. */
   "title"?: Def_Text | null;
   /** Source record URL when supplied. */
   "url"?: Def_Text | null;

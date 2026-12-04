@@ -5,10 +5,10 @@
 type Def_Curie = string;
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
-/** An open native identifier namespace and value; no identity inference. */
+/** Identifier for a paper in a named external service or database. */
 export type AuthorPaperExternalId = {
-  /** Native namespace and identifier. */
+  /** External identifier in namespace:local form. */
   "id": Def_Curie;
-  /** Explicit native namespace supplied with the external identifier. */
+  /** Name of the identifier scheme used by the external service. */
   "namespace": Def_Text;
 };

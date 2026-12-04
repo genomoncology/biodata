@@ -8,17 +8,17 @@
       "type": "string"
     },
     "Identifier_NonZeroU64": {
-      "description": "An authority and its unchanged native identifier; unknown means the authority was not stated.",
+      "description": "Identifier paired with its issuing authority. The unknown namespace means no authority was stated.",
       "properties": {
         "id": {
-          "description": "Native identifier value, with its original scalar type and precision.",
+          "description": "Identifier as supplied, preserving its scalar type and precision.",
           "format": "uint64",
           "minimum": 1,
           "type": "integer"
         },
         "namespace": {
           "$ref": "#/$defs/IdentifierNamespace",
-          "description": "Native authority spelling; the literal unknown carries an unstated authority."
+          "description": "Issuing authority as written. The literal unknown represents an unstated authority."
         }
       },
       "required": [
@@ -46,15 +46,15 @@
   "description": "An event object or unresolved integer reference; never the parent's inferred ID.",
   "oneOf": [
     {
-      "description": "Native unresolved integer database reference.",
+      "description": "Reactome event named only by its numeric database identifier.",
       "properties": {
         "db_id": {
           "$ref": "#/$defs/Identifier_NonZeroU64",
-          "description": "Positive native database reference."
+          "description": "Positive integer identifier assigned to the event by Reactome."
         },
         "kind": {
           "const": "database",
-          "description": "Tag identifying the `database` form.",
+          "description": "Selects whether the Reactome event is an identifier or an expanded record. This branch uses `database`.",
           "type": "string"
         }
       },
@@ -65,11 +65,11 @@
       "type": "object"
     },
     {
-      "description": "Native event object; fields are absent only when omitted by the source.",
+      "description": "Expanded Reactome event record, with stable identity and other metadata when supplied.",
       "properties": {
         "db_id": {
           "$ref": "#/$defs/Identifier_NonZeroU64",
-          "description": "Native object database identity."
+          "description": "Positive integer identifying this event within Reactome."
         },
         "id": {
           "anyOf": [
@@ -80,11 +80,11 @@
               "type": "null"
             }
           ],
-          "description": "Native stable identity when present, never copied from the pathway."
+          "description": "Reactome stable identifier for the event, when supplied."
         },
         "kind": {
           "const": "object",
-          "description": "Tag identifying the `object` form.",
+          "description": "Selects whether the Reactome event is an identifier or an expanded record. This branch uses `object`.",
           "type": "string"
         },
         "name": {
@@ -96,7 +96,7 @@
               "type": "null"
             }
           ],
-          "description": "Whole native display name."
+          "description": "Name used to display this event in Reactome."
         },
         "schema_class": {
           "anyOf": [
@@ -107,7 +107,7 @@
               "type": "null"
             }
           ],
-          "description": "Native class; a reaction is not automatically a pathway."
+          "description": "Reactome class of the event, which can distinguish a reaction from a pathway."
         },
         "source_url": {
           "anyOf": [

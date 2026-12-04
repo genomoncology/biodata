@@ -164,7 +164,7 @@ export type Gene = {
   "ensembl_id"?: Def_EnsemblGeneId | null;
   /** NCBI Gene identifier, if stated. */
   "entrez_id"?: Def_NcbiGeneId | null;
-  /** HGNC identifier. */
+  /** Stable identifier assigned by HGNC in HGNC:number form. */
   "hgnc_id": Def_HgncId;
   /** Source-stated location, including unparsed publisher text. */
   "location"?: Def_GeneLocation | null;

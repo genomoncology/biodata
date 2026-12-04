@@ -6,7 +6,7 @@
       "type": "string"
     },
     "GtrGeneReference": {
-      "description": "Independently retained native gene target fields; mapping requires at least one usable key.",
+      "description": "Gene identifier and symbol from a GTR test row. At least one usable value is required.",
       "properties": {
         "label": {
           "anyOf": [
@@ -39,7 +39,7 @@
       "type": "string"
     },
     "GtrTestType": {
-      "description": "Native GTR relation test category, not an offering or authorization judgment.",
+      "description": "GTR's category for the test named in a relation row, such as clinical or research.",
       "enum": [
         "Clinical",
         "Research",
@@ -62,14 +62,14 @@
   },
   "$id": "biodata.gtr-gene-relation/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "Native gene relation; its numeric ID comes only from the gene row.",
+  "description": "One GTR gene row for a test version. Its numeric gene identifier comes from that row.",
   "properties": {
     "gene": {
       "$ref": "#/$defs/GtrGeneReference",
       "description": "Gene identifier and symbol from NCBI GTR's `GeneID` and `gene_symbol`, when supplied."
     },
     "mim_number": {
-      "description": "Native MIM cell, including empty.",
+      "description": "Mendelian Inheritance in Man identifier cell, which can be blank.",
       "type": "string"
     },
     "native_gene_or_snomed_ct_id": {
@@ -107,7 +107,7 @@
           "type": "null"
         }
       ],
-      "description": "Native source test type."
+      "description": "Test category reported on the gene relation row."
     }
   },
   "required": [

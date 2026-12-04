@@ -6,12 +6,12 @@ type Def_Curie = string;
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
 /**
- * One native endpoint with an identifier and an optional source label.
- * Native associations use this reference because a source may omit a display label.
+ * Concept at one end of a relationship, with its identifier and optional label.
+ * A source can provide the concept identifier without a display label.
  */
 export type DiseaseEndpoint = {
-  /** Exact source identifier. */
+  /** Concept identifier in its publisher's namespace. */
   "id": Def_Curie;
-  /** Source label when supplied. */
+  /** Display wording for the concept at this end of the association. */
   "label"?: Def_Text | null;
 };

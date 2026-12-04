@@ -66,7 +66,7 @@ export type ArticleCitation = {
   "author_count": number;
   /** Publication date at source precision. */
   "date"?: Def_PartialDate | null;
-  /** Checked DOI, when supplied. */
+  /** Digital Object Identifier assigned to the cited publication, when available. */
   "doi"?: Def_Doi | null;
   /** Electronic publication date when different from the publication date. */
   "electronic_date"?: Def_PartialDate | null;
@@ -76,7 +76,7 @@ export type ArticleCitation = {
   "first_author"?: Def_Text | null;
   /** Semantic Scholar ID for the first author, when supplied. */
   "first_author_id"?: Def_SemanticScholarAuthorId | null;
-  /** Journal name. */
+  /** Name of the journal in which the article was published. */
   "journal"?: Def_Text | null;
   /** Checked PMC identity, when supplied. */
   "pmcid"?: Def_Pmcid | null;

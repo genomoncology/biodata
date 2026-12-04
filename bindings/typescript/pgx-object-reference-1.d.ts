@@ -3,11 +3,11 @@
 
 /** A ClinPGx object accession, distinct from the protein allele namespace PaId. */
 type Def_ClinPgxAccession = string;
-/** Source-native PgxObjectReference fields; no clinical interpretation. */
+/** ClinPGx reference to a related record, identified by its accession and optional object class, name or symbol. */
 export type PgxObjectReference = {
   /** Published record identifier. */
   "id": Def_ClinPgxAccession;
-  /** Display name supplied by the source. */
+  /** Name of the related ClinPGx record. */
   "name"?: string | null;
   /** Source object class label from ClinPGx's `objCls`. */
   "objCls"?: string | null;

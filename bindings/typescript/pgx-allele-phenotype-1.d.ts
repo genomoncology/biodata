@@ -3,21 +3,21 @@
 
 /** A source-stated authority or an explicit unknown authority, represented by the string unknown. */
 type Def_IdentifierNamespace = string;
-/** An authority and its unchanged native identifier; unknown means the authority was not stated. */
+/** Identifier paired with its issuing authority. The unknown namespace means no authority was stated. */
 type Def_Identifier_int64 = {
-  /** Native identifier value, with its original scalar type and precision. */
+  /** Identifier as supplied, preserving its scalar type and precision. */
   "id": number;
-  /** Native authority spelling; the literal unknown carries an unstated authority. */
+  /** Issuing authority as written. The literal unknown represents an unstated authority. */
   "namespace": Def_IdentifierNamespace;
 };
-/** Source-native PgxAllelePhenotype fields; no clinical interpretation. */
+/** An allele and phenotype entry within a ClinPGx clinical annotation. */
 export type PgxAllelePhenotype = {
-  /** Reported allele label. */
+  /** Name of the allele in this annotation entry. */
   "allele"?: string | null;
   /** Published record identifier. */
   "id": Def_Identifier_int64;
   /** Flag indicating that the evidence is limited from ClinPGx's `limitedEvidence`. */
   "limitedEvidence"?: boolean | null;
-  /** Reported phenotype text. */
+  /** Trait or outcome linked to the named allele. */
   "phenotype"?: string | null;
 };

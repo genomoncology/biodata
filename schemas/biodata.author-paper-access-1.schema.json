@@ -10,7 +10,7 @@
   },
   "$id": "biodata.author-paper-access/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "Native access metadata; access does not establish reuse rights.",
+  "description": "Access status and links for the paper as recorded by Semantic Scholar. Reuse rights depend on the license.",
   "properties": {
     "disclaimer": {
       "anyOf": [
@@ -21,7 +21,7 @@
           "type": "null"
         }
       ],
-      "description": "Native source disclaimer."
+      "description": "Text describing caveats on the PDF or its availability."
     },
     "license": {
       "anyOf": [
@@ -32,7 +32,7 @@
           "type": "null"
         }
       ],
-      "description": "Native license label."
+      "description": "License label supplied for the PDF."
     },
     "status": {
       "anyOf": [
@@ -43,7 +43,7 @@
           "type": "null"
         }
       ],
-      "description": "Open native access status."
+      "description": "Access category for the PDF as recorded by Semantic Scholar."
     },
     "url": {
       "anyOf": [
@@ -54,7 +54,7 @@
           "type": "null"
         }
       ],
-      "description": "Native PDF URL.",
+      "description": "Web address for the paper's PDF.",
       "format": "uri"
     }
   },

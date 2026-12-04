@@ -3,26 +3,26 @@
 
 /** Provenance for one source record. */
 type Def_Attribution = {
-  /** Source approval date. */
+  /** Date the publisher approved the record, with its supplied calendar precision. */
   "approved"?: Def_PartialDate | null;
-  /** Source evaluation date. */
+  /** Date the claim was evaluated by the source, with its supplied calendar precision. */
   "evaluated"?: Def_PartialDate | null;
-  /** Source publication date. */
+  /** Date the record was made public, with its supplied calendar precision. */
   "published"?: Def_PartialDate | null;
-  /** Native assertion record. */
+  /** Identifier of the record in which the publisher made the assertion. */
   "record"?: Def_Text | null;
-  /** Dataset release. */
+  /** Release of the publisher's dataset that contained this record. */
   "release"?: Def_Text | null;
   /** Source responsible for the claim. */
   "source": Def_Text;
   /** Source submitter or panel. */
   "submitter"?: Def_Text | null;
-  /** Source record link. */
+  /** URL for the published record that supports this attribution. */
   "url"?: Def_Text | null;
-  /** Record version. */
+  /** Version identifier assigned to the particular source record. */
   "version"?: Def_Text | null;
 };
-/** One native disease identifier and its own source label. */
+/** Disease ID from the source, with the label that accompanies it. */
 type Def_DrugDiseaseReference = {
   /** Exact identifier spelling, without CURIE conversion. */
   "id": Def_Text;
@@ -35,17 +35,17 @@ type Def_DrugDiseaseReference = {
 type Def_DrugId = string;
 /** One source record identity, without any equivalence or authorization claim. */
 type Def_DrugIdentity = {
-  /** Published native record identifier. */
+  /** Identifier of the published drug record. */
   "id": Def_DrugId;
   /** Level established by the endpoint or record type; unknown stays unknown. */
   "identity_level": Def_DrugIdentityLevel;
-  /** Original source name. */
+  /** Drug or product name as displayed by the publisher. */
   "name"?: Def_Text;
   /** Source responsible for this identity. */
   "namespace": Def_Text;
-  /** Native record type, without local classification. */
+  /** Publisher's category for this kind of drug record. */
   "type"?: Def_Text | null;
-  /** Native record URL. */
+  /** Web address of the original drug record. */
   "url"?: Def_Text | null;
 };
 /** Identity level established by the source endpoint or record type, never inferred from ID shape. */
@@ -81,14 +81,14 @@ type Def_DrugIdentityLevel = (
 type Def_DrugNativeReference = {
   /** Source reference identifier, when supplied. */
   "ref_id"?: Def_Text | null;
-  /** Native reference type. */
+  /** Category assigned to the linked record by the source. */
   "ref_type": Def_Text;
   /** Source reference link, when supplied. */
   "ref_url"?: Def_Text | null;
 };
 /** One source development-stage field and its unchanged value. */
 type Def_DrugStage = {
-  /** Exact native field name. */
+  /** Name of the source field from which the reference came. */
   "field": string;
   /** Exact source string, without an authorization interpretation. */
   "value": string;
@@ -99,19 +99,19 @@ type Def_PartialDate = string;
 type Def_Text = string;
 /** A source indication retaining its full population and combination wording. */
 export type DrugIndicationClaim = {
-  /** Native claim provenance. */
+  /** Publisher and source record from which the claim was taken. */
   "attribution": Def_Attribution;
   /** Complete source-stated combination members, without local joins. */
   "combination"?: Array<Def_DrugIdentity>;
-  /** Independently labeled native disease identifiers, without cross-source normalization. */
+  /** Disease identifiers and labels explicitly linked to the claim by the source. */
   "disease_references"?: Array<Def_DrugDiseaseReference>;
   /** Source drug identity. */
   "drug": Def_DrugIdentity;
-  /** Complete native indication wording. */
+  /** Full wording of the indication as published on the label. */
   "indication"?: Def_Text | null;
   /** Population wording explicitly supplied separately. */
   "population"?: Def_Text | null;
-  /** Source-native supporting references. */
+  /** References cited by the publisher in support of the claim. */
   "references"?: Array<Def_DrugNativeReference>;
   /** Source-stated development stage, separate from authorization events. */
   "stage"?: Def_DrugStage | null;

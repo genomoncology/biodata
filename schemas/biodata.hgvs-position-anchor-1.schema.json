@@ -21,7 +21,7 @@
         },
         "kind": {
           "const": "upstream",
-          "description": "Tag identifying the `upstream` form.",
+          "description": "Selects where the transcript position is measured from. This branch uses `upstream`.",
           "type": "string"
         }
       },
@@ -36,7 +36,7 @@
       "properties": {
         "kind": {
           "const": "coding",
-          "description": "Tag identifying the `coding` form.",
+          "description": "Selects where the transcript position is measured from. This branch uses `coding`.",
           "type": "string"
         },
         "position": {
@@ -59,7 +59,7 @@
         },
         "kind": {
           "const": "downstream",
-          "description": "Tag identifying the `downstream` form.",
+          "description": "Selects where the transcript position is measured from. This branch uses `downstream`.",
           "type": "string"
         }
       },
@@ -74,7 +74,7 @@
       "properties": {
         "kind": {
           "const": "noncoding",
-          "description": "Tag identifying the `noncoding` form.",
+          "description": "Selects where the transcript position is measured from. This branch uses `noncoding`.",
           "type": "string"
         },
         "position": {

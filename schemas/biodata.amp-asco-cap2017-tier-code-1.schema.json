@@ -11,9 +11,9 @@
   "title": "AmpAscoCap2017TierCode",
   "type": "string",
   "x-enum-descriptions": [
-    "Tier I.",
-    "Tier II.",
-    "Tier III.",
-    "Tier IV."
+    "Strong clinical significance for treatment, diagnosis or prognosis, supported by level A or B evidence.",
+    "Potential clinical significance for treatment, diagnosis or prognosis, supported by level C or D evidence.",
+    "The available evidence leaves the variant's clinical significance uncertain.",
+    "The evidence supports a benign or likely benign classification."
   ]
 }

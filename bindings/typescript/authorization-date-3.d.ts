@@ -5,10 +5,10 @@
 type Def_PartialDate = string;
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
-/** A native date kept with its original role. */
+/** A date from a regulatory record together with the event or milestone it describes. */
 export type AuthorizationDate = {
   /** Source date at its stated precision. */
   "date": Def_PartialDate;
-  /** Native date role, without assigning approval meaning. */
+  /** Label identifying the event or milestone that this date describes. */
   "role": Def_Text;
 };

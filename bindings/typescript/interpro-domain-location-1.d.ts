@@ -12,7 +12,7 @@ type Def_Bound = ({
   /** Lowest possible coordinate for the boundary, when known. */
   "min"?: number | null;
 });
-/** One native match fragment after coordinate conversion. */
+/** One matched protein segment expressed in BioData coordinates. */
 type Def_ProteinDomainFragment = {
   /** Literal discontinuity status supplied by InterPro. */
   "dc_status"?: Def_Text | null;
@@ -28,8 +28,8 @@ type Def_UncertainSpan0 = {
   /** Range for the included start boundary in zero-based interbase coordinates. */
   "start": Def_Bound;
 };
-/** One native InterPro location group retaining all discontinuous fragments. */
+/** One location group from InterPro, including any separated fragments. */
 export type ProteinDomainLocation = {
-  /** All native fragments; never reduced to a min/max hull. */
+  /** All fragments belonging to this location, with gaps between them preserved. */
   "fragments"?: Array<Def_ProteinDomainFragment>;
 };

@@ -1,7 +1,7 @@
 {
   "$id": "biodata.maude-narrative/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "One unchanged native narrative; never truncate an oversized row.",
+  "description": "Complete narrative entry with the narrative kind and patient sequence when supplied.",
   "properties": {
     "kind_code": {
       "description": "Code for the kind of narrative text from FDA MAUDE's `text_type_code`.",
@@ -25,7 +25,7 @@
       ]
     },
     "text": {
-      "description": "Source text, retaining present empty text.",
+      "description": "Narrative supplied for this event, including an empty string.",
       "type": [
         "string",
         "null"

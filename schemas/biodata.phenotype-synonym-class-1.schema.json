@@ -11,9 +11,9 @@
   "title": "PhenotypeSynonymClass",
   "type": "string",
   "x-enum-descriptions": [
-    " Native exact synonym.",
-    " Native broad synonym.",
-    " Native narrow synonym.",
-    " Native related synonym."
+    " The synonym denotes the same concept as the primary term.",
+    " The synonym describes a broader concept than the primary term.",
+    " The synonym describes a narrower concept than the primary term.",
+    " The synonym describes a related concept without an exact, broader or narrower classification."
   ]
 }

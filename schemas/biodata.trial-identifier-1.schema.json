@@ -17,11 +17,11 @@
   },
   "$id": "biodata.trial-identifier/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "A publisher-provided trial cross-reference with its native identifier type.",
+  "description": "A trial cross-reference with its publisher-assigned identifier and issuing authority.",
   "properties": {
     "id": {
       "$ref": "#/$defs/Text",
-      "description": "Native identifier value, with its original scalar type and precision."
+      "description": "Identifier assigned by that authority, with the original scalar type preserved."
     },
     "id_type": {
       "anyOf": [
@@ -36,7 +36,7 @@
     },
     "namespace": {
       "$ref": "#/$defs/IdentifierNamespace",
-      "description": "Native authority spelling; the literal unknown carries an unstated authority."
+      "description": "Name of the issuing authority as supplied, or unknown if the authority was unstated."
     }
   },
   "required": [

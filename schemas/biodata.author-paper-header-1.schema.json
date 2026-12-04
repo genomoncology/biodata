@@ -1,15 +1,15 @@
 {
   "$defs": {
     "AuthorPaperExternalId": {
-      "description": "An open native identifier namespace and value; no identity inference.",
+      "description": "Identifier for a paper in a named external service or database.",
       "properties": {
         "id": {
           "$ref": "#/$defs/Curie",
-          "description": "Native namespace and identifier."
+          "description": "External identifier in namespace:local form."
         },
         "namespace": {
           "$ref": "#/$defs/Text",
-          "description": "Explicit native namespace supplied with the external identifier."
+          "description": "Name of the identifier scheme used by the external service."
         }
       },
       "required": [
@@ -65,10 +65,10 @@
           "type": "null"
         }
       ],
-      "description": "Exact native DOI."
+      "description": "Digital Object Identifier assigned to the publication."
     },
     "external_ids": {
-      "description": "Every other native paper identifier.",
+      "description": "Other external identifiers supplied for the paper.",
       "items": {
         "$ref": "#/$defs/AuthorPaperExternalId"
       },
@@ -76,7 +76,7 @@
     },
     "paper_id": {
       "$ref": "#/$defs/SemanticScholarId",
-      "description": "Native source paper ID."
+      "description": "Semantic Scholar's identifier for the paper in its index."
     },
     "pmcid": {
       "anyOf": [
@@ -87,7 +87,7 @@
           "type": "null"
         }
       ],
-      "description": "Exact native PMCID."
+      "description": "PubMed Central accession for the paper, beginning with PMC."
     },
     "pmid": {
       "anyOf": [
@@ -98,7 +98,7 @@
           "type": "null"
         }
       ],
-      "description": "Exact native PMID."
+      "description": "PubMed identifier for the paper, written as decimal digits."
     },
     "title": {
       "anyOf": [

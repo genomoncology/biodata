@@ -15,7 +15,7 @@
       "properties": {
         "kind": {
           "const": "date",
-          "description": "Tag identifying the `date` form.",
+          "description": "Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `date`.",
           "type": "string"
         },
         "value": {
@@ -34,7 +34,7 @@
       "properties": {
         "kind": {
           "const": "source_text",
-          "description": "Tag identifying the `source_text` form.",
+          "description": "Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `source_text`.",
           "type": "string"
         },
         "value": {

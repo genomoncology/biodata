@@ -3,14 +3,14 @@
 
 /** A source-stated authority or an explicit unknown authority, represented by the string unknown. */
 type Def_IdentifierNamespace = string;
-/** An authority and its unchanged native identifier; unknown means the authority was not stated. */
+/** Identifier paired with its issuing authority. The unknown namespace means no authority was stated. */
 type Def_Identifier_int64 = {
-  /** Native identifier value, with its original scalar type and precision. */
+  /** Identifier as supplied, preserving its scalar type and precision. */
   "id": number;
-  /** Native authority spelling; the literal unknown carries an unstated authority. */
+  /** Issuing authority as written. The literal unknown represents an unstated authority. */
   "namespace": Def_IdentifierNamespace;
 };
-/** Source-native PgxAnnotationHistory fields; no clinical interpretation. */
+/** One change recorded in the history of a ClinPGx annotation. */
 export type PgxAnnotationHistory = {
   /** Date of the history entry as text. */
   "date"?: string | null;
@@ -20,6 +20,6 @@ export type PgxAnnotationHistory = {
   "id": Def_Identifier_int64;
   /** Source category as text from ClinPGx's `type`. */
   "type"?: string | null;
-  /** Reported integer version. */
+  /** Integer revision number attached to this history entry. */
   "version"?: number | null;
 };

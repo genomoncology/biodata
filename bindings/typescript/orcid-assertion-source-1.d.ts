@@ -9,16 +9,16 @@ type Def_OrcidId = string;
 type Def_Text = string;
 /** Source and assertion origin remain distinct provider claims. */
 export type OrcidAssertionSource = {
-  /** Native origin client ID. */
+  /** Identifier of the client application identified as the assertion's origin. */
   "assertion_origin_client_id"?: Def_OrcidClientId | null;
-  /** Native origin display name. */
+  /** Name displayed for the origin of the work assertion. */
   "assertion_origin_name"?: Def_Text | null;
-  /** Native assertion origin ORCID iD. */
+  /** ORCID iD of the person identified as the origin of the assertion. */
   "assertion_origin_orcid"?: Def_OrcidId | null;
-  /** Native ORCID client ID; no person identity. */
+  /** Identifier of the ORCID client application that supplied the assertion. */
   "source_client_id"?: Def_OrcidClientId | null;
-  /** Native source display name. */
+  /** Name displayed for the person or application supplying the assertion. */
   "source_name"?: Def_Text | null;
-  /** Native source ORCID iD. */
+  /** ORCID iD of the person who supplied the work assertion. */
   "source_orcid"?: Def_OrcidId | null;
 };

@@ -12,7 +12,7 @@
   },
   "$id": "biodata.pgx-annotation-reference/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "Source-native PgxAnnotationReference fields; no clinical interpretation.",
+  "description": "Reference to a ClinPGx annotation without its full evidence and location details.",
   "properties": {
     "crossReferences": {
       "description": "List of raw cross-reference values from ClinPGx's `crossReferences`.",
@@ -26,7 +26,7 @@
       "description": "Published record identifier."
     },
     "name": {
-      "description": "Display name supplied by the source.",
+      "description": "Title of the annotation being referenced.",
       "type": [
         "string",
         "null"

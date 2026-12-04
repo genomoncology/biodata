@@ -5,12 +5,12 @@
 type Def_PartialDate = string;
 /** An adverse-event date at its stated precision, or source text that could not be parsed. */
 export type ReportDate = {
-  /** Tag identifying the `date` form. */
+  /** Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `date`. */
   "kind": "date";
   /** Checked calendar date. */
   "value": Def_PartialDate;
 } | {
-  /** Tag identifying the `source_text` form. */
+  /** Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `source_text`. */
   "kind": "source_text";
   /** Unchanged text, including a present empty value. */
   "value": string;

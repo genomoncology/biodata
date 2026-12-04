@@ -3,7 +3,7 @@
 
 /** Checked prefix:local ontology identifier. */
 type Def_Curie = string;
-/** Independently retained native gene target fields; mapping requires at least one usable key. */
+/** Gene identifier and symbol from a GTR test row. At least one usable value is required. */
 type Def_GtrGeneReference = {
   /** Source gene symbol, absent when only the source GeneID survives. */
   "label"?: Def_Text | null;
@@ -12,17 +12,17 @@ type Def_GtrGeneReference = {
 };
 /** Complete native GTR accession and positive version. */
 type Def_GtrTestId = string;
-/** Native GTR relation test category, not an offering or authorization judgment. */
+/** GTR's category for the test named in a relation row, such as clinical or research. */
 type Def_GtrTestType = "Clinical" | "Research" | "Clinical microbial";
 /** A positive NCBI Gene identifier in canonical decimal text. */
 type Def_NcbiGeneId = string;
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
-/** Native gene relation; its numeric ID comes only from the gene row. */
+/** One GTR gene row for a test version. Its numeric gene identifier comes from that row. */
 export type GtrGeneRelation = {
   /** Gene identifier and symbol from NCBI GTR's `GeneID` and `gene_symbol`, when supplied. */
   "gene": Def_GtrGeneReference;
-  /** Native MIM cell, including empty. */
+  /** Mendelian Inheritance in Man identifier cell, which can be blank. */
   "mim_number": string;
   /** Unchanged nonempty text from NCBI GTR's `gene_or_SNOMED_CT_ID` when it does not parse as an NCBI Gene identifier. */
   "native_gene_or_snomed_ct_id"?: string | null;
@@ -32,6 +32,6 @@ export type GtrGeneRelation = {
   "object_name": string;
   /** Complete owning test accession/version. */
   "test_id": Def_GtrTestId;
-  /** Native source test type. */
+  /** Test category reported on the gene relation row. */
   "test_type"?: Def_GtrTestType | null;
 };

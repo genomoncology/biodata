@@ -5,58 +5,58 @@
 type Def_Accession = string;
 /** Variant classification code from the 2015 ACMG/AMP guidelines. */
 type Def_AcmgAmp2015Code = (
-  /** Pathogenic. */
+  /** The evidence supports a disease-causing effect in the stated condition. */
   | "pathogenic"
-  /** Likely pathogenic. */
+  /** The evidence favors a disease-causing effect but does not reach the pathogenic classification. */
   | "likely_pathogenic"
-  /** Classification of uncertain significance. */
+  /** Available evidence cannot establish a disease-causing or benign effect. */
   | "uncertain_significance"
-  /** Likely benign. */
+  /** The evidence favors a benign effect but does not reach the benign classification. */
   | "likely_benign"
-  /** Benign. */
+  /** The evidence supports that the variant does not cause the stated condition. */
   | "benign"
 );
 /** Evidence level code from the 2017 AMP/ASCO/CAP guidelines. */
 type Def_AmpAscoCap2017LevelCode = (
-  /** Evidence level A. */
+  /** Supported by an FDA approval or included in professional practice guidelines. */
   | "level_a"
-  /** Evidence level B. */
+  /** Supported by adequately powered studies and agreement among experts. */
   | "level_b"
-  /** Evidence level C. */
+  /** Supported by investigational use, approval in another tumor type, or several small studies with some consensus. */
   | "level_c"
-  /** Evidence level D. */
+  /** Supported by preclinical research or a few case reports without expert consensus. */
   | "level_d"
 );
 /** Tier code from the 2017 AMP/ASCO/CAP guidelines. */
 type Def_AmpAscoCap2017TierCode = (
-  /** Tier I. */
+  /** Strong clinical significance for treatment, diagnosis or prognosis, supported by level A or B evidence. */
   | "tier_i"
-  /** Tier II. */
+  /** Potential clinical significance for treatment, diagnosis or prognosis, supported by level C or D evidence. */
   | "tier_ii"
-  /** Tier III. */
+  /** The available evidence leaves the variant's clinical significance uncertain. */
   | "tier_iii"
-  /** Tier IV. */
+  /** The evidence supports a benign or likely benign classification. */
   | "tier_iv"
 );
 /** Provenance for one source record. */
 type Def_Attribution = {
-  /** Source approval date. */
+  /** Date the publisher approved the record, with its supplied calendar precision. */
   "approved"?: Def_PartialDate | null;
-  /** Source evaluation date. */
+  /** Date the claim was evaluated by the source, with its supplied calendar precision. */
   "evaluated"?: Def_PartialDate | null;
-  /** Source publication date. */
+  /** Date the record was made public, with its supplied calendar precision. */
   "published"?: Def_PartialDate | null;
-  /** Native assertion record. */
+  /** Identifier of the record in which the publisher made the assertion. */
   "record"?: Def_Text | null;
-  /** Dataset release. */
+  /** Release of the publisher's dataset that contained this record. */
   "release"?: Def_Text | null;
   /** Source responsible for the claim. */
   "source": Def_Text;
   /** Source submitter or panel. */
   "submitter"?: Def_Text | null;
-  /** Source record link. */
+  /** URL for the published record that supports this attribution. */
   "url"?: Def_Text | null;
-  /** Record version. */
+  /** Version identifier assigned to the particular source record. */
   "version"?: Def_Text | null;
 };
 /** The assembly stated by the source; no default is inferred. */
@@ -83,15 +83,15 @@ type Def_Category = (
 );
 /** Evidence level code used by CIViC. */
 type Def_CivicEvidenceLevelCode = (
-  /** CIViC evidence level A. */
+  /** A clinically validated association, such as one supporting regulatory approval or a practice guideline. */
   | "a"
-  /** CIViC evidence level B. */
+  /** An association supported by a clinical study more informative than a series of individual cases. */
   | "b"
-  /** CIViC evidence level C. */
+  /** An association documented in one or more individual patient case reports. */
   | "c"
-  /** CIViC evidence level D. */
+  /** A direct association observed in preclinical work, such as an experiment in a model system. */
   | "d"
-  /** CIViC evidence level E. */
+  /** An association inferred indirectly from results that did not directly test the claim. */
   | "e"
 );
 /**  An allele identifier inside a ClinVar record, not a variant identifier. */
@@ -100,71 +100,71 @@ type Def_ClinVarAlleleId = string;
 type Def_ClinVarVariationId = string;
 /** Somatic variant classification code from the 2022 ClinGen/CGC/VICC guidelines. */
 type Def_ClingenCgcVicc2022Code = (
-  /** Oncogenic. */
+  /** The evidence meets the framework's threshold for a cancer-promoting effect. */
   | "oncogenic"
-  /** Likely oncogenic. */
+  /** The evidence favors a cancer-promoting effect below the framework's oncogenic threshold. */
   | "likely_oncogenic"
-  /** Classification of uncertain significance. */
+  /** The framework's evidence does not establish a cancer-promoting or benign effect. */
   | "uncertain_significance"
-  /** Likely benign. */
+  /** The evidence favors a benign effect below the framework's benign threshold. */
   | "likely_benign"
-  /** Benign. */
+  /** The evidence meets the framework's threshold for a benign somatic effect. */
   | "benign"
 );
 /** Dosage sensitivity score code used by ClinGen. */
 type Def_ClingenDosageScoreCode = (
-  /** Dosage sensitivity score 0. */
+  /** No published evidence supports a phenotype caused by losing or gaining a copy, as scored. */
   | "0"
-  /** Dosage sensitivity score 1. */
+  /** Little evidence supports the effect of the copy loss or gain being scored. */
   | "1"
-  /** Dosage sensitivity score 2. */
+  /** Emerging evidence supports the effect of the copy loss or gain being scored. */
   | "2"
-  /** Dosage sensitivity score 3. */
+  /** Sufficient evidence supports the effect of the copy loss or gain being scored. */
   | "3"
-  /** Dosage sensitivity score 30. */
+  /** The gene is associated with an autosomal recessive phenotype. */
   | "30"
-  /** Dosage sensitivity score 40. */
+  /** Evidence argues against a phenotype caused by the copy loss or gain being scored. */
   | "40"
 );
 /** Gene-disease validity classification code used by ClinGen. */
 type Def_ClingenGeneValidity2017Code = (
-  /** Definitive. */
+  /** Strong evidence for the gene-disease relationship has been replicated over time. */
   | "definitive"
-  /** Strong. */
+  /** Substantial genetic and supporting evidence connects the gene and disease. */
   | "strong"
-  /** Moderate. */
+  /** Several lines of evidence support the relationship without reaching the strong category. */
   | "moderate"
-  /** Limited. */
+  /** Some evidence supports the relationship, but the evidence base is small. */
   | "limited"
-  /** Disputed. */
+  /** Contradictory evidence calls the reported gene-disease relationship into question. */
   | "disputed"
-  /** Refuted. */
+  /** Contradictory evidence outweighs support for the reported gene-disease relationship. */
   | "refuted"
-  /** No known disease relationship. */
+  /** ClinGen has found no convincing reported evidence connecting the gene and disease. */
   | "no_known_disease_relationship"
 );
 /** Variant classification code from the 2024 ClinGen guidance on low penetrance and risk alleles. */
 type Def_ClingenLowPenetrance2024Code = (
-  /** Pathogenic, low penetrance. */
+  /** A disease-causing variant that manifests in only a fraction of carriers. */
   | "pathogenic_low_penetrance"
-  /** Likely pathogenic, low penetrance. */
+  /** A variant likely to cause disease, with disease manifesting in only a fraction of carriers. */
   | "likely_pathogenic_low_penetrance"
-  /** Established risk allele. */
+  /** Association studies provide strong evidence that the allele increases disease risk. */
   | "established_risk_allele"
-  /** Likely risk allele. */
+  /** Association studies support an increase in disease risk with intermediate confidence. */
   | "likely_risk_allele"
-  /** Uncertain risk allele. */
+  /** Some evidence links the allele to increased disease risk, with low confidence in the association. */
   | "uncertain_risk_allele"
 );
 /** Checked ClinVar allele origin codes. */
 type Def_ClinvarAlleleOriginCode = "germline" | "somatic" | "de_novo" | "inherited" | "maternal" | "paternal" | "biparental" | "uniparental" | "not_provided" | "unknown";
 type Def_ClinvarClassificationCode = "germline" | "somatic_clinical_impact" | "oncogenicity";
 type Def_ClinvarHaplotypeKind = "Haplotype";
-/** One source-stated member of a native ClinVar haplotype. */
+/** One variant or allele listed by ClinVar as a member of a haplotype. */
 type Def_ClinvarHaplotypeMember = {
-  /** Native ClinVar allele identity. */
+  /** ClinVar Allele ID for this member, in decimal digits. */
   "allele_id": Def_ClinVarAlleleId;
-  /** Native ClinVar variation identity. */
+  /** ClinVar Variation ID for this member, in decimal digits. */
   "id": Def_ClinVarVariationId;
 };
 /** Checked ClinVar review status codes. */
@@ -173,77 +173,77 @@ type Def_ClinvarReviewStatusCode = "practice_guideline" | "expert_panel" | "crit
 type Def_Coding = {
   /** ClinVar publisher review status. */
   "code": Def_ClinvarReviewStatusCode;
-  /** Tag identifying the `clinvar_review_status` form. */
+  /** Selects which vocabulary defines the reported code. This branch uses `clinvar_review_status`. */
   "system": "clinvar_review_status";
 } | {
   /** ClinVar publisher allele origin. */
   "code": Def_ClinvarAlleleOriginCode;
-  /** Tag identifying the `clinvar_allele_origin` form. */
+  /** Selects which vocabulary defines the reported code. This branch uses `clinvar_allele_origin`. */
   "system": "clinvar_allele_origin";
 } | {
-  /** OncoKB oncogenicity vocabulary. */
+  /** OncoKB classification of the alteration's effect on cancer development. */
   "code": Def_OncokbOncogenicityCode;
-  /** Tag identifying the `oncokb_oncogenicity` form. */
+  /** Selects which vocabulary defines the reported code. This branch uses `oncokb_oncogenicity`. */
   "system": "oncokb_oncogenicity";
 } | {
-  /** OncoKB evidence levels. */
+  /** OncoKB level for therapeutic sensitivity, resistance, diagnosis or prognosis. */
   "code": Def_OncokbLevelCode;
-  /** Tag identifying the `oncokb_level` form. */
+  /** Selects which vocabulary defines the reported code. This branch uses `oncokb_level`. */
   "system": "oncokb_level";
 } | {
-  /** CIViC evidence level. */
+  /** CIViC category describing the kind of study or inference backing the claim. */
   "code": Def_CivicEvidenceLevelCode;
-  /** Tag identifying the `civic_evidence_level` form. */
+  /** Selects which vocabulary defines the reported code. This branch uses `civic_evidence_level`. */
   "system": "civic_evidence_level";
 } | {
-  /** acmg_amp_2015 vocabulary. */
+  /** 2015 ACMG/AMP classification of a variant's role in a Mendelian condition. */
   "code": Def_AcmgAmp2015Code;
-  /** Tag identifying the `acmg_amp_2015` form. */
+  /** Selects which vocabulary defines the reported code. This branch uses `acmg_amp_2015`. */
   "system": "acmg_amp_2015";
 } | {
-  /** clingen_low_penetrance_2024 vocabulary. */
+  /** ClinGen category for a low-penetrance variant or a disease risk allele. */
   "code": Def_ClingenLowPenetrance2024Code;
-  /** Tag identifying the `clingen_low_penetrance_2024` form. */
+  /** Selects which vocabulary defines the reported code. This branch uses `clingen_low_penetrance_2024`. */
   "system": "clingen_low_penetrance_2024";
 } | {
-  /** amp_asco_cap_2017_tier vocabulary. */
+  /** 2017 AMP/ASCO/CAP tier for a somatic variant's clinical significance. */
   "code": Def_AmpAscoCap2017TierCode;
-  /** Tag identifying the `amp_asco_cap_2017_tier` form. */
+  /** Selects which vocabulary defines the reported code. This branch uses `amp_asco_cap_2017_tier`. */
   "system": "amp_asco_cap_2017_tier";
 } | {
-  /** amp_asco_cap_2017_level vocabulary. */
+  /** 2017 AMP/ASCO/CAP evidence level underlying the somatic interpretation. */
   "code": Def_AmpAscoCap2017LevelCode;
-  /** Tag identifying the `amp_asco_cap_2017_level` form. */
+  /** Selects which vocabulary defines the reported code. This branch uses `amp_asco_cap_2017_level`. */
   "system": "amp_asco_cap_2017_level";
 } | {
-  /** clingen_cgc_vicc_2022 vocabulary. */
+  /** ClinGen, CGC and VICC classification of whether a somatic variant promotes cancer. */
   "code": Def_ClingenCgcVicc2022Code;
-  /** Tag identifying the `clingen_cgc_vicc_2022` form. */
+  /** Selects which vocabulary defines the reported code. This branch uses `clingen_cgc_vicc_2022`. */
   "system": "clingen_cgc_vicc_2022";
 } | {
-  /** ClinVar classification type. */
+  /** Kind of assessment submitted to ClinVar, such as germline pathogenicity. */
   "code": Def_ClinvarClassificationCode;
-  /** Tag identifying the `clinvar_classification_type` form. */
+  /** Selects which vocabulary defines the reported code. This branch uses `clinvar_classification_type`. */
   "system": "clinvar_classification_type";
 } | {
   /** Sequence Ontology consequence or edit. */
   "code": Def_SoCode;
-  /** Tag identifying the `so` form. */
+  /** Selects which vocabulary defines the reported code. This branch uses `so`. */
   "system": "so";
 } | {
   /** HPO mode of inheritance. */
   "code": Def_HpoInheritanceCode;
-  /** Tag identifying the `hpo` form. */
+  /** Selects which vocabulary defines the reported code. This branch uses `hpo`. */
   "system": "hpo";
 } | {
-  /** ClinGen gene validity. */
+  /** ClinGen assessment of the evidence linking a gene to a condition. */
   "code": Def_ClingenGeneValidity2017Code;
-  /** Tag identifying the `clingen_gene_validity_2017` form. */
+  /** Selects which vocabulary defines the reported code. This branch uses `clingen_gene_validity_2017`. */
   "system": "clingen_gene_validity_2017";
 } | {
-  /** ClinGen dosage score. */
+  /** ClinGen evidence score for the effect of losing or gaining a gene copy. */
   "code": Def_ClingenDosageScoreCode;
-  /** Tag identifying the `clingen_dosage_score` form. */
+  /** Selects which vocabulary defines the reported code. This branch uses `clingen_dosage_score`. */
   "system": "clingen_dosage_score";
 };
 /** Checked prefix:local ontology identifier. */
@@ -287,46 +287,46 @@ type Def_HpoInheritanceCode = (
 type Def_NcbiGeneId = string;
 /** Evidence level code used by OncoKB. */
 type Def_OncokbLevelCode = (
-  /** OncoKB evidence level 1. */
+  /** The FDA recognizes the biomarker as predicting response to an approved therapy for this indication. */
   | "level_1"
-  /** OncoKB evidence level 2. */
+  /** Professional guidelines recommend the biomarker to predict response to an FDA-approved therapy for this indication. */
   | "level_2"
-  /** OncoKB evidence level 3A. */
+  /** Compelling clinical data support the biomarker as a predictor of drug response in this indication. */
   | "level_3a"
-  /** OncoKB evidence level 3B. */
+  /** The biomarker predicts response to an approved or investigational drug in a different indication. */
   | "level_3b"
-  /** OncoKB evidence level 4. */
+  /** Compelling biological data support the biomarker as a predictor of drug response. */
   | "level_4"
-  /** OncoKB evidence level R1. */
+  /** A standard-of-care biomarker predicts resistance to an FDA-approved therapy for this indication. */
   | "level_r1"
-  /** OncoKB evidence level R2. */
+  /** Compelling clinical evidence supports an investigational biomarker for drug resistance. */
   | "level_r2"
-  /** OncoKB evidence level DX1. */
+  /** The FDA or professional guidelines recognize this biomarker as required to diagnose the disease. */
   | "level_dx1"
-  /** OncoKB evidence level DX2. */
+  /** The FDA or professional guidelines recognize this biomarker as supporting the diagnosis. */
   | "level_dx2"
-  /** OncoKB evidence level DX3. */
+  /** Clinical evidence suggests that the biomarker may help diagnose the disease. */
   | "level_dx3"
-  /** OncoKB evidence level PX1. */
+  /** The FDA or professional guidelines recognize a prognostic association supported by adequately powered studies. */
   | "level_px1"
-  /** OncoKB evidence level PX2. */
+  /** The FDA or professional guidelines recognize a prognostic association supported by one or more small studies. */
   | "level_px2"
-  /** OncoKB evidence level PX3. */
+  /** Adequately powered clinical studies support the biomarker's prognostic association. */
   | "level_px3"
 );
 /** Oncogenicity code used by OncoKB. */
 type Def_OncokbOncogenicityCode = (
-  /** Oncogenic. */
+  /** OncoKB classifies the alteration as having a cancer-promoting effect. */
   | "oncogenic"
-  /** Likely oncogenic. */
+  /** OncoKB considers a cancer-promoting effect likely given the available evidence. */
   | "likely_oncogenic"
-  /** Likely neutral. */
+  /** OncoKB considers the alteration likely to lack an oncogenic effect. */
   | "likely_neutral"
-  /** Inconclusive. */
+  /** Available evidence does not establish an oncogenic or neutral effect. */
   | "inconclusive"
-  /** Resistance. */
+  /** OncoKB records an association with resistance to therapy. */
   | "resistance"
-  /** Unknown. */
+  /** OncoKB has not assigned an oncogenic effect. */
   | "unknown"
 );
 /** A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years. */
@@ -346,24 +346,24 @@ type Def_ProfileExpression = {
 };
 /** Source-stated Boolean relations. No node implies same-allele phase. */
 type Def_ProfileNode = {
-  /** Tag identifying the `member` form. */
+  /** Selects how the variant references in this expression are combined. This branch uses `member`. */
   "operator": "member";
-  /** Source-native variant identifier. */
+  /** Variant identifier used in the expression, in prefix:local form. */
   "record": Def_Curie;
 } | {
   /** Source operands in expression order. */
   "operands": Array<Def_ProfileNode>;
-  /** Tag identifying the `and` form. */
+  /** Selects how the variant references in this expression are combined. This branch uses `and`. */
   "operator": "and";
 } | {
   /** Source alternatives in expression order. */
   "operands": Array<Def_ProfileNode>;
-  /** Tag identifying the `or` form. */
+  /** Selects how the variant references in this expression are combined. This branch uses `or`. */
   "operator": "or";
 } | {
   /** Negated source member. */
   "operand": Def_ProfileNode;
-  /** Tag identifying the `not` form. */
+  /** Selects how the variant references in this expression are combined. This branch uses `not`. */
   "operator": "not";
 };
 /** A residue or residue interval, without a variant assertion. */
@@ -425,7 +425,7 @@ type Def_VariantRef = {
   "gene": Def_GeneRef;
   /** Original label for the gene-level change. */
   "label": Def_Text;
-  /** Tag identifying the `categorical` form. */
+  /** Selects which kind of variant or genomic subject this object describes. This branch uses `categorical`. */
   "level": "categorical";
   /** Other gene in a stated fusion. */
   "partner"?: Def_GeneRef | null;
@@ -434,35 +434,35 @@ type Def_VariantRef = {
   /** Protein site named by the source. */
   "site"?: Def_ProteinSite | null;
 } | {
-  /** Source-qualified HGVS. */
+  /** HGVS expression identifying the allele with its stated reference sequence. */
   "hgvs"?: Def_HgvsText | null;
-  /** Source identifier. */
+  /** Identifier assigned to this allele by its publisher. */
   "id"?: Def_VariantId | null;
-  /** Tag identifying the `allele` form. */
+  /** Selects which kind of variant or genomic subject this object describes. This branch uses `allele`. */
   "level": "allele";
 } | {
-  /** Source gene. */
+  /** Gene named in the protein-level assertion. */
   "gene": Def_GeneRef;
-  /** Source protein HGVS. */
+  /** HGVS expression for the change at the protein level. */
   "hgvs"?: Def_HgvsText | null;
-  /** Source protein label. */
+  /** Label supplied for the protein change when giving the assertion. */
   "label"?: Def_Text | null;
-  /** Tag identifying the `protein` form. */
+  /** Selects which kind of variant or genomic subject this object describes. This branch uses `protein`. */
   "level": "protein";
 } | {
-  /** Native unversioned VCV accession. */
+  /** ClinVar variation accession beginning with VCV, without the version suffix. */
   "accession": Def_VcvId;
-  /** Native ClinVar variation identity. */
+  /** ClinVar Variation ID for the haplotype record, in decimal digits. */
   "id": Def_ClinVarVariationId;
   /** Record kind identifying a ClinVar haplotype. */
   "kind": Def_ClinvarHaplotypeKind;
-  /** Tag identifying the `haplotype` form. */
+  /** Selects which kind of variant or genomic subject this object describes. This branch uses `haplotype`. */
   "level": "haplotype";
-  /** Complete member identities in native order. */
+  /** All listed haplotype members in the order supplied by ClinVar. */
   "members": Array<Def_ClinvarHaplotypeMember>;
   /** Reported chromosome count as text from ClinVar's `NumberOfChromosomes`. */
   "number_of_chromosomes": Def_Text;
-  /** Explicit native accession version. */
+  /** Version suffix published for the ClinVar accession. */
   "version": Def_Text;
 } | {
   /** Source label for the variant feature. */
@@ -471,49 +471,49 @@ type Def_VariantRef = {
   "feature_record"?: Def_Curie | null;
   /** Allele or protein forms stated by the source. */
   "forms"?: Array<{
-    /** Source-qualified HGVS. */
+    /** HGVS expression identifying the allele with its stated reference sequence. */
     "hgvs"?: Def_HgvsText | null;
-    /** Source identifier. */
+    /** Identifier assigned to this allele by its publisher. */
     "id"?: Def_VariantId | null;
-    /** Tag identifying the `allele` form. */
+    /** Selects which kind of variant or genomic subject this object describes. This branch uses `allele`. */
     "level": "allele";
   } | {
-    /** Source gene. */
+    /** Gene named in the protein-level assertion. */
     "gene": Def_GeneRef;
-    /** Source protein HGVS. */
+    /** HGVS expression for the change at the protein level. */
     "hgvs"?: Def_HgvsText | null;
-    /** Source protein label. */
+    /** Label supplied for the protein change when giving the assertion. */
     "label"?: Def_Text | null;
-    /** Tag identifying the `protein` form. */
+    /** Selects which kind of variant or genomic subject this object describes. This branch uses `protein`. */
     "level": "protein";
   }>;
-  /** Tag identifying the `source` form. */
+  /** Selects which kind of variant or genomic subject this object describes. This branch uses `source`. */
   "level": "source";
   /** Source variant identifier in prefix:local form. */
   "record": Def_Curie;
 } | {
   /** Exact source expression and checked member relations. */
   "expression"?: Def_ProfileExpression | null;
-  /** Complete source label. */
+  /** Exact display label that the publisher gives the compound profile. */
   "label": Def_Text;
-  /** Tag identifying the `profile` form. */
+  /** Selects which kind of variant or genomic subject this object describes. This branch uses `profile`. */
   "level": "profile";
-  /** Source member references in their native order. */
+  /** Variants listed as members, in the publisher's order. */
   "members"?: Array<{
-    /** Source-qualified HGVS. */
+    /** HGVS expression identifying the allele with its stated reference sequence. */
     "hgvs"?: Def_HgvsText | null;
-    /** Source identifier. */
+    /** Identifier assigned to this allele by its publisher. */
     "id"?: Def_VariantId | null;
-    /** Tag identifying the `allele` form. */
+    /** Selects which kind of variant or genomic subject this object describes. This branch uses `allele`. */
     "level": "allele";
   } | {
-    /** Source gene. */
+    /** Gene named in the protein-level assertion. */
     "gene": Def_GeneRef;
-    /** Source protein HGVS. */
+    /** HGVS expression for the change at the protein level. */
     "hgvs"?: Def_HgvsText | null;
-    /** Source protein label. */
+    /** Label supplied for the protein change when giving the assertion. */
     "label"?: Def_Text | null;
-    /** Tag identifying the `protein` form. */
+    /** Selects which kind of variant or genomic subject this object describes. This branch uses `protein`. */
     "level": "protein";
   } | {
     /** Source label for the variant feature. */
@@ -522,28 +522,28 @@ type Def_VariantRef = {
     "feature_record"?: Def_Curie | null;
     /** Allele or protein forms stated by the source. */
     "forms"?: Array<{
-      /** Source-qualified HGVS. */
+      /** HGVS expression identifying the allele with its stated reference sequence. */
       "hgvs"?: Def_HgvsText | null;
-      /** Source identifier. */
+      /** Identifier assigned to this allele by its publisher. */
       "id"?: Def_VariantId | null;
-      /** Tag identifying the `allele` form. */
+      /** Selects which kind of variant or genomic subject this object describes. This branch uses `allele`. */
       "level": "allele";
     } | {
-      /** Source gene. */
+      /** Gene named in the protein-level assertion. */
       "gene": Def_GeneRef;
-      /** Source protein HGVS. */
+      /** HGVS expression for the change at the protein level. */
       "hgvs"?: Def_HgvsText | null;
-      /** Source protein label. */
+      /** Label supplied for the protein change when giving the assertion. */
       "label"?: Def_Text | null;
-      /** Tag identifying the `protein` form. */
+      /** Selects which kind of variant or genomic subject this object describes. This branch uses `protein`. */
       "level": "protein";
     }>;
-    /** Tag identifying the `source` form. */
+    /** Selects which kind of variant or genomic subject this object describes. This branch uses `source`. */
     "level": "source";
     /** Source variant identifier in prefix:local form. */
     "record": Def_Curie;
   }>;
-  /** Native profile ID. */
+  /** Identifier of the compound variant profile assigned by its source. */
   "record": Def_Text;
 };
 /**  A ClinVar variation accession, possibly a haplotype or compound. */
@@ -564,9 +564,9 @@ export type PopulationFrequency = {
   "build": Def_Build;
   /** Type of data used for the observation, such as exomes or genomes. */
   "data_type"?: Def_PopulationDataType | null;
-  /** Published name of the dataset. */
+  /** Name of the source collection of population observations. */
   "dataset": Def_Text;
-  /** Published version of the dataset. */
+  /** Release identifier of the population dataset used for the observations. */
   "dataset_version": Def_Text;
   /** Reported filtering allele frequency at the 95% confidence level, as a fraction from 0 to 1. */
   "faf95"?: Def_Fraction | null;

@@ -13,7 +13,7 @@
           "properties": {
             "kind": {
               "const": "date",
-              "description": "Tag identifying the `date` form.",
+              "description": "Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `date`.",
               "type": "string"
             },
             "value": {
@@ -32,7 +32,7 @@
           "properties": {
             "kind": {
               "const": "source_text",
-              "description": "Tag identifying the `source_text` form.",
+              "description": "Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `source_text`.",
               "type": "string"
             },
             "value": {
@@ -51,7 +51,7 @@
   },
   "$id": "biodata.maude-device/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "Native device facts; administrative addresses are outside the reviewed projection.",
+  "description": "One device entry with its identifiers and details about use, removal and evaluation.",
   "properties": {
     "availability": {
       "description": "Reported device availability as text from FDA MAUDE's `device_availability`.",
@@ -61,28 +61,28 @@
       ]
     },
     "brand_name": {
-      "description": "Source brand name, retaining present empty text.",
+      "description": "Trade or proprietary name of the device.",
       "type": [
         "string",
         "null"
       ]
     },
     "catalog_number": {
-      "description": "Source catalog number, retaining present empty text.",
+      "description": "Catalog number for ordering or identifying the device.",
       "type": [
         "string",
         "null"
       ]
     },
     "combination_product_flag": {
-      "description": "Source combination product flag, retaining present empty text.",
+      "description": "Indicates whether the reporter identified it as a combination product.",
       "type": [
         "string",
         "null"
       ]
     },
     "device_age_text": {
-      "description": "Source device age text, retaining present empty text.",
+      "description": "Device age as supplied, including any unit written in the text.",
       "type": [
         "string",
         "null"
@@ -96,7 +96,7 @@
       ]
     },
     "device_operator": {
-      "description": "Source device operator, retaining present empty text.",
+      "description": "Reporter's code for who operated the device.",
       "type": [
         "string",
         "null"
@@ -111,17 +111,17 @@
           "type": "null"
         }
       ],
-      "description": "Reported device expiration date, or the supplied text if it cannot be parsed from FDA MAUDE's `expiration_date_of_device`."
+      "description": "Reported device expiration date from FDA MAUDE's `expiration_date_of_device`. If parsing fails, this holds the supplied text."
     },
     "generic_name": {
-      "description": "Source generic name, retaining present empty text.",
+      "description": "Common name of the device as recorded by the reporter.",
       "type": [
         "string",
         "null"
       ]
     },
     "implant_flag": {
-      "description": "Source implant flag, retaining present empty text.",
+      "description": "Reported flag for whether the device was implanted.",
       "type": [
         "string",
         "null"
@@ -136,10 +136,10 @@
           "type": "null"
         }
       ],
-      "description": "Reported implant date or year, or the supplied text if it cannot be parsed from FDA MAUDE's `implant_date_year`."
+      "description": "Reported implant date or year from FDA MAUDE's `implant_date_year`. If parsing fails, this holds the supplied text."
     },
     "lot_number": {
-      "description": "Source lot number, retaining present empty text.",
+      "description": "Lot or batch number of the device.",
       "type": [
         "string",
         "null"
@@ -160,7 +160,7 @@
       ]
     },
     "model_number": {
-      "description": "Source model number, retaining present empty text.",
+      "description": "Manufacturer's model designation for the device.",
       "type": [
         "string",
         "null"
@@ -189,7 +189,7 @@
           "type": "null"
         }
       ],
-      "description": "Date the device record was received, or the supplied text if it cannot be parsed from FDA MAUDE's `date_received`."
+      "description": "Date the device record was received from FDA MAUDE's `date_received`. If parsing fails, this holds the supplied text."
     },
     "removal_flag": {
       "description": "Flag associated with the reported removal date from FDA MAUDE's `date_removed_flag`.",
@@ -207,7 +207,7 @@
           "type": "null"
         }
       ],
-      "description": "Reported removal date or year, or the supplied text if it cannot be parsed from FDA MAUDE's `date_removed_year`."
+      "description": "Reported removal date or year from FDA MAUDE's `date_removed_year`. If parsing fails, this holds the supplied text."
     },
     "sequence": {
       "description": "Device row sequence number as text from FDA MAUDE's `device_sequence_number`.",
@@ -224,14 +224,14 @@
       ]
     },
     "udi_di": {
-      "description": "Source udi di, retaining present empty text.",
+      "description": "Device identifier portion of the Unique Device Identifier, from FDA MAUDE's `udi_di`.",
       "type": [
         "string",
         "null"
       ]
     },
     "udi_public": {
-      "description": "Source udi public, retaining present empty text.",
+      "description": "Public Unique Device Identifier text from FDA MAUDE's `udi_public`.",
       "type": [
         "string",
         "null"

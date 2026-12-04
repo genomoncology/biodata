@@ -5,30 +5,30 @@
 type Def_IdentifierNamespace = string;
 /** Source and assertion origin remain distinct provider claims. */
 type Def_OrcidAssertionSource = {
-  /** Native origin client ID. */
+  /** Identifier of the client application identified as the assertion's origin. */
   "assertion_origin_client_id"?: Def_OrcidClientId | null;
-  /** Native origin display name. */
+  /** Name displayed for the origin of the work assertion. */
   "assertion_origin_name"?: Def_Text | null;
-  /** Native assertion origin ORCID iD. */
+  /** ORCID iD of the person identified as the origin of the assertion. */
   "assertion_origin_orcid"?: Def_OrcidId | null;
-  /** Native ORCID client ID; no person identity. */
+  /** Identifier of the ORCID client application that supplied the assertion. */
   "source_client_id"?: Def_OrcidClientId | null;
-  /** Native source display name. */
+  /** Name displayed for the person or application supplying the assertion. */
   "source_name"?: Def_Text | null;
-  /** Native source ORCID iD. */
+  /** ORCID iD of the person who supplied the work assertion. */
   "source_orcid"?: Def_OrcidId | null;
 };
 /** A checked native ORCID client application identifier. The parser additionally validates ORCID checksums for legacy numeric identifiers. */
 type Def_OrcidClientId = string;
-/** Native ORCID external identifier before any article pivot. */
+/** Identifier for a work in a database outside ORCID, with its relationship to the work. */
 type Def_OrcidExternalId = {
-  /** Unchanged native identifier value. */
+  /** Identifier as written in the external database's scheme. */
   "id": Def_Text;
-  /** Open native external-id-type. */
+  /** Identifier scheme assigned in ORCID's `external-id-type`, such as DOI. */
   "namespace": Def_IdentifierNamespace;
-  /** Open native relationship, including self and part-of. */
+  /** How the identifier relates to the work, such as identifying the work itself or a containing work. */
   "relationship"?: Def_Text;
-  /** Native identifier URL. */
+  /** Link to the record named by the external identifier. */
   "url"?: Def_Text | null;
 };
 /** A checksummed ORCID iD, identifying only the requested ORCID record. The parser additionally validates the ISO 7064 checksum. */
@@ -39,30 +39,30 @@ type Def_OrcidPublicVisibility = "public" | "PUBLIC";
 type Def_PartialDate = string;
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
-/** One public summary, retained in native group order without representative selection. */
+/** One public work summary within an ORCID work group. Each summary remains a separate assertion. */
 export type OrcidWorkAssertion = {
-  /** Native display index retained without sorting. */
+  /** Display order value stored as text in the assertion. */
   "display_index"?: Def_Text | null;
-  /** Every native assertion identifier in order. */
+  /** External work identifiers attached to this assertion, in source order. */
   "external_ids"?: Array<Def_OrcidExternalId>;
-  /** Native journal title. */
+  /** Name of the journal that published this work. */
   "journal_title"?: Def_Text | null;
-  /** Native partial publication date. */
+  /** Publication date with the stated year, month or day precision. */
   "publication_date"?: Def_PartialDate | null;
   /** Source assertion identifier scoped to this ORCID record. */
   "put_code": number;
-  /** Native source and origin provenance. */
+  /** Attribution for the submitter and origin of the assertion. */
   "source"?: Def_OrcidAssertionSource | null;
-  /** Native subtitle. */
+  /** Subtitle of the work in this ORCID summary. */
   "subtitle"?: Def_Text | null;
-  /** Native title; some summaries have none. */
+  /** Title given to the work in this ORCID summary. */
   "title"?: Def_Text | null;
-  /** Native translated title. */
+  /** Translated title supplied for this work. */
   "translated_title"?: Def_Text | null;
-  /** Native work URL. */
+  /** Web address given for the work in the summary. */
   "url"?: Def_Text | null;
   /** Only public assertions belong to this product. */
   "visibility": Def_OrcidPublicVisibility;
-  /** Open native work type. */
+  /** ORCID's classification of the work, such as journal article or dataset. */
   "work_type"?: Def_Text;
 };

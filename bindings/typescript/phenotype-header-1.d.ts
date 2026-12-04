@@ -3,23 +3,23 @@
 
 /** Provenance for one source record. */
 type Def_Attribution = {
-  /** Source approval date. */
+  /** Date the publisher approved the record, with its supplied calendar precision. */
   "approved"?: Def_PartialDate | null;
-  /** Source evaluation date. */
+  /** Date the claim was evaluated by the source, with its supplied calendar precision. */
   "evaluated"?: Def_PartialDate | null;
-  /** Source publication date. */
+  /** Date the record was made public, with its supplied calendar precision. */
   "published"?: Def_PartialDate | null;
-  /** Native assertion record. */
+  /** Identifier of the record in which the publisher made the assertion. */
   "record"?: Def_Text | null;
-  /** Dataset release. */
+  /** Release of the publisher's dataset that contained this record. */
   "release"?: Def_Text | null;
   /** Source responsible for the claim. */
   "source": Def_Text;
   /** Source submitter or panel. */
   "submitter"?: Def_Text | null;
-  /** Source record link. */
+  /** URL for the published record that supports this attribution. */
   "url"?: Def_Text | null;
-  /** Record version. */
+  /** Version identifier assigned to the particular source record. */
   "version"?: Def_Text | null;
 };
 /** A finite decimal that JSON can represent without losing its value to null. */
@@ -30,18 +30,18 @@ type Def_HpId = string;
 type Def_PartialDate = string;
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
-/** One native term search candidate, without a selected identity. */
+/** Search result for a possible phenotype term with the provider's match details. */
 export type PhenotypeHeader = {
   /** Publisher identity and version when supplied. */
   "attribution": Def_Attribution;
   /** Source HP identity. */
   "id": Def_HpId;
-  /** Exact native label, including an empty value. */
+  /** Label of the matching term, including empty text if supplied. */
   "label"?: string | null;
-  /** Native search match score with no local interpretation. */
+  /** Search relevance score as supplied by the provider. */
   "match_score"?: Def_FiniteNumber | null;
-  /** Native match type label. */
+  /** Provider's category for how the query matched the term. */
   "match_type"?: string | null;
-  /** Native matched field name. */
+  /** Name of the search field in which the term matched. */
   "matched_field"?: string | null;
 };

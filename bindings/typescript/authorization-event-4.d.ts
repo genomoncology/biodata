@@ -3,30 +3,30 @@
 
 /** Provenance for one source record. */
 type Def_Attribution = {
-  /** Source approval date. */
+  /** Date the publisher approved the record, with its supplied calendar precision. */
   "approved"?: Def_PartialDate | null;
-  /** Source evaluation date. */
+  /** Date the claim was evaluated by the source, with its supplied calendar precision. */
   "evaluated"?: Def_PartialDate | null;
-  /** Source publication date. */
+  /** Date the record was made public, with its supplied calendar precision. */
   "published"?: Def_PartialDate | null;
-  /** Native assertion record. */
+  /** Identifier of the record in which the publisher made the assertion. */
   "record"?: Def_Text | null;
-  /** Dataset release. */
+  /** Release of the publisher's dataset that contained this record. */
   "release"?: Def_Text | null;
   /** Source responsible for the claim. */
   "source": Def_Text;
   /** Source submitter or panel. */
   "submitter"?: Def_Text | null;
-  /** Source record link. */
+  /** URL for the published record that supports this attribution. */
   "url"?: Def_Text | null;
-  /** Record version. */
+  /** Version identifier assigned to the particular source record. */
   "version"?: Def_Text | null;
 };
-/** A native date kept with its original role. */
+/** A date from a regulatory record together with the event or milestone it describes. */
 type Def_AuthorizationDate = {
   /** Source date at its stated precision. */
   "date": Def_PartialDate;
-  /** Native date role, without assigning approval meaning. */
+  /** Label identifying the event or milestone that this date describes. */
   "role": Def_Text;
 };
 /** A published native drug record identifier, without a consumer source prefix. */
@@ -37,19 +37,19 @@ type Def_PartialDate = string;
 type Def_Text = string;
 /** A source-scoped regulator event; never an identity-card field. */
 export type AuthorizationEvent = {
-  /** One source record and its native provenance. */
+  /** Source and record identifying the regulatory event. */
   "attribution": Def_Attribution;
-  /** All native dates with separate roles. */
+  /** Dates recorded for the event, each with its separately stated role. */
   "dates"?: Array<Def_AuthorizationDate>;
   /** Original indication scope when present. */
   "indication"?: Def_Text | null;
   /** Jurisdiction explicitly stated by the source. */
   "jurisdiction"?: Def_Text | null;
-  /** Original native event type. */
+  /** Category of regulatory event as reported, such as approval or withdrawal. */
   "kind"?: Def_Text | null;
-  /** Explicit native product number, never a synthesized first product. */
+  /** Product number when the regulator explicitly identifies a product. */
   "product_number"?: Def_Text | null;
-  /** Native regulator record identifier. */
+  /** Identifier assigned by the regulator to the record explaining the event. */
   "record": Def_DrugId;
   /** Original source status; historical positives imply no current status. */
   "status"?: Def_Text | null;

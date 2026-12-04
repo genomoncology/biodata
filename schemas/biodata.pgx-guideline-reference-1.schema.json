@@ -6,7 +6,7 @@
       "type": "string"
     },
     "PgxGuidelineGene": {
-      "description": "Source-native PgxGuidelineGene fields; no clinical interpretation.",
+      "description": "Gene listed for a CPIC guideline, with a link when supplied.",
       "properties": {
         "symbol": {
           "$ref": "#/$defs/GeneSymbol",
@@ -29,7 +29,7 @@
   },
   "$id": "biodata.pgx-guideline-reference/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "Source-native PgxGuidelineReference fields; no clinical interpretation.",
+  "description": "CPIC guideline name, URL and the drugs and genes it covers.",
   "properties": {
     "drugs": {
       "description": "Drug names listed for the guideline.",
@@ -46,11 +46,11 @@
       "type": "array"
     },
     "guideline_name": {
-      "description": "Name of the guideline.",
+      "description": "Title of the CPIC prescribing guideline covering the record.",
       "type": "string"
     },
     "guideline_url": {
-      "description": "URL of the guideline.",
+      "description": "Web address of the published CPIC prescribing guideline.",
       "format": "uri",
       "type": [
         "string",

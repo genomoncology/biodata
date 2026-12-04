@@ -3,21 +3,21 @@
 
 /** Source spelling of a gene symbol, with ASCII case-insensitive identity. */
 type Def_GeneSymbol = string;
-/** Source-native PgxGuidelineGene fields; no clinical interpretation. */
+/** Gene listed for a CPIC guideline, with a link when supplied. */
 type Def_PgxGuidelineGene = {
   /** Gene symbol supplied by CPIC. */
   "symbol": Def_GeneSymbol;
   /** URL for the gene's guideline entry. */
   "url"?: string | null;
 };
-/** Source-native PgxGuidelineReference fields; no clinical interpretation. */
+/** CPIC guideline name, URL and the drugs and genes it covers. */
 export type PgxGuidelineReference = {
   /** Drug names listed for the guideline. */
   "drugs"?: Array<string>;
   /** Gene entries listed for the guideline. */
   "genes"?: Array<Def_PgxGuidelineGene>;
-  /** Name of the guideline. */
+  /** Title of the CPIC prescribing guideline covering the record. */
   "guideline_name": string;
-  /** URL of the guideline. */
+  /** Web address of the published CPIC prescribing guideline. */
   "guideline_url"?: string | null;
 };

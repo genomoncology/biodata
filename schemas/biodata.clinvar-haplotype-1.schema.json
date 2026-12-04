@@ -17,15 +17,15 @@
       "type": "string"
     },
     "ClinvarHaplotypeMember": {
-      "description": "One source-stated member of a native ClinVar haplotype.",
+      "description": "One variant or allele listed by ClinVar as a member of a haplotype.",
       "properties": {
         "allele_id": {
           "$ref": "#/$defs/ClinVarAlleleId",
-          "description": "Native ClinVar allele identity."
+          "description": "ClinVar Allele ID for this member, in decimal digits."
         },
         "id": {
           "$ref": "#/$defs/ClinVarVariationId",
-          "description": "Native ClinVar variation identity."
+          "description": "ClinVar Variation ID for this member, in decimal digits."
         }
       },
       "required": [
@@ -49,22 +49,22 @@
   },
   "$id": "biodata.clinvar-haplotype/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "A native ClinVar haplotype, without inferred allele identity or phase.",
+  "description": "A group of variants that ClinVar records as a haplotype, with its stated members.",
   "properties": {
     "accession": {
       "$ref": "#/$defs/VcvId",
-      "description": "Native unversioned VCV accession."
+      "description": "ClinVar variation accession beginning with VCV, without the version suffix."
     },
     "id": {
       "$ref": "#/$defs/ClinVarVariationId",
-      "description": "Native ClinVar variation identity."
+      "description": "ClinVar Variation ID for the haplotype record, in decimal digits."
     },
     "kind": {
       "$ref": "#/$defs/ClinvarHaplotypeKind",
       "description": "Record kind identifying a ClinVar haplotype."
     },
     "members": {
-      "description": "Complete member identities in native order.",
+      "description": "All listed haplotype members in the order supplied by ClinVar.",
       "items": {
         "$ref": "#/$defs/ClinvarHaplotypeMember"
       },
@@ -76,7 +76,7 @@
     },
     "version": {
       "$ref": "#/$defs/Text",
-      "description": "Explicit native accession version."
+      "description": "Version suffix published for the ClinVar accession."
     }
   },
   "required": [

@@ -26,7 +26,7 @@
           "type": "null"
         }
       ],
-      "description": "Source approval date."
+      "description": "Date the publisher approved the record, with its supplied calendar precision."
     },
     "evaluated": {
       "anyOf": [
@@ -37,7 +37,7 @@
           "type": "null"
         }
       ],
-      "description": "Source evaluation date."
+      "description": "Date the claim was evaluated by the source, with its supplied calendar precision."
     },
     "published": {
       "anyOf": [
@@ -48,7 +48,7 @@
           "type": "null"
         }
       ],
-      "description": "Source publication date."
+      "description": "Date the record was made public, with its supplied calendar precision."
     },
     "record": {
       "anyOf": [
@@ -59,7 +59,7 @@
           "type": "null"
         }
       ],
-      "description": "Native assertion record."
+      "description": "Identifier of the record in which the publisher made the assertion."
     },
     "release": {
       "anyOf": [
@@ -70,7 +70,7 @@
           "type": "null"
         }
       ],
-      "description": "Dataset release."
+      "description": "Release of the publisher's dataset that contained this record."
     },
     "source": {
       "$ref": "#/$defs/Text",
@@ -96,7 +96,7 @@
           "type": "null"
         }
       ],
-      "description": "Source record link.",
+      "description": "URL for the published record that supports this attribution.",
       "format": "uri"
     },
     "version": {
@@ -108,7 +108,7 @@
           "type": "null"
         }
       ],
-      "description": "Record version."
+      "description": "Version identifier assigned to the particular source record."
     }
   },
   "required": [

@@ -7,8 +7,8 @@ type Def_Text = string;
 export type ProteinFunction = {
   /** All evidence references supplied for this text. */
   "evidence"?: Array<Def_Text>;
-  /** Native molecule qualifier; never attributed to another isoform. */
+  /** Molecule label specifying which protein or isoform this comment applies to. */
   "molecule"?: Def_Text | null;
-  /** Whole native source text, without clinical interpretation. */
+  /** Complete text of the comment from the protein database. */
   "text": Def_Text;
 };

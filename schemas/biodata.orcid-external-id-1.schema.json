@@ -17,19 +17,19 @@
   },
   "$id": "biodata.orcid-external-id/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "Native ORCID external identifier before any article pivot.",
+  "description": "Identifier for a work in a database outside ORCID, with its relationship to the work.",
   "properties": {
     "id": {
       "$ref": "#/$defs/Text",
-      "description": "Unchanged native identifier value."
+      "description": "Identifier as written in the external database's scheme."
     },
     "namespace": {
       "$ref": "#/$defs/IdentifierNamespace",
-      "description": "Open native external-id-type."
+      "description": "Identifier scheme assigned in ORCID's `external-id-type`, such as DOI."
     },
     "relationship": {
       "$ref": "#/$defs/Text",
-      "description": "Open native relationship, including self and part-of."
+      "description": "How the identifier relates to the work, such as identifying the work itself or a containing work."
     },
     "url": {
       "anyOf": [
@@ -40,7 +40,7 @@
           "type": "null"
         }
       ],
-      "description": "Native identifier URL.",
+      "description": "Link to the record named by the external identifier.",
       "format": "uri"
     }
   },

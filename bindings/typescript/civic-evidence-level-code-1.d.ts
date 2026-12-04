@@ -3,14 +3,14 @@
 
 /** Evidence level code used by CIViC. */
 export type CivicEvidenceLevelCode = (
-  /** CIViC evidence level A. */
+  /** A clinically validated association, such as one supporting regulatory approval or a practice guideline. */
   | "a"
-  /** CIViC evidence level B. */
+  /** An association supported by a clinical study more informative than a series of individual cases. */
   | "b"
-  /** CIViC evidence level C. */
+  /** An association documented in one or more individual patient case reports. */
   | "c"
-  /** CIViC evidence level D. */
+  /** A direct association observed in preclinical work, such as an experiment in a model system. */
   | "d"
-  /** CIViC evidence level E. */
+  /** An association inferred indirectly from results that did not directly test the claim. */
   | "e"
 );

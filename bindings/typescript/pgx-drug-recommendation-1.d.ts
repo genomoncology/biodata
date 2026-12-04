@@ -5,16 +5,16 @@
 type Def_Curie = string;
 /** A source-stated authority or an explicit unknown authority, represented by the string unknown. */
 type Def_IdentifierNamespace = string;
-/** An authority and its unchanged native identifier; unknown means the authority was not stated. */
+/** Identifier paired with its issuing authority. The unknown namespace means no authority was stated. */
 type Def_Identifier_int64 = {
-  /** Native identifier value, with its original scalar type and precision. */
+  /** Identifier as supplied, preserving its scalar type and precision. */
   "id": number;
-  /** Native authority spelling; the literal unknown carries an unstated authority. */
+  /** Issuing authority as written. The literal unknown represents an unstated authority. */
   "namespace": Def_IdentifierNamespace;
 };
-/** Source-native PgxDrugRecommendation fields; no clinical interpretation. */
+/** CPIC recommendation for a specific drug, with its lookup values and recommendation details. */
 export type PgxDrugRecommendation = {
-  /** Reported activity scores as text, keyed by gene. */
+  /** Activity score values for the gene results used by the recommendation, keyed by gene. */
   "activityscore"?: {
     [key: string]: string;
   } | null;
@@ -24,7 +24,7 @@ export type PgxDrugRecommendation = {
   } | null;
   /** Flag indicating whether an alternate drug is available. */
   "alternatedrugavailable"?: boolean | null;
-  /** Reported recommendation classification. */
+  /** Strength category assigned to the prescribing recommendation. */
   "classification"?: string | null;
   /** Comments supplied by CPIC. */
   "comments"?: string | null;
@@ -32,7 +32,7 @@ export type PgxDrugRecommendation = {
   "dosinginformation"?: boolean | null;
   /** Drug identifier in prefix:local form. */
   "drugid": Def_Curie;
-  /** Drug recommendation text. */
+  /** CPIC prescribing guidance for the drug and matched gene results. */
   "drugrecommendation"?: string | null;
   /** Numeric guideline identifier. */
   "guidelineid"?: Def_Identifier_int64 | null;
@@ -52,8 +52,8 @@ export type PgxDrugRecommendation = {
   "phenotypes"?: {
     [key: string]: string;
   } | null;
-  /** Reported population text. */
+  /** Population to which the recommendation applies. */
   "population"?: string | null;
-  /** Reported integer version. */
+  /** Integer revision of this CPIC record. */
   "version"?: number | null;
 };

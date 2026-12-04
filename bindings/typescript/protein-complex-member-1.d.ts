@@ -7,21 +7,21 @@ type Def_Curie = string;
 type Def_Text = string;
 /** A stated UniProt accession with an optional positive isoform number; never imputes -1. */
 type Def_UniProtIsoform = string;
-/** A native participant; names never establish a protein identity. */
+/** Member listed in the complex, with the identifier and type supplied by Complex Portal. */
 export type ProteinComplexMember = {
-  /** Native participant identifier, including non-protein identifiers. */
+  /** Identifier of the participating entity, which can name a protein or another kind of member. */
   "id": Def_Text;
-  /** Native display name. */
+  /** Label displayed for the participant in the complex. */
   "name"?: Def_Text | null;
   /** Literal supplied organism text, including non-taxonomic source sentinels. */
   "organism"?: Def_Text | null;
-  /** Literal native participant type; non-protein members remain source facts. */
+  /** Class of participating entity, such as a protein or small molecule. */
   "participant_type": Def_Text;
   /** Only an exact source-supplied protein identifier; never inferred from a name. */
   "protein"?: Def_UniProtIsoform | null;
-  /** Native stoichiometry text; no numeric imputation. */
+  /** Stoichiometry as written, such as the number of copies of the member in the complex. */
   "stoichiometry"?: Def_Text | null;
-  /** Native taxonomy identifier when supplied. */
+  /** NCBI taxonomy number reported for the participant. */
   "taxon"?: number | null;
   /** Source-supplied cross-references only. */
   "xrefs"?: Array<Def_Curie>;

@@ -5,7 +5,7 @@
 type Def_NcbiGeneId = string;
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
-/** Independently retained native gene target fields; mapping requires at least one usable key. */
+/** Gene identifier and symbol from a GTR test row. At least one usable value is required. */
 export type GtrGeneReference = {
   /** Source gene symbol, absent when only the source GeneID survives. */
   "label"?: Def_Text | null;

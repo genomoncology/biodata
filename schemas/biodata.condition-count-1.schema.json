@@ -16,7 +16,7 @@
         },
         "label": {
           "$ref": "#/$defs/Text",
-          "description": "Original concept label."
+          "description": "Name used for the concept in the source, which can be supplied without an identifier."
         }
       },
       "required": [
@@ -44,7 +44,7 @@
   "properties": {
     "condition": {
       "$ref": "#/$defs/Concept",
-      "description": "Source condition."
+      "description": "Condition for which the count was reported."
     },
     "count": {
       "description": "Count of the source's selected units.",

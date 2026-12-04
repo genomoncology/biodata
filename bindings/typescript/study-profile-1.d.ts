@@ -9,22 +9,22 @@ type Def_StudyProfileId = string;
 type Def_Text = string;
 /** Molecular profile reference with exact study membership. */
 export type StudyProfile = {
-  /** Extensible native data-type label. */
+  /** Label for the kind of values in the molecular profile. */
   "datatype"?: Def_Text | null;
-  /** Source description. */
+  /** Text describing the measurements included in this molecular profile. */
   "description"?: string | null;
-  /** Native generic assay type, absent outside those profiles. */
+  /** Assay type named for a generic assay profile. */
   "genericAssayType"?: Def_Text | null;
   /** Extensible source alteration-type label. */
   "molecularAlterationType"?: Def_Text | null;
-  /** Exact native profile ID; never constructed from a study ID. */
+  /** Identifier assigned to the molecular profile by cBioPortal. */
   "molecularProfileId": Def_StudyProfileId;
   /** Source profile name. */
   "name"?: string | null;
-  /** Native patient-level flag, not a unit inferred for other records. */
+  /** Whether the profile is marked as holding patient-level data in cBioPortal. */
   "patientLevel"?: boolean | null;
-  /** Native profile display setting. */
+  /** Whether cBioPortal shows the molecular profile on the analysis tab. */
   "showProfileInAnalysisTab"?: boolean | null;
-  /** Native profile study scope. */
+  /** Identifier of the cBioPortal study that owns the profile. */
   "studyId": Def_StudyId;
 };

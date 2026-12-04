@@ -1,7 +1,7 @@
 {
   "$id": "biodata.phenotype-hierarchy-relation/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "Native hierarchy collection that supplies the link.",
+  "description": "Whether Monarch supplies the link under its parent or child collection.",
   "enum": [
     "super_classes",
     "sub_classes"

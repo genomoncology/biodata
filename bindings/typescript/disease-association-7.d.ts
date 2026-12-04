@@ -3,53 +3,53 @@
 
 /** Provenance for one source record. */
 type Def_Attribution = {
-  /** Source approval date. */
+  /** Date the publisher approved the record, with its supplied calendar precision. */
   "approved"?: Def_PartialDate | null;
-  /** Source evaluation date. */
+  /** Date the claim was evaluated by the source, with its supplied calendar precision. */
   "evaluated"?: Def_PartialDate | null;
-  /** Source publication date. */
+  /** Date the record was made public, with its supplied calendar precision. */
   "published"?: Def_PartialDate | null;
-  /** Native assertion record. */
+  /** Identifier of the record in which the publisher made the assertion. */
   "record"?: Def_Text | null;
-  /** Dataset release. */
+  /** Release of the publisher's dataset that contained this record. */
   "release"?: Def_Text | null;
   /** Source responsible for the claim. */
   "source": Def_Text;
   /** Source submitter or panel. */
   "submitter"?: Def_Text | null;
-  /** Source record link. */
+  /** URL for the published record that supports this attribution. */
   "url"?: Def_Text | null;
-  /** Record version. */
+  /** Version identifier assigned to the particular source record. */
   "version"?: Def_Text | null;
 };
 /** Checked prefix:local ontology identifier. */
 type Def_Curie = string;
-/** A named native qualifier without an inferred role. */
+/** An additional descriptor attached to the association, with its role as supplied. */
 type Def_DiseaseAssociationQualifier = {
-  /** Original native qualifier field. */
+  /** Name of the association field that supplies this qualifier. */
   "field": Def_Text;
-  /** Native qualifier identity. */
+  /** Namespaced identifier assigned to the qualifier term. */
   "id": Def_Curie;
-  /** Native label when supplied. */
+  /** Display label supplied for the qualifier term. */
   "label"?: Def_Text | null;
 };
-/** One native association reference, with no invented display label or link. */
+/** Supporting evidence or publication with separately supplied label and link. */
 type Def_DiseaseAssociationReference = {
-  /** Native evidence or publication identity. */
+  /** Namespaced identifier of the supporting evidence or publication. */
   "id": Def_Curie;
-  /** Native label when supplied. */
+  /** Display label for the evidence or publication, when supplied. */
   "label"?: Def_Text | null;
-  /** Unchanged native link when supplied. */
+  /** Link provided for the evidence or publication, when supplied. */
   "url"?: Def_Text | null;
 };
 /**
- * One native endpoint with an identifier and an optional source label.
- * Native associations use this reference because a source may omit a display label.
+ * Concept at one end of a relationship, with its identifier and optional label.
+ * A source can provide the concept identifier without a display label.
  */
 type Def_DiseaseEndpoint = {
-  /** Exact source identifier. */
+  /** Concept identifier in its publisher's namespace. */
   "id": Def_Curie;
-  /** Source label when supplied. */
+  /** Display wording for the concept at this end of the association. */
   "label"?: Def_Text | null;
 };
 /** A finite decimal that JSON can represent without losing its value to null. */
@@ -58,58 +58,58 @@ type Def_FiniteNumber = number;
 type Def_PartialDate = string;
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
-/** A native source association without clinical interpretation. */
+/** One publisher row linking two concepts through a stated relationship. */
 export type DiseaseAssociation = {
-  /** Native agent type. */
+  /** Publisher's code for the type of agent that produced the association. */
   "agent_type"?: Def_Text | null;
-  /** Native aggregator knowledge sources; missing, null and lists remain distinct. */
+  /** Identifiers of sources that aggregated the association. Missing, null and lists are kept distinct. */
   "aggregator_knowledge_source"?: Array<Def_Curie> | null;
-  /** Native row provenance and version. */
+  /** Publisher, record and version information for the association. */
   "attribution": Def_Attribution;
-  /** Native association category. */
+  /** Ontology identifier of the class assigned to the association. */
   "category"?: Def_Curie | null;
   /** Source evidence terms; unavailable evidence stays absent. */
   "evidence"?: Array<Def_DiseaseAssociationReference> | null;
-  /** Native evidence count, distinct from returned reference count. */
+  /** Number of supporting evidence items as reported, separate from the returned references. */
   "evidence_count"?: number | null;
-  /** Native annotation count, without a computed denominator. */
+  /** Count reported for the annotation, without deriving a denominator. */
   "has_count"?: number | null;
-  /** Native percentage, never computed from another field. */
+  /** Percentage given by the publisher for the association. */
   "has_percentage"?: Def_FiniteNumber | null;
-  /** Native quotient, never computed from another field. */
+  /** Quotient given by the publisher as a ratio of two quantities. */
   "has_quotient"?: Def_FiniteNumber | null;
-  /** Native annotation total, without inferring an assayed denominator. */
+  /** Total reported for the annotation, which need not describe an assayed population. */
   "has_total"?: number | null;
-  /** Native source knowledge level. */
+  /** Publisher's characterization of the knowledge supporting the association. */
   "knowledge_level"?: Def_Text | null;
   /** Source negation; absent is not false. */
   "negated"?: boolean | null;
-  /** Native returned object. */
+  /** Concept on the object side of the association. */
   "object": Def_DiseaseEndpoint;
-  /** Native object closure. */
+  /** Identifiers in the publisher's ontology closure for the object concept. */
   "object_closure"?: Array<Def_Curie>;
   /** Original source object before source normalization. */
   "original_object"?: Def_Curie | null;
-  /** Native pre-normalization predicate, without interpretation. */
+  /** Relationship text supplied before mapping to a normalized predicate. */
   "original_predicate"?: Def_Text | null;
   /** Original source subject before source normalization. */
   "original_subject"?: Def_Curie | null;
-  /** Native source predicate. */
+  /** Namespaced relationship identifier linking the subject and object. */
   "predicate": Def_Curie;
-  /** Native primary knowledge source. */
+  /** Identifier of the original source of this association. */
   "primary_knowledge_source"?: Def_Curie | null;
-  /** Native providing collection. */
+  /** Name or identifier of the collection that supplied the association. */
   "provided_by"?: Def_Text | null;
-  /** Native publication references, without inferred links or labels. */
+  /** Publications cited for the association, with any supplied labels and links. */
   "publications"?: Array<Def_DiseaseAssociationReference>;
-  /** Native qualifiers, including frequency or onset if supplied. */
+  /** Additional descriptors such as the association's reported frequency or onset. */
   "qualifiers"?: Array<Def_DiseaseAssociationQualifier>;
   /** The exact requested concept, including a queried parent. */
   "requested_id": Def_Curie;
-  /** Native returned subject. */
+  /** Concept on the subject side of the association. */
   "subject": Def_DiseaseEndpoint;
-  /** Native subject closure. */
+  /** Identifiers in the publisher's ontology closure for the subject concept. */
   "subject_closure"?: Array<Def_Curie>;
-  /** Native subject taxon, only as supplied by the publisher. */
+  /** Taxonomic identifier for the subject, when recorded in the association. */
   "subject_taxon"?: Def_Curie | null;
 };

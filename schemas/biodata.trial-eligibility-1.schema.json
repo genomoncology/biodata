@@ -16,7 +16,7 @@
           "properties": {
             "state": {
               "const": "no_limit",
-              "description": "Tag identifying the `no_limit` form.",
+              "description": "Selects whether the registry supplied a trial age limit. This branch uses `no_limit`.",
               "type": "string"
             }
           },
@@ -34,7 +34,7 @@
             },
             "state": {
               "const": "source",
-              "description": "Tag identifying the `source` form.",
+              "description": "Selects whether the registry supplied a trial age limit. This branch uses `source`.",
               "type": "string"
             }
           },
@@ -47,7 +47,7 @@
       ]
     },
     "TrialSex": {
-      "description": "Source-native registry value.",
+      "description": "Sex eligibility category supplied by the trial registry.",
       "enum": [
         "ALL",
         "FEMALE",

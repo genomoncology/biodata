@@ -5,15 +5,15 @@
 type Def_Markdown = string;
 /** Source age limit; absence is explicit and never a fabricated number. */
 type Def_TrialAgeBound = {
-  /** Tag identifying the `no_limit` form. */
+  /** Selects whether the registry supplied a trial age limit. This branch uses `no_limit`. */
   "state": "no_limit";
 } | {
   /** Registry age expression. */
   "raw": string;
-  /** Tag identifying the `source` form. */
+  /** Selects whether the registry supplied a trial age limit. This branch uses `source`. */
   "state": "source";
 };
-/** Source-native registry value. */
+/** Sex eligibility category supplied by the trial registry. */
 type Def_TrialSex = "ALL" | "FEMALE" | "MALE";
 /** Structured eligibility fields and complete original criteria. */
 export type TrialEligibility = {

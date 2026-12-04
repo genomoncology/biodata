@@ -5,7 +5,7 @@
 type Def_Concept = {
   /** Source-stated concept identifier. */
   "id"?: Def_Curie | null;
-  /** Original concept label. */
+  /** Name used for the concept in the source, which can be supplied without an identifier. */
   "label": Def_Text;
 };
 /** Checked prefix:local ontology identifier. */
@@ -14,7 +14,7 @@ type Def_Curie = string;
 type Def_Text = string;
 /** Source-stated count for one condition. */
 export type ConditionCount = {
-  /** Source condition. */
+  /** Condition for which the count was reported. */
   "condition": Def_Concept;
   /** Count of the source's selected units. */
   "count": number;

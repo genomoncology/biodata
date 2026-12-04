@@ -3,23 +3,23 @@
 
 /** Provenance for one source record. */
 type Def_Attribution = {
-  /** Source approval date. */
+  /** Date the publisher approved the record, with its supplied calendar precision. */
   "approved"?: Def_PartialDate | null;
-  /** Source evaluation date. */
+  /** Date the claim was evaluated by the source, with its supplied calendar precision. */
   "evaluated"?: Def_PartialDate | null;
-  /** Source publication date. */
+  /** Date the record was made public, with its supplied calendar precision. */
   "published"?: Def_PartialDate | null;
-  /** Native assertion record. */
+  /** Identifier of the record in which the publisher made the assertion. */
   "record"?: Def_Text | null;
-  /** Dataset release. */
+  /** Release of the publisher's dataset that contained this record. */
   "release"?: Def_Text | null;
   /** Source responsible for the claim. */
   "source": Def_Text;
   /** Source submitter or panel. */
   "submitter"?: Def_Text | null;
-  /** Source record link. */
+  /** URL for the published record that supports this attribution. */
   "url"?: Def_Text | null;
-  /** Record version. */
+  /** Version identifier assigned to the particular source record. */
   "version"?: Def_Text | null;
 };
 /** Checked prefix:local ontology identifier. */
@@ -28,60 +28,60 @@ type Def_Curie = string;
 type Def_HpId = string;
 /** A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years. */
 type Def_PartialDate = string;
-/** Native collection counts, without summing scopes or counting patients. */
+/** Counts for one association collection and category. The counts describe associations, not patients. */
 type Def_PhenotypeAssociationCount = {
-  /** Native category. */
+  /** Ontology identifier naming the category of associations counted. */
   "category": Def_Curie;
-  /** Native closure-expanded count. */
+  /** Number of associations after applying the source's ontology closure. */
   "count"?: number | null;
-  /** Native direct count. */
+  /** Number of directly linked associations in the collection. */
   "count_direct"?: number | null;
-  /** Native count including orthologs, only when supplied. */
+  /** Number of associations after the source includes orthologs. */
   "count_with_orthologs"?: number | null;
-  /** Native category key. */
+  /** Identifier of the counted category in the source result. */
   "key": Def_Curie;
-  /** Native scope label. */
+  /** Display label of the collection or scope counted. */
   "label"?: string | null;
 };
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
-/** Native source card, with independent HPO and Monarch metadata. */
+/** Phenotype term details supplied by HPO or by Monarch. */
 export type PhenotypeCard = {
   /** Publisher provenance. */
   "attribution": Def_Attribution;
-  /** Complete native comment. */
+  /** Full curator comment attached to the HPO term. */
   "comment"?: string | null;
   /** Complete definition; empty text remains present. */
   "definition"?: string | null;
-  /** HPO native descendant count. */
+  /** Number of descendant terms reported by HPO. */
   "hpo_descendant_count"?: number | null;
   /** Whole source label. */
   "label"?: string | null;
   /** Source publication references, omitted when empty. */
   "publication_references"?: Array<Def_Curie> | null;
-  /** Exact requested identifier. */
+  /** Ontology identifier used to look up the term. */
   "requested_id": Def_HpId;
-  /** Exact returned identifier. */
+  /** Ontology identifier of the term the publisher actually returned. */
   "returned_id": Def_HpId;
-  /** Tag identifying the `hpo` form. */
+  /** Selects which publisher supplied the phenotype record. This branch uses `hpo`. */
   "source": "hpo";
 } | {
-  /** Native association counts with their original scopes. */
+  /** Association counts separated by the categories and scopes used by Monarch. */
   "association_counts"?: Array<Def_PhenotypeAssociationCount> | null;
   /** Publisher provenance. */
   "attribution": Def_Attribution;
-  /** Native deprecation fact, when supplied. */
+  /** Whether Monarch marks the term as deprecated. */
   "deprecated"?: boolean | null;
-  /** Complete native description. */
+  /** Definition or descriptive text supplied for the Monarch term. */
   "description"?: string | null;
-  /** Whole native label. */
+  /** Display label for the Monarch phenotype term. */
   "label"?: string | null;
-  /** Monarch native descendant count, independent of HPO. */
+  /** Number of descendant terms reported independently by Monarch. */
   "monarch_descendant_count"?: number | null;
-  /** Exact requested identifier. */
+  /** Ontology identifier used to look up the term. */
   "requested_id": Def_HpId;
-  /** Exact returned identifier. */
+  /** Ontology identifier of the term the publisher actually returned. */
   "returned_id": Def_HpId;
-  /** Tag identifying the `monarch` form. */
+  /** Selects which publisher supplied the phenotype record. This branch uses `monarch`. */
   "source": "monarch";
 };

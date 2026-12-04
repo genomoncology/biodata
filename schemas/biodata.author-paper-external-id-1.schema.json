@@ -15,15 +15,15 @@
   },
   "$id": "biodata.author-paper-external-id/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "An open native identifier namespace and value; no identity inference.",
+  "description": "Identifier for a paper in a named external service or database.",
   "properties": {
     "id": {
       "$ref": "#/$defs/Curie",
-      "description": "Native namespace and identifier."
+      "description": "External identifier in namespace:local form."
     },
     "namespace": {
       "$ref": "#/$defs/Text",
-      "description": "Explicit native namespace supplied with the external identifier."
+      "description": "Name of the identifier scheme used by the external service."
     }
   },
   "required": [

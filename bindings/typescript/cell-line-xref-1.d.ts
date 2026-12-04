@@ -3,20 +3,20 @@
 
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
-/** One complete native cross-reference; database and accession form the source identity. */
+/** Cross-reference to an external database record. The database and accession identify the record together. */
 export type CellLineXref = {
-  /** Native source category when supplied. */
+  /** Category assigned to the cross-reference by Cellosaurus. */
   "category"?: Def_Text | null;
-  /** Native discontinuation qualifier, including values such as probable. */
+  /** Qualifier for a discontinued entry, such as probable discontinuation. */
   "discontinued"?: Def_Text | null;
-  /** Native accession, including any internal prefix. */
+  /** Accession within that database, with any internal prefix. */
   "id": Def_Text;
-  /** Native IRI when supplied. */
+  /** Internationalized Resource Identifier of the linked entry, when supplied. */
   "iri"?: Def_Text | null;
-  /** Native display label when supplied. */
+  /** Label for the linked database entry, when supplied. */
   "label"?: Def_Text | null;
-  /** Native database name; no fixed vocabulary. */
+  /** Name of the database that owns the accession. */
   "namespace": Def_Text;
-  /** Native source URL when supplied. */
+  /** Web address of the linked entry, when supplied. */
   "url"?: Def_Text | null;
 };

@@ -31,21 +31,21 @@
           "type": "null"
         }
       ],
-      "description": "Original description."
+      "description": "Registry explanation of how the outcome is defined or measured."
     },
     "kind": {
       "$ref": "#/$defs/TrialOutcomeKind",
       "description": "Source collection."
     },
     "measure": {
-      "description": "Original measure text.",
+      "description": "Name of the outcome or endpoint measured in the trial.",
       "type": [
         "string",
         "null"
       ]
     },
     "time_frame": {
-      "description": "Original time frame.",
+      "description": "When the outcome is assessed, in the registry's original wording.",
       "type": [
         "string",
         "null"

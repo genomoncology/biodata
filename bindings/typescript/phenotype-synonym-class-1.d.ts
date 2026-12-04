@@ -3,12 +3,12 @@
 
 /** Publisher synonym relationship class. */
 export type PhenotypeSynonymClass = (
-  /**  Native exact synonym. */
+  /**  The synonym denotes the same concept as the primary term. */
   | "exact"
-  /**  Native broad synonym. */
+  /**  The synonym describes a broader concept than the primary term. */
   | "broad"
-  /**  Native narrow synonym. */
+  /**  The synonym describes a narrower concept than the primary term. */
   | "narrow"
-  /**  Native related synonym. */
+  /**  The synonym describes a related concept without an exact, broader or narrower classification. */
   | "related"
 );

@@ -7,8 +7,8 @@ type Def_PmaNumber = string;
 type Def_PmaSupplement = string;
 /** Exact executable PMA identity established by a companion row’s device cell. */
 export type PmaIdentity = {
-  /** Native base application number. */
+  /** FDA identifier for the underlying premarket approval application. */
   "pma_number": Def_PmaNumber;
-  /** Explicit native supplement when present; no S000 alias. */
+  /** FDA supplement number when a particular supplement is identified. */
   "supplement_number"?: Def_PmaSupplement | null;
 };

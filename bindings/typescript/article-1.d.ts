@@ -3,7 +3,7 @@
 
 /** One source-labelled abstract paragraph. */
 type Def_AbstractPart = {
-  /** Source label, when supplied. */
+  /** Heading that identifies the abstract section, such as Methods or Results. */
   "label"?: Def_Text | null;
   /** Whole paragraph text. */
   "text": Def_Markdown;
@@ -120,13 +120,13 @@ export type Article = ({
   "corrections"?: Array<Def_PublicationRelation>;
   /** Publication date at source precision. */
   "date"?: Def_PartialDate | null;
-  /** Checked DOI when supplied. */
+  /** Digital Object Identifier assigned to the publication, when available. */
   "doi"?: Def_Doi;
   /** Electronic publication date when different from the publication date. */
   "electronic_date"?: Def_PartialDate | null;
   /** Checked Europe PMC identifier when supplied. */
   "europepmc_id"?: Def_EuropePmcId;
-  /** Journal name. */
+  /** Name of the journal in which the article was published. */
   "journal"?: Def_Text | null;
   /** Checked PMC identifier when supplied. */
   "pmcid"?: Def_Pmcid;

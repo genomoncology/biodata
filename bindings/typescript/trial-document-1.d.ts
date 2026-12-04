@@ -42,9 +42,9 @@ export type TrialDocument = {
   "has_protocol"?: boolean | null;
   /** Source says this contains a statistical analysis plan. */
   "has_sap"?: boolean | null;
-  /** Native document type abbreviation. */
+  /** Abbreviation for the kind of document attached to the study. */
   "kind"?: string | null;
-  /** Source label. */
+  /** Document title displayed by the trial registry, when supplied. */
   "label"?: string | null;
   /** No blanket reuse license is inferred from registry availability. */
   "license": Def_License;

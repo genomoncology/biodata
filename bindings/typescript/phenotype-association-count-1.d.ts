@@ -3,18 +3,18 @@
 
 /** Checked prefix:local ontology identifier. */
 type Def_Curie = string;
-/** Native collection counts, without summing scopes or counting patients. */
+/** Counts for one association collection and category. The counts describe associations, not patients. */
 export type PhenotypeAssociationCount = {
-  /** Native category. */
+  /** Ontology identifier naming the category of associations counted. */
   "category": Def_Curie;
-  /** Native closure-expanded count. */
+  /** Number of associations after applying the source's ontology closure. */
   "count"?: number | null;
-  /** Native direct count. */
+  /** Number of directly linked associations in the collection. */
   "count_direct"?: number | null;
-  /** Native count including orthologs, only when supplied. */
+  /** Number of associations after the source includes orthologs. */
   "count_with_orthologs"?: number | null;
-  /** Native category key. */
+  /** Identifier of the counted category in the source result. */
   "key": Def_Curie;
-  /** Native scope label. */
+  /** Display label of the collection or scope counted. */
   "label"?: string | null;
 };

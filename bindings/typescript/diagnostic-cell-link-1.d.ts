@@ -5,6 +5,6 @@
 export type DiagnosticCellLink = {
   /** Original source URL. */
   "href": string;
-  /** Native label when the capture supplies one. */
+  /** Text displayed for the link in the table cell, when supplied. */
   "label"?: string | null;
 };

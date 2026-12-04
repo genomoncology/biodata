@@ -10,15 +10,15 @@
   },
   "$id": "biodata.protein-structure-property/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "A native cross-reference property pair.",
+  "description": "One property attached to the protein structure cross-reference.",
   "properties": {
     "key": {
       "$ref": "#/$defs/Text",
-      "description": "Native property key."
+      "description": "Name of the property, such as method or resolution."
     },
     "value": {
       "$ref": "#/$defs/Text",
-      "description": "Native property value, without interpreting residue coverage."
+      "description": "Value written for the property, including any stated unit or range."
     }
   },
   "required": [

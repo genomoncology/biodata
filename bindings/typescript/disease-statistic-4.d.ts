@@ -3,23 +3,23 @@
 
 /** Provenance for one source record. */
 type Def_Attribution = {
-  /** Source approval date. */
+  /** Date the publisher approved the record, with its supplied calendar precision. */
   "approved"?: Def_PartialDate | null;
-  /** Source evaluation date. */
+  /** Date the claim was evaluated by the source, with its supplied calendar precision. */
   "evaluated"?: Def_PartialDate | null;
-  /** Source publication date. */
+  /** Date the record was made public, with its supplied calendar precision. */
   "published"?: Def_PartialDate | null;
-  /** Native assertion record. */
+  /** Identifier of the record in which the publisher made the assertion. */
   "record"?: Def_Text | null;
-  /** Dataset release. */
+  /** Release of the publisher's dataset that contained this record. */
   "release"?: Def_Text | null;
   /** Source responsible for the claim. */
   "source": Def_Text;
   /** Source submitter or panel. */
   "submitter"?: Def_Text | null;
-  /** Source record link. */
+  /** URL for the published record that supports this attribution. */
   "url"?: Def_Text | null;
-  /** Record version. */
+  /** Version identifier assigned to the particular source record. */
   "version"?: Def_Text | null;
 };
 /** A finite decimal that JSON can represent without losing its value to null. */
@@ -28,24 +28,24 @@ type Def_FiniteNumber = number;
 type Def_PartialDate = string;
 /** Source estimate and uncertainty without computed quantities. */
 type Def_StatisticEstimate = {
-  /** Native count; no inferred denominator. */
+  /** Number reported in the row's count column. Its denominator is not derived here. */
   "count"?: number | null;
-  /** Native lower confidence bound. */
+  /** Lower limit of the reported confidence interval, with its published unit. */
   "lower_ci"?: Def_WithUnit_FiniteNumber_Text | null;
-  /** Native standard error. */
+  /** Standard error of the estimate, with its published unit. */
   "standard_error"?: Def_WithUnit_FiniteNumber_Text | null;
-  /** Native upper confidence bound. */
+  /** Upper limit of the reported confidence interval, with its published unit. */
   "upper_ci"?: Def_WithUnit_FiniteNumber_Text | null;
-  /** Native estimate. */
+  /** Numerical estimate with the unit supplied by the publisher. */
   "value"?: Def_WithUnit_FiniteNumber_Text | null;
 };
-/** One source-native selector without a local interpretation. */
+/** Source dimensions and filters used to select statistics. */
 type Def_StatisticSelector = {
   /** Source selector code. */
   "code": Def_Text;
-  /** Publisher label when supplied. */
+  /** Display wording for the selected dimension value. */
   "label"?: Def_Text | null;
-  /** Source field name. */
+  /** Dimension used to filter the statistics request, such as sex or age. */
   "name": Def_Text;
 };
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
@@ -57,11 +57,11 @@ type Def_WithUnit_FiniteNumber_Text = {
   /** Unchanged numeric source value. */
   "value": Def_FiniteNumber;
 };
-/** One native statistics row with requested and returned dimensions. */
+/** A published statistic with requested and returned dimensions kept separately. */
 export type DiseaseStatistic = {
   /** Publisher record and dataset version when supplied. */
   "attribution": Def_Attribution;
-  /** Native measure name. */
+  /** Name of the quantity measured in the statistics row. */
   "measure": Def_Text;
   /** Modeled estimate kept separately. */
   "modeled"?: Def_StatisticEstimate | null;
@@ -69,10 +69,10 @@ export type DiseaseStatistic = {
   "observed"?: Def_StatisticEstimate | null;
   /** Settings sent to the publisher. */
   "requested_selectors"?: Array<Def_StatisticSelector>;
-  /** Explicit selected native site ID. */
+  /** Identifier of the disease site selected in the request. */
   "requested_site": Def_Text;
   /** Settings actually returned, never filled from request. */
   "returned_selectors"?: Array<Def_StatisticSelector>;
-  /** Native annual row year. */
+  /** Calendar year associated with the annual result. */
   "year"?: number | null;
 };

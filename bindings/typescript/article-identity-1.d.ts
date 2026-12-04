@@ -19,7 +19,7 @@ export type ArticleIdentity = ({
 } | {
   "pmcid": unknown;
 }) & ({
-  /** Checked DOI when supplied. */
+  /** Digital Object Identifier assigned to the publication, when available. */
   "doi"?: Def_Doi;
   /** Checked Europe PMC identifier when supplied. */
   "europepmc_id"?: Def_EuropePmcId;

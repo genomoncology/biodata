@@ -3,11 +3,11 @@
 
 /** A source-stated authority or an explicit unknown authority, represented by the string unknown. */
 type Def_IdentifierNamespace = string;
-/** An authority and its unchanged native identifier; unknown means the authority was not stated. */
+/** Identifier paired with its issuing authority. The unknown namespace means no authority was stated. */
 type Def_Identifier_NonZeroU64 = {
-  /** Native identifier value, with its original scalar type and precision. */
+  /** Identifier as supplied, preserving its scalar type and precision. */
   "id": number;
-  /** Native authority spelling; the literal unknown carries an unstated authority. */
+  /** Issuing authority as written. The literal unknown represents an unstated authority. */
   "namespace": Def_IdentifierNamespace;
 };
 /** A checked human Reactome stable pathway identifier. */
@@ -16,20 +16,20 @@ type Def_ReactomeId = string;
 type Def_Text = string;
 /** An event object or unresolved integer reference; never the parent's inferred ID. */
 export type PathwayEventRef = {
-  /** Positive native database reference. */
+  /** Positive integer identifier assigned to the event by Reactome. */
   "db_id": Def_Identifier_NonZeroU64;
-  /** Tag identifying the `database` form. */
+  /** Selects whether the Reactome event is an identifier or an expanded record. This branch uses `database`. */
   "kind": "database";
 } | {
-  /** Native object database identity. */
+  /** Positive integer identifying this event within Reactome. */
   "db_id": Def_Identifier_NonZeroU64;
-  /** Native stable identity when present, never copied from the pathway. */
+  /** Reactome stable identifier for the event, when supplied. */
   "id"?: Def_ReactomeId | null;
-  /** Tag identifying the `object` form. */
+  /** Selects whether the Reactome event is an identifier or an expanded record. This branch uses `object`. */
   "kind": "object";
-  /** Whole native display name. */
+  /** Name used to display this event in Reactome. */
   "name"?: Def_Text | null;
-  /** Native class; a reaction is not automatically a pathway. */
+  /** Reactome class of the event, which can distinguish a reaction from a pathway. */
   "schema_class"?: Def_Text | null;
   /** Publisher record URL for the event's own stable identity, never the parent pathway. */
   "source_url"?: Def_Text | null;

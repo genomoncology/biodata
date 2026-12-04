@@ -7,34 +7,34 @@ type Def_Curie = string;
 type Def_GeneSymbol = string;
 /** A source-stated authority or an explicit unknown authority, represented by the string unknown. */
 type Def_IdentifierNamespace = string;
-/** An authority and its unchanged native identifier; unknown means the authority was not stated. */
+/** Identifier paired with its issuing authority. The unknown namespace means no authority was stated. */
 type Def_Identifier_int64 = {
-  /** Native identifier value, with its original scalar type and precision. */
+  /** Identifier as supplied, preserving its scalar type and precision. */
   "id": number;
-  /** Native authority spelling; the literal unknown carries an unstated authority. */
+  /** Issuing authority as written. The literal unknown represents an unstated authority. */
   "namespace": Def_IdentifierNamespace;
 };
 /** Positive PubMed identifier. */
 type Def_Pmid = string;
-/** Source-native PgxPair fields; no clinical interpretation. */
+/** CPIC record linking a gene to a drug, with related guidance and evidence classifications. */
 export type PgxPair = {
-  /** Reported ClinPGx level. */
+  /** ClinPGx evidence level associated with the gene-drug pair. */
   "clinpgxlevel"?: string | null;
-  /** Reported CPIC level. */
+  /** CPIC's gene-drug actionability category for the pair. */
   "cpiclevel"?: string | null;
   /** Drug identifier in prefix:local form. */
   "drugid"?: Def_Curie | null;
-  /** Reported drug name. */
+  /** Name of the drug to which the record applies. */
   "drugname"?: string | null;
   /** Gene symbol supplied by CPIC. */
   "genesymbol": Def_GeneSymbol;
-  /** Name of the guideline. */
+  /** Title of the CPIC prescribing guideline covering the record. */
   "guidelinename"?: string | null;
-  /** URL of the guideline. */
+  /** Web address of the published CPIC prescribing guideline. */
   "guidelineurl"?: string | null;
   /** Numeric identifier for the gene-drug pair. */
   "pairid": Def_Identifier_int64;
-  /** Reported pharmacogenetic testing text. */
+  /** CPIC's assessment of whether pharmacogenetic testing is appropriate for this pair. */
   "pgxtesting"?: string | null;
   /** PubMed identifiers cited for the pair. */
   "pmids"?: Array<Def_Pmid> | null;

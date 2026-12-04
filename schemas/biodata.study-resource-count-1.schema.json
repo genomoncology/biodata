@@ -20,32 +20,32 @@
   },
   "$id": "biodata.study-resource-count/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "One native resource scope; counts remain attached to its study and resource.",
+  "description": "Counts and display metadata attached to one resource within a study.",
   "properties": {
     "cancerStudyIdentifier": {
       "$ref": "#/$defs/StudyId",
       "description": "Exact resource study scope."
     },
     "description": {
-      "description": "Native resource description.",
+      "description": "Text explaining what the study resource contains.",
       "type": [
         "string",
         "null"
       ]
     },
     "displayName": {
-      "description": "Native resource display name.",
+      "description": "Label used to display the resource in cBioPortal.",
       "type": [
         "string",
         "null"
       ]
     },
     "openByDefault": {
-      "description": "Native access/display setting, not a reuse license.",
+      "description": "Whether cBioPortal opens this resource by default.",
       "type": "boolean"
     },
     "patientCount": {
-      "description": "Native patient count within this resource only.",
+      "description": "Number of patients counted within this resource alone.",
       "format": "uint64",
       "minimum": 0,
       "type": [
@@ -62,11 +62,11 @@
           "type": "null"
         }
       ],
-      "description": "Native priority string, without numeric reinterpretation."
+      "description": "Source priority setting as text, with its original spelling."
     },
     "resourceId": {
       "$ref": "#/$defs/StudyResourceId",
-      "description": "Native resource ID."
+      "description": "cBioPortal identifier for the resource within the study."
     },
     "resourceType": {
       "anyOf": [
@@ -77,10 +77,10 @@
           "type": "null"
         }
       ],
-      "description": "Extensible native resource type, not a derived count unit."
+      "description": "Category assigned to the resource by cBioPortal, independent of the units of its counts."
     },
     "sampleCount": {
-      "description": "Native count within this resource only.",
+      "description": "Number of samples counted within this resource alone.",
       "format": "uint64",
       "minimum": 0,
       "type": [

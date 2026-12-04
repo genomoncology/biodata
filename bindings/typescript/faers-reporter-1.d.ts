@@ -5,6 +5,6 @@
 export type FaersReporter = {
   /** Reporter's country code as text, retaining empty strings from FDA FAERS's `reportercountry`. */
   "country"?: string | null;
-  /** Native qualification string, including a present empty value. */
+  /** Reporter qualification code as supplied, including an empty string. */
   "qualification"?: string | null;
 };

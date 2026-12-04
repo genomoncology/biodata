@@ -1,7 +1,7 @@
 {
   "$defs": {
     "TrialOfficialRole": {
-      "description": "Native overall official role.",
+      "description": "Role held by an official responsible for the study as a whole.",
       "enum": [
         "SUB_INVESTIGATOR",
         "PRINCIPAL_INVESTIGATOR",

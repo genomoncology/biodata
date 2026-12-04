@@ -1,7 +1,7 @@
 {
   "$defs": {
     "CellLineGene": {
-      "description": "A native variation gene member with only a source-supplied HGNC identity.",
+      "description": "Gene named in a variation entry, with a Cellosaurus-supplied HGNC identifier when available.",
       "properties": {
         "hgnc": {
           "anyOf": [
@@ -25,7 +25,7 @@
       "type": "object"
     },
     "CellLineProvenance": {
-      "description": "One complete native source row; reference, institution and database provenance stay independent.",
+      "description": "Source for a variation entry, with the publication, institution or database details kept separately.",
       "properties": {
         "institution": {
           "anyOf": [
@@ -36,7 +36,7 @@
               "type": "null"
             }
           ],
-          "description": "Native institution name if supplied."
+          "description": "Name of the institution credited for the variation entry."
         },
         "reference": {
           "anyOf": [
@@ -47,7 +47,7 @@
               "type": "null"
             }
           ],
-          "description": "Native publication reference if supplied."
+          "description": "Publication cited as the source of the variation entry."
         },
         "value": {
           "anyOf": [
@@ -58,7 +58,7 @@
               "type": "null"
             }
           ],
-          "description": "Native institution value if supplied."
+          "description": "Value attached to the institution in the provenance entry."
         },
         "xref": {
           "anyOf": [
@@ -69,17 +69,17 @@
               "type": "null"
             }
           ],
-          "description": "Complete native database provenance if supplied."
+          "description": "Database entry credited as the source of the variation."
         }
       },
       "type": "object"
     },
     "CellLineReference": {
-      "description": "One native internal publication reference, without requiring PubMed.",
+      "description": "Publication reference as written in the Cellosaurus record.",
       "properties": {
         "resource_internal_ref": {
           "$ref": "#/$defs/Text",
-          "description": "Complete native resource reference, for example PubMed=9305600."
+          "description": "Database and identifier in the Cellosaurus resource notation, such as PubMed=9305600."
         }
       },
       "required": [
@@ -88,7 +88,7 @@
       "type": "object"
     },
     "CellLineXref": {
-      "description": "One complete native cross-reference; database and accession form the source identity.",
+      "description": "Cross-reference to an external database record. The database and accession identify the record together.",
       "properties": {
         "category": {
           "anyOf": [
@@ -99,7 +99,7 @@
               "type": "null"
             }
           ],
-          "description": "Native source category when supplied."
+          "description": "Category assigned to the cross-reference by Cellosaurus."
         },
         "discontinued": {
           "anyOf": [
@@ -110,11 +110,11 @@
               "type": "null"
             }
           ],
-          "description": "Native discontinuation qualifier, including values such as probable."
+          "description": "Qualifier for a discontinued entry, such as probable discontinuation."
         },
         "id": {
           "$ref": "#/$defs/Text",
-          "description": "Native accession, including any internal prefix."
+          "description": "Accession within that database, with any internal prefix."
         },
         "iri": {
           "anyOf": [
@@ -125,7 +125,7 @@
               "type": "null"
             }
           ],
-          "description": "Native IRI when supplied."
+          "description": "Internationalized Resource Identifier of the linked entry, when supplied."
         },
         "label": {
           "anyOf": [
@@ -136,11 +136,11 @@
               "type": "null"
             }
           ],
-          "description": "Native display label when supplied."
+          "description": "Label for the linked database entry, when supplied."
         },
         "namespace": {
           "$ref": "#/$defs/Text",
-          "description": "Native database name; no fixed vocabulary."
+          "description": "Name of the database that owns the accession."
         },
         "url": {
           "anyOf": [
@@ -151,7 +151,7 @@
               "type": "null"
             }
           ],
-          "description": "Native source URL when supplied.",
+          "description": "Web address of the linked entry, when supplied.",
           "format": "uri"
         }
       },
@@ -177,7 +177,7 @@
   },
   "$id": "biodata.cell-line-variation/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "One complete native variation row; descriptions do not become normalized alleles.",
+  "description": "One Cellosaurus variation description with its qualifiers and supporting references.",
   "properties": {
     "description": {
       "anyOf": [
@@ -188,10 +188,10 @@
           "type": "null"
         }
       ],
-      "description": "Complete native mutation description including all coordinate spellings."
+      "description": "Full description of the mutation, including any coordinates as written."
     },
     "genes": {
-      "description": "Every native gene member, including both fusion members.",
+      "description": "All genes named in the variation, including both genes of a fusion when supplied.",
       "items": {
         "$ref": "#/$defs/CellLineGene"
       },
@@ -206,7 +206,7 @@
           "type": "null"
         }
       ],
-      "description": "Native open mutation label."
+      "description": "Mutation category attached to the variation entry."
     },
     "note": {
       "anyOf": [
@@ -217,17 +217,17 @@
           "type": "null"
         }
       ],
-      "description": "Complete native variation note."
+      "description": "Additional text attached to the variation entry."
     },
     "provenance": {
-      "description": "Every native provenance row in source order; no PMID is required.",
+      "description": "Sources credited for the variation, in the order listed by Cellosaurus.",
       "items": {
         "$ref": "#/$defs/CellLineProvenance"
       },
       "type": "array"
     },
     "references": {
-      "description": "Every other variation cross-reference in native order.",
+      "description": "Linked database entries for the variation, in the order listed by Cellosaurus.",
       "items": {
         "$ref": "#/$defs/CellLineXref"
       },
@@ -242,7 +242,7 @@
           "type": "null"
         }
       ],
-      "description": "Native open variation label."
+      "description": "Category of the variation reported by Cellosaurus."
     },
     "zygosity": {
       "anyOf": [
@@ -253,7 +253,7 @@
           "type": "null"
         }
       ],
-      "description": "Native zygosity label; absence is not inferred."
+      "description": "Reported zygosity of the variation, when supplied."
     }
   },
   "title": "CellLineVariation",

@@ -89,7 +89,7 @@
           "properties": {
             "kind": {
               "const": "date",
-              "description": "Tag identifying the `date` form.",
+              "description": "Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `date`.",
               "type": "string"
             },
             "value": {
@@ -108,7 +108,7 @@
           "properties": {
             "kind": {
               "const": "source_text",
-              "description": "Tag identifying the `source_text` form.",
+              "description": "Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `source_text`.",
               "type": "string"
             },
             "value": {
@@ -127,7 +127,7 @@
   },
   "$id": "biodata.faers-drug/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "One independent native drug row; no join to a reaction row.",
+  "description": "One report entry for a drug, recorded separately from the reaction entries.",
   "properties": {
     "action_taken": {
       "description": "Reported action taken with the drug, as a code string from FDA FAERS's `actiondrug`.",
@@ -215,7 +215,7 @@
           "type": "null"
         }
       ],
-      "description": "Date drug use ended, or the supplied text if the date cannot be parsed from FDA FAERS's `drugenddate`."
+      "description": "Date drug use ended from FDA FAERS's `drugenddate`. If parsing fails, this holds the supplied text."
     },
     "end_date_format": {
       "description": "E2B format code for the end date as text from FDA FAERS's `drugenddateformat`.",
@@ -279,7 +279,7 @@
           "type": "null"
         }
       ],
-      "description": "Date drug use started, or the supplied text if the date cannot be parsed from FDA FAERS's `drugstartdate`."
+      "description": "Date drug use started from FDA FAERS's `drugstartdate`. If parsing fails, this holds the supplied text."
     },
     "start_date_format": {
       "description": "E2B format code for the start date as text from FDA FAERS's `drugstartdateformat`.",

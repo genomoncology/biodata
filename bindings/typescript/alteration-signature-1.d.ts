@@ -46,7 +46,7 @@ export type Signature = {
   /** Tumor mutation burden. */
   "tmb": Def_Level;
 } | {
-  /** Polygenic risk. */
+  /** Stated genetic risk based on the combined effects of multiple variants. */
   "polygenic_risk": Def_Level;
 } | {
   /** Homologous recombination deficiency. */

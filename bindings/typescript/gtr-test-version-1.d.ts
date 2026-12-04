@@ -7,19 +7,19 @@ type Def_GtrTestId = string;
 export type GtrTestVersion = {
   /** Laboratory CLIA number as text from NCBI GTR's `CLIA_number`. */
   "CLIA_number": string;
-  /** Condition identifiers as reported. */
+  /** Identifying codes for conditions associated with the test, retained as one cell. */
   "condition_identifiers": string;
   /** Drug responses listed for the test as text. */
   "drug_responses": string;
-  /** Country of the facility as text. */
+  /** Country in which the laboratory facility operates. */
   "facility_country": string;
   /** Postal code for the facility as text. */
   "facility_postcode": string;
-  /** State of the facility as text. */
+  /** State or province of the laboratory's facility. */
   "facility_state": string;
   /** Genes listed for the test as text. */
   "genes": string;
-  /** Indication types as reported. */
+  /** Categories of clinical indications attached to the test. */
   "indication_types": string;
   /** Inheritance labels as reported. */
   "inheritances": string;
@@ -33,7 +33,7 @@ export type GtrTestVersion = {
   "lab_test_id": string;
   /** Laboratory's name for the test. */
   "lab_test_name": string;
-  /** Reported last update date as text. */
+  /** Date the test record was last updated, in YYYY-MM-DD when supplied. */
   "last_touch_date": string;
   /** Manufacturer's name for the test. */
   "manufacturer_test_name": string;
@@ -41,25 +41,25 @@ export type GtrTestVersion = {
   "method_categories": string;
   /** Test methods as reported. */
   "methods": string;
-  /** Name of the institution as reported. */
+  /** Institution associated with the laboratory offering this test. */
   "name_of_institution": string;
-  /** Laboratory name as reported. */
+  /** Name of the laboratory that offers this test. */
   "name_of_laboratory": string;
-  /** Current status as text. */
+  /** GTR flag for whether this row is the current version of the test. A value of 1 marks the current version. */
   "now_current": string;
   /** Test platforms as reported. */
   "platforms": string;
-  /** State license numbers as text. */
+  /** Identifiers assigned to the laboratory's state licenses, retained as one cell. */
   "state_license_numbers": string;
-  /** State licenses as reported. */
+  /** State licensing information reported for the laboratory, as a single cell. */
   "state_licenses": string;
   /** Complete accession and version. */
   "test_accession_ver": Def_GtrTestId;
-  /** Test creation date as text. */
+  /** Date this test record was created, in YYYY-MM-DD when supplied. */
   "test_create_date": string;
   /** Whether the test is marked current, as text from NCBI GTR's `test_currStat`. */
   "test_currStat": string;
-  /** Test deletion date as text. */
+  /** Date this test record was deleted, in YYYY-MM-DD when supplied. */
   "test_deletion_date": string;
   /** Reported test development category as text. */
   "test_development": string;

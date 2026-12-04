@@ -8,14 +8,14 @@
   },
   "$id": "biodata.pgx-object-reference/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "Source-native PgxObjectReference fields; no clinical interpretation.",
+  "description": "ClinPGx reference to a related record, identified by its accession and optional object class, name or symbol.",
   "properties": {
     "id": {
       "$ref": "#/$defs/ClinPgxAccession",
       "description": "Published record identifier."
     },
     "name": {
-      "description": "Display name supplied by the source.",
+      "description": "Name of the related ClinPGx record.",
       "type": [
         "string",
         "null"

@@ -11,7 +11,7 @@ export type MatchKind = (
   | "alias"
   /**  NCBI-only alias. */
   | "ncbi_alias"
-  /**  HGNC identifier. */
+  /**  Stable identifier assigned by HGNC in HGNC:number form. */
   | "hgnc_id"
   /**  NCBI Gene identifier. */
   | "entrez_id"

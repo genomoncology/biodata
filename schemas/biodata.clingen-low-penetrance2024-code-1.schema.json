@@ -12,10 +12,10 @@
   "title": "ClingenLowPenetrance2024Code",
   "type": "string",
   "x-enum-descriptions": [
-    "Pathogenic, low penetrance.",
-    "Likely pathogenic, low penetrance.",
-    "Established risk allele.",
-    "Likely risk allele.",
-    "Uncertain risk allele."
+    "A disease-causing variant that manifests in only a fraction of carriers.",
+    "A variant likely to cause disease, with disease manifesting in only a fraction of carriers.",
+    "Association studies provide strong evidence that the allele increases disease risk.",
+    "Association studies support an increase in disease risk with intermediate confidence.",
+    "Some evidence links the allele to increased disease risk, with low confidence in the association."
   ]
 }

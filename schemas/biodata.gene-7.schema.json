@@ -346,7 +346,7 @@
     },
     "hgnc_id": {
       "$ref": "#/$defs/HgncId",
-      "description": "HGNC identifier."
+      "description": "Stable identifier assigned by HGNC in HGNC:number form."
     },
     "location": {
       "anyOf": [

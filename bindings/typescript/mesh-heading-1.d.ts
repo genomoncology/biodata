@@ -12,10 +12,10 @@ type Def_MeshQualifier = {
 type Def_Text = string;
 /** A MeSH descriptor and its qualifiers retain their independent major-topic flags. */
 export type MeshHeading = {
-  /** Source descriptor. */
+  /** Medical Subject Headings term assigned to the article. */
   "descriptor": Def_Text;
   /** Descriptor major-topic flag. */
   "major": boolean;
-  /** Source qualifiers. */
+  /** Subheadings that narrow the meaning of the assigned MeSH term. */
   "qualifiers"?: Array<Def_MeshQualifier>;
 };

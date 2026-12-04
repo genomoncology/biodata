@@ -3,40 +3,40 @@
 
 /** Provenance for one source record. */
 type Def_Attribution = {
-  /** Source approval date. */
+  /** Date the publisher approved the record, with its supplied calendar precision. */
   "approved"?: Def_PartialDate | null;
-  /** Source evaluation date. */
+  /** Date the claim was evaluated by the source, with its supplied calendar precision. */
   "evaluated"?: Def_PartialDate | null;
-  /** Source publication date. */
+  /** Date the record was made public, with its supplied calendar precision. */
   "published"?: Def_PartialDate | null;
-  /** Native assertion record. */
+  /** Identifier of the record in which the publisher made the assertion. */
   "record"?: Def_Text | null;
-  /** Dataset release. */
+  /** Release of the publisher's dataset that contained this record. */
   "release"?: Def_Text | null;
   /** Source responsible for the claim. */
   "source": Def_Text;
   /** Source submitter or panel. */
   "submitter"?: Def_Text | null;
-  /** Source record link. */
+  /** URL for the published record that supports this attribution. */
   "url"?: Def_Text | null;
-  /** Record version. */
+  /** Version identifier assigned to the particular source record. */
   "version"?: Def_Text | null;
 };
 /** A published native drug record identifier, without a consumer source prefix. */
 type Def_DrugId = string;
 /** One source record identity, without any equivalence or authorization claim. */
 type Def_DrugIdentity = {
-  /** Published native record identifier. */
+  /** Identifier of the published drug record. */
   "id": Def_DrugId;
   /** Level established by the endpoint or record type; unknown stays unknown. */
   "identity_level": Def_DrugIdentityLevel;
-  /** Original source name. */
+  /** Drug or product name as displayed by the publisher. */
   "name"?: Def_Text;
   /** Source responsible for this identity. */
   "namespace": Def_Text;
-  /** Native record type, without local classification. */
+  /** Publisher's category for this kind of drug record. */
   "type"?: Def_Text | null;
-  /** Native record URL. */
+  /** Web address of the original drug record. */
   "url"?: Def_Text | null;
 };
 /** Identity level established by the source endpoint or record type, never inferred from ID shape. */
@@ -74,16 +74,16 @@ type Def_DrugIdentityRelation = {
   "attribution": Def_Attribution;
   /** Identity at the other end of the source relation. */
   "identity": Def_DrugIdentity;
-  /** Native relationship label; no inferred equivalence. */
+  /** Publisher's label for the relationship between these drug records. */
   "relation": Def_Text;
 };
 /** A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years. */
 type Def_PartialDate = string;
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
-/** A native product record and its explicit formulation links. */
+/** A published drug product and the formulations explicitly linked to it. */
 export type DrugProduct = {
-  /** Native product provenance. */
+  /** Publisher and record information for the drug product. */
   "attribution": Def_Attribution;
   /** Only formulation relations the source states. */
   "formulations"?: Array<Def_DrugIdentityRelation>;

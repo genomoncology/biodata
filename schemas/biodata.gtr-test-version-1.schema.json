@@ -15,7 +15,7 @@
       "type": "string"
     },
     "condition_identifiers": {
-      "description": "Condition identifiers as reported.",
+      "description": "Identifying codes for conditions associated with the test, retained as one cell.",
       "type": "string"
     },
     "drug_responses": {
@@ -23,7 +23,7 @@
       "type": "string"
     },
     "facility_country": {
-      "description": "Country of the facility as text.",
+      "description": "Country in which the laboratory facility operates.",
       "type": "string"
     },
     "facility_postcode": {
@@ -31,7 +31,7 @@
       "type": "string"
     },
     "facility_state": {
-      "description": "State of the facility as text.",
+      "description": "State or province of the laboratory's facility.",
       "type": "string"
     },
     "genes": {
@@ -39,7 +39,7 @@
       "type": "string"
     },
     "indication_types": {
-      "description": "Indication types as reported.",
+      "description": "Categories of clinical indications attached to the test.",
       "type": "string"
     },
     "inheritances": {
@@ -67,7 +67,7 @@
       "type": "string"
     },
     "last_touch_date": {
-      "description": "Reported last update date as text.",
+      "description": "Date the test record was last updated, in YYYY-MM-DD when supplied.",
       "type": "string"
     },
     "manufacturer_test_name": {
@@ -83,15 +83,15 @@
       "type": "string"
     },
     "name_of_institution": {
-      "description": "Name of the institution as reported.",
+      "description": "Institution associated with the laboratory offering this test.",
       "type": "string"
     },
     "name_of_laboratory": {
-      "description": "Laboratory name as reported.",
+      "description": "Name of the laboratory that offers this test.",
       "type": "string"
     },
     "now_current": {
-      "description": "Current status as text.",
+      "description": "GTR flag for whether this row is the current version of the test. A value of 1 marks the current version.",
       "type": "string"
     },
     "platforms": {
@@ -99,11 +99,11 @@
       "type": "string"
     },
     "state_license_numbers": {
-      "description": "State license numbers as text.",
+      "description": "Identifiers assigned to the laboratory's state licenses, retained as one cell.",
       "type": "string"
     },
     "state_licenses": {
-      "description": "State licenses as reported.",
+      "description": "State licensing information reported for the laboratory, as a single cell.",
       "type": "string"
     },
     "test_accession_ver": {
@@ -111,7 +111,7 @@
       "description": "Complete accession and version."
     },
     "test_create_date": {
-      "description": "Test creation date as text.",
+      "description": "Date this test record was created, in YYYY-MM-DD when supplied.",
       "type": "string"
     },
     "test_currStat": {
@@ -119,7 +119,7 @@
       "type": "string"
     },
     "test_deletion_date": {
-      "description": "Test deletion date as text.",
+      "description": "Date this test record was deleted, in YYYY-MM-DD when supplied.",
       "type": "string"
     },
     "test_development": {

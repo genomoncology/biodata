@@ -14,14 +14,14 @@ type Def_WithUnit_FiniteNumber_Text = {
 };
 /** Source estimate and uncertainty without computed quantities. */
 export type StatisticEstimate = {
-  /** Native count; no inferred denominator. */
+  /** Number reported in the row's count column. Its denominator is not derived here. */
   "count"?: number | null;
-  /** Native lower confidence bound. */
+  /** Lower limit of the reported confidence interval, with its published unit. */
   "lower_ci"?: Def_WithUnit_FiniteNumber_Text | null;
-  /** Native standard error. */
+  /** Standard error of the estimate, with its published unit. */
   "standard_error"?: Def_WithUnit_FiniteNumber_Text | null;
-  /** Native upper confidence bound. */
+  /** Upper limit of the reported confidence interval, with its published unit. */
   "upper_ci"?: Def_WithUnit_FiniteNumber_Text | null;
-  /** Native estimate. */
+  /** Numerical estimate with the unit supplied by the publisher. */
   "value"?: Def_WithUnit_FiniteNumber_Text | null;
 };

@@ -5,12 +5,12 @@
 type Def_IdentifierNamespace = string;
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
-/** A publisher-provided trial cross-reference with its native identifier type. */
+/** A trial cross-reference with its publisher-assigned identifier and issuing authority. */
 export type TrialIdentifier = {
-  /** Native identifier value, with its original scalar type and precision. */
+  /** Identifier assigned by that authority, with the original scalar type preserved. */
   "id": Def_Text;
   /** Type reported by the publisher, when provided. */
   "id_type"?: Def_Text | null;
-  /** Native authority spelling; the literal unknown carries an unstated authority. */
+  /** Name of the issuing authority as supplied, or unknown if the authority was unstated. */
   "namespace": Def_IdentifierNamespace;
 };

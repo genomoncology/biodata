@@ -3,8 +3,8 @@
 
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
-/** One native internal publication reference, without requiring PubMed. */
+/** Publication reference as written in the Cellosaurus record. */
 export type CellLineReference = {
-  /** Complete native resource reference, for example PubMed=9305600. */
+  /** Database and identifier in the Cellosaurus resource notation, such as PubMed=9305600. */
   "resource_internal_ref": Def_Text;
 };

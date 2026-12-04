@@ -5,24 +5,24 @@
 type Def_Curie = string;
 /** Source-stated Boolean relations. No node implies same-allele phase. */
 type Def_ProfileNode = {
-  /** Tag identifying the `member` form. */
+  /** Selects how the variant references in this expression are combined. This branch uses `member`. */
   "operator": "member";
-  /** Source-native variant identifier. */
+  /** Variant identifier used in the expression, in prefix:local form. */
   "record": Def_Curie;
 } | {
   /** Source operands in expression order. */
   "operands": Array<Def_ProfileNode>;
-  /** Tag identifying the `and` form. */
+  /** Selects how the variant references in this expression are combined. This branch uses `and`. */
   "operator": "and";
 } | {
   /** Source alternatives in expression order. */
   "operands": Array<Def_ProfileNode>;
-  /** Tag identifying the `or` form. */
+  /** Selects how the variant references in this expression are combined. This branch uses `or`. */
   "operator": "or";
 } | {
   /** Negated source member. */
   "operand": Def_ProfileNode;
-  /** Tag identifying the `not` form. */
+  /** Selects how the variant references in this expression are combined. This branch uses `not`. */
   "operator": "not";
 };
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */

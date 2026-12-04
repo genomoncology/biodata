@@ -3,23 +3,23 @@
 
 /** Provenance for one source record. */
 type Def_Attribution = {
-  /** Source approval date. */
+  /** Date the publisher approved the record, with its supplied calendar precision. */
   "approved"?: Def_PartialDate | null;
-  /** Source evaluation date. */
+  /** Date the claim was evaluated by the source, with its supplied calendar precision. */
   "evaluated"?: Def_PartialDate | null;
-  /** Source publication date. */
+  /** Date the record was made public, with its supplied calendar precision. */
   "published"?: Def_PartialDate | null;
-  /** Native assertion record. */
+  /** Identifier of the record in which the publisher made the assertion. */
   "record"?: Def_Text | null;
-  /** Dataset release. */
+  /** Release of the publisher's dataset that contained this record. */
   "release"?: Def_Text | null;
   /** Source responsible for the claim. */
   "source": Def_Text;
   /** Source submitter or panel. */
   "submitter"?: Def_Text | null;
-  /** Source record link. */
+  /** URL for the published record that supports this attribution. */
   "url"?: Def_Text | null;
-  /** Record version. */
+  /** Version identifier assigned to the particular source record. */
   "version"?: Def_Text | null;
 };
 /** A published native drug record identifier, without a consumer source prefix. */
@@ -32,12 +32,12 @@ type Def_Text = string;
 export type DrugLabelReference = {
   /** Label provenance. */
   "attribution": Def_Attribution;
-  /** Published SPL set or native label record ID. */
+  /** Published identifier for the label set or individual label record. */
   "id": Def_DrugId;
   /** Source-stated revision date. */
   "revised"?: Def_PartialDate | null;
-  /** Native label URL. */
+  /** Web address of the specific drug label. */
   "url"?: Def_Text | null;
-  /** Native label revision. */
+  /** Revision identifier for this version of the drug label. */
   "version"?: Def_Text | null;
 };

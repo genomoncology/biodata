@@ -10,7 +10,7 @@
   },
   "$id": "biodata.statistic-selector/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "One source-native selector without a local interpretation.",
+  "description": "Source dimensions and filters used to select statistics.",
   "properties": {
     "code": {
       "$ref": "#/$defs/Text",
@@ -25,11 +25,11 @@
           "type": "null"
         }
       ],
-      "description": "Publisher label when supplied."
+      "description": "Display wording for the selected dimension value."
     },
     "name": {
       "$ref": "#/$defs/Text",
-      "description": "Source field name."
+      "description": "Dimension used to filter the statistics request, such as sex or age."
     }
   },
   "required": [

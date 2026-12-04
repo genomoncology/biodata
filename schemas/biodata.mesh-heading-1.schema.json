@@ -32,14 +32,14 @@
   "properties": {
     "descriptor": {
       "$ref": "#/$defs/Text",
-      "description": "Source descriptor."
+      "description": "Medical Subject Headings term assigned to the article."
     },
     "major": {
       "description": "Descriptor major-topic flag.",
       "type": "boolean"
     },
     "qualifiers": {
-      "description": "Source qualifiers.",
+      "description": "Subheadings that narrow the meaning of the assigned MeSH term.",
       "items": {
         "$ref": "#/$defs/MeshQualifier"
       },

@@ -6,29 +6,29 @@ type Def_ClinVarAlleleId = string;
 /**  A ClinVar variation record, which may represent a compound. */
 type Def_ClinVarVariationId = string;
 type Def_ClinvarHaplotypeKind = "Haplotype";
-/** One source-stated member of a native ClinVar haplotype. */
+/** One variant or allele listed by ClinVar as a member of a haplotype. */
 type Def_ClinvarHaplotypeMember = {
-  /** Native ClinVar allele identity. */
+  /** ClinVar Allele ID for this member, in decimal digits. */
   "allele_id": Def_ClinVarAlleleId;
-  /** Native ClinVar variation identity. */
+  /** ClinVar Variation ID for this member, in decimal digits. */
   "id": Def_ClinVarVariationId;
 };
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
 /**  A ClinVar variation accession, possibly a haplotype or compound. */
 type Def_VcvId = string;
-/** A native ClinVar haplotype, without inferred allele identity or phase. */
+/** A group of variants that ClinVar records as a haplotype, with its stated members. */
 export type ClinvarHaplotype = {
-  /** Native unversioned VCV accession. */
+  /** ClinVar variation accession beginning with VCV, without the version suffix. */
   "accession": Def_VcvId;
-  /** Native ClinVar variation identity. */
+  /** ClinVar Variation ID for the haplotype record, in decimal digits. */
   "id": Def_ClinVarVariationId;
   /** Record kind identifying a ClinVar haplotype. */
   "kind": Def_ClinvarHaplotypeKind;
-  /** Complete member identities in native order. */
+  /** All listed haplotype members in the order supplied by ClinVar. */
   "members": Array<Def_ClinvarHaplotypeMember>;
   /** Reported chromosome count as text from ClinVar's `NumberOfChromosomes`. */
   "number_of_chromosomes": Def_Text;
-  /** Explicit native accession version. */
+  /** Version suffix published for the ClinVar accession. */
   "version": Def_Text;
 };

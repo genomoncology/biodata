@@ -3,23 +3,23 @@
 
 /** Provenance for one source record. */
 type Def_Attribution = {
-  /** Source approval date. */
+  /** Date the publisher approved the record, with its supplied calendar precision. */
   "approved"?: Def_PartialDate | null;
-  /** Source evaluation date. */
+  /** Date the claim was evaluated by the source, with its supplied calendar precision. */
   "evaluated"?: Def_PartialDate | null;
-  /** Source publication date. */
+  /** Date the record was made public, with its supplied calendar precision. */
   "published"?: Def_PartialDate | null;
-  /** Native assertion record. */
+  /** Identifier of the record in which the publisher made the assertion. */
   "record"?: Def_Text | null;
-  /** Dataset release. */
+  /** Release of the publisher's dataset that contained this record. */
   "release"?: Def_Text | null;
   /** Source responsible for the claim. */
   "source": Def_Text;
   /** Source submitter or panel. */
   "submitter"?: Def_Text | null;
-  /** Source record link. */
+  /** URL for the published record that supports this attribution. */
   "url"?: Def_Text | null;
-  /** Record version. */
+  /** Version identifier assigned to the particular source record. */
   "version"?: Def_Text | null;
 };
 /** Checked prefix:local ontology identifier. */
@@ -28,7 +28,7 @@ type Def_Curie = string;
 type Def_DiseaseConcept = {
   /** Source-stated exact identifier. */
   "id"?: Def_Curie | null;
-  /** Native label when supplied and valid. */
+  /** Display label of the concept referenced by the record, when supplied. */
   "label"?: Def_Text;
 };
 /** A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years. */
@@ -39,7 +39,7 @@ type Def_Text = string;
 export type Disease = {
   /** Publisher record and version. */
   "attribution": Def_Attribution;
-  /** Native identity and complete primary label. */
+  /** The disease identifier and its primary display label. */
   "concept": Def_DiseaseConcept;
   /** Publisher alternatives, never an automatic replacement. */
   "consider"?: Array<Def_Curie> | null;
@@ -49,6 +49,6 @@ export type Disease = {
   "disorder_type"?: Def_Text;
   /** Publisher obsolete flag. */
   "obsolete"?: boolean | null;
-  /** Publisher explicit replacement identifiers; null preserves no native replacement. */
+  /** Identifiers that the publisher explicitly recommends in place of this term. Null means no replacement was named. */
   "replaced_by"?: Array<Def_Curie> | null;
 };

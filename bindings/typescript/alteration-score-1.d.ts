@@ -53,7 +53,7 @@ type Def_ScoringSystem = (
 );
 /** A score preserves its stated system, bound and percentage unit. */
 export type Score = {
-  /** Its exact bound. */
+  /** Exact decimal comparison, range or grade used to state the score. */
   "bound": Def_ScoreBound;
   /** Whether a percent sign was stated. */
   "percent"?: boolean;

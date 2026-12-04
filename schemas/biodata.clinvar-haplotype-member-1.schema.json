@@ -13,15 +13,15 @@
   },
   "$id": "biodata.clinvar-haplotype-member/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "One source-stated member of a native ClinVar haplotype.",
+  "description": "One variant or allele listed by ClinVar as a member of a haplotype.",
   "properties": {
     "allele_id": {
       "$ref": "#/$defs/ClinVarAlleleId",
-      "description": "Native ClinVar allele identity."
+      "description": "ClinVar Allele ID for this member, in decimal digits."
     },
     "id": {
       "$ref": "#/$defs/ClinVarVariationId",
-      "description": "Native ClinVar variation identity."
+      "description": "ClinVar Variation ID for this member, in decimal digits."
     }
   },
   "required": [

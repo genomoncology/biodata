@@ -13,24 +13,24 @@
   },
   "$id": "biodata.device-submission/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "One FDA PMA record; an absent supplement differs from a native empty base cell.",
+  "description": "An FDA premarket approval submission. A blank supplement cell identifies the base application, while an absent cell leaves the supplement unknown.",
   "properties": {
     "advisory_committee": {
-      "description": "Advisory committee as text. An empty string differs from an absent value.",
+      "description": "Code for the FDA review panel for the device category. An empty string differs from an absent value.",
       "type": [
         "string",
         "null"
       ]
     },
     "advisory_committee_description": {
-      "description": "Advisory committee description as text. An empty string differs from an absent value.",
+      "description": "Full name of the FDA review panel for the device category. An empty string differs from an absent value.",
       "type": [
         "string",
         "null"
       ]
     },
     "ao_statement": {
-      "description": "Ao statement as text. An empty string differs from an absent value.",
+      "description": "Approval order statement explaining the reason for FDA approval. An empty string differs from an absent value.",
       "type": [
         "string",
         "null"
@@ -44,21 +44,21 @@
       ]
     },
     "date_received": {
-      "description": "Date received as text. An empty string differs from an absent value.",
+      "description": "Date the FDA received the submission, in YYYY-MM-DD in openFDA. An empty string differs from an absent value.",
       "type": [
         "string",
         "null"
       ]
     },
     "decision_code": {
-      "description": "Decision code as text. An empty string differs from an absent value.",
+      "description": "FDA code for the outcome of the submission, such as approval or withdrawal. An empty string differs from an absent value.",
       "type": [
         "string",
         "null"
       ]
     },
     "decision_date": {
-      "description": "Decision date as text. An empty string differs from an absent value.",
+      "description": "Date of the FDA's decision, in YYYY-MM-DD in openFDA. An empty string differs from an absent value.",
       "type": [
         "string",
         "null"
@@ -79,7 +79,7 @@
       ]
     },
     "fed_reg_notice_date": {
-      "description": "Fed reg notice date as text. An empty string differs from an absent value.",
+      "description": "Date of the Federal Register notice, in YYYY-MM-DD in openFDA. An empty string differs from an absent value.",
       "type": [
         "string",
         "null"
@@ -94,10 +94,10 @@
     },
     "pma_number": {
       "$ref": "#/$defs/PmaNumber",
-      "description": "Native base application."
+      "description": "FDA identifier for the premarket approval application."
     },
     "product_code": {
-      "description": "Product code as text. An empty string differs from an absent value.",
+      "description": "FDA's three-letter code for the device category. An empty string differs from an absent value.",
       "type": [
         "string",
         "null"
@@ -112,17 +112,17 @@
           "type": "null"
         }
       ],
-      "description": "Native supplement cell; Some(\"\") denotes the captured base, None denotes absent."
+      "description": "Supplement number reported by FDA. A blank value identifies the base application and an absent value means the field was omitted."
     },
     "supplement_reason": {
-      "description": "Supplement reason as text. An empty string differs from an absent value.",
+      "description": "Reason for the supplement, such as a change in labeling. An empty string differs from an absent value.",
       "type": [
         "string",
         "null"
       ]
     },
     "supplement_type": {
-      "description": "Supplement type as text. An empty string differs from an absent value.",
+      "description": "Review track or category for the supplement. An empty string differs from an absent value.",
       "type": [
         "string",
         "null"

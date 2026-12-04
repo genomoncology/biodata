@@ -14,12 +14,12 @@
   "title": "ClingenGeneValidity2017Code",
   "type": "string",
   "x-enum-descriptions": [
-    "Definitive.",
-    "Strong.",
-    "Moderate.",
-    "Limited.",
-    "Disputed.",
-    "Refuted.",
-    "No known disease relationship."
+    "Strong evidence for the gene-disease relationship has been replicated over time.",
+    "Substantial genetic and supporting evidence connects the gene and disease.",
+    "Several lines of evidence support the relationship without reaching the strong category.",
+    "Some evidence supports the relationship, but the evidence base is small.",
+    "Contradictory evidence calls the reported gene-disease relationship into question.",
+    "Contradictory evidence outweighs support for the reported gene-disease relationship.",
+    "ClinGen has found no convincing reported evidence connecting the gene and disease."
   ]
 }

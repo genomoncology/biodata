@@ -3,12 +3,12 @@
 
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
-/** One source-native selector without a local interpretation. */
+/** Source dimensions and filters used to select statistics. */
 export type StatisticSelector = {
   /** Source selector code. */
   "code": Def_Text;
-  /** Publisher label when supplied. */
+  /** Display wording for the selected dimension value. */
   "label"?: Def_Text | null;
-  /** Source field name. */
+  /** Dimension used to filter the statistics request, such as sex or age. */
   "name": Def_Text;
 };

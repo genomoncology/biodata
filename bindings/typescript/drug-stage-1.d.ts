@@ -3,7 +3,7 @@
 
 /** One source development-stage field and its unchanged value. */
 export type DrugStage = {
-  /** Exact native field name. */
+  /** Name of the source field from which the reference came. */
   "field": string;
   /** Exact source string, without an authorization interpretation. */
   "value": string;

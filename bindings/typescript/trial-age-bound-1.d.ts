@@ -3,11 +3,11 @@
 
 /** Source age limit; absence is explicit and never a fabricated number. */
 export type TrialAgeBound = {
-  /** Tag identifying the `no_limit` form. */
+  /** Selects whether the registry supplied a trial age limit. This branch uses `no_limit`. */
   "state": "no_limit";
 } | {
   /** Registry age expression. */
   "raw": string;
-  /** Tag identifying the `source` form. */
+  /** Selects whether the registry supplied a trial age limit. This branch uses `source`. */
   "state": "source";
 };

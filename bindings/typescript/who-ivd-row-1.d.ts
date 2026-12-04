@@ -3,18 +3,18 @@
 
 /** One original WHO CSV row; each repeated field retains its own row scope. */
 export type WhoIvdRow = {
-  /** Complete native assay format cell; no interpretation or inferred date. */
+  /** Assay format text from the product listing. */
   "assay_format": string;
-  /** Complete native manufacturer cell; no interpretation or inferred date. */
+  /** Manufacturer named in this product listing row. */
   "manufacturer": string;
-  /** Complete native marker cell; no interpretation or inferred date. */
+  /** Marker text as recorded on the WHO listing row. */
   "marker": string;
-  /** Complete native prequalification year cell; no interpretation or inferred date. */
+  /** Year of prequalification written in the WHO listing cell. */
   "prequalification_year": string;
-  /** Complete native product code cell; no interpretation or inferred date. */
+  /** Product code on this WHO listing row. */
   "product_code": string;
-  /** Complete native product name cell; no interpretation or inferred date. */
+  /** Full name under which the product is listed by WHO. */
   "product_name": string;
-  /** Complete native regulatory version cell; no interpretation or inferred date. */
+  /** Regulatory version label on the WHO listing row. */
   "regulatory_version": string;
 };

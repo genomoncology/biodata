@@ -3,7 +3,7 @@
 
 /** Whole physical source-table cell and its own links. */
 type Def_DiagnosticCell = {
-  /** Only links physically owned by this cell, in native order. */
+  /** Links present in this cell, in their published order. */
   "links"?: Array<Def_DiagnosticCellLink>;
   /** Original complete text, including empty strings and line breaks. */
   "text": string;
@@ -12,10 +12,10 @@ type Def_DiagnosticCell = {
 type Def_DiagnosticCellLink = {
   /** Original source URL. */
   "href": string;
-  /** Native label when the capture supplies one. */
+  /** Text displayed for the link in the table cell, when supplied. */
   "label"?: string | null;
 };
-/** Known native group-table cells keyed by their exact source headers. */
+/** Captured cells in a row from the FDA companion diagnostic group table, keyed by column heading. */
 export type CompanionGroupCells = {
   /** Complete drug group cell as text. */
   "Device Indication for a Specific Group of Oncology Therapeutic Products and Trade Name (Generic) \u2013 NDA/BLA": Def_DiagnosticCell;

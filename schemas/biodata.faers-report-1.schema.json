@@ -16,7 +16,7 @@
         },
         "label": {
           "$ref": "#/$defs/Text",
-          "description": "Original concept label."
+          "description": "Name used for the concept in the source, which can be supplied without an identifier."
         }
       },
       "required": [
@@ -42,7 +42,7 @@
       "type": "string"
     },
     "FaersDrug": {
-      "description": "One independent native drug row; no join to a reaction row.",
+      "description": "One report entry for a drug, recorded separately from the reaction entries.",
       "properties": {
         "action_taken": {
           "description": "Reported action taken with the drug, as a code string from FDA FAERS's `actiondrug`.",
@@ -130,7 +130,7 @@
               "type": "null"
             }
           ],
-          "description": "Date drug use ended, or the supplied text if the date cannot be parsed from FDA FAERS's `drugenddate`."
+          "description": "Date drug use ended from FDA FAERS's `drugenddate`. If parsing fails, this holds the supplied text."
         },
         "end_date_format": {
           "description": "E2B format code for the end date as text from FDA FAERS's `drugenddateformat`.",
@@ -194,7 +194,7 @@
               "type": "null"
             }
           ],
-          "description": "Date drug use started, or the supplied text if the date cannot be parsed from FDA FAERS's `drugstartdate`."
+          "description": "Date drug use started from FDA FAERS's `drugstartdate`. If parsing fails, this holds the supplied text."
         },
         "start_date_format": {
           "description": "E2B format code for the start date as text from FDA FAERS's `drugstartdateformat`.",
@@ -311,7 +311,7 @@
       "type": "object"
     },
     "FaersPatient": {
-      "description": "Native patient age and independently supplied sex and weight fields.",
+      "description": "Patient age at onset, sex and weight as recorded independently in the report.",
       "properties": {
         "age": {
           "anyOf": [
@@ -332,7 +332,7 @@
           ]
         },
         "weight": {
-          "description": "Reported weight as text, retaining empty strings from FDA FAERS's `patientweight`.",
+          "description": "Patient weight in kilograms as text from FDA FAERS's `patientweight`.",
           "type": [
             "string",
             "null"
@@ -342,7 +342,7 @@
       "type": "object"
     },
     "FaersReaction": {
-      "description": "Native reaction term with separate vocabulary version and outcome.",
+      "description": "Reaction term, MedDRA release and reported outcome for one reaction entry.",
       "properties": {
         "outcome": {
           "description": "Reported reaction outcome code as text from FDA FAERS's `reactionoutcome`.",
@@ -383,7 +383,7 @@
           ]
         },
         "qualification": {
-          "description": "Native qualification string, including a present empty value.",
+          "description": "Reporter qualification code as supplied, including an empty string.",
           "type": [
             "string",
             "null"
@@ -514,7 +514,7 @@
           "properties": {
             "kind": {
               "const": "date",
-              "description": "Tag identifying the `date` form.",
+              "description": "Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `date`.",
               "type": "string"
             },
             "value": {
@@ -533,7 +533,7 @@
           "properties": {
             "kind": {
               "const": "source_text",
-              "description": "Tag identifying the `source_text` form.",
+              "description": "Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `source_text`.",
               "type": "string"
             },
             "value": {
@@ -606,7 +606,7 @@
           "type": "null"
         }
       ],
-      "description": "Date the latest information was received, or the supplied text if the date cannot be parsed from FDA FAERS's `receiptdate`."
+      "description": "Date the latest information was received from FDA FAERS's `receiptdate`. If parsing fails, this holds the supplied text."
     },
     "latest_received_format": {
       "description": "E2B format code for the latest receipt date as text from FDA FAERS's `receiptdateformat`.",
@@ -624,7 +624,7 @@
           "type": "null"
         }
       ],
-      "description": "Native patient fields."
+      "description": "Patient's age at onset, sex and weight, when supplied."
     },
     "reactions": {
       "description": "Reaction rows in source order from FDA FAERS's `reaction`.",
@@ -674,7 +674,7 @@
       "description": "Details about the primary reporter from FDA FAERS's `primarysource`."
     },
     "serious": {
-      "description": "Native serious string, including a present empty value.",
+      "description": "Report-level seriousness code as supplied, including an empty string.",
       "type": [
         "string",
         "null"
@@ -689,7 +689,7 @@
           "type": "null"
         }
       ],
-      "description": "Independent report-level native flags."
+      "description": "Separate flags for the outcomes used to report seriousness."
     },
     "transmitted": {
       "anyOf": [
@@ -700,7 +700,7 @@
           "type": "null"
         }
       ],
-      "description": "Date the report was transmitted, or the supplied text if the date cannot be parsed from FDA FAERS's `transmissiondate`."
+      "description": "Date the report was transmitted from FDA FAERS's `transmissiondate`. If parsing fails, this holds the supplied text."
     },
     "transmitted_format": {
       "description": "E2B format code for the transmission date as text from FDA FAERS's `transmissiondateformat`.",

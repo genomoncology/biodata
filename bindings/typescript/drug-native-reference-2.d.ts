@@ -7,7 +7,7 @@ type Def_Text = string;
 export type DrugNativeReference = {
   /** Source reference identifier, when supplied. */
   "ref_id"?: Def_Text | null;
-  /** Native reference type. */
+  /** Category assigned to the linked record by the source. */
   "ref_type": Def_Text;
   /** Source reference link, when supplied. */
   "ref_url"?: Def_Text | null;

@@ -5,12 +5,12 @@
 type Def_Curie = string;
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
-/** One native association reference, with no invented display label or link. */
+/** Supporting evidence or publication with separately supplied label and link. */
 export type DiseaseAssociationReference = {
-  /** Native evidence or publication identity. */
+  /** Namespaced identifier of the supporting evidence or publication. */
   "id": Def_Curie;
-  /** Native label when supplied. */
+  /** Display label for the evidence or publication, when supplied. */
   "label"?: Def_Text | null;
-  /** Unchanged native link when supplied. */
+  /** Link provided for the evidence or publication, when supplied. */
   "url"?: Def_Text | null;
 };

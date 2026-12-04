@@ -29,7 +29,7 @@
           "type": "null"
         }
       ],
-      "description": "Source label, when supplied."
+      "description": "Heading that identifies the abstract section, such as Methods or Results."
     },
     "text": {
       "$ref": "#/$defs/Markdown",

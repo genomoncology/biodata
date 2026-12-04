@@ -8,17 +8,17 @@
       "type": "string"
     },
     "Identifier_NonZeroU64": {
-      "description": "An authority and its unchanged native identifier; unknown means the authority was not stated.",
+      "description": "Identifier paired with its issuing authority. The unknown namespace means no authority was stated.",
       "properties": {
         "id": {
-          "description": "Native identifier value, with its original scalar type and precision.",
+          "description": "Identifier as supplied, preserving its scalar type and precision.",
           "format": "uint64",
           "minimum": 1,
           "type": "integer"
         },
         "namespace": {
           "$ref": "#/$defs/IdentifierNamespace",
-          "description": "Native authority spelling; the literal unknown carries an unstated authority."
+          "description": "Issuing authority as written. The literal unknown represents an unstated authority."
         }
       },
       "required": [
@@ -43,11 +43,11 @@
   },
   "$id": "biodata.pathway-literature-ref/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "A native pathway-level literature reference; never inferred from prose.",
+  "description": "A paper or other reference explicitly linked to the whole pathway.",
   "properties": {
     "db_id": {
       "$ref": "#/$defs/Identifier_NonZeroU64",
-      "description": "Native literature database reference."
+      "description": "Reactome database identifier for the literature record."
     },
     "pubmed": {
       "anyOf": [
@@ -58,7 +58,7 @@
           "type": "null"
         }
       ],
-      "description": "Native PubMed identifier when supplied."
+      "description": "PubMed identifier in decimal digits, when supplied."
     },
     "title": {
       "anyOf": [
@@ -69,7 +69,7 @@
           "type": "null"
         }
       ],
-      "description": "Native title when supplied."
+      "description": "Title of the publication when supplied."
     },
     "url": {
       "anyOf": [

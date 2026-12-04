@@ -5,13 +5,13 @@
 type Def_ComplexPortalId = string;
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
-/** Exact source complex header admitted by a native participant identity. */
+/** Complex Portal record summary tied to the participant that matched the lookup. */
 export type ProteinComplexHeader = {
-  /** Native complex accession. */
+  /** Accession assigned to the complex by Complex Portal. */
   "id": Def_ComplexPortalId;
-  /** Exact native participant identifier supporting admission. */
+  /** Identifier of the participant that matched the lookup. */
   "matched_participant": Def_Text;
-  /** Native source name. */
+  /** Name displayed for the complex in Complex Portal. */
   "name"?: Def_Text | null;
   /** Actual participants in this exact complex, never a complex search total. */
   "participant_total": number;
@@ -19,6 +19,6 @@ export type ProteinComplexHeader = {
   "predicted"?: boolean | null;
   /** Source taxonomy identifier. */
   "taxon": number;
-  /** Native complex record URL. */
+  /** Web address of the complex's record in Complex Portal. */
   "url": Def_Text;
 };

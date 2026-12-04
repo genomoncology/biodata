@@ -49,7 +49,7 @@
   "properties": {
     "doi": {
       "$ref": "#/$defs/Doi",
-      "description": "Checked DOI when supplied."
+      "description": "Digital Object Identifier assigned to the publication, when available."
     },
     "europepmc_id": {
       "$ref": "#/$defs/EuropePmcId",

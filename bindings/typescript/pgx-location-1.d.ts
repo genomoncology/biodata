@@ -5,43 +5,43 @@
 type Def_ClinPgxAccession = string;
 /** A source-stated authority or an explicit unknown authority, represented by the string unknown. */
 type Def_IdentifierNamespace = string;
-/** An authority and its unchanged native identifier; unknown means the authority was not stated. */
+/** Identifier paired with its issuing authority. The unknown namespace means no authority was stated. */
 type Def_Identifier_int64 = {
-  /** Native identifier value, with its original scalar type and precision. */
+  /** Identifier as supplied, preserving its scalar type and precision. */
   "id": number;
-  /** Native authority spelling; the literal unknown carries an unstated authority. */
+  /** Issuing authority as written. The literal unknown represents an unstated authority. */
   "namespace": Def_IdentifierNamespace;
 };
-/** Source-native PgxCrossReference fields; no clinical interpretation. */
+/** Reference to a record in an external resource, with the resource name and target identifier when supplied. */
 type Def_PgxCrossReference = {
-  /** Source URL. */
+  /** Web address supplied for the external cross-reference. */
   "_url"?: string | null;
   /** Published record identifier. */
   "id": Def_Identifier_int64;
-  /** Display name supplied by the source. */
+  /** Label supplied for the external record. */
   "name"?: string | null;
-  /** Resource name as text. */
+  /** Name of the registry or database that owns the linked record. */
   "resource"?: string | null;
   /** Identifier within the named resource from ClinPGx's `resourceId`. */
   "resourceId"?: string | null;
 };
-/** Native location diplotype reference; its numeric ID is not a ClinPGx accession. */
+/** Numeric identifier for a diplotype attached to a ClinPGx location. */
 type Def_PgxDiplotypeReference = {
   /** Published record identifier. */
   "id": Def_Identifier_int64;
 };
-/** Source-native PgxObjectReference fields; no clinical interpretation. */
+/** ClinPGx reference to a related record, identified by its accession and optional object class, name or symbol. */
 type Def_PgxObjectReference = {
   /** Published record identifier. */
   "id": Def_ClinPgxAccession;
-  /** Display name supplied by the source. */
+  /** Name of the related ClinPGx record. */
   "name"?: string | null;
   /** Source object class label from ClinPGx's `objCls`. */
   "objCls"?: string | null;
   /** Gene symbol supplied by the source. */
   "symbol"?: string | null;
 };
-/** Source-native PgxLocation fields; no clinical interpretation. */
+/** The locus and related objects that ClinPGx attaches to an annotation. */
 export type PgxLocation = {
   /** Version text for the reference assembly from ClinPGx's `buildVersion`. */
   "buildVersion"?: string | null;
@@ -49,7 +49,7 @@ export type PgxLocation = {
   "chromosomeId"?: string | null;
   /** Source chromosome name from ClinPGx's `chromosomeName`. */
   "chromosomeName"?: string | null;
-  /** Reported copy number as text from ClinPGx's `copyNumber`. */
+  /** Number of copies given for the location, with its original spelling from ClinPGx's `copyNumber`. */
   "copyNumber"?: string | null;
   /** Diplotype references for this location. */
   "diplotypes"?: Array<Def_PgxDiplotypeReference>;
@@ -67,7 +67,7 @@ export type PgxLocation = {
   "linkedObjects"?: Array<Def_PgxObjectReference>;
   /** Cross-reference to a RefSeq record from ClinPGx's `refSeqCrossReference`. */
   "refSeqCrossReference"?: Def_PgxCrossReference | null;
-  /** Reported integer position on the RefSeq reference from ClinPGx's `refSeqPosition`. */
+  /** Integer coordinate supplied on the linked RefSeq reference from ClinPGx's `refSeqPosition`. */
   "refSeqPosition"?: number | null;
   /** dbSNP identifier as reported. */
   "rsid"?: string | null;
@@ -75,6 +75,6 @@ export type PgxLocation = {
   "tagGene"?: boolean | null;
   /** Source category as text from ClinPGx's `type`. */
   "type"?: string | null;
-  /** Linked variant reference. */
+  /** ClinPGx record for the variant at this location. */
   "variant"?: Def_PgxObjectReference | null;
 };

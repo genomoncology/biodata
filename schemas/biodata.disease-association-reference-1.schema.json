@@ -15,11 +15,11 @@
   },
   "$id": "biodata.disease-association-reference/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "One native association reference, with no invented display label or link.",
+  "description": "Supporting evidence or publication with separately supplied label and link.",
   "properties": {
     "id": {
       "$ref": "#/$defs/Curie",
-      "description": "Native evidence or publication identity."
+      "description": "Namespaced identifier of the supporting evidence or publication."
     },
     "label": {
       "anyOf": [
@@ -30,7 +30,7 @@
           "type": "null"
         }
       ],
-      "description": "Native label when supplied."
+      "description": "Display label for the evidence or publication, when supplied."
     },
     "url": {
       "anyOf": [
@@ -41,7 +41,7 @@
           "type": "null"
         }
       ],
-      "description": "Unchanged native link when supplied.",
+      "description": "Link provided for the evidence or publication, when supplied.",
       "format": "uri"
     }
   },

@@ -103,11 +103,11 @@
     },
     {
       "additionalProperties": false,
-      "description": "Polygenic risk.",
+      "description": "Stated genetic risk based on the combined effects of multiple variants.",
       "properties": {
         "polygenic_risk": {
           "$ref": "#/$defs/Level",
-          "description": "Polygenic risk."
+          "description": "Stated genetic risk based on the combined effects of multiple variants."
         }
       },
       "required": [

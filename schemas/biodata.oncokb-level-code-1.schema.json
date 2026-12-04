@@ -20,18 +20,18 @@
   "title": "OncokbLevelCode",
   "type": "string",
   "x-enum-descriptions": [
-    "OncoKB evidence level 1.",
-    "OncoKB evidence level 2.",
-    "OncoKB evidence level 3A.",
-    "OncoKB evidence level 3B.",
-    "OncoKB evidence level 4.",
-    "OncoKB evidence level R1.",
-    "OncoKB evidence level R2.",
-    "OncoKB evidence level DX1.",
-    "OncoKB evidence level DX2.",
-    "OncoKB evidence level DX3.",
-    "OncoKB evidence level PX1.",
-    "OncoKB evidence level PX2.",
-    "OncoKB evidence level PX3."
+    "The FDA recognizes the biomarker as predicting response to an approved therapy for this indication.",
+    "Professional guidelines recommend the biomarker to predict response to an FDA-approved therapy for this indication.",
+    "Compelling clinical data support the biomarker as a predictor of drug response in this indication.",
+    "The biomarker predicts response to an approved or investigational drug in a different indication.",
+    "Compelling biological data support the biomarker as a predictor of drug response.",
+    "A standard-of-care biomarker predicts resistance to an FDA-approved therapy for this indication.",
+    "Compelling clinical evidence supports an investigational biomarker for drug resistance.",
+    "The FDA or professional guidelines recognize this biomarker as required to diagnose the disease.",
+    "The FDA or professional guidelines recognize this biomarker as supporting the diagnosis.",
+    "Clinical evidence suggests that the biomarker may help diagnose the disease.",
+    "The FDA or professional guidelines recognize a prognostic association supported by adequately powered studies.",
+    "The FDA or professional guidelines recognize a prognostic association supported by one or more small studies.",
+    "Adequately powered clinical studies support the biomarker's prognostic association."
   ]
 }

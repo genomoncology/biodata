@@ -8,17 +8,17 @@
       "type": "string"
     },
     "Identifier_NonZeroU64": {
-      "description": "An authority and its unchanged native identifier; unknown means the authority was not stated.",
+      "description": "Identifier paired with its issuing authority. The unknown namespace means no authority was stated.",
       "properties": {
         "id": {
-          "description": "Native identifier value, with its original scalar type and precision.",
+          "description": "Identifier as supplied, preserving its scalar type and precision.",
           "format": "uint64",
           "minimum": 1,
           "type": "integer"
         },
         "namespace": {
           "$ref": "#/$defs/IdentifierNamespace",
-          "description": "Native authority spelling; the literal unknown carries an unstated authority."
+          "description": "Issuing authority as written. The literal unknown represents an unstated authority."
         }
       },
       "required": [
@@ -31,14 +31,14 @@
   },
   "$id": "biodata.pathway-summation/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "One native summation, with its own database identity and whole text.",
+  "description": "One Reactome summary record with its own identifier and text.",
   "properties": {
     "db_id": {
       "$ref": "#/$defs/Identifier_NonZeroU64",
-      "description": "Native summation database identity, not the pathway identity."
+      "description": "Reactome database identifier assigned to the summary record."
     },
     "text": {
-      "description": "Complete native text; no sentence clipping or reference reassignment.",
+      "description": "Full summary text as supplied by Reactome.",
       "type": [
         "string",
         "null"

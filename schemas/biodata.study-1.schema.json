@@ -34,7 +34,7 @@
           "description": "cBioPortal namespace only; no ontology inference."
         },
         "citation": {
-          "description": "Native citation, absent for unpublished records.",
+          "description": "Citation text for a publication associated with the study.",
           "type": [
             "string",
             "null"
@@ -49,10 +49,10 @@
               "type": "null"
             }
           ],
-          "description": "Native study name."
+          "description": "Title of the study in cBioPortal."
         },
         "pmids": {
-          "description": "Every validated source PMID in native order, including repetitions; absent remains absent.",
+          "description": "PubMed identifiers in the order supplied by cBioPortal, including any repetitions.",
           "items": {
             "$ref": "#/$defs/Pmid"
           },
@@ -70,7 +70,7 @@
               "type": "null"
             }
           ],
-          "description": "Native study metadata label, never a coordinate assembly."
+          "description": "Reference genome label on the study card, separate from assembly-qualified coordinates."
         },
         "studyId": {
           "$ref": "#/$defs/StudyId",
@@ -93,32 +93,32 @@
       "type": "string"
     },
     "StudyResourceCount": {
-      "description": "One native resource scope; counts remain attached to its study and resource.",
+      "description": "Counts and display metadata attached to one resource within a study.",
       "properties": {
         "cancerStudyIdentifier": {
           "$ref": "#/$defs/StudyId",
           "description": "Exact resource study scope."
         },
         "description": {
-          "description": "Native resource description.",
+          "description": "Text explaining what the study resource contains.",
           "type": [
             "string",
             "null"
           ]
         },
         "displayName": {
-          "description": "Native resource display name.",
+          "description": "Label used to display the resource in cBioPortal.",
           "type": [
             "string",
             "null"
           ]
         },
         "openByDefault": {
-          "description": "Native access/display setting, not a reuse license.",
+          "description": "Whether cBioPortal opens this resource by default.",
           "type": "boolean"
         },
         "patientCount": {
-          "description": "Native patient count within this resource only.",
+          "description": "Number of patients counted within this resource alone.",
           "format": "uint64",
           "minimum": 0,
           "type": [
@@ -135,11 +135,11 @@
               "type": "null"
             }
           ],
-          "description": "Native priority string, without numeric reinterpretation."
+          "description": "Source priority setting as text, with its original spelling."
         },
         "resourceId": {
           "$ref": "#/$defs/StudyResourceId",
-          "description": "Native resource ID."
+          "description": "cBioPortal identifier for the resource within the study."
         },
         "resourceType": {
           "anyOf": [
@@ -150,10 +150,10 @@
               "type": "null"
             }
           ],
-          "description": "Extensible native resource type, not a derived count unit."
+          "description": "Category assigned to the resource by cBioPortal, independent of the units of its counts."
         },
         "sampleCount": {
-          "description": "Native count within this resource only.",
+          "description": "Number of samples counted within this resource alone.",
           "format": "uint64",
           "minimum": 0,
           "type": [
@@ -196,14 +196,14 @@
       ]
     },
     "description": {
-      "description": "Native description.",
+      "description": "Text describing the purpose and contents of the study.",
       "type": [
         "string",
         "null"
       ]
     },
     "groups": {
-      "description": "Native access groups, possibly empty; not a reuse license.",
+      "description": "Access group names or codes recorded on the study card. These do not grant data reuse rights.",
       "type": "string"
     },
     "header": {
@@ -219,7 +219,7 @@
           "type": "null"
         }
       ],
-      "description": "Native timezone-unstated import time."
+      "description": "Date and time when the study was imported. cBioPortal's value does not specify a timezone."
     },
     "patientCount": {
       "description": "Number of patients when reported by cBioPortal's `patientCount`.",
@@ -231,11 +231,11 @@
       ]
     },
     "publicStudy": {
-      "description": "Native public-study access metadata.",
+      "description": "Whether the study card marks the study as publicly accessible in cBioPortal.",
       "type": "boolean"
     },
     "readPermission": {
-      "description": "Native access metadata; not a reuse license.",
+      "description": "Whether the study card grants read access in cBioPortal. Read access does not establish reuse rights.",
       "type": "boolean"
     },
     "resourceCounts": {
@@ -255,7 +255,7 @@
       ]
     },
     "structuralVariantCount": {
-      "description": "Reported count from cBioPortal's `structuralVariantCount`.",
+      "description": "Count from cBioPortal's `structuralVariantCount`. The field does not establish whether the count is of variants or samples.",
       "format": "uint64",
       "minimum": 0,
       "type": [
@@ -264,7 +264,7 @@
       ]
     },
     "treatmentCount": {
-      "description": "Reported count from cBioPortal's `treatmentCount`.",
+      "description": "Count from cBioPortal's `treatmentCount` in the publisher's units. The count is not converted to a number of patients or samples.",
       "format": "uint64",
       "minimum": 0,
       "type": [

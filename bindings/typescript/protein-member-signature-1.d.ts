@@ -5,10 +5,10 @@
 type Def_Text = string;
 /** A member database signature, not an integrated IPR entry. */
 export type ProteinMemberSignature = {
-  /** Native signature accession. */
+  /** Accession assigned to the signature by the member database. */
   "id": Def_Text;
-  /** Native member signature name. */
+  /** Name assigned to the signature by the member database. */
   "name"?: Def_Text | null;
-  /** Native member database name. */
+  /** Name of the InterPro member database that owns this signature. */
   "namespace": Def_Text;
 };

@@ -36,16 +36,16 @@ type Def_DrugIdentityLevel = (
 type Def_Text = string;
 /** One source record identity, without any equivalence or authorization claim. */
 export type DrugIdentity = {
-  /** Published native record identifier. */
+  /** Identifier of the published drug record. */
   "id": Def_DrugId;
   /** Level established by the endpoint or record type; unknown stays unknown. */
   "identity_level": Def_DrugIdentityLevel;
-  /** Original source name. */
+  /** Drug or product name as displayed by the publisher. */
   "name"?: Def_Text;
   /** Source responsible for this identity. */
   "namespace": Def_Text;
-  /** Native record type, without local classification. */
+  /** Publisher's category for this kind of drug record. */
   "type"?: Def_Text | null;
-  /** Native record URL. */
+  /** Web address of the original drug record. */
   "url"?: Def_Text | null;
 };

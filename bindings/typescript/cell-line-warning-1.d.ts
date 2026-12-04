@@ -3,9 +3,9 @@
 
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
-/** Complete source warning with its native scope; no stock classifier is derived. */
+/** Cellosaurus warning text with the category to which it applies. */
 export type CellLineWarning = {
-  /** Native warning category, such as Problematic cell line. */
+  /** Category of the warning, such as a problematic cell line. */
   "scope": Def_Text;
   /** Complete source text including historical and stock qualifications. */
   "text": Def_Text;

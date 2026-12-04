@@ -3,23 +3,23 @@
 
 /** Provenance for one source record. */
 type Def_Attribution = {
-  /** Source approval date. */
+  /** Date the publisher approved the record, with its supplied calendar precision. */
   "approved"?: Def_PartialDate | null;
-  /** Source evaluation date. */
+  /** Date the claim was evaluated by the source, with its supplied calendar precision. */
   "evaluated"?: Def_PartialDate | null;
-  /** Source publication date. */
+  /** Date the record was made public, with its supplied calendar precision. */
   "published"?: Def_PartialDate | null;
-  /** Native assertion record. */
+  /** Identifier of the record in which the publisher made the assertion. */
   "record"?: Def_Text | null;
-  /** Dataset release. */
+  /** Release of the publisher's dataset that contained this record. */
   "release"?: Def_Text | null;
   /** Source responsible for the claim. */
   "source": Def_Text;
   /** Source submitter or panel. */
   "submitter"?: Def_Text | null;
-  /** Source record link. */
+  /** URL for the published record that supports this attribution. */
   "url"?: Def_Text | null;
-  /** Record version. */
+  /** Version identifier assigned to the particular source record. */
   "version"?: Def_Text | null;
 };
 /** A bounded source range; equal min and max denote an exact boundary. */
@@ -37,25 +37,25 @@ type Def_Bound = ({
 type Def_InterProId = string;
 /** A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years. */
 type Def_PartialDate = string;
-/** One native match fragment after coordinate conversion. */
+/** One matched protein segment expressed in BioData coordinates. */
 type Def_ProteinDomainFragment = {
   /** Literal discontinuity status supplied by InterPro. */
   "dc_status"?: Def_Text | null;
   /** Converted interbase span with uncertainty retained. */
   "span": Def_UncertainSpan0;
 };
-/** One native InterPro location group retaining all discontinuous fragments. */
+/** One location group from InterPro, including any separated fragments. */
 type Def_ProteinDomainLocation = {
-  /** All native fragments; never reduced to a min/max hull. */
+  /** All fragments belonging to this location, with gaps between them preserved. */
   "fragments"?: Array<Def_ProteinDomainFragment>;
 };
 /** A member database signature, not an integrated IPR entry. */
 type Def_ProteinMemberSignature = {
-  /** Native signature accession. */
+  /** Accession assigned to the signature by the member database. */
   "id": Def_Text;
-  /** Native member signature name. */
+  /** Name assigned to the signature by the member database. */
   "name"?: Def_Text | null;
-  /** Native member database name. */
+  /** Name of the InterPro member database that owns this signature. */
   "namespace": Def_Text;
 };
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
@@ -69,7 +69,7 @@ type Def_UncertainSpan0 = {
 };
 /** A stated UniProt accession with an optional positive isoform number; never imputes -1. */
 type Def_UniProtIsoform = string;
-/** One native integrated InterPro match; not every entry type is a domain. */
+/** InterPro integrated entry matched to a protein. The entry may describe a domain, family or another class. */
 export type ProteinDomainMatch = {
   /** Source record and release facts. */
   "attribution": Def_Attribution;
@@ -77,16 +77,16 @@ export type ProteinDomainMatch = {
   "entry_type"?: Def_Text | null;
   /** Integrated entry accession, distinct from member signatures. */
   "id": Def_InterProId;
-  /** Every native location group in source order. */
+  /** Location groups for the match, in InterPro's order. */
   "locations"?: Array<Def_ProteinDomainLocation>;
   /** Source member signatures remain distinct from integrated entries. */
   "member_signatures"?: Array<Def_ProteinMemberSignature>;
-  /** Native integrated name. */
+  /** Name assigned to the integrated entry by InterPro. */
   "name"?: Def_Text | null;
-  /** Exact native protein identity. */
+  /** UniProt accession and isoform that the match applies to. */
   "protein": Def_UniProtIsoform;
-  /** Source protein length when supplied. */
+  /** Number of amino acid residues in the matched protein, when provided. */
   "protein_length"?: number | null;
-  /** Source taxon when supplied. */
+  /** Taxonomy identifier of the matched protein's organism, when provided. */
   "taxon"?: number | null;
 };

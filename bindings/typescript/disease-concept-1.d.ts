@@ -9,6 +9,6 @@ type Def_Text = string;
 export type DiseaseConcept = {
   /** Source-stated exact identifier. */
   "id"?: Def_Curie | null;
-  /** Native label when supplied and valid. */
+  /** Display label of the concept referenced by the record, when supplied. */
   "label"?: Def_Text;
 };

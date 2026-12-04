@@ -5,12 +5,12 @@
 type Def_Curie = string;
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
-/** A named native qualifier without an inferred role. */
+/** An additional descriptor attached to the association, with its role as supplied. */
 export type DiseaseAssociationQualifier = {
-  /** Original native qualifier field. */
+  /** Name of the association field that supplies this qualifier. */
   "field": Def_Text;
-  /** Native qualifier identity. */
+  /** Namespaced identifier assigned to the qualifier term. */
   "id": Def_Curie;
-  /** Native label when supplied. */
+  /** Display label supplied for the qualifier term. */
   "label"?: Def_Text | null;
 };
