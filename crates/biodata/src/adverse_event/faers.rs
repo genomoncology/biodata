@@ -7,37 +7,37 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct FaersSeriousness {
-        /// Whether death was recorded.
+        /// Flag for reported death from FDA FAERS's `seriousnessdeath`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub death: Option<FaersSeriousnessFlag>,
-        /// Whether a life-threatening condition was recorded.
+        /// Flag for a reported life-threatening event from FDA FAERS's `seriousnesslifethreatening`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub life_threatening: Option<FaersSeriousnessFlag>,
-        /// Whether hospitalization was recorded.
+        /// Flag for reported hospitalization from FDA FAERS's `seriousnesshospitalization`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub hospitalization: Option<FaersSeriousnessFlag>,
-        /// Whether disability was recorded.
+        /// Flag for reported disability from FDA FAERS's `seriousnessdisabling`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub disability: Option<FaersSeriousnessFlag>,
-        /// Whether a congenital anomaly was recorded.
+        /// Flag for a reported congenital anomaly from FDA FAERS's `seriousnesscongenitalanomali`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub congenital_anomaly: Option<FaersSeriousnessFlag>,
-        /// Whether another serious outcome was recorded.
+        /// Flag for another reported serious outcome from FDA FAERS's `seriousnessother`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -51,19 +51,19 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct FaersPatient {
-        /// Native numeric age with the exact publisher unit code, when stated.
+        /// Numeric age at onset with the reported unit code from FDA FAERS's `patientonsetage` and `patientonsetageunit`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub age: Option<crate::WithUnit<crate::FiniteNumber, super::FaersAgeUnit>>,
-        /// Native sex string, including a present empty value.
+        /// Reported sex code as text, retaining empty strings from FDA FAERS's `patientsex`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub sex: Option<Box<str>>,
-        /// Native weight string, including a present empty value.
+        /// Reported weight as text, retaining empty strings from FDA FAERS's `patientweight`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -83,7 +83,7 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub qualification: Option<Box<str>>,
-        /// Native country string, including a present empty value.
+        /// Reporter's country code as text, retaining empty strings from FDA FAERS's `reportercountry`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -146,151 +146,151 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct FaersDrug {
-        /// Source product name, retaining present empty text.
+        /// Reported medicinal product name as text from FDA FAERS's `medicinalproduct`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub product_name: Option<Box<str>>,
-        /// Source role, retaining present empty text.
+        /// Code for the drug's reported role as text from FDA FAERS's `drugcharacterization`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub role: Option<Box<str>>,
-        /// Source indication, retaining present empty text.
+        /// Reported reason for using the drug as text from FDA FAERS's `drugindication`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub indication: Option<Box<str>>,
-        /// Source administration route, retaining present empty text.
+        /// Route of administration code as text from FDA FAERS's `drugadministrationroute`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub administration_route: Option<Box<str>>,
-        /// Source authorization number, retaining present empty text.
+        /// Reported drug authorization number as text from FDA FAERS's `drugauthorizationnumb`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub authorization_number: Option<Box<str>>,
-        /// Source batch number, retaining present empty text.
+        /// Reported batch number as text from FDA FAERS's `drugbatchnumb`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub batch_number: Option<Box<str>>,
-        /// Source cumulative dose, retaining present empty text.
+        /// Reported cumulative dose as text from FDA FAERS's `drugcumulativedosagenumb`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub cumulative_dose: Option<Box<str>>,
-        /// Source cumulative dose unit, retaining present empty text.
+        /// Unit code for the cumulative dose as text from FDA FAERS's `drugcumulativedosageunit`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub cumulative_dose_unit: Option<Box<str>>,
-        /// Source dose form, retaining present empty text.
+        /// Reported dosage form as text from FDA FAERS's `drugdosageform`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub dose_form: Option<Box<str>>,
-        /// Source dosage text, retaining present empty text.
+        /// Free text describing the dose from FDA FAERS's `drugdosagetext`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub dosage_text: Option<Box<str>>,
-        /// Source end date, retaining present empty text.
+        /// Date drug use ended, or the supplied text if the date cannot be parsed from FDA FAERS's `drugenddate`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub end_date: Option<ReportDate>,
-        /// Source end date format, retaining present empty text.
+        /// E2B format code for the end date as text from FDA FAERS's `drugenddateformat`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub end_date_format: Option<Box<str>>,
-        /// Source dose interval definition, retaining present empty text.
+        /// Reported definition of the dose interval as text from FDA FAERS's `drugintervaldosagedefinition`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub dose_interval_definition: Option<Box<str>>,
-        /// Source dose interval unit number, retaining present empty text.
+        /// Reported number of units in the dose interval as text from FDA FAERS's `drugintervaldosageunitnumb`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub dose_interval_unit_number: Option<Box<str>>,
-        /// Source readministration result, retaining present empty text.
+        /// Reported recurrence code after giving the drug again from FDA FAERS's `drugrecurreadministration`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub readministration_result: Option<Box<str>>,
-        /// Source separate dose count, retaining present empty text.
+        /// Reported number of separate doses as text from FDA FAERS's `drugseparatedosagenumb`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub separate_dose_count: Option<Box<str>>,
-        /// Source start date, retaining present empty text.
+        /// Date drug use started, or the supplied text if the date cannot be parsed from FDA FAERS's `drugstartdate`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub start_date: Option<ReportDate>,
-        /// Source start date format, retaining present empty text.
+        /// E2B format code for the start date as text from FDA FAERS's `drugstartdateformat`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub start_date_format: Option<Box<str>>,
-        /// Source structured dose, retaining present empty text.
+        /// Reported structured dose amount as text from FDA FAERS's `drugstructuredosagenumb`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub structured_dose: Option<Box<str>>,
-        /// Source structured dose unit, retaining present empty text.
+        /// Unit code for the structured dose as text from FDA FAERS's `drugstructuredosageunit`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub structured_dose_unit: Option<Box<str>>,
-        /// Source treatment duration, retaining present empty text.
+        /// Reported length of treatment as text from FDA FAERS's `drugtreatmentduration`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub treatment_duration: Option<Box<str>>,
-        /// Source treatment duration unit, retaining present empty text.
+        /// Unit code for the length of treatment as text from FDA FAERS's `drugtreatmentdurationunit`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub treatment_duration_unit: Option<Box<str>>,
-        /// Source action taken, retaining present empty text.
+        /// Reported action taken with the drug, as a code string from FDA FAERS's `actiondrug`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub action_taken: Option<Box<str>>,
-        /// Source additional information, retaining present empty text.
+        /// Additional drug information code as text from FDA FAERS's `drugadditional`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub additional_information: Option<Box<str>>,
-        /// Reviewed harmonized collections owned by this drug row.
+        /// Harmonized identifier lists attached to this drug row from FDA FAERS's `openfda`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -304,19 +304,19 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct FaersReaction {
-        /// Native label without an invented CURIE.
+        /// Source reaction label as a concept from FDA FAERS's `reactionmeddrapt`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub term: Option<crate::Concept>,
-        /// Native vocabulary_version string, including a present empty value.
+        /// Reported MedDRA version for the reaction term as text from FDA FAERS's `reactionmeddraversionpt`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub vocabulary_version: Option<Box<str>>,
-        /// Native outcome string, including a present empty value.
+        /// Reported reaction outcome code as text from FDA FAERS's `reactionoutcome`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -330,42 +330,42 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct FaersReport {
-        /// Opaque published report identifier.
+        /// Opaque report identifier from FDA FAERS's `safetyreportid`.
         pub report_id: ReportId,
-        /// Source report version, retaining present empty text.
+        /// Report version as text from FDA FAERS's `safetyreportversion`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub report_version: Option<Box<str>>,
-        /// Date first received, preserving the precision supplied by the publisher.
+        /// Date first received, preserving its reported precision from FDA FAERS's `receivedate`.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub received: Option<ReportDate>,
-        /// Source received format, retaining present empty text.
+        /// E2B format code for the first receipt date as text from FDA FAERS's `receivedateformat`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub received_format: Option<Box<str>>,
-        /// Source receipt date, retaining present empty text.
+        /// Date the latest information was received, or the supplied text if the date cannot be parsed from FDA FAERS's `receiptdate`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub latest_received: Option<ReportDate>,
-        /// Source receipt date format, retaining present empty text.
+        /// E2B format code for the latest receipt date as text from FDA FAERS's `receiptdateformat`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub latest_received_format: Option<Box<str>>,
-        /// Source transmission date, retaining present empty text.
+        /// Date the report was transmitted, or the supplied text if the date cannot be parsed from FDA FAERS's `transmissiondate`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub transmitted: Option<ReportDate>,
-        /// Source transmission date format, retaining present empty text.
+        /// E2B format code for the transmission date as text from FDA FAERS's `transmissiondateformat`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -389,19 +389,19 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub patient: Option<FaersPatient>,
-        /// Native primary-source reporter fields.
+        /// Details about the primary reporter from FDA FAERS's `primarysource`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub reporter: Option<FaersReporter>,
-        /// Complete ordered source drug array.
+        /// Drug rows in source order from FDA FAERS's `drug`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
         pub drugs: Box<[FaersDrug]>,
-        /// Complete ordered source reaction array.
+        /// Reaction rows in source order from FDA FAERS's `reaction`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[_]>::is_empty")

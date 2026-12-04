@@ -7,7 +7,7 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct MaudeDevice {
-        /// Source sequence, retaining present empty text.
+        /// Device row sequence number as text from FDA MAUDE's `device_sequence_number`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -25,13 +25,13 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub generic_name: Option<Box<str>>,
-        /// Source manufacturer, retaining present empty text.
+        /// Reported name of the device manufacturer from FDA MAUDE's `manufacturer_d_name`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub manufacturer: Option<Box<str>>,
-        /// Source product code, retaining present empty text.
+        /// Reported device product code from FDA MAUDE's `device_report_product_code`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -79,19 +79,19 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub implant_flag: Option<Box<str>>,
-        /// Source implanted, with the original text when the date cannot be checked.
+        /// Reported implant date or year, or the supplied text if it cannot be parsed from FDA MAUDE's `implant_date_year`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub implanted: Option<ReportDate>,
-        /// Source removal flag, retaining present empty text.
+        /// Flag associated with the reported removal date from FDA MAUDE's `date_removed_flag`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub removal_flag: Option<Box<str>>,
-        /// Source removed, with the original text when the date cannot be checked.
+        /// Reported removal date or year, or the supplied text if it cannot be parsed from FDA MAUDE's `date_removed_year`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -103,37 +103,37 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub device_age_text: Option<Box<str>>,
-        /// Source expiration date, with the original text when the date cannot be checked.
+        /// Reported device expiration date, or the supplied text if it cannot be parsed from FDA MAUDE's `expiration_date_of_device`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub expiration_date: Option<ReportDate>,
-        /// Source availability, retaining present empty text.
+        /// Reported device availability as text from FDA MAUDE's `device_availability`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub availability: Option<Box<str>>,
-        /// Source manufacturer evaluation, retaining present empty text.
+        /// Reported indication of whether the manufacturer evaluated the device from FDA MAUDE's `device_evaluated_by_manufacturer`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub manufacturer_evaluation: Option<Box<str>>,
-        /// Source device event id, retaining present empty text.
+        /// Opaque identifier for the device event from FDA MAUDE's `device_event_key`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub device_event_id: Option<Box<str>>,
-        /// Source received, with the original text when the date cannot be checked.
+        /// Date the device record was received, or the supplied text if it cannot be parsed from FDA MAUDE's `date_received`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub received: Option<ReportDate>,
-        /// Source other id, retaining present empty text.
+        /// Other reported device identifier as text from FDA MAUDE's `other_id_number`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -145,7 +145,7 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub combination_product_flag: Option<Box<str>>,
-        /// Source third party service flag, retaining present empty text.
+        /// Flag indicating reported service by a third party from FDA MAUDE's `serviced_by_3rd_party_flag`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -159,19 +159,19 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct MaudeNarrative {
-        /// Source narrative id, retaining present empty text.
+        /// Opaque identifier for the narrative row from FDA MAUDE's `mdr_text_key`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub narrative_id: Option<Box<str>>,
-        /// Source patient sequence, retaining present empty text.
+        /// Sequence number of the patient row as text from FDA MAUDE's `patient_sequence_number`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub patient_sequence: Option<Box<str>>,
-        /// Source kind code, retaining present empty text.
+        /// Code for the kind of narrative text from FDA MAUDE's `text_type_code`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -191,7 +191,7 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct MaudeReport {
-        /// Opaque native report key.
+        /// Opaque medical device report key from FDA MAUDE's `mdr_report_key`.
         pub report_id: ReportId,
         /// Source report number, retaining present empty text.
         #[cfg_attr(
@@ -205,13 +205,13 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub event_type: Option<Box<str>>,
-        /// Source event date, with the original text when the date cannot be checked.
+        /// Date the event occurred, or the supplied text if it cannot be parsed from FDA MAUDE's `date_of_event`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub event_date: Option<ReportDate>,
-        /// Source received, with the original text when the date cannot be checked.
+        /// Date the report was received, or the supplied text if it cannot be parsed from FDA MAUDE's `date_received`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -223,25 +223,25 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub report_date: Option<ReportDate>,
-        /// Source reported, with the original text when the date cannot be checked.
+        /// Reported date, or the supplied text if it cannot be parsed from FDA MAUDE's `date_report`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub reported: Option<ReportDate>,
-        /// Source reported to fda, with the original text when the date cannot be checked.
+        /// Date reported to the FDA, or the supplied text if it cannot be parsed from FDA MAUDE's `date_report_to_fda`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub reported_to_fda: Option<ReportDate>,
-        /// Source reported device count, retaining present empty text.
+        /// Reported number of devices in the event as text from FDA MAUDE's `number_devices_in_event`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub reported_device_count: Option<Box<str>>,
-        /// Source reported patient count, retaining present empty text.
+        /// Reported number of patients in the event as text from FDA MAUDE's `number_patients_in_event`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
