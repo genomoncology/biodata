@@ -53,16 +53,23 @@ crate::text_value!(
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 enum Fields {
     Categorical {
+        /// Gene named by the source.
         gene: SourceGeneRef,
+        /// Kind of gene-level change named by the source.
         category: crate::Category,
+        /// Other gene in a stated fusion.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         partner: Option<SourceGeneRef>,
+        /// Numbered exon or intron named by the source.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         region: Option<crate::Region>,
+        /// Sequence Ontology code for the stated exon edit.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         edit: Option<crate::Coding>,
+        /// Protein site named by the source.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         site: Option<crate::ProteinSite>,
+        /// Original label for the gene-level change.
         label: Text,
     },
     /// Exact allele identifier or reference-qualified notation.
@@ -397,13 +404,17 @@ struct ProteinRef {
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[cfg_attr(feature = "schema", schemars(inline))]
 struct SourceRef {
+    /// Source variant identifier in prefix:local form.
     record: Curie,
+    /// Source label for the variant feature.
     feature: Text,
+    /// Source feature identifier in prefix:local form, when given separately.
     #[cfg_attr(
         feature = "serde",
         serde(default, skip_serializing_if = "Option::is_none")
     )]
     feature_record: Option<Curie>,
+    /// Allele or protein forms stated by the source.
     #[cfg_attr(
         feature = "serde",
         serde(default, skip_serializing_if = "<[_]>::is_empty")

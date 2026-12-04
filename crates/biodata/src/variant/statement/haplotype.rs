@@ -29,6 +29,7 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     #[cfg_attr(feature = "schema", schemars(inline))]
     pub struct ClinvarHaplotype {
+        /// Record kind identifying a ClinVar haplotype.
         kind: ClinvarHaplotypeKind,
         /// Native ClinVar variation identity.
         pub id: ClinVarVariationId,

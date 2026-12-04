@@ -46,7 +46,9 @@ pub struct ProfileExpression {
 #[cfg_attr(feature = "serde", derive(Deserialize))]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 struct ExpressionFields {
+    /// Original Boolean expression from CIViC's `rawName`.
     source: Text,
+    /// Parsed tree of variant references and Boolean operators.
     tree: ProfileNode,
 }
 impl TryFrom<ExpressionFields> for ProfileExpression {

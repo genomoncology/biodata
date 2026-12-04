@@ -13,100 +13,123 @@ pub struct PopulationFrequency(Fields);
 #[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 struct Fields {
+    /// Variant whose frequency or counts were reported.
     subject: VariantRef,
+    /// Reference genome assembly for the observation.
     build: Build,
+    /// Published name of the dataset.
     dataset: Text,
+    /// Published version of the dataset.
     dataset_version: Text,
+    /// Type of data used for the observation, such as exomes or genomes.
     #[cfg_attr(
         feature = "serde",
         serde(default, skip_serializing_if = "Option::is_none")
     )]
     data_type: Option<PopulationDataType>,
+    /// Source label for the ancestry group counted.
     #[cfg_attr(
         feature = "serde",
         serde(default, skip_serializing_if = "Option::is_none")
     )]
     ancestry_group: Option<Text>,
+    /// Sex stratum used by the source.
     #[cfg_attr(
         feature = "serde",
         serde(default, skip_serializing_if = "Option::is_none")
     )]
     sex: Option<PopulationSex>,
+    /// Name of a dataset subset used for the observation.
     #[cfg_attr(
         feature = "serde",
         serde(default, skip_serializing_if = "Option::is_none")
     )]
     subset: Option<Text>,
+    /// Number of observed copies of the allele.
     #[cfg_attr(
         feature = "serde",
         serde(default, skip_serializing_if = "Option::is_none")
     )]
     allele_count: Option<u64>,
+    /// Total number of allele copies examined at this site.
     #[cfg_attr(
         feature = "serde",
         serde(default, skip_serializing_if = "Option::is_none")
     )]
     allele_number: Option<u64>,
+    /// Reported allele frequency as a fraction from 0 to 1.
     #[cfg_attr(
         feature = "serde",
         serde(default, skip_serializing_if = "Option::is_none")
     )]
     allele_frequency: Option<Fraction>,
+    /// Number of reported homozygotes for the allele.
     #[cfg_attr(
         feature = "serde",
         serde(default, skip_serializing_if = "Option::is_none")
     )]
     homozygote_count: Option<u64>,
+    /// Number of reported hemizygotes for the allele.
     #[cfg_attr(
         feature = "serde",
         serde(default, skip_serializing_if = "Option::is_none")
     )]
     hemizygote_count: Option<u64>,
+    /// Reported filtering allele frequency at the 95% confidence level, as a fraction from 0 to 1.
     #[cfg_attr(
         feature = "serde",
         serde(default, skip_serializing_if = "Option::is_none")
     )]
     faf95: Option<Fraction>,
+    /// Filter labels reported for the allele.
     #[cfg_attr(
         feature = "serde",
         serde(default, skip_serializing_if = "<[ _ ]>::is_empty")
     )]
     filters: Box<[Text]>,
+    /// Genotype filter category used for the observation.
     #[cfg_attr(
         feature = "serde",
         serde(default, skip_serializing_if = "Option::is_none")
     )]
     genotype_filter: Option<GenotypeFilter>,
+    /// Source label for the group reported as having the highest frequency.
     #[cfg_attr(
         feature = "serde",
         serde(default, skip_serializing_if = "Option::is_none")
     )]
     grpmax_group: Option<Text>,
+    /// Number of reported heterozygotes for the allele.
     #[cfg_attr(
         feature = "serde",
         serde(default, skip_serializing_if = "Option::is_none")
     )]
     heterozygote_count: Option<u64>,
+    /// Number of reported homoplasmic observations of the mitochondrial allele.
     #[cfg_attr(
         feature = "serde",
         serde(default, skip_serializing_if = "Option::is_none")
     )]
     homoplasmic_count: Option<u64>,
+    /// Number of reported heteroplasmic observations of the mitochondrial allele.
     #[cfg_attr(
         feature = "serde",
         serde(default, skip_serializing_if = "Option::is_none")
     )]
     heteroplasmic_count: Option<u64>,
+    /// Reported homoplasmic frequency as a fraction from 0 to 1.
     #[cfg_attr(
         feature = "serde",
         serde(default, skip_serializing_if = "Option::is_none")
     )]
     homoplasmic_frequency: Option<Fraction>,
+    /// Reported heteroplasmic frequency as a fraction from 0 to 1.
     #[cfg_attr(
         feature = "serde",
         serde(default, skip_serializing_if = "Option::is_none")
     )]
     heteroplasmic_frequency: Option<Fraction>,
+    /// Source and record information for the observation.
     attribution: Attribution,
 }
 impl TryFrom<Fields> for PopulationFrequency {
