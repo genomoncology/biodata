@@ -116,7 +116,7 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
         pub genes: Box<[PgxObjectReference]>,
-        /// Genomic position of the location on the chromosome in `chromosome_name`, for the assembly in `build_version` (GRCh38 in current records), from ClinPGx's `gpPosition`. ClinPGx does not state the base; in a sampled record it matched the one-based HGVS position.
+        /// Genomic position of the location on the chromosome in `chromosomeName`, for the assembly in `buildVersion` (GRCh38 in current records), from ClinPGx's `gpPosition`. ClinPGx does not state the base; in a sampled record it matched the one-based HGVS position.
         #[cfg_attr(feature = "serde", serde(rename = "gpPosition"))]
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub gp_position: Option<i64>,
@@ -140,7 +140,7 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub ref_seq_cross_reference: Option<PgxCrossReference>,
-        /// Position of the location on the RefSeq chromosome sequence in `ref_seq_cross_reference`, such as NC_000007.14 for GRCh38 chromosome 7, from ClinPGx's `refSeqPosition`. ClinPGx does not state the base; in a sampled record it equalled `gp_position` and matched the one-based HGVS position.
+        /// Position of the location on the RefSeq chromosome sequence in `refSeqCrossReference`, such as NC_000007.14 for GRCh38 chromosome 7, from ClinPGx's `refSeqPosition`. ClinPGx does not state the base; in a sampled record it equalled `gpPosition` and matched the one-based HGVS position.
         #[cfg_attr(feature = "serde", serde(rename = "refSeqPosition"))]
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub ref_seq_position: Option<i64>,
