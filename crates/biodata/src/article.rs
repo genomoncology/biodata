@@ -69,7 +69,7 @@ crate::serde_object::object_record! {
         )]
         #[cfg_attr(feature = "schema", schemars(with = "Pmid"))]
         pub pmid: Option<Pmid>,
-        /// Checked DOI, when supplied.
+        /// Digital Object Identifier assigned to the cited publication, when available.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub doi: Option<Doi>,
         /// Checked PMC identity, when supplied.
@@ -85,7 +85,7 @@ crate::serde_object::object_record! {
         )]
         #[cfg_attr(feature = "schema", schemars(with = "Text"))]
         pub title: Option<Text>,
-        /// Journal name.
+        /// Name of the journal in which the article was published.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub journal: Option<Text>,
         /// Publication date at source precision.
@@ -155,7 +155,7 @@ crate::serde_object::object_record! {
         )]
         #[cfg_attr(feature = "schema", schemars(with = "Text", extend("format" = "uri")))]
         pub bookshelf_url: Option<Text>,
-        /// Journal name.
+        /// Name of the journal in which the article was published.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub journal: Option<Text>,
         /// Publication date at source precision.

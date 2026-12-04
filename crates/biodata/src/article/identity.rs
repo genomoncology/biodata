@@ -55,7 +55,7 @@ identity! {
     europepmc_id: EuropePmcId => "EuropePmcId",
     /// Checked PubMed identifier when supplied.
     pmid: Pmid => "Pmid",
-    /// Checked DOI when supplied.
+    /// Digital Object Identifier assigned to the publication, when available.
     doi: Doi => "Doi",
     /// Checked PMC identifier when supplied.
     pmcid: Pmcid => "Pmcid",

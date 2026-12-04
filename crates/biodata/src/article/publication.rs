@@ -7,7 +7,7 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct AbstractPart {
-        /// Source label, when supplied.
+        /// Heading that identifies the abstract section, such as Methods or Results.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub label: Option<Text>,
         /// Whole paragraph text.
@@ -85,11 +85,11 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct MeshHeading {
-        /// Source descriptor.
+        /// Medical Subject Headings term assigned to the article.
         pub descriptor: Text,
         /// Descriptor major-topic flag.
         pub major: bool,
-        /// Source qualifiers.
+        /// Subheadings that narrow the meaning of the assigned MeSH term.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[_]>::is_empty")
