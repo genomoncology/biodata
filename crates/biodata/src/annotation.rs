@@ -128,16 +128,23 @@ impl Consequence {
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[cfg_attr(feature = "schema", schemars(!try_from))]
 pub struct TranscriptConsequence {
+    /// Versioned accession of the transcript, or a transcript on an LRG reference.
     transcript: Accession,
+    /// Gene reference supplied with the transcript.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     gene: Option<GeneRef>,
+    /// Nonempty list of distinct Sequence Ontology consequence codes.
     consequences: Vec<Coding>,
+    /// HGVS expression for the coding change as reported by the source.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     coding_hgvs: Option<HgvsText>,
+    /// HGVS expression for the protein change as reported by the source.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     protein_hgvs: Option<HgvsText>,
+    /// Source-stated exon or intron number and total.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     region: Option<Region>,
+    /// Source and record information for the consequence.
     attribution: Attribution,
 }
 impl TranscriptConsequence {
