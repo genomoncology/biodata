@@ -79,7 +79,12 @@ def type_of(schema, root):
     if "const" in schema:
         return json.dumps(schema["const"])
     if "enum" in schema:
-        return union(map(json.dumps, schema["enum"]))
+        values = list(map(json.dumps, schema["enum"]))
+        descriptions = schema.get("x-enum-descriptions")
+        if descriptions and len(descriptions) == len(values):
+            members = (jsdoc(doc) + "| " + value for doc, value in zip(descriptions, values))
+            return "(\n" + indent("\n".join(members), "  ") + "\n)"
+        return union(values)
     pieces = []
     for key in ("oneOf", "anyOf"):
         if key in schema:
