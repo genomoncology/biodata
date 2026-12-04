@@ -97,43 +97,43 @@ crate::serde_object::object_record! {
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 // Preserve Some([]) in retained native snapshots; consumer pages disclose counts and rows.
 pub struct FaersIdentifiers {
-    /// Ordered native unii strings; missing differs from empty.
+    /// Unique Ingredient Identifiers in source order. An absent list differs from an empty one.
     #[cfg_attr(
         feature = "serde",
         serde(default, skip_serializing_if = "Option::is_none")
     )]
     pub unii: Option<Box<[Box<str>]>>,
-    /// Ordered native rxcui strings; missing differs from empty.
+    /// RxNorm concept identifiers in source order. An absent list differs from an empty one.
     #[cfg_attr(
         feature = "serde",
         serde(default, skip_serializing_if = "Option::is_none")
     )]
     pub rxcui: Option<Box<[Box<str>]>>,
-    /// Ordered native product_ndc strings; missing differs from empty.
+    /// Product National Drug Codes in source order. An absent list differs from an empty one.
     #[cfg_attr(
         feature = "serde",
         serde(default, skip_serializing_if = "Option::is_none")
     )]
     pub product_ndc: Option<Box<[Box<str>]>>,
-    /// Ordered native package_ndc strings; missing differs from empty.
+    /// Package National Drug Codes in source order. An absent list differs from an empty one.
     #[cfg_attr(
         feature = "serde",
         serde(default, skip_serializing_if = "Option::is_none")
     )]
     pub package_ndc: Option<Box<[Box<str>]>>,
-    /// Ordered native spl_id strings; missing differs from empty.
+    /// Structured Product Labeling document identifiers in source order. An absent list differs from an empty one.
     #[cfg_attr(
         feature = "serde",
         serde(default, skip_serializing_if = "Option::is_none")
     )]
     pub spl_id: Option<Box<[Box<str>]>>,
-    /// Ordered native spl_set_id strings; missing differs from empty.
+    /// Structured Product Labeling set identifiers in source order. An absent list differs from an empty one.
     #[cfg_attr(
         feature = "serde",
         serde(default, skip_serializing_if = "Option::is_none")
     )]
     pub spl_set_id: Option<Box<[Box<str>]>>,
-    /// Ordered native application_number strings; missing differs from empty.
+    /// FDA application numbers in source order. An absent list differs from an empty one.
     #[cfg_attr(
         feature = "serde",
         serde(default, skip_serializing_if = "Option::is_none")

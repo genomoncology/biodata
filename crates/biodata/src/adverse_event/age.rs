@@ -1,6 +1,6 @@
 //! Publisher age codes for a FAERS patient onset interval.
 crate::wire_enum! {
-/// Exact openFDA patientonsetageunit codes.
+/// Units of age at onset from openFDA's `patientonsetageunit` code.
 FaersAgeUnit {
     /// Decade.
     Decade => "800",
