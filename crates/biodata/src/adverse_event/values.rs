@@ -76,7 +76,9 @@ crate::wire_enum! { described
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct FaersSeriousnessFlag {
+    /// Meaning assigned to the code, including an unrecognized status.
     status: FaersSeriousnessStatus,
+    /// Original FAERS flag string, including an empty or unrecognized string.
     code: Box<str>,
 }
 
