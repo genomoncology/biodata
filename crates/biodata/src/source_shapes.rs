@@ -73,17 +73,22 @@ impl Subject {
 #[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 struct GeneSubjectWire {
+    /// Tag identifying this subject as a gene.
     level: GeneLevel,
+    /// HGNC identifier in `HGNC:<number>` form.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     hgnc_id: Option<HgncId>,
+    /// Positive numeric NCBI Gene identifier.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     ncbi_gene_id: Option<NcbiGeneId>,
+    /// Unversioned Ensembl gene accession in `ENSG` followed by eleven digits.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     #[cfg_attr(
         feature = "schema",
         schemars(default, schema_with = "crate::transcript::symbol_gene_id_schema")
     )]
     ensembl_gene_id: Option<AccessionBase>,
+    /// Gene symbol supplied by the source.
     label: GeneSymbol,
 }
 #[cfg(feature = "serde")]
@@ -99,9 +104,13 @@ enum GeneLevel {
 #[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 struct RegionSubjectWire {
+    /// Tag identifying this subject as a region.
     level: RegionLevel,
+    /// Stated genomic interval on an explicit reference build.
     interval: GenomicInterval,
+    /// Source label for the region.
     label: Text,
+    /// Source identifier for the region.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     record: Option<Text>,
 }
