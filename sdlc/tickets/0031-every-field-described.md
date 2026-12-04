@@ -1,6 +1,6 @@
 # 0031 — every-field-described
 
-Status: OPEN.
+Status: COMPLETE. Landed at 7e3fa009a by fast-forward; full gate j54529 passed on that exact commit.
 
 Milestone: 3
 
