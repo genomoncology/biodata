@@ -12,16 +12,20 @@ use std::{fmt, str::FromStr};
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[cfg_attr(feature = "schema", schemars(rename = "SymbolGeneRef", !try_from))]
 pub struct GeneRef {
+    /// HGNC gene identifier in `HGNC:<number>` form.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     hgnc_id: Option<HgncId>,
+    /// Positive numeric NCBI Gene identifier.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     ncbi_gene_id: Option<NcbiGeneId>,
+    /// Unversioned Ensembl gene accession in `ENSG` followed by eleven digits.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     #[cfg_attr(
         feature = "schema",
         schemars(default, schema_with = "symbol_gene_id_schema")
     )]
     ensembl_gene_id: Option<AccessionBase>,
+    /// Gene symbol supplied by the source.
     label: GeneSymbol,
 }
 
