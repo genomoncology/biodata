@@ -86,7 +86,7 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub description: Option<Box<str>>,
-        /// Stated source sampleCount when supplied, never computed from member IDs.
+        /// Number of samples reported for the list from cBioPortal's `sampleCount`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")

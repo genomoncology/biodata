@@ -25,7 +25,7 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub cancer_type_id: Option<CbioportalCancerTypeId>,
-        /// Native allSampleCount, never a patient or profiled-gene denominator.
+        /// Total number of samples from cBioPortal's `allSampleCount`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -66,31 +66,31 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub description: Option<Box<str>>,
-        /// Native sequencedSampleCount, not gene coverage.
+        /// Number of sequenced samples from cBioPortal's `sequencedSampleCount`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub sequenced_sample_count: Option<u64>,
-        /// Native cnaSampleCount.
+        /// Number of samples reported for copy-number analysis from cBioPortal's `cnaSampleCount`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub cna_sample_count: Option<u64>,
-        /// Native structuralVariantCount; its name does not imply sample units.
+        /// Reported count from cBioPortal's `structuralVariantCount`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub structural_variant_count: Option<u64>,
-        /// Native treatmentCount without a unit conversion.
+        /// Reported count from cBioPortal's `treatmentCount`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub treatment_count: Option<u64>,
-        /// Only an explicitly stated card patientCount; captured cards omit it, distinct from zero.
+        /// Number of patients when reported by cBioPortal's `patientCount`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
