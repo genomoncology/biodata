@@ -17,7 +17,7 @@ crate::serde_object::object_record! {
         pub name: Option<Text>,
         /// Source taxonomy identifier.
         pub taxon: u32,
-        /// Literal native predictedComplex flag.
+        /// Flag for a predicted complex from Complex Portal's `predictedComplex`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
