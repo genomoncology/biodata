@@ -27,7 +27,9 @@ def union(types):
 def jsdoc(description):
     if not description:
         return ""
-    lines = description.replace("*/", "*&#47;").splitlines()
+    lines = [line.rstrip() for line in description.replace("*/", "*&#47;").splitlines()]
+    if len(lines) == 1:
+        return f"/** {lines[0]} */\n"
     return "/**\n" + "".join(f" * {line}\n" if line else " *\n" for line in lines) + " */\n"
 
 
