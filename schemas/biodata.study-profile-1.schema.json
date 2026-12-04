@@ -1,0 +1,101 @@
+{
+  "$defs": {
+    "StudyId": {
+      "description": "Opaque case-sensitive cBioPortal study identity, without repair.",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+      "type": "string"
+    },
+    "StudyProfileId": {
+      "description": "Exact cBioPortal molecular profile identity.",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.study-profile/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Molecular profile reference with exact study membership.",
+  "properties": {
+    "datatype": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Extensible native data-type label."
+    },
+    "description": {
+      "description": "Source description.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "genericAssayType": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Native generic assay type, absent outside those profiles."
+    },
+    "molecularAlterationType": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Extensible source alteration-type label."
+    },
+    "molecularProfileId": {
+      "$ref": "#/$defs/StudyProfileId",
+      "description": "Exact native profile ID; never constructed from a study ID."
+    },
+    "name": {
+      "description": "Source profile name.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "patientLevel": {
+      "description": "Native patient-level flag, not a unit inferred for other records.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "showProfileInAnalysisTab": {
+      "description": "Native profile display setting.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "studyId": {
+      "$ref": "#/$defs/StudyId",
+      "description": "Native profile study scope."
+    }
+  },
+  "required": [
+    "molecularProfileId",
+    "studyId"
+  ],
+  "title": "StudyProfile",
+  "type": "object"
+}

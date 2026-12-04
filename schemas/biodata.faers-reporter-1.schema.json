@@ -1,0 +1,23 @@
+{
+  "$id": "biodata.faers-reporter/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Source reporter fields; qualification may be absent.",
+  "properties": {
+    "country": {
+      "description": "Native country string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "qualification": {
+      "description": "Native qualification string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "title": "FaersReporter",
+  "type": "object"
+}

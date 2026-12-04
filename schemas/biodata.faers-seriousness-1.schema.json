@@ -1,0 +1,51 @@
+{
+  "$id": "biodata.faers-seriousness/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Independent overlapping report-level flags; no CTCAE or reaction-outcome conversion.",
+  "properties": {
+    "congenitalanomali": {
+      "description": "Native congenitalanomali string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "death": {
+      "description": "Native death string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "disabling": {
+      "description": "Native disabling string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "hospitalization": {
+      "description": "Native hospitalization string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "lifethreatening": {
+      "description": "Native lifethreatening string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "other": {
+      "description": "Native other string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "title": "FaersSeriousness",
+  "type": "object"
+}

@@ -1,0 +1,13 @@
+{
+  "$id": "biodata.amp-asco-cap2017-tier-code/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Checked AmpAscoCap2017Tier codes.",
+  "enum": [
+    "tier_i",
+    "tier_ii",
+    "tier_iii",
+    "tier_iv"
+  ],
+  "title": "AmpAscoCap2017TierCode",
+  "type": "string"
+}

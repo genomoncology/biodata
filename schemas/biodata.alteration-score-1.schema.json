@@ -1,0 +1,173 @@
+{
+  "$defs": {
+    "Comparison": {
+      "description": "An exact score comparison.",
+      "enum": [
+        "less_or_equal",
+        "greater_or_equal",
+        "equal",
+        "less",
+        "greater"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "<=",
+        ">=",
+        "=",
+        "<",
+        ">"
+      ]
+    },
+    "Decimal": {
+      "description": "An exact nonnegative decimal, normalized by the parser without trailing fractional zeros.",
+      "properties": {
+        "digits": {
+          "description": "All significant decimal digits as an integer.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "scale": {
+          "description": "The number of fractional places.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "digits",
+        "scale"
+      ],
+      "type": "object"
+    },
+    "ScoreBound": {
+      "description": "A comparison, inclusive range, or IHC grade.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "A comparison with one exact decimal.",
+          "properties": {
+            "compare": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "$ref": "#/$defs/Comparison"
+                },
+                {
+                  "$ref": "#/$defs/Decimal"
+                }
+              ],
+              "type": "array"
+            }
+          },
+          "required": [
+            "compare"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Inclusive bounds, written with an equals sign.",
+          "properties": {
+            "between": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "$ref": "#/$defs/Decimal"
+                },
+                {
+                  "$ref": "#/$defs/Decimal"
+                }
+              ],
+              "type": "array"
+            }
+          },
+          "required": [
+            "between"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "An IHC grade with an optional comparison.",
+          "properties": {
+            "ihc_grade": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Comparison"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "$ref": "#/$defs/Decimal"
+                }
+              ],
+              "type": "array"
+            }
+          },
+          "required": [
+            "ihc_grade"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ScoringSystem": {
+      "description": "The written expression scoring system.",
+      "enum": [
+        "tps",
+        "cps",
+        "ic",
+        "tc",
+        "expression",
+        "tap",
+        "tips2_plus",
+        "ihc"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "TPS",
+        "CPS",
+        "IC",
+        "TC",
+        "Expression",
+        "TAP",
+        "TIPS2+",
+        "IHC"
+      ]
+    }
+  },
+  "$id": "biodata.alteration-score/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A score preserves its stated system, bound and percentage unit.",
+  "properties": {
+    "bound": {
+      "$ref": "#/$defs/ScoreBound",
+      "description": "Its exact bound."
+    },
+    "percent": {
+      "description": "Whether a percent sign was stated.",
+      "type": "boolean"
+    },
+    "system": {
+      "$ref": "#/$defs/ScoringSystem",
+      "description": "The stated scoring system."
+    }
+  },
+  "required": [
+    "system",
+    "bound"
+  ],
+  "title": "Score",
+  "type": "object"
+}

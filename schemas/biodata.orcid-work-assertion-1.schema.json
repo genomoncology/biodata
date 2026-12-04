@@ -1,0 +1,269 @@
+{
+  "$defs": {
+    "IdentifierNamespace": {
+      "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "OrcidAssertionSource": {
+      "description": "Source and assertion origin remain distinct provider claims.",
+      "properties": {
+        "assertion_origin_client_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OrcidClientId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Native origin client ID."
+        },
+        "assertion_origin_name": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Native origin display name."
+        },
+        "assertion_origin_orcid": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OrcidId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Native assertion origin ORCID iD."
+        },
+        "source_client_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OrcidClientId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Native ORCID client ID; no person identity."
+        },
+        "source_name": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Native source display name."
+        },
+        "source_orcid": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OrcidId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Native source ORCID iD."
+        }
+      },
+      "type": "object"
+    },
+    "OrcidClientId": {
+      "description": "A checked native ORCID client application identifier. The parser additionally validates ORCID checksums for legacy numeric identifiers.",
+      "pattern": "^(APP-[A-Z0-9]{16}|[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X])$",
+      "type": "string"
+    },
+    "OrcidExternalId": {
+      "description": "Native ORCID external identifier before any article pivot.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Text",
+          "description": "Unchanged native identifier value."
+        },
+        "namespace": {
+          "$ref": "#/$defs/IdentifierNamespace",
+          "description": "Open native external-id-type."
+        },
+        "relationship": {
+          "$ref": "#/$defs/Text",
+          "description": "Open native relationship, including self and part-of."
+        },
+        "url": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Native identifier URL.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "namespace",
+        "id"
+      ],
+      "type": "object",
+      "x-identifier": true
+    },
+    "OrcidId": {
+      "description": "A checksummed ORCID iD, identifying only the requested ORCID record. The parser additionally validates the ISO 7064 checksum.",
+      "pattern": "^[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X]$",
+      "type": "string"
+    },
+    "OrcidPublicVisibility": {
+      "description": "Only public source visibility is admitted; legacy uppercase is an alias.",
+      "enum": [
+        "public",
+        "PUBLIC"
+      ],
+      "type": "string"
+    },
+    "PartialDate": {
+      "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
+      "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.orcid-work-assertion/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One public summary, retained in native group order without representative selection.",
+  "properties": {
+    "display_index": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Native display index retained without sorting."
+    },
+    "external_ids": {
+      "description": "Every native assertion identifier in order.",
+      "items": {
+        "$ref": "#/$defs/OrcidExternalId"
+      },
+      "type": "array"
+    },
+    "journal_title": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Native journal title."
+    },
+    "publication_date": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PartialDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Native partial publication date."
+    },
+    "put_code": {
+      "description": "Source assertion identifier scoped to this ORCID record.",
+      "format": "uint64",
+      "minimum": 1,
+      "type": "integer"
+    },
+    "source": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/OrcidAssertionSource"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Native source and origin provenance."
+    },
+    "subtitle": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Native subtitle."
+    },
+    "title": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Native title; some summaries have none."
+    },
+    "translated_title": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Native translated title."
+    },
+    "url": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Native work URL.",
+      "format": "uri"
+    },
+    "visibility": {
+      "$ref": "#/$defs/OrcidPublicVisibility",
+      "description": "Only public assertions belong to this product."
+    },
+    "work_type": {
+      "$ref": "#/$defs/Text",
+      "description": "Open native work type."
+    }
+  },
+  "required": [
+    "put_code",
+    "visibility"
+  ],
+  "title": "OrcidWorkAssertion",
+  "type": "object"
+}

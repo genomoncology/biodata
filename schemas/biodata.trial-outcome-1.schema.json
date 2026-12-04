@@ -1,0 +1,60 @@
+{
+  "$defs": {
+    "Markdown": {
+      "description": "Nonempty source Markdown retains LF, CR and tab formatting; unsafe controls use visible escapes. The parser additionally rejects whitespace-only values.",
+      "format": "markdown",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "TrialOutcomeKind": {
+      "description": "Registry outcome collection.",
+      "enum": [
+        "primary",
+        "secondary",
+        "other"
+      ],
+      "type": "string"
+    }
+  },
+  "$id": "biodata.trial-outcome/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One whole registered outcome with its attached time frame.",
+  "properties": {
+    "description": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Markdown"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Original description."
+    },
+    "kind": {
+      "$ref": "#/$defs/TrialOutcomeKind",
+      "description": "Source collection."
+    },
+    "measure": {
+      "description": "Original measure text.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "time_frame": {
+      "description": "Original time frame.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "kind"
+  ],
+  "title": "TrialOutcome",
+  "type": "object"
+}

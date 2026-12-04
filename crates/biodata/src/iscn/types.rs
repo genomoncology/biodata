@@ -4,6 +4,7 @@
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct Karyotype {
     /// The written mixture marker.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
@@ -19,6 +20,8 @@ pub struct Karyotype {
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schema", schemars(transform = crate::schema_pattern::closed_choice))]
 pub enum Mixture {
     /// A mosaic, written mos.
     Mosaic,
@@ -30,6 +33,7 @@ pub enum Mixture {
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct Clone {
     /// The written chromosome count.
     pub count: Count,
@@ -40,6 +44,7 @@ pub struct Clone {
     pub sex: Vec<SexChromosome>,
     /// Whether the sex complement has a constitutional qualifier.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "std::ops::Not::not"))]
+    #[cfg_attr(feature = "schema", schemars(default))]
     pub sex_constitutional: bool,
     /// An unresolved reference to another clone.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
@@ -58,6 +63,7 @@ pub struct Clone {
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub enum Count {
     /// An exact chromosome count.
     Exact(u8),
@@ -71,6 +77,8 @@ pub enum Count {
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schema", schemars(transform = crate::schema_pattern::closed_choice))]
 pub enum SexChromosome {
     /// An X chromosome.
     X,
@@ -82,6 +90,7 @@ pub enum SexChromosome {
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub enum CloneBase {
     /// The preceding clone.
     Idem,
@@ -95,11 +104,13 @@ pub enum CloneBase {
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct Cells {
     /// The number of cells.
     pub count: u32,
     /// Whether the cell count is composite, written cp.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "std::ops::Not::not"))]
+    #[cfg_attr(feature = "schema", schemars(default))]
     pub composite: bool,
 }
 
@@ -107,15 +118,18 @@ pub struct Cells {
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct Event {
     /// A gain or loss qualifier on the whole item.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     pub sign: Option<Sign>,
     /// Whether the event is uncertain.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "std::ops::Not::not"))]
+    #[cfg_attr(feature = "schema", schemars(default))]
     pub uncertain: bool,
     /// Whether the event has the constitutional c qualifier.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "std::ops::Not::not"))]
+    #[cfg_attr(feature = "schema", schemars(default))]
     pub constitutional: bool,
     /// A count written before an unidentified marker, double minute or ring.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
@@ -136,6 +150,7 @@ crate::table::text_table!(Sign, "An explicitly written gain or loss sign.", |tex
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub enum Item {
     /// A whole chromosome.
     Whole(Chromosome),
@@ -155,17 +170,21 @@ pub enum Item {
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct Rearrangement {
     /// The structural family.
     pub kind: RearrangementKind,
     /// The written pseudo qualifier.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "std::ops::Not::not"))]
+    #[cfg_attr(feature = "schema", schemars(default))]
     pub pseudo: bool,
     /// A ring qualifier on a dicentric or tricentric structure.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "std::ops::Not::not"))]
+    #[cfg_attr(feature = "schema", schemars(default))]
     pub ring: bool,
     /// Whether this structural change is uncertain.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "std::ops::Not::not"))]
+    #[cfg_attr(feature = "schema", schemars(default))]
     pub uncertain: bool,
     /// Chromosomes and their corresponding breakpoint groups.
     pub parts: Vec<Part>,
@@ -199,6 +218,7 @@ crate::table::text_table!(RearrangementKind, "The structural change named by an 
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct Part {
     /// The chromosome involved.
     pub chromosome: Chromosome,
@@ -210,6 +230,11 @@ pub struct Part {
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
+#[cfg_attr(
+    feature = "schema",
+    derive(schemars::JsonSchema),
+    schemars(rename = "IscnChromosome")
+)]
 pub enum Chromosome {
     /// An autosome numbered 1 through 22.
     Autosome(u8),
@@ -225,6 +250,7 @@ pub enum Chromosome {
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct Breakpoint {
     /// The site of the breakpoint.
     pub site: Site,
@@ -236,11 +262,13 @@ pub struct Breakpoint {
 /// A chromosome site and its stated uncertainty.
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct Site {
     /// The chromosome location.
     pub location: SiteKind,
     /// Whether a question mark qualifies this location.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "std::ops::Not::not"))]
+    #[cfg_attr(feature = "schema", schemars(default))]
     pub uncertain: bool,
 }
 
@@ -248,6 +276,7 @@ pub struct Site {
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub enum SiteKind {
     /// An unknown breakpoint, written ?.
     Unknown,
@@ -269,6 +298,7 @@ crate::table::text_table!(Arm, "The short or long chromosome arm.", |text| text,
 /// A numbered chromosome band, with an optional one or two digit sub-band.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct Band {
     region: u8,
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
@@ -306,9 +336,11 @@ impl Band {
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct Derivative {
     /// Whether the derivative is an isoderivative, ider.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "std::ops::Not::not"))]
+    #[cfg_attr(feature = "schema", schemars(default))]
     pub isoderivative: bool,
     /// The chromosomes and optional breakpoints identifying the derivative.
     pub parts: Vec<Part>,
@@ -320,6 +352,7 @@ pub struct Derivative {
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub enum Alternative {
     /// Either site may apply.
     Or(Site),
@@ -331,6 +364,7 @@ pub enum Alternative {
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct Neo {
     /// The chromosome bearing the path.
     pub chromosome: Chromosome,

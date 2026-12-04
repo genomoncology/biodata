@@ -13,6 +13,7 @@ use winnow::token::{one_of, take_until};
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub enum Cytogenetic {
     /// A stated ploidy class.
     Ploidy(Ploidy),

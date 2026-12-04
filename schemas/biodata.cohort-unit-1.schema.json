@@ -1,0 +1,17 @@
+{
+  "$id": "biodata.cohort-unit/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Units a source counts in a cohort.",
+  "enum": [
+    "samples",
+    "patients",
+    "tumors"
+  ],
+  "title": "CohortUnit",
+  "type": "string",
+  "x-enum-descriptions": [
+    "Count of samples.",
+    "Count of patients.",
+    "Count of tumors."
+  ]
+}

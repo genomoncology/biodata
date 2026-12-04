@@ -1,0 +1,91 @@
+{
+  "$defs": {
+    "ClinVarAlleleId": {
+      "description": " An allele identifier inside a ClinVar record, not a variant identifier.",
+      "pattern": "^(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0})$",
+      "type": "string"
+    },
+    "ClinVarVariationId": {
+      "description": " A ClinVar variation record, which may represent a compound.",
+      "pattern": "^clinvar:(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0})$",
+      "type": "string"
+    },
+    "ClinvarHaplotypeKind": {
+      "enum": [
+        "Haplotype"
+      ],
+      "type": "string"
+    },
+    "ClinvarHaplotypeMember": {
+      "description": "One source-stated member of a native ClinVar haplotype.",
+      "properties": {
+        "allele_id": {
+          "$ref": "#/$defs/ClinVarAlleleId",
+          "description": "Native ClinVar allele identity."
+        },
+        "id": {
+          "$ref": "#/$defs/ClinVarVariationId",
+          "description": "Native ClinVar variation identity."
+        }
+      },
+      "required": [
+        "id",
+        "allele_id"
+      ],
+      "type": "object"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "VcvId": {
+      "description": " A ClinVar variation accession, possibly a haplotype or compound.",
+      "pattern": "^VCV(?!000000000)[0-9]{9}(\\.(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0}))?$",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.clinvar-haplotype/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A native ClinVar haplotype, without inferred allele identity or phase.",
+  "properties": {
+    "accession": {
+      "$ref": "#/$defs/VcvId",
+      "description": "Native unversioned VCV accession."
+    },
+    "id": {
+      "$ref": "#/$defs/ClinVarVariationId",
+      "description": "Native ClinVar variation identity."
+    },
+    "kind": {
+      "$ref": "#/$defs/ClinvarHaplotypeKind"
+    },
+    "members": {
+      "description": "Complete member identities in native order.",
+      "items": {
+        "$ref": "#/$defs/ClinvarHaplotypeMember"
+      },
+      "type": "array"
+    },
+    "number_of_chromosomes": {
+      "$ref": "#/$defs/Text",
+      "description": "Literal NumberOfChromosomes supplied by ClinVar."
+    },
+    "version": {
+      "$ref": "#/$defs/Text",
+      "description": "Explicit native accession version."
+    }
+  },
+  "required": [
+    "kind",
+    "id",
+    "accession",
+    "version",
+    "number_of_chromosomes",
+    "members"
+  ],
+  "title": "ClinvarHaplotype",
+  "type": "object"
+}

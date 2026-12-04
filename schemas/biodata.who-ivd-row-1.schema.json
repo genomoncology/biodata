@@ -1,0 +1,46 @@
+{
+  "$id": "biodata.who-ivd-row/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One original WHO CSV row; each repeated field retains its own row scope.",
+  "properties": {
+    "assay_format": {
+      "description": "Complete native assay format cell; no interpretation or inferred date.",
+      "type": "string"
+    },
+    "manufacturer": {
+      "description": "Complete native manufacturer cell; no interpretation or inferred date.",
+      "type": "string"
+    },
+    "marker": {
+      "description": "Complete native marker cell; no interpretation or inferred date.",
+      "type": "string"
+    },
+    "prequalification_year": {
+      "description": "Complete native prequalification year cell; no interpretation or inferred date.",
+      "type": "string"
+    },
+    "product_code": {
+      "description": "Complete native product code cell; no interpretation or inferred date.",
+      "type": "string"
+    },
+    "product_name": {
+      "description": "Complete native product name cell; no interpretation or inferred date.",
+      "type": "string"
+    },
+    "regulatory_version": {
+      "description": "Complete native regulatory version cell; no interpretation or inferred date.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "product_name",
+    "product_code",
+    "assay_format",
+    "manufacturer",
+    "marker",
+    "regulatory_version",
+    "prequalification_year"
+  ],
+  "title": "WhoIvdRow",
+  "type": "object"
+}

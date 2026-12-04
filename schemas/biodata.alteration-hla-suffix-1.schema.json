@@ -1,0 +1,25 @@
+{
+  "$id": "biodata.alteration-hla-suffix/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "An HLA expression or protein group suffix.",
+  "enum": [
+    "N",
+    "L",
+    "S",
+    "C",
+    "A",
+    "Q",
+    "P"
+  ],
+  "title": "HlaSuffix",
+  "type": "string",
+  "x-enum-descriptions": [
+    "N",
+    "L",
+    "S",
+    "C",
+    "A",
+    "Q",
+    "P"
+  ]
+}

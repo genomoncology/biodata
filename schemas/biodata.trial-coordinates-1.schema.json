@@ -1,0 +1,28 @@
+{
+  "$defs": {
+    "FiniteNumber": {
+      "description": "A finite decimal that JSON can represent without losing its value to null.",
+      "format": "double",
+      "type": "number"
+    }
+  },
+  "$id": "biodata.trial-coordinates/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Checked geographic coordinates in degrees; no genomic coordinate type is involved.",
+  "properties": {
+    "latitude": {
+      "$ref": "#/$defs/FiniteNumber",
+      "description": "Latitude in degrees."
+    },
+    "longitude": {
+      "$ref": "#/$defs/FiniteNumber",
+      "description": "Longitude in degrees."
+    }
+  },
+  "required": [
+    "latitude",
+    "longitude"
+  ],
+  "title": "TrialCoordinates",
+  "type": "object"
+}

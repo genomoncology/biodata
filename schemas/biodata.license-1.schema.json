@@ -1,0 +1,32 @@
+{
+  "$id": "biodata.license/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "License reported by the bucket metadata record.",
+  "enum": [
+    "cc_by",
+    "cc_by_nc",
+    "cc_by_sa",
+    "cc_by_nc_sa",
+    "cc_by_nd",
+    "cc_by_nc_nd",
+    "cc0",
+    "public_domain",
+    "tdm",
+    "other"
+  ],
+  "title": "License",
+  "type": "string",
+  "x-enum-descriptions": [
+    " Creative Commons Attribution.",
+    " Creative Commons Attribution NonCommercial.",
+    " Creative Commons Attribution ShareAlike.",
+    " Creative Commons Attribution NonCommercial ShareAlike.",
+    " Creative Commons Attribution NoDerivatives.",
+    " Creative Commons Attribution NonCommercial NoDerivatives.",
+    " Creative Commons public-domain dedication.",
+    " Public domain.",
+    " Text and data mining manuscript terms.",
+    " The bucket reports another license."
+  ],
+  "x-enum-open": true
+}

@@ -31,6 +31,7 @@ text_table!(Level, "A stated burden or risk level.", Caseless, {High => "High", 
 /// An exact nonnegative decimal, normalized by the parser without trailing fractional zeros.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct Decimal {
     /// All significant decimal digits as an integer.
     pub digits: u64,
@@ -41,6 +42,7 @@ pub struct Decimal {
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub enum ScoreBound {
     /// A comparison with one exact decimal.
     Compare(Comparison, Decimal),
@@ -52,6 +54,7 @@ pub enum ScoreBound {
 /// A score preserves its stated system, bound and percentage unit.
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct Score {
     /// The stated scoring system.
     pub system: ScoringSystem,
@@ -59,12 +62,14 @@ pub struct Score {
     pub bound: ScoreBound,
     /// Whether a percent sign was stated.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "std::ops::Not::not"))]
+    #[cfg_attr(feature = "schema", schemars(default))]
     pub percent: bool,
 }
 /// A whole-sample signature, without an inferred threshold or result.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub enum Signature {
     /// Microsatellite instability.
     Msi(Msi),

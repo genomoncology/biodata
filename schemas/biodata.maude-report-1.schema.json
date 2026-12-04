@@ -1,0 +1,308 @@
+{
+  "$defs": {
+    "MaudeDevice": {
+      "description": "Native device facts; administrative addresses are outside the reviewed projection.",
+      "properties": {
+        "brand_name": {
+          "description": "Native brand_name string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "catalog_number": {
+          "description": "Native catalog_number string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "combination_product_flag": {
+          "description": "Native combination_product_flag string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "date_received": {
+          "description": "Native date_received string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "date_removed_flag": {
+          "description": "Native date_removed_flag string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "date_removed_year": {
+          "description": "Native date_removed_year string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "device_age_text": {
+          "description": "Native device_age_text string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "device_availability": {
+          "description": "Native device_availability string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "device_evaluated_by_manufacturer": {
+          "description": "Native device_evaluated_by_manufacturer string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "device_event_key": {
+          "description": "Native device_event_key string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "device_operator": {
+          "description": "Native device_operator string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "device_report_product_code": {
+          "description": "Native device_report_product_code string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "device_sequence_number": {
+          "description": "Native device_sequence_number string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "expiration_date_of_device": {
+          "description": "Native expiration_date_of_device string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "generic_name": {
+          "description": "Native generic_name string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "implant_date_year": {
+          "description": "Native implant_date_year string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "implant_flag": {
+          "description": "Native implant_flag string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lot_number": {
+          "description": "Native lot_number string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "manufacturer_d_name": {
+          "description": "Native manufacturer_d_name string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "model_number": {
+          "description": "Native model_number string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "other_id_number": {
+          "description": "Native other_id_number string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "serviced_by_3rd_party_flag": {
+          "description": "Native serviced_by_3rd_party_flag string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "udi_di": {
+          "description": "Native udi_di string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "udi_public": {
+          "description": "Native udi_public string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "MaudeNarrative": {
+      "description": "One unchanged native narrative; never truncate an oversized row.",
+      "properties": {
+        "mdr_text_key": {
+          "description": "Native mdr_text_key string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "patient_sequence_number": {
+          "description": "Native patient_sequence_number string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "text": {
+          "description": "Native text string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "text_type_code": {
+          "description": "Native text_type_code string, including a present empty value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "ReportId": {
+      "description": "Opaque published digits with source carried separately, never a prefixed wrapper.",
+      "pattern": "^[0-9]+$",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.maude-report/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Kept MAUDE facts; native count strings remain separate from array lengths.",
+  "properties": {
+    "date_of_event": {
+      "description": "Native date_of_event string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "date_received": {
+      "description": "Native date_received string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "date_report": {
+      "description": "Native date_report string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "date_report_to_fda": {
+      "description": "Native date_report_to_fda string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "devices": {
+      "description": "Ordered native device array.",
+      "items": {
+        "$ref": "#/$defs/MaudeDevice"
+      },
+      "type": "array"
+    },
+    "event_type": {
+      "description": "Native event_type string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "mdr_report_key": {
+      "$ref": "#/$defs/ReportId",
+      "description": "Opaque native report key."
+    },
+    "narrative": {
+      "description": "Ordered native narrative array, including an empty array.",
+      "items": {
+        "$ref": "#/$defs/MaudeNarrative"
+      },
+      "type": "array"
+    },
+    "number_devices_in_event": {
+      "description": "Native number_devices_in_event string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "number_patients_in_event": {
+      "description": "Native number_patients_in_event string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "report_date": {
+      "description": "Native report_date string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "report_number": {
+      "description": "Native report_number string, including a present empty value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "mdr_report_key"
+  ],
+  "title": "MaudeReport",
+  "type": "object"
+}

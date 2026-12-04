@@ -1,0 +1,13 @@
+{
+  "$id": "biodata.hpo-inheritance-code/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "enum": [
+    "HP:0000006",
+    "HP:0000007",
+    "HP:0001417",
+    "HP:0001427",
+    "HP:0032113"
+  ],
+  "title": "HpoInheritanceCode",
+  "type": "string"
+}

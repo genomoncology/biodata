@@ -1,0 +1,26 @@
+{
+  "$id": "biodata.alteration-decimal/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "An exact nonnegative decimal, normalized by the parser without trailing fractional zeros.",
+  "properties": {
+    "digits": {
+      "description": "All significant decimal digits as an integer.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "scale": {
+      "description": "The number of fractional places.",
+      "format": "uint8",
+      "maximum": 255,
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "digits",
+    "scale"
+  ],
+  "title": "Decimal",
+  "type": "object"
+}

@@ -1,0 +1,47 @@
+{
+  "$defs": {
+    "PartialDate": {
+      "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
+      "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.cell-line-entry-dates/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Entry dates and entry version are independent of dataset release and retrieval time.",
+  "properties": {
+    "created": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PartialDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Source entry creation date."
+    },
+    "updated": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PartialDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Source entry update date."
+    },
+    "version": {
+      "description": "Source entry version, never a dataset release.",
+      "format": "uint32",
+      "minimum": 1,
+      "type": [
+        "integer",
+        "null"
+      ]
+    }
+  },
+  "title": "CellLineEntryDates",
+  "type": "object"
+}

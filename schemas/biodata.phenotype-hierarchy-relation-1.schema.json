@@ -1,0 +1,15 @@
+{
+  "$id": "biodata.phenotype-hierarchy-relation/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Native hierarchy collection that supplies the link.",
+  "enum": [
+    "super_classes",
+    "sub_classes"
+  ],
+  "title": "PhenotypeHierarchyRelation",
+  "type": "string",
+  "x-enum-descriptions": [
+    " A direct parent in the native super_classes collection.",
+    " A direct child in the native sub_classes collection."
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "$defs": {
+    "IdentifierNamespace": {
+      "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "Identifier_NonZeroU64": {
+      "description": "An authority and its unchanged native identifier; unknown means the authority was not stated.",
+      "properties": {
+        "id": {
+          "description": "Native identifier value, with its original scalar type and precision.",
+          "format": "uint64",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "namespace": {
+          "$ref": "#/$defs/IdentifierNamespace",
+          "description": "Native authority spelling; the literal unknown carries an unstated authority."
+        }
+      },
+      "required": [
+        "namespace",
+        "id"
+      ],
+      "type": "object",
+      "x-identifier": true
+    }
+  },
+  "$id": "biodata.pathway-summation/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One native summation, with its own database identity and whole text.",
+  "properties": {
+    "db_id": {
+      "$ref": "#/$defs/Identifier_NonZeroU64",
+      "description": "Native summation database identity, not the pathway identity."
+    },
+    "text": {
+      "description": "Complete native text; no sentence clipping or reference reassignment.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "db_id"
+  ],
+  "title": "PathwaySummation",
+  "type": "object"
+}

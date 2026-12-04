@@ -1,0 +1,8 @@
+{
+  "$id": "biodata.wikipathways-id/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A checked WikiPathways identity without its revision.",
+  "pattern": "^WP[1-9][0-9]*$",
+  "title": "WikiPathwaysId",
+  "type": "string"
+}

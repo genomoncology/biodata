@@ -1,0 +1,173 @@
+{
+  "$defs": {
+    "GtrTestId": {
+      "description": "Complete native GTR accession and positive version.",
+      "pattern": "^GTR[0-9]{9}\\.[1-9][0-9]*$",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.gtr-test-version/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One complete GTR test-version row; repeated identities remain separate records.",
+  "properties": {
+    "CLIA_number": {
+      "description": "Native `CLIA_number` cell; an empty string stays explicit and pipe values stay whole.",
+      "type": "string"
+    },
+    "condition_identifiers": {
+      "description": "Native `condition_identifiers` cell; an empty string stays explicit and pipe values stay whole.",
+      "type": "string"
+    },
+    "drug_responses": {
+      "description": "Native `drug_responses` cell; an empty string stays explicit and pipe values stay whole.",
+      "type": "string"
+    },
+    "facility_country": {
+      "description": "Native `facility_country` cell; an empty string stays explicit and pipe values stay whole.",
+      "type": "string"
+    },
+    "facility_postcode": {
+      "description": "Native `facility_postcode` cell; an empty string stays explicit and pipe values stay whole.",
+      "type": "string"
+    },
+    "facility_state": {
+      "description": "Native `facility_state` cell; an empty string stays explicit and pipe values stay whole.",
+      "type": "string"
+    },
+    "genes": {
+      "description": "Native `genes` cell; an empty string stays explicit and pipe values stay whole.",
+      "type": "string"
+    },
+    "indication_types": {
+      "description": "Native `indication_types` cell; an empty string stays explicit and pipe values stay whole.",
+      "type": "string"
+    },
+    "inheritances": {
+      "description": "Native `inheritances` cell; an empty string stays explicit and pipe values stay whole.",
+      "type": "string"
+    },
+    "lab_currStat": {
+      "description": "Native `lab_currStat` cell; an empty string stays explicit and pipe values stay whole.",
+      "type": "string"
+    },
+    "lab_id": {
+      "description": "Native `lab_id` cell; an empty string stays explicit and pipe values stay whole.",
+      "type": "string"
+    },
+    "lab_pubStat": {
+      "description": "Native `lab_pubStat` cell; an empty string stays explicit and pipe values stay whole.",
+      "type": "string"
+    },
+    "lab_test_id": {
+      "description": "Native `lab_test_id` cell; an empty string stays explicit and pipe values stay whole.",
+      "type": "string"
+    },
+    "lab_test_name": {
+      "description": "Native `lab_test_name` cell; an empty string stays explicit and pipe values stay whole.",
+      "type": "string"
+    },
+    "last_touch_date": {
+      "description": "Native `last_touch_date` cell; an empty string stays explicit and pipe values stay whole.",
+      "type": "string"
+    },
+    "manufacturer_test_name": {
+      "description": "Native `manufacturer_test_name` cell; an empty string stays explicit and pipe values stay whole.",
+      "type": "string"
+    },
+    "method_categories": {
+      "description": "Native `method_categories` cell; an empty string stays explicit and pipe values stay whole.",
+      "type": "string"
+    },
+    "methods": {
+      "description": "Native `methods` cell; an empty string stays explicit and pipe values stay whole.",
+      "type": "string"
+    },
+    "name_of_institution": {
+      "description": "Native `name_of_institution` cell; an empty string stays explicit and pipe values stay whole.",
+      "type": "string"
+    },
+    "name_of_laboratory": {
+      "description": "Native `name_of_laboratory` cell; an empty string stays explicit and pipe values stay whole.",
+      "type": "string"
+    },
+    "now_current": {
+      "description": "Native `now_current` cell; an empty string stays explicit and pipe values stay whole.",
+      "type": "string"
+    },
+    "platforms": {
+      "description": "Native `platforms` cell; an empty string stays explicit and pipe values stay whole.",
+      "type": "string"
+    },
+    "state_license_numbers": {
+      "description": "Native `state_license_numbers` cell; an empty string stays explicit and pipe values stay whole.",
+      "type": "string"
+    },
+    "state_licenses": {
+      "description": "Native `state_licenses` cell; an empty string stays explicit and pipe values stay whole.",
+      "type": "string"
+    },
+    "test_accession_ver": {
+      "$ref": "#/$defs/GtrTestId",
+      "description": "Complete accession and version."
+    },
+    "test_create_date": {
+      "description": "Native `test_create_date` cell; an empty string stays explicit and pipe values stay whole.",
+      "type": "string"
+    },
+    "test_currStat": {
+      "description": "Native `test_currStat` cell; an empty string stays explicit and pipe values stay whole.",
+      "type": "string"
+    },
+    "test_deletion_date": {
+      "description": "Native `test_deletion_date` cell; an empty string stays explicit and pipe values stay whole.",
+      "type": "string"
+    },
+    "test_development": {
+      "description": "Native `test_development` cell; an empty string stays explicit and pipe values stay whole.",
+      "type": "string"
+    },
+    "test_order_code": {
+      "description": "Native `test_order_code` cell; an empty string stays explicit and pipe values stay whole.",
+      "type": "string"
+    },
+    "test_pubStat": {
+      "description": "Native `test_pubStat` cell; an empty string stays explicit and pipe values stay whole.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "test_accession_ver",
+    "name_of_laboratory",
+    "name_of_institution",
+    "facility_state",
+    "facility_postcode",
+    "facility_country",
+    "CLIA_number",
+    "state_licenses",
+    "state_license_numbers",
+    "lab_test_id",
+    "last_touch_date",
+    "lab_test_name",
+    "manufacturer_test_name",
+    "test_development",
+    "lab_id",
+    "condition_identifiers",
+    "indication_types",
+    "inheritances",
+    "method_categories",
+    "methods",
+    "platforms",
+    "genes",
+    "drug_responses",
+    "now_current",
+    "test_currStat",
+    "test_pubStat",
+    "lab_currStat",
+    "lab_pubStat",
+    "test_create_date",
+    "test_deletion_date",
+    "test_order_code"
+  ],
+  "title": "GtrTestVersion",
+  "type": "object"
+}

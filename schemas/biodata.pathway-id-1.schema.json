@@ -1,0 +1,55 @@
+{
+  "$defs": {
+    "ReactomeId": {
+      "description": "A checked human Reactome stable pathway identifier.",
+      "pattern": "^R-HSA-[1-9][0-9]*$",
+      "type": "string"
+    },
+    "WikiPathwaysId": {
+      "description": "A checked WikiPathways identity without its revision.",
+      "pattern": "^WP[1-9][0-9]*$",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.pathway-id/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Source-owned pathway identity; equal names never merge sources.",
+  "oneOf": [
+    {
+      "description": "Human Reactome stable identity without a version suffix.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/ReactomeId"
+        },
+        "namespace": {
+          "const": "reactome",
+          "type": "string"
+        }
+      },
+      "required": [
+        "namespace",
+        "id"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "WikiPathways identity without a revision suffix.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/WikiPathwaysId"
+        },
+        "namespace": {
+          "const": "wikipathways",
+          "type": "string"
+        }
+      },
+      "required": [
+        "namespace",
+        "id"
+      ],
+      "type": "object"
+    }
+  ],
+  "title": "PathwayId",
+  "x-identifier": true
+}

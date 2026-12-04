@@ -1,0 +1,54 @@
+{
+  "$defs": {
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.drug-native-target/3",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One source-native target identity, without inventing a gene label.",
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/Text",
+      "description": "Exact published target identifier."
+    },
+    "label": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Native target label, only when supplied."
+    },
+    "namespace": {
+      "$ref": "#/$defs/Text",
+      "description": "Source responsible for the native identifier."
+    },
+    "url": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Native target link, only when supplied.",
+      "format": "uri"
+    }
+  },
+  "required": [
+    "namespace",
+    "id"
+  ],
+  "title": "DrugNativeTarget",
+  "type": "object",
+  "x-identifier": true
+}

@@ -1,0 +1,8 @@
+{
+  "$id": "biodata.report-id/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Opaque published digits with source carried separately, never a prefixed wrapper.",
+  "pattern": "^[0-9]+$",
+  "title": "ReportId",
+  "type": "string"
+}

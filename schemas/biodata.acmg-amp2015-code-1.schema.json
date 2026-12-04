@@ -1,0 +1,14 @@
+{
+  "$id": "biodata.acmg-amp2015-code/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Checked AcmgAmp2015 codes.",
+  "enum": [
+    "pathogenic",
+    "likely_pathogenic",
+    "uncertain_significance",
+    "likely_benign",
+    "benign"
+  ],
+  "title": "AcmgAmp2015Code",
+  "type": "string"
+}

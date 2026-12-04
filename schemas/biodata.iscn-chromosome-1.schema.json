@@ -1,0 +1,39 @@
+{
+  "$id": "biodata.iscn-chromosome/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "An autosome, sex chromosome or unknown chromosome.",
+  "oneOf": [
+    {
+      "additionalProperties": false,
+      "description": "An autosome numbered 1 through 22.",
+      "properties": {
+        "autosome": {
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "autosome"
+      ],
+      "type": "object"
+    },
+    {
+      "const": "x",
+      "description": "The X chromosome.",
+      "type": "string"
+    },
+    {
+      "const": "y",
+      "description": "The Y chromosome.",
+      "type": "string"
+    },
+    {
+      "const": "unknown",
+      "description": "An unknown chromosome, written ?.",
+      "type": "string"
+    }
+  ],
+  "title": "IscnChromosome"
+}
