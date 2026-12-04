@@ -1,4 +1,12 @@
 //! Closed code vocabularies used by shared codings.
+//!
+//! Evidence definitions follow [AMP/ASCO/CAP](https://pubmed.ncbi.nlm.nih.gov/27993330/),
+//! [CIViC](https://docs.civicdb.org/en/latest/model/evidence/level.html) and the
+//! [OncoKB curation protocols](https://github.com/oncokb/oncokb-sop).
+//! ClinGen defines the [dosage sensitivity scores](https://www.clinicalgenome.org/site/assets/files/6428/clingen_dosage_sensitivity_single_gene_evaluation_process_v2_word_version.pdf)
+//! and the [risk allele categories](https://doi.org/10.1016/j.gim.2023.101036).
+//! The [ClinGen/CGC/VICC recommendations](https://pmc.ncbi.nlm.nih.gov/articles/PMC9081216/)
+//! define the somatic oncogenicity classifications.
 use crate::{AlleleOrigin, ClassificationType, ReviewStatus};
 
 macro_rules! codes {
@@ -62,15 +70,15 @@ macro_rules! codes {
 }
 
 codes!(frozen AcmgAmp2015Code, "Variant classification code from the 2015 ACMG/AMP guidelines." {
-    /// Pathogenic.
+    /// The evidence supports a disease-causing effect in the stated condition.
     Pathogenic => "pathogenic",
-    /// Likely pathogenic.
+    /// The evidence favors a disease-causing effect but does not reach the pathogenic classification.
     LikelyPathogenic => "likely_pathogenic",
-    /// Classification of uncertain significance.
+    /// Available evidence cannot establish a disease-causing or benign effect.
     UncertainSignificance => "uncertain_significance",
-    /// Likely benign.
+    /// The evidence favors a benign effect but does not reach the benign classification.
     LikelyBenign => "likely_benign",
-    /// Benign.
+    /// The evidence supports that the variant does not cause the stated condition.
     Benign => "benign",
 });
 codes!(frozen ClingenLowPenetrance2024Code, "Variant classification code from the 2024 ClinGen guidance on low penetrance and risk alleles." {
@@ -106,15 +114,15 @@ codes!(frozen AmpAscoCap2017LevelCode, "Evidence level code from the 2017 AMP/AS
     LevelD => "level_d",
 });
 codes!(frozen ClingenCgcVicc2022Code, "Somatic variant classification code from the 2022 ClinGen/CGC/VICC guidelines." {
-    /// Oncogenic.
+    /// The evidence meets the framework's threshold for a cancer-promoting effect.
     Oncogenic => "oncogenic",
-    /// Likely oncogenic.
+    /// The evidence favors a cancer-promoting effect below the framework's oncogenic threshold.
     LikelyOncogenic => "likely_oncogenic",
-    /// Classification of uncertain significance.
+    /// The framework's evidence does not establish a cancer-promoting or benign effect.
     UncertainSignificance => "uncertain_significance",
-    /// Likely benign.
+    /// The evidence favors a benign effect below the framework's benign threshold.
     LikelyBenign => "likely_benign",
-    /// Benign.
+    /// The evidence meets the framework's threshold for a benign somatic effect.
     Benign => "benign",
 });
 codes!(frozen CivicEvidenceLevelCode, "Evidence level code used by CIViC." {
@@ -158,9 +166,9 @@ codes!(frozen OncokbLevelCode, "Evidence level code used by OncoKB." {
     LevelPx3 => "level_px3",
 });
 codes!(frozen OncokbOncogenicityCode, "Oncogenicity code used by OncoKB." {
-    /// Oncogenic.
+    /// OncoKB classifies the alteration as having a cancer-promoting effect.
     Oncogenic => "oncogenic",
-    /// Likely oncogenic.
+    /// OncoKB considers a cancer-promoting effect likely given the available evidence.
     LikelyOncogenic => "likely_oncogenic",
     /// OncoKB considers the alteration likely to lack an oncogenic effect.
     LikelyNeutral => "likely_neutral",
@@ -220,19 +228,19 @@ codes!(HpoInheritanceCode, "Mode of inheritance identified by a Human Phenotype 
     Semidominant => "HP:0032113",
 });
 codes!(ClingenGeneValidity2017Code, "Gene-disease validity classification code used by ClinGen." {
-    /// Definitive.
+    /// Strong evidence for the gene-disease relationship has been replicated over time.
     Definitive => "definitive",
-    /// Strong.
+    /// Substantial genetic and supporting evidence connects the gene and disease.
     Strong => "strong",
-    /// Moderate.
+    /// Several lines of evidence support the relationship without reaching the strong category.
     Moderate => "moderate",
-    /// Limited.
+    /// Some evidence supports the relationship, but the evidence base is small.
     Limited => "limited",
-    /// Disputed.
+    /// Contradictory evidence calls the reported gene-disease relationship into question.
     Disputed => "disputed",
-    /// Refuted.
+    /// Contradictory evidence outweighs support for the reported gene-disease relationship.
     Refuted => "refuted",
-    /// No known disease relationship.
+    /// ClinGen has found no convincing reported evidence connecting the gene and disease.
     NoKnownDiseaseRelationship => "no_known_disease_relationship",
 });
 codes!(ClingenDosageScoreCode, "Dosage sensitivity score code used by ClinGen." {
