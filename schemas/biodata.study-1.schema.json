@@ -14,7 +14,7 @@
       "description": "Compact source study identity; source codes and counts retain their own scope.",
       "properties": {
         "allSampleCount": {
-          "description": "Native allSampleCount, never a patient or profiled-gene denominator.",
+          "description": "Total number of samples from cBioPortal's `allSampleCount`.",
           "format": "uint64",
           "minimum": 0,
           "type": [
@@ -187,7 +187,7 @@
   "description": "Source-specific study card metadata; no inferred denominator or gene aggregate.",
   "properties": {
     "cnaSampleCount": {
-      "description": "Native cnaSampleCount.",
+      "description": "Number of samples reported for copy-number analysis from cBioPortal's `cnaSampleCount`.",
       "format": "uint64",
       "minimum": 0,
       "type": [
@@ -222,7 +222,7 @@
       "description": "Native timezone-unstated import time."
     },
     "patientCount": {
-      "description": "Only an explicitly stated card patientCount; captured cards omit it, distinct from zero.",
+      "description": "Number of patients when reported by cBioPortal's `patientCount`.",
       "format": "uint64",
       "minimum": 0,
       "type": [
@@ -246,7 +246,7 @@
       "type": "array"
     },
     "sequencedSampleCount": {
-      "description": "Native sequencedSampleCount, not gene coverage.",
+      "description": "Number of sequenced samples from cBioPortal's `sequencedSampleCount`.",
       "format": "uint64",
       "minimum": 0,
       "type": [
@@ -255,7 +255,7 @@
       ]
     },
     "structuralVariantCount": {
-      "description": "Native structuralVariantCount; its name does not imply sample units.",
+      "description": "Reported count from cBioPortal's `structuralVariantCount`.",
       "format": "uint64",
       "minimum": 0,
       "type": [
@@ -264,7 +264,7 @@
       ]
     },
     "treatmentCount": {
-      "description": "Native treatmentCount without a unit conversion.",
+      "description": "Reported count from cBioPortal's `treatmentCount`.",
       "format": "uint64",
       "minimum": 0,
       "type": [

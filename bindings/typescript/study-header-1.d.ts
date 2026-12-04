@@ -11,7 +11,7 @@ type Def_StudyId = string;
 type Def_Text = string;
 /** Compact source study identity; source codes and counts retain their own scope. */
 export type StudyHeader = {
-  /** Native allSampleCount, never a patient or profiled-gene denominator. */
+  /** Total number of samples from cBioPortal's `allSampleCount`. */
   "allSampleCount"?: number | null;
   /** cBioPortal namespace only; no ontology inference. */
   "cancerTypeId"?: Def_CbioportalCancerTypeId | null;

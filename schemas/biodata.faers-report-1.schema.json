@@ -30,7 +30,7 @@
       "type": "string"
     },
     "FaersAgeUnit": {
-      "description": "Exact openFDA patientonsetageunit codes.",
+      "description": "Units of age at onset from openFDA's `patientonsetageunit` code.",
       "enum": [
         "800",
         "801",
@@ -238,7 +238,7 @@
       "description": "Only the seven reviewed harmonized identifier collections; no administered-product inference.",
       "properties": {
         "application_number": {
-          "description": "Ordered native application_number strings; missing differs from empty.",
+          "description": "FDA application numbers in source order. An absent list differs from an empty one.",
           "items": {
             "type": "string"
           },
@@ -248,7 +248,7 @@
           ]
         },
         "package_ndc": {
-          "description": "Ordered native package_ndc strings; missing differs from empty.",
+          "description": "Package National Drug Codes in source order. An absent list differs from an empty one.",
           "items": {
             "type": "string"
           },
@@ -258,7 +258,7 @@
           ]
         },
         "product_ndc": {
-          "description": "Ordered native product_ndc strings; missing differs from empty.",
+          "description": "Product National Drug Codes in source order. An absent list differs from an empty one.",
           "items": {
             "type": "string"
           },
@@ -268,7 +268,7 @@
           ]
         },
         "rxcui": {
-          "description": "Ordered native rxcui strings; missing differs from empty.",
+          "description": "RxNorm concept identifiers in source order. An absent list differs from an empty one.",
           "items": {
             "type": "string"
           },
@@ -278,7 +278,7 @@
           ]
         },
         "spl_id": {
-          "description": "Ordered native spl_id strings; missing differs from empty.",
+          "description": "Structured Product Labeling document identifiers in source order. An absent list differs from an empty one.",
           "items": {
             "type": "string"
           },
@@ -288,7 +288,7 @@
           ]
         },
         "spl_set_id": {
-          "description": "Ordered native spl_set_id strings; missing differs from empty.",
+          "description": "Structured Product Labeling set identifiers in source order. An absent list differs from an empty one.",
           "items": {
             "type": "string"
           },
@@ -298,7 +298,7 @@
           ]
         },
         "unii": {
-          "description": "Ordered native unii strings; missing differs from empty.",
+          "description": "Unique Ingredient Identifiers in source order. An absent list differs from an empty one.",
           "items": {
             "type": "string"
           },

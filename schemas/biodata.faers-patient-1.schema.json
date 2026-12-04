@@ -1,7 +1,7 @@
 {
   "$defs": {
     "FaersAgeUnit": {
-      "description": "Exact openFDA patientonsetageunit codes.",
+      "description": "Units of age at onset from openFDA's `patientonsetageunit` code.",
       "enum": [
         "800",
         "801",

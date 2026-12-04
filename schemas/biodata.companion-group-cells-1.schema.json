@@ -48,7 +48,7 @@
   "properties": {
     "Device Indication for a Specific Group of Oncology Therapeutic Products and Trade Name (Generic) – NDA/BLA": {
       "$ref": "#/$defs/DiagnosticCell",
-      "description": "Complete original drug_group cell."
+      "description": "Complete drug group cell as text."
     },
     "Diagnostic Name\n(Manufacturer)": {
       "$ref": "#/$defs/DiagnosticCell",

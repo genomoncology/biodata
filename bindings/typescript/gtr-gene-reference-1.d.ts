@@ -9,6 +9,6 @@ type Def_Text = string;
 export type GtrGeneReference = {
   /** Source gene symbol, absent when only the source GeneID survives. */
   "label"?: Def_Text | null;
-  /** Native GeneID from a gene relation, never a condition's SNOMED field. */
+  /** Gene identifier from NCBI GTR's `GeneID` in a gene relation. */
   "ncbi_gene_id"?: Def_NcbiGeneId | null;
 };

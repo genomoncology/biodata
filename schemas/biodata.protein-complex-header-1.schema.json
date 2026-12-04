@@ -43,7 +43,7 @@
       "type": "integer"
     },
     "predicted": {
-      "description": "Literal native predictedComplex flag.",
+      "description": "Flag for a predicted complex from Complex Portal's `predictedComplex`.",
       "type": [
         "boolean",
         "null"

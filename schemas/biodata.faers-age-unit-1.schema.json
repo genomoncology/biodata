@@ -1,7 +1,7 @@
 {
   "$id": "biodata.faers-age-unit/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "Exact openFDA patientonsetageunit codes.",
+  "description": "Units of age at onset from openFDA's `patientonsetageunit` code.",
   "enum": [
     "800",
     "801",

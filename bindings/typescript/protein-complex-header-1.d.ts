@@ -15,7 +15,7 @@ export type ProteinComplexHeader = {
   "name"?: Def_Text | null;
   /** Actual participants in this exact complex, never a complex search total. */
   "participant_total": number;
-  /** Literal native predictedComplex flag. */
+  /** Flag for a predicted complex from Complex Portal's `predictedComplex`. */
   "predicted"?: boolean | null;
   /** Source taxonomy identifier. */
   "taxon": number;

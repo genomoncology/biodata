@@ -28,7 +28,7 @@
   "description": "Compact source study identity; source codes and counts retain their own scope.",
   "properties": {
     "allSampleCount": {
-      "description": "Native allSampleCount, never a patient or profiled-gene denominator.",
+      "description": "Total number of samples from cBioPortal's `allSampleCount`.",
       "format": "uint64",
       "minimum": 0,
       "type": [

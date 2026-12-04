@@ -37,7 +37,7 @@
           "type": "null"
         }
       ],
-      "description": "Native GeneID from a gene relation, never a condition's SNOMED field."
+      "description": "Gene identifier from NCBI GTR's `GeneID` in a gene relation."
     }
   },
   "title": "GtrGeneReference",

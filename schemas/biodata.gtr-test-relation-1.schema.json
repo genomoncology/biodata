@@ -91,7 +91,7 @@
               "type": "null"
             }
           ],
-          "description": "Native GeneID from a gene relation, never a condition's SNOMED field."
+          "description": "Gene identifier from NCBI GTR's `GeneID` in a gene relation."
         }
       },
       "type": "object"
@@ -101,14 +101,14 @@
       "properties": {
         "gene": {
           "$ref": "#/$defs/GtrGeneReference",
-          "description": "Shared source-given GeneID and gene_symbol; absent GeneID stays absent."
+          "description": "Gene identifier and symbol from NCBI GTR's `GeneID` and `gene_symbol`, when supplied."
         },
         "mim_number": {
           "description": "Native MIM cell, including empty.",
           "type": "string"
         },
         "native_gene_or_snomed_ct_id": {
-          "description": "Uninterpreted nonempty `gene_or_SNOMED_CT_ID` when it is not a checked NCBI Gene ID.",
+          "description": "Unchanged nonempty text from NCBI GTR's `gene_or_SNOMED_CT_ID` when it does not parse as an NCBI Gene identifier.",
           "type": [
             "string",
             "null"
@@ -126,7 +126,7 @@
           "description": "Separate MedGen identifier from NCBI GTR's `GTR_identifier`."
         },
         "object_name": {
-          "description": "Full source object_name without interpretation.",
+          "description": "Complete object name as text.",
           "type": "string"
         },
         "test_id": {

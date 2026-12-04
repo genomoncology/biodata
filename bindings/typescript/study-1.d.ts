@@ -7,7 +7,7 @@ type Def_CbioportalCancerTypeId = string;
 type Def_Pmid = string;
 /** Compact source study identity; source codes and counts retain their own scope. */
 type Def_StudyHeader = {
-  /** Native allSampleCount, never a patient or profiled-gene denominator. */
+  /** Total number of samples from cBioPortal's `allSampleCount`. */
   "allSampleCount"?: number | null;
   /** cBioPortal namespace only; no ontology inference. */
   "cancerTypeId"?: Def_CbioportalCancerTypeId | null;
@@ -53,7 +53,7 @@ type Def_StudyResourceId = string;
 type Def_Text = string;
 /** Source-specific study card metadata; no inferred denominator or gene aggregate. */
 export type Study = {
-  /** Native cnaSampleCount. */
+  /** Number of samples reported for copy-number analysis from cBioPortal's `cnaSampleCount`. */
   "cnaSampleCount"?: number | null;
   /** Native description. */
   "description"?: string | null;
@@ -63,7 +63,7 @@ export type Study = {
   "header": Def_StudyHeader;
   /** Native timezone-unstated import time. */
   "importDate"?: Def_StudyImportTime | null;
-  /** Only an explicitly stated card patientCount; captured cards omit it, distinct from zero. */
+  /** Number of patients when reported by cBioPortal's `patientCount`. */
   "patientCount"?: number | null;
   /** Native public-study access metadata. */
   "publicStudy": boolean;
@@ -71,10 +71,10 @@ export type Study = {
   "readPermission": boolean;
   /** Independent resource-scoped counts, never summed into study totals. */
   "resourceCounts"?: Array<Def_StudyResourceCount>;
-  /** Native sequencedSampleCount, not gene coverage. */
+  /** Number of sequenced samples from cBioPortal's `sequencedSampleCount`. */
   "sequencedSampleCount"?: number | null;
-  /** Native structuralVariantCount; its name does not imply sample units. */
+  /** Reported count from cBioPortal's `structuralVariantCount`. */
   "structuralVariantCount"?: number | null;
-  /** Native treatmentCount without a unit conversion. */
+  /** Reported count from cBioPortal's `treatmentCount`. */
   "treatmentCount"?: number | null;
 };

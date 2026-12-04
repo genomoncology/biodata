@@ -16,77 +16,77 @@
   "description": "One FDA PMA record; an absent supplement differs from a native empty base cell.",
   "properties": {
     "advisory_committee": {
-      "description": "Native advisory_committee; explicit empty and absent remain distinct.",
+      "description": "Advisory committee as text. An empty string differs from an absent value.",
       "type": [
         "string",
         "null"
       ]
     },
     "advisory_committee_description": {
-      "description": "Native advisory_committee_description; explicit empty and absent remain distinct.",
+      "description": "Advisory committee description as text. An empty string differs from an absent value.",
       "type": [
         "string",
         "null"
       ]
     },
     "ao_statement": {
-      "description": "Native ao_statement; explicit empty and absent remain distinct.",
+      "description": "Ao statement as text. An empty string differs from an absent value.",
       "type": [
         "string",
         "null"
       ]
     },
     "applicant": {
-      "description": "Native applicant; explicit empty and absent remain distinct.",
+      "description": "Applicant as text. An empty string differs from an absent value.",
       "type": [
         "string",
         "null"
       ]
     },
     "date_received": {
-      "description": "Native date_received; explicit empty and absent remain distinct.",
+      "description": "Date received as text. An empty string differs from an absent value.",
       "type": [
         "string",
         "null"
       ]
     },
     "decision_code": {
-      "description": "Native decision_code; explicit empty and absent remain distinct.",
+      "description": "Decision code as text. An empty string differs from an absent value.",
       "type": [
         "string",
         "null"
       ]
     },
     "decision_date": {
-      "description": "Native decision_date; explicit empty and absent remain distinct.",
+      "description": "Decision date as text. An empty string differs from an absent value.",
       "type": [
         "string",
         "null"
       ]
     },
     "docket_number": {
-      "description": "Native docket_number; explicit empty and absent remain distinct.",
+      "description": "Docket number as text. An empty string differs from an absent value.",
       "type": [
         "string",
         "null"
       ]
     },
     "expedited_review_flag": {
-      "description": "Native expedited_review_flag; explicit empty and absent remain distinct.",
+      "description": "Expedited review flag as text. An empty string differs from an absent value.",
       "type": [
         "string",
         "null"
       ]
     },
     "fed_reg_notice_date": {
-      "description": "Native fed_reg_notice_date; explicit empty and absent remain distinct.",
+      "description": "Fed reg notice date as text. An empty string differs from an absent value.",
       "type": [
         "string",
         "null"
       ]
     },
     "generic_name": {
-      "description": "Native generic_name; explicit empty and absent remain distinct.",
+      "description": "Generic name as text. An empty string differs from an absent value.",
       "type": [
         "string",
         "null"
@@ -97,7 +97,7 @@
       "description": "Native base application."
     },
     "product_code": {
-      "description": "Native product_code; explicit empty and absent remain distinct.",
+      "description": "Product code as text. An empty string differs from an absent value.",
       "type": [
         "string",
         "null"
@@ -115,21 +115,21 @@
       "description": "Native supplement cell; Some(\"\") denotes the captured base, None denotes absent."
     },
     "supplement_reason": {
-      "description": "Native supplement_reason; explicit empty and absent remain distinct.",
+      "description": "Supplement reason as text. An empty string differs from an absent value.",
       "type": [
         "string",
         "null"
       ]
     },
     "supplement_type": {
-      "description": "Native supplement_type; explicit empty and absent remain distinct.",
+      "description": "Supplement type as text. An empty string differs from an absent value.",
       "type": [
         "string",
         "null"
       ]
     },
     "trade_name": {
-      "description": "Native trade_name; explicit empty and absent remain distinct.",
+      "description": "Trade name as text. An empty string differs from an absent value.",
       "type": [
         "string",
         "null"

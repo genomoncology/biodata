@@ -27,20 +27,20 @@ type Def_GtrConditionRelation = {
 type Def_GtrGeneReference = {
   /** Source gene symbol, absent when only the source GeneID survives. */
   "label"?: Def_Text | null;
-  /** Native GeneID from a gene relation, never a condition's SNOMED field. */
+  /** Gene identifier from NCBI GTR's `GeneID` in a gene relation. */
   "ncbi_gene_id"?: Def_NcbiGeneId | null;
 };
 /** Native gene relation; its numeric ID comes only from the gene row. */
 type Def_GtrGeneRelation = {
-  /** Shared source-given GeneID and gene_symbol; absent GeneID stays absent. */
+  /** Gene identifier and symbol from NCBI GTR's `GeneID` and `gene_symbol`, when supplied. */
   "gene": Def_GtrGeneReference;
   /** Native MIM cell, including empty. */
   "mim_number": string;
-  /** Uninterpreted nonempty `gene_or_SNOMED_CT_ID` when it is not a checked NCBI Gene ID. */
+  /** Unchanged nonempty text from NCBI GTR's `gene_or_SNOMED_CT_ID` when it does not parse as an NCBI Gene identifier. */
   "native_gene_or_snomed_ct_id"?: string | null;
   /** Separate MedGen identifier from NCBI GTR's `GTR_identifier`. */
   "native_medgen"?: Def_Curie | null;
-  /** Full source object_name without interpretation. */
+  /** Complete object name as text. */
   "object_name": string;
   /** Complete owning test accession/version. */
   "test_id": Def_GtrTestId;

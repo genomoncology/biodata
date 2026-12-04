@@ -100,7 +100,7 @@
       "properties": {
         "Device Indication for a Specific Group of Oncology Therapeutic Products and Trade Name (Generic) – NDA/BLA": {
           "$ref": "#/$defs/DiagnosticCell",
-          "description": "Complete original drug_group cell."
+          "description": "Complete drug group cell as text."
         },
         "Diagnostic Name\n(Manufacturer)": {
           "$ref": "#/$defs/DiagnosticCell",
@@ -170,77 +170,77 @@
       "description": "One FDA PMA record; an absent supplement differs from a native empty base cell.",
       "properties": {
         "advisory_committee": {
-          "description": "Native advisory_committee; explicit empty and absent remain distinct.",
+          "description": "Advisory committee as text. An empty string differs from an absent value.",
           "type": [
             "string",
             "null"
           ]
         },
         "advisory_committee_description": {
-          "description": "Native advisory_committee_description; explicit empty and absent remain distinct.",
+          "description": "Advisory committee description as text. An empty string differs from an absent value.",
           "type": [
             "string",
             "null"
           ]
         },
         "ao_statement": {
-          "description": "Native ao_statement; explicit empty and absent remain distinct.",
+          "description": "Ao statement as text. An empty string differs from an absent value.",
           "type": [
             "string",
             "null"
           ]
         },
         "applicant": {
-          "description": "Native applicant; explicit empty and absent remain distinct.",
+          "description": "Applicant as text. An empty string differs from an absent value.",
           "type": [
             "string",
             "null"
           ]
         },
         "date_received": {
-          "description": "Native date_received; explicit empty and absent remain distinct.",
+          "description": "Date received as text. An empty string differs from an absent value.",
           "type": [
             "string",
             "null"
           ]
         },
         "decision_code": {
-          "description": "Native decision_code; explicit empty and absent remain distinct.",
+          "description": "Decision code as text. An empty string differs from an absent value.",
           "type": [
             "string",
             "null"
           ]
         },
         "decision_date": {
-          "description": "Native decision_date; explicit empty and absent remain distinct.",
+          "description": "Decision date as text. An empty string differs from an absent value.",
           "type": [
             "string",
             "null"
           ]
         },
         "docket_number": {
-          "description": "Native docket_number; explicit empty and absent remain distinct.",
+          "description": "Docket number as text. An empty string differs from an absent value.",
           "type": [
             "string",
             "null"
           ]
         },
         "expedited_review_flag": {
-          "description": "Native expedited_review_flag; explicit empty and absent remain distinct.",
+          "description": "Expedited review flag as text. An empty string differs from an absent value.",
           "type": [
             "string",
             "null"
           ]
         },
         "fed_reg_notice_date": {
-          "description": "Native fed_reg_notice_date; explicit empty and absent remain distinct.",
+          "description": "Fed reg notice date as text. An empty string differs from an absent value.",
           "type": [
             "string",
             "null"
           ]
         },
         "generic_name": {
-          "description": "Native generic_name; explicit empty and absent remain distinct.",
+          "description": "Generic name as text. An empty string differs from an absent value.",
           "type": [
             "string",
             "null"
@@ -251,7 +251,7 @@
           "description": "Native base application."
         },
         "product_code": {
-          "description": "Native product_code; explicit empty and absent remain distinct.",
+          "description": "Product code as text. An empty string differs from an absent value.",
           "type": [
             "string",
             "null"
@@ -269,21 +269,21 @@
           "description": "Native supplement cell; Some(\"\") denotes the captured base, None denotes absent."
         },
         "supplement_reason": {
-          "description": "Native supplement_reason; explicit empty and absent remain distinct.",
+          "description": "Supplement reason as text. An empty string differs from an absent value.",
           "type": [
             "string",
             "null"
           ]
         },
         "supplement_type": {
-          "description": "Native supplement_type; explicit empty and absent remain distinct.",
+          "description": "Supplement type as text. An empty string differs from an absent value.",
           "type": [
             "string",
             "null"
           ]
         },
         "trade_name": {
-          "description": "Native trade_name; explicit empty and absent remain distinct.",
+          "description": "Trade name as text. An empty string differs from an absent value.",
           "type": [
             "string",
             "null"
@@ -451,7 +451,7 @@
               "type": "null"
             }
           ],
-          "description": "Native GeneID from a gene relation, never a condition's SNOMED field."
+          "description": "Gene identifier from NCBI GTR's `GeneID` in a gene relation."
         }
       },
       "type": "object"
@@ -461,14 +461,14 @@
       "properties": {
         "gene": {
           "$ref": "#/$defs/GtrGeneReference",
-          "description": "Shared source-given GeneID and gene_symbol; absent GeneID stays absent."
+          "description": "Gene identifier and symbol from NCBI GTR's `GeneID` and `gene_symbol`, when supplied."
         },
         "mim_number": {
           "description": "Native MIM cell, including empty.",
           "type": "string"
         },
         "native_gene_or_snomed_ct_id": {
-          "description": "Uninterpreted nonempty `gene_or_SNOMED_CT_ID` when it is not a checked NCBI Gene ID.",
+          "description": "Unchanged nonempty text from NCBI GTR's `gene_or_SNOMED_CT_ID` when it does not parse as an NCBI Gene identifier.",
           "type": [
             "string",
             "null"
@@ -486,7 +486,7 @@
           "description": "Separate MedGen identifier from NCBI GTR's `GTR_identifier`."
         },
         "object_name": {
-          "description": "Full source object_name without interpretation.",
+          "description": "Complete object name as text.",
           "type": "string"
         },
         "test_id": {

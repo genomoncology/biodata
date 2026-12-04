@@ -9,7 +9,7 @@
   "title": "PhenotypeHierarchyRelation",
   "type": "string",
   "x-enum-descriptions": [
-    " A direct parent in the native super_classes collection.",
-    " A direct child in the native sub_classes collection."
+    " Direct parent from Monarch's `super_classes`.",
+    " Direct child from Monarch's `sub_classes`."
   ]
 }

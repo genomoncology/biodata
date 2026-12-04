@@ -48,7 +48,7 @@
       ]
     },
     "sampleCount": {
-      "description": "Stated source sampleCount when supplied, never computed from member IDs.",
+      "description": "Number of samples reported for the list from cBioPortal's `sampleCount`.",
       "format": "uint64",
       "minimum": 0,
       "type": [

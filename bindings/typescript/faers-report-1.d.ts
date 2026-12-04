@@ -10,7 +10,7 @@ type Def_Concept = {
 };
 /** Checked prefix:local ontology identifier. */
 type Def_Curie = string;
-/** Exact openFDA patientonsetageunit codes. */
+/** Units of age at onset from openFDA's `patientonsetageunit` code. */
 type Def_FaersAgeUnit = "800" | "801" | "802" | "803" | "804" | "805";
 /** One independent native drug row; no join to a reaction row. */
 type Def_FaersDrug = {
@@ -67,19 +67,19 @@ type Def_FaersDrug = {
 };
 /** Only the seven reviewed harmonized identifier collections; no administered-product inference. */
 type Def_FaersIdentifiers = {
-  /** Ordered native application_number strings; missing differs from empty. */
+  /** FDA application numbers in source order. An absent list differs from an empty one. */
   "application_number"?: Array<string> | null;
-  /** Ordered native package_ndc strings; missing differs from empty. */
+  /** Package National Drug Codes in source order. An absent list differs from an empty one. */
   "package_ndc"?: Array<string> | null;
-  /** Ordered native product_ndc strings; missing differs from empty. */
+  /** Product National Drug Codes in source order. An absent list differs from an empty one. */
   "product_ndc"?: Array<string> | null;
-  /** Ordered native rxcui strings; missing differs from empty. */
+  /** RxNorm concept identifiers in source order. An absent list differs from an empty one. */
   "rxcui"?: Array<string> | null;
-  /** Ordered native spl_id strings; missing differs from empty. */
+  /** Structured Product Labeling document identifiers in source order. An absent list differs from an empty one. */
   "spl_id"?: Array<string> | null;
-  /** Ordered native spl_set_id strings; missing differs from empty. */
+  /** Structured Product Labeling set identifiers in source order. An absent list differs from an empty one. */
   "spl_set_id"?: Array<string> | null;
-  /** Ordered native unii strings; missing differs from empty. */
+  /** Unique Ingredient Identifiers in source order. An absent list differs from an empty one. */
   "unii"?: Array<string> | null;
 };
 /** Native patient age and independently supplied sex and weight fields. */

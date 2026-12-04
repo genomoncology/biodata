@@ -3,8 +3,8 @@
 
 /** Native hierarchy collection that supplies the link. */
 export type PhenotypeHierarchyRelation = (
-  /**  A direct parent in the native super_classes collection. */
+  /**  Direct parent from Monarch's `super_classes`. */
   | "super_classes"
-  /**  A direct child in the native sub_classes collection. */
+  /**  Direct child from Monarch's `sub_classes`. */
   | "sub_classes"
 );

@@ -1,7 +1,7 @@
 {
   "$id": "biodata.ctgov-trial-status/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "Publisher Status enum for OverallStatus from\n<https://clinicaltrials.gov/api/v2/studies/enums>.",
+  "description": "Overall status from ClinicalTrials.gov's `overallStatus`.\nSee <https://clinicaltrials.gov/api/v2/studies/enums>.",
   "enum": [
     "ACTIVE_NOT_RECRUITING",
     "COMPLETED",

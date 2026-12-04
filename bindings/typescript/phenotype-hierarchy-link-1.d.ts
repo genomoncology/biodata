@@ -28,9 +28,9 @@ type Def_Curie = string;
 type Def_PartialDate = string;
 /** Native hierarchy collection that supplies the link. */
 type Def_PhenotypeHierarchyRelation = (
-  /**  A direct parent in the native super_classes collection. */
+  /**  Direct parent from Monarch's `super_classes`. */
   | "super_classes"
-  /**  A direct child in the native sub_classes collection. */
+  /**  Direct child from Monarch's `sub_classes`. */
   | "sub_classes"
 );
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
@@ -43,6 +43,6 @@ export type PhenotypeHierarchyLink = {
   "id": Def_Curie;
   /** Whole related term label. */
   "label"?: string | null;
-  /** Original source relation, such as super_classes or sub_classes. */
+  /** Whether the source listed the related term as a parent or child. */
   "relation": Def_PhenotypeHierarchyRelation;
 };

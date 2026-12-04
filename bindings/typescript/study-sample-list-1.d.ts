@@ -15,7 +15,7 @@ export type StudySampleList = {
   "description"?: string | null;
   /** Native list name. */
   "name"?: string | null;
-  /** Stated source sampleCount when supplied, never computed from member IDs. */
+  /** Number of samples reported for the list from cBioPortal's `sampleCount`. */
   "sampleCount"?: number | null;
   /** Exact native list ID. */
   "sampleListId": Def_StudySampleListId;

@@ -17,7 +17,7 @@ type Def_DiagnosticCellLink = {
 };
 /** Known native group-table cells keyed by their exact source headers. */
 export type CompanionGroupCells = {
-  /** Complete original drug_group cell. */
+  /** Complete drug group cell as text. */
   "Device Indication for a Specific Group of Oncology Therapeutic Products and Trade Name (Generic) \u2013 NDA/BLA": Def_DiagnosticCell;
   /** Complete original diagnostic cell. */
   "Diagnostic Name\n(Manufacturer)": Def_DiagnosticCell;

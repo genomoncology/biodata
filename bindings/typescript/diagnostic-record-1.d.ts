@@ -31,7 +31,7 @@ type Def_CompanionDiagnosticRelation = {
 };
 /** Known native group-table cells keyed by their exact source headers. */
 type Def_CompanionGroupCells = {
-  /** Complete original drug_group cell. */
+  /** Complete drug group cell as text. */
   "Device Indication for a Specific Group of Oncology Therapeutic Products and Trade Name (Generic) \u2013 NDA/BLA": Def_DiagnosticCell;
   /** Complete original diagnostic cell. */
   "Diagnostic Name\n(Manufacturer)": Def_DiagnosticCell;
@@ -59,39 +59,39 @@ type Def_CompanionIndividualCells = {
 type Def_Curie = string;
 /** One FDA PMA record; an absent supplement differs from a native empty base cell. */
 type Def_DeviceSubmission = {
-  /** Native advisory_committee; explicit empty and absent remain distinct. */
+  /** Advisory committee as text. An empty string differs from an absent value. */
   "advisory_committee"?: string | null;
-  /** Native advisory_committee_description; explicit empty and absent remain distinct. */
+  /** Advisory committee description as text. An empty string differs from an absent value. */
   "advisory_committee_description"?: string | null;
-  /** Native ao_statement; explicit empty and absent remain distinct. */
+  /** Ao statement as text. An empty string differs from an absent value. */
   "ao_statement"?: string | null;
-  /** Native applicant; explicit empty and absent remain distinct. */
+  /** Applicant as text. An empty string differs from an absent value. */
   "applicant"?: string | null;
-  /** Native date_received; explicit empty and absent remain distinct. */
+  /** Date received as text. An empty string differs from an absent value. */
   "date_received"?: string | null;
-  /** Native decision_code; explicit empty and absent remain distinct. */
+  /** Decision code as text. An empty string differs from an absent value. */
   "decision_code"?: string | null;
-  /** Native decision_date; explicit empty and absent remain distinct. */
+  /** Decision date as text. An empty string differs from an absent value. */
   "decision_date"?: string | null;
-  /** Native docket_number; explicit empty and absent remain distinct. */
+  /** Docket number as text. An empty string differs from an absent value. */
   "docket_number"?: string | null;
-  /** Native expedited_review_flag; explicit empty and absent remain distinct. */
+  /** Expedited review flag as text. An empty string differs from an absent value. */
   "expedited_review_flag"?: string | null;
-  /** Native fed_reg_notice_date; explicit empty and absent remain distinct. */
+  /** Fed reg notice date as text. An empty string differs from an absent value. */
   "fed_reg_notice_date"?: string | null;
-  /** Native generic_name; explicit empty and absent remain distinct. */
+  /** Generic name as text. An empty string differs from an absent value. */
   "generic_name"?: string | null;
   /** Native base application. */
   "pma_number": Def_PmaNumber;
-  /** Native product_code; explicit empty and absent remain distinct. */
+  /** Product code as text. An empty string differs from an absent value. */
   "product_code"?: string | null;
   /** Native supplement cell; Some("") denotes the captured base, None denotes absent. */
   "supplement_number"?: Def_PmaSupplementCell | null;
-  /** Native supplement_reason; explicit empty and absent remain distinct. */
+  /** Supplement reason as text. An empty string differs from an absent value. */
   "supplement_reason"?: string | null;
-  /** Native supplement_type; explicit empty and absent remain distinct. */
+  /** Supplement type as text. An empty string differs from an absent value. */
   "supplement_type"?: string | null;
-  /** Native trade_name; explicit empty and absent remain distinct. */
+  /** Trade name as text. An empty string differs from an absent value. */
   "trade_name"?: string | null;
 };
 /** Whole physical source-table cell and its own links. */
@@ -143,20 +143,20 @@ type Def_GtrConditionRelation = {
 type Def_GtrGeneReference = {
   /** Source gene symbol, absent when only the source GeneID survives. */
   "label"?: Def_Text | null;
-  /** Native GeneID from a gene relation, never a condition's SNOMED field. */
+  /** Gene identifier from NCBI GTR's `GeneID` in a gene relation. */
   "ncbi_gene_id"?: Def_NcbiGeneId | null;
 };
 /** Native gene relation; its numeric ID comes only from the gene row. */
 type Def_GtrGeneRelation = {
-  /** Shared source-given GeneID and gene_symbol; absent GeneID stays absent. */
+  /** Gene identifier and symbol from NCBI GTR's `GeneID` and `gene_symbol`, when supplied. */
   "gene": Def_GtrGeneReference;
   /** Native MIM cell, including empty. */
   "mim_number": string;
-  /** Uninterpreted nonempty `gene_or_SNOMED_CT_ID` when it is not a checked NCBI Gene ID. */
+  /** Unchanged nonempty text from NCBI GTR's `gene_or_SNOMED_CT_ID` when it does not parse as an NCBI Gene identifier. */
   "native_gene_or_snomed_ct_id"?: string | null;
   /** Separate MedGen identifier from NCBI GTR's `GTR_identifier`. */
   "native_medgen"?: Def_Curie | null;
-  /** Full source object_name without interpretation. */
+  /** Complete object name as text. */
   "object_name": string;
   /** Complete owning test accession/version. */
   "test_id": Def_GtrTestId;

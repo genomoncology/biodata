@@ -2,7 +2,7 @@
 // biodata.ctgov-trial-status/1
 
 /**
- * Publisher Status enum for OverallStatus from
- * <https://clinicaltrials.gov/api/v2/studies/enums>.
+ * Overall status from ClinicalTrials.gov's `overallStatus`.
+ * See <https://clinicaltrials.gov/api/v2/studies/enums>.
  */
 export type CtgovTrialStatus = "ACTIVE_NOT_RECRUITING" | "COMPLETED" | "ENROLLING_BY_INVITATION" | "NOT_YET_RECRUITING" | "RECRUITING" | "SUSPENDED" | "TERMINATED" | "WITHDRAWN" | "AVAILABLE" | "NO_LONGER_AVAILABLE" | "TEMPORARILY_NOT_AVAILABLE" | "APPROVED_FOR_MARKETING" | "WITHHELD" | "UNKNOWN";
