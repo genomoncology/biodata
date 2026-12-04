@@ -8,10 +8,24 @@ import tempfile
 import unittest
 
 
-from checked_in_schemas import default_id
+from checked_in_schemas import check_property_descriptions, default_id
 
 
 class CheckedInSchemas(unittest.TestCase):
+    def test_stock_tails_do_not_hide_a_restated_name(self):
+        def check(description):
+            with tempfile.TemporaryDirectory() as directory:
+                schema = {"type": "object", "properties": {
+                    "trade_name": {"type": "string", "description": description}}}
+                Path(directory, "biodata.example-1.schema.json").write_text(json.dumps(schema))
+                check_property_descriptions(Path(directory))
+
+        for restated in ["Trade name as text. An empty string differs from an absent value.",
+                         "Trade name as reported.", "TRADE NAME AS SUPPLIED"]:
+            with self.subTest(restated), self.assertRaisesRegex(SystemExit, "only restates"):
+                check(restated)
+        check("Brand name under which the device is marketed. An empty string differs from an absent value.")
+
     def test_new_ids_use_public_titles_and_source_names(self):
         for rust_type, title, stem in [
             ("RustRecord", "PublicRecord", "public-record"),

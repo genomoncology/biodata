@@ -84,7 +84,7 @@ crate::serde_object::object_record! {
     pub struct PgxRecommendation {
         /// Numeric recommendation identifier.
         pub recommendationid: crate::Identifier<i64>,
-        /// Lookup keys as text, keyed by gene.
+        /// Gene result CPIC matches to select this recommendation, keyed by gene: a phenotype such as Poor Metabolizer, an activity score, or an allele status.
         pub lookupkey: BTreeMap<super::PgxGeneKey, Box<str>>,
         /// Name of the drug to which the record applies.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
@@ -150,7 +150,7 @@ crate::serde_object::object_record! {
         /// Allele status text keyed by gene.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub allelestatus: Option<BTreeMap<super::PgxGeneKey, Box<str>>>,
-        /// Lookup keys as text, keyed by gene.
+        /// Gene result CPIC matches to select this recommendation, keyed by gene: a phenotype such as Poor Metabolizer, an activity score, or an allele status.
         pub lookupkey: BTreeMap<super::PgxGeneKey, Box<str>>,
         /// Population to which the recommendation applies.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
@@ -255,7 +255,7 @@ crate::serde_object::object_record! {
         /// Consultation text supplied by CPIC.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub consultationtext: Option<Box<str>>,
-        /// Lookup keys as text, keyed by gene.
+        /// Gene result CPIC uses to look up recommendations for this diplotype, keyed by gene: a phenotype such as Poor Metabolizer, an activity score, or an allele status.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub lookupkey: Option<BTreeMap<super::PgxGeneKey, Box<str>>>,
     }

@@ -97,7 +97,7 @@ crate::serde_object::object_record! {
         #[cfg_attr(feature = "serde", serde(rename = "overrideLevel"))]
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub override_level: Option<bool>,
-        /// Pediatric flag as reported.
+        /// True when ClinPGx tags the annotation as pediatric. ClinPGx's Pediatric view highlights annotations based on pediatric studies or that may be relevant to children.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub pediatric: Option<bool>,
         /// References to related alleles from ClinPGx's `relatedAlleles`.

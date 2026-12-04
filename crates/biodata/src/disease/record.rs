@@ -44,7 +44,7 @@ crate::serde_object::object_record! {
         )]
         #[cfg_attr(feature = "schema", schemars(with = "Text"))]
         pub disorder_type: Option<Text>,
-        /// Publisher obsolete flag.
+        /// True when the publisher marks the disease term obsolete, meaning it is retired and should not be used for new records; false when the term is current.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")

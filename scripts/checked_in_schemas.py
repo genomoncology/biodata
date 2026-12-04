@@ -163,11 +163,19 @@ def describe_enum_properties(schema):
 DESCRIPTION_FILLER = set("""
     a an the as text string value native source reported original publisher published
     supplied recorded when given provided optional of from exact checked canonical field
-    in its this label code name id identifier
+    in its this label code name id identifier flag
 """.split())
 
 
+# These stock phrases can follow any property name, so they say nothing about it.
+STOCK_PHRASES = re.compile(r"""
+    an\ empty\ string\ differs\ from\ an\ absent\ value\.?
+    | \bas\ (?:text|reported|supplied|given|published|recorded)\b
+""", re.IGNORECASE | re.VERBOSE)
+
+
 def description_words(text):
+    text = STOCK_PHRASES.sub(" ", text)
     separated = re.sub(r"([a-z0-9])([A-Z])", r"\1 \2", text)
     return set(re.findall(r"[^\W_]+", separated.casefold()))
 

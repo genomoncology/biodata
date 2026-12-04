@@ -57,19 +57,19 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub supplement_number: Option<PmaSupplementCell>,
-        /// Trade name as text. An empty string differs from an absent value.
+        /// Proprietary or brand name under which the device is marketed, such as FoundationOne CDx. An empty string differs from an absent value.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub trade_name: Option<Box<str>>,
-        /// Applicant as text. An empty string differs from an absent value.
+        /// Company that submitted the premarket approval application, such as Medtronic, Inc. An empty string differs from an absent value.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub applicant: Option<Box<str>>,
-        /// Generic name as text. An empty string differs from an absent value.
+        /// Common descriptive name for the type of device, as given by the applicant, such as Pulse generator, permanent, implantable. An empty string differs from an absent value.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -135,13 +135,13 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub ao_statement: Option<Box<str>>,
-        /// Docket number as text. An empty string differs from an absent value.
+        /// FDA docket number, the identifier of the public FDA file for the approval decision; blank in many records. An empty string differs from an absent value.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub docket_number: Option<Box<str>>,
-        /// Expedited review flag as text. An empty string differs from an absent value.
+        /// Whether FDA granted the submission expedited review, given by openFDA as Y or N. An empty string differs from an absent value.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
