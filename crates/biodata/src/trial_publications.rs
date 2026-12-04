@@ -14,7 +14,7 @@ crate::serde_object::object_record! {
         /// Registry category for why the citation is attached to the study.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub kind: Option<TrialReferenceKind>,
-        /// Original citation text.
+        /// Complete bibliographic citation as supplied by the registry.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub citation: Option<Box<str>>,
     }
@@ -33,7 +33,7 @@ crate::serde_object::object_record! {
         /// Abbreviation for the kind of document attached to the study.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub kind: Option<Box<str>>,
-        /// Source label.
+        /// Document title displayed by the trial registry, when supplied.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub label: Option<Box<str>>,
         /// Source document date.
