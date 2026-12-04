@@ -3,21 +3,21 @@ use crate::Text;
 use serde::{Deserialize, Serialize};
 
 crate::serde_object::object_record! {
-    /// An authority and its unchanged native identifier; unknown means the authority was not stated.
+    /// Identifier paired with its issuing authority. The unknown namespace means no authority was stated.
     #[derive(Clone, Debug, PartialEq, Eq, Hash)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     #[cfg_attr(feature = "schema", schemars(rename = "Identifier_{T}", extend("x-identifier" = true)))]
     pub struct Identifier<T> {
-        /// Native authority spelling; the literal unknown carries an unstated authority.
+        /// Issuing authority as written. The literal unknown represents an unstated authority.
         pub namespace: IdentifierNamespace,
-        /// Native identifier value, with its original scalar type and precision.
+        /// Identifier as supplied, preserving its scalar type and precision.
         pub id: T,
     }
 }
 
 impl<T> Identifier<T> {
-    /// Pair a native value with a stated authority without parsing or rewriting the value.
+    /// Store an identifier with its stated authority without rewriting it.
     pub fn new(namespace: Text, id: T) -> Self {
         Self {
             namespace: namespace.into(),
@@ -46,7 +46,7 @@ pub enum IdentifierNamespace {
     Unknown,
 }
 impl IdentifierNamespace {
-    /// Borrow the native authority when one was stated.
+    /// Borrow the name of the issuing authority, when stated.
     pub fn as_deref(&self) -> Option<&str> {
         match self {
             Self::Stated(value) => Some(value.as_str()),
