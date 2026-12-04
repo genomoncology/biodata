@@ -23,7 +23,7 @@ crate::serde_object::object_record! {
         /// Source country.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub country: Option<Box<str>>,
-        /// This site's native status; never copied from the overall trial status.
+        /// Recruitment status reported for the individual site.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub status: Option<TrialSiteStatus>,
         /// Registry coordinates without a derived distance.
@@ -78,7 +78,7 @@ crate::serde_object::object_record! {
     }
 }
 crate::wire_enum! {
-    /// Native site recruitment status, distinct from overall trial status.
+    /// Recruitment status of an individual site in the trial.
     TrialSiteStatus {
         /// Not yet recruiting at this site.
         NotYetRecruiting => "NOT_YET_RECRUITING",
@@ -101,7 +101,7 @@ crate::wire_enum! {
     }
 }
 crate::wire_enum! {
-    /// Native contact role.
+    /// Whether the person is the primary or backup contact.
     TrialContactRole {
         /// Named contact.
         Contact => "CONTACT",
@@ -116,7 +116,7 @@ crate::wire_enum! {
     }
 }
 crate::wire_enum! {
-    /// Native overall official role.
+    /// Role held by an official responsible for the study as a whole.
     TrialOfficialRole {
         /// Sub-investigator.
         SubInvestigator => "SUB_INVESTIGATOR",
