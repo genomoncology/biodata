@@ -1,6 +1,7 @@
 # 0029 — faers-maude-own-names
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 529cdd21a7640b92dd7c5f02e5e2646364d55a28
 
 Milestone: 3
 

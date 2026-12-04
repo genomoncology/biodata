@@ -1,6 +1,7 @@
 # 0027 — schemas-typescript-readme
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: d489f5730ed0afa976fa395e472fe9a01a11f356
 
 Milestone: 3
 

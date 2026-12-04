@@ -1,6 +1,7 @@
 # 0028 — trial-identity-any-registry
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: d725fe9e69fac01cd838e6695339cf317032824f
 
 Milestone: 3
 

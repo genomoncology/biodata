@@ -1,6 +1,7 @@
 # 0030 — move-disease-and-article
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 1a30be82fe0f50ae752e549ab8a6935b888b2ef8
 
 Milestone: 3
 
