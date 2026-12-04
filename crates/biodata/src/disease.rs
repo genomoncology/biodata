@@ -204,11 +204,11 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct StatisticSelector {
-        /// Source field name.
+        /// Dimension used to filter the statistics request, such as sex or age.
         pub name: Text,
         /// Source selector code.
         pub code: Text,
-        /// Publisher label when supplied.
+        /// Display wording for the selected dimension value.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -306,9 +306,9 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct DiseaseEndpoint {
-        /// Exact source identifier.
+        /// Concept identifier in its publisher's namespace.
         pub id: Curie,
-        /// Source label when supplied.
+        /// Display wording for the concept at this end of the association.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
