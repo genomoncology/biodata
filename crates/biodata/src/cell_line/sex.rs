@@ -1,7 +1,7 @@
 //! The Cellosaurus XSD defines these exact sex labels.
 // https://ftp.expasy.org/databases/cellosaurus/cellosaurus.xsd
 crate::native_enum! {
-    /// Native Cellosaurus sex label, with new publisher values retained.
+    /// Cellosaurus label for the donor's sex. Unrecognized labels are retained as supplied.
     CellLineSex {
         /// Publisher Female label.
         Female => "Female",

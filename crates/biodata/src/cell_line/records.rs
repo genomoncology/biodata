@@ -4,30 +4,30 @@ use crate::{HgncId, PartialDate, Text};
 use serde::Serialize;
 use std::num::NonZeroU32;
 crate::serde_object::object_record! {
-    /// One complete native cross-reference; database and accession form the source identity.
+    /// Cross-reference to an external database record. The database and accession identify the record together.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     #[cfg_attr(feature = "schema", schemars(extend("x-identifier" = true)))]
     pub struct CellLineXref {
-        /// Native database name; no fixed vocabulary.
+        /// Name of the database that owns the accession.
         pub namespace: Text,
-        /// Native accession, including any internal prefix.
+        /// Accession within that database, with any internal prefix.
         pub id: Text,
-        /// Native display label when supplied.
+        /// Label for the linked database entry, when supplied.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub label: Option<Text>,
-        /// Native source URL when supplied.
+        /// Web address of the linked entry, when supplied.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         #[cfg_attr(feature = "schema", schemars(extend("format" = "uri")))]
         pub url: Option<Text>,
-        /// Native source category when supplied.
+        /// Category assigned to the cross-reference by Cellosaurus.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub category: Option<Text>,
-        /// Native IRI when supplied.
+        /// Internationalized Resource Identifier of the linked entry, when supplied.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub iri: Option<Text>,
-        /// Native discontinuation qualifier, including values such as probable.
+        /// Qualifier for a discontinued entry, such as probable discontinuation.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub discontinued: Option<Text>,
     }
@@ -59,54 +59,54 @@ crate::serde_object::object_record! {
         pub accession: CellosaurusAccession,
         /// Recommended display name, never a join key.
         pub name: Text,
-        /// Native source category.
+        /// Category of cell line assigned by Cellosaurus.
         pub category: Text,
-        /// Complete native species references.
+        /// Taxonomy references for the organisms from which the cell line was derived.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
         pub species: Box<[CellLineXref]>,
-        /// Complete native disease references; NCIt and ORDO stay separate.
+        /// References to diseases associated with the cell line. Each database's accession is retained separately.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
         pub diseases: Box<[CellLineXref]>,
-        /// Native age expression without conversion.
+        /// Age at sampling as written, including any unit specified by Cellosaurus.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub age: Option<Text>,
-        /// Native sex label without classification.
+        /// Sex label recorded for the cell line's donor or source.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub sex: Option<super::CellLineSex>,
     }
 }
 crate::serde_object::object_record! {
-    /// Complete source warning with its native scope; no stock classifier is derived.
+    /// Cellosaurus warning text with the category to which it applies.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct CellLineWarning {
-        /// Native warning category, such as Problematic cell line.
+        /// Category of the warning, such as a problematic cell line.
         pub scope: Text,
         /// Complete source text including historical and stock qualifications.
         pub text: Text,
     }
 }
 crate::serde_object::object_record! {
-    /// One native display name entry, never an identity key.
+    /// One name under which the line is listed or known.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct CellLineName {
-        /// Native name type, preserving identifier and synonym labels.
+        /// Kind of name, such as the primary identifier or a synonym.
         pub kind: Text,
-        /// Native name spelling and punctuation.
+        /// Name as written in Cellosaurus, with its spelling and punctuation.
         pub value: Text,
     }
 }
 crate::serde_object::object_record! {
-    /// A native variation gene member with only a source-supplied HGNC identity.
+    /// Gene named in a variation entry, with a Cellosaurus-supplied HGNC identifier when available.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -119,72 +119,72 @@ crate::serde_object::object_record! {
     }
 }
 crate::serde_object::object_record! {
-    /// One native internal publication reference, without requiring PubMed.
+    /// Publication reference as written in the Cellosaurus record.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct CellLineReference {
-        /// Complete native resource reference, for example PubMed=9305600.
+        /// Database and identifier in the Cellosaurus resource notation, such as PubMed=9305600.
         pub resource_internal_ref: Text,
     }
 }
 crate::serde_object::object_record! {
-    /// One complete native source row; reference, institution and database provenance stay independent.
+    /// Source for a variation entry, with the publication, institution or database details kept separately.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct CellLineProvenance {
-        /// Native publication reference if supplied.
+        /// Publication cited as the source of the variation entry.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub reference: Option<CellLineReference>,
-        /// Native institution name if supplied.
+        /// Name of the institution credited for the variation entry.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub institution: Option<Text>,
-        /// Native institution value if supplied.
+        /// Value attached to the institution in the provenance entry.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub value: Option<Text>,
-        /// Complete native database provenance if supplied.
+        /// Database entry credited as the source of the variation.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub xref: Option<CellLineXref>,
     }
 }
 crate::serde_object::object_record! {
-    /// One complete native variation row; descriptions do not become normalized alleles.
+    /// One Cellosaurus variation description with its qualifiers and supporting references.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct CellLineVariation {
-        /// Native open variation label.
+        /// Category of the variation reported by Cellosaurus.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub variation_type: Option<Text>,
-        /// Native open mutation label.
+        /// Mutation category attached to the variation entry.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub mutation_type: Option<Text>,
-        /// Complete native mutation description including all coordinate spellings.
+        /// Full description of the mutation, including any coordinates as written.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub description: Option<Text>,
-        /// Complete native variation note.
+        /// Additional text attached to the variation entry.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub note: Option<Text>,
-        /// Native zygosity label; absence is not inferred.
+        /// Reported zygosity of the variation, when supplied.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub zygosity: Option<Text>,
-        /// Every native gene member, including both fusion members.
+        /// All genes named in the variation, including both genes of a fusion when supplied.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
         pub genes: Box<[CellLineGene]>,
-        /// Every other variation cross-reference in native order.
+        /// Linked database entries for the variation, in the order listed by Cellosaurus.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
         pub references: Box<[CellLineXref]>,
-        /// Every native provenance row in source order; no PMID is required.
+        /// Sources credited for the variation, in the order listed by Cellosaurus.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[_]>::is_empty")

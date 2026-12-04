@@ -24,7 +24,7 @@ impl CellLineSourceId {
     pub fn database(&self) -> &str {
         self.as_str().split_once(':').map_or("", |v| v.0)
     }
-    /// Native accession, which can itself contain a colon.
+    /// Accession within the cross-reference's database. The accession may itself contain a colon.
     pub fn accession(&self) -> &str {
         self.as_str().split_once(':').map_or("", |v| v.1)
     }
