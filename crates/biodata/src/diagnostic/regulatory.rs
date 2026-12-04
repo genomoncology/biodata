@@ -57,91 +57,91 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub supplement_number: Option<PmaSupplementCell>,
-        /// Native trade_name; explicit empty and absent remain distinct.
+        /// Trade name as text. An empty string differs from an absent value.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub trade_name: Option<Box<str>>,
-        /// Native applicant; explicit empty and absent remain distinct.
+        /// Applicant as text. An empty string differs from an absent value.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub applicant: Option<Box<str>>,
-        /// Native generic_name; explicit empty and absent remain distinct.
+        /// Generic name as text. An empty string differs from an absent value.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub generic_name: Option<Box<str>>,
-        /// Native decision_date; explicit empty and absent remain distinct.
+        /// Decision date as text. An empty string differs from an absent value.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub decision_date: Option<Box<str>>,
-        /// Native decision_code; explicit empty and absent remain distinct.
+        /// Decision code as text. An empty string differs from an absent value.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub decision_code: Option<Box<str>>,
-        /// Native date_received; explicit empty and absent remain distinct.
+        /// Date received as text. An empty string differs from an absent value.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub date_received: Option<Box<str>>,
-        /// Native fed_reg_notice_date; explicit empty and absent remain distinct.
+        /// Fed reg notice date as text. An empty string differs from an absent value.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub fed_reg_notice_date: Option<Box<str>>,
-        /// Native advisory_committee; explicit empty and absent remain distinct.
+        /// Advisory committee as text. An empty string differs from an absent value.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub advisory_committee: Option<Box<str>>,
-        /// Native advisory_committee_description; explicit empty and absent remain distinct.
+        /// Advisory committee description as text. An empty string differs from an absent value.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub advisory_committee_description: Option<Box<str>>,
-        /// Native product_code; explicit empty and absent remain distinct.
+        /// Product code as text. An empty string differs from an absent value.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub product_code: Option<Box<str>>,
-        /// Native supplement_type; explicit empty and absent remain distinct.
+        /// Supplement type as text. An empty string differs from an absent value.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub supplement_type: Option<Box<str>>,
-        /// Native supplement_reason; explicit empty and absent remain distinct.
+        /// Supplement reason as text. An empty string differs from an absent value.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub supplement_reason: Option<Box<str>>,
-        /// Native ao_statement; explicit empty and absent remain distinct.
+        /// Ao statement as text. An empty string differs from an absent value.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub ao_statement: Option<Box<str>>,
-        /// Native docket_number; explicit empty and absent remain distinct.
+        /// Docket number as text. An empty string differs from an absent value.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub docket_number: Option<Box<str>>,
-        /// Native expedited_review_flag; explicit empty and absent remain distinct.
+        /// Expedited review flag as text. An empty string differs from an absent value.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -307,7 +307,7 @@ crate::serde_object::object_record! {
         /// Complete original device cell.
         #[cfg_attr(feature = "serde", serde(rename = "PMA (Approval Date)"))]
         pub device: DiagnosticCell,
-        /// Complete original drug_group cell.
+        /// Complete drug group cell as text.
         #[cfg_attr(
             feature = "serde",
             serde(

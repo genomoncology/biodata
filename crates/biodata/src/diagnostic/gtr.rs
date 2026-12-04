@@ -122,9 +122,9 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub test_type: Option<GtrTestType>,
-        /// Shared source-given GeneID and gene_symbol; absent GeneID stays absent.
+        /// Gene identifier and symbol from NCBI GTR's `GeneID` and `gene_symbol`, when supplied.
         pub gene: GtrGeneReference,
-        /// Uninterpreted nonempty `gene_or_SNOMED_CT_ID` when it is not a checked NCBI Gene ID.
+        /// Unchanged nonempty text from NCBI GTR's `gene_or_SNOMED_CT_ID` when it does not parse as an NCBI Gene identifier.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -138,7 +138,7 @@ crate::serde_object::object_record! {
         pub native_medgen: Option<Curie>,
         /// Native MIM cell, including empty.
         pub mim_number: Box<str>,
-        /// Full source object_name without interpretation.
+        /// Complete object name as text.
         pub object_name: Box<str>,
     }
 }
@@ -176,7 +176,7 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub label: Option<Text>,
-        /// Native GeneID from a gene relation, never a condition's SNOMED field.
+        /// Gene identifier from NCBI GTR's `GeneID` in a gene relation.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
