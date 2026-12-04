@@ -6,6 +6,7 @@ from collections import Counter
 import json
 from pathlib import Path
 import re
+from textwrap import indent
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,11 +24,19 @@ def union(types):
     return " | ".join(dict.fromkeys(types)) or "never"
 
 
+def jsdoc(description):
+    if not description:
+        return ""
+    lines = description.replace("*/", "*&#47;").splitlines()
+    return "/**\n" + "".join(f" * {line}\n" if line else " *\n" for line in lines) + " */\n"
+
+
 def object_type(schema, root):
     properties = schema.get("properties", {})
     required = set(schema.get("required", []))
     fields = [
-        f'{json.dumps(name)}{"" if name in required else "?"}: {type_of(shape, root)};'
+        jsdoc(shape.get("description") if isinstance(shape, dict) else None)
+        + f'{json.dumps(name)}{"" if name in required else "?"}: {type_of(shape, root)};'
         for name, shape in properties.items()
     ]
     fields.extend(f"{json.dumps(name)}: unknown;" for name in sorted(required - properties.keys()))
@@ -40,7 +49,7 @@ def object_type(schema, root):
         fields.append("[key: string]: " + union(values) + ";")
     if not fields:
         return "Record<string, never>" if additional is False else "Record<string, unknown>"
-    return "{ " + " ".join(fields) + " }"
+    return "{\n" + indent("\n".join(fields), "  ") + "\n}"
 
 
 def shape_of(kind, schema, root):
@@ -116,8 +125,10 @@ def declarations():
         exported.add(title)
         lines = [HEADER.rstrip(), f'// {schema["$id"]}', ""]
         for name, shape in schema.get("$defs", {}).items():
-            lines.append(f"type {definition_name(name)} = {type_of(shape, title)};")
-        lines.extend([f"export type {title} = {type_of(schema, title)};", ""])
+            lines.append(jsdoc(shape.get("description"))
+                         + f"type {definition_name(name)} = {type_of(shape, title)};")
+        lines.extend([jsdoc(schema.get("description"))
+                      + f"export type {title} = {type_of(schema, title)};", ""])
         files[f"{stem}.d.ts"] = "\n".join(lines)
         index.append(f'export type {{ {title} }} from "./{stem}";')
     files["index.d.ts"] = "\n".join(index) + "\n"

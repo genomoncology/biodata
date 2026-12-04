@@ -56,7 +56,7 @@ class CheckedInSchemas(unittest.TestCase):
                     shutil.copyfile(source, scripts / name)
             raw_export = root / "export.json"
             record = {"title": "ExampleRecord", "type": "object",
-                      "properties": {"label": {"type": "string"}}}
+                      "properties": {"label": {"type": "string", "description": "Record label."}}}
             raw_export.write_text(json.dumps({"ExampleRecord": {"schema": record}}))
             command = [sys.executable, str(scripts / "check-schema-compatibility.py"),
                        "--choices-only", "--input", str(raw_export), "--output", str(root / "out"),
@@ -67,13 +67,19 @@ class CheckedInSchemas(unittest.TestCase):
 
             initial = run("write")
             self.assertEqual(initial.returncode, 0, initial.stderr)
-            record["properties"]["count"] = {"type": "integer"}
+            record["properties"]["count"] = {"type": "integer", "description": "  "}
             raw_export.write_text(json.dumps({"ExampleRecord": {"schema": record}}))
             stale = run("check")
             self.assertNotEqual(stale.returncode, 0)
             self.assertIn("biodata.example-record-1.schema.json", stale.stderr)
             refreshed = run("write")
             self.assertEqual(refreshed.returncode, 0, refreshed.stderr)
+            undescribed = run("check")
+            self.assertNotEqual(undescribed.returncode, 0, undescribed.stderr)
+            self.assertIn("#/properties/count", undescribed.stderr)
+            record["properties"]["count"]["description"] = "Number of items."
+            raw_export.write_text(json.dumps({"ExampleRecord": {"schema": record}}))
+            self.assertEqual(run("write").returncode, 0)
             current = run("check")
             self.assertEqual(current.returncode, 0, current.stderr)
 
