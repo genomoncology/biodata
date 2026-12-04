@@ -34,14 +34,14 @@ crate::serde_object::object_record! {
 }
 
 crate::serde_object::object_record! {
-    /// Native entry metadata wrapping the same Protein identity used by the gene slice.
+    /// Protein identity with the entry name, organism and review status supplied by UniProt.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct ProteinHeader {
         /// Shared gene/protein identity fields; never independently restated.
         pub protein: Protein<UniProtIsoform>,
-        /// Native source entry name.
+        /// Entry name assigned by UniProt, separately from the accession.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub entry_id: Option<Text>,
         /// Display names only; never identifier joins.
@@ -56,9 +56,9 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "<[ _ ]>::is_empty")
         )]
         pub gene_ids: Box<[Curie]>,
-        /// Native source taxonomy identifier.
+        /// NCBI taxonomy number for the entry's organism.
         pub taxon: u32,
-        /// Native reviewed status.
+        /// Whether UniProt marks this entry as manually reviewed.
         pub reviewed: bool,
         /// Source entry URL.
         #[cfg_attr(feature = "schema", schemars(extend("format" = "uri")))]
@@ -71,7 +71,7 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct ProteinFeature {
-        /// Shared feature, including native label and residues.
+        /// UniProt feature with the reported label, residue information and feature identity.
         pub feature: UniProtFeature,
         /// Source record and release facts.
         pub attribution: Attribution,
@@ -100,7 +100,7 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "<[ _ ]>::is_empty")
         )]
         pub synonyms: Box<[Text]>,
-        /// Native sequence status; no sequence is inferred from it.
+        /// How UniProt identifies the isoform's sequence, such as the displayed sequence or an external sequence.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub sequence_status: Option<ProteinIsoformStatus>,
         /// Source VSP sequence identifiers.

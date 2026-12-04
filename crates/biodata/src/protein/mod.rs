@@ -11,20 +11,20 @@ pub use complex::*;
 mod sequence;
 pub use sequence::*;
 crate::wire_enum! {
-    /// Coordinate convention on the native feature before conversion.
+    /// Coordinate convention used by the publisher for the original protein feature.
     ProteinCoordinateConvention {
-        /// Native one-based inclusive residue boundaries.
+        /// Both boundary residues are included and the first residue is numbered 1.
         OneBasedInclusive => "one_based_inclusive"
     }
 }
 crate::wire_enum! {
-    /// Native UniProt alternative-product sequence status.
+    /// How UniProt identifies a sequence for an alternative isoform.
     ProteinIsoformStatus {
-        /// Native displayed sequence.
+        /// The isoform uses the main sequence displayed in the UniProt entry.
         Displayed => "Displayed",
-        /// Native described sequence.
+        /// UniProt describes this sequence through alternative sequence features.
         Described => "Described",
-        /// Native external entry reference.
+        /// UniProt refers to an external sequence entry for this isoform.
         External => "External"
     }
 }

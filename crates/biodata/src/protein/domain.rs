@@ -2,14 +2,14 @@ use crate::{Attribution, InterProId, Text, UncertainSpan0, UniProtIsoform};
 #[cfg(feature = "serde")]
 use serde::Serialize;
 crate::serde_object::object_record! {
-    /// One native integrated InterPro match; not every entry type is a domain.
+    /// InterPro integrated entry matched to a protein. The entry may describe a domain, family or another class.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct ProteinDomainMatch {
         /// Integrated entry accession, distinct from member signatures.
         pub id: InterProId,
-        /// Native integrated name.
+        /// Name assigned to the integrated entry by InterPro.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -21,7 +21,7 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub entry_type: Option<Text>,
-        /// Exact native protein identity.
+        /// UniProt accession and isoform that the match applies to.
         pub protein: UniProtIsoform,
         /// Source protein length when supplied.
         #[cfg_attr(
@@ -35,7 +35,7 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub taxon: Option<u32>,
-        /// Every native location group in source order.
+        /// Location groups for the match, in InterPro's order.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[ _ ]>::is_empty")
@@ -52,12 +52,12 @@ crate::serde_object::object_record! {
     }
 }
 crate::serde_object::object_record! {
-    /// One native InterPro location group retaining all discontinuous fragments.
+    /// One location group from InterPro, including any separated fragments.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct ProteinDomainLocation {
-        /// All native fragments; never reduced to a min/max hull.
+        /// All fragments belonging to this location, with gaps between them preserved.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[ _ ]>::is_empty")
@@ -66,7 +66,7 @@ crate::serde_object::object_record! {
     }
 }
 crate::serde_object::object_record! {
-    /// One native match fragment after coordinate conversion.
+    /// One matched protein segment expressed in BioData coordinates.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -88,11 +88,11 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     #[cfg_attr(feature = "schema", schemars(extend("x-identifier" = true)))]
     pub struct ProteinMemberSignature {
-        /// Native member database name.
+        /// Name of the InterPro member database that owns this signature.
         pub namespace: Text,
-        /// Native signature accession.
+        /// Accession assigned to the signature by the member database.
         pub id: Text,
-        /// Native member signature name.
+        /// Name assigned to the signature by the member database.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")

@@ -2,14 +2,14 @@ use crate::{ComplexPortalId, Curie, Text, UniProtIsoform};
 #[cfg(feature = "serde")]
 use serde::Serialize;
 crate::serde_object::object_record! {
-    /// Exact source complex header admitted by a native participant identity.
+    /// Complex Portal record summary tied to the participant that matched the lookup.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct ProteinComplexHeader {
-        /// Native complex accession.
+        /// Accession assigned to the complex by Complex Portal.
         pub id: ComplexPortalId,
-        /// Native source name.
+        /// Name displayed for the complex in Complex Portal.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -25,24 +25,24 @@ crate::serde_object::object_record! {
         pub predicted: Option<bool>,
         /// Actual participants in this exact complex, never a complex search total.
         pub participant_total: u64,
-        /// Exact native participant identifier supporting admission.
+        /// Identifier of the participant that matched the lookup.
         pub matched_participant: Text,
-        /// Native complex record URL.
+        /// Web address of the complex's record in Complex Portal.
         #[cfg_attr(feature = "schema", schemars(extend("format" = "uri")))]
         pub url: Text,
     }
 }
 crate::serde_object::object_record! {
-    /// A native participant; names never establish a protein identity.
+    /// Member listed in the complex, with the identifier and type supplied by Complex Portal.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct ProteinComplexMember {
-        /// Native participant identifier, including non-protein identifiers.
+        /// Identifier of the participating entity, which can name a protein or another kind of member.
         pub id: Text,
-        /// Literal native participant type; non-protein members remain source facts.
+        /// Class of participating entity, such as a protein or small molecule.
         pub participant_type: Text,
-        /// Native taxonomy identifier when supplied.
+        /// NCBI taxonomy number reported for the participant.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -54,13 +54,13 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub organism: Option<Text>,
-        /// Native display name.
+        /// Label displayed for the participant in the complex.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub name: Option<Text>,
-        /// Native stoichiometry text; no numeric imputation.
+        /// Stoichiometry as written, such as the number of copies of the member in the complex.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
