@@ -53,8 +53,8 @@ crate::wire_enum! {
     }
 }
 crate::wire_enum! {
-    /// Publisher Status enum for OverallStatus from
-    /// <https://clinicaltrials.gov/api/v2/studies/enums>.
+    /// Overall status from ClinicalTrials.gov's `overallStatus`.
+    /// See <https://clinicaltrials.gov/api/v2/studies/enums>.
     CtgovTrialStatus {
         /// Registry ACTIVE_NOT_RECRUITING value.
         ActiveNotRecruiting => "ACTIVE_NOT_RECRUITING",
