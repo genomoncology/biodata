@@ -61,7 +61,7 @@ type Def_PgxLocation = {
   "displayName"?: string | null;
   /** Gene references for this location. */
   "genes"?: Array<Def_PgxObjectReference>;
-  /** Integer position supplied with the location from ClinPGx's `gpPosition`. */
+  /** Genomic position of the location on the chromosome in `chromosome_name`, for the assembly in `build_version` (GRCh38 in current records), from ClinPGx's `gpPosition`. ClinPGx does not state the base; in a sampled record it matched the one-based HGVS position. */
   "gpPosition"?: number | null;
   /** Haplotype references for this location. */
   "haplotypes"?: Array<Def_PgxObjectReference>;
@@ -71,11 +71,11 @@ type Def_PgxLocation = {
   "linkedObjects"?: Array<Def_PgxObjectReference>;
   /** Cross-reference to a RefSeq record from ClinPGx's `refSeqCrossReference`. */
   "refSeqCrossReference"?: Def_PgxCrossReference | null;
-  /** Integer coordinate supplied on the linked RefSeq reference from ClinPGx's `refSeqPosition`. */
+  /** Position of the location on the RefSeq chromosome sequence in `ref_seq_cross_reference`, such as NC_000007.14 for GRCh38 chromosome 7, from ClinPGx's `refSeqPosition`. ClinPGx does not state the base; in a sampled record it equalled `gp_position` and matched the one-based HGVS position. */
   "refSeqPosition"?: number | null;
   /** dbSNP identifier as reported. */
   "rsid"?: string | null;
-  /** Flag associated with the location's gene from ClinPGx's `tagGene`. */
+  /** True or false value ClinPGx attaches to the location as `tagGene`; ClinPGx does not document what it marks. */
   "tagGene"?: boolean | null;
   /** Source category as text from ClinPGx's `type`. */
   "type"?: string | null;

@@ -47,7 +47,7 @@ export type Disease = {
   "definition"?: Def_Text | null;
   /** Orphadata disorder type when supplied. */
   "disorder_type"?: Def_Text;
-  /** Publisher obsolete flag. */
+  /** True when the publisher marks the disease term obsolete, meaning it is retired and should not be used for new records; false when the term is current. */
   "obsolete"?: boolean | null;
   /** Identifiers that the publisher explicitly recommends in place of this term. Null means no replacement was named. */
   "replaced_by"?: Array<Def_Curie> | null;

@@ -42,7 +42,7 @@ export type PgxDrugRecommendation = {
   "implications"?: {
     [key: string]: string;
   } | null;
-  /** Lookup keys as text, keyed by gene. */
+  /** Gene result CPIC matches to select this recommendation, keyed by gene: a phenotype such as Poor Metabolizer, an activity score, or an allele status. */
   "lookupkey": {
     [key: string]: string;
   };

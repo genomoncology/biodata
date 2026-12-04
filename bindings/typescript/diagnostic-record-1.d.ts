@@ -65,7 +65,7 @@ type Def_DeviceSubmission = {
   "advisory_committee_description"?: string | null;
   /** Approval order statement explaining the reason for FDA approval. An empty string differs from an absent value. */
   "ao_statement"?: string | null;
-  /** Applicant as text. An empty string differs from an absent value. */
+  /** Company that submitted the premarket approval application, such as Medtronic, Inc. An empty string differs from an absent value. */
   "applicant"?: string | null;
   /** Date the FDA received the submission, in YYYY-MM-DD in openFDA. An empty string differs from an absent value. */
   "date_received"?: string | null;
@@ -73,13 +73,13 @@ type Def_DeviceSubmission = {
   "decision_code"?: string | null;
   /** Date of the FDA's decision, in YYYY-MM-DD in openFDA. An empty string differs from an absent value. */
   "decision_date"?: string | null;
-  /** Docket number as text. An empty string differs from an absent value. */
+  /** FDA docket number, the identifier of the public FDA file for the approval decision; blank in many records. An empty string differs from an absent value. */
   "docket_number"?: string | null;
-  /** Expedited review flag as text. An empty string differs from an absent value. */
+  /** Whether FDA granted the submission expedited review, given by openFDA as Y or N. An empty string differs from an absent value. */
   "expedited_review_flag"?: string | null;
   /** Date of the Federal Register notice, in YYYY-MM-DD in openFDA. An empty string differs from an absent value. */
   "fed_reg_notice_date"?: string | null;
-  /** Generic name as text. An empty string differs from an absent value. */
+  /** Common descriptive name for the type of device, as given by the applicant, such as Pulse generator, permanent, implantable. An empty string differs from an absent value. */
   "generic_name"?: string | null;
   /** FDA identifier for the premarket approval application. */
   "pma_number": Def_PmaNumber;
@@ -91,7 +91,7 @@ type Def_DeviceSubmission = {
   "supplement_reason"?: string | null;
   /** Review track or category for the supplement. An empty string differs from an absent value. */
   "supplement_type"?: string | null;
-  /** Trade name as text. An empty string differs from an absent value. */
+  /** Proprietary or brand name under which the device is marketed, such as FoundationOne CDx. An empty string differs from an absent value. */
   "trade_name"?: string | null;
 };
 /** Whole physical source-table cell and its own links. */

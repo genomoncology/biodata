@@ -132,7 +132,7 @@
     },
     "lookupkey": {
       "additionalProperties": false,
-      "description": "Lookup keys as text, keyed by gene.",
+      "description": "Gene result CPIC matches to select this recommendation, keyed by gene: a phenotype such as Poor Metabolizer, an activity score, or an allele status.",
       "patternProperties": {
         "^[A-Za-z][A-Za-z0-9._/@-]{0,254}$": {
           "type": "string"

@@ -179,7 +179,7 @@
       "description": "Orphadata disorder type when supplied."
     },
     "obsolete": {
-      "description": "Publisher obsolete flag.",
+      "description": "True when the publisher marks the disease term obsolete, meaning it is retired and should not be used for new records; false when the term is current.",
       "type": [
         "boolean",
         "null"

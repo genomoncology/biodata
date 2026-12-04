@@ -37,7 +37,7 @@
       ]
     },
     "applicant": {
-      "description": "Applicant as text. An empty string differs from an absent value.",
+      "description": "Company that submitted the premarket approval application, such as Medtronic, Inc. An empty string differs from an absent value.",
       "type": [
         "string",
         "null"
@@ -65,14 +65,14 @@
       ]
     },
     "docket_number": {
-      "description": "Docket number as text. An empty string differs from an absent value.",
+      "description": "FDA docket number, the identifier of the public FDA file for the approval decision; blank in many records. An empty string differs from an absent value.",
       "type": [
         "string",
         "null"
       ]
     },
     "expedited_review_flag": {
-      "description": "Expedited review flag as text. An empty string differs from an absent value.",
+      "description": "Whether FDA granted the submission expedited review, given by openFDA as Y or N. An empty string differs from an absent value.",
       "type": [
         "string",
         "null"
@@ -86,7 +86,7 @@
       ]
     },
     "generic_name": {
-      "description": "Generic name as text. An empty string differs from an absent value.",
+      "description": "Common descriptive name for the type of device, as given by the applicant, such as Pulse generator, permanent, implantable. An empty string differs from an absent value.",
       "type": [
         "string",
         "null"
@@ -129,7 +129,7 @@
       ]
     },
     "trade_name": {
-      "description": "Trade name as text. An empty string differs from an absent value.",
+      "description": "Proprietary or brand name under which the device is marketed, such as FoundationOne CDx. An empty string differs from an absent value.",
       "type": [
         "string",
         "null"

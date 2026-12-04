@@ -36,7 +36,7 @@ export type PgxDiplotypeResult = {
   "generesult"?: string | null;
   /** Gene symbol supplied by CPIC. */
   "genesymbol": Def_GeneSymbol;
-  /** Lookup keys as text, keyed by gene. */
+  /** Gene result CPIC uses to look up recommendations for this diplotype, keyed by gene: a phenotype such as Poor Metabolizer, an activity score, or an allele status. */
   "lookupkey"?: {
     [key: string]: string;
   } | null;
