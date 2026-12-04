@@ -1,4 +1,8 @@
 {
+  "biodata.abstract-part/1": {
+    "schema_name": "AbstractPart",
+    "type": "AbstractPart"
+  },
   "biodata.accession-base/2": {
     "schema_name": "AccessionBase",
     "type": "AccessionBase"
@@ -142,6 +146,18 @@
   "biodata.amp-asco-cap2017-tier-code/1": {
     "schema_name": "AmpAscoCap2017TierCode",
     "type": "AmpAscoCap2017TierCode"
+  },
+  "biodata.article-citation/1": {
+    "schema_name": "ArticleCitation",
+    "type": "ArticleCitation"
+  },
+  "biodata.article-identity/1": {
+    "schema_name": "ArticleIdentity",
+    "type": "ArticleIdentity"
+  },
+  "biodata.article/1": {
+    "schema_name": "Article",
+    "type": "Article<Box<[biodata::Text]>>"
   },
   "biodata.attribution/1": {
     "schema_name": "Attribution",
@@ -396,8 +412,8 @@
     "type": "CosmicId"
   },
   "biodata.ctgov-study-type/1": {
-    "schema_name": "StudyType",
-    "type": "StudyType"
+    "schema_name": "CtgovStudyType",
+    "type": "CtgovStudyType"
   },
   "biodata.ctgov-trial-arm-kind/1": {
     "schema_name": "TrialArmKind",
@@ -424,8 +440,8 @@
     "type": "TrialOutcomeKind"
   },
   "biodata.ctgov-trial-phase/1": {
-    "schema_name": "TrialPhase",
-    "type": "TrialPhase"
+    "schema_name": "CtgovTrialPhase",
+    "type": "CtgovTrialPhase"
   },
   "biodata.ctgov-trial-reference-kind/1": {
     "schema_name": "TrialReferenceKind",
@@ -440,8 +456,8 @@
     "type": "TrialSiteStatus"
   },
   "biodata.ctgov-trial-status/1": {
-    "schema_name": "TrialStatus",
-    "type": "TrialStatus"
+    "schema_name": "CtgovTrialStatus",
+    "type": "CtgovTrialStatus"
   },
   "biodata.ctgov-trial-upload-time/1": {
     "schema_name": "TrialUploadTime",
@@ -499,6 +515,10 @@
     "schema_name": "DiseaseAssociation",
     "type": "DiseaseAssociation"
   },
+  "biodata.disease-concept/1": {
+    "schema_name": "DiseaseConcept",
+    "type": "DiseaseConcept"
+  },
   "biodata.disease-endpoint/3": {
     "schema_name": "DiseaseEndpoint",
     "type": "DiseaseEndpoint"
@@ -514,6 +534,10 @@
   "biodata.disease-synonym/3": {
     "schema_name": "DiseaseSynonym",
     "type": "DiseaseSynonym"
+  },
+  "biodata.disease/1": {
+    "schema_name": "Disease",
+    "type": "Disease"
   },
   "biodata.doi/2": {
     "schema_name": "Doi",
@@ -630,6 +654,14 @@
   "biodata.faers-reporter/1": {
     "schema_name": "FaersReporter",
     "type": "FaersReporter"
+  },
+  "biodata.faers-seriousness-flag/1": {
+    "schema_name": "FaersSeriousnessFlag",
+    "type": "FaersSeriousnessFlag"
+  },
+  "biodata.faers-seriousness-status/1": {
+    "schema_name": "FaersSeriousnessStatus",
+    "type": "FaersSeriousnessStatus"
   },
   "biodata.faers-seriousness/1": {
     "schema_name": "FaersSeriousness",
@@ -999,6 +1031,14 @@
     "schema_name": "MaudeReport",
     "type": "MaudeReport"
   },
+  "biodata.mesh-heading/1": {
+    "schema_name": "MeshHeading",
+    "type": "MeshHeading"
+  },
+  "biodata.mesh-qualifier/1": {
+    "schema_name": "MeshQualifier",
+    "type": "MeshQualifier"
+  },
   "biodata.method/1": {
     "schema_name": "Method",
     "type": "Method"
@@ -1347,6 +1387,22 @@
     "schema_name": "Protein_UniProtIsoform",
     "type": "Protein<biodata::UniProtIsoform>"
   },
+  "biodata.publication-relation-direction/1": {
+    "schema_name": "PublicationRelationDirection",
+    "type": "PublicationRelationDirection"
+  },
+  "biodata.publication-relation-kind/1": {
+    "schema_name": "PublicationRelationKind",
+    "type": "PublicationRelationKind"
+  },
+  "biodata.publication-relation/1": {
+    "schema_name": "PublicationRelation",
+    "type": "PublicationRelation"
+  },
+  "biodata.publication-type/1": {
+    "schema_name": "PublicationType",
+    "type": "PublicationType"
+  },
   "biodata.rcv-id/2": {
     "schema_name": "RcvId",
     "type": "RcvId"
@@ -1366,6 +1422,10 @@
   "biodata.region/1": {
     "schema_name": "Region",
     "type": "Region"
+  },
+  "biodata.report-date/1": {
+    "schema_name": "ReportDate",
+    "type": "ReportDate"
   },
   "biodata.report-id/1": {
     "schema_name": "ReportId",
@@ -1523,10 +1583,6 @@
     "schema_name": "TrialArm",
     "type": "TrialArm"
   },
-  "biodata.trial-card/1": {
-    "schema_name": "TrialCard",
-    "type": "TrialCard"
-  },
   "biodata.trial-contact/1": {
     "schema_name": "TrialContact",
     "type": "TrialContact"
@@ -1547,6 +1603,10 @@
     "schema_name": "TrialEligibility",
     "type": "TrialEligibility"
   },
+  "biodata.trial-identifier/1": {
+    "schema_name": "TrialIdentifier",
+    "type": "TrialIdentifier"
+  },
   "biodata.trial-intervention/1": {
     "schema_name": "TrialIntervention",
     "type": "TrialIntervention"
@@ -1563,6 +1623,10 @@
     "schema_name": "TrialOutcome",
     "type": "TrialOutcome"
   },
+  "biodata.trial-protocol/1": {
+    "schema_name": "TrialProtocol",
+    "type": "TrialProtocol"
+  },
   "biodata.trial-reference/1": {
     "schema_name": "TrialReference",
     "type": "TrialReference"
@@ -1574,14 +1638,6 @@
   "biodata.uncertain-span0/1": {
     "schema_name": "UncertainSpan0",
     "type": "UncertainSpan0"
-  },
-  "biodata.trial-identifier/1": {
-    "type": "TrialIdentifier",
-    "schema_name": "TrialIdentifier"
-  },
-  "biodata.trial-protocol/1": {
-    "type": "TrialProtocol",
-    "schema_name": "TrialProtocol"
   },
   "biodata.uniprot-acc/1": {
     "schema_name": "UniProtAcc",

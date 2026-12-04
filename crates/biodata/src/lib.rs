@@ -87,10 +87,17 @@ pub use variant::PredictorScore;
 mod license;
 pub use license::License;
 
+mod article;
+pub use article::{
+    AbstractPart, Article, ArticleCitation, ArticleIdentity, MeshHeading, MeshQualifier,
+    PublicationRelation, PublicationRelationDirection, PublicationRelationKind, PublicationType,
+};
+
 mod disease;
 pub use disease::{
-    DiseaseAssociation, DiseaseAssociationQualifier, DiseaseAssociationReference, DiseaseEndpoint,
-    DiseaseRelation, DiseaseStatistic, DiseaseSynonym, StatisticEstimate, StatisticSelector,
+    Disease, DiseaseAssociation, DiseaseAssociationQualifier, DiseaseAssociationReference,
+    DiseaseConcept, DiseaseEndpoint, DiseaseRelation, DiseaseStatistic, DiseaseSynonym,
+    StatisticEstimate, StatisticSelector,
 };
 
 mod drug;

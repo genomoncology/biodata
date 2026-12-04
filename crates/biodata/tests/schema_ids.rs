@@ -20,6 +20,7 @@ fn public_schema_ids_have_unique_owners_and_keep_inherited_types() {
     let mut schemas = schema_group_0();
     schemas.extend(schema_group_1());
     schemas.extend(schema_group_2());
+    schemas.extend(schema_group_records());
     let mut seen = BTreeSet::new();
     for (id, owner) in owners {
         let (family, version) = id.split_once('/').unwrap();
@@ -153,4 +154,25 @@ fn schema_group_2() -> BTreeMap<&'static str, serde_json::Value> {
         VcvId,
         VrsId
     )
+}
+
+fn schema_group_records() -> BTreeMap<&'static str, serde_json::Value> {
+    let mut schemas = group!(
+        AbstractPart,
+        ArticleCitation,
+        ArticleIdentity,
+        Disease,
+        DiseaseConcept,
+        MeshHeading,
+        MeshQualifier,
+        PublicationRelation,
+        PublicationRelationDirection,
+        PublicationRelationKind,
+        PublicationType,
+    );
+    schemas.insert(
+        "Article<Box<[biodata::Text]>>",
+        schemars::schema_for!(biodata::Article).to_value(),
+    );
+    schemas
 }

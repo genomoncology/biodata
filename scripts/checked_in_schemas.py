@@ -31,18 +31,15 @@ TITLE_STEMS = {
     "ProteinDomainMatch": "interpro-domain-match",
     "ProteinIsoformStatus": "uniprot-isoform-status",
     "StudyFileKind": "github-contents-entry-kind",
-    "StudyType": "ctgov-study-type",
     "TrialArmKind": "ctgov-trial-arm-kind",
     "TrialContactRole": "ctgov-trial-contact-role",
     "TrialDateKind": "ctgov-trial-date-kind",
     "TrialInterventionKind": "ctgov-trial-intervention-kind",
     "TrialOfficialRole": "ctgov-trial-official-role",
     "TrialOutcomeKind": "ctgov-trial-outcome-kind",
-    "TrialPhase": "ctgov-trial-phase",
     "TrialReferenceKind": "ctgov-trial-reference-kind",
     "TrialSex": "ctgov-trial-sex",
     "TrialSiteStatus": "ctgov-trial-site-status",
-    "TrialStatus": "ctgov-trial-status",
     "TrialUploadTime": "ctgov-trial-upload-time",
 }
 

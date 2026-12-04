@@ -295,6 +295,20 @@ fn plain_record<T: DeserializeOwned + Serialize>(
     refuses_array::<T>(object, order)
 }
 
+// A flattened record keeps its fields in a map even in non-human-readable formats.
+fn flattened_record<T: DeserializeOwned + Serialize>(
+    object: Value,
+    order: &[&str],
+) -> Result<(), serde_json::Error> {
+    let parsed: T = serde::Deserialize::deserialize(BinaryRecord(object.clone()))?;
+    assert_eq!(
+        serde_json::to_value(parsed)?,
+        object,
+        "flattened binary map is stable"
+    );
+    refuses_array::<T>(object, order)
+}
+
 // Count declarations from the source, including records that bypass the macro.
 // Adding either kind without a witness must fail this walk.
 #[expect(
@@ -374,7 +388,13 @@ fn source_plain_records(
 }
 
 macro_rules! plain_records {
-    ($($name:ident => $ty:ty, $object:expr, [$($field:literal),*];)*) => {
+    (@check $ty:ty, $object:expr, $order:expr) => {
+        plain_record::<$ty>($object, $order)
+    };
+    (@check $ty:ty, $object:expr, $order:expr, $check:ident) => {
+        $check::<$ty>($object, $order)
+    };
+    ($($name:ident => $ty:ty, $object:expr, [$($field:literal),*] $(, $check:ident)?;)*) => {
         #[test]
         fn every_plain_record_requires_an_object() -> Result<(), Box<dyn std::error::Error>> {
             let source = source_plain_records(&std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src"))?;
@@ -382,7 +402,7 @@ macro_rules! plain_records {
             assert_eq!(source.keys().cloned().collect::<std::collections::BTreeSet<_>>(), witnesses,
                 "every source record needs an object/array witness");
             let mut failures = Vec::new();
-            $(if let Err(error) = plain_record::<$ty>($object, &[$($field),*]) {
+            $(if let Err(error) = plain_records!(@check $ty, $object, &[$($field),*] $(, $check)?) {
                 failures.push(format!("{}: {error}", stringify!($name)));
             })*
             assert!(failures.is_empty(), "invalid synthetic witnesses: {failures:?}");
@@ -394,7 +414,10 @@ macro_rules! plain_records {
 
 // Synthetic source-shaped objects; no fixture comes from a patient or publication.
 plain_records! {
+    AbstractPart => biodata::AbstractPart, json!({"label": "Synthetic label", "text": "Synthetic abstract"}), ["label", "text"];
     AlleleKey => biodata::AlleleKey, json!({"build":"GRCh38","allele":{"location":{"sequence":"NC_000001.11","span":{"start":0,"end":1}},"reference":"A","alternate":"T"}}), ["build", "allele"];
+    Article => biodata::Article, json!({"pmid": "1", "authors": []}), ["europepmc_id", "pmid", "doi", "pmcid", "title", "book_title", "bookshelf_url", "journal", "date", "electronic_date", "types", "corrections", "authors", "abstract_parts"], flattened_record;
+    ArticleCitation => biodata::ArticleCitation, json!({"pmid": "1", "author_count": 0, "types": [], "types_unknown": false}), ["pmid", "doi", "pmcid", "europepmc_id", "title", "journal", "date", "electronic_date", "types", "types_unknown", "first_author", "first_author_id", "author_count"];
     Attribution => biodata::Attribution, json!({"approved":null,"published":null,"source":"synthetic text","record":null,"version":null,"release":null,"submitter":null,"evaluated":null,"url":null}), ["approved", "published", "source", "record", "version", "release", "submitter", "evaluated", "url"];
     AuthorByline => biodata::AuthorByline, json!({"id":null,"name":null}), ["id", "name"];
     AuthorCard => biodata::AuthorCard, json!({"header":{"id":"semantic-scholar:1","name":null,"affiliations":null,"counts":null},"url":null}), ["header", "url"];
@@ -428,9 +451,11 @@ plain_records! {
     DiagnosticCell => biodata::DiagnosticCell, json!({"text":"synthetic text","links":[]}), ["text", "links"];
     DiagnosticCellLink => biodata::DiagnosticCellLink, json!({"href":"synthetic text","label":null}), ["href", "label"];
     DiagnosticDrugApplication => biodata::DiagnosticDrugApplication, json!({"id":"NDA000001","url":"synthetic text"}), ["id", "url"];
+    Disease => biodata::Disease, json!({"concept": {"label": "Synthetic condition"}, "attribution": attribution()}), ["concept", "definition", "disorder_type", "obsolete", "consider", "replaced_by", "attribution"];
     DiseaseAssociation => biodata::DiseaseAssociation, json!({"requested_id":"synthetic:1","subject":{"id":"synthetic:1","label":null},"subject_taxon":null,"predicate":"synthetic:1","object":{"id":"synthetic:1","label":null},"original_subject":null,"original_object":null,"attribution":{"approved":null,"published":null,"source":"synthetic text","record":null,"version":null,"release":null,"submitter":null,"evaluated":null,"url":null},"primary_knowledge_source":null,"aggregator_knowledge_source":null,"provided_by":null,"evidence":null,"qualifiers":[],"publications":[],"original_predicate":null,"category":null,"agent_type":null,"knowledge_level":null,"evidence_count":null,"negated":null,"has_count":null,"has_total":null,"has_percentage":null,"has_quotient":null,"subject_closure":[],"object_closure":[]}), ["requested_id", "subject", "subject_taxon", "predicate", "object", "original_subject", "original_object", "attribution", "primary_knowledge_source", "aggregator_knowledge_source", "provided_by", "evidence", "qualifiers", "publications", "original_predicate", "category", "agent_type", "knowledge_level", "evidence_count", "negated", "has_count", "has_total", "has_percentage", "has_quotient", "subject_closure", "object_closure"];
     DiseaseAssociationQualifier => biodata::DiseaseAssociationQualifier, json!({"field":"synthetic text","id":"synthetic:1","label":null}), ["field", "id", "label"];
     DiseaseAssociationReference => biodata::DiseaseAssociationReference, json!({"id":"synthetic:1","label":null,"url":null}), ["id", "label", "url"];
+    DiseaseConcept => biodata::DiseaseConcept, json!({"label": "Synthetic condition"}), ["id", "label"];
     DiseaseEndpoint => biodata::DiseaseEndpoint, json!({"id":"synthetic:1","label":null}), ["id", "label"];
     DiseaseRelation => biodata::DiseaseRelation, json!({"description":null,"subject":{"id":"synthetic:1","label":null},"predicate":"synthetic:1","object":{"id":"synthetic:1","label":null},"attribution":{"approved":null,"published":null,"source":"synthetic text","record":null,"version":null,"release":null,"submitter":null,"evaluated":null,"url":null}}), ["description", "subject", "predicate", "object", "attribution"];
     DiseaseStatistic => biodata::DiseaseStatistic, json!({"requested_site":"synthetic text","requested_selectors":[],"returned_selectors":[],"year":null,"measure":"synthetic text","observed":null,"modeled":null,"attribution":{"approved":null,"published":null,"source":"synthetic text","record":null,"version":null,"release":null,"submitter":null,"evaluated":null,"url":null}}), ["requested_site", "requested_selectors", "returned_selectors", "year", "measure", "observed", "modeled", "attribution"];
@@ -463,6 +488,8 @@ plain_records! {
     MaudeDevice => biodata::MaudeDevice, json!({"sequence":null,"brand_name":null,"generic_name":null,"manufacturer":null,"product_code":null,"model_number":null,"catalog_number":null,"udi_di":null,"udi_public":null,"lot_number":null,"device_operator":null,"implant_flag":null,"implanted":null,"removal_flag":null,"removed":null,"device_age_text":null,"expiration_date":null,"availability":null,"manufacturer_evaluation":null,"device_event_id":null,"received":null,"other_id":null,"combination_product_flag":null,"third_party_service_flag":null}), ["sequence", "brand_name", "generic_name", "manufacturer", "product_code", "model_number", "catalog_number", "udi_di", "udi_public", "lot_number", "device_operator", "implant_flag", "implanted", "removal_flag", "removed", "device_age_text", "expiration_date", "availability", "manufacturer_evaluation", "device_event_id", "received", "other_id", "combination_product_flag", "third_party_service_flag"];
     MaudeNarrative => biodata::MaudeNarrative, json!({"narrative_id":null,"patient_sequence":null,"kind_code":null,"text":null}), ["narrative_id", "patient_sequence", "kind_code", "text"];
     MaudeReport => biodata::MaudeReport, json!({"report_id":"000001","report_number":null,"event_type":null,"event_date":null,"received":null,"report_date":null,"reported":null,"reported_to_fda":null,"reported_device_count":null,"reported_patient_count":null,"devices":[],"narrative":[]}), ["report_id", "report_number", "event_type", "event_date", "received", "report_date", "reported", "reported_to_fda", "reported_device_count", "reported_patient_count", "devices", "narrative"];
+    MeshHeading => biodata::MeshHeading, json!({"descriptor": "Synthetic topic", "major": true, "qualifiers": []}), ["descriptor", "major", "qualifiers"];
+    MeshQualifier => biodata::MeshQualifier, json!({"name": "Synthetic qualifier", "major": false}), ["name", "major"];
     Method => biodata::Method, json!({"label":"synthetic text","version":null}), ["label", "version"];
     OrcidAssertionSource => biodata::OrcidAssertionSource, json!({"source_orcid":null,"source_client_id":null,"source_name":null,"assertion_origin_orcid":null,"assertion_origin_client_id":null,"assertion_origin_name":null}), ["source_orcid", "source_client_id", "source_name", "assertion_origin_orcid", "assertion_origin_client_id", "assertion_origin_name"];
     OrcidExternalId => biodata::OrcidExternalId, json!({"namespace":"synthetic","id":"synthetic text","relationship":null,"url":null}), ["namespace", "id", "relationship", "url"];
@@ -514,6 +541,7 @@ plain_records! {
     ProteinSequence => biodata::ProteinSequence, json!({"accession":"P00001","sequence":"AC","length":1,"crc64":null,"md5":null,"audit":{"entry_version":null,"sequence_version":null,"first_public":null,"last_annotation_update":null,"last_sequence_update":null,"release":null}}), ["accession", "sequence", "length", "crc64", "md5", "audit"];
     ProteinStructureProperty => biodata::ProteinStructureProperty, json!({"key":"synthetic text","value":"synthetic text"}), ["key", "value"];
     ProteinStructureRef => biodata::ProteinStructureRef, json!({"namespace":"synthetic text","id":"synthetic text","url":null,"properties":[]}), ["namespace", "id", "url", "properties"];
+    PublicationRelation => biodata::PublicationRelation, json!({"kind": "erratum", "relation": "notice", "raw_relation": "ErratumIn", "pmid": "2"}), ["kind", "relation", "raw_relation", "pmid"];
     Representation => biodata::Representation, json!({"source":"synthetic text","expression":{"syntax":"hgvs.c","value":"NM_000001.1:c.1A>G"},"build":null,"allele":null}), ["source", "expression", "build", "allele"];
     SequenceLocation => biodata::SequenceLocation, json!({"sequence":"NC_000001.11","span":{"start":0,"end":1}}), ["sequence", "span"];
     Statement => biodata::Statement, json!({"method":null,"mode_of_inheritance":null,"criteria_not_met":[],"status":null,"subject":{"level":"gene","label":"SYNTH1"},"proposition":"pathogenicity","predicate":null,"direction":null,"classification":{"label":"synthetic text","codings":[]},"strength":null,"condition":null,"therapies":[],"allele_origin":null,"gene_context":null,"criteria":[],"citations":[],"attribution":{"approved":null,"published":null,"source":"synthetic text","record":null,"version":null,"release":null,"submitter":null,"evaluated":null,"url":null}}), ["method", "mode_of_inheritance", "criteria_not_met", "status", "subject", "proposition", "predicate", "direction", "classification", "strength", "condition", "therapies", "allele_origin", "gene_context", "criteria", "citations", "attribution"];

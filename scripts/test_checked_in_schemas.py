@@ -31,7 +31,7 @@ class CheckedInSchemas(unittest.TestCase):
             ("AlleleOrigin", "ClinvarAlleleOriginCode", "clinvar-allele-origin"),
             ("ReviewStatus", "ClinvarReviewStatusCode", "clinvar-review-status"),
             ("ClassificationType", "ClassificationType", "clinvar-classification-type"),
-            ("TrialStatus", "TrialStatus", "ctgov-trial-status"),
+            ("CtgovTrialStatus", "CtgovTrialStatus", "ctgov-trial-status"),
             ("TrialUploadTime", "TrialUploadTime", "ctgov-trial-upload-time"),
             ("ProteinIsoformStatus", "ProteinIsoformStatus", "uniprot-isoform-status"),
             ("StudyFileKind", "StudyFileKind", "github-contents-entry-kind"),

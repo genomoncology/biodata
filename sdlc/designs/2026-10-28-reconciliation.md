@@ -775,6 +775,18 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `FaersSeriousnessFlag` in `src/adverse_event/values.rs` | Ticket 0029: pair a flag’s meaning with the source code, including unknown and empty codes. |
 | `FaersSeriousnessStatus` in `src/adverse_event/values.rs` | Ticket 0029: distinguish recorded, not recorded and unrecognized flags. |
 | `ReportDate` in `src/adverse_event/values.rs` | Ticket 0029: hold a checked date at the source precision or the unchanged source text. |
+| `Article` in `src/article.rs` | Publication content with at least one checked identifier. |
+| `ArticleCitation` in `src/article.rs` | Bibliographic metadata. |
+| `ArticleIdentity` in `src/article/identity.rs` | Checked identifiers for a publication. |
+| `PublicationType` in `src/article.rs` | Publication category. |
+| `AbstractPart` in `src/article/publication.rs` | Source-labelled abstract paragraph. |
+| `MeshHeading` in `src/article/publication.rs` | MeSH descriptor with its major-topic flag and qualifiers. |
+| `MeshQualifier` in `src/article/publication.rs` | MeSH qualifier with its own major-topic flag. |
+| `PublicationRelation` in `src/article/publication.rs` | Publisher-stated relationship between publications. |
+| `PublicationRelationDirection` in `src/article/publication.rs` | Direction of a publication relationship. |
+| `PublicationRelationKind` in `src/article/publication.rs` | Category of a publication relationship. |
+| `Disease` in `src/disease/record.rs` | Publisher disease record and its attribution. |
+| `DiseaseConcept` in `src/disease/record.rs` | Optional source identifier and label for a disease. |
 
 ## Approved author namespace removal
 

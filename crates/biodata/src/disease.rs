@@ -1,3 +1,6 @@
+mod record;
+pub use record::{Disease, DiseaseConcept};
+
 use crate::{Attribution, Curie, FiniteNumber, Text};
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};
