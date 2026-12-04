@@ -108,9 +108,9 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub import_date: Option<StudyImportTime>,
-        /// Access group names or codes recorded on the study card.
+        /// Access group names or codes recorded on the study card. These do not grant data reuse rights.
         pub groups: Box<str>,
-        /// Whether the study card grants read access in cBioPortal.
+        /// Whether the study card grants read access in cBioPortal. Read access does not establish reuse rights.
         pub read_permission: bool,
         /// Whether the study card marks the study as publicly accessible in cBioPortal.
         pub public_study: bool,
