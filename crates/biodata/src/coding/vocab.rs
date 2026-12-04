@@ -2,8 +2,8 @@
 use crate::{AlleleOrigin, ClassificationType, ReviewStatus};
 
 macro_rules! codes {
-    (frozen $name:ident, $doc:literal { $($(#[$variant_doc:meta])* $variant:ident => $code:literal),+ $(,)? }) => {
-        codes!(@define [Hash] $name, $doc { $($(#[$variant_doc])* $variant => $code),+ });
+    (frozen $name:ident, $doc:literal { $($(#[doc = $variant_doc:literal])+ $variant:ident => $code:literal),+ $(,)? }) => {
+        codes!(@define [Hash] $name, $doc { $($(#[doc = $variant_doc])+ $variant => $code),+ });
         impl $name {
             /// Canonical wire spelling from the closed vocabulary.
             pub const fn as_str(self) -> &'static str { self.code() }
@@ -19,17 +19,33 @@ macro_rules! codes {
         }
     };
 
-    ($name:ident, $doc:literal { $($(#[$variant_doc:meta])* $variant:ident => $code:literal),+ $(,)? }) => {
-        codes!(@define [] $name, $doc { $($(#[$variant_doc])* $variant => $code),+ });
+    ($name:ident, $doc:literal { $($(#[doc = $variant_doc:literal])+ $variant:ident => $code:literal),+ $(,)? }) => {
+        codes!(@define [] $name, $doc { $($(#[doc = $variant_doc])+ $variant => $code),+ });
     };
-    (@define [$($extra:path),*] $name:ident, $doc:literal { $($(#[$variant_doc:meta])* $variant:ident => $code:literal),+ $(,)? }) => {
+    (@define [$($extra:path),*] $name:ident, $doc:literal { $($(#[doc = $variant_doc:literal])+ $variant:ident => $code:literal),+ $(,)? }) => {
         #[derive(Clone, Copy, Debug, PartialEq, Eq $(, $extra)*)]
         #[doc = $doc]
         #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
         pub enum $name {
-            $($(#[$variant_doc])*
+            $($(#[doc = $variant_doc])+
               #[cfg_attr(feature = "serde", serde(rename = $code))]
               $variant),+
+        }
+
+        #[cfg(feature = "schema")]
+        impl schemars::JsonSchema for $name {
+            fn schema_name() -> std::borrow::Cow<'static, str> {
+                stringify!($name).into()
+            }
+
+            fn json_schema(_: &mut schemars::SchemaGenerator) -> schemars::Schema {
+                schemars::json_schema!({
+                    "type": "string",
+                    "description": $doc,
+                    "enum": [$($code),+],
+                    "x-enum-descriptions": [$(concat!($($variant_doc, "\n"),+).trim()),+],
+                })
+            }
         }
 
         impl $name {
@@ -287,35 +303,5 @@ impl schemars::JsonSchema for ClinvarClassificationCode {
     }
     fn json_schema(_: &mut schemars::SchemaGenerator) -> schemars::Schema {
         schemars::json_schema!({"type":"string","enum":["germline","somatic_clinical_impact","oncogenicity"]})
-    }
-}
-
-#[cfg(feature = "schema")]
-impl schemars::JsonSchema for HpoInheritanceCode {
-    fn schema_name() -> std::borrow::Cow<'static, str> {
-        "HpoInheritanceCode".into()
-    }
-    fn json_schema(_: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        schemars::json_schema!({"type":"string", "enum":["HP:0000006", "HP:0000007", "HP:0001417", "HP:0001427", "HP:0032113"]})
-    }
-}
-
-#[cfg(feature = "schema")]
-impl schemars::JsonSchema for ClingenGeneValidity2017Code {
-    fn schema_name() -> std::borrow::Cow<'static, str> {
-        "ClingenGeneValidity2017Code".into()
-    }
-    fn json_schema(_: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        schemars::json_schema!({"type":"string", "enum":["definitive", "strong", "moderate", "limited", "disputed", "refuted", "no_known_disease_relationship"]})
-    }
-}
-
-#[cfg(feature = "schema")]
-impl schemars::JsonSchema for ClingenDosageScoreCode {
-    fn schema_name() -> std::borrow::Cow<'static, str> {
-        "ClingenDosageScoreCode".into()
-    }
-    fn json_schema(_: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        schemars::json_schema!({"type":"string", "enum":["0", "1", "2", "3", "30", "40"]})
     }
 }
