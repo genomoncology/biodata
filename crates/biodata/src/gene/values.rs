@@ -34,7 +34,7 @@ canonical_enum! {
         Alias => "alias",
         /// NCBI-only alias.
         NcbiAlias => "ncbi_alias",
-        /// HGNC identifier.
+        /// Stable identifier assigned by HGNC in HGNC:number form.
         HgncId => "hgnc_id",
         /// NCBI Gene identifier.
         EntrezId => "entrez_id",

@@ -13,7 +13,7 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct Gene {
-        /// HGNC identifier.
+        /// Stable identifier assigned by HGNC in HGNC:number form.
         pub hgnc_id: HgncId,
         /// Source-preserved symbol.
         pub symbol: GeneSymbol,
