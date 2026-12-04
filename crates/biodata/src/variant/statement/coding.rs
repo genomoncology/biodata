@@ -15,31 +15,31 @@ pub enum Coding {
     /// ClinVar publisher allele origin.
     #[cfg_attr(feature = "serde", serde(rename = "clinvar_allele_origin"))]
     ClinvarAlleleOrigin(AlleleOrigin),
-    /// OncoKB oncogenicity vocabulary.
+    /// OncoKB classification of the alteration's effect on cancer development.
     #[cfg_attr(feature = "serde", serde(rename = "oncokb_oncogenicity"))]
     OncokbOncogenicity(OncokbOncogenicityCode),
-    /// OncoKB evidence levels.
+    /// OncoKB level for therapeutic sensitivity, resistance, diagnosis or prognosis.
     #[cfg_attr(feature = "serde", serde(rename = "oncokb_level"))]
     OncokbLevel(OncokbLevelCode),
-    /// CIViC evidence level.
+    /// CIViC category describing the kind of study or inference backing the claim.
     #[cfg_attr(feature = "serde", serde(rename = "civic_evidence_level"))]
     CivicEvidenceLevel(CivicEvidenceLevelCode),
-    /// acmg_amp_2015 vocabulary.
+    /// 2015 ACMG/AMP classification of a variant's role in a Mendelian condition.
     #[cfg_attr(feature = "serde", serde(rename = "acmg_amp_2015"))]
     AcmgAmp2015(AcmgAmp2015Code),
-    /// clingen_low_penetrance_2024 vocabulary.
+    /// ClinGen category for a low-penetrance variant or a disease risk allele.
     #[cfg_attr(feature = "serde", serde(rename = "clingen_low_penetrance_2024"))]
     ClingenLowPenetrance2024(ClingenLowPenetrance2024Code),
-    /// amp_asco_cap_2017_tier vocabulary.
+    /// 2017 AMP/ASCO/CAP tier for a somatic variant's clinical significance.
     #[cfg_attr(feature = "serde", serde(rename = "amp_asco_cap_2017_tier"))]
     AmpAscoCap2017Tier(AmpAscoCap2017TierCode),
-    /// amp_asco_cap_2017_level vocabulary.
+    /// 2017 AMP/ASCO/CAP evidence level underlying the somatic interpretation.
     #[cfg_attr(feature = "serde", serde(rename = "amp_asco_cap_2017_level"))]
     AmpAscoCap2017Level(AmpAscoCap2017LevelCode),
-    /// clingen_cgc_vicc_2022 vocabulary.
+    /// ClinGen, CGC and VICC classification of whether a somatic variant promotes cancer.
     #[cfg_attr(feature = "serde", serde(rename = "clingen_cgc_vicc_2022"))]
     ClingenCgcVicc2022(ClingenCgcVicc2022Code),
-    /// ClinVar classification type.
+    /// Kind of assessment submitted to ClinVar, such as germline pathogenicity.
     #[cfg_attr(feature = "serde", serde(rename = "clinvar_classification_type"))]
     ClinvarClassificationType(crate::ClinvarClassificationCode),
     /// Sequence Ontology consequence or edit.
@@ -48,10 +48,10 @@ pub enum Coding {
     /// HPO mode of inheritance.
     #[cfg_attr(feature = "serde", serde(rename = "hpo"))]
     Hpo(crate::HpoInheritanceCode),
-    /// ClinGen gene validity.
+    /// ClinGen assessment of the evidence linking a gene to a condition.
     #[cfg_attr(feature = "serde", serde(rename = "clingen_gene_validity_2017"))]
     ClingenGeneValidity2017(crate::ClingenGeneValidity2017Code),
-    /// ClinGen dosage score.
+    /// ClinGen evidence score for the effect of losing or gaining a gene copy.
     #[cfg_attr(feature = "serde", serde(rename = "clingen_dosage_score"))]
     ClingenDosageScore(crate::ClingenDosageScoreCode),
 }

@@ -84,7 +84,7 @@ enum Fields {
     Profile {
         /// Identifier of the compound variant profile assigned by its source.
         record: Text,
-        /// Complete source label.
+        /// Exact display label that the publisher gives the compound profile.
         label: Text,
         /// Variants listed as members, in the publisher's order.
         #[cfg_attr(
@@ -365,13 +365,13 @@ impl Serialize for VariantRef {
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[cfg_attr(feature = "schema", schemars(inline))]
 struct AlleleRef {
-    /// Source identifier.
+    /// Identifier assigned to this allele by its publisher.
     #[cfg_attr(
         feature = "serde",
         serde(default, skip_serializing_if = "Option::is_none")
     )]
     id: Option<VariantId>,
-    /// Source-qualified HGVS.
+    /// HGVS expression identifying the allele with its stated reference sequence.
     #[cfg_attr(
         feature = "serde",
         serde(default, skip_serializing_if = "Option::is_none")
@@ -383,15 +383,15 @@ struct AlleleRef {
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[cfg_attr(feature = "schema", schemars(inline))]
 struct ProteinRef {
-    /// Source gene.
+    /// Gene named in the protein-level assertion.
     gene: SourceGeneRef,
-    /// Source protein HGVS.
+    /// HGVS expression for the change at the protein level.
     #[cfg_attr(
         feature = "serde",
         serde(default, skip_serializing_if = "Option::is_none")
     )]
     hgvs: Option<HgvsText>,
-    /// Source protein label.
+    /// Label supplied for the protein change when giving the assertion.
     #[cfg_attr(
         feature = "serde",
         serde(default, skip_serializing_if = "Option::is_none")

@@ -17,13 +17,13 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct Statement {
-        /// Source method.
+        /// Method the publisher used to make or evaluate the claim.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub method: Option<crate::Method>,
-        /// Source inheritance mode.
+        /// Pattern of inheritance associated with the claim's condition.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -35,7 +35,7 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
         pub criteria_not_met: Box<[Text]>,
-        /// Source record status.
+        /// Publication or review state assigned by the source.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -43,9 +43,9 @@ crate::serde_object::object_record! {
         pub status: Option<Term>,
         /// Source-owned subject reference.
         pub subject: crate::Subject,
-        /// Claim domain.
+        /// Kind of claim, such as disease causality or drug response.
         pub proposition: Proposition,
-        /// Source-stated relationship.
+        /// Relationship the publisher asserts between the subject and its context.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -77,13 +77,13 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "<[ _ ]>::is_empty")
         )]
         pub therapies: Box<[Concept]>,
-        /// Source-stated origin.
+        /// Origin of the subject as stated in the record, such as germline or somatic.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub allele_origin: Option<Term>,
-        /// Source gene context.
+        /// Gene to which the publisher limits this assessment.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -95,7 +95,7 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "<[ _ ]>::is_empty")
         )]
         pub criteria: Box<[Text]>,
-        /// Source publications.
+        /// PubMed identifiers cited in support of this statement.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[ _ ]>::is_empty")
@@ -111,9 +111,9 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct Term {
-        /// Original label.
+        /// Display wording used for the assessment or category in the source.
         pub label: Text,
-        /// Documented framework codings.
+        /// Published vocabulary codes that the source explicitly associates with the label.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[ _ ]>::is_empty")
@@ -133,7 +133,7 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub id: Option<Curie>,
-        /// Original concept label.
+        /// Name used for the concept in the source, which can be supplied without an identifier.
         pub label: Text,
     }
 }
@@ -143,13 +143,13 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct Attribution {
-        /// Source approval date.
+        /// Date the publisher approved the record, with its supplied calendar precision.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub approved: Option<PartialDate>,
-        /// Source publication date.
+        /// Date the record was made public, with its supplied calendar precision.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -163,13 +163,13 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub record: Option<Text>,
-        /// Record version.
+        /// Version identifier assigned to the particular source record.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub version: Option<Text>,
-        /// Dataset release.
+        /// Release of the publisher's dataset that contained this record.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -181,13 +181,13 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub submitter: Option<Text>,
-        /// Source evaluation date.
+        /// Date the claim was evaluated by the source, with its supplied calendar precision.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub evaluated: Option<PartialDate>,
-        /// Source record link.
+        /// URL for the published record that supports this attribution.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
