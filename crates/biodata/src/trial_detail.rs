@@ -3,15 +3,15 @@ use crate::{Identifier, IdentifierNamespace, Markdown, PartialDate, Text, TrialS
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};
 crate::serde_object::object_record! {
-    /// A publisher-provided trial cross-reference with its native identifier type.
+    /// A trial cross-reference with its publisher-assigned identifier and issuing authority.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     #[cfg_attr(feature = "schema", schemars(extend("x-identifier" = true)))]
     pub struct TrialIdentifier {
-        /// Native authority spelling; the literal unknown carries an unstated authority.
+        /// Name of the issuing authority as supplied, or unknown if the authority was unstated.
         pub namespace: IdentifierNamespace,
-        /// Native identifier value, with its original scalar type and precision.
+        /// Identifier assigned by that authority, with the original scalar type preserved.
         pub id: Text,
         /// Type reported by the publisher, when provided.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
@@ -83,7 +83,7 @@ crate::serde_object::object_record! {
         /// Last posted registry update, absent when missing or rejected.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub updated: Option<PartialDate>,
-        /// Native qualifier for the posted update date, absent when the registry omitted it.
+        /// Qualifier attached to the posted update date when the registry supplies one.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub updated_kind: Option<TrialDateKind>,
         /// Whole brief summary, preserving whitespace.
@@ -171,13 +171,13 @@ crate::serde_object::object_record! {
         /// Exact arm label.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub label: Option<Box<str>>,
-        /// Native arm type.
+        /// Registry category of the study arm, such as experimental or active comparator.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub kind: Option<TrialArmKind>,
         /// Original arm description.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub description: Option<Markdown>,
-        /// Source intervention names, including their native prefixes.
+        /// Intervention names assigned to this arm, with any published prefixes.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[_]>::is_empty")
@@ -194,7 +194,7 @@ crate::serde_object::object_record! {
         /// Exact source name.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub name: Option<Box<str>>,
-        /// Native intervention type.
+        /// Registry category of the intervention, such as drug or procedure.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub kind: Option<TrialInterventionKind>,
         /// Original description.
@@ -238,7 +238,7 @@ crate::serde_object::object_record! {
     }
 }
 crate::wire_enum! {
-    /// Native registry arm group type from the publisher enum metadata.
+    /// Category assigned to a group of participants by the trial registry.
 
     #[cfg_attr(feature = "schema", schemars(extend("x-enum-open" = true)))]
     TrialArmKind {
@@ -257,7 +257,7 @@ crate::wire_enum! {
     }
 }
 crate::wire_enum! {
-    /// Native registry intervention type from the publisher enum metadata.
+    /// Category assigned to a treatment or procedure by the trial registry.
 
     #[cfg_attr(feature = "schema", schemars(extend("x-enum-open" = true)))]
     TrialInterventionKind {
