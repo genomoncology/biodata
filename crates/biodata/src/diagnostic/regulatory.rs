@@ -11,7 +11,7 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     #[cfg_attr(feature = "schema", schemars(inline))]
     pub struct WhoIvdProduct {
-        /// Native product listing identity.
+        /// Identifier for the WHO product listing.
         pub id: WhoProductId,
         /// All original rows belonging to this exact product, without clipping.
         #[cfg_attr(
@@ -27,31 +27,31 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct WhoIvdRow {
-        /// Complete native product name cell; no interpretation or inferred date.
+        /// Full name under which the product is listed by WHO.
         pub product_name: Box<str>,
-        /// Complete native product code cell; no interpretation or inferred date.
+        /// Product code on this WHO listing row.
         pub product_code: Box<str>,
-        /// Complete native assay format cell; no interpretation or inferred date.
+        /// Assay format text from the product listing.
         pub assay_format: Box<str>,
-        /// Complete native manufacturer cell; no interpretation or inferred date.
+        /// Manufacturer named in this product listing row.
         pub manufacturer: Box<str>,
-        /// Complete native marker cell; no interpretation or inferred date.
+        /// Marker text as recorded on the WHO listing row.
         pub marker: Box<str>,
-        /// Complete native regulatory version cell; no interpretation or inferred date.
+        /// Regulatory version label on the WHO listing row.
         pub regulatory_version: Box<str>,
-        /// Complete native prequalification year cell; no interpretation or inferred date.
+        /// Year of prequalification written in the WHO listing cell.
         pub prequalification_year: Box<str>,
     }
 }
 crate::serde_object::object_record! {
-    /// One FDA PMA record; an absent supplement differs from a native empty base cell.
+    /// An FDA premarket approval submission. A blank supplement cell identifies the base application, while an absent cell leaves the supplement unknown.
     #[derive(Clone, Debug, PartialEq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct DeviceSubmission {
-        /// Native base application.
+        /// FDA identifier for the premarket approval application.
         pub pma_number: PmaNumber,
-        /// Native supplement cell; Some("") denotes the captured base, None denotes absent.
+        /// Supplement number reported by FDA. A blank value identifies the base application and an absent value means the field was omitted.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -75,61 +75,61 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub generic_name: Option<Box<str>>,
-        /// Decision date as text. An empty string differs from an absent value.
+        /// Date of the FDA's decision, in YYYY-MM-DD in openFDA. An empty string differs from an absent value.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub decision_date: Option<Box<str>>,
-        /// Decision code as text. An empty string differs from an absent value.
+        /// FDA code for the outcome of the submission, such as approval or withdrawal. An empty string differs from an absent value.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub decision_code: Option<Box<str>>,
-        /// Date received as text. An empty string differs from an absent value.
+        /// Date the FDA received the submission, in YYYY-MM-DD in openFDA. An empty string differs from an absent value.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub date_received: Option<Box<str>>,
-        /// Fed reg notice date as text. An empty string differs from an absent value.
+        /// Date of the Federal Register notice, in YYYY-MM-DD in openFDA. An empty string differs from an absent value.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub fed_reg_notice_date: Option<Box<str>>,
-        /// Advisory committee as text. An empty string differs from an absent value.
+        /// Code for the FDA review panel for the device category. An empty string differs from an absent value.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub advisory_committee: Option<Box<str>>,
-        /// Advisory committee description as text. An empty string differs from an absent value.
+        /// Full name of the FDA review panel for the device category. An empty string differs from an absent value.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub advisory_committee_description: Option<Box<str>>,
-        /// Product code as text. An empty string differs from an absent value.
+        /// FDA's three-letter code for the device category. An empty string differs from an absent value.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub product_code: Option<Box<str>>,
-        /// Supplement type as text. An empty string differs from an absent value.
+        /// Review track or category for the supplement. An empty string differs from an absent value.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub supplement_type: Option<Box<str>>,
-        /// Supplement reason as text. An empty string differs from an absent value.
+        /// Reason for the supplement, such as a change in labeling. An empty string differs from an absent value.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub supplement_reason: Option<Box<str>>,
-        /// Ao statement as text. An empty string differs from an absent value.
+        /// Approval order statement explaining the reason for FDA approval. An empty string differs from an absent value.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -155,9 +155,9 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct PmaIdentity {
-        /// Native base application number.
+        /// FDA identifier for the underlying premarket approval application.
         pub pma_number: PmaNumber,
-        /// Explicit native supplement when present; no S000 alias.
+        /// FDA supplement number when a particular supplement is identified.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -173,7 +173,7 @@ crate::serde_object::object_record! {
     pub struct DiagnosticCell {
         /// Original complete text, including empty strings and line breaks.
         pub text: Box<str>,
-        /// Only links physically owned by this cell, in native order.
+        /// Links present in this cell, in their published order.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[_]>::is_empty")
@@ -190,7 +190,7 @@ crate::serde_object::object_record! {
         /// Original source URL.
         #[cfg_attr(feature = "schema", schemars(extend("format" = "uri-reference")))]
         pub href: Box<str>,
-        /// Native label when the capture supplies one.
+        /// Text displayed for the link in the table cell, when supplied.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -217,7 +217,7 @@ crate::serde_object::object_record! {
 #[cfg_attr(feature = "serde", serde(tag = "kind", rename_all = "snake_case"))]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub enum CompanionDiagnosticRelation {
-    /// One complete native individual table row.
+    /// One row of the FDA table of individual companion diagnostics.
     Individual {
         /// Immutable local snapshot revision, not a publisher row ID.
         snapshot: Box<str>,
@@ -238,7 +238,7 @@ pub enum CompanionDiagnosticRelation {
         )]
         drug_applications: Box<[DiagnosticDrugApplication]>,
     },
-    /// One complete native group table row.
+    /// One row of the FDA table of companion diagnostic groups.
     Group {
         /// Immutable local snapshot revision, not a publisher row ID.
         snapshot: Box<str>,
@@ -261,7 +261,7 @@ pub enum CompanionDiagnosticRelation {
     },
 }
 crate::serde_object::object_record! {
-    /// Known native individual-table cells keyed by their exact source headers.
+    /// Captured cells in a row from the FDA individual companion diagnostic table, keyed by column heading.
     #[derive(Clone, Debug, PartialEq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -293,7 +293,7 @@ crate::serde_object::object_record! {
     }
 }
 crate::serde_object::object_record! {
-    /// Known native group-table cells keyed by their exact source headers.
+    /// Captured cells in a row from the FDA companion diagnostic group table, keyed by column heading.
     #[derive(Clone, Debug, PartialEq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]

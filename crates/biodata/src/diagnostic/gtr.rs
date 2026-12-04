@@ -28,7 +28,7 @@ crate::serde_object::object_record! {
         pub state_license_numbers: Box<str>,
         /// Laboratory's own test identifier as text.
         pub lab_test_id: Box<str>,
-        /// Reported last update date as text.
+        /// Date the test record was last updated, in YYYY-MM-DD when supplied.
         pub last_touch_date: Box<str>,
         /// Laboratory's name for the test.
         pub lab_test_name: Box<str>,
@@ -54,7 +54,7 @@ crate::serde_object::object_record! {
         pub genes: Box<str>,
         /// Drug responses listed for the test as text.
         pub drug_responses: Box<str>,
-        /// Current status as text.
+        /// GTR flag for whether this row is the current version of the test. A value of 1 marks the current version.
         pub now_current: Box<str>,
         /// Whether the test is marked current, as text from NCBI GTR's `test_currStat`.
         #[cfg_attr(feature = "serde", serde(rename = "test_currStat"))]
@@ -68,23 +68,23 @@ crate::serde_object::object_record! {
         /// Whether the laboratory is marked public, as text from NCBI GTR's `lab_pubStat`.
         #[cfg_attr(feature = "serde", serde(rename = "lab_pubStat"))]
         pub laboratory_public: Box<str>,
-        /// Test creation date as text.
+        /// Date this test record was created, in YYYY-MM-DD when supplied.
         pub test_create_date: Box<str>,
-        /// Test deletion date as text.
+        /// Date this test record was deleted, in YYYY-MM-DD when supplied.
         pub test_deletion_date: Box<str>,
         /// Lab's code for ordering the test as text.
         pub test_order_code: Box<str>,
     }
 }
 crate::wire_enum! {
-    /// Native GTR relation test category, not an offering or authorization judgment.
+    /// GTR's category for the test named in a relation row, such as clinical or research.
     GtrTestType { #[doc = "Native Clinical spelling."] Clinical => "Clinical",
  #[doc = "Native Research spelling."] Research => "Research",
  #[doc = "Native ClinicalMicrobial spelling."] ClinicalMicrobial => "Clinical microbial" }
 }
 crate::serde_object::object_enum! {
 RelationFields, "kind", "relation", "snake_case";
-/// Source-owned native membership or one independent method-list entry.
+/// Test membership for a gene or condition, or an entry from one of the test's method lists.
 #[derive(Clone, Debug, PartialEq)]
 #[cfg_attr(feature = "serde", derive(Serialize))]
 #[cfg_attr(
@@ -93,9 +93,9 @@ RelationFields, "kind", "relation", "snake_case";
 )]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub enum GtrTestRelation {
-    /// Native gene relation row.
+    /// Links one test version to a gene listed for it.
     Gene(GtrGeneRelation),
-    /// Native condition relation row.
+    /// Links one test version to a condition listed for it.
     Condition(GtrConditionRelation),
     /// One independent method-list entry.
     Method(GtrMethod),
@@ -103,20 +103,20 @@ pub enum GtrTestRelation {
 }
 
 crate::wire_enum! {
-    /// Independent native GTR method lists.
+    /// The three separately supplied lists of test method categories, methods and platforms.
     GtrMethodList { #[doc = "Native Categories spelling."] Categories => "method_categories",
  #[doc = "Native Methods spelling."] Methods => "methods",
  #[doc = "Native Platforms spelling."] Platforms => "platforms" }
 }
 crate::serde_object::object_record! {
-    /// Native gene relation; its numeric ID comes only from the gene row.
+    /// One GTR gene row for a test version. Its numeric gene identifier comes from that row.
     #[derive(Clone, Debug, PartialEq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct GtrGeneRelation {
         /// Complete owning test accession/version.
         pub test_id: GtrTestId,
-        /// Native source test type.
+        /// Test category reported on the gene relation row.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -136,21 +136,21 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub native_medgen: Option<Curie>,
-        /// Native MIM cell, including empty.
+        /// Mendelian Inheritance in Man identifier cell, which can be blank.
         pub mim_number: Box<str>,
         /// Complete object name as text.
         pub object_name: Box<str>,
     }
 }
 crate::serde_object::object_record! {
-    /// Native condition membership; SNOMED cells never become GeneID.
+    /// One GTR condition row for a test version, with the condition's identifier and label.
     #[derive(Clone, Debug, PartialEq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct GtrConditionRelation {
         /// Complete owning test accession/version.
         pub test_id: GtrTestId,
-        /// Native source test type.
+        /// Test category reported on the condition relation row.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -158,14 +158,14 @@ crate::serde_object::object_record! {
         pub test_type: Option<GtrTestType>,
         /// Shared MedGen concept with source label.
         pub condition: GtrConditionReference,
-        /// Native MIM cell, including empty.
+        /// Mendelian Inheritance in Man identifier cell, which can be blank.
         pub mim_number: Box<str>,
-        /// Native SNOMED CT cell, including empty; never a gene ID.
+        /// SNOMED CT identifier for the condition, including a blank cell.
         pub snomed_ct_id: Box<str>,
     }
 }
 crate::serde_object::object_record! {
-    /// Independently retained native gene target fields; mapping requires at least one usable key.
+    /// Gene identifier and symbol from a GTR test row. At least one usable value is required.
     #[derive(Clone, Debug, PartialEq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -191,14 +191,14 @@ impl GtrGeneReference {
     }
 }
 crate::serde_object::object_record! {
-    /// A checked native MedGen target with independently optional source label.
+    /// MedGen identifier and optional display label for a condition named in a test row.
     #[derive(Clone, Debug, PartialEq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct GtrConditionReference {
-        /// Native MedGen identity from the condition relation.
+        /// Checked MedGen identifier from the condition row.
         pub id: Curie,
-        /// Native source label.
+        /// Display label for the condition when the row supplies one.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -207,7 +207,7 @@ crate::serde_object::object_record! {
     }
 }
 crate::serde_object::object_record! {
-    /// One entry from one independent native method list.
+    /// An entry in a test's method category, method or platform list.
     #[derive(Clone, Debug, PartialEq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -216,7 +216,7 @@ crate::serde_object::object_record! {
         pub test_id: GtrTestId,
         /// Independent source list; lists are never positionally paired.
         pub list: GtrMethodList,
-        /// Zero-based native list position.
+        /// Zero-based position of the entry within its list.
         pub index: u32,
         /// Complete unmodified source entry.
         pub value: Box<str>,

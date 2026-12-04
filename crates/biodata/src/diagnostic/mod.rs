@@ -19,7 +19,7 @@ DiagnosticFields, "kind", "record", "snake_case";
 pub enum DiagnosticRecord {
     /// Original GTR test-version row, including independently retained conflicts.
     GtrTestVersion(Box<GtrTestVersion>),
-    /// One native GTR membership or method row.
+    /// One GTR gene, condition or test method relation.
     GtrTestRelation(GtrTestRelation),
     /// Complete selected WHO listing.
     WhoIvdProduct(WhoIvdProduct),
