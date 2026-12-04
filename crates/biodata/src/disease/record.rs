@@ -14,7 +14,7 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub id: Option<Curie>,
-        /// Native label when supplied and valid.
+        /// Display label of the concept referenced by the record, when supplied.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -29,7 +29,7 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct Disease {
-        /// Native identity and complete primary label.
+        /// The disease identifier and its primary display label.
         pub concept: DiseaseConcept,
         /// Complete source definition when supplied.
         #[cfg_attr(
@@ -56,7 +56,7 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "crate::absent_or_empty")
         )]
         pub consider: Option<Box<[Curie]>>,
-        /// Publisher explicit replacement identifiers; null preserves no native replacement.
+        /// Identifiers that the publisher explicitly recommends in place of this term. Null means no replacement was named.
         #[cfg_attr(feature = "serde", serde(default))]
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub replaced_by: Option<Box<[Curie]>>,
