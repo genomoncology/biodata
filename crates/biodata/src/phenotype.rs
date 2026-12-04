@@ -38,32 +38,32 @@ impl HpId {
     }
 }
 crate::serde_object::object_record! {
-    /// One native term search candidate, without a selected identity.
+    /// Search result for a possible phenotype term with the provider's match details.
     #[derive(Clone, Debug, PartialEq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct PhenotypeHeader {
         /// Source HP identity.
         pub id: HpId,
-        /// Exact native label, including an empty value.
+        /// Label of the matching term, including empty text if supplied.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub label: Option<Box<str>>,
-        /// Native search match score with no local interpretation.
+        /// Search relevance score as supplied by the provider.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub match_score: Option<FiniteNumber>,
-        /// Native matched field name.
+        /// Name of the search field in which the term matched.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub matched_field: Option<Box<str>>,
-        /// Native match type label.
+        /// Provider's category for how the query matched the term.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -73,7 +73,7 @@ crate::serde_object::object_record! {
         pub attribution: Attribution,
     }
 }
-/// Native source card, with independent HPO and Monarch metadata.
+/// Phenotype term details supplied by HPO or by Monarch.
 #[derive(Clone, Debug, PartialEq)]
 #[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
 #[cfg_attr(feature = "serde", serde(tag = "source", rename_all = "snake_case"))]
@@ -97,7 +97,7 @@ pub enum PhenotypeCard {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         definition: Option<Box<str>>,
-        /// Complete native comment.
+        /// Full curator comment attached to the HPO term.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -109,7 +109,7 @@ pub enum PhenotypeCard {
             serde(default, skip_serializing_if = "crate::absent_or_empty")
         )]
         publication_references: Option<Box<[Curie]>>,
-        /// HPO native descendant count.
+        /// Number of descendant terms reported by HPO.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -124,31 +124,31 @@ pub enum PhenotypeCard {
         requested_id: HpId,
         /// Exact returned identifier.
         returned_id: HpId,
-        /// Whole native label.
+        /// Display label for the Monarch phenotype term.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         label: Option<Box<str>>,
-        /// Complete native description.
+        /// Definition or descriptive text supplied for the Monarch term.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         description: Option<Box<str>>,
-        /// Native deprecation fact, when supplied.
+        /// Whether Monarch marks the term as deprecated.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         deprecated: Option<bool>,
-        /// Monarch native descendant count, independent of HPO.
+        /// Number of descendant terms reported independently by Monarch.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         monarch_descendant_count: Option<u64>,
-        /// Native association counts with their original scopes.
+        /// Association counts separated by the categories and scopes used by Monarch.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "crate::absent_or_empty")
@@ -159,34 +159,34 @@ pub enum PhenotypeCard {
     },
 }
 crate::serde_object::object_record! {
-    /// Native collection counts, without summing scopes or counting patients.
+    /// Counts for one association collection and category. The counts describe associations, not patients.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct PhenotypeAssociationCount {
-        /// Native category key.
+        /// Identifier of the counted category in the source result.
         pub key: Curie,
-        /// Native category.
+        /// Ontology identifier naming the category of associations counted.
         pub category: Curie,
-        /// Native scope label.
+        /// Display label of the collection or scope counted.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub label: Option<Box<str>>,
-        /// Native closure-expanded count.
+        /// Number of associations after applying the source's ontology closure.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub count: Option<u64>,
-        /// Native direct count.
+        /// Number of directly linked associations in the collection.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub count_direct: Option<u64>,
-        /// Native count including orthologs, only when supplied.
+        /// Number of associations after the source includes orthologs.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -195,14 +195,14 @@ crate::serde_object::object_record! {
     }
 }
 crate::serde_object::object_record! {
-    /// One native synonym; HPO values remain unclassified.
+    /// One alternative label for a phenotype term. HPO labels need not have a relationship class.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct PhenotypeSynonym {
         /// Whole source text.
         pub value: Box<str>,
-        /// Native Monarch relationship class; absent for HPO.
+        /// Relationship of the synonym to the primary term as assigned by Monarch.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -215,25 +215,25 @@ crate::serde_object::object_record! {
 crate::wire_enum! { described
     /// Publisher synonym relationship class.
     PhenotypeSynonymClass {
-        /// Native exact synonym.
+        /// The synonym denotes the same concept as the primary term.
         Exact => "exact",
-        /// Native broad synonym.
+        /// The synonym describes a broader concept than the primary term.
         Broad => "broad",
-        /// Native narrow synonym.
+        /// The synonym describes a narrower concept than the primary term.
         Narrow => "narrow",
-        /// Native related synonym.
+        /// The synonym describes a related concept without an exact, broader or narrower classification.
         Related => "related",
     }
 }
 crate::serde_object::object_record! {
-    /// One exact native cross reference, without equivalence promotion.
+    /// Reference from a phenotype term to a record in another named database.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct PhenotypeXref {
         /// Exact publisher reference.
         pub id: Curie,
-        /// Native predicate when actually supplied.
+        /// Relationship identifier for the cross-reference, when supplied by the publisher.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -244,12 +244,12 @@ crate::serde_object::object_record! {
     }
 }
 crate::serde_object::object_record! {
-    /// One native direct hierarchy link, without traversal or inferred equivalence.
+    /// One direct parent or child link reported for a phenotype term.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct PhenotypeHierarchyLink {
-        /// Exact related term identifier; native parents can be outside HP.
+        /// Identifier of the related term. A parent may come from outside the Human Phenotype Ontology.
         pub id: Curie,
         /// Whole related term label.
         #[cfg_attr(
@@ -265,7 +265,7 @@ crate::serde_object::object_record! {
 }
 
 crate::wire_enum! { described
-    /// Native hierarchy collection that supplies the link.
+    /// Whether Monarch supplies the link under its parent or child collection.
     PhenotypeHierarchyRelation {
         /// Direct parent from Monarch's `super_classes`.
         Parent => "super_classes",
