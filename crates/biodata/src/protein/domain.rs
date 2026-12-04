@@ -23,13 +23,13 @@ crate::serde_object::object_record! {
         pub entry_type: Option<Text>,
         /// UniProt accession and isoform that the match applies to.
         pub protein: UniProtIsoform,
-        /// Source protein length when supplied.
+        /// Number of amino acid residues in the matched protein, when provided.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub protein_length: Option<u32>,
-        /// Source taxon when supplied.
+        /// Taxonomy identifier of the matched protein's organism, when provided.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
