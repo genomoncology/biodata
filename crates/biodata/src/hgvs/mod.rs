@@ -38,7 +38,7 @@ pub struct Hgvs {
     /// The reference sequence, when written.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     pub reference: Option<Reference>,
-    /// The change.
+    /// Sequence alteration described by the expression, with its nucleotide or protein form.
     pub change: Change,
 }
 

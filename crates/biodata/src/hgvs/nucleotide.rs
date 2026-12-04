@@ -62,7 +62,7 @@ crate::table::text_table!(Whole, "A whole sequence outcome.", |text| text, {
 pub enum Location {
     /// One position.
     Point(Position),
-    /// An exact range.
+    /// A range with two definite nucleotide endpoints.
     Range(Position, Position),
     /// A range with uncertain bounds.
     Uncertain {
