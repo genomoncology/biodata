@@ -13,24 +13,24 @@ pub enum OrcidPublicVisibility {
     Public,
 }
 crate::serde_object::object_record! {
-    /// Native ORCID external identifier before any article pivot.
+    /// Identifier for a work in a database outside ORCID, with its relationship to the work.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     #[cfg_attr(feature = "schema", schemars(extend("x-identifier" = true)))]
     pub struct OrcidExternalId {
-        /// Open native external-id-type.
+        /// Identifier scheme assigned in ORCID's `external-id-type`, such as DOI.
         pub namespace: crate::IdentifierNamespace,
-        /// Unchanged native identifier value.
+        /// Identifier as written in the external database's scheme.
         pub id: Text,
-        /// Open native relationship, including self and part-of.
+        /// How the identifier relates to the work, such as identifying the work itself or a containing work.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         #[cfg_attr(feature = "schema", schemars(with = "Text"))]
         pub relationship: Option<Text>,
-        /// Native identifier URL.
+        /// Link to the record named by the external identifier.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         #[cfg_attr(feature = "schema", schemars(extend("format" = "uri")))]
         pub url: Option<Text>,
@@ -42,89 +42,89 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct OrcidAssertionSource {
-        /// Native source ORCID iD.
+        /// ORCID iD of the person who supplied the work assertion.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub source_orcid: Option<OrcidId>,
-        /// Native ORCID client ID; no person identity.
+        /// Identifier of the ORCID client application that supplied the assertion.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub source_client_id: Option<OrcidClientId>,
-        /// Native source display name.
+        /// Name displayed for the person or application supplying the assertion.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub source_name: Option<Text>,
-        /// Native assertion origin ORCID iD.
+        /// ORCID iD of the person identified as the origin of the assertion.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub assertion_origin_orcid: Option<OrcidId>,
-        /// Native origin client ID.
+        /// Identifier of the client application identified as the assertion's origin.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub assertion_origin_client_id: Option<OrcidClientId>,
-        /// Native origin display name.
+        /// Name displayed for the origin of the work assertion.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub assertion_origin_name: Option<Text>,
     }
 }
 crate::serde_object::object_record! {
-    /// One public summary, retained in native group order without representative selection.
+    /// One public work summary within an ORCID work group. Each summary remains a separate assertion.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct OrcidWorkAssertion {
         /// Source assertion identifier scoped to this ORCID record.
         pub put_code: std::num::NonZeroU64,
-        /// Native title; some summaries have none.
+        /// Title given to the work in this ORCID summary.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub title: Option<Text>,
-        /// Native subtitle.
+        /// Subtitle of the work in this ORCID summary.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub subtitle: Option<Text>,
-        /// Native translated title.
+        /// Translated title supplied for this work.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub translated_title: Option<Text>,
-        /// Open native work type.
+        /// ORCID's classification of the work, such as journal article or dataset.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         #[cfg_attr(feature = "schema", schemars(with = "Text"))]
         pub work_type: Option<Text>,
-        /// Native partial publication date.
+        /// Publication date with the stated year, month or day precision.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub publication_date: Option<PartialDate>,
-        /// Native journal title.
+        /// Name of the journal that published this work.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub journal_title: Option<Text>,
-        /// Native work URL.
+        /// Web address given for the work in the summary.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         #[cfg_attr(feature = "schema", schemars(extend("format" = "uri")))]
         pub url: Option<Text>,
-        /// Every native assertion identifier in order.
+        /// External work identifiers attached to this assertion, in source order.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
         pub external_ids: Box<[OrcidExternalId]>,
-        /// Native source and origin provenance.
+        /// Attribution for the submitter and origin of the assertion.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub source: Option<OrcidAssertionSource>,
         /// Only public assertions belong to this product.
         pub visibility: OrcidPublicVisibility,
-        /// Native display index retained without sorting.
+        /// Display order value stored as text in the assertion.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub display_index: Option<Text>,
     }
 }
 crate::serde_object::object_record! {
-    /// One native work group is one group, regardless of assertion multiplicity.
+    /// An ORCID work group containing one or more assertions about a work.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct OrcidWorkGroup {
-        /// Native group identifiers in source order.
+        /// External identifiers attached to the group itself, in source order.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
         pub external_ids: Box<[OrcidExternalId]>,
-        /// Every public summary in native source order.
+        /// Public summaries in the order listed by ORCID within the group.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[_]>::is_empty")

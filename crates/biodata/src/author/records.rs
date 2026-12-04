@@ -17,13 +17,13 @@ crate::serde_object::object_record! {
     pub struct AuthorCounts {
         /// Counts apply only to this provider record.
         pub scope: AuthorCountScope,
-        /// Native indexed paper count.
+        /// Number of papers indexed by Semantic Scholar for this author.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub paper_count: Option<u64>,
-        /// Native citations to this record’s indexed papers.
+        /// Number of citations Semantic Scholar counts for the author's indexed papers.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub citation_count: Option<u64>,
-        /// Native h-index for this record’s indexed papers.
+        /// The author's h-index computed by Semantic Scholar over its indexed papers.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub h_index: Option<u32>,
     }
@@ -43,7 +43,7 @@ crate::serde_object::object_record! {
         )]
         #[cfg_attr(feature = "schema", schemars(with = "Text"))]
         pub name: Option<Text>,
-        /// Native affiliation labels; no employment claim.
+        /// Institutions or organizations listed as affiliations for the author.
         #[cfg_attr(
             feature = "serde",
             serde(skip_serializing_if = "crate::absent_or_empty")
@@ -74,18 +74,18 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct AuthorPaperHeader {
-        /// Native source paper ID.
+        /// Semantic Scholar's identifier for the paper in its index.
         pub paper_id: SemanticScholarId,
-        /// Exact native PMID.
+        /// PubMed identifier for the paper, written as decimal digits.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub pmid: Option<Pmid>,
-        /// Exact native PMCID.
+        /// PubMed Central accession for the paper, beginning with PMC.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub pmcid: Option<Pmcid>,
-        /// Exact native DOI.
+        /// Digital Object Identifier assigned to the publication.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub doi: Option<Doi>,
-        /// Every other native paper identifier.
+        /// Other external identifiers supplied for the paper.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[_]>::is_empty")
@@ -103,15 +103,15 @@ crate::serde_object::object_record! {
     }
 }
 crate::serde_object::object_record! {
-    /// An open native identifier namespace and value; no identity inference.
+    /// Identifier for a paper in a named external service or database.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     #[cfg_attr(feature = "schema", schemars(extend("x-identifier" = true)))]
     pub struct AuthorPaperExternalId {
-        /// Explicit native namespace supplied with the external identifier.
+        /// Name of the identifier scheme used by the external service.
         pub namespace: Text,
-        /// Native namespace and identifier.
+        /// External identifier in namespace:local form.
         pub id: Curie,
     }
 }
@@ -124,34 +124,34 @@ crate::serde_object::object_record! {
         /// Source author ID when supplied.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub id: Option<SemanticScholarAuthorId>,
-        /// Native display name.
+        /// Name shown for this author on the byline.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub name: Option<Text>,
     }
 }
 crate::serde_object::object_record! {
-    /// Native access metadata; access does not establish reuse rights.
+    /// Access status and links for the paper as recorded by Semantic Scholar. Reuse rights depend on the license.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct AuthorPaperAccess {
-        /// Native PDF URL.
+        /// Web address for the paper's PDF.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         #[cfg_attr(feature = "schema", schemars(extend("format" = "uri")))]
         pub url: Option<Text>,
-        /// Open native access status.
+        /// Access category for the PDF as recorded by Semantic Scholar.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub status: Option<Text>,
-        /// Native license label.
+        /// License label supplied for the PDF.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub license: Option<Text>,
-        /// Native source disclaimer.
+        /// Text describing caveats on the PDF or its availability.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub disclaimer: Option<Text>,
     }
 }
 crate::serde_object::object_record! {
-    /// Detailed indexed paper metadata for the same native paper page.
+    /// Detailed metadata for an indexed paper, including publication and citation information.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -161,37 +161,37 @@ crate::serde_object::object_record! {
         /// Source abstract when available.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub abstract_text: Option<Text>,
-        /// Native publication date.
+        /// Publication date with the precision supplied by Semantic Scholar.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub publication_date: Option<PartialDate>,
-        /// Native references on this paper.
+        /// Number of references cited by this paper that Semantic Scholar counts.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub reference_count: Option<u64>,
-        /// Native citations to this paper.
+        /// Number of citations to this paper counted by Semantic Scholar.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub citation_count: Option<u64>,
-        /// Native influential citations to this paper.
+        /// Number of citations to this paper classified as influential by Semantic Scholar.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub influential_citation_count: Option<u64>,
-        /// Native open-access flag.
+        /// Whether Semantic Scholar marks the paper as open access.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub is_open_access: Option<bool>,
-        /// Native access metadata.
+        /// Access status, license and URL for the PDF when supplied.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub open_access_pdf: Option<AuthorPaperAccess>,
-        /// Native study labels.
+        /// Subject areas assigned to the paper by Semantic Scholar.
         #[cfg_attr(
             feature = "serde",
             serde(skip_serializing_if = "crate::absent_or_empty")
         )]
         pub fields_of_study: Option<Box<[Text]>>,
-        /// Native publication type labels.
+        /// Publication categories for the paper, such as journal article or review.
         #[cfg_attr(
             feature = "serde",
             serde(skip_serializing_if = "crate::absent_or_empty")
         )]
         pub publication_types: Option<Box<[Text]>>,
-        /// Native ordered byline; completeness is unknown.
+        /// Authors in byline order as indexed. The list may be incomplete.
         #[cfg_attr(
             feature = "serde",
             serde(skip_serializing_if = "crate::absent_or_empty")

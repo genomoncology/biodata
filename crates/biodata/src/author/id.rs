@@ -101,7 +101,7 @@ crate::text_value!(
     "One provider record. Semantic Scholar emits semantic-scholar:ID. ORCID checksums are checked. Variants imply no relationship."
 );
 
-/// A checked native ORCID client application identifier. The parser additionally validates ORCID checksums for legacy numeric identifiers.
+/// Identifier assigned by ORCID to an application. Legacy numeric identifiers must pass the ORCID checksum.
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub struct OrcidClientId(Box<str>);
 impl FromStr for OrcidClientId {
