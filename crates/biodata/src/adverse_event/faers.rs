@@ -46,7 +46,7 @@ crate::serde_object::object_record! {
     }
 }
 crate::serde_object::object_record! {
-    /// Native patient age and independently supplied sex and weight fields.
+    /// Patient age at onset, sex and weight as recorded independently in the report.
     #[derive(Clone, Debug, PartialEq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -63,7 +63,7 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub sex: Option<Box<str>>,
-        /// Reported weight as text, retaining empty strings from FDA FAERS's `patientweight`.
+        /// Patient weight in kilograms as text from FDA FAERS's `patientweight`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -77,7 +77,7 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct FaersReporter {
-        /// Native qualification string, including a present empty value.
+        /// Reporter qualification code as supplied, including an empty string.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -141,7 +141,7 @@ pub struct FaersIdentifiers {
     pub application_number: Option<Box<[Box<str>]>>,
 }
 crate::serde_object::object_record! {
-    /// One independent native drug row; no join to a reaction row.
+    /// One report entry for a drug, recorded separately from the reaction entries.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -206,7 +206,7 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub dosage_text: Option<Box<str>>,
-        /// Date drug use ended, or the supplied text if the date cannot be parsed from FDA FAERS's `drugenddate`.
+        /// Date drug use ended from FDA FAERS's `drugenddate`. If parsing fails, this holds the supplied text.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -242,7 +242,7 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub separate_dose_count: Option<Box<str>>,
-        /// Date drug use started, or the supplied text if the date cannot be parsed from FDA FAERS's `drugstartdate`.
+        /// Date drug use started from FDA FAERS's `drugstartdate`. If parsing fails, this holds the supplied text.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -299,7 +299,7 @@ crate::serde_object::object_record! {
     }
 }
 crate::serde_object::object_record! {
-    /// Native reaction term with separate vocabulary version and outcome.
+    /// Reaction term, MedDRA release and reported outcome for one reaction entry.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -347,7 +347,7 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub received_format: Option<Box<str>>,
-        /// Date the latest information was received, or the supplied text if the date cannot be parsed from FDA FAERS's `receiptdate`.
+        /// Date the latest information was received from FDA FAERS's `receiptdate`. If parsing fails, this holds the supplied text.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -359,7 +359,7 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub latest_received_format: Option<Box<str>>,
-        /// Date the report was transmitted, or the supplied text if the date cannot be parsed from FDA FAERS's `transmissiondate`.
+        /// Date the report was transmitted from FDA FAERS's `transmissiondate`. If parsing fails, this holds the supplied text.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -371,19 +371,19 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub transmitted_format: Option<Box<str>>,
-        /// Native serious string, including a present empty value.
+        /// Report-level seriousness code as supplied, including an empty string.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub serious: Option<Box<str>>,
-        /// Independent report-level native flags.
+        /// Separate flags for the outcomes used to report seriousness.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub seriousness: Option<FaersSeriousness>,
-        /// Native patient fields.
+        /// Patient's age at onset, sex and weight, when supplied.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
