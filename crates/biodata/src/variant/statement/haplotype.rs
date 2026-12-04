@@ -37,7 +37,7 @@ crate::serde_object::object_record! {
         pub accession: VcvId,
         /// Explicit native accession version.
         pub version: Text,
-        /// Literal NumberOfChromosomes supplied by ClinVar.
+        /// Reported chromosome count as text from ClinVar's `NumberOfChromosomes`.
         pub number_of_chromosomes: Text,
         /// Complete member identities in native order.
         pub members: Box<[ClinvarHaplotypeMember]>,
