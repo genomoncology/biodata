@@ -151,13 +151,13 @@ crate::serde_object::object_record! {
     pub struct TrialOutcome {
         /// Source collection.
         pub kind: TrialOutcomeKind,
-        /// Original measure text.
+        /// Name of the outcome or endpoint measured in the trial.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub measure: Option<Box<str>>,
-        /// Original description.
+        /// Registry explanation of how the outcome is defined or measured.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub description: Option<Markdown>,
-        /// Original time frame.
+        /// When the outcome is assessed, in the registry's original wording.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub time_frame: Option<Box<str>>,
     }
@@ -191,13 +191,13 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct TrialIntervention {
-        /// Exact source name.
+        /// Intervention name exactly as listed by the registry.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub name: Option<Box<str>>,
         /// Registry category of the intervention, such as drug or procedure.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub kind: Option<TrialInterventionKind>,
-        /// Original description.
+        /// Registry explanation of what the intervention involves.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub description: Option<Markdown>,
         /// Source arm relationships.
