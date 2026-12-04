@@ -39,13 +39,13 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "crate::absent_or_empty")
         )]
         pub references: Option<Box<[PathwayLiteratureRef]>>,
-        /// WikiPathways catalog citedIn cell, including a native empty cell.
+        /// Catalog citation text from WikiPathways' `citedIn`, which can be empty.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub cited_in: Option<Box<str>>,
-        /// Whole native Reactome stIdVersion, separate from stable identity.
+        /// Complete versioned identifier from Reactome's `stIdVersion`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -149,7 +149,7 @@ pub enum PathwayEventRef {
         )]
         #[cfg_attr(feature = "schema", schemars(extend("format" = "uri")))]
         source_url: Option<Text>,
-        /// Whole native stIdVersion, separate from the event stable identity.
+        /// Complete versioned event identifier from Reactome's `stIdVersion`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
