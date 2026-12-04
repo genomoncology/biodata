@@ -9,22 +9,22 @@ crate::serde_object::object_record! {
     pub struct GtrTestVersion {
         /// Complete accession and version.
         pub test_accession_ver: GtrTestId,
-        /// Laboratory name as reported.
+        /// Name of the laboratory that offers this test.
         pub name_of_laboratory: Box<str>,
-        /// Name of the institution as reported.
+        /// Institution associated with the laboratory offering this test.
         pub name_of_institution: Box<str>,
-        /// State of the facility as text.
+        /// State or province of the laboratory's facility.
         pub facility_state: Box<str>,
         /// Postal code for the facility as text.
         pub facility_postcode: Box<str>,
-        /// Country of the facility as text.
+        /// Country in which the laboratory facility operates.
         pub facility_country: Box<str>,
         /// Laboratory CLIA number as text from NCBI GTR's `CLIA_number`.
         #[cfg_attr(feature = "serde", serde(rename = "CLIA_number"))]
         pub clia_number: Box<str>,
-        /// State licenses as reported.
+        /// State licensing information reported for the laboratory, as a single cell.
         pub state_licenses: Box<str>,
-        /// State license numbers as text.
+        /// Identifiers assigned to the laboratory's state licenses, retained as one cell.
         pub state_license_numbers: Box<str>,
         /// Laboratory's own test identifier as text.
         pub lab_test_id: Box<str>,
@@ -38,9 +38,9 @@ crate::serde_object::object_record! {
         pub test_development: Box<str>,
         /// Laboratory identifier as text.
         pub lab_id: Box<str>,
-        /// Condition identifiers as reported.
+        /// Identifying codes for conditions associated with the test, retained as one cell.
         pub condition_identifiers: Box<str>,
-        /// Indication types as reported.
+        /// Categories of clinical indications attached to the test.
         pub indication_types: Box<str>,
         /// Inheritance labels as reported.
         pub inheritances: Box<str>,
@@ -78,9 +78,9 @@ crate::serde_object::object_record! {
 }
 crate::wire_enum! {
     /// GTR's category for the test named in a relation row, such as clinical or research.
-    GtrTestType { #[doc = "Native Clinical spelling."] Clinical => "Clinical",
- #[doc = "Native Research spelling."] Research => "Research",
- #[doc = "Native ClinicalMicrobial spelling."] ClinicalMicrobial => "Clinical microbial" }
+    GtrTestType { #[doc = "GTR lists the test under its clinical testing category."] Clinical => "Clinical",
+ #[doc = "GTR lists the test under its research testing category."] Research => "Research",
+ #[doc = "GTR lists the test under its clinical microbial testing category."] ClinicalMicrobial => "Clinical microbial" }
 }
 crate::serde_object::object_enum! {
 RelationFields, "kind", "relation", "snake_case";
@@ -104,9 +104,9 @@ pub enum GtrTestRelation {
 
 crate::wire_enum! {
     /// The three separately supplied lists of test method categories, methods and platforms.
-    GtrMethodList { #[doc = "Native Categories spelling."] Categories => "method_categories",
- #[doc = "Native Methods spelling."] Methods => "methods",
- #[doc = "Native Platforms spelling."] Platforms => "platforms" }
+    GtrMethodList { #[doc = "Broad categories of methods listed for the test."] Categories => "method_categories",
+ #[doc = "Specific methods listed for the test."] Methods => "methods",
+ #[doc = "Platforms that the laboratory lists for the test."] Platforms => "platforms" }
 }
 crate::serde_object::object_record! {
     /// One GTR gene row for a test version. Its numeric gene identifier comes from that row.
