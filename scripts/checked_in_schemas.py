@@ -26,6 +26,11 @@ TITLE_STEMS = {
     "ClinvarAlleleOriginCode": "clinvar-allele-origin",
     "ClinvarReviewStatusCode": "clinvar-review-status",
     "Identifier_NonZeroU64": "identifier-nonzero-uint64",
+    "PmaNumber": "fda-pma-number",
+    "ProteinDomainLocation": "interpro-domain-location",
+    "ProteinDomainMatch": "interpro-domain-match",
+    "ProteinIsoformStatus": "uniprot-isoform-status",
+    "StudyFileKind": "github-contents-entry-kind",
     "StudyType": "ctgov-study-type",
     "TrialArmKind": "ctgov-trial-arm-kind",
     "TrialContactRole": "ctgov-trial-contact-role",
@@ -38,7 +43,7 @@ TITLE_STEMS = {
     "TrialSex": "ctgov-trial-sex",
     "TrialSiteStatus": "ctgov-trial-site-status",
     "TrialStatus": "ctgov-trial-status",
-    "UncertainSpan0": "uncertain-span-0",
+    "TrialUploadTime": "ctgov-trial-upload-time",
 }
 
 

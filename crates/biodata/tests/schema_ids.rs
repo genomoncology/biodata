@@ -1,4 +1,4 @@
-//! Each inherited BioData schema ID names one public value type.
+//! Public schema IDs have unique owners and cover the inherited value types.
 #![cfg(feature = "schema")]
 use serde::Deserialize;
 use std::collections::{BTreeMap, BTreeSet};
@@ -11,20 +11,15 @@ struct Owner {
 }
 
 #[test]
-fn inherited_schema_ids_resolve_to_unique_public_value_types() {
+fn public_schema_ids_have_unique_owners_and_keep_inherited_types() {
     let owners: BTreeMap<String, Owner> = serde_json::from_str(include_str!(concat!(
         env!("CARGO_MANIFEST_DIR"),
-        "/../../schemas/inherited-ids.json"
+        "/../../schemas/ids.json"
     )))
     .unwrap();
     let mut schemas = schema_group_0();
     schemas.extend(schema_group_1());
     schemas.extend(schema_group_2());
-    assert_eq!(
-        owners.len(),
-        schemas.len(),
-        "every inherited ID has one declared public type"
-    );
     let mut seen = BTreeSet::new();
     for (id, owner) in owners {
         let (family, version) = id.split_once('/').unwrap();
@@ -38,15 +33,20 @@ fn inherited_schema_ids_resolve_to_unique_public_value_types() {
         );
         assert!(
             seen.insert(owner.public_type.clone()),
-            "each public type owns one inherited schema ID"
+            "each public type owns one schema ID"
         );
-        let schema = schemas
-            .get(owner.public_type.as_str())
-            .expect("the ID describes a public BioData value with a schema");
-        assert_eq!(
-            schema.get("title").and_then(|title| title.as_str()),
-            Some(owner.schema_name.as_str()),
-            "schema names survive the import for {id}"
+        if let Some(schema) = schemas.get(owner.public_type.as_str()) {
+            assert_eq!(
+                schema.get("title").and_then(|title| title.as_str()),
+                Some(owner.schema_name.as_str()),
+                "schema names survive the import for {id}"
+            );
+        }
+    }
+    for public_type in schemas.keys() {
+        assert!(
+            seen.contains(*public_type),
+            "inherited public type {public_type} still owns an ID"
         );
     }
 }

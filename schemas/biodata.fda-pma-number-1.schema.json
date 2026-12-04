@@ -1,5 +1,5 @@
 {
-  "$id": "biodata.pma-number/1",
+  "$id": "biodata.fda-pma-number/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "Native FDA PMA base application number.",
   "pattern": "^P[0-9]{6}$",

@@ -82,7 +82,7 @@
       "type": "object"
     }
   },
-  "$id": "biodata.protein-domain-location/1",
+  "$id": "biodata.interpro-domain-location/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "One native InterPro location group retaining all discontinuous fragments.",
   "properties": {

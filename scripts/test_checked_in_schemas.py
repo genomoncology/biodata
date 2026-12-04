@@ -27,11 +27,17 @@ class CheckedInSchemas(unittest.TestCase):
             ("Identifier<i64>", "Identifier_int64", "identifier-int64"),
             ("Identifier<std::num::NonZeroU64>", "Identifier_NonZeroU64", "identifier-nonzero-uint64"),
             ("Identifier<biodata::Text>", "Identifier_Text", "identifier-text"),
-            ("UncertainSpan0", "UncertainSpan0", "uncertain-span-0"),
+            ("UncertainSpan0", "UncertainSpan0", "uncertain-span0"),
             ("AlleleOrigin", "ClinvarAlleleOriginCode", "clinvar-allele-origin"),
             ("ReviewStatus", "ClinvarReviewStatusCode", "clinvar-review-status"),
             ("ClassificationType", "ClassificationType", "clinvar-classification-type"),
             ("TrialStatus", "TrialStatus", "ctgov-trial-status"),
+            ("TrialUploadTime", "TrialUploadTime", "ctgov-trial-upload-time"),
+            ("ProteinIsoformStatus", "ProteinIsoformStatus", "uniprot-isoform-status"),
+            ("StudyFileKind", "StudyFileKind", "github-contents-entry-kind"),
+            ("PmaNumber", "PmaNumber", "fda-pma-number"),
+            ("ProteinDomainLocation", "ProteinDomainLocation", "interpro-domain-location"),
+            ("ProteinDomainMatch", "ProteinDomainMatch", "interpro-domain-match"),
         ]:
             with self.subTest(rust_type=rust_type):
                 self.assertEqual(default_id(rust_type, title), f"biodata.{stem}/1")

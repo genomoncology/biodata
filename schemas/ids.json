@@ -443,6 +443,10 @@
     "schema_name": "TrialStatus",
     "type": "TrialStatus"
   },
+  "biodata.ctgov-trial-upload-time/1": {
+    "schema_name": "TrialUploadTime",
+    "type": "TrialUploadTime"
+  },
   "biodata.curie/1": {
     "schema_name": "Curie",
     "type": "Curie"
@@ -635,6 +639,10 @@
     "schema_name": "FdaDrugApplication",
     "type": "FdaDrugApplication"
   },
+  "biodata.fda-pma-number/1": {
+    "schema_name": "PmaNumber",
+    "type": "PmaNumber"
+  },
   "biodata.finite-number/1": {
     "schema_name": "FiniteNumber",
     "type": "FiniteNumber"
@@ -674,6 +682,10 @@
   "biodata.genotype-filter/1": {
     "schema_name": "GenotypeFilter",
     "type": "GenotypeFilter"
+  },
+  "biodata.github-contents-entry-kind/1": {
+    "schema_name": "StudyFileKind",
+    "type": "StudyFileKind"
   },
   "biodata.gtr-condition-reference/1": {
     "schema_name": "GtrConditionReference",
@@ -846,6 +858,14 @@
   "biodata.identifier-text/1": {
     "schema_name": "Identifier_Text",
     "type": "Identifier<biodata::Text>"
+  },
+  "biodata.interpro-domain-location/1": {
+    "schema_name": "ProteinDomainLocation",
+    "type": "ProteinDomainLocation"
+  },
+  "biodata.interpro-domain-match/1": {
+    "schema_name": "ProteinDomainMatch",
+    "type": "ProteinDomainMatch"
   },
   "biodata.interpro-id/1": {
     "schema_name": "InterProId",
@@ -1207,10 +1227,6 @@
     "schema_name": "PmaIdentity",
     "type": "PmaIdentity"
   },
-  "biodata.pma-number/1": {
-    "schema_name": "PmaNumber",
-    "type": "PmaNumber"
-  },
   "biodata.pma-supplement-cell/1": {
     "schema_name": "PmaSupplementCell",
     "type": "PmaSupplementCell"
@@ -1283,14 +1299,6 @@
     "schema_name": "ProteinDomainFragment",
     "type": "ProteinDomainFragment"
   },
-  "biodata.protein-domain-location/1": {
-    "schema_name": "ProteinDomainLocation",
-    "type": "ProteinDomainLocation"
-  },
-  "biodata.protein-domain-match/1": {
-    "schema_name": "ProteinDomainMatch",
-    "type": "ProteinDomainMatch"
-  },
   "biodata.protein-feature/1": {
     "schema_name": "ProteinFeature",
     "type": "ProteinFeature"
@@ -1302,10 +1310,6 @@
   "biodata.protein-header/1": {
     "schema_name": "ProteinHeader",
     "type": "ProteinHeader"
-  },
-  "biodata.protein-isoform-status/1": {
-    "schema_name": "ProteinIsoformStatus",
-    "type": "ProteinIsoformStatus"
   },
   "biodata.protein-isoform/1": {
     "schema_name": "ProteinIsoform",
@@ -1435,10 +1439,6 @@
     "schema_name": "StudyBlobSha",
     "type": "StudyBlobSha"
   },
-  "biodata.study-file-kind/1": {
-    "schema_name": "StudyFileKind",
-    "type": "StudyFileKind"
-  },
   "biodata.study-file/1": {
     "schema_name": "StudyFile",
     "type": "StudyFile"
@@ -1567,15 +1567,11 @@
     "schema_name": "TrialReference",
     "type": "TrialReference"
   },
-  "biodata.trial-upload-time/1": {
-    "schema_name": "TrialUploadTime",
-    "type": "TrialUploadTime"
-  },
   "biodata.uncertain-location/1": {
     "schema_name": "UncertainLocation",
     "type": "UncertainLocation"
   },
-  "biodata.uncertain-span-0/1": {
+  "biodata.uncertain-span0/1": {
     "schema_name": "UncertainSpan0",
     "type": "UncertainSpan0"
   },
@@ -1586,6 +1582,10 @@
   "biodata.uniprot-feature/1": {
     "schema_name": "UniProtFeature",
     "type": "UniProtFeature"
+  },
+  "biodata.uniprot-isoform-status/1": {
+    "schema_name": "ProteinIsoformStatus",
+    "type": "ProteinIsoformStatus"
   },
   "biodata.uniprot-isoform/1": {
     "schema_name": "UniProtIsoform",

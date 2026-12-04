@@ -35,7 +35,7 @@
       "type": "object"
     }
   },
-  "$id": "biodata.uncertain-span-0/1",
+  "$id": "biodata.uncertain-span0/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "Zero-based interbase span retaining uncertain boundary ranges.",
   "properties": {

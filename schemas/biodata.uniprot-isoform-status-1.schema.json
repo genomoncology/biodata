@@ -1,5 +1,5 @@
 {
-  "$id": "biodata.protein-isoform-status/1",
+  "$id": "biodata.uniprot-isoform-status/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "Native UniProt alternative-product sequence status.",
   "enum": [

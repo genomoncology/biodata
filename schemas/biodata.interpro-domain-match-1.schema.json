@@ -242,7 +242,7 @@
       "type": "string"
     }
   },
-  "$id": "biodata.protein-domain-match/1",
+  "$id": "biodata.interpro-domain-match/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "One native integrated InterPro match; not every entry type is a domain.",
   "properties": {
