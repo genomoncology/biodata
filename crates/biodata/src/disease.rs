@@ -5,24 +5,24 @@ use crate::{Attribution, Curie, FiniteNumber, Text};
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};
 crate::serde_object::object_record! {
-    /// A native source association without clinical interpretation.
+    /// One publisher row linking two concepts through a stated relationship.
     #[derive(Clone, Debug, PartialEq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct DiseaseAssociation {
         /// The exact requested concept, including a queried parent.
         pub requested_id: Curie,
-        /// Native returned subject.
+        /// Concept on the subject side of the association.
         pub subject: DiseaseEndpoint,
-        /// Native subject taxon, only as supplied by the publisher.
+        /// Taxonomic identifier for the subject, when recorded in the association.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub subject_taxon: Option<Curie>,
-        /// Native source predicate.
+        /// Namespaced relationship identifier linking the subject and object.
         pub predicate: Curie,
-        /// Native returned object.
+        /// Concept on the object side of the association.
         pub object: DiseaseEndpoint,
         /// Original source subject before source normalization.
         #[cfg_attr(
@@ -36,15 +36,15 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub original_object: Option<Curie>,
-        /// Native row provenance and version.
+        /// Publisher, record and version information for the association.
         pub attribution: Attribution,
-        /// Native primary knowledge source.
+        /// Identifier of the original source of this association.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub primary_knowledge_source: Option<Curie>,
-        /// Native aggregator knowledge sources; missing, null and lists remain distinct.
+        /// Identifiers of sources that aggregated the association. Missing, null and lists are kept distinct.
         #[cfg_attr(
             feature = "serde",
             serde(
@@ -54,7 +54,7 @@ crate::serde_object::object_record! {
             )
         )]
         pub aggregator_knowledge_source: Option<Option<Box<[Curie]>>>,
-        /// Native providing collection.
+        /// Name or identifier of the collection that supplied the association.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -66,43 +66,43 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "crate::absent_or_empty")
         )]
         pub evidence: Option<Box<[DiseaseAssociationReference]>>,
-        /// Native qualifiers, including frequency or onset if supplied.
+        /// Additional descriptors such as the association's reported frequency or onset.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
         pub qualifiers: Box<[DiseaseAssociationQualifier]>,
-        /// Native publication references, without inferred links or labels.
+        /// Publications cited for the association, with any supplied labels and links.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[ _ ]>::is_empty")
         )]
         pub publications: Box<[DiseaseAssociationReference]>,
-        /// Native pre-normalization predicate, without interpretation.
+        /// Relationship text supplied before mapping to a normalized predicate.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub original_predicate: Option<Text>,
-        /// Native association category.
+        /// Ontology identifier of the class assigned to the association.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub category: Option<Curie>,
-        /// Native agent type.
+        /// Publisher's code for the type of agent that produced the association.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub agent_type: Option<Text>,
-        /// Native source knowledge level.
+        /// Publisher's characterization of the knowledge supporting the association.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub knowledge_level: Option<Text>,
-        /// Native evidence count, distinct from returned reference count.
+        /// Number of supporting evidence items as reported, separate from the returned references.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -114,37 +114,37 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub negated: Option<bool>,
-        /// Native annotation count, without a computed denominator.
+        /// Count reported for the annotation, without deriving a denominator.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub has_count: Option<u64>,
-        /// Native annotation total, without inferring an assayed denominator.
+        /// Total reported for the annotation, which need not describe an assayed population.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub has_total: Option<u64>,
-        /// Native percentage, never computed from another field.
+        /// Percentage given by the publisher for the association.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub has_percentage: Option<FiniteNumber>,
-        /// Native quotient, never computed from another field.
+        /// Quotient given by the publisher as a ratio of two quantities.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub has_quotient: Option<FiniteNumber>,
-        /// Native subject closure.
+        /// Identifiers in the publisher's ontology closure for the subject concept.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
         pub subject_closure: Box<[Curie]>,
-        /// Native object closure.
+        /// Identifiers in the publisher's ontology closure for the object concept.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[_]>::is_empty")
@@ -158,17 +158,17 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct DiseaseRelation {
-        /// Unchanged native cross-reference description when supplied.
+        /// Full description of the cross-reference when supplied.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub description: Option<Box<str>>,
-        /// Native subject.
+        /// Concept at the starting end of the relationship.
         pub subject: DiseaseEndpoint,
         /// Publisher predicate, without equivalence promotion.
         pub predicate: Curie,
-        /// Native object.
+        /// Concept at the other end of the relationship.
         pub object: DiseaseEndpoint,
         /// Publisher record and version.
         pub attribution: Attribution,
@@ -199,7 +199,7 @@ crate::serde_object::object_record! {
     }
 }
 crate::serde_object::object_record! {
-    /// One source-native selector without a local interpretation.
+    /// Source dimensions and filters used to select statistics.
     #[derive(Clone, Debug, PartialEq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -217,12 +217,12 @@ crate::serde_object::object_record! {
     }
 }
 crate::serde_object::object_record! {
-    /// One native statistics row with requested and returned dimensions.
+    /// A published statistic with requested and returned dimensions kept separately.
     #[derive(Clone, Debug, PartialEq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct DiseaseStatistic {
-        /// Explicit selected native site ID.
+        /// Identifier of the disease site selected in the request.
         pub requested_site: Text,
         /// Settings sent to the publisher.
         #[cfg_attr(
@@ -236,13 +236,13 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
         pub returned_selectors: Box<[StatisticSelector]>,
-        /// Native annual row year.
+        /// Calendar year associated with the annual result.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub year: Option<u32>,
-        /// Native measure name.
+        /// Name of the quantity measured in the statistics row.
         pub measure: Text,
         /// Observed estimate; missing stays absent.
         #[cfg_attr(
@@ -266,31 +266,31 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct StatisticEstimate {
-        /// Native estimate.
+        /// Numerical estimate with the unit supplied by the publisher.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub value: Option<crate::WithUnit<FiniteNumber>>,
-        /// Native standard error.
+        /// Standard error of the estimate, with its published unit.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub standard_error: Option<crate::WithUnit<FiniteNumber>>,
-        /// Native lower confidence bound.
+        /// Lower limit of the reported confidence interval, with its published unit.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub lower_ci: Option<crate::WithUnit<FiniteNumber>>,
-        /// Native upper confidence bound.
+        /// Upper limit of the reported confidence interval, with its published unit.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub upper_ci: Option<crate::WithUnit<FiniteNumber>>,
-        /// Native count; no inferred denominator.
+        /// Number reported in the row's count column. Its denominator is not derived here.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -300,8 +300,8 @@ crate::serde_object::object_record! {
 }
 
 crate::serde_object::object_record! {
-    /// One native endpoint with an identifier and an optional source label.
-    /// Native associations use this reference because a source may omit a display label.
+    /// Concept at one end of a relationship, with its identifier and optional label.
+    /// A source can provide the concept identifier without a display label.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -333,20 +333,20 @@ fn aggregators<'de, D: serde::Deserializer<'de>>(d: D) -> Result<Aggregators, D:
 }
 
 crate::serde_object::object_record! {
-    /// One native association reference, with no invented display label or link.
+    /// Supporting evidence or publication with separately supplied label and link.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct DiseaseAssociationReference {
-        /// Native evidence or publication identity.
+        /// Namespaced identifier of the supporting evidence or publication.
         pub id: Curie,
-        /// Native label when supplied.
+        /// Display label for the evidence or publication, when supplied.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub label: Option<Text>,
-        /// Unchanged native link when supplied.
+        /// Link provided for the evidence or publication, when supplied.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -356,16 +356,16 @@ crate::serde_object::object_record! {
     }
 }
 crate::serde_object::object_record! {
-    /// A named native qualifier without an inferred role.
+    /// An additional descriptor attached to the association, with its role as supplied.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct DiseaseAssociationQualifier {
-        /// Original native qualifier field.
+        /// Name of the association field that supplies this qualifier.
         pub field: Text,
-        /// Native qualifier identity.
+        /// Namespaced identifier assigned to the qualifier term.
         pub id: Curie,
-        /// Native label when supplied.
+        /// Display label supplied for the qualifier term.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
