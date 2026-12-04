@@ -81,9 +81,9 @@ crate::serde_object::object_record! {
 pub enum PhenotypeCard {
     /// The direct HPO term answer.
     Hpo {
-        /// Exact requested identifier.
+        /// Ontology identifier used to look up the term.
         requested_id: HpId,
-        /// Exact returned identifier.
+        /// Ontology identifier of the term the publisher actually returned.
         returned_id: HpId,
         /// Whole source label.
         #[cfg_attr(
@@ -120,9 +120,9 @@ pub enum PhenotypeCard {
     },
     /// The independent Monarch term answer.
     Monarch {
-        /// Exact requested identifier.
+        /// Ontology identifier used to look up the term.
         requested_id: HpId,
-        /// Exact returned identifier.
+        /// Ontology identifier of the term the publisher actually returned.
         returned_id: HpId,
         /// Display label for the Monarch phenotype term.
         #[cfg_attr(
