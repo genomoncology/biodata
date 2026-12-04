@@ -164,9 +164,15 @@ impl schemars::JsonSchema for PositionAnchor {
             .get_mut("oneOf")
             .and_then(|value| value.as_array_mut())
         {
-            for field in ["number", "upstream", "after_stop"] {
+            for (field, description) in [
+                ("number", "Written one-based nucleotide position."),
+                ("upstream", "Number of nucleotides before the reference point."),
+                ("after_stop", "Number of nucleotides after the stop."),
+            ] {
                 let mut properties = std::collections::BTreeMap::new();
-                properties.insert(field, generator.subschema_for::<Position1>());
+                let mut position = generator.subschema_for::<Position1>();
+                position.insert("description".into(), description.into());
+                properties.insert(field, position);
                 choices.push(
                     schemars::json_schema!({
                         "type": "object",
