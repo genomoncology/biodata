@@ -300,9 +300,12 @@ crate::table::text_table!(Arm, "The short or long chromosome arm.", |text| text,
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct Band {
+    /// First digit of the band, from 1 to 9.
     region: u8,
+    /// Second digit of the band, from 0 to 9 when known.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     band: Option<u8>,
+    /// Sub-band number, from 1 to 99 when supplied.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     sub: Option<u8>,
 }
