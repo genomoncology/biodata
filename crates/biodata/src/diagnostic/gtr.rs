@@ -2,77 +2,77 @@ use crate::{Curie, GtrTestId, NcbiGeneId, Text};
 #[cfg(feature = "serde")]
 use serde::Serialize;
 crate::serde_object::object_record! {
-    /// One complete GTR test-version row; repeated identities remain separate records.
+    /// One complete GTR test-version row. Text cells retain empty strings and pipe-separated values.
     #[derive(Clone, Debug, PartialEq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct GtrTestVersion {
         /// Complete accession and version.
         pub test_accession_ver: GtrTestId,
-        /// Native `name_of_laboratory` cell; an empty string stays explicit and pipe values stay whole.
+        /// Laboratory name as reported.
         pub name_of_laboratory: Box<str>,
-        /// Native `name_of_institution` cell; an empty string stays explicit and pipe values stay whole.
+        /// Name of the institution as reported.
         pub name_of_institution: Box<str>,
-        /// Native `facility_state` cell; an empty string stays explicit and pipe values stay whole.
+        /// State of the facility as text.
         pub facility_state: Box<str>,
-        /// Native `facility_postcode` cell; an empty string stays explicit and pipe values stay whole.
+        /// Postal code for the facility as text.
         pub facility_postcode: Box<str>,
-        /// Native `facility_country` cell; an empty string stays explicit and pipe values stay whole.
+        /// Country of the facility as text.
         pub facility_country: Box<str>,
-        /// Native `CLIA_number` cell; an empty string stays explicit and pipe values stay whole.
+        /// Laboratory CLIA number as text from NCBI GTR's `CLIA_number`.
         #[cfg_attr(feature = "serde", serde(rename = "CLIA_number"))]
         pub clia_number: Box<str>,
-        /// Native `state_licenses` cell; an empty string stays explicit and pipe values stay whole.
+        /// State licenses as reported.
         pub state_licenses: Box<str>,
-        /// Native `state_license_numbers` cell; an empty string stays explicit and pipe values stay whole.
+        /// State license numbers as text.
         pub state_license_numbers: Box<str>,
-        /// Native `lab_test_id` cell; an empty string stays explicit and pipe values stay whole.
+        /// Laboratory's own test identifier as text.
         pub lab_test_id: Box<str>,
-        /// Native `last_touch_date` cell; an empty string stays explicit and pipe values stay whole.
+        /// Reported last update date as text.
         pub last_touch_date: Box<str>,
-        /// Native `lab_test_name` cell; an empty string stays explicit and pipe values stay whole.
+        /// Laboratory's name for the test.
         pub lab_test_name: Box<str>,
-        /// Native `manufacturer_test_name` cell; an empty string stays explicit and pipe values stay whole.
+        /// Manufacturer's name for the test.
         pub manufacturer_test_name: Box<str>,
-        /// Native `test_development` cell; an empty string stays explicit and pipe values stay whole.
+        /// Reported test development category as text.
         pub test_development: Box<str>,
-        /// Native `lab_id` cell; an empty string stays explicit and pipe values stay whole.
+        /// Laboratory identifier as text.
         pub lab_id: Box<str>,
-        /// Native `condition_identifiers` cell; an empty string stays explicit and pipe values stay whole.
+        /// Condition identifiers as reported.
         pub condition_identifiers: Box<str>,
-        /// Native `indication_types` cell; an empty string stays explicit and pipe values stay whole.
+        /// Indication types as reported.
         pub indication_types: Box<str>,
-        /// Native `inheritances` cell; an empty string stays explicit and pipe values stay whole.
+        /// Inheritance labels as reported.
         pub inheritances: Box<str>,
-        /// Native `method_categories` cell; an empty string stays explicit and pipe values stay whole.
+        /// Test method categories as reported.
         pub method_categories: Box<str>,
-        /// Native `methods` cell; an empty string stays explicit and pipe values stay whole.
+        /// Test methods as reported.
         pub methods: Box<str>,
-        /// Native `platforms` cell; an empty string stays explicit and pipe values stay whole.
+        /// Test platforms as reported.
         pub platforms: Box<str>,
-        /// Native `genes` cell; an empty string stays explicit and pipe values stay whole.
+        /// Genes listed for the test as text.
         pub genes: Box<str>,
-        /// Native `drug_responses` cell; an empty string stays explicit and pipe values stay whole.
+        /// Drug responses listed for the test as text.
         pub drug_responses: Box<str>,
-        /// Native `now_current` cell; an empty string stays explicit and pipe values stay whole.
+        /// Current status as text.
         pub now_current: Box<str>,
-        /// Native `test_currStat` cell; an empty string stays explicit and pipe values stay whole.
+        /// Whether the test is marked current, as text from NCBI GTR's `test_currStat`.
         #[cfg_attr(feature = "serde", serde(rename = "test_currStat"))]
         pub test_current: Box<str>,
-        /// Native `test_pubStat` cell; an empty string stays explicit and pipe values stay whole.
+        /// Whether the test is marked public, as text from NCBI GTR's `test_pubStat`.
         #[cfg_attr(feature = "serde", serde(rename = "test_pubStat"))]
         pub test_public: Box<str>,
-        /// Native `lab_currStat` cell; an empty string stays explicit and pipe values stay whole.
+        /// Whether the laboratory is marked current, as text from NCBI GTR's `lab_currStat`.
         #[cfg_attr(feature = "serde", serde(rename = "lab_currStat"))]
         pub laboratory_current: Box<str>,
-        /// Native `lab_pubStat` cell; an empty string stays explicit and pipe values stay whole.
+        /// Whether the laboratory is marked public, as text from NCBI GTR's `lab_pubStat`.
         #[cfg_attr(feature = "serde", serde(rename = "lab_pubStat"))]
         pub laboratory_public: Box<str>,
-        /// Native `test_create_date` cell; an empty string stays explicit and pipe values stay whole.
+        /// Test creation date as text.
         pub test_create_date: Box<str>,
-        /// Native `test_deletion_date` cell; an empty string stays explicit and pipe values stay whole.
+        /// Test deletion date as text.
         pub test_deletion_date: Box<str>,
-        /// Native `test_order_code` cell; an empty string stays explicit and pipe values stay whole.
+        /// Lab's code for ordering the test as text.
         pub test_order_code: Box<str>,
     }
 }
@@ -130,7 +130,7 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub native_gene_or_snomed_ct_id: Option<Box<str>>,
-        /// Independent native MedGen identity from GTR_identifier.
+        /// Separate MedGen identifier from NCBI GTR's `GTR_identifier`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
