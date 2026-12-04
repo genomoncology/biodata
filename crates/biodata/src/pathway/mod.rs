@@ -16,24 +16,24 @@ crate::serde_object::object_record! {
     pub struct Pathway {
         /// Checked source-owned identity.
         pub id: PathwayId,
-        /// Whole native pathway name.
+        /// Name assigned to the pathway by its publisher.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub name: Option<Text>,
         /// Explicit source-stated human species.
         pub species: PathwaySpecies,
-        /// Complete native description when present; empty is distinct from absent.
+        /// Full description supplied for the pathway. An empty string remains distinct from an absent field.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub description: Option<Box<str>>,
-        /// Native Reactome summation objects in source order; not concatenated.
+        /// Reactome summary entries for the pathway, in the order listed.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "crate::absent_or_empty")
         )]
         pub summations: Option<Box<[PathwaySummation]>>,
-        /// Native pathway-level literature references, separate from each summation.
+        /// References cited for the pathway as a whole, separate from summaries.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "crate::absent_or_empty")
@@ -51,7 +51,7 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub version: Option<Text>,
-        /// WikiPathways native revision, separate from identity.
+        /// WikiPathways revision identifier, independent of the pathway identifier itself.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -60,15 +60,15 @@ crate::serde_object::object_record! {
     }
 }
 crate::serde_object::object_record! {
-    /// An open source namespace paired with its complete native identifier.
+    /// Identifier within a named provider or database, with its original namespace retained.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     #[cfg_attr(feature = "schema", schemars(extend("x-identifier" = true)))]
     pub struct PathwaySourceRef {
-        /// Native namespace; never discarded during a gene join.
+        /// Name of the database or scheme that owns the reference identifier.
         pub namespace: crate::IdentifierNamespace,
-        /// Complete namespace-local identifier, including native isoform suffixes.
+        /// Identifier in the named database, including any isoform suffix.
         pub id: Text,
     }
 }
@@ -78,21 +78,21 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct PathwayMember {
-        /// Native data-node identity; repeated references remain separate nodes.
+        /// Identifier of the data node in the pathway diagram. Several nodes can point to the same entry.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub node_id: Option<Text>,
-        /// Namespaced native reference.
+        /// Identifier and namespace of the record linked from the diagram.
         pub reference: PathwaySourceRef,
-        /// Native label, never interpreted as a gene symbol.
+        /// Label displayed for the node or record in the pathway.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub name: Option<Text>,
-        /// Native reference URL, including therapeutic references without a drug action.
+        /// Link to the external record, which can describe a therapeutic without specifying its action.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -105,7 +105,7 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub gene: Option<HgncId>,
-        /// Native reference schema class.
+        /// Publisher's classification of the referenced record.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -127,16 +127,16 @@ crate::serde_object::object_record! {
 #[cfg_attr(feature = "serde", serde(tag = "kind", rename_all = "snake_case"))]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub enum PathwayEventRef {
-    /// Native unresolved integer database reference.
+    /// Reactome event named only by its numeric database identifier.
     Database {
-        /// Positive native database reference.
+        /// Positive integer identifier assigned to the event by Reactome.
         db_id: Identifier<NonZeroU64>,
     },
-    /// Native event object; fields are absent only when omitted by the source.
+    /// Expanded Reactome event record, with stable identity and other metadata when supplied.
     Object {
-        /// Native object database identity.
+        /// Positive integer identifying this event within Reactome.
         db_id: Identifier<NonZeroU64>,
-        /// Native stable identity when present, never copied from the pathway.
+        /// Reactome stable identifier for the event, when supplied.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -155,13 +155,13 @@ pub enum PathwayEventRef {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         version: Option<Text>,
-        /// Whole native display name.
+        /// Name used to display this event in Reactome.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         name: Option<Text>,
-        /// Native class; a reaction is not automatically a pathway.
+        /// Reactome class of the event, which can distinguish a reaction from a pathway.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -171,33 +171,33 @@ pub enum PathwayEventRef {
 }
 
 crate::serde_object::object_record! {
-    /// One native summation, with its own database identity and whole text.
+    /// One Reactome summary record with its own identifier and text.
     #[derive(Clone, Debug, PartialEq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct PathwaySummation {
-        /// Native summation database identity, not the pathway identity.
+        /// Reactome database identifier assigned to the summary record.
         pub db_id: Identifier<NonZeroU64>,
-        /// Complete native text; no sentence clipping or reference reassignment.
+        /// Full summary text as supplied by Reactome.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub text: Option<Box<str>>,
     }
 }
 crate::serde_object::object_record! {
-    /// A native pathway-level literature reference; never inferred from prose.
+    /// A paper or other reference explicitly linked to the whole pathway.
     #[derive(Clone, Debug, PartialEq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct PathwayLiteratureRef {
-        /// Native literature database reference.
+        /// Reactome database identifier for the literature record.
         pub db_id: Identifier<NonZeroU64>,
-        /// Native PubMed identifier when supplied.
+        /// PubMed identifier in decimal digits, when supplied.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub pubmed: Option<crate::Pmid>,
-        /// Native title when supplied.
+        /// Title of the publication when supplied.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -213,17 +213,17 @@ crate::serde_object::object_record! {
     }
 }
 crate::serde_object::object_record! {
-    /// One native physical entity carrying a membership reference.
+    /// Physical entity in the pathway with the record to which it points.
     #[derive(Clone, Debug, PartialEq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct PathwayParticipant {
-        /// Native physical entity database identity, distinct from reference identity.
+        /// Reactome database identifier for the physical entity itself.
         pub db_id: Identifier<NonZeroU64>,
         /// Whole physical entity label, including source-stated modification context.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub name: Option<Text>,
-        /// Native physical entity schema class, separate from reference schema class.
+        /// Reactome class of the physical entity, independent of the referenced record's class.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub schema_class: Option<Text>,
     }
