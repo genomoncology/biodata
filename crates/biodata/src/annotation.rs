@@ -128,7 +128,7 @@ impl Consequence {
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[cfg_attr(feature = "schema", schemars(!try_from))]
 pub struct TranscriptConsequence {
-    /// Versioned accession of the transcript, or a transcript on an LRG reference.
+    /// Transcript accession, with its version when supplied.
     transcript: Accession,
     /// Gene reference supplied with the transcript.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
