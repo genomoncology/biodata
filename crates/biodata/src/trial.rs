@@ -36,8 +36,8 @@ crate::text_value!(
     "Canonical ClinicalTrials.gov identifier."
 );
 crate::wire_enum! {
-    /// Source-native registry value.
-    TrialPhase {
+    /// ClinicalTrials.gov wire vocabulary.
+    CtgovTrialPhase {
         /// Registry EARLY_PHASE1 value.
         Early1 => "EARLY_PHASE1",
         /// Registry PHASE1 value.
@@ -55,7 +55,7 @@ crate::wire_enum! {
 crate::wire_enum! {
     /// Publisher Status enum for OverallStatus from
     /// <https://clinicaltrials.gov/api/v2/studies/enums>.
-    TrialStatus {
+    CtgovTrialStatus {
         /// Registry ACTIVE_NOT_RECRUITING value.
         ActiveNotRecruiting => "ACTIVE_NOT_RECRUITING",
         /// Registry COMPLETED value.
@@ -87,8 +87,8 @@ crate::wire_enum! {
     }
 }
 crate::wire_enum! {
-    /// Source-native registry value.
-    StudyType {
+    /// ClinicalTrials.gov wire vocabulary.
+    CtgovStudyType {
         /// Registry INTERVENTIONAL value.
         Interventional => "INTERVENTIONAL",
         /// Registry OBSERVATIONAL value.

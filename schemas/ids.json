@@ -1575,6 +1575,14 @@
     "schema_name": "UncertainSpan0",
     "type": "UncertainSpan0"
   },
+  "biodata.trial-identifier/1": {
+    "type": "TrialIdentifier",
+    "schema_name": "TrialIdentifier"
+  },
+  "biodata.trial-protocol/1": {
+    "type": "TrialProtocol",
+    "schema_name": "TrialProtocol"
+  },
   "biodata.uniprot-acc/1": {
     "schema_name": "UniProtAcc",
     "type": "UniProtAcc"

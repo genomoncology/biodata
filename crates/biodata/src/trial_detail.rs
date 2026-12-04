@@ -1,30 +1,61 @@
 //! Source-preserving registry protocol records; no clinical interpretation.
-use crate::{Markdown, NctId, PartialDate, StudyType, TrialPhase, TrialSex, TrialStatus};
+use crate::{Identifier, IdentifierNamespace, Markdown, PartialDate, Text, TrialSex};
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};
 crate::serde_object::object_record! {
-    /// Complete default registry card.
+    /// A publisher-provided trial cross-reference with its native identifier type.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
-    pub struct TrialCard {
-        /// Exact registry identity.
-        pub nct_id: NctId,
+    #[cfg_attr(feature = "schema", schemars(extend("x-identifier" = true)))]
+    pub struct TrialIdentifier {
+        /// Native authority spelling; the literal unknown carries an unstated authority.
+        pub namespace: IdentifierNamespace,
+        /// Native identifier value, with its original scalar type and precision.
+        pub id: Text,
+        /// Type reported by the publisher, when provided.
+        #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+        pub id_type: Option<Text>,
+    }
+}
+impl TrialIdentifier {
+    /// Attach the publisher's type to a namespaced identifier.
+    pub fn new(identifier: Identifier<Text>, id_type: Option<Text>) -> Self {
+        Self {
+            namespace: identifier.namespace,
+            id: identifier.id,
+            id_type,
+        }
+    }
+}
+
+crate::serde_object::object_record! {
+    /// Protocol as reported by one trial registry.
+    #[derive(Clone, Debug, PartialEq, Eq)]
+    #[cfg_attr(feature = "serde", derive(Serialize))]
+    #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+    pub struct TrialProtocol {
+        /// Primary identifier in the publisher's registry.
+        pub id: Identifier<Text>,
+        /// Additional identifiers in source order. An empty list records that the source
+        /// gave none. An absent field means the identifiers were omitted or unavailable.
+        #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Option::is_none"))]
+        pub secondary_ids: Option<Box<[TrialIdentifier]>>,
         /// Source brief title, absent when missing or rejected.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub title: Option<Box<str>>,
-        /// Source overall status, absent when missing or rejected.
+        /// Exact overall status spelling reported by the registry.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
-        pub status: Option<TrialStatus>,
-        /// Source phases without inferred defaults.
+        pub status: Option<Box<str>>,
+        /// Exact phase spellings reported by the registry.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
-        pub phases: Box<[TrialPhase]>,
-        /// Native study type, absent when missing or rejected.
+        pub phases: Box<[Box<str>]>,
+        /// Exact study type spelling reported by the registry.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
-        pub study_type: Option<StudyType>,
+        pub study_type: Option<Box<str>>,
         /// All registered condition names.
         #[cfg_attr(
             feature = "serde",
@@ -58,9 +89,10 @@ crate::serde_object::object_record! {
         /// Whole brief summary, preserving whitespace.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub brief_summary: Option<Markdown>,
-        /// Canonical publisher record URL.
+        /// Canonical publisher record URL, when available.
+        #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         #[cfg_attr(feature = "schema", schemars(extend("format" = "uri")))]
-        pub url: Box<str>,
+        pub url: Option<Box<str>>,
     }
 }
 /// Source age limit; absence is explicit and never a fabricated number.
