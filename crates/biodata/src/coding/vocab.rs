@@ -74,35 +74,35 @@ codes!(frozen AcmgAmp2015Code, "Variant classification code from the 2015 ACMG/A
     Benign => "benign",
 });
 codes!(frozen ClingenLowPenetrance2024Code, "Variant classification code from the 2024 ClinGen guidance on low penetrance and risk alleles." {
-    /// Pathogenic, low penetrance.
+    /// A disease-causing variant that manifests in only a fraction of carriers.
     PathogenicLowPenetrance => "pathogenic_low_penetrance",
-    /// Likely pathogenic, low penetrance.
+    /// A variant likely to cause disease, with disease manifesting in only a fraction of carriers.
     LikelyPathogenicLowPenetrance => "likely_pathogenic_low_penetrance",
-    /// Established risk allele.
+    /// Association studies provide strong evidence that the allele increases disease risk.
     EstablishedRiskAllele => "established_risk_allele",
-    /// Likely risk allele.
+    /// Association studies support an increase in disease risk with intermediate confidence.
     LikelyRiskAllele => "likely_risk_allele",
-    /// Uncertain risk allele.
+    /// Some evidence links the allele to increased disease risk, with low confidence in the association.
     UncertainRiskAllele => "uncertain_risk_allele",
 });
 codes!(frozen AmpAscoCap2017TierCode, "Tier code from the 2017 AMP/ASCO/CAP guidelines." {
-    /// Tier I.
+    /// Strong clinical significance for treatment, diagnosis or prognosis, supported by level A or B evidence.
     TierI => "tier_i",
-    /// Tier II.
+    /// Potential clinical significance for treatment, diagnosis or prognosis, supported by level C or D evidence.
     TierIi => "tier_ii",
-    /// Tier III.
+    /// The available evidence leaves the variant's clinical significance uncertain.
     TierIii => "tier_iii",
-    /// Tier IV.
+    /// The evidence supports a benign or likely benign classification.
     TierIv => "tier_iv",
 });
 codes!(frozen AmpAscoCap2017LevelCode, "Evidence level code from the 2017 AMP/ASCO/CAP guidelines." {
-    /// Evidence level A.
+    /// Supported by an FDA approval or included in professional practice guidelines.
     LevelA => "level_a",
-    /// Evidence level B.
+    /// Supported by adequately powered studies and agreement among experts.
     LevelB => "level_b",
-    /// Evidence level C.
+    /// Supported by investigational use, approval in another tumor type, or several small studies with some consensus.
     LevelC => "level_c",
-    /// Evidence level D.
+    /// Supported by preclinical research or a few case reports without expert consensus.
     LevelD => "level_d",
 });
 codes!(frozen ClingenCgcVicc2022Code, "Somatic variant classification code from the 2022 ClinGen/CGC/VICC guidelines." {
@@ -118,43 +118,43 @@ codes!(frozen ClingenCgcVicc2022Code, "Somatic variant classification code from 
     Benign => "benign",
 });
 codes!(frozen CivicEvidenceLevelCode, "Evidence level code used by CIViC." {
-    /// CIViC evidence level A.
+    /// A clinically validated association, such as one supporting regulatory approval or a practice guideline.
     A => "a",
-    /// CIViC evidence level B.
+    /// An association supported by a clinical study more informative than a series of individual cases.
     B => "b",
-    /// CIViC evidence level C.
+    /// An association documented in one or more individual patient case reports.
     C => "c",
-    /// CIViC evidence level D.
+    /// A direct association observed in preclinical work, such as an experiment in a model system.
     D => "d",
-    /// CIViC evidence level E.
+    /// An association inferred indirectly from results that did not directly test the claim.
     E => "e",
 });
 codes!(frozen OncokbLevelCode, "Evidence level code used by OncoKB." {
-    /// OncoKB evidence level 1.
+    /// The FDA recognizes the biomarker as predicting response to an approved therapy for this indication.
     Level1 => "level_1",
-    /// OncoKB evidence level 2.
+    /// Professional guidelines recommend the biomarker to predict response to an FDA-approved therapy for this indication.
     Level2 => "level_2",
-    /// OncoKB evidence level 3A.
+    /// Compelling clinical data support the biomarker as a predictor of drug response in this indication.
     Level3a => "level_3a",
-    /// OncoKB evidence level 3B.
+    /// The biomarker predicts response to an approved or investigational drug in a different indication.
     Level3b => "level_3b",
-    /// OncoKB evidence level 4.
+    /// Compelling biological data support the biomarker as a predictor of drug response.
     Level4 => "level_4",
-    /// OncoKB evidence level R1.
+    /// A standard-of-care biomarker predicts resistance to an FDA-approved therapy for this indication.
     LevelR1 => "level_r1",
-    /// OncoKB evidence level R2.
+    /// Compelling clinical evidence supports an investigational biomarker for drug resistance.
     LevelR2 => "level_r2",
-    /// OncoKB evidence level DX1.
+    /// The FDA or professional guidelines recognize this biomarker as required to diagnose the disease.
     LevelDx1 => "level_dx1",
-    /// OncoKB evidence level DX2.
+    /// The FDA or professional guidelines recognize this biomarker as supporting the diagnosis.
     LevelDx2 => "level_dx2",
-    /// OncoKB evidence level DX3.
+    /// Clinical evidence suggests that the biomarker may help diagnose the disease.
     LevelDx3 => "level_dx3",
-    /// OncoKB evidence level PX1.
+    /// The FDA or professional guidelines recognize a prognostic association supported by adequately powered studies.
     LevelPx1 => "level_px1",
-    /// OncoKB evidence level PX2.
+    /// The FDA or professional guidelines recognize a prognostic association supported by one or more small studies.
     LevelPx2 => "level_px2",
-    /// OncoKB evidence level PX3.
+    /// Adequately powered clinical studies support the biomarker's prognostic association.
     LevelPx3 => "level_px3",
 });
 codes!(frozen OncokbOncogenicityCode, "Oncogenicity code used by OncoKB." {
@@ -162,13 +162,13 @@ codes!(frozen OncokbOncogenicityCode, "Oncogenicity code used by OncoKB." {
     Oncogenic => "oncogenic",
     /// Likely oncogenic.
     LikelyOncogenic => "likely_oncogenic",
-    /// Likely neutral.
+    /// OncoKB considers the alteration likely to lack an oncogenic effect.
     LikelyNeutral => "likely_neutral",
-    /// Inconclusive.
+    /// Available evidence does not establish an oncogenic or neutral effect.
     Inconclusive => "inconclusive",
-    /// Resistance.
+    /// OncoKB records an association with resistance to therapy.
     Resistance => "resistance",
-    /// Unknown.
+    /// OncoKB has not assigned an oncogenic effect.
     Unknown => "unknown",
 });
 /// A ClinVar classification type that carries an actual classification.
@@ -236,17 +236,17 @@ codes!(ClingenGeneValidity2017Code, "Gene-disease validity classification code u
     NoKnownDiseaseRelationship => "no_known_disease_relationship",
 });
 codes!(ClingenDosageScoreCode, "Dosage sensitivity score code used by ClinGen." {
-    /// Dosage sensitivity score 0.
+    /// No published evidence supports a phenotype caused by losing or gaining a copy, as scored.
     Zero => "0",
-    /// Dosage sensitivity score 1.
+    /// Little evidence supports the effect of the copy loss or gain being scored.
     One => "1",
-    /// Dosage sensitivity score 2.
+    /// Emerging evidence supports the effect of the copy loss or gain being scored.
     Two => "2",
-    /// Dosage sensitivity score 3.
+    /// Sufficient evidence supports the effect of the copy loss or gain being scored.
     Three => "3",
-    /// Dosage sensitivity score 30.
+    /// The gene is associated with an autosomal recessive phenotype.
     Thirty => "30",
-    /// Dosage sensitivity score 40.
+    /// Evidence argues against a phenotype caused by the copy loss or gain being scored.
     Forty => "40",
 });
 
