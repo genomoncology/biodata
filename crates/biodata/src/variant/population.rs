@@ -17,9 +17,9 @@ struct Fields {
     subject: VariantRef,
     /// Reference genome assembly for the observation.
     build: Build,
-    /// Published name of the dataset.
+    /// Name of the source collection of population observations.
     dataset: Text,
-    /// Published version of the dataset.
+    /// Release identifier of the population dataset used for the observations.
     dataset_version: Text,
     /// Type of data used for the observation, such as exomes or genomes.
     #[cfg_attr(
