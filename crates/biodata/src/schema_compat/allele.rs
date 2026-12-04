@@ -13,12 +13,15 @@ impl JsonSchema for crate::Allele {
           "description": "Source-stated interbase replacement; equality never claims normalized equivalence.",
           "properties": {
             "alternate": {
+              "description": "Replacement bases as an IUPAC string, empty for a deletion.",
               "$ref": "#/$defs/Sequence"
             },
             "location": {
+              "description": "Reference sequence accession and zero-based half-open span of the replacement.",
               "$ref": "#/$defs/SequenceLocation"
             },
             "reference": {
+              "description": "Reference bases as an IUPAC string, empty for an insertion.",
               "$ref": "#/$defs/Sequence"
             }
           },

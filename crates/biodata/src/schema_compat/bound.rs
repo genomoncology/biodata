@@ -22,6 +22,7 @@ impl JsonSchema for crate::Bound {
           "description": "A bounded source range; equal min and max denote an exact boundary.",
           "properties": {
             "max": {
+              "description": "Largest possible zero-based interbase offset, when known.",
               "format": "uint32",
               "minimum": 0,
               "type": [
@@ -30,6 +31,7 @@ impl JsonSchema for crate::Bound {
               ]
             },
             "min": {
+              "description": "Smallest possible zero-based interbase offset, when known.",
               "format": "uint32",
               "minimum": 0,
               "type": [

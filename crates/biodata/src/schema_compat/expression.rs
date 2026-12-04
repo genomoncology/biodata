@@ -11,9 +11,11 @@ impl JsonSchema for crate::Expression {
           "description": "Source expression checked for its reference and syntax only, without a full parser or normalization.",
           "properties": {
             "syntax": {
+              "description": "Notation used to write the expression.",
               "$ref": "#/$defs/ExpressionSyntax"
             },
             "syntax_version": {
+              "description": "Version of the notation when stated by the source.",
               "anyOf": [
                 {
                   "$ref": "#/$defs/Text"
@@ -24,6 +26,7 @@ impl JsonSchema for crate::Expression {
               ]
             },
             "value": {
+              "description": "Original expression text.",
               "$ref": "#/$defs/Text"
             }
           },

@@ -10,12 +10,14 @@ impl JsonSchema for crate::Span0 {
           "description": "A zero-based half-open span with ordered bounds; empty spans are valid.",
           "properties": {
             "end": {
+              "description": "Zero-based interbase end offset, excluded from the span.",
               "format": "uint32",
               "maximum": u32::MAX,
               "minimum": 0,
               "type": "integer"
             },
             "start": {
+              "description": "Zero-based interbase start offset, included in the span.",
               "format": "uint32",
               "maximum": u32::MAX,
               "minimum": 0,
