@@ -3,7 +3,7 @@ use crate::{Attribution, Error, Text};
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};
 
-/// One native interaction pair and level, without invented management advice.
+/// A published drug interaction pair with the source's description of its level.
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(Serialize))]
 #[cfg_attr(feature = "serde", serde(try_from = "Fields"))]
@@ -14,11 +14,11 @@ pub struct DrugInteractionClaim(Fields);
 #[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 struct Fields {
-    /// Selected native anchor ID and name.
+    /// Drug selected as the starting point for the interaction record.
     anchor: DrugIdentity,
-    /// Native partner ID and name.
+    /// Other drug named in the interaction pair.
     partner: DrugIdentity,
-    /// Original native level, without a computed severity.
+    /// Source label for the interaction level, without a calculated severity.
     #[cfg_attr(
         feature = "serde",
         serde(default, skip_serializing_if = "Option::is_none")
@@ -51,15 +51,15 @@ impl DrugInteractionClaim {
             additional_attributions,
         })
     }
-    /// Selected native anchor.
+    /// Borrow the drug selected as the starting point of the pair.
     pub fn anchor(&self) -> &DrugIdentity {
         &self.0.anchor
     }
-    /// Native interaction partner.
+    /// Borrow the other drug in the interaction pair.
     pub fn partner(&self) -> &DrugIdentity {
         &self.0.partner
     }
-    /// Original native level.
+    /// Borrow the source's assessment of the interaction level.
     pub fn level(&self) -> Option<&Text> {
         self.0.level.as_ref()
     }

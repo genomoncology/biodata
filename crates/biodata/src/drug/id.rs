@@ -1,5 +1,5 @@
 use std::{fmt, str::FromStr};
-/// A published native drug record identifier, without a consumer source prefix.
+/// Drug record identifier as assigned by its publisher.
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub struct DrugId(Box<str>);
 impl FromStr for DrugId {

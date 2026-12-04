@@ -3,7 +3,7 @@ use crate::{Attribution, Error, SourceGeneRef, Text};
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};
 
-/// A native target or mechanism relation, without an indication inference.
+/// A published relation between a drug and a target, with any statement about mechanism.
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(Serialize))]
 #[cfg_attr(feature = "serde", serde(try_from = "Fields"))]
@@ -28,7 +28,7 @@ struct Fields {
     )]
     #[cfg_attr(feature = "schema", schemars(with = "SourceGeneRef"))]
     target: Option<SourceGeneRef>,
-    /// Native target identity independent of a gene reference.
+    /// Target identifier supplied by the publisher, which can exist independently of a gene reference.
     #[cfg_attr(
         feature = "serde",
         serde(
@@ -39,26 +39,26 @@ struct Fields {
     )]
     #[cfg_attr(feature = "schema", schemars(with = "DrugNativeTarget"))]
     native_target: Option<DrugNativeTarget>,
-    /// Native relationship label.
+    /// Label describing how the publisher links the drug and target.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     relation: Option<Text>,
-    /// Native mechanism wording, only when supplied.
+    /// Publisher's wording about how the drug acts on its target.
     #[cfg_attr(
         feature = "serde",
         serde(default, skip_serializing_if = "Option::is_none")
     )]
     mechanism: Option<Text>,
-    /// Source-native supporting references.
+    /// Supporting records or publications explicitly linked to the relation.
     #[cfg_attr(
         feature = "serde",
         serde(default, skip_serializing_if = "<[ _ ]>::is_empty")
     )]
     references: Box<[DrugNativeReference]>,
-    /// Native relation provenance.
+    /// Publisher and source record for the relation.
     attribution: Attribution,
 }
 impl DrugTargetRelation {
-    /// Keep the source gene, native target, or both; reject an unidentified target.
+    /// Keep a publisher target reference, a gene reference, or both. At least one is required.
     pub fn new(
         drug: DrugIdentity,
         target: Option<SourceGeneRef>,
@@ -90,11 +90,11 @@ impl DrugTargetRelation {
     pub fn relation(&self) -> Option<&Text> {
         self.0.relation.as_ref()
     }
-    /// Native mechanism wording, only when supplied.
+    /// Borrow the wording supplied for how the drug acts on its target.
     pub fn mechanism(&self) -> Option<&Text> {
         self.0.mechanism.as_ref()
     }
-    /// Native supporting references.
+    /// Borrow the references supplied in support of the relation.
     pub fn references(&self) -> &[DrugNativeReference] {
         &self.0.references
     }

@@ -3,12 +3,12 @@ use crate::{Attribution, PartialDate, Text};
 #[cfg(feature = "serde")]
 use serde::Serialize;
 crate::serde_object::object_record! {
-    /// A native date kept with its original role.
+    /// A date from a regulatory record together with the event or milestone it describes.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct AuthorizationDate {
-        /// Native date role, without assigning approval meaning.
+        /// Label identifying the event or milestone that this date describes.
         pub role: Text,
         /// Source date at its stated precision.
         pub date: PartialDate,
@@ -20,9 +20,9 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct AuthorizationEvent {
-        /// Native regulator record identifier.
+        /// Identifier assigned by the regulator to the record explaining the event.
         pub record: DrugId,
-        /// Explicit native product number, never a synthesized first product.
+        /// Product number when the regulator explicitly identifies a product.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -40,13 +40,13 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub status: Option<Text>,
-        /// Original native event type.
+        /// Category of regulatory event as reported, such as approval or withdrawal.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub kind: Option<Text>,
-        /// All native dates with separate roles.
+        /// Dates recorded for the event, each with its separately stated role.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[ _ ]>::is_empty")
@@ -58,7 +58,7 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub indication: Option<Text>,
-        /// One source record and its native provenance.
+        /// Source and record identifying the regulatory event.
         pub attribution: Attribution,
     }
 }

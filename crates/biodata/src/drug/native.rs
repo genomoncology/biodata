@@ -3,23 +3,23 @@ use crate::Text;
 use serde::Serialize;
 
 crate::serde_object::object_record! {
-    /// One source-native target identity, without inventing a gene label.
+    /// Target identified by the publisher, with its name and link if supplied.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     #[cfg_attr(feature = "schema", schemars(extend("x-identifier" = true)))]
     pub struct DrugNativeTarget {
-        /// Source responsible for the native identifier.
+        /// Namespace of the publisher or database that assigned the identifier.
         pub namespace: Text,
         /// Exact published target identifier.
         pub id: Text,
-        /// Native target label, only when supplied.
+        /// Display label given for the drug target, when supplied.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub label: Option<Text>,
-        /// Native target link, only when supplied.
+        /// Web address for the drug target record, when supplied.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -30,7 +30,7 @@ crate::serde_object::object_record! {
 }
 
 crate::serde_object::object_record! {
-    /// One native disease identifier and its own source label.
+    /// Disease ID from the source, with the label that accompanies it.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -55,7 +55,7 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct DrugStage {
-        /// Exact native field name.
+        /// Name of the source field from which the reference came.
         pub field: Box<str>,
         /// Exact source string, without an authorization interpretation.
         pub value: Box<str>,
@@ -68,7 +68,7 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct DrugNativeReference {
-        /// Native reference type.
+        /// Category assigned to the linked record by the source.
         pub ref_type: Text,
         /// Source reference identifier, when supplied.
         #[cfg_attr(

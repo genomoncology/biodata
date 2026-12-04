@@ -40,7 +40,7 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     #[cfg_attr(feature = "schema", schemars(extend("x-identifier" = true)))]
     pub struct DrugIdentity {
-        /// Published native record identifier.
+        /// Identifier of the published drug record.
         pub id: DrugId,
         /// Source responsible for this identity.
         pub namespace: Text,
@@ -53,13 +53,13 @@ crate::serde_object::object_record! {
         pub name: Option<Text>,
         /// Level established by the endpoint or record type; unknown stays unknown.
         pub identity_level: DrugIdentityLevel,
-        /// Native record type, without local classification.
+        /// Publisher's category for this kind of drug record.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub r#type: Option<Text>,
-        /// Native record URL.
+        /// Web address of the original drug record.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -76,14 +76,14 @@ crate::serde_object::object_record! {
     pub struct DrugIdentityRelation {
         /// Identity at the other end of the source relation.
         pub identity: DrugIdentity,
-        /// Native relationship label; no inferred equivalence.
+        /// Publisher's label for the relationship between these drug records.
         pub relation: Text,
         /// Record supplying the relationship.
         pub attribution: Attribution,
     }
 }
 crate::serde_object::object_record! {
-    /// A native product record and its explicit formulation links.
+    /// A published drug product and the formulations explicitly linked to it.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -96,7 +96,7 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "<[ _ ]>::is_empty")
         )]
         pub formulations: Box<[DrugIdentityRelation]>,
-        /// Native product provenance.
+        /// Publisher and record information for the drug product.
         pub attribution: Attribution,
     }
 }

@@ -9,9 +9,9 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct DrugLabelReference {
-        /// Published SPL set or native label record ID.
+        /// Published identifier for the label set or individual label record.
         pub id: DrugId,
-        /// Native label revision.
+        /// Revision identifier for this version of the drug label.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -23,7 +23,7 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub revised: Option<PartialDate>,
-        /// Native label URL.
+        /// Web address of the specific drug label.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -35,14 +35,14 @@ crate::serde_object::object_record! {
     }
 }
 crate::serde_object::object_record! {
-    /// Original label text under one exact native heading.
+    /// Full text from one named section of the published drug label.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct DrugLabelSection {
         /// Label identity and revision.
         pub label: DrugLabelReference,
-        /// Exact native field or heading.
+        /// Field name or heading under which the label publisher supplied the text.
         pub heading: Text,
         /// Original text, preserving whitespace; consumer paging never summarizes it.
         pub text: Box<str>,
@@ -56,10 +56,10 @@ crate::serde_object::object_record! {
     pub struct DrugIndicationClaim {
         /// Source drug identity.
         pub drug: DrugIdentity,
-        /// Complete native indication wording.
+        /// Full wording of the indication as published on the label.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub indication: Option<Text>,
-        /// Independently labeled native disease identifiers, without cross-source normalization.
+        /// Disease identifiers and labels explicitly linked to the claim by the source.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[ _ ]>::is_empty")
@@ -71,7 +71,7 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub stage: Option<DrugStage>,
-        /// Source-native supporting references.
+        /// References cited by the publisher in support of the claim.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[ _ ]>::is_empty")
@@ -89,7 +89,7 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "<[ _ ]>::is_empty")
         )]
         pub combination: Box<[DrugIdentity]>,
-        /// Native claim provenance.
+        /// Publisher and source record from which the claim was taken.
         pub attribution: Attribution,
     }
 }
