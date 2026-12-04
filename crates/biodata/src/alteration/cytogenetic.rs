@@ -21,7 +21,7 @@ pub enum Cytogenetic {
     Somy {
         /// The copy class.
         somy: Somy,
-        /// The chromosome.
+        /// Chromosome affected by the stated copy or arm change.
         chromosome: Chromosome,
     },
     /// A stated karyotype class.
@@ -39,18 +39,18 @@ pub enum Cytogenetic {
     Event(iscn::Event),
     /// An arm short form such as del(5q).
     ArmDeletion {
-        /// The chromosome.
+        /// Chromosome affected by the stated copy or arm change.
         chromosome: Chromosome,
-        /// The arm.
+        /// Short arm (p) or long arm (q) of the named chromosome.
         arm: Arm,
     },
     /// A stated arm gain or loss.
     ArmCopy {
         /// The copy change.
         change: CopyChange,
-        /// The chromosome.
+        /// Chromosome affected by the stated copy or arm change.
         chromosome: Chromosome,
-        /// The arm.
+        /// Short arm (p) or long arm (q) of the named chromosome.
         arm: Arm,
     },
     /// A stated segment gain or loss.

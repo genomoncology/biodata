@@ -58,7 +58,7 @@ pub enum ScoreBound {
 pub struct Score {
     /// The stated scoring system.
     pub system: ScoringSystem,
-    /// Its exact bound.
+    /// Exact decimal comparison, range or grade used to state the score.
     pub bound: ScoreBound,
     /// Whether a percent sign was stated.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "std::ops::Not::not"))]
@@ -77,7 +77,7 @@ pub enum Signature {
     Mmr(Mmr),
     /// Tumor mutation burden.
     Tmb(Level),
-    /// Polygenic risk.
+    /// Stated genetic risk based on the combined effects of multiple variants.
     PolygenicRisk(Level),
     /// Homologous recombination deficiency.
     Hrd(Finding),
