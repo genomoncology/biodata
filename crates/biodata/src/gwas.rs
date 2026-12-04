@@ -38,17 +38,17 @@ text_value!(
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct GwasAssociationId(std::num::NonZeroU64);
 impl GwasAssociationId {
-    /// Retain a native association number after the adapter checks positivity.
+    /// Store the positive integer assigned to the association by the GWAS Catalog.
     pub fn from_nonzero(value: std::num::NonZeroU64) -> Self {
         Self(value)
     }
-    /// Construct from the native positive association number.
+    /// Construct an association identifier from a number greater than zero.
     pub fn new(value: u64) -> Result<Self, crate::Error> {
         std::num::NonZeroU64::new(value)
             .map(Self)
             .ok_or(crate::Error::GwasValueInvalid)
     }
-    /// Native numeric ID.
+    /// Return the positive integer assigned by the GWAS Catalog.
     pub fn get(self) -> u64 {
         self.0.get()
     }
@@ -80,11 +80,11 @@ text_value!(
     "A positive Catalog association ID qualified by resource kind."
 );
 
-/// Native ontology identifier; namespaces are preserved without an EFO restriction.
+/// An ontology term identifier for a trait, retaining the namespace supplied by the catalog.
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub struct GwasTraitId(Text);
 impl GwasTraitId {
-    /// Authority explicitly present in the checked native identifier grammar.
+    /// Return the namespace preceding the colon in the trait identifier.
     pub fn namespace(&self) -> &str {
         self.0
             .as_str()
