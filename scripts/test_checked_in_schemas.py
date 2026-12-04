@@ -56,7 +56,7 @@ class CheckedInSchemas(unittest.TestCase):
                     shutil.copyfile(source, scripts / name)
             raw_export = root / "export.json"
             record = {"title": "ExampleRecord", "type": "object",
-                      "properties": {"label": {"type": "string", "description": "Record label."}}}
+                      "properties": {"label": {"type": "string", "description": "Display label shown to the reader."}}}
             raw_export.write_text(json.dumps({"ExampleRecord": {"schema": record}}))
             command = [sys.executable, str(scripts / "check-schema-compatibility.py"),
                        "--choices-only", "--input", str(raw_export), "--output", str(root / "out"),
@@ -77,6 +77,14 @@ class CheckedInSchemas(unittest.TestCase):
             undescribed = run("check")
             self.assertNotEqual(undescribed.returncode, 0, undescribed.stderr)
             self.assertIn("#/properties/count", undescribed.stderr)
+            for description in ["The count.", "Count as text."]:
+                record["properties"]["count"]["description"] = description
+                raw_export.write_text(json.dumps({"ExampleRecord": {"schema": record}}))
+                self.assertEqual(run("write").returncode, 0)
+                tautology = run("check")
+                self.assertNotEqual(tautology.returncode, 0)
+                self.assertIn("description only restates the property name", tautology.stderr)
+
             record["properties"]["count"]["description"] = "Number of items."
             raw_export.write_text(json.dumps({"ExampleRecord": {"schema": record}}))
             self.assertEqual(run("write").returncode, 0)

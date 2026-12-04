@@ -89,11 +89,57 @@ def schema_nodes(schema, path=""):
             yield from schema_nodes(schema[keyword], f"{path}/{keyword}")
 
 
+ENUM_TAG_SUBJECTS = {
+    "level": "which kind of variant or genomic subject this object describes",
+    "namespace": "which database assigned the pathway identifier",
+    "operator": "how the variant references in this expression are combined",
+    "source": "which publisher supplied the phenotype record",
+    "state": "whether the registry supplied a trial age limit",
+    "system": "which vocabulary defines the reported code",
+}
+
+KIND_TAG_SUBJECTS = {
+    "coding": "where the transcript position is measured from",
+    "downstream": "where the transcript position is measured from",
+    "noncoding": "where the transcript position is measured from",
+    "upstream": "where the transcript position is measured from",
+    "companion_diagnostic_relation": "which kind of diagnostic record this object holds",
+    "device_submission": "which kind of diagnostic record this object holds",
+    "gtr_test_relation": "which kind of diagnostic record this object holds",
+    "gtr_test_version": "which kind of diagnostic record this object holds",
+    "who_ivd_product": "which kind of diagnostic record this object holds",
+    "condition": "whether the test row links a gene, condition or method",
+    "gene": "whether the test row links a gene, condition or method",
+    "method": "whether the test row links a gene, condition or method",
+    "database": "whether the Reactome event is an identifier or an expanded record",
+    "object": "whether the Reactome event is an identifier or an expanded record",
+    "date": "whether the value holds a checked calendar date or the publisher's text",
+    "source_text": "whether the value holds a checked calendar date or the publisher's text",
+    "group": "whether the FDA table row covers an individual or a group",
+    "individual": "whether the FDA table row covers an individual or a group",
+}
+
+
+def enum_tag_description(tag, value, alternatives):
+    subject = KIND_TAG_SUBJECTS.get(value) if tag == "kind" else ENUM_TAG_SUBJECTS.get(tag)
+    if subject:
+        return f"Selects {subject}. This branch uses `{value}`."
+    choices = ", ".join(f"`{choice}`" for choice in sorted(alternatives))
+    return f"Selects among the supported values ({choices}). This branch uses `{value}`."
+
+
 def describe_enum_properties(schema):
     # Schemars puts variant docs on the branch. Carry them to the synthetic
     # payload property and document fixed tags from their wire values.
     for _, node in schema_nodes(schema):
-        for branch in node.get("oneOf", []) + node.get("anyOf", []):
+        branches = node.get("oneOf", []) + node.get("anyOf", [])
+        choices = {}
+        for branch in branches:
+            if isinstance(branch, dict):
+                for name, field in branch.get("properties", {}).items():
+                    if isinstance(field, dict) and isinstance(field.get("const"), str):
+                        choices.setdefault(name, set()).add(field["const"])
+        for branch in branches:
             if not isinstance(branch, dict):
                 continue
             properties = branch.get("properties", {})
@@ -107,26 +153,42 @@ def describe_enum_properties(schema):
                 if not isinstance(field, dict) or not isinstance(field.get("const"), str):
                     continue
                 value = field["const"]
-                field.setdefault("description", f'Tag identifying the `{value}` form.')
+                field.setdefault("description", enum_tag_description(tag, value, choices[tag]))
                 if description:
                     for payload in ENUM_PAYLOADS.get(tag, set()) & required & properties.keys():
                         properties[payload].setdefault("description", description)
 
 
+# These words do not add meaning to the property name by themselves.
+DESCRIPTION_FILLER = set("""
+    a an the as text string value native source reported original publisher published
+    supplied recorded when given provided optional of from exact checked canonical field
+    in its this label code name id identifier
+""".split())
+
+
+def description_words(text):
+    separated = re.sub(r"([a-z0-9])([A-Z])", r"\1 \2", text)
+    return set(re.findall(r"[^\W_]+", separated.casefold()))
+
+
 def check_property_descriptions(directory):
-    missing = []
+    problems = []
     count = 0
     for path in sorted(directory.glob("*.schema.json")):
         for pointer, node in schema_nodes(json.loads(path.read_text())):
             for name, field in node.get("properties", {}).items():
                 count += 1
                 description = field.get("description") if isinstance(field, dict) else None
+                key = name.replace("~", "~0").replace("/", "~1")
+                location = f"{path.name}#{pointer}/properties/{key}"
                 if not isinstance(description, str) or not description.strip():
-                    key = name.replace("~", "~0").replace("/", "~1")
-                    missing.append(f"{path.name}#{pointer}/properties/{key}")
-    if missing:
-        raise SystemExit(f"{len(missing)} schema properties lack descriptions:\n"
-                         + "\n".join(missing[:20]))
+                    problems.append(f"{location}: missing description")
+                elif not (description_words(description) - description_words(name) - DESCRIPTION_FILLER):
+                    problems.append(f"{location}: description only restates the property name")
+    if problems:
+        raise SystemExit(f"{len(problems)} schema properties need better descriptions:\n"
+                         + "\n".join(problems[:20]))
     print(f"BioData schema descriptions: {count} properties checked")
 
 
