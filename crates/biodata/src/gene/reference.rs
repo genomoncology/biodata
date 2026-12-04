@@ -13,12 +13,16 @@ pub struct SourceGeneRef(Fields);
 #[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 struct Fields {
+    /// HGNC gene identifier in `HGNC:<number>` form.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     hgnc_id: Option<HgncId>,
+    /// Positive numeric NCBI Gene identifier.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     ncbi_gene_id: Option<NcbiGeneId>,
+    /// Ensembl gene identifier with an `ENSG` prefix.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     ensembl_gene_id: Option<EnsemblGeneId>,
+    /// Gene label supplied by the source.
     #[cfg_attr(feature = "serde", serde(deserialize_with = "label"))]
     label: Text,
 }
