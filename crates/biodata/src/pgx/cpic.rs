@@ -8,24 +8,24 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct PgxGeneIdentity {
-        /// Native `symbol`; literal source value.
+        /// Gene symbol supplied by CPIC.
         pub symbol: GeneSymbol,
-        /// Native `hgncid`; literal source value.
+        /// HGNC gene identifier.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub hgncid: Option<HgncId>,
-        /// Native `ncbiid`; literal source value.
+        /// Numeric NCBI Gene identifier.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub ncbiid: Option<NcbiGeneId>,
-        /// Native `ensemblid`; literal source value.
+        /// Ensembl gene accession.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub ensemblid: Option<EnsemblGeneId>,
-        /// Native `clinpgxid`; literal source value.
+        /// ClinPGx accession.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub clinpgxid: Option<ClinPgxAccession>,
-        /// Native `lookupmethod`; literal source value.
+        /// Lookup method label.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub lookupmethod: Option<Box<str>>,
-        /// Native `version`; literal source value.
+        /// Reported integer version.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub version: Option<i64>,
     }
@@ -36,39 +36,39 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct PgxPair {
-        /// Native `pairid`; literal source value.
+        /// Numeric identifier for the gene-drug pair.
         pub pairid: crate::Identifier<i64>,
-        /// Native `drugid`; literal source value.
+        /// Drug identifier in prefix:local form.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub drugid: Option<Curie>,
-        /// Native `drugname`; literal source value.
+        /// Reported drug name.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub drugname: Option<Box<str>>,
-        /// Native `genesymbol`; literal source value.
+        /// Gene symbol supplied by CPIC.
         pub genesymbol: GeneSymbol,
-        /// Native `guidelinename`; literal source value.
+        /// Name of the guideline.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub guidelinename: Option<Box<str>>,
-        /// Native `guidelineurl`; literal source value.
+        /// URL of the guideline.
         #[cfg_attr(feature = "schema", schemars(extend("format" = "uri")))]
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub guidelineurl: Option<Box<str>>,
-        /// Native `cpiclevel`; literal source value.
+        /// Reported CPIC level.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub cpiclevel: Option<Box<str>>,
-        /// Native `clinpgxlevel`; literal source value.
+        /// Reported ClinPGx level.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub clinpgxlevel: Option<Box<str>>,
-        /// Native `pgxtesting`; literal source value.
+        /// Reported pharmacogenetic testing text.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub pgxtesting: Option<Box<str>>,
-        /// Native `pmids`; literal source value.
+        /// PubMed identifiers cited for the pair.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub pmids: Option<Box<[Pmid]>>,
-        /// Native `usedforrecommendation`; literal source value.
+        /// Source text indicating use in a recommendation.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub usedforrecommendation: Option<Box<str>>,
-        /// Native `provisional`; literal source value.
+        /// Flag indicating whether the pair is provisional.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub provisional: Option<bool>,
     }
@@ -82,39 +82,39 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct PgxRecommendation {
-        /// Native `recommendationid`; literal source value.
+        /// Numeric recommendation identifier.
         pub recommendationid: crate::Identifier<i64>,
-        /// Native `lookupkey`; literal source value.
+        /// Lookup keys as text, keyed by gene.
         pub lookupkey: BTreeMap<super::PgxGeneKey, Box<str>>,
-        /// Native `drugname`; literal source value.
+        /// Reported drug name.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub drugname: Option<Box<str>>,
-        /// Native `guidelinename`; literal source value.
+        /// Name of the guideline.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub guidelinename: Option<Box<str>>,
-        /// Native `guidelineurl`; literal source value.
+        /// URL of the guideline.
         #[cfg_attr(feature = "schema", schemars(extend("format" = "uri")))]
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub guidelineurl: Option<Box<str>>,
-        /// Native `implications`; literal source value.
+        /// Implication text keyed by gene.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub implications: Option<BTreeMap<super::PgxGeneKey, Box<str>>>,
-        /// Native `drugrecommendation`; literal source value.
+        /// Drug recommendation text.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub drugrecommendation: Option<Box<str>>,
-        /// Native `classification`; literal source value.
+        /// Reported recommendation classification.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub classification: Option<Box<str>>,
-        /// Native `phenotypes`; literal source value.
+        /// Phenotype labels keyed by gene.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub phenotypes: Option<BTreeMap<super::PgxGeneKey, Box<str>>>,
-        /// Native `activityscore`; literal source value.
+        /// Reported activity scores as text, keyed by gene.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub activityscore: Option<BTreeMap<super::PgxGeneKey, Box<str>>>,
-        /// Native `population`; literal source value.
+        /// Reported population text.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub population: Option<Box<str>>,
-        /// Native `comments`; literal source value.
+        /// Comments supplied by CPIC.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub comments: Option<Box<str>>,
     }
@@ -125,49 +125,49 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct PgxDrugRecommendation {
-        /// Native `id`; literal source value.
+        /// Numeric recommendation row identifier.
         pub id: crate::Identifier<i64>,
-        /// Native `guidelineid`; literal source value.
+        /// Numeric guideline identifier.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub guidelineid: Option<crate::Identifier<i64>>,
-        /// Native `drugid`; literal source value.
+        /// Drug identifier in prefix:local form.
         pub drugid: Curie,
-        /// Native `implications`; literal source value.
+        /// Implication text keyed by gene.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub implications: Option<BTreeMap<super::PgxGeneKey, Box<str>>>,
-        /// Native `drugrecommendation`; literal source value.
+        /// Drug recommendation text.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub drugrecommendation: Option<Box<str>>,
-        /// Native `classification`; literal source value.
+        /// Reported recommendation classification.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub classification: Option<Box<str>>,
-        /// Native `phenotypes`; literal source value.
+        /// Phenotype labels keyed by gene.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub phenotypes: Option<BTreeMap<super::PgxGeneKey, Box<str>>>,
-        /// Native `activityscore`; literal source value.
+        /// Reported activity scores as text, keyed by gene.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub activityscore: Option<BTreeMap<super::PgxGeneKey, Box<str>>>,
-        /// Native `allelestatus`; literal source value.
+        /// Allele status text keyed by gene.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub allelestatus: Option<BTreeMap<super::PgxGeneKey, Box<str>>>,
-        /// Native `lookupkey`; literal source value.
+        /// Lookup keys as text, keyed by gene.
         pub lookupkey: BTreeMap<super::PgxGeneKey, Box<str>>,
-        /// Native `population`; literal source value.
+        /// Reported population text.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub population: Option<Box<str>>,
-        /// Native `comments`; literal source value.
+        /// Comments supplied by CPIC.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub comments: Option<Box<str>>,
-        /// Native `version`; literal source value.
+        /// Reported integer version.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub version: Option<i64>,
-        /// Native `dosinginformation`; literal source value.
+        /// Flag indicating whether dosing information is available.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub dosinginformation: Option<bool>,
-        /// Native `alternatedrugavailable`; literal source value.
+        /// Flag indicating whether an alternate drug is available.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub alternatedrugavailable: Option<bool>,
-        /// Native `otherprescribingguidance`; literal source value.
+        /// Flag indicating whether other prescribing guidance is available.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub otherprescribingguidance: Option<bool>,
     }
@@ -178,11 +178,11 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct PgxGuidelineGene {
-        /// Native `url`; literal source value.
+        /// URL for the gene's guideline entry.
         #[cfg_attr(feature = "schema", schemars(extend("format" = "uri")))]
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub url: Option<Box<str>>,
-        /// Native `symbol`; literal source value.
+        /// Gene symbol supplied by CPIC.
         pub symbol: GeneSymbol,
     }
 }
@@ -192,19 +192,19 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct PgxGuidelineReference {
-        /// Native `guideline_name`; literal source value.
+        /// Name of the guideline.
         pub guideline_name: Box<str>,
-        /// Native `guideline_url`; literal source value.
+        /// URL of the guideline.
         #[cfg_attr(feature = "schema", schemars(extend("format" = "uri")))]
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub guideline_url: Option<Box<str>>,
-        /// Native `drugs`; literal source value.
+        /// Drug names listed for the guideline.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
         pub drugs: Box<[Box<str>]>,
-        /// Native `genes`; literal source value.
+        /// Gene entries listed for the guideline.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[_]>::is_empty")
@@ -221,41 +221,41 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct PgxDiplotypeResult {
-        /// Native `genesymbol`; literal source value.
+        /// Gene symbol supplied by CPIC.
         pub genesymbol: GeneSymbol,
-        /// Native `diplotype`; literal source value.
+        /// Reported diplotype text.
         pub diplotype: Box<str>,
-        /// Native `function1`; literal source value.
+        /// Function label for the first allele.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub function1: Option<Box<str>>,
-        /// Native `function2`; literal source value.
+        /// Function label for the second allele.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub function2: Option<Box<str>>,
-        /// Native `activityvalue1`; literal source value.
+        /// Activity value for the first allele as text.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub activityvalue1: Option<Box<str>>,
-        /// Native `activityvalue2`; literal source value.
+        /// Activity value for the second allele as text.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub activityvalue2: Option<Box<str>>,
-        /// Native `totalactivityscore`; literal source value.
+        /// Reported total activity score as text.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub totalactivityscore: Option<Box<str>>,
-        /// Native `description`; literal source value.
+        /// Description of the diplotype result.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub description: Option<Box<str>>,
-        /// Native `diplotypekey`; literal source value.
+        /// Allele counts grouped by gene and allele label.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub diplotypekey: Option<BTreeMap<super::PgxGeneKey, BTreeMap<Box<str>, u32>>>,
-        /// Native `generesult`; literal source value.
+        /// Reported gene result text.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub generesult: Option<Box<str>>,
-        /// Native `ehrpriority`; literal source value.
+        /// Electronic health record priority text.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub ehrpriority: Option<Box<str>>,
-        /// Native `consultationtext`; literal source value.
+        /// Consultation text supplied by CPIC.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub consultationtext: Option<Box<str>>,
-        /// Native `lookupkey`; literal source value.
+        /// Lookup keys as text, keyed by gene.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub lookupkey: Option<BTreeMap<super::PgxGeneKey, Box<str>>>,
     }

@@ -8,16 +8,16 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct PgxAllelePhenotype {
-        /// Native `id`; literal source value.
+        /// Published record identifier.
         pub id: crate::Identifier<i64>,
-        /// Native `allele`; literal source value.
+        /// Reported allele label.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub allele: Option<Box<str>>,
-        /// Native `limitedEvidence`; literal source value.
+        /// Flag indicating that the evidence is limited from ClinPGx's `limitedEvidence`.
         #[cfg_attr(feature = "serde", serde(rename = "limitedEvidence"))]
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub limited_evidence: Option<bool>,
-        /// Native `phenotype`; literal source value.
+        /// Reported phenotype text.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub phenotype: Option<Box<str>>,
     }
@@ -28,19 +28,19 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct PgxAnnotationHistory {
-        /// Native `id`; literal source value.
+        /// Published record identifier.
         pub id: crate::Identifier<i64>,
-        /// Native `date`; literal source value.
+        /// Date of the history entry as text.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub date: Option<Box<str>>,
-        /// Native `type`; literal source value.
+        /// Source category as text from ClinPGx's `type`.
         #[cfg_attr(feature = "serde", serde(rename = "type"))]
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub kind: Option<Box<str>>,
-        /// Native `version`; literal source value.
+        /// Reported integer version.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub version: Option<i64>,
-        /// Native `description` when supplied.
+        /// Text describing the history entry.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -54,105 +54,105 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct PgxAnnotationDetail {
-        /// Native `id`; literal source value.
+        /// Published record identifier.
         pub id: crate::Identifier<i64>,
-        /// Native `accessionId`; literal source value.
+        /// ClinPGx accession for the annotation from ClinPGx's `accessionId`.
         #[cfg_attr(feature = "serde", serde(rename = "accessionId"))]
         pub accession_id: ClinPgxAccession,
-        /// Native `allelePhenotypes`; literal source value.
+        /// Reported allele and phenotype rows from ClinPGx's `allelePhenotypes`.
         #[cfg_attr(feature = "serde", serde(rename = "allelePhenotypes"))]
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
         pub allele_phenotypes: Box<[PgxAllelePhenotype]>,
-        /// Native `conflictingVariantAnnotationIds`; literal source value.
+        /// Numeric IDs of variant annotations marked as conflicting from ClinPGx's `conflictingVariantAnnotationIds`.
         #[cfg_attr(feature = "serde", serde(rename = "conflictingVariantAnnotationIds"))]
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
         pub conflicting_variant_annotation_ids: Box<[crate::Identifier<i64>]>,
-        /// Native `history`; literal source value.
+        /// Annotation history entries.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
         pub history: Box<[PgxAnnotationHistory]>,
-        /// Native `levelOfEvidence`; literal source value.
+        /// Reported level of evidence from ClinPGx's `levelOfEvidence`.
         #[cfg_attr(feature = "serde", serde(rename = "levelOfEvidence"))]
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub level_of_evidence: Option<PgxEvidenceTerm>,
-        /// Native `location`; literal source value.
+        /// Reported annotation location.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub location: Option<PgxLocation>,
-        /// Native `name`; literal source value.
+        /// Display name supplied by the source.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub name: Option<Box<str>>,
-        /// Native `objCls`; literal source value.
+        /// Source object class label from ClinPGx's `objCls`.
         #[cfg_attr(feature = "serde", serde(rename = "objCls"))]
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub obj_cls: Option<Box<str>>,
-        /// Native `overrideLevel`; literal source value.
+        /// Flag indicating an override of the evidence level from ClinPGx's `overrideLevel`.
         #[cfg_attr(feature = "serde", serde(rename = "overrideLevel"))]
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub override_level: Option<bool>,
-        /// Native `pediatric`; literal source value.
+        /// Pediatric flag as reported.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub pediatric: Option<bool>,
-        /// Native `relatedAlleles`; literal source value.
+        /// References to related alleles from ClinPGx's `relatedAlleles`.
         #[cfg_attr(feature = "serde", serde(rename = "relatedAlleles"))]
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
         pub related_alleles: Box<[PgxObjectReference]>,
-        /// Native `relatedChemicals`; literal source value.
+        /// References to related chemicals from ClinPGx's `relatedChemicals`.
         #[cfg_attr(feature = "serde", serde(rename = "relatedChemicals"))]
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
         pub related_chemicals: Box<[PgxObjectReference]>,
-        /// Native `relatedChemicalsLogic`; literal source value.
+        /// Text describing how the related chemicals are grouped from ClinPGx's `relatedChemicalsLogic`.
         #[cfg_attr(feature = "serde", serde(rename = "relatedChemicalsLogic"))]
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub related_chemicals_logic: Option<Box<str>>,
-        /// Native `relatedDiseases`; literal source value.
+        /// References to related diseases from ClinPGx's `relatedDiseases`.
         #[cfg_attr(feature = "serde", serde(rename = "relatedDiseases"))]
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
         pub related_diseases: Box<[PgxObjectReference]>,
-        /// Native `relatedGuidelines`; literal source value.
+        /// References to related guidelines from ClinPGx's `relatedGuidelines`.
         #[cfg_attr(feature = "serde", serde(rename = "relatedGuidelines"))]
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
         pub related_guidelines: Box<[PgxObjectReference]>,
-        /// Native `relatedLabels`; literal source value.
+        /// References to related drug labels from ClinPGx's `relatedLabels`.
         #[cfg_attr(feature = "serde", serde(rename = "relatedLabels"))]
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
         pub related_labels: Box<[PgxObjectReference]>,
-        /// Native `score`; literal source value.
+        /// Reported finite numeric score.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub score: Option<crate::FiniteNumber>,
-        /// Native `scoreDetails`; literal source value.
+        /// Text describing the score from ClinPGx's `scoreDetails`.
         #[cfg_attr(feature = "serde", serde(rename = "scoreDetails"))]
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub score_details: Option<Box<str>>,
-        /// Native `types`; literal source value.
+        /// Annotation type labels.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
         pub types: Box<[Box<str>]>,
-        /// Native `overrideLevelDescription` when supplied.
+        /// Text describing the evidence level override from ClinPGx's `overrideLevelDescription`.
         #[cfg_attr(feature = "serde", serde(rename = "overrideLevelDescription"))]
         #[cfg_attr(
             feature = "serde",
