@@ -9,9 +9,9 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", serde(rename_all = "camelCase"))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct StudyProfile {
-        /// Exact native profile ID; never constructed from a study ID.
+        /// Identifier assigned to the molecular profile by cBioPortal.
         pub molecular_profile_id: StudyProfileId,
-        /// Native profile study scope.
+        /// Identifier of the cBioPortal study that owns the profile.
         pub study_id: StudyId,
         /// Extensible source alteration-type label.
         #[cfg_attr(
@@ -19,7 +19,7 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub molecular_alteration_type: Option<Text>,
-        /// Extensible native data-type label.
+        /// Label for the kind of values in the molecular profile.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -37,19 +37,19 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub description: Option<Box<str>>,
-        /// Native generic assay type, absent outside those profiles.
+        /// Assay type named for a generic assay profile.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub generic_assay_type: Option<Text>,
-        /// Native patient-level flag, not a unit inferred for other records.
+        /// Whether the profile is marked as holding patient-level data in cBioPortal.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub patient_level: Option<bool>,
-        /// Native profile display setting.
+        /// Whether cBioPortal shows the molecular profile on the analysis tab.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -64,23 +64,23 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", serde(rename_all = "camelCase"))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct StudySampleList {
-        /// Exact native list ID.
+        /// Identifier assigned to this sample list by cBioPortal.
         pub sample_list_id: StudySampleListId,
-        /// Native study scope.
+        /// Identifier of the study that owns the sample list.
         pub study_id: StudyId,
-        /// Extensible native list category.
+        /// Category that cBioPortal assigned to the sample list.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub category: Option<Text>,
-        /// Native list name.
+        /// Name used to display the sample list.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub name: Option<Box<str>>,
-        /// Native list description.
+        /// Text explaining which samples the list covers.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -95,7 +95,7 @@ crate::serde_object::object_record! {
     }
 }
 crate::wire_enum! {
-    /// Native GitHub contents entry kind.
+    /// GitHub's type of entry in a repository contents response.
     StudyFileKind {
         /// Repository file; size counts blob bytes, including any LFS pointer.
         File => "file",
@@ -110,14 +110,14 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", serde(rename_all = "camelCase"))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct StudyFile {
-        /// Native repository entry name.
+        /// Name of the file or directory in GitHub.
         pub name: Text,
-        /// Exact native repository path.
+        /// Path of the entry relative to the repository root.
         pub path: Text,
         /// Publisher browser link.
         #[cfg_attr(feature = "schema", schemars(extend("format" = "uri")))]
         pub html_url: Text,
-        /// Native download link, absent for directory entries.
+        /// URL for downloading the file contents, when present.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -128,7 +128,7 @@ crate::serde_object::object_record! {
         pub sha: StudyBlobSha,
         /// GitHub size in repository blob bytes; LFS content size is unknown.
         pub repository_blob_size: u64,
-        /// Native file or directory kind.
+        /// Whether the GitHub contents entry is a file, directory or other reported kind.
         pub kind: StudyFileKind,
     }
 }

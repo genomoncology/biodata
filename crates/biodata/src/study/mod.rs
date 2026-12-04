@@ -13,7 +13,7 @@ crate::serde_object::object_record! {
     pub struct StudyHeader {
         /// Exact case-sensitive source identity.
         pub study_id: StudyId,
-        /// Native study name.
+        /// Title of the study in cBioPortal.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -31,19 +31,19 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub all_sample_count: Option<u64>,
-        /// Every validated source PMID in native order, including repetitions; absent remains absent.
+        /// PubMed identifiers in the order supplied by cBioPortal, including any repetitions.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "crate::absent_or_empty")
         )]
         pub pmids: Option<Box<[Pmid]>>,
-        /// Native citation, absent for unpublished records.
+        /// Citation text for a publication associated with the study.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub citation: Option<Box<str>>,
-        /// Native study metadata label, never a coordinate assembly.
+        /// Reference genome label on the study card, separate from assembly-qualified coordinates.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -60,7 +60,7 @@ crate::serde_object::object_record! {
     pub struct Study {
         /// Compact study identity and publication references.
         pub header: StudyHeader,
-        /// Native description.
+        /// Text describing the purpose and contents of the study.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -78,13 +78,13 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub cna_sample_count: Option<u64>,
-        /// Reported count from cBioPortal's `structuralVariantCount`.
+        /// Count from cBioPortal's `structuralVariantCount`. The field does not establish whether the count is of variants or samples.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub structural_variant_count: Option<u64>,
-        /// Reported count from cBioPortal's `treatmentCount`.
+        /// Count from cBioPortal's `treatmentCount` in the publisher's units. The count is not converted to a number of patients or samples.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -102,64 +102,64 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
         pub resource_counts: Box<[StudyResourceCount]>,
-        /// Native timezone-unstated import time.
+        /// Date and time when the study was imported. cBioPortal's value does not specify a timezone.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub import_date: Option<StudyImportTime>,
-        /// Native access groups, possibly empty; not a reuse license.
+        /// Access group names or codes recorded on the study card.
         pub groups: Box<str>,
-        /// Native access metadata; not a reuse license.
+        /// Whether the study card grants read access in cBioPortal.
         pub read_permission: bool,
-        /// Native public-study access metadata.
+        /// Whether the study card marks the study as publicly accessible in cBioPortal.
         pub public_study: bool,
     }
 }
 crate::serde_object::object_record! {
-    /// One native resource scope; counts remain attached to its study and resource.
+    /// Counts and display metadata attached to one resource within a study.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "serde", serde(rename_all = "camelCase"))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct StudyResourceCount {
-        /// Native resource ID.
+        /// cBioPortal identifier for the resource within the study.
         pub resource_id: StudyResourceId,
-        /// Native resource display name.
+        /// Label used to display the resource in cBioPortal.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub display_name: Option<Box<str>>,
-        /// Native resource description.
+        /// Text explaining what the study resource contains.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub description: Option<Box<str>>,
-        /// Extensible native resource type, not a derived count unit.
+        /// Category assigned to the resource by cBioPortal, independent of the units of its counts.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub resource_type: Option<Text>,
-        /// Native priority string, without numeric reinterpretation.
+        /// Source priority setting as text, with its original spelling.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub priority: Option<Text>,
-        /// Native access/display setting, not a reuse license.
+        /// Whether cBioPortal opens this resource by default.
         pub open_by_default: bool,
         /// Exact resource study scope.
         pub cancer_study_identifier: StudyId,
-        /// Native count within this resource only.
+        /// Number of samples counted within this resource alone.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub sample_count: Option<u64>,
-        /// Native patient count within this resource only.
+        /// Number of patients counted within this resource alone.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
