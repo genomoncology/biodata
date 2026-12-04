@@ -98,7 +98,7 @@ crate::wire_enum! {
     }
 }
 crate::wire_enum! {
-    /// Source-native registry value.
+    /// Sex eligibility category supplied by the trial registry.
     TrialSex {
         /// Registry ALL value.
         All => "ALL",
