@@ -6,7 +6,7 @@ use std::{fmt, str::FromStr};
 pub struct TrialUploadTime(Box<str>);
 
 impl TrialUploadTime {
-    /// Borrow the unchanged native timestamp.
+    /// Borrow the upload timestamp in the original registry format.
     pub fn as_str(&self) -> &str {
         &self.0
     }
