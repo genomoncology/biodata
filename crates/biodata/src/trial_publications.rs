@@ -11,7 +11,7 @@ crate::serde_object::object_record! {
         /// Registry-supplied PubMed identity, when present.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub pmid: Option<Pmid>,
-        /// Native reference classification, from the registry vocabulary.
+        /// Registry category for why the citation is attached to the study.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub kind: Option<TrialReferenceKind>,
         /// Original citation text.
@@ -30,7 +30,7 @@ crate::serde_object::object_record! {
         /// Fixed registry CDN URL for this manifest entry.
         #[cfg_attr(feature = "schema", schemars(extend("format" = "uri")))]
         pub url: Text,
-        /// Native document type abbreviation.
+        /// Abbreviation for the kind of document attached to the study.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub kind: Option<Box<str>>,
         /// Source label.
@@ -60,7 +60,7 @@ crate::serde_object::object_record! {
 }
 
 crate::wire_enum! {
-    /// Native ClinicalTrials.gov reference classification.
+    /// ClinicalTrials.gov's classification of a study citation, such as background or results.
     TrialReferenceKind {
         /// Registry background reference.
         Background => "BACKGROUND",
