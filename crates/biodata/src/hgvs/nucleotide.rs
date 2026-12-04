@@ -94,9 +94,9 @@ pub enum Bound {
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct Position {
-    /// The anchor.
+    /// The written nucleotide coordinate before applying any intronic offset.
     pub anchor: PositionAnchor,
-    /// A nonzero intronic offset.
+    /// Signed distance in nucleotides from the anchor into an intron, when written.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     pub offset: Option<NonZeroI32>,
 }
