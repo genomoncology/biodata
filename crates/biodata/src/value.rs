@@ -13,22 +13,36 @@ use winnow::error::ErrMode;
 /// It renders as its upper-case letter.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 #[repr(u8)]
-#[expect(missing_docs, reason = "each variant is its IUPAC letter")]
 pub enum Base {
+    /// Adenine (A).
     A = b'A',
+    /// Cytosine (C).
     C = b'C',
+    /// Guanine (G).
     G = b'G',
+    /// Thymine (T).
     T = b'T',
+    /// Any base (A, C, G or T).
     N = b'N',
+    /// A or G.
     R = b'R',
+    /// C or T.
     Y = b'Y',
+    /// C or G.
     S = b'S',
+    /// A or T.
     W = b'W',
+    /// G or T.
     K = b'K',
+    /// A or C.
     M = b'M',
+    /// C, G or T.
     B = b'B',
+    /// A, G or T.
     D = b'D',
+    /// A, C or T.
     H = b'H',
+    /// A, C or G.
     V = b'V',
 }
 
