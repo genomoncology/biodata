@@ -283,7 +283,9 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct AlleleKey {
+        /// Reference genome assembly selected by the caller.
         build: Build,
+        /// Location and bases of the stated allele.
         allele: Allele,
     }
 }
