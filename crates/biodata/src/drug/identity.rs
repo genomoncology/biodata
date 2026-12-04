@@ -44,7 +44,7 @@ crate::serde_object::object_record! {
         pub id: DrugId,
         /// Source responsible for this identity.
         pub namespace: Text,
-        /// Original source name.
+        /// Drug or product name as displayed by the publisher.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
