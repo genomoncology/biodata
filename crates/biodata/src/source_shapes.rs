@@ -20,7 +20,7 @@ enum SubjectFields {
     Region {
         /// Stated interval.
         interval: GenomicInterval,
-        /// Source label.
+        /// Display label assigned to the genomic region by the publisher.
         label: Text,
         /// Source region identifier.
         record: Option<Text>,
@@ -271,7 +271,7 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct ConditionCount {
-        /// Source condition.
+        /// Condition for which the count was reported.
         pub condition: Concept,
         /// Count of the source's selected units.
         pub count: u64,
