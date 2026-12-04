@@ -257,7 +257,7 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub label: Option<Box<str>>,
-        /// Original source relation, such as super_classes or sub_classes.
+        /// Whether the source listed the related term as a parent or child.
         pub relation: PhenotypeHierarchyRelation,
         /// Publisher provenance.
         pub attribution: Attribution,
@@ -267,9 +267,9 @@ crate::serde_object::object_record! {
 crate::wire_enum! { described
     /// Native hierarchy collection that supplies the link.
     PhenotypeHierarchyRelation {
-        /// A direct parent in the native super_classes collection.
+        /// Direct parent from Monarch's `super_classes`.
         Parent => "super_classes",
-        /// A direct child in the native sub_classes collection.
+        /// Direct child from Monarch's `sub_classes`.
         Child => "sub_classes",
     }
 }
