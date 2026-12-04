@@ -3,27 +3,27 @@ use crate::ClinPgxAccession;
 #[cfg(feature = "serde")]
 use serde::Serialize;
 crate::serde_object::object_record! {
-    /// Source-native PgxAllelePhenotype fields; no clinical interpretation.
+    /// An allele and phenotype entry within a ClinPGx clinical annotation.
     #[derive(Clone, Debug, PartialEq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct PgxAllelePhenotype {
         /// Published record identifier.
         pub id: crate::Identifier<i64>,
-        /// Reported allele label.
+        /// Name of the allele in this annotation entry.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub allele: Option<Box<str>>,
         /// Flag indicating that the evidence is limited from ClinPGx's `limitedEvidence`.
         #[cfg_attr(feature = "serde", serde(rename = "limitedEvidence"))]
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub limited_evidence: Option<bool>,
-        /// Reported phenotype text.
+        /// Trait or outcome linked to the named allele.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub phenotype: Option<Box<str>>,
     }
 }
 crate::serde_object::object_record! {
-    /// Source-native PgxAnnotationHistory fields; no clinical interpretation.
+    /// One change recorded in the history of a ClinPGx annotation.
     #[derive(Clone, Debug, PartialEq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -37,7 +37,7 @@ crate::serde_object::object_record! {
         #[cfg_attr(feature = "serde", serde(rename = "type"))]
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub kind: Option<Box<str>>,
-        /// Reported integer version.
+        /// Integer revision number attached to this history entry.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub version: Option<i64>,
         /// Text describing the history entry.
@@ -49,7 +49,7 @@ crate::serde_object::object_record! {
     }
 }
 crate::serde_object::object_record! {
-    /// Source-native PgxAnnotationDetail fields; no clinical interpretation.
+    /// The full ClinPGx clinical annotation, including its evidence rating, related records and edit history.
     #[derive(Clone, Debug, PartialEq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -59,7 +59,7 @@ crate::serde_object::object_record! {
         /// ClinPGx accession for the annotation from ClinPGx's `accessionId`.
         #[cfg_attr(feature = "serde", serde(rename = "accessionId"))]
         pub accession_id: ClinPgxAccession,
-        /// Reported allele and phenotype rows from ClinPGx's `allelePhenotypes`.
+        /// Entries pairing alleles with their associated traits or outcomes from ClinPGx's `allelePhenotypes`.
         #[cfg_attr(feature = "serde", serde(rename = "allelePhenotypes"))]
         #[cfg_attr(
             feature = "serde",
@@ -73,20 +73,20 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
         pub conflicting_variant_annotation_ids: Box<[crate::Identifier<i64>]>,
-        /// Annotation history entries.
+        /// Dated changes recorded for the annotation.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
         pub history: Box<[PgxAnnotationHistory]>,
-        /// Reported level of evidence from ClinPGx's `levelOfEvidence`.
+        /// Evidence rating assigned to the clinical annotation from ClinPGx's `levelOfEvidence`.
         #[cfg_attr(feature = "serde", serde(rename = "levelOfEvidence"))]
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub level_of_evidence: Option<PgxEvidenceTerm>,
-        /// Reported annotation location.
+        /// The locus and related sequence records covered by the annotation.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub location: Option<PgxLocation>,
-        /// Display name supplied by the source.
+        /// Title of the full ClinPGx clinical annotation.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub name: Option<Box<str>>,
         /// Source object class label from ClinPGx's `objCls`.
@@ -139,14 +139,14 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
         pub related_labels: Box<[PgxObjectReference]>,
-        /// Reported finite numeric score.
+        /// Numeric score that ClinPGx assigns to the annotation's evidence.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub score: Option<crate::FiniteNumber>,
         /// Text describing the score from ClinPGx's `scoreDetails`.
         #[cfg_attr(feature = "serde", serde(rename = "scoreDetails"))]
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub score_details: Option<Box<str>>,
-        /// Annotation type labels.
+        /// Categories of clinical claims covered by the annotation.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[_]>::is_empty")

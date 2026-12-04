@@ -3,7 +3,7 @@ use crate::{ClinPgxAccession, Curie, EnsemblGeneId, GeneSymbol, HgncId, NcbiGene
 use serde::Serialize;
 use std::collections::BTreeMap;
 crate::serde_object::object_record! {
-    /// Source-native PgxGeneIdentity fields; no clinical interpretation.
+    /// CPIC gene symbol, database cross-references and the lookup method associated with the gene.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -22,16 +22,16 @@ crate::serde_object::object_record! {
         /// ClinPGx accession.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub clinpgxid: Option<ClinPgxAccession>,
-        /// Lookup method label.
+        /// Method CPIC uses to look up the gene result for prescribing guidance.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub lookupmethod: Option<Box<str>>,
-        /// Reported integer version.
+        /// Integer revision of this CPIC record.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub version: Option<i64>,
     }
 }
 crate::serde_object::object_record! {
-    /// Source-native PgxPair fields; no clinical interpretation.
+    /// CPIC record linking a gene to a drug, with related guidance and evidence classifications.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -41,7 +41,7 @@ crate::serde_object::object_record! {
         /// Drug identifier in prefix:local form.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub drugid: Option<Curie>,
-        /// Reported drug name.
+        /// Name of the drug to which the record applies.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub drugname: Option<Box<str>>,
         /// Gene symbol supplied by CPIC.
@@ -53,13 +53,13 @@ crate::serde_object::object_record! {
         #[cfg_attr(feature = "schema", schemars(extend("format" = "uri")))]
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub guidelineurl: Option<Box<str>>,
-        /// Reported CPIC level.
+        /// CPIC's gene-drug actionability category for the pair.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub cpiclevel: Option<Box<str>>,
-        /// Reported ClinPGx level.
+        /// ClinPGx evidence level associated with the gene-drug pair.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub clinpgxlevel: Option<Box<str>>,
-        /// Reported pharmacogenetic testing text.
+        /// CPIC's assessment of whether pharmacogenetic testing is appropriate for this pair.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub pgxtesting: Option<Box<str>>,
         /// PubMed identifiers cited for the pair.
@@ -74,7 +74,7 @@ crate::serde_object::object_record! {
     }
 }
 crate::serde_object::object_record! {
-    /// Source-native PgxRecommendation fields; no clinical interpretation.
+    /// CPIC prescribing recommendation matched by a gene-keyed lookup.
     /// ```compile_fail
     /// fn interpret(value: biodata::PgxRecommendation) -> biodata::Statement { value }
     /// ```
@@ -86,7 +86,7 @@ crate::serde_object::object_record! {
         pub recommendationid: crate::Identifier<i64>,
         /// Lookup keys as text, keyed by gene.
         pub lookupkey: BTreeMap<super::PgxGeneKey, Box<str>>,
-        /// Reported drug name.
+        /// Name of the drug to which the record applies.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub drugname: Option<Box<str>>,
         /// Name of the guideline.
@@ -99,19 +99,19 @@ crate::serde_object::object_record! {
         /// Implication text keyed by gene.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub implications: Option<BTreeMap<super::PgxGeneKey, Box<str>>>,
-        /// Drug recommendation text.
+        /// CPIC prescribing guidance for the drug and matched gene results.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub drugrecommendation: Option<Box<str>>,
-        /// Reported recommendation classification.
+        /// Strength category assigned to the prescribing recommendation.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub classification: Option<Box<str>>,
         /// Phenotype labels keyed by gene.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub phenotypes: Option<BTreeMap<super::PgxGeneKey, Box<str>>>,
-        /// Reported activity scores as text, keyed by gene.
+        /// Activity score values for the gene results used by the recommendation, keyed by gene.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub activityscore: Option<BTreeMap<super::PgxGeneKey, Box<str>>>,
-        /// Reported population text.
+        /// Population to which the recommendation applies.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub population: Option<Box<str>>,
         /// Comments supplied by CPIC.
@@ -120,7 +120,7 @@ crate::serde_object::object_record! {
     }
 }
 crate::serde_object::object_record! {
-    /// Source-native PgxDrugRecommendation fields; no clinical interpretation.
+    /// CPIC recommendation for a specific drug, with its lookup values and recommendation details.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -135,16 +135,16 @@ crate::serde_object::object_record! {
         /// Implication text keyed by gene.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub implications: Option<BTreeMap<super::PgxGeneKey, Box<str>>>,
-        /// Drug recommendation text.
+        /// CPIC prescribing guidance for the drug and matched gene results.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub drugrecommendation: Option<Box<str>>,
-        /// Reported recommendation classification.
+        /// Strength category assigned to the prescribing recommendation.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub classification: Option<Box<str>>,
         /// Phenotype labels keyed by gene.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub phenotypes: Option<BTreeMap<super::PgxGeneKey, Box<str>>>,
-        /// Reported activity scores as text, keyed by gene.
+        /// Activity score values for the gene results used by the recommendation, keyed by gene.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub activityscore: Option<BTreeMap<super::PgxGeneKey, Box<str>>>,
         /// Allele status text keyed by gene.
@@ -152,13 +152,13 @@ crate::serde_object::object_record! {
         pub allelestatus: Option<BTreeMap<super::PgxGeneKey, Box<str>>>,
         /// Lookup keys as text, keyed by gene.
         pub lookupkey: BTreeMap<super::PgxGeneKey, Box<str>>,
-        /// Reported population text.
+        /// Population to which the recommendation applies.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub population: Option<Box<str>>,
         /// Comments supplied by CPIC.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub comments: Option<Box<str>>,
-        /// Reported integer version.
+        /// Integer revision of this CPIC record.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub version: Option<i64>,
         /// Flag indicating whether dosing information is available.
@@ -173,7 +173,7 @@ crate::serde_object::object_record! {
     }
 }
 crate::serde_object::object_record! {
-    /// Source-native PgxGuidelineGene fields; no clinical interpretation.
+    /// Gene listed for a CPIC guideline, with a link when supplied.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -187,7 +187,7 @@ crate::serde_object::object_record! {
     }
 }
 crate::serde_object::object_record! {
-    /// Source-native PgxGuidelineReference fields; no clinical interpretation.
+    /// CPIC guideline name, URL and the drugs and genes it covers.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -213,7 +213,7 @@ crate::serde_object::object_record! {
     }
 }
 crate::serde_object::object_record! {
-    /// Source-native PgxDiplotypeResult fields; no clinical interpretation.
+    /// CPIC lookup result describing a diplotype, its allele functions and the resulting gene-level activity or phenotype.
     /// ```compile_fail
     /// fn interpret(value: biodata::PgxDiplotypeResult) -> biodata::Statement { value }
     /// ```
@@ -223,7 +223,7 @@ crate::serde_object::object_record! {
     pub struct PgxDiplotypeResult {
         /// Gene symbol supplied by CPIC.
         pub genesymbol: GeneSymbol,
-        /// Reported diplotype text.
+        /// Pair of alleles used for the CPIC lookup.
         pub diplotype: Box<str>,
         /// Function label for the first allele.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
@@ -237,7 +237,7 @@ crate::serde_object::object_record! {
         /// Activity value for the second allele as text.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub activityvalue2: Option<Box<str>>,
-        /// Reported total activity score as text.
+        /// Combined activity score for the two alleles, stored as text.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub totalactivityscore: Option<Box<str>>,
         /// Description of the diplotype result.
@@ -246,7 +246,7 @@ crate::serde_object::object_record! {
         /// Allele counts grouped by gene and allele label.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub diplotypekey: Option<BTreeMap<super::PgxGeneKey, BTreeMap<Box<str>, u32>>>,
-        /// Reported gene result text.
+        /// Gene-level result associated with the diplotype, such as a metabolizer phenotype.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub generesult: Option<Box<str>>,
         /// Electronic health record priority text.

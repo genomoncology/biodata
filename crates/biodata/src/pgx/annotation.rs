@@ -2,7 +2,7 @@ use crate::ClinPgxAccession;
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};
 crate::serde_object::object_record! {
-    /// Source-native PgxObjectReference fields; no clinical interpretation.
+    /// ClinPGx reference to a related record, identified by its accession and optional object class, name or symbol.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -16,7 +16,7 @@ crate::serde_object::object_record! {
         pub obj_cls: Option<Box<str>>,
         /// Published record identifier.
         pub id: ClinPgxAccession,
-        /// Display name supplied by the source.
+        /// Name of the related ClinPGx record.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -31,7 +31,7 @@ crate::serde_object::object_record! {
     }
 }
 crate::serde_object::object_record! {
-    /// Source-native PgxCrossReference fields; no clinical interpretation.
+    /// Reference to a record in an external resource, with the resource name and target identifier when supplied.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -49,7 +49,7 @@ crate::serde_object::object_record! {
         #[cfg_attr(feature = "schema", schemars(extend("format" = "uri")))]
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub _url: Option<Box<str>>,
-        /// Display name supplied by the source.
+        /// Label supplied for the external record.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -58,7 +58,7 @@ crate::serde_object::object_record! {
     }
 }
 crate::serde_object::object_record! {
-    /// Native location diplotype reference; its numeric ID is not a ClinPGx accession.
+    /// Numeric identifier for a diplotype attached to a ClinPGx location.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -68,7 +68,7 @@ crate::serde_object::object_record! {
     }
 }
 crate::serde_object::object_record! {
-    /// Source-native PgxLocation fields; no clinical interpretation.
+    /// The locus and related objects that ClinPGx attaches to an annotation.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -96,7 +96,7 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub chromosome_name: Option<Box<str>>,
-        /// Reported copy number as text from ClinPGx's `copyNumber`.
+        /// Number of copies given for the location, with its original spelling from ClinPGx's `copyNumber`.
         #[cfg_attr(feature = "serde", serde(rename = "copyNumber"))]
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub copy_number: Option<Box<str>>,
@@ -140,7 +140,7 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub ref_seq_cross_reference: Option<PgxCrossReference>,
-        /// Reported integer position on the RefSeq reference from ClinPGx's `refSeqPosition`.
+        /// Integer coordinate supplied on the linked RefSeq reference from ClinPGx's `refSeqPosition`.
         #[cfg_attr(feature = "serde", serde(rename = "refSeqPosition"))]
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub ref_seq_position: Option<i64>,
@@ -158,7 +158,7 @@ crate::serde_object::object_record! {
         #[cfg_attr(feature = "serde", serde(rename = "type"))]
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub kind: Option<Box<str>>,
-        /// Linked variant reference.
+        /// ClinPGx record for the variant at this location.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -167,7 +167,7 @@ crate::serde_object::object_record! {
     }
 }
 crate::serde_object::object_record! {
-    /// Source-native PgxEvidenceTerm fields; no clinical interpretation.
+    /// The term and optional qualifiers that ClinPGx uses for an evidence level.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -177,7 +177,7 @@ crate::serde_object::object_record! {
         /// Resource name as text.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub resource: Option<Box<str>>,
-        /// Evidence term label.
+        /// Label used to display this evidence rating.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub term: Option<Box<str>>,
         /// Identifier for the evidence term from ClinPGx's `termId`.
@@ -199,7 +199,7 @@ crate::serde_object::object_record! {
     }
 }
 crate::serde_object::object_record! {
-    /// Source-native PgxAnnotationHeader fields; no clinical interpretation.
+    /// The short ClinPGx clinical annotation record returned in a list.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -209,14 +209,14 @@ crate::serde_object::object_record! {
         /// ClinPGx accession for the annotation from ClinPGx's `accessionId`.
         #[cfg_attr(feature = "serde", serde(rename = "accessionId"))]
         pub accession_id: ClinPgxAccession,
-        /// Reported level of evidence from ClinPGx's `levelOfEvidence`.
+        /// Evidence rating assigned to the annotation from ClinPGx's `levelOfEvidence`.
         #[cfg_attr(feature = "serde", serde(rename = "levelOfEvidence"))]
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub level_of_evidence: Option<PgxEvidenceTerm>,
-        /// Reported annotation location.
+        /// The locus and related sequence records covered by the annotation.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub location: Option<PgxLocation>,
-        /// Display name supplied by the source.
+        /// Title of the listed clinical annotation.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub name: Option<Box<str>>,
         /// References to related chemicals from ClinPGx's `relatedChemicals`.
@@ -244,7 +244,7 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
         pub related_labels: Box<[PgxObjectReference]>,
-        /// Annotation type labels.
+        /// Categories of clinical claims covered by the annotation.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[_]>::is_empty")
@@ -253,7 +253,7 @@ crate::serde_object::object_record! {
     }
 }
 crate::serde_object::object_record! {
-    /// Source-native PgxAnnotationReference fields; no clinical interpretation.
+    /// Reference to a ClinPGx annotation without its full evidence and location details.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -263,7 +263,7 @@ crate::serde_object::object_record! {
         pub obj_cls: Box<str>,
         /// Published record identifier.
         pub id: ClinPgxAccession,
-        /// Display name supplied by the source.
+        /// Title of the annotation being referenced.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub name: Option<Box<str>>,
         /// List of raw cross-reference values from ClinPGx's `crossReferences`.
