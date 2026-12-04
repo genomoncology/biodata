@@ -3,11 +3,13 @@ mod age;
 mod faers;
 pub use age::FaersAgeUnit;
 mod maude;
+mod values;
 pub use faers::{
     FaersDrug, FaersIdentifiers, FaersPatient, FaersReaction, FaersReport, FaersReporter,
     FaersSeriousness,
 };
 pub use maude::{MaudeDevice, MaudeNarrative, MaudeReport};
+pub use values::{FaersSeriousnessFlag, FaersSeriousnessStatus, ReportDate};
 /// Opaque published digits with source carried separately, never a prefixed wrapper.
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub struct ReportId(Box<str>);

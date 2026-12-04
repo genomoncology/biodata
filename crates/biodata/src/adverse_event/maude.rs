@@ -1,4 +1,4 @@
-use super::ReportId;
+use super::{ReportDate, ReportId};
 #[cfg(feature = "serde")]
 use serde::Serialize;
 crate::serde_object::object_record! {
@@ -7,150 +7,150 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct MaudeDevice {
-        /// Native device_sequence_number string, including a present empty value.
+        /// Source sequence, retaining present empty text.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub device_sequence_number: Option<Box<str>>,
-        /// Native brand_name string, including a present empty value.
+        pub sequence: Option<Box<str>>,
+        /// Source brand name, retaining present empty text.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub brand_name: Option<Box<str>>,
-        /// Native generic_name string, including a present empty value.
+        /// Source generic name, retaining present empty text.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub generic_name: Option<Box<str>>,
-        /// Native manufacturer_d_name string, including a present empty value.
+        /// Source manufacturer, retaining present empty text.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub manufacturer_d_name: Option<Box<str>>,
-        /// Native device_report_product_code string, including a present empty value.
+        pub manufacturer: Option<Box<str>>,
+        /// Source product code, retaining present empty text.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub device_report_product_code: Option<Box<str>>,
-        /// Native model_number string, including a present empty value.
+        pub product_code: Option<Box<str>>,
+        /// Source model number, retaining present empty text.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub model_number: Option<Box<str>>,
-        /// Native catalog_number string, including a present empty value.
+        /// Source catalog number, retaining present empty text.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub catalog_number: Option<Box<str>>,
-        /// Native udi_di string, including a present empty value.
+        /// Source udi di, retaining present empty text.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub udi_di: Option<Box<str>>,
-        /// Native udi_public string, including a present empty value.
+        /// Source udi public, retaining present empty text.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub udi_public: Option<Box<str>>,
-        /// Native lot_number string, including a present empty value.
+        /// Source lot number, retaining present empty text.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub lot_number: Option<Box<str>>,
-        /// Native device_operator string, including a present empty value.
+        /// Source device operator, retaining present empty text.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub device_operator: Option<Box<str>>,
-        /// Native implant_flag string, including a present empty value.
+        /// Source implant flag, retaining present empty text.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub implant_flag: Option<Box<str>>,
-        /// Native implant_date_year string, including a present empty value.
+        /// Source implanted, with the original text when the date cannot be checked.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub implant_date_year: Option<Box<str>>,
-        /// Native date_removed_flag string, including a present empty value.
+        pub implanted: Option<ReportDate>,
+        /// Source removal flag, retaining present empty text.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub date_removed_flag: Option<Box<str>>,
-        /// Native date_removed_year string, including a present empty value.
+        pub removal_flag: Option<Box<str>>,
+        /// Source removed, with the original text when the date cannot be checked.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub date_removed_year: Option<Box<str>>,
-        /// Native device_age_text string, including a present empty value.
+        pub removed: Option<ReportDate>,
+        /// Source device age text, retaining present empty text.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub device_age_text: Option<Box<str>>,
-        /// Native expiration_date_of_device string, including a present empty value.
+        /// Source expiration date, with the original text when the date cannot be checked.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub expiration_date_of_device: Option<Box<str>>,
-        /// Native device_availability string, including a present empty value.
+        pub expiration_date: Option<ReportDate>,
+        /// Source availability, retaining present empty text.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub device_availability: Option<Box<str>>,
-        /// Native device_evaluated_by_manufacturer string, including a present empty value.
+        pub availability: Option<Box<str>>,
+        /// Source manufacturer evaluation, retaining present empty text.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub device_evaluated_by_manufacturer: Option<Box<str>>,
-        /// Native device_event_key string, including a present empty value.
+        pub manufacturer_evaluation: Option<Box<str>>,
+        /// Source device event id, retaining present empty text.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub device_event_key: Option<Box<str>>,
-        /// Native date_received string, including a present empty value.
+        pub device_event_id: Option<Box<str>>,
+        /// Source received, with the original text when the date cannot be checked.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub date_received: Option<Box<str>>,
-        /// Native other_id_number string, including a present empty value.
+        pub received: Option<ReportDate>,
+        /// Source other id, retaining present empty text.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub other_id_number: Option<Box<str>>,
-        /// Native combination_product_flag string, including a present empty value.
+        pub other_id: Option<Box<str>>,
+        /// Source combination product flag, retaining present empty text.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub combination_product_flag: Option<Box<str>>,
-        /// Native serviced_by_3rd_party_flag string, including a present empty value.
+        /// Source third party service flag, retaining present empty text.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub serviced_by_3rd_party_flag: Option<Box<str>>,
+        pub third_party_service_flag: Option<Box<str>>,
     }
 }
 crate::serde_object::object_record! {
@@ -159,25 +159,25 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct MaudeNarrative {
-        /// Native mdr_text_key string, including a present empty value.
+        /// Source narrative id, retaining present empty text.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub mdr_text_key: Option<Box<str>>,
-        /// Native patient_sequence_number string, including a present empty value.
+        pub narrative_id: Option<Box<str>>,
+        /// Source patient sequence, retaining present empty text.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub patient_sequence_number: Option<Box<str>>,
-        /// Native text_type_code string, including a present empty value.
+        pub patient_sequence: Option<Box<str>>,
+        /// Source kind code, retaining present empty text.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub text_type_code: Option<Box<str>>,
-        /// Native text string, including a present empty value.
+        pub kind_code: Option<Box<str>>,
+        /// Source text, retaining present empty text.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -192,61 +192,61 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct MaudeReport {
         /// Opaque native report key.
-        pub mdr_report_key: ReportId,
-        /// Native report_number string, including a present empty value.
+        pub report_id: ReportId,
+        /// Source report number, retaining present empty text.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub report_number: Option<Box<str>>,
-        /// Native event_type string, including a present empty value.
+        /// Source event type, retaining present empty text.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub event_type: Option<Box<str>>,
-        /// Native date_of_event string, including a present empty value.
+        /// Source event date, with the original text when the date cannot be checked.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub date_of_event: Option<Box<str>>,
-        /// Native date_received string, including a present empty value.
+        pub event_date: Option<ReportDate>,
+        /// Source received, with the original text when the date cannot be checked.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub date_received: Option<Box<str>>,
-        /// Native report_date string, including a present empty value.
+        pub received: Option<ReportDate>,
+        /// Source report date, with the original text when the date cannot be checked.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub report_date: Option<Box<str>>,
-        /// Native date_report string, including a present empty value.
+        pub report_date: Option<ReportDate>,
+        /// Source reported, with the original text when the date cannot be checked.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub date_report: Option<Box<str>>,
-        /// Native date_report_to_fda string, including a present empty value.
+        pub reported: Option<ReportDate>,
+        /// Source reported to fda, with the original text when the date cannot be checked.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub date_report_to_fda: Option<Box<str>>,
-        /// Native number_devices_in_event string, including a present empty value.
+        pub reported_to_fda: Option<ReportDate>,
+        /// Source reported device count, retaining present empty text.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub number_devices_in_event: Option<Box<str>>,
-        /// Native number_patients_in_event string, including a present empty value.
+        pub reported_device_count: Option<Box<str>>,
+        /// Source reported patient count, retaining present empty text.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub number_patients_in_event: Option<Box<str>>,
+        pub reported_patient_count: Option<Box<str>>,
         /// Ordered native device array.
         #[cfg_attr(
             feature = "serde",

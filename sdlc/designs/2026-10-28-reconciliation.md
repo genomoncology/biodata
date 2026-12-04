@@ -772,6 +772,9 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `text` in `src/text_literal.rs` | `text!(literal)` forces validation during const evaluation; invalid literals cannot compile. |
 | `ProteinRangeError` in `src/hgvs/protein.rs` | Ticket 0024: `ProteinRange::new(first, last)` refuses a last position that does not lie after the first, with code `hgvs.protein_range.order`. One site is written through `ProteinRange::from(site)`. The HGVS parser checks range order through this constructor and still reports a disordered range as `hgvs.protein_edit.invalid`, so this code never reaches a parse result. The error type has no schema and is never serialized. |
 | `TrialIdentifier` in `src/trial_detail.rs` | A trial cross-reference with the publisher's original identifier type. |
+| `FaersSeriousnessFlag` in `src/adverse_event/values.rs` | Ticket 0029: pair a flag’s meaning with the source code, including unknown and empty codes. |
+| `FaersSeriousnessStatus` in `src/adverse_event/values.rs` | Ticket 0029: distinguish recorded, not recorded and unrecognized flags. |
+| `ReportDate` in `src/adverse_event/values.rs` | Ticket 0029: hold a checked date at the source precision or the unchanged source text. |
 
 ## Approved author namespace removal
 
