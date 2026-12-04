@@ -1,0 +1,49 @@
+{
+  "$defs": {
+    "PartialDate": {
+      "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
+      "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.report-date/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "An adverse-event date at its stated precision, or source text that could not be parsed.",
+  "oneOf": [
+    {
+      "description": "Checked calendar date.",
+      "properties": {
+        "kind": {
+          "const": "date",
+          "type": "string"
+        },
+        "value": {
+          "$ref": "#/$defs/PartialDate"
+        }
+      },
+      "required": [
+        "kind",
+        "value"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Unchanged text, including a present empty value.",
+      "properties": {
+        "kind": {
+          "const": "source_text",
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "value"
+      ],
+      "type": "object"
+    }
+  ],
+  "title": "ReportDate"
+}

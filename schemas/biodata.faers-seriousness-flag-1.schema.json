@@ -1,0 +1,35 @@
+{
+  "$defs": {
+    "FaersSeriousnessStatus": {
+      "description": "Meaning of an individual FAERS seriousness flag.",
+      "enum": [
+        "recorded",
+        "not_recorded",
+        "unrecognized"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Code 1 records the outcome.",
+        " Code 2 leaves the outcome unrecorded.",
+        " Any other code, including an empty string."
+      ]
+    }
+  },
+  "$id": "biodata.faers-seriousness-flag/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A FAERS seriousness flag with its original code and meaning.",
+  "properties": {
+    "code": {
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/FaersSeriousnessStatus"
+    }
+  },
+  "required": [
+    "status",
+    "code"
+  ],
+  "title": "FaersSeriousnessFlag",
+  "type": "object"
+}

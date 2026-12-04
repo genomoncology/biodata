@@ -3,29 +3,29 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "One unchanged native narrative; never truncate an oversized row.",
   "properties": {
-    "mdr_text_key": {
-      "description": "Native mdr_text_key string, including a present empty value.",
+    "kind_code": {
+      "description": "Source kind code, retaining present empty text.",
       "type": [
         "string",
         "null"
       ]
     },
-    "patient_sequence_number": {
-      "description": "Native patient_sequence_number string, including a present empty value.",
+    "narrative_id": {
+      "description": "Source narrative id, retaining present empty text.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "patient_sequence": {
+      "description": "Source patient sequence, retaining present empty text.",
       "type": [
         "string",
         "null"
       ]
     },
     "text": {
-      "description": "Native text string, including a present empty value.",
-      "type": [
-        "string",
-        "null"
-      ]
-    },
-    "text_type_code": {
-      "description": "Native text_type_code string, including a present empty value.",
+      "description": "Source text, retaining present empty text.",
       "type": [
         "string",
         "null"

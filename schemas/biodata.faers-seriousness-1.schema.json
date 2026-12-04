@@ -1,49 +1,105 @@
 {
+  "$defs": {
+    "FaersSeriousnessFlag": {
+      "description": "A FAERS seriousness flag with its original code and meaning.",
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/FaersSeriousnessStatus"
+        }
+      },
+      "required": [
+        "status",
+        "code"
+      ],
+      "type": "object"
+    },
+    "FaersSeriousnessStatus": {
+      "description": "Meaning of an individual FAERS seriousness flag.",
+      "enum": [
+        "recorded",
+        "not_recorded",
+        "unrecognized"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Code 1 records the outcome.",
+        " Code 2 leaves the outcome unrecorded.",
+        " Any other code, including an empty string."
+      ]
+    }
+  },
   "$id": "biodata.faers-seriousness/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "Independent overlapping report-level flags; no CTCAE or reaction-outcome conversion.",
   "properties": {
-    "congenitalanomali": {
-      "description": "Native congenitalanomali string, including a present empty value.",
-      "type": [
-        "string",
-        "null"
-      ]
+    "congenital_anomaly": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FaersSeriousnessFlag"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Whether a congenital anomaly was recorded."
     },
     "death": {
-      "description": "Native death string, including a present empty value.",
-      "type": [
-        "string",
-        "null"
-      ]
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FaersSeriousnessFlag"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Whether death was recorded."
     },
-    "disabling": {
-      "description": "Native disabling string, including a present empty value.",
-      "type": [
-        "string",
-        "null"
-      ]
+    "disability": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FaersSeriousnessFlag"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Whether disability was recorded."
     },
     "hospitalization": {
-      "description": "Native hospitalization string, including a present empty value.",
-      "type": [
-        "string",
-        "null"
-      ]
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FaersSeriousnessFlag"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Whether hospitalization was recorded."
     },
-    "lifethreatening": {
-      "description": "Native lifethreatening string, including a present empty value.",
-      "type": [
-        "string",
-        "null"
-      ]
+    "life_threatening": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FaersSeriousnessFlag"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Whether a life-threatening condition was recorded."
     },
     "other": {
-      "description": "Native other string, including a present empty value.",
-      "type": [
-        "string",
-        "null"
-      ]
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FaersSeriousnessFlag"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Whether another serious outcome was recorded."
     }
   },
   "title": "FaersSeriousness",

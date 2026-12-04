@@ -1,0 +1,49 @@
+{
+  "$defs": {
+    "IdentifierNamespace": {
+      "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.trial-identifier/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A publisher-provided trial cross-reference with its native identifier type.",
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/Text",
+      "description": "Native identifier value, with its original scalar type and precision."
+    },
+    "id_type": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Type reported by the publisher, when provided."
+    },
+    "namespace": {
+      "$ref": "#/$defs/IdentifierNamespace",
+      "description": "Native authority spelling; the literal unknown carries an unstated authority."
+    }
+  },
+  "required": [
+    "namespace",
+    "id"
+  ],
+  "title": "TrialIdentifier",
+  "type": "object",
+  "x-identifier": true
+}
