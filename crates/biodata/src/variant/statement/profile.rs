@@ -65,7 +65,7 @@ impl TryFrom<ExpressionFields> for ProfileExpression {
     }
 }
 impl ProfileExpression {
-    /// Parse CIViC rawName, whose leaves are #VID identifiers.
+    /// Parse the expression from CIViC's `rawName`, whose leaves are #VID identifiers.
     pub fn civic(source: Text) -> Result<Self, Error> {
         let mut parser = Parser {
             rest: source.as_str().trim(),
