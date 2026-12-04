@@ -43,7 +43,7 @@ errors! {
     /// The checked value was rejected.
     ProteinBoundAbsent => "protein.bound.absent",
 
-    /// A source-native study identity or timestamp failed its grammar.
+    /// The study identifier or import timestamp did not match its documented format.
     StudyValueInvalid => "study.value.invalid",
     /// Invalid amino-acid residue text.
     ProteinResidueInvalid => "protein.residue.invalid",
@@ -57,11 +57,11 @@ errors! {
     ComplexPortalIdInvalid => "id.complex_portal.invalid",
     /// Invalid ClinPGx object accession.
     ClinPgxAccession => "id.clinpgx.invalid",
-    /// A source-native diagnostic identifier failed its grammar.
+    /// The publisher's diagnostic identifier did not match its documented format.
     DiagnosticIdInvalid => "diagnostic.id.invalid",
-    /// A published native drug identifier was invalid.
+    /// The identifier did not match the drug publisher's format.
     DrugIdInvalid => "drug.id.invalid",
-    /// Neither a source gene nor native target identifies the relation.
+    /// The relation did not name a gene or a publisher-specific target.
     DrugTargetAbsent => "drug.target_absent",
     /// Interaction provenance repeats a primary or further attribution.
     DrugAttributionDuplicate => "drug.attribution_duplicate",
@@ -81,9 +81,9 @@ errors! {
     VariantRefInvalid => "variant.reference.invalid",
     /// A profile expression has invalid syntax or relations.
     ProfileExpressionInvalid => "variant.profile.expression_invalid",
-    /// A profile expression references an absent native member.
+    /// The expression names a member missing from the profile.
     ProfileMemberMissing => "variant.profile.member_missing",
-    /// A profile repeats a native member identifier.
+    /// The profile repeats the identifier of a member.
     ProfileMemberDuplicate => "variant.profile.member_duplicate",
     /// A concept identifier lacks a checked prefix or local part.
     CurieInvalid => "concept.curie.invalid",
@@ -211,7 +211,7 @@ errors! {
     TextControl => "text.control",
     /// Text exceeded its constructor character cap.
     TextTooLong => "text.too_long",
-    /// A native document upload timestamp failed its grammar.
+    /// The document upload time did not match the registry format.
     TrialUploadTimeInvalid => "trial.upload_time.invalid",
     /// Text contained no non-whitespace characters.
     TextEmpty => "text.empty",
