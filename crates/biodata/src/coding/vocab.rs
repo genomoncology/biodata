@@ -2,8 +2,8 @@
 use crate::{AlleleOrigin, ClassificationType, ReviewStatus};
 
 macro_rules! codes {
-    (frozen $name:ident { $($variant:ident => $code:literal),+ $(,)? }) => {
-        codes!(@define [Hash] $name { $($variant => $code),+ });
+    (frozen $name:ident, $doc:literal { $($(#[$variant_doc:meta])* $variant:ident => $code:literal),+ $(,)? }) => {
+        codes!(@define [Hash] $name, $doc { $($(#[$variant_doc])* $variant => $code),+ });
         impl $name {
             /// Canonical wire spelling from the closed vocabulary.
             pub const fn as_str(self) -> &'static str { self.code() }
@@ -19,14 +19,18 @@ macro_rules! codes {
         }
     };
 
-    ($name:ident { $($variant:ident => $code:literal),+ $(,)? }) => {
-        codes!(@define [] $name { $($variant => $code),+ });
+    ($name:ident, $doc:literal { $($(#[$variant_doc:meta])* $variant:ident => $code:literal),+ $(,)? }) => {
+        codes!(@define [] $name, $doc { $($(#[$variant_doc])* $variant => $code),+ });
     };
-    (@define [$($extra:path),*] $name:ident { $($variant:ident => $code:literal),+ $(,)? }) => {
+    (@define [$($extra:path),*] $name:ident, $doc:literal { $($(#[$variant_doc:meta])* $variant:ident => $code:literal),+ $(,)? }) => {
         #[derive(Clone, Copy, Debug, PartialEq, Eq $(, $extra)*)]
-        #[expect(missing_docs, reason = "each variant spells its documented code")]
+        #[doc = $doc]
         #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
-        pub enum $name { $(#[cfg_attr(feature = "serde", serde(rename = $code))] $variant),+ }
+        pub enum $name {
+            $($(#[$variant_doc])*
+              #[cfg_attr(feature = "serde", serde(rename = $code))]
+              $variant),+
+        }
 
         impl $name {
             /// Published code text.
@@ -41,41 +45,115 @@ macro_rules! codes {
     };
 }
 
-codes!(frozen AcmgAmp2015Code {
-    Pathogenic => "pathogenic", LikelyPathogenic => "likely_pathogenic",
-    UncertainSignificance => "uncertain_significance", LikelyBenign => "likely_benign",
+codes!(frozen AcmgAmp2015Code, "Variant classification code from the 2015 ACMG/AMP guidelines." {
+    /// Pathogenic.
+    Pathogenic => "pathogenic",
+    /// Likely pathogenic.
+    LikelyPathogenic => "likely_pathogenic",
+    /// Classification of uncertain significance.
+    UncertainSignificance => "uncertain_significance",
+    /// Likely benign.
+    LikelyBenign => "likely_benign",
+    /// Benign.
     Benign => "benign",
 });
-codes!(frozen ClingenLowPenetrance2024Code {
+codes!(frozen ClingenLowPenetrance2024Code, "Variant classification code from the 2024 ClinGen guidance on low penetrance and risk alleles." {
+    /// Pathogenic, low penetrance.
     PathogenicLowPenetrance => "pathogenic_low_penetrance",
+    /// Likely pathogenic, low penetrance.
     LikelyPathogenicLowPenetrance => "likely_pathogenic_low_penetrance",
+    /// Established risk allele.
     EstablishedRiskAllele => "established_risk_allele",
+    /// Likely risk allele.
     LikelyRiskAllele => "likely_risk_allele",
+    /// Uncertain risk allele.
     UncertainRiskAllele => "uncertain_risk_allele",
 });
-codes!(frozen AmpAscoCap2017TierCode {
-    TierI => "tier_i", TierIi => "tier_ii", TierIii => "tier_iii", TierIv => "tier_iv",
+codes!(frozen AmpAscoCap2017TierCode, "Tier code from the 2017 AMP/ASCO/CAP guidelines." {
+    /// Tier I.
+    TierI => "tier_i",
+    /// Tier II.
+    TierIi => "tier_ii",
+    /// Tier III.
+    TierIii => "tier_iii",
+    /// Tier IV.
+    TierIv => "tier_iv",
 });
-codes!(frozen AmpAscoCap2017LevelCode {
-    LevelA => "level_a", LevelB => "level_b", LevelC => "level_c", LevelD => "level_d",
+codes!(frozen AmpAscoCap2017LevelCode, "Evidence level code from the 2017 AMP/ASCO/CAP guidelines." {
+    /// Evidence level A.
+    LevelA => "level_a",
+    /// Evidence level B.
+    LevelB => "level_b",
+    /// Evidence level C.
+    LevelC => "level_c",
+    /// Evidence level D.
+    LevelD => "level_d",
 });
-codes!(frozen ClingenCgcVicc2022Code {
-    Oncogenic => "oncogenic", LikelyOncogenic => "likely_oncogenic",
-    UncertainSignificance => "uncertain_significance", LikelyBenign => "likely_benign",
+codes!(frozen ClingenCgcVicc2022Code, "Somatic variant classification code from the 2022 ClinGen/CGC/VICC guidelines." {
+    /// Oncogenic.
+    Oncogenic => "oncogenic",
+    /// Likely oncogenic.
+    LikelyOncogenic => "likely_oncogenic",
+    /// Classification of uncertain significance.
+    UncertainSignificance => "uncertain_significance",
+    /// Likely benign.
+    LikelyBenign => "likely_benign",
+    /// Benign.
     Benign => "benign",
 });
-codes!(frozen CivicEvidenceLevelCode { A => "a", B => "b", C => "c", D => "d", E => "e" });
-codes!(frozen OncokbLevelCode {
-    Level1 => "level_1", Level2 => "level_2", Level3a => "level_3a",
-    Level3b => "level_3b", Level4 => "level_4", LevelR1 => "level_r1",
-    LevelR2 => "level_r2", LevelDx1 => "level_dx1", LevelDx2 => "level_dx2",
-    LevelDx3 => "level_dx3", LevelPx1 => "level_px1", LevelPx2 => "level_px2",
+codes!(frozen CivicEvidenceLevelCode, "Evidence level code used by CIViC." {
+    /// CIViC evidence level A.
+    A => "a",
+    /// CIViC evidence level B.
+    B => "b",
+    /// CIViC evidence level C.
+    C => "c",
+    /// CIViC evidence level D.
+    D => "d",
+    /// CIViC evidence level E.
+    E => "e",
+});
+codes!(frozen OncokbLevelCode, "Evidence level code used by OncoKB." {
+    /// OncoKB evidence level 1.
+    Level1 => "level_1",
+    /// OncoKB evidence level 2.
+    Level2 => "level_2",
+    /// OncoKB evidence level 3A.
+    Level3a => "level_3a",
+    /// OncoKB evidence level 3B.
+    Level3b => "level_3b",
+    /// OncoKB evidence level 4.
+    Level4 => "level_4",
+    /// OncoKB evidence level R1.
+    LevelR1 => "level_r1",
+    /// OncoKB evidence level R2.
+    LevelR2 => "level_r2",
+    /// OncoKB evidence level DX1.
+    LevelDx1 => "level_dx1",
+    /// OncoKB evidence level DX2.
+    LevelDx2 => "level_dx2",
+    /// OncoKB evidence level DX3.
+    LevelDx3 => "level_dx3",
+    /// OncoKB evidence level PX1.
+    LevelPx1 => "level_px1",
+    /// OncoKB evidence level PX2.
+    LevelPx2 => "level_px2",
+    /// OncoKB evidence level PX3.
     LevelPx3 => "level_px3",
 });
-codes!(frozen OncokbOncogenicityCode {
-    Oncogenic => "oncogenic", LikelyOncogenic => "likely_oncogenic",
-    LikelyNeutral => "likely_neutral", Inconclusive => "inconclusive",
-    Resistance => "resistance", Unknown => "unknown",
+codes!(frozen OncokbOncogenicityCode, "Oncogenicity code used by OncoKB." {
+    /// Oncogenic.
+    Oncogenic => "oncogenic",
+    /// Likely oncogenic.
+    LikelyOncogenic => "likely_oncogenic",
+    /// Likely neutral.
+    LikelyNeutral => "likely_neutral",
+    /// Inconclusive.
+    Inconclusive => "inconclusive",
+    /// Resistance.
+    Resistance => "resistance",
+    /// Unknown.
+    Unknown => "unknown",
 });
 /// A ClinVar classification type that carries an actual classification.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -113,19 +191,47 @@ impl ClinvarClassificationCode {
         self.0
     }
 }
-codes!(HpoInheritanceCode {
-    AutosomalDominant => "HP:0000006", AutosomalRecessive => "HP:0000007",
-    XLinked => "HP:0001417", Mitochondrial => "HP:0001427",
+codes!(HpoInheritanceCode, "Mode of inheritance identified by a Human Phenotype Ontology accession." {
+    /// Autosomal dominant inheritance.
+    AutosomalDominant => "HP:0000006",
+    /// Autosomal recessive inheritance.
+    AutosomalRecessive => "HP:0000007",
+    /// X-linked inheritance.
+    XLinked => "HP:0001417",
+    /// Mitochondrial inheritance.
+    Mitochondrial => "HP:0001427",
+    /// Semidominant inheritance.
     Semidominant => "HP:0032113",
 });
-codes!(ClingenGeneValidity2017Code {
-    Definitive => "definitive", Strong => "strong", Moderate => "moderate",
-    Limited => "limited", Disputed => "disputed", Refuted => "refuted",
+codes!(ClingenGeneValidity2017Code, "Gene-disease validity classification code used by ClinGen." {
+    /// Definitive.
+    Definitive => "definitive",
+    /// Strong.
+    Strong => "strong",
+    /// Moderate.
+    Moderate => "moderate",
+    /// Limited.
+    Limited => "limited",
+    /// Disputed.
+    Disputed => "disputed",
+    /// Refuted.
+    Refuted => "refuted",
+    /// No known disease relationship.
     NoKnownDiseaseRelationship => "no_known_disease_relationship",
 });
-codes!(ClingenDosageScoreCode {
-    Zero => "0", One => "1", Two => "2", Three => "3",
-    Thirty => "30", Forty => "40",
+codes!(ClingenDosageScoreCode, "Dosage sensitivity score code used by ClinGen." {
+    /// Dosage sensitivity score 0.
+    Zero => "0",
+    /// Dosage sensitivity score 1.
+    One => "1",
+    /// Dosage sensitivity score 2.
+    Two => "2",
+    /// Dosage sensitivity score 3.
+    Three => "3",
+    /// Dosage sensitivity score 30.
+    Thirty => "30",
+    /// Dosage sensitivity score 40.
+    Forty => "40",
 });
 
 pub(super) fn review_code(value: ReviewStatus) -> &'static str {
