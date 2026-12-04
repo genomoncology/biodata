@@ -102,8 +102,11 @@ pub enum RegionKind {
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[cfg_attr(feature = "schema", schemars(!try_from))]
 pub struct Region {
+    /// Whether the numbered region is an exon or an intron.
     kind: RegionKind,
+    /// One-based position of the region in the stated series.
     number: Position1,
+    /// Total number of exons or introns in the stated series.
     total: Position1,
 }
 
