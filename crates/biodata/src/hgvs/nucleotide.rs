@@ -166,7 +166,10 @@ impl schemars::JsonSchema for PositionAnchor {
         {
             for (field, description) in [
                 ("number", "Written one-based nucleotide position."),
-                ("upstream", "Number of nucleotides before the reference point."),
+                (
+                    "upstream",
+                    "Number of nucleotides before the reference point.",
+                ),
                 ("after_stop", "Number of nucleotides after the stop."),
             ] {
                 let mut properties = std::collections::BTreeMap::new();
