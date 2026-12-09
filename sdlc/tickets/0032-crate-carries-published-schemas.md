@@ -8,7 +8,7 @@ With the `schema` feature, `biodata::schema::published()` returns each published
 
 ## Why
 
-BioMCP serves 83 `biodata.*` schema documents and today generates its own copies, 40 of which differ in text from the files published here under the same ID. BioMCP will serve these documents from this crate instead (biomcp-redux 1439), so one ID names one document. First step of finishing the move of BioMCP's content types into BioData (Ian, 2026-12-03 and 2026-12-09).
+BioMCP serves 83 `biodata.*` schema documents and today generates its own copies, 40 of which differ in text from the files published here under the same ID. BioMCP will serve these documents from this crate instead (biomcp-redux 1438), so one ID names one document. First step of finishing the move of BioMCP's content types into BioData (Ian, 2026-12-03 and 2026-12-09).
 
 ## Starts from
 
