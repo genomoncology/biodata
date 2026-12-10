@@ -82,7 +82,7 @@
       "description": "Registered enrollment with the registry's own actual or estimated qualifier; never a\nderived number.",
       "properties": {
         "count": {
-          "description": "Participants enrolled or planned, as registered.",
+          "description": "Participants enrolled, or expected to enroll when estimated, as registered.",
           "format": "uint64",
           "minimum": 0,
           "type": "integer"

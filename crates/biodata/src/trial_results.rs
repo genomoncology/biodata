@@ -13,7 +13,7 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct TrialEnrollment {
-        /// Participants enrolled or planned, as registered.
+        /// Participants enrolled, or expected to enroll when estimated, as registered.
         pub count: u64,
         /// The registry's actual or estimated qualifier, the same pair it uses for dates.
         #[cfg_attr(
