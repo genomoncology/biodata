@@ -1,0 +1,8 @@
+{
+  "$id": "biodata.orcid-client-id/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A checked native ORCID client application identifier. The parser additionally validates ORCID checksums for legacy numeric identifiers.",
+  "pattern": "^(APP-[A-Z0-9]{16}|[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X])$",
+  "title": "OrcidClientId",
+  "type": "string"
+}

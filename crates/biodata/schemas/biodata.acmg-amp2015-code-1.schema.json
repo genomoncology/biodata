@@ -1,0 +1,21 @@
+{
+  "$id": "biodata.acmg-amp2015-code/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Variant classification code from the 2015 ACMG/AMP guidelines.",
+  "enum": [
+    "pathogenic",
+    "likely_pathogenic",
+    "uncertain_significance",
+    "likely_benign",
+    "benign"
+  ],
+  "title": "AcmgAmp2015Code",
+  "type": "string",
+  "x-enum-descriptions": [
+    "The evidence supports a disease-causing effect in the stated condition.",
+    "The evidence favors a disease-causing effect but does not reach the pathogenic classification.",
+    "Available evidence cannot establish a disease-causing or benign effect.",
+    "The evidence favors a benign effect but does not reach the benign classification.",
+    "The evidence supports that the variant does not cause the stated condition."
+  ]
+}

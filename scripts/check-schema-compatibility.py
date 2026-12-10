@@ -338,7 +338,8 @@ def main():
     check_choices(current)
     (args.output / "candidate.json").write_text(json.dumps(current, sort_keys=True, indent=2) + "\n")
     if args.checked_in:
-        checked_in_schemas(ROOT / "schemas", current, args.checked_in)
+        checked_in_schemas(ROOT / "schemas", current, args.checked_in,
+                           ROOT / "crates/biodata/schemas")
     if args.choices_only:
         return
     with tempfile.TemporaryDirectory(prefix="biodata-schema-baseline-") as folder:

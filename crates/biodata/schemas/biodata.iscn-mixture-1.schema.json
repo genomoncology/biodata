@@ -1,0 +1,15 @@
+{
+  "$id": "biodata.iscn-mixture/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The stated relationship between clones.",
+  "enum": [
+    "mosaic",
+    "chimera"
+  ],
+  "title": "Mixture",
+  "type": "string",
+  "x-enum-descriptions": [
+    "A mosaic, written mos.",
+    "A chimera, written chi."
+  ]
+}

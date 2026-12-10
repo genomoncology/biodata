@@ -1,0 +1,87 @@
+{
+  "$defs": {
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.cell-line-xref/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Cross-reference to an external database record. The database and accession identify the record together.",
+  "properties": {
+    "category": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Category assigned to the cross-reference by Cellosaurus."
+    },
+    "discontinued": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Qualifier for a discontinued entry, such as probable discontinuation."
+    },
+    "id": {
+      "$ref": "#/$defs/Text",
+      "description": "Accession within that database, with any internal prefix."
+    },
+    "iri": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Internationalized Resource Identifier of the linked entry, when supplied."
+    },
+    "label": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Label for the linked database entry, when supplied."
+    },
+    "namespace": {
+      "$ref": "#/$defs/Text",
+      "description": "Name of the database that owns the accession."
+    },
+    "url": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Web address of the linked entry, when supplied.",
+      "format": "uri"
+    }
+  },
+  "required": [
+    "namespace",
+    "id"
+  ],
+  "title": "CellLineXref",
+  "type": "object",
+  "x-identifier": true
+}

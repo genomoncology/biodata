@@ -1,0 +1,21 @@
+{
+  "$id": "biodata.hpo-inheritance-code/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Mode of inheritance identified by a Human Phenotype Ontology accession.",
+  "enum": [
+    "HP:0000006",
+    "HP:0000007",
+    "HP:0001417",
+    "HP:0001427",
+    "HP:0032113"
+  ],
+  "title": "HpoInheritanceCode",
+  "type": "string",
+  "x-enum-descriptions": [
+    "Autosomal dominant inheritance.",
+    "Autosomal recessive inheritance.",
+    "X-linked inheritance.",
+    "Mitochondrial inheritance.",
+    "Semidominant inheritance."
+  ]
+}

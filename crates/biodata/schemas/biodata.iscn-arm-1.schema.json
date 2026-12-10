@@ -1,0 +1,15 @@
+{
+  "$id": "biodata.iscn-arm/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The short or long chromosome arm.",
+  "enum": [
+    "p",
+    "q"
+  ],
+  "title": "Arm",
+  "type": "string",
+  "x-enum-descriptions": [
+    "p",
+    "q"
+  ]
+}

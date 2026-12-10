@@ -1,0 +1,7 @@
+{
+  "$id": "biodata.hgvs-nucleotides/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A nonempty sequence of HGVS nucleotides.",
+  "title": "Nucleotides",
+  "type": "string"
+}

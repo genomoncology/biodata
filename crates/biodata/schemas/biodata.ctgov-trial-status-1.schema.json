@@ -1,0 +1,23 @@
+{
+  "$id": "biodata.ctgov-trial-status/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Overall status from ClinicalTrials.gov's `overallStatus`.\nSee <https://clinicaltrials.gov/api/v2/studies/enums>.",
+  "enum": [
+    "ACTIVE_NOT_RECRUITING",
+    "COMPLETED",
+    "ENROLLING_BY_INVITATION",
+    "NOT_YET_RECRUITING",
+    "RECRUITING",
+    "SUSPENDED",
+    "TERMINATED",
+    "WITHDRAWN",
+    "AVAILABLE",
+    "NO_LONGER_AVAILABLE",
+    "TEMPORARILY_NOT_AVAILABLE",
+    "APPROVED_FOR_MARKETING",
+    "WITHHELD",
+    "UNKNOWN"
+  ],
+  "title": "CtgovTrialStatus",
+  "type": "string"
+}

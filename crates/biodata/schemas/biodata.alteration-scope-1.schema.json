@@ -1,0 +1,102 @@
+{
+  "$id": "biodata.alteration-scope/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The region to which an event applies.",
+  "oneOf": [
+    {
+      "additionalProperties": false,
+      "description": "An inclusive coding interval.",
+      "properties": {
+        "coding_span": {
+          "description": "An inclusive coding interval.",
+          "properties": {
+            "first": {
+              "description": "First coding position.",
+              "format": "uint32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "last": {
+              "description": "Last coding position.",
+              "format": "uint32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "first",
+            "last"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "coding_span"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "One exon or an inclusive range.",
+      "properties": {
+        "exons": {
+          "description": "One exon or an inclusive range.",
+          "properties": {
+            "first": {
+              "description": "The first exon.",
+              "format": "uint16",
+              "maximum": 65535,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "last": {
+              "description": "The last exon in a range.",
+              "format": "uint16",
+              "maximum": 65535,
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "first"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "exons"
+      ],
+      "type": "object"
+    },
+    {
+      "const": "unnumbered_exon",
+      "description": "An exon without a stated number.",
+      "type": "string"
+    },
+    {
+      "additionalProperties": false,
+      "description": "A stated codon number.",
+      "properties": {
+        "codon": {
+          "description": "A stated codon number.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "codon"
+      ],
+      "type": "object"
+    },
+    {
+      "const": "tkd",
+      "description": "The tyrosine kinase domain.",
+      "type": "string"
+    }
+  ],
+  "title": "Scope"
+}

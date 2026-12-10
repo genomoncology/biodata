@@ -1,0 +1,202 @@
+{
+  "$defs": {
+    "Position": {
+      "description": "One position.",
+      "properties": {
+        "anchor": {
+          "$ref": "#/$defs/PositionAnchor",
+          "description": "The written nucleotide coordinate before applying any intronic offset."
+        },
+        "offset": {
+          "description": "Signed distance in nucleotides from the anchor into an intron, when written.",
+          "format": "int32",
+          "not": {
+            "const": 0
+          },
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "anchor"
+      ],
+      "type": "object"
+    },
+    "Position1": {
+      "description": "A positive one-based position, without an assembly or biological meaning.",
+      "format": "uint32",
+      "maximum": 4294967295,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "PositionAnchor": {
+      "description": "A checked coding or noncoding transcript anchor.",
+      "oneOf": [
+        {
+          "description": "A position before the coding start.",
+          "properties": {
+            "distance": {
+              "$ref": "#/$defs/Position1",
+              "description": "One-based distance before the coding start."
+            },
+            "kind": {
+              "const": "upstream",
+              "description": "Selects where the transcript position is measured from. This branch uses `upstream`.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "distance"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A position inside the coding sequence.",
+          "properties": {
+            "kind": {
+              "const": "coding",
+              "description": "Selects where the transcript position is measured from. This branch uses `coding`.",
+              "type": "string"
+            },
+            "position": {
+              "$ref": "#/$defs/Position1",
+              "description": "One-based coding position."
+            }
+          },
+          "required": [
+            "kind",
+            "position"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A position after the coding stop.",
+          "properties": {
+            "distance": {
+              "$ref": "#/$defs/Position1",
+              "description": "One-based distance after the coding stop."
+            },
+            "kind": {
+              "const": "downstream",
+              "description": "Selects where the transcript position is measured from. This branch uses `downstream`.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "distance"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A position on a noncoding transcript.",
+          "properties": {
+            "kind": {
+              "const": "noncoding",
+              "description": "Selects where the transcript position is measured from. This branch uses `noncoding`.",
+              "type": "string"
+            },
+            "position": {
+              "$ref": "#/$defs/Position1",
+              "description": "One-based noncoding transcript position."
+            }
+          },
+          "required": [
+            "kind",
+            "position"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "number": {
+              "$ref": "#/$defs/Position1",
+              "description": "Written one-based nucleotide position."
+            }
+          },
+          "required": [
+            "number"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "upstream": {
+              "$ref": "#/$defs/Position1",
+              "description": "Number of nucleotides before the reference point."
+            }
+          },
+          "required": [
+            "upstream"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "after_stop": {
+              "$ref": "#/$defs/Position1",
+              "description": "Number of nucleotides after the stop."
+            }
+          },
+          "required": [
+            "after_stop"
+          ],
+          "type": "object"
+        },
+        {
+          "const": "unknown"
+        }
+      ]
+    }
+  },
+  "$id": "biodata.hgvs-bound/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One bound of a location.",
+  "oneOf": [
+    {
+      "additionalProperties": false,
+      "description": "An exact bound.",
+      "properties": {
+        "exact": {
+          "$ref": "#/$defs/Position",
+          "description": "An exact bound."
+        }
+      },
+      "required": [
+        "exact"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "A bound between two positions.",
+      "properties": {
+        "between": {
+          "description": "A bound between two positions.",
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/Position"
+            },
+            {
+              "$ref": "#/$defs/Position"
+            }
+          ],
+          "type": "array"
+        }
+      },
+      "required": [
+        "between"
+      ],
+      "type": "object"
+    }
+  ],
+  "title": "HgvsBound"
+}

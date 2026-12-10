@@ -1,0 +1,85 @@
+{
+  "$defs": {
+    "PartialDate": {
+      "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
+      "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.protein-audit/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Entry and sequence revision details supplied by the protein database, independent of retrieval time.",
+  "properties": {
+    "entry_version": {
+      "description": "Version number of the published entry as a whole.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "first_public": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PartialDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Date the protein entry was first made public, at the supplied precision."
+    },
+    "last_annotation_update": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PartialDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Date the entry's annotations were last updated, at the supplied precision."
+    },
+    "last_sequence_update": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PartialDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Date the amino acid sequence was last updated, at the supplied precision."
+    },
+    "release": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Release identifier supplied by the protein database."
+    },
+    "sequence_version": {
+      "description": "Version number of the entry's amino acid sequence.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    }
+  },
+  "title": "ProteinAudit",
+  "type": "object"
+}

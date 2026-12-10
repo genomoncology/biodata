@@ -1,0 +1,155 @@
+{
+  "$defs": {
+    "CellLineSex": {
+      "description": "Native publisher vocabulary; new values are retained unchanged. Known values: Female; Male; Mixed sex; Sex ambiguous; Sex unspecified; ",
+      "type": "string"
+    },
+    "CellLineXref": {
+      "description": "Cross-reference to an external database record. The database and accession identify the record together.",
+      "properties": {
+        "category": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Category assigned to the cross-reference by Cellosaurus."
+        },
+        "discontinued": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Qualifier for a discontinued entry, such as probable discontinuation."
+        },
+        "id": {
+          "$ref": "#/$defs/Text",
+          "description": "Accession within that database, with any internal prefix."
+        },
+        "iri": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Internationalized Resource Identifier of the linked entry, when supplied."
+        },
+        "label": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Label for the linked database entry, when supplied."
+        },
+        "namespace": {
+          "$ref": "#/$defs/Text",
+          "description": "Name of the database that owns the accession."
+        },
+        "url": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Web address of the linked entry, when supplied.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "namespace",
+        "id"
+      ],
+      "type": "object",
+      "x-identifier": true
+    },
+    "CellosaurusAccession": {
+      "description": "A checked Cellosaurus accession; primary identity is verified by the adapter.",
+      "pattern": "^CVCL_[A-Z0-9]{4}$",
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.cell-line-identity/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One source cell identity with complete independently scoped species and disease collections.",
+  "properties": {
+    "accession": {
+      "$ref": "#/$defs/CellosaurusAccession",
+      "description": "Primary source accession."
+    },
+    "age": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Age at sampling as written, including any unit specified by Cellosaurus."
+    },
+    "category": {
+      "$ref": "#/$defs/Text",
+      "description": "Category of cell line assigned by Cellosaurus."
+    },
+    "diseases": {
+      "description": "References to diseases associated with the cell line. Each database's accession is retained separately.",
+      "items": {
+        "$ref": "#/$defs/CellLineXref"
+      },
+      "type": "array"
+    },
+    "name": {
+      "$ref": "#/$defs/Text",
+      "description": "Recommended display name, never a join key."
+    },
+    "sex": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CellLineSex"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Sex label recorded for the cell line's donor or source."
+    },
+    "species": {
+      "description": "Taxonomy references for the organisms from which the cell line was derived.",
+      "items": {
+        "$ref": "#/$defs/CellLineXref"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "accession",
+    "name",
+    "category"
+  ],
+  "title": "CellLineIdentity",
+  "type": "object"
+}

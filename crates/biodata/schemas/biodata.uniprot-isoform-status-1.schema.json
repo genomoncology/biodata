@@ -1,0 +1,12 @@
+{
+  "$id": "biodata.uniprot-isoform-status/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "How UniProt identifies a sequence for an alternative isoform.",
+  "enum": [
+    "Displayed",
+    "Described",
+    "External"
+  ],
+  "title": "ProteinIsoformStatus",
+  "type": "string"
+}

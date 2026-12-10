@@ -1,0 +1,52 @@
+{
+  "$defs": {
+    "AuthorCountScope": {
+      "description": "Scope of source-reported bibliographic counts.",
+      "enum": [
+        "provider_record"
+      ],
+      "type": "string"
+    }
+  },
+  "$id": "biodata.author-counts/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Counts describe only this provider record, never a global publication corpus.",
+  "properties": {
+    "citation_count": {
+      "description": "Number of citations Semantic Scholar counts for the author's indexed papers.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "h_index": {
+      "description": "The author's h-index computed by Semantic Scholar over its indexed papers.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "paper_count": {
+      "description": "Number of papers indexed by Semantic Scholar for this author.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "scope": {
+      "$ref": "#/$defs/AuthorCountScope",
+      "description": "Counts apply only to this provider record."
+    }
+  },
+  "required": [
+    "scope"
+  ],
+  "title": "AuthorCounts",
+  "type": "object"
+}

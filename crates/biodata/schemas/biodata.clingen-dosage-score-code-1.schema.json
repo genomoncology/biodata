@@ -1,0 +1,23 @@
+{
+  "$id": "biodata.clingen-dosage-score-code/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Dosage sensitivity score code used by ClinGen.",
+  "enum": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "30",
+    "40"
+  ],
+  "title": "ClingenDosageScoreCode",
+  "type": "string",
+  "x-enum-descriptions": [
+    "No published evidence supports a phenotype caused by losing or gaining a copy, as scored.",
+    "Little evidence supports the effect of the copy loss or gain being scored.",
+    "Emerging evidence supports the effect of the copy loss or gain being scored.",
+    "Sufficient evidence supports the effect of the copy loss or gain being scored.",
+    "The gene is associated with an autosomal recessive phenotype.",
+    "Evidence argues against a phenotype caused by the copy loss or gain being scored."
+  ]
+}

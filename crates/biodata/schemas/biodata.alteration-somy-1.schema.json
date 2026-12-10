@@ -1,0 +1,23 @@
+{
+  "$id": "biodata.alteration-somy/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A stated chromosome copy class.",
+  "enum": [
+    "nullisomy",
+    "monosomy",
+    "trisomy",
+    "tetrasomy",
+    "pentasomy",
+    "polysomy"
+  ],
+  "title": "Somy",
+  "type": "string",
+  "x-enum-descriptions": [
+    "Nullisomy",
+    "Monosomy",
+    "Trisomy",
+    "Tetrasomy",
+    "Pentasomy",
+    "Polysomy"
+  ]
+}

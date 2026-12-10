@@ -21,6 +21,7 @@ gate:
 	cargo test --workspace --all-features --locked
 	$(PYTHON) scripts/check-macro-callers.py
 	$(MAKE) check-public-schemas
+	$(MAKE) check-crate-alone
 	$(MAKE) check-typescript
 	$(MAKE) check-dependencies
 
@@ -60,6 +61,11 @@ update-schemas:
 
 export-schema-bundle:
 	$(PYTHON) scripts/check-schema-compatibility.py --choices-only --output $(SCHEMA_EXPORT) --checked-in bundle
+
+# A vendored or packaged crate holds only its own folder: build that copy with every feature.
+.PHONY: check-crate-alone
+check-crate-alone:
+	cargo package -p biodata --all-features --locked --allow-dirty
 
 .PHONY: check-typescript update-typescript
 TSC ?= npx --yes --package=typescript@5.8.3 tsc

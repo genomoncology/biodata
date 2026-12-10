@@ -1,0 +1,162 @@
+{
+  "$defs": {
+    "Finding": {
+      "description": "A stated positive or negative finding.",
+      "enum": [
+        "positive",
+        "negative"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "Positive",
+        "Negative"
+      ]
+    },
+    "Level": {
+      "description": "A stated burden or risk level.",
+      "enum": [
+        "high",
+        "intermediate",
+        "medium",
+        "low"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "High",
+        "Intermediate",
+        "Medium",
+        "Low"
+      ]
+    },
+    "Mmr": {
+      "description": "A stated DNA mismatch repair finding.",
+      "enum": [
+        "deficient",
+        "proficient"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "Deficient DNA Mismatch Repair (dMMR)",
+        "Proficient DNA Mismatch Repair (pMMR)"
+      ]
+    },
+    "Msi": {
+      "description": "A stated microsatellite instability class.",
+      "enum": [
+        "high",
+        "low",
+        "stable"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "High",
+        "Low",
+        "Stable"
+      ]
+    }
+  },
+  "$id": "biodata.alteration-signature/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A whole-sample signature, without an inferred threshold or result.",
+  "oneOf": [
+    {
+      "additionalProperties": false,
+      "description": "Microsatellite instability.",
+      "properties": {
+        "msi": {
+          "$ref": "#/$defs/Msi",
+          "description": "Microsatellite instability."
+        }
+      },
+      "required": [
+        "msi"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "DNA mismatch repair.",
+      "properties": {
+        "mmr": {
+          "$ref": "#/$defs/Mmr",
+          "description": "DNA mismatch repair."
+        }
+      },
+      "required": [
+        "mmr"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "Tumor mutation burden.",
+      "properties": {
+        "tmb": {
+          "$ref": "#/$defs/Level",
+          "description": "Tumor mutation burden."
+        }
+      },
+      "required": [
+        "tmb"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "Stated genetic risk based on the combined effects of multiple variants.",
+      "properties": {
+        "polygenic_risk": {
+          "$ref": "#/$defs/Level",
+          "description": "Stated genetic risk based on the combined effects of multiple variants."
+        }
+      },
+      "required": [
+        "polygenic_risk"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "Homologous recombination deficiency.",
+      "properties": {
+        "hrd": {
+          "$ref": "#/$defs/Finding",
+          "description": "Homologous recombination deficiency."
+        }
+      },
+      "required": [
+        "hrd"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "Genomic loss of heterozygosity.",
+      "properties": {
+        "genomic_loh": {
+          "$ref": "#/$defs/Finding",
+          "description": "Genomic loss of heterozygosity."
+        }
+      },
+      "required": [
+        "genomic_loh"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "Circulating tumor DNA.",
+      "properties": {
+        "ctdna": {
+          "$ref": "#/$defs/Finding",
+          "description": "Circulating tumor DNA."
+        }
+      },
+      "required": [
+        "ctdna"
+      ],
+      "type": "object"
+    }
+  ],
+  "title": "Signature"
+}

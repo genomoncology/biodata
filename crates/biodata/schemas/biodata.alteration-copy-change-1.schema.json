@@ -1,0 +1,15 @@
+{
+  "$id": "biodata.alteration-copy-change/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A stated copy change.",
+  "enum": [
+    "gain",
+    "loss"
+  ],
+  "title": "CopyChange",
+  "type": "string",
+  "x-enum-descriptions": [
+    "Gain",
+    "Loss"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "$id": "biodata.maude-narrative/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Complete narrative entry with the narrative kind and patient sequence when supplied.",
+  "properties": {
+    "kind_code": {
+      "description": "Code for the kind of narrative text from FDA MAUDE's `text_type_code`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "narrative_id": {
+      "description": "Opaque identifier for the narrative row from FDA MAUDE's `mdr_text_key`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "patient_sequence": {
+      "description": "Sequence number of the patient row as text from FDA MAUDE's `patient_sequence_number`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "text": {
+      "description": "Narrative supplied for this event, including an empty string.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "title": "MaudeNarrative",
+  "type": "object"
+}

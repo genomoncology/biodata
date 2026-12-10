@@ -1,0 +1,322 @@
+{
+  "$defs": {
+    "FaersIdentifiers": {
+      "description": "Only the seven reviewed harmonized identifier collections; no administered-product inference.",
+      "properties": {
+        "application_number": {
+          "description": "FDA application numbers in source order. An absent list differs from an empty one.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "package_ndc": {
+          "description": "Package National Drug Codes in source order. An absent list differs from an empty one.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "product_ndc": {
+          "description": "Product National Drug Codes in source order. An absent list differs from an empty one.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "rxcui": {
+          "description": "RxNorm concept identifiers in source order. An absent list differs from an empty one.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "spl_id": {
+          "description": "Structured Product Labeling document identifiers in source order. An absent list differs from an empty one.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "spl_set_id": {
+          "description": "Structured Product Labeling set identifiers in source order. An absent list differs from an empty one.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "unii": {
+          "description": "Unique Ingredient Identifiers in source order. An absent list differs from an empty one.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "PartialDate": {
+      "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
+      "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
+      "type": "string"
+    },
+    "ReportDate": {
+      "description": "An adverse-event date at its stated precision, or source text that could not be parsed.",
+      "oneOf": [
+        {
+          "description": "Checked calendar date.",
+          "properties": {
+            "kind": {
+              "const": "date",
+              "description": "Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `date`.",
+              "type": "string"
+            },
+            "value": {
+              "$ref": "#/$defs/PartialDate",
+              "description": "Checked calendar date."
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Unchanged text, including a present empty value.",
+          "properties": {
+            "kind": {
+              "const": "source_text",
+              "description": "Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `source_text`.",
+              "type": "string"
+            },
+            "value": {
+              "description": "Unchanged text, including a present empty value.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        }
+      ]
+    }
+  },
+  "$id": "biodata.faers-drug/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One report entry for a drug, recorded separately from the reaction entries.",
+  "properties": {
+    "action_taken": {
+      "description": "Reported action taken with the drug, as a code string from FDA FAERS's `actiondrug`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "additional_information": {
+      "description": "Additional drug information code as text from FDA FAERS's `drugadditional`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "administration_route": {
+      "description": "Route of administration code as text from FDA FAERS's `drugadministrationroute`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "authorization_number": {
+      "description": "Reported drug authorization number as text from FDA FAERS's `drugauthorizationnumb`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "batch_number": {
+      "description": "Reported batch number as text from FDA FAERS's `drugbatchnumb`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "cumulative_dose": {
+      "description": "Reported cumulative dose as text from FDA FAERS's `drugcumulativedosagenumb`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "cumulative_dose_unit": {
+      "description": "Unit code for the cumulative dose as text from FDA FAERS's `drugcumulativedosageunit`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "dosage_text": {
+      "description": "Free text describing the dose from FDA FAERS's `drugdosagetext`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "dose_form": {
+      "description": "Reported dosage form as text from FDA FAERS's `drugdosageform`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "dose_interval_definition": {
+      "description": "Reported definition of the dose interval as text from FDA FAERS's `drugintervaldosagedefinition`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "dose_interval_unit_number": {
+      "description": "Reported number of units in the dose interval as text from FDA FAERS's `drugintervaldosageunitnumb`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "end_date": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ReportDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Date drug use ended from FDA FAERS's `drugenddate`. If parsing fails, this holds the supplied text."
+    },
+    "end_date_format": {
+      "description": "E2B format code for the end date as text from FDA FAERS's `drugenddateformat`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "identifiers": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FaersIdentifiers"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Harmonized identifier lists attached to this drug row from FDA FAERS's `openfda`."
+    },
+    "indication": {
+      "description": "Reported reason for using the drug as text from FDA FAERS's `drugindication`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "product_name": {
+      "description": "Reported medicinal product name as text from FDA FAERS's `medicinalproduct`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "readministration_result": {
+      "description": "Reported recurrence code after giving the drug again from FDA FAERS's `drugrecurreadministration`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "role": {
+      "description": "Code for the drug's reported role as text from FDA FAERS's `drugcharacterization`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "separate_dose_count": {
+      "description": "Reported number of separate doses as text from FDA FAERS's `drugseparatedosagenumb`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "start_date": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ReportDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Date drug use started from FDA FAERS's `drugstartdate`. If parsing fails, this holds the supplied text."
+    },
+    "start_date_format": {
+      "description": "E2B format code for the start date as text from FDA FAERS's `drugstartdateformat`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "structured_dose": {
+      "description": "Reported structured dose amount as text from FDA FAERS's `drugstructuredosagenumb`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "structured_dose_unit": {
+      "description": "Unit code for the structured dose as text from FDA FAERS's `drugstructuredosageunit`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "treatment_duration": {
+      "description": "Reported length of treatment as text from FDA FAERS's `drugtreatmentduration`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "treatment_duration_unit": {
+      "description": "Unit code for the length of treatment as text from FDA FAERS's `drugtreatmentdurationunit`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "title": "FaersDrug",
+  "type": "object"
+}

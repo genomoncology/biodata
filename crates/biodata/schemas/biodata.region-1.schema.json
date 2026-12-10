@@ -1,0 +1,47 @@
+{
+  "$defs": {
+    "Position1": {
+      "description": "A positive one-based position, without an assembly or biological meaning.",
+      "format": "uint32",
+      "maximum": 4294967295,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "RegionKind": {
+      "description": "An exon or intron in a source transcript annotation.",
+      "enum": [
+        "exon",
+        "intron"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "Exon in transcript order.",
+        "Intron in transcript order."
+      ]
+    }
+  },
+  "$id": "biodata.region/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A numbered exon or intron with its stated total.",
+  "properties": {
+    "kind": {
+      "$ref": "#/$defs/RegionKind",
+      "description": "Whether the numbered region is an exon or an intron."
+    },
+    "number": {
+      "$ref": "#/$defs/Position1",
+      "description": "One-based position of the region in the stated series."
+    },
+    "total": {
+      "$ref": "#/$defs/Position1",
+      "description": "Total number of exons or introns in the stated series."
+    }
+  },
+  "required": [
+    "kind",
+    "number",
+    "total"
+  ],
+  "title": "Region",
+  "type": "object"
+}

@@ -1,0 +1,398 @@
+{
+  "$defs": {
+    "ClinPgxAccession": {
+      "description": "A ClinPGx object accession, distinct from the protein allele namespace PaId.",
+      "pattern": "^PA[1-9][0-9]*$",
+      "type": "string"
+    },
+    "IdentifierNamespace": {
+      "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "Identifier_int64": {
+      "description": "Identifier paired with its issuing authority. The unknown namespace means no authority was stated.",
+      "properties": {
+        "id": {
+          "description": "Identifier as supplied, preserving its scalar type and precision.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "namespace": {
+          "$ref": "#/$defs/IdentifierNamespace",
+          "description": "Issuing authority as written. The literal unknown represents an unstated authority."
+        }
+      },
+      "required": [
+        "namespace",
+        "id"
+      ],
+      "type": "object",
+      "x-identifier": true
+    },
+    "PgxCrossReference": {
+      "description": "Reference to a record in an external resource, with the resource name and target identifier when supplied.",
+      "properties": {
+        "_url": {
+          "description": "Web address supplied for the external cross-reference.",
+          "format": "uri",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "$ref": "#/$defs/Identifier_int64",
+          "description": "Published record identifier."
+        },
+        "name": {
+          "description": "Label supplied for the external record.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "resource": {
+          "description": "Name of the registry or database that owns the linked record.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "resourceId": {
+          "description": "Identifier within the named resource from ClinPGx's `resourceId`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "PgxDiplotypeReference": {
+      "description": "Numeric identifier for a diplotype attached to a ClinPGx location.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Identifier_int64",
+          "description": "Published record identifier."
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "PgxEvidenceTerm": {
+      "description": "The term and optional qualifiers that ClinPGx uses for an evidence level.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Identifier_int64",
+          "description": "Published record identifier."
+        },
+        "resource": {
+          "description": "Name of the registry or database that owns the linked record.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "synonyms": {
+          "description": "List of raw synonym values.",
+          "items": {
+            "$ref": "#/$defs/PgxUnobserved"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "term": {
+          "description": "Label used to display this evidence rating.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "termId": {
+          "description": "Identifier for the evidence term from ClinPGx's `termId`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "valid": {
+          "description": "Source flag for the validity of the term.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "PgxLocation": {
+      "description": "The locus and related objects that ClinPGx attaches to an annotation.",
+      "properties": {
+        "buildVersion": {
+          "description": "Version text for the reference assembly from ClinPGx's `buildVersion`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "chromosomeId": {
+          "description": "Source chromosome identifier from ClinPGx's `chromosomeId`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "chromosomeName": {
+          "description": "Source chromosome name from ClinPGx's `chromosomeName`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "copyNumber": {
+          "description": "Number of copies given for the location, with its original spelling from ClinPGx's `copyNumber`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "diplotypes": {
+          "description": "Diplotype references for this location.",
+          "items": {
+            "$ref": "#/$defs/PgxDiplotypeReference"
+          },
+          "type": "array"
+        },
+        "displayName": {
+          "description": "Display label for the location from ClinPGx's `displayName`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "genes": {
+          "description": "Gene references for this location.",
+          "items": {
+            "$ref": "#/$defs/PgxObjectReference"
+          },
+          "type": "array"
+        },
+        "gpPosition": {
+          "description": "Genomic position of the location on the chromosome in `chromosomeName`, for the assembly in `buildVersion` (GRCh38 in current records), from ClinPGx's `gpPosition`. ClinPGx does not state the base; in a sampled record it matched the one-based HGVS position.",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "haplotypes": {
+          "description": "Haplotype references for this location.",
+          "items": {
+            "$ref": "#/$defs/PgxObjectReference"
+          },
+          "type": "array"
+        },
+        "id": {
+          "$ref": "#/$defs/Identifier_int64",
+          "description": "Published record identifier."
+        },
+        "linkedObjects": {
+          "description": "Other objects linked to this location from ClinPGx's `linkedObjects`.",
+          "items": {
+            "$ref": "#/$defs/PgxObjectReference"
+          },
+          "type": "array"
+        },
+        "refSeqCrossReference": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PgxCrossReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Cross-reference to a RefSeq record from ClinPGx's `refSeqCrossReference`."
+        },
+        "refSeqPosition": {
+          "description": "Position of the location on the RefSeq chromosome sequence in `refSeqCrossReference`, such as NC_000007.14 for GRCh38 chromosome 7, from ClinPGx's `refSeqPosition`. ClinPGx does not state the base; in a sampled record it equalled `gpPosition` and matched the one-based HGVS position.",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "rsid": {
+          "description": "dbSNP identifier as reported.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tagGene": {
+          "description": "True or false value ClinPGx attaches to the location as `tagGene`; ClinPGx does not document what it marks.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "type": {
+          "description": "Source category as text from ClinPGx's `type`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "variant": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PgxObjectReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "ClinPGx record for the variant at this location."
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "PgxObjectReference": {
+      "description": "ClinPGx reference to a related record, identified by its accession and optional object class, name or symbol.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/ClinPgxAccession",
+          "description": "Published record identifier."
+        },
+        "name": {
+          "description": "Name of the related ClinPGx record.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "objCls": {
+          "description": "Source object class label from ClinPGx's `objCls`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "symbol": {
+          "description": "Gene symbol supplied by the source.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "PgxUnobserved": {
+      "description": "No element shape was captured for these empty arrays. Populated values require new source proof.",
+      "not": {}
+    }
+  },
+  "$id": "biodata.pgx-annotation-header/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The short ClinPGx clinical annotation record returned in a list.",
+  "properties": {
+    "accessionId": {
+      "$ref": "#/$defs/ClinPgxAccession",
+      "description": "ClinPGx accession for the annotation from ClinPGx's `accessionId`."
+    },
+    "id": {
+      "$ref": "#/$defs/Identifier_int64",
+      "description": "Published record identifier."
+    },
+    "levelOfEvidence": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PgxEvidenceTerm"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Evidence rating assigned to the annotation from ClinPGx's `levelOfEvidence`."
+    },
+    "location": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PgxLocation"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The locus and related sequence records covered by the annotation."
+    },
+    "name": {
+      "description": "Title of the listed clinical annotation.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "relatedChemicals": {
+      "description": "References to related chemicals from ClinPGx's `relatedChemicals`.",
+      "items": {
+        "$ref": "#/$defs/PgxObjectReference"
+      },
+      "type": "array"
+    },
+    "relatedChemicalsLogic": {
+      "description": "Text describing how the related chemicals are grouped from ClinPGx's `relatedChemicalsLogic`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "relatedGuidelines": {
+      "description": "References to related guidelines from ClinPGx's `relatedGuidelines`.",
+      "items": {
+        "$ref": "#/$defs/PgxObjectReference"
+      },
+      "type": "array"
+    },
+    "relatedLabels": {
+      "description": "References to related drug labels from ClinPGx's `relatedLabels`.",
+      "items": {
+        "$ref": "#/$defs/PgxObjectReference"
+      },
+      "type": "array"
+    },
+    "types": {
+      "description": "Categories of clinical claims covered by the annotation.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "accessionId"
+  ],
+  "title": "PgxAnnotationHeader",
+  "type": "object"
+}

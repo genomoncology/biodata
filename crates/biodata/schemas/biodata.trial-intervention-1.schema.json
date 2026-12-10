@@ -1,0 +1,80 @@
+{
+  "$defs": {
+    "Markdown": {
+      "description": "Nonempty source Markdown retains LF, CR and tab formatting; unsafe controls use visible escapes. The parser additionally rejects whitespace-only values.",
+      "format": "markdown",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "TrialInterventionKind": {
+      "description": "Category assigned to a treatment or procedure by the trial registry.",
+      "enum": [
+        "BEHAVIORAL",
+        "BIOLOGICAL",
+        "COMBINATION_PRODUCT",
+        "DEVICE",
+        "DIAGNOSTIC_TEST",
+        "DIETARY_SUPPLEMENT",
+        "DRUG",
+        "GENETIC",
+        "PROCEDURE",
+        "RADIATION",
+        "OTHER"
+      ],
+      "type": "string",
+      "x-enum-open": true
+    }
+  },
+  "$id": "biodata.trial-intervention/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Registry intervention, retaining aliases and arm labels.",
+  "properties": {
+    "arm_group_labels": {
+      "description": "Source arm relationships.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "description": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Markdown"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Registry explanation of what the intervention involves."
+    },
+    "kind": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TrialInterventionKind"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Registry category of the intervention, such as drug or procedure."
+    },
+    "name": {
+      "description": "Intervention name exactly as listed by the registry.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "other_names": {
+      "description": "Source aliases, without invented expansion.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "title": "TrialIntervention",
+  "type": "object"
+}

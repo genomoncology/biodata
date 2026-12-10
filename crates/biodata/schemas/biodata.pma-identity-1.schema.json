@@ -1,0 +1,39 @@
+{
+  "$defs": {
+    "PmaNumber": {
+      "description": "Native FDA PMA base application number.",
+      "pattern": "^P[0-9]{6}$",
+      "type": "string"
+    },
+    "PmaSupplement": {
+      "description": "Explicit native PMA supplement selector; no invented base alias.",
+      "pattern": "^S(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2})$",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.pma-identity/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Exact executable PMA identity established by a companion row’s device cell.",
+  "properties": {
+    "pma_number": {
+      "$ref": "#/$defs/PmaNumber",
+      "description": "FDA identifier for the underlying premarket approval application."
+    },
+    "supplement_number": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PmaSupplement"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "FDA supplement number when a particular supplement is identified."
+    }
+  },
+  "required": [
+    "pma_number"
+  ],
+  "title": "PmaIdentity",
+  "type": "object"
+}

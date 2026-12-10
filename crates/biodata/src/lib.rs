@@ -276,6 +276,8 @@ pub use coding::{
 mod text_control;
 
 #[cfg(feature = "schema")]
+pub mod schema;
+#[cfg(feature = "schema")]
 mod schema_compat;
 
 pub use variant::{Category, VariantRefError};

@@ -1,6 +1,7 @@
 # 0032 — crate-carries-published-schemas
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 552588ceede84d26f8251a0a14be7a5f89aa3b3f
 
 ## Outcome
 
@@ -21,3 +22,8 @@ BioMCP serves 83 `biodata.*` schema documents and today generates its own copies
 ## Proof
 
 - Proof: a test that compares each returned document with its file and fails when a file is missing from the list or the list names a missing file; `make gate`.
+
+## Notes
+
+- The crate folder carries its own copy of the documents and their list (`crates/biodata/schemas/`), because a vendored or packaged crate holds only that folder. `make update-schemas` writes both copies and `check-public-schemas` fails when either is stale; `check-crate-alone` in `make gate` packages the crate and builds the packaged copy with every feature.
+- Limit: the repository holds each document twice, about 3 MB more, and a consumer's binary that enables `schema` embeds all of them.

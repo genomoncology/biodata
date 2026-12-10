@@ -1,0 +1,54 @@
+{
+  "$defs": {
+    "IdentifierNamespace": {
+      "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.orcid-external-id/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Identifier for a work in a database outside ORCID, with its relationship to the work.",
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/Text",
+      "description": "Identifier as written in the external database's scheme."
+    },
+    "namespace": {
+      "$ref": "#/$defs/IdentifierNamespace",
+      "description": "Identifier scheme assigned in ORCID's `external-id-type`, such as DOI."
+    },
+    "relationship": {
+      "$ref": "#/$defs/Text",
+      "description": "How the identifier relates to the work, such as identifying the work itself or a containing work."
+    },
+    "url": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Link to the record named by the external identifier.",
+      "format": "uri"
+    }
+  },
+  "required": [
+    "namespace",
+    "id"
+  ],
+  "title": "OrcidExternalId",
+  "type": "object",
+  "x-identifier": true
+}

@@ -575,6 +575,8 @@ This waits for the SDK milestone, as the plan says. No proposal yet.
 | `padded_decimal` in `src/schema_pattern.rs` | none | MOVE |  | `padded_decimal` in `src/schema_pattern.rs` |
 | `source_decimal` in `src/schema_pattern.rs` | none | MOVE |  | `source_decimal` in `src/schema_pattern.rs` |
 | `schema_pattern` in `src/schema_pattern.rs` | none | MOVE |  | `schema_pattern` in `src/schema_pattern.rs` |
+| `schema` in `src/schema.rs` | none | MOVE |  | `schema` in `src/schema.rs` |
+| `published` in `src/schema.rs` | none | MOVE |  | `published` in `src/schema.rs` |
 | `WithUnit` in `src/number.rs` | none | MOVE |  | `WithUnit` in `src/number.rs` |
 | `checked_id` in `src/macros.rs` | none | MOVE |  | `checked_id` in `src/macros.rs` |
 

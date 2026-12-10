@@ -1,0 +1,46 @@
+{
+  "$defs": {
+    "DiagnosticCellLink": {
+      "description": "Source link without a name-based identity inference.",
+      "properties": {
+        "href": {
+          "description": "Original source URL.",
+          "format": "uri-reference",
+          "type": "string"
+        },
+        "label": {
+          "description": "Text displayed for the link in the table cell, when supplied.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "href"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "biodata.diagnostic-cell/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Whole physical source-table cell and its own links.",
+  "properties": {
+    "links": {
+      "description": "Links present in this cell, in their published order.",
+      "items": {
+        "$ref": "#/$defs/DiagnosticCellLink"
+      },
+      "type": "array"
+    },
+    "text": {
+      "description": "Original complete text, including empty strings and line breaks.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "text"
+  ],
+  "title": "DiagnosticCell",
+  "type": "object"
+}

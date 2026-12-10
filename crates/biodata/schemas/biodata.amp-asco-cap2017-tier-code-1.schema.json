@@ -1,0 +1,19 @@
+{
+  "$id": "biodata.amp-asco-cap2017-tier-code/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Tier code from the 2017 AMP/ASCO/CAP guidelines.",
+  "enum": [
+    "tier_i",
+    "tier_ii",
+    "tier_iii",
+    "tier_iv"
+  ],
+  "title": "AmpAscoCap2017TierCode",
+  "type": "string",
+  "x-enum-descriptions": [
+    "Strong clinical significance for treatment, diagnosis or prognosis, supported by level A or B evidence.",
+    "Potential clinical significance for treatment, diagnosis or prognosis, supported by level C or D evidence.",
+    "The available evidence leaves the variant's clinical significance uncertain.",
+    "The evidence supports a benign or likely benign classification."
+  ]
+}

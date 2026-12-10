@@ -1,0 +1,150 @@
+{
+  "$defs": {
+    "CellLineReference": {
+      "description": "Publication reference as written in the Cellosaurus record.",
+      "properties": {
+        "resource_internal_ref": {
+          "$ref": "#/$defs/Text",
+          "description": "Database and identifier in the Cellosaurus resource notation, such as PubMed=9305600."
+        }
+      },
+      "required": [
+        "resource_internal_ref"
+      ],
+      "type": "object"
+    },
+    "CellLineXref": {
+      "description": "Cross-reference to an external database record. The database and accession identify the record together.",
+      "properties": {
+        "category": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Category assigned to the cross-reference by Cellosaurus."
+        },
+        "discontinued": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Qualifier for a discontinued entry, such as probable discontinuation."
+        },
+        "id": {
+          "$ref": "#/$defs/Text",
+          "description": "Accession within that database, with any internal prefix."
+        },
+        "iri": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Internationalized Resource Identifier of the linked entry, when supplied."
+        },
+        "label": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Label for the linked database entry, when supplied."
+        },
+        "namespace": {
+          "$ref": "#/$defs/Text",
+          "description": "Name of the database that owns the accession."
+        },
+        "url": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Web address of the linked entry, when supplied.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "namespace",
+        "id"
+      ],
+      "type": "object",
+      "x-identifier": true
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.cell-line-provenance/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Source for a variation entry, with the publication, institution or database details kept separately.",
+  "properties": {
+    "institution": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Name of the institution credited for the variation entry."
+    },
+    "reference": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CellLineReference"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Publication cited as the source of the variation entry."
+    },
+    "value": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Value attached to the institution in the provenance entry."
+    },
+    "xref": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CellLineXref"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Database entry credited as the source of the variation."
+    }
+  },
+  "title": "CellLineProvenance",
+  "type": "object"
+}

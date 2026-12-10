@@ -1,0 +1,8 @@
+{
+  "$id": "biodata.interpro-id/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "An integrated InterPro entry accession, distinct from a member signature.",
+  "pattern": "^IPR[0-9]{6}$",
+  "title": "InterProId",
+  "type": "string"
+}

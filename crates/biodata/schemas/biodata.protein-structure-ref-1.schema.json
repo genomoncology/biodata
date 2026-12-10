@@ -1,0 +1,68 @@
+{
+  "$defs": {
+    "ProteinStructureProperty": {
+      "description": "One property attached to the protein structure cross-reference.",
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/Text",
+          "description": "Name of the property, such as method or resolution."
+        },
+        "value": {
+          "$ref": "#/$defs/Text",
+          "description": "Value written for the property, including any stated unit or range."
+        }
+      },
+      "required": [
+        "key",
+        "value"
+      ],
+      "type": "object"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.protein-structure-ref/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A source structure cross-reference link; no residue coverage claim.",
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/Text",
+      "description": "Identifier of the structure within the named database."
+    },
+    "namespace": {
+      "$ref": "#/$defs/Text",
+      "description": "Database that owns the structure accession."
+    },
+    "properties": {
+      "description": "Properties attached to the cross-reference, including method, resolution and chains when present.",
+      "items": {
+        "$ref": "#/$defs/ProteinStructureProperty"
+      },
+      "type": "array"
+    },
+    "url": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Publisher link; no structure file is retrieved.",
+      "format": "uri"
+    }
+  },
+  "required": [
+    "namespace",
+    "id"
+  ],
+  "title": "ProteinStructureRef",
+  "type": "object",
+  "x-identifier": true
+}

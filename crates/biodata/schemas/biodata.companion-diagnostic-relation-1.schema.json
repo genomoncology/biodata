@@ -1,0 +1,236 @@
+{
+  "$defs": {
+    "CompanionGroupCells": {
+      "description": "Captured cells in a row from the FDA companion diagnostic group table, keyed by column heading.",
+      "properties": {
+        "Device Indication for a Specific Group of Oncology Therapeutic Products and Trade Name (Generic) – NDA/BLA": {
+          "$ref": "#/$defs/DiagnosticCell",
+          "description": "Complete drug group cell as text."
+        },
+        "Diagnostic Name\n(Manufacturer)": {
+          "$ref": "#/$defs/DiagnosticCell",
+          "description": "Complete original diagnostic cell."
+        },
+        "Indication(s) - Sample Type": {
+          "$ref": "#/$defs/DiagnosticCell",
+          "description": "Complete original indication cell."
+        },
+        "PMA (Approval Date)": {
+          "$ref": "#/$defs/DiagnosticCell",
+          "description": "Complete original device cell."
+        }
+      },
+      "required": [
+        "Diagnostic Name\n(Manufacturer)",
+        "Indication(s) - Sample Type",
+        "PMA (Approval Date)",
+        "Device Indication for a Specific Group of Oncology Therapeutic Products and Trade Name (Generic) – NDA/BLA"
+      ],
+      "type": "object"
+    },
+    "CompanionIndividualCells": {
+      "description": "Captured cells in a row from the FDA individual companion diagnostic table, keyed by column heading.",
+      "properties": {
+        "Biomarker(s)": {
+          "$ref": "#/$defs/DiagnosticCell",
+          "description": "Complete original biomarker cell."
+        },
+        "Biomarker(s) (Details)": {
+          "$ref": "#/$defs/DiagnosticCell",
+          "description": "Complete original details cell."
+        },
+        "Diagnostic Name (Manufacturer)": {
+          "$ref": "#/$defs/DiagnosticCell",
+          "description": "Complete original diagnostic cell."
+        },
+        "Drug Trade Name (Generic) NDA / BLA": {
+          "$ref": "#/$defs/DiagnosticCell",
+          "description": "Complete original drug cell."
+        },
+        "Indication - Sample Type": {
+          "$ref": "#/$defs/DiagnosticCell",
+          "description": "Complete original indication cell."
+        },
+        "PMA / 510(k) /\n513(f)(2) / HDE (Approval / Clearance / Grant Date)": {
+          "$ref": "#/$defs/DiagnosticCell",
+          "description": "Complete original device cell."
+        }
+      },
+      "required": [
+        "Diagnostic Name (Manufacturer)",
+        "Indication - Sample Type",
+        "Drug Trade Name (Generic) NDA / BLA",
+        "Biomarker(s)",
+        "Biomarker(s) (Details)",
+        "PMA / 510(k) /\n513(f)(2) / HDE (Approval / Clearance / Grant Date)"
+      ],
+      "type": "object"
+    },
+    "DiagnosticCell": {
+      "description": "Whole physical source-table cell and its own links.",
+      "properties": {
+        "links": {
+          "description": "Links present in this cell, in their published order.",
+          "items": {
+            "$ref": "#/$defs/DiagnosticCellLink"
+          },
+          "type": "array"
+        },
+        "text": {
+          "description": "Original complete text, including empty strings and line breaks.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "type": "object"
+    },
+    "DiagnosticCellLink": {
+      "description": "Source link without a name-based identity inference.",
+      "properties": {
+        "href": {
+          "description": "Original source URL.",
+          "format": "uri-reference",
+          "type": "string"
+        },
+        "label": {
+          "description": "Text displayed for the link in the table cell, when supplied.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "href"
+      ],
+      "type": "object"
+    },
+    "DiagnosticDeviceId": {
+      "description": "Source device identifier; DEN and H identifiers imply no executable get.",
+      "pattern": "^(P[0-9]{6}(/S(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2}))?|K[0-9]{6}|DEN[0-9]{6}|H[0-9]{6})$",
+      "type": "string"
+    },
+    "DiagnosticDrugApplication": {
+      "description": "A typed drug application established by its own complete source cell and link.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/FdaDrugApplication",
+          "description": "Published NDA/BLA prefix and six digits."
+        },
+        "url": {
+          "description": "The same cell’s owned source URL.",
+          "format": "uri",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "url"
+      ],
+      "type": "object"
+    },
+    "FdaDrugApplication": {
+      "description": "Cell-owned drug application preserving native NDA/BLA prefix and leading zeros.",
+      "pattern": "^(NDA|BLA)[0-9]{6}$",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.companion-diagnostic-relation/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A physical companion-table row; the two table layouts cannot acquire each other’s cells.",
+  "oneOf": [
+    {
+      "description": "One row of the FDA table of individual companion diagnostics.",
+      "properties": {
+        "cells": {
+          "$ref": "#/$defs/CompanionIndividualCells",
+          "description": "Whole cells keyed by this table’s exact headers."
+        },
+        "device_ids": {
+          "description": "Device facts from this row’s own dedicated device cell only.",
+          "items": {
+            "$ref": "#/$defs/DiagnosticDeviceId"
+          },
+          "type": "array"
+        },
+        "drug_applications": {
+          "description": "Unambiguous typed applications owned by this row’s drug cell.",
+          "items": {
+            "$ref": "#/$defs/DiagnosticDrugApplication"
+          },
+          "type": "array"
+        },
+        "index": {
+          "description": "Zero-based physical data-row index in its table.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "kind": {
+          "const": "individual",
+          "description": "Selects whether the FDA table row covers an individual or a group. This branch uses `individual`.",
+          "type": "string"
+        },
+        "snapshot": {
+          "description": "Immutable local snapshot revision, not a publisher row ID.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "snapshot",
+        "index",
+        "cells"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "One row of the FDA table of companion diagnostic groups.",
+      "properties": {
+        "cells": {
+          "$ref": "#/$defs/CompanionGroupCells",
+          "description": "Whole cells keyed by this table’s exact headers."
+        },
+        "device_ids": {
+          "description": "Device facts from this row’s own dedicated device cell only.",
+          "items": {
+            "$ref": "#/$defs/DiagnosticDeviceId"
+          },
+          "type": "array"
+        },
+        "drug_applications": {
+          "description": "Unambiguous typed applications owned by this row’s drug cell.",
+          "items": {
+            "$ref": "#/$defs/DiagnosticDrugApplication"
+          },
+          "type": "array"
+        },
+        "index": {
+          "description": "Zero-based physical data-row index in its table.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "kind": {
+          "const": "group",
+          "description": "Selects whether the FDA table row covers an individual or a group. This branch uses `group`.",
+          "type": "string"
+        },
+        "snapshot": {
+          "description": "Immutable local snapshot revision, not a publisher row ID.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "snapshot",
+        "index",
+        "cells"
+      ],
+      "type": "object"
+    }
+  ],
+  "title": "CompanionDiagnosticRelation"
+}

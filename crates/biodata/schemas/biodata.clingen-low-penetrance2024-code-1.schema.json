@@ -1,0 +1,21 @@
+{
+  "$id": "biodata.clingen-low-penetrance2024-code/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Variant classification code from the 2024 ClinGen guidance on low penetrance and risk alleles.",
+  "enum": [
+    "pathogenic_low_penetrance",
+    "likely_pathogenic_low_penetrance",
+    "established_risk_allele",
+    "likely_risk_allele",
+    "uncertain_risk_allele"
+  ],
+  "title": "ClingenLowPenetrance2024Code",
+  "type": "string",
+  "x-enum-descriptions": [
+    "A disease-causing variant that manifests in only a fraction of carriers.",
+    "A variant likely to cause disease, with disease manifesting in only a fraction of carriers.",
+    "Association studies provide strong evidence that the allele increases disease risk.",
+    "Association studies support an increase in disease risk with intermediate confidence.",
+    "Some evidence links the allele to increased disease risk, with low confidence in the association."
+  ]
+}

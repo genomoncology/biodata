@@ -1,0 +1,103 @@
+{
+  "$defs": {
+    "Bound": {
+      "anyOf": [
+        {
+          "required": [
+            "min"
+          ]
+        },
+        {
+          "required": [
+            "max"
+          ]
+        }
+      ],
+      "description": "A bounded source range; equal min and max denote an exact boundary.",
+      "properties": {
+        "max": {
+          "description": "Highest possible coordinate for the boundary, when known.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "min": {
+          "description": "Lowest possible coordinate for the boundary, when known.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "ProteinDomainFragment": {
+      "description": "One matched protein segment expressed in BioData coordinates.",
+      "properties": {
+        "dc_status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Literal discontinuity status supplied by InterPro."
+        },
+        "span": {
+          "$ref": "#/$defs/UncertainSpan0",
+          "description": "Converted interbase span with uncertainty retained."
+        }
+      },
+      "required": [
+        "span"
+      ],
+      "type": "object"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "UncertainSpan0": {
+      "description": "Zero-based interbase span retaining uncertain boundary ranges.",
+      "properties": {
+        "end": {
+          "$ref": "#/$defs/Bound",
+          "description": "Range for the excluded end boundary in zero-based interbase coordinates."
+        },
+        "start": {
+          "$ref": "#/$defs/Bound",
+          "description": "Range for the included start boundary in zero-based interbase coordinates."
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "biodata.interpro-domain-location/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One location group from InterPro, including any separated fragments.",
+  "properties": {
+    "fragments": {
+      "description": "All fragments belonging to this location, with gaps between them preserved.",
+      "items": {
+        "$ref": "#/$defs/ProteinDomainFragment"
+      },
+      "type": "array"
+    }
+  },
+  "title": "ProteinDomainLocation",
+  "type": "object"
+}

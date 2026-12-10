@@ -1,0 +1,53 @@
+{
+  "$id": "biodata.iscn-clone-base/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A reference to an earlier clone.",
+  "oneOf": [
+    {
+      "const": "idem",
+      "description": "The preceding clone.",
+      "type": "string"
+    },
+    {
+      "additionalProperties": false,
+      "description": "The stemline.",
+      "properties": {
+        "sl": {
+          "description": "The stemline.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "sl"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "A sideline, optionally numbered.",
+      "properties": {
+        "sdl": {
+          "description": "A sideline, optionally numbered.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "sdl"
+      ],
+      "type": "object"
+    }
+  ],
+  "title": "CloneBase"
+}

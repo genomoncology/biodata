@@ -1,0 +1,42 @@
+{
+  "$defs": {
+    "PartialDate": {
+      "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
+      "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
+      "type": "string"
+    },
+    "TrialDateKind": {
+      "description": "Registry date qualifier, without local interpretation.",
+      "enum": [
+        "ACTUAL",
+        "ESTIMATED"
+      ],
+      "type": "string"
+    }
+  },
+  "$id": "biodata.trial-date/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A registry date retains its actual or estimated qualifier.",
+  "properties": {
+    "date": {
+      "$ref": "#/$defs/PartialDate",
+      "description": "Checked source date at its original precision."
+    },
+    "kind": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TrialDateKind"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Source qualifier, absent only if the registry omitted it."
+    }
+  },
+  "required": [
+    "date"
+  ],
+  "title": "TrialDate",
+  "type": "object"
+}

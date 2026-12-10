@@ -1,0 +1,363 @@
+{
+  "$defs": {
+    "Alternative": {
+      "description": "An explicitly written alternative breakpoint.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "Either site may apply.",
+          "properties": {
+            "or": {
+              "$ref": "#/$defs/Site",
+              "description": "Either site may apply."
+            }
+          },
+          "required": [
+            "or"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "The site lies within the written endpoints.",
+          "properties": {
+            "range": {
+              "$ref": "#/$defs/Site",
+              "description": "The site lies within the written endpoints."
+            }
+          },
+          "required": [
+            "range"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Arm": {
+      "description": "The short or long chromosome arm.",
+      "enum": [
+        "p",
+        "q"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "p",
+        "q"
+      ]
+    },
+    "Band": {
+      "description": "A numbered chromosome band, with an optional one or two digit sub-band.",
+      "properties": {
+        "band": {
+          "description": "Second digit of the band, from 0 to 9 when known.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "region": {
+          "description": "First digit of the band, from 1 to 9.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "sub": {
+          "description": "Sub-band number, from 1 to 99 when supplied.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "region"
+      ],
+      "type": "object"
+    },
+    "Breakpoint": {
+      "description": "A site with uncertainty and an optional alternative.",
+      "properties": {
+        "alternative": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Alternative"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "An alternative site or a range of sites."
+        },
+        "site": {
+          "$ref": "#/$defs/Site",
+          "description": "The site of the breakpoint."
+        }
+      },
+      "required": [
+        "site"
+      ],
+      "type": "object"
+    },
+    "IscnChromosome": {
+      "description": "An autosome, sex chromosome or unknown chromosome.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "An autosome numbered 1 through 22.",
+          "properties": {
+            "autosome": {
+              "description": "An autosome numbered 1 through 22.",
+              "format": "uint8",
+              "maximum": 255,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "autosome"
+          ],
+          "type": "object"
+        },
+        {
+          "const": "x",
+          "description": "The X chromosome.",
+          "type": "string"
+        },
+        {
+          "const": "y",
+          "description": "The Y chromosome.",
+          "type": "string"
+        },
+        {
+          "const": "unknown",
+          "description": "An unknown chromosome, written ?.",
+          "type": "string"
+        }
+      ]
+    },
+    "Part": {
+      "description": "One chromosome and its ordered breakpoints.",
+      "properties": {
+        "breakpoints": {
+          "description": "Its breakpoints in written order.",
+          "items": {
+            "$ref": "#/$defs/Breakpoint"
+          },
+          "type": "array"
+        },
+        "chromosome": {
+          "$ref": "#/$defs/IscnChromosome",
+          "description": "The chromosome involved."
+        }
+      },
+      "required": [
+        "chromosome",
+        "breakpoints"
+      ],
+      "type": "object"
+    },
+    "Rearrangement": {
+      "description": "A structural change over ordered chromosome parts.",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/RearrangementKind",
+          "description": "The structural family."
+        },
+        "parts": {
+          "description": "Chromosomes and their corresponding breakpoint groups.",
+          "items": {
+            "$ref": "#/$defs/Part"
+          },
+          "type": "array"
+        },
+        "pseudo": {
+          "description": "The written pseudo qualifier.",
+          "type": "boolean"
+        },
+        "ring": {
+          "description": "A ring qualifier on a dicentric or tricentric structure.",
+          "type": "boolean"
+        },
+        "uncertain": {
+          "description": "Whether this structural change is uncertain.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "parts"
+      ],
+      "type": "object"
+    },
+    "RearrangementKind": {
+      "description": "The structural change named by an ISCN marker.",
+      "enum": [
+        "tricentric",
+        "triplication",
+        "quadruplication",
+        "pulverization",
+        "homogeneously_staining_region",
+        "fragile_site",
+        "fission",
+        "chromatid_break",
+        "chromatid_exchange",
+        "chromatid_gap",
+        "dicentric",
+        "isodicentric",
+        "robertsonian",
+        "ring",
+        "translocation",
+        "deletion",
+        "duplication",
+        "inversion",
+        "insertion",
+        "isochromosome",
+        "additional_material"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "trc",
+        "trp",
+        "qdp",
+        "pvz",
+        "hsr",
+        "fra",
+        "fis",
+        "chtb",
+        "chte",
+        "chtg",
+        "dic",
+        "idic",
+        "rob",
+        "r",
+        "t",
+        "del",
+        "dup",
+        "inv",
+        "ins",
+        "i",
+        "add"
+      ]
+    },
+    "Site": {
+      "description": "A chromosome site and its stated uncertainty.",
+      "properties": {
+        "location": {
+          "$ref": "#/$defs/SiteKind",
+          "description": "The chromosome location."
+        },
+        "uncertain": {
+          "description": "Whether a question mark qualifies this location.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "location"
+      ],
+      "type": "object"
+    },
+    "SiteKind": {
+      "description": "A chromosome band, arm, terminal, centromere or unknown location.",
+      "oneOf": [
+        {
+          "const": "unknown",
+          "description": "An unknown breakpoint, written ?.",
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A numbered band on an arm.",
+          "properties": {
+            "band": {
+              "description": "A numbered band on an arm.",
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "$ref": "#/$defs/Arm"
+                },
+                {
+                  "$ref": "#/$defs/Band"
+                }
+              ],
+              "type": "array"
+            }
+          },
+          "required": [
+            "band"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "An arm with no known band.",
+          "properties": {
+            "arm": {
+              "$ref": "#/$defs/Arm",
+              "description": "An arm with no known band."
+            }
+          },
+          "required": [
+            "arm"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "The terminal end of an arm.",
+          "properties": {
+            "terminal": {
+              "$ref": "#/$defs/Arm",
+              "description": "The terminal end of an arm."
+            }
+          },
+          "required": [
+            "terminal"
+          ],
+          "type": "object"
+        },
+        {
+          "const": "centromere",
+          "description": "The centromere, written cen.",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "$id": "biodata.iscn-derivative/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A derivative and the rearrangements written after it.",
+  "properties": {
+    "changes": {
+      "description": "Structural changes, in written order.",
+      "items": {
+        "$ref": "#/$defs/Rearrangement"
+      },
+      "type": "array"
+    },
+    "isoderivative": {
+      "description": "Whether the derivative is an isoderivative, ider.",
+      "type": "boolean"
+    },
+    "parts": {
+      "description": "The chromosomes and optional breakpoints identifying the derivative.",
+      "items": {
+        "$ref": "#/$defs/Part"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "parts",
+    "changes"
+  ],
+  "title": "Derivative",
+  "type": "object"
+}

@@ -1,0 +1,11 @@
+{
+  "$id": "biodata.github-contents-entry-kind/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "GitHub's type of entry in a repository contents response.",
+  "enum": [
+    "file",
+    "dir"
+  ],
+  "title": "StudyFileKind",
+  "type": "string"
+}

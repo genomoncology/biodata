@@ -1,0 +1,327 @@
+{
+  "$defs": {
+    "Attribution": {
+      "description": "Provenance for one source record.",
+      "properties": {
+        "approved": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PartialDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Date the publisher approved the record, with its supplied calendar precision."
+        },
+        "evaluated": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PartialDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Date the claim was evaluated by the source, with its supplied calendar precision."
+        },
+        "published": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PartialDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Date the record was made public, with its supplied calendar precision."
+        },
+        "record": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Identifier of the record in which the publisher made the assertion."
+        },
+        "release": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Release of the publisher's dataset that contained this record."
+        },
+        "source": {
+          "$ref": "#/$defs/Text",
+          "description": "Source responsible for the claim."
+        },
+        "submitter": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source submitter or panel."
+        },
+        "url": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "URL for the published record that supports this attribution.",
+          "format": "uri"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Version identifier assigned to the particular source record."
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "type": "object"
+    },
+    "Bound": {
+      "anyOf": [
+        {
+          "required": [
+            "min"
+          ]
+        },
+        {
+          "required": [
+            "max"
+          ]
+        }
+      ],
+      "description": "A bounded source range; equal min and max denote an exact boundary.",
+      "properties": {
+        "max": {
+          "description": "Highest possible coordinate for the boundary, when known.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "min": {
+          "description": "Lowest possible coordinate for the boundary, when known.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "InterProId": {
+      "description": "An integrated InterPro entry accession, distinct from a member signature.",
+      "pattern": "^IPR[0-9]{6}$",
+      "type": "string"
+    },
+    "PartialDate": {
+      "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
+      "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
+      "type": "string"
+    },
+    "ProteinDomainFragment": {
+      "description": "One matched protein segment expressed in BioData coordinates.",
+      "properties": {
+        "dc_status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Literal discontinuity status supplied by InterPro."
+        },
+        "span": {
+          "$ref": "#/$defs/UncertainSpan0",
+          "description": "Converted interbase span with uncertainty retained."
+        }
+      },
+      "required": [
+        "span"
+      ],
+      "type": "object"
+    },
+    "ProteinDomainLocation": {
+      "description": "One location group from InterPro, including any separated fragments.",
+      "properties": {
+        "fragments": {
+          "description": "All fragments belonging to this location, with gaps between them preserved.",
+          "items": {
+            "$ref": "#/$defs/ProteinDomainFragment"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "ProteinMemberSignature": {
+      "description": "A member database signature, not an integrated IPR entry.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Text",
+          "description": "Accession assigned to the signature by the member database."
+        },
+        "name": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Name assigned to the signature by the member database."
+        },
+        "namespace": {
+          "$ref": "#/$defs/Text",
+          "description": "Name of the InterPro member database that owns this signature."
+        }
+      },
+      "required": [
+        "namespace",
+        "id"
+      ],
+      "type": "object",
+      "x-identifier": true
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "UncertainSpan0": {
+      "description": "Zero-based interbase span retaining uncertain boundary ranges.",
+      "properties": {
+        "end": {
+          "$ref": "#/$defs/Bound",
+          "description": "Range for the excluded end boundary in zero-based interbase coordinates."
+        },
+        "start": {
+          "$ref": "#/$defs/Bound",
+          "description": "Range for the included start boundary in zero-based interbase coordinates."
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "type": "object"
+    },
+    "UniProtIsoform": {
+      "description": "A stated UniProt accession with an optional positive isoform number; never imputes -1.",
+      "pattern": "^([OPQ][0-9][A-Z0-9]{3}[0-9]|[A-NR-Z][0-9]([A-Z][A-Z0-9]{2}[0-9]){1,2})(-[1-9][0-9]*)?$",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.interpro-domain-match/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "InterPro integrated entry matched to a protein. The entry may describe a domain, family or another class.",
+  "properties": {
+    "attribution": {
+      "$ref": "#/$defs/Attribution",
+      "description": "Source record and release facts."
+    },
+    "entry_type": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Literal source entry type, including family, site and repeat."
+    },
+    "id": {
+      "$ref": "#/$defs/InterProId",
+      "description": "Integrated entry accession, distinct from member signatures."
+    },
+    "locations": {
+      "description": "Location groups for the match, in InterPro's order.",
+      "items": {
+        "$ref": "#/$defs/ProteinDomainLocation"
+      },
+      "type": "array"
+    },
+    "member_signatures": {
+      "description": "Source member signatures remain distinct from integrated entries.",
+      "items": {
+        "$ref": "#/$defs/ProteinMemberSignature"
+      },
+      "type": "array"
+    },
+    "name": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Name assigned to the integrated entry by InterPro."
+    },
+    "protein": {
+      "$ref": "#/$defs/UniProtIsoform",
+      "description": "UniProt accession and isoform that the match applies to."
+    },
+    "protein_length": {
+      "description": "Number of amino acid residues in the matched protein, when provided.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "taxon": {
+      "description": "Taxonomy identifier of the matched protein's organism, when provided.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "protein",
+    "attribution"
+  ],
+  "title": "ProteinDomainMatch",
+  "type": "object"
+}

@@ -1,0 +1,38 @@
+{
+  "$defs": {
+    "IdentifierNamespace": {
+      "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.pathway-source-ref/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Identifier within a named provider or database, with its original namespace retained.",
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/Text",
+      "description": "Identifier in the named database, including any isoform suffix."
+    },
+    "namespace": {
+      "$ref": "#/$defs/IdentifierNamespace",
+      "description": "Name of the database or scheme that owns the reference identifier."
+    }
+  },
+  "required": [
+    "namespace",
+    "id"
+  ],
+  "title": "PathwaySourceRef",
+  "type": "object",
+  "x-identifier": true
+}

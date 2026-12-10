@@ -1,0 +1,46 @@
+{
+  "$defs": {
+    "FaersAgeUnit": {
+      "description": "Units of age at onset from openFDA's `patientonsetageunit` code.",
+      "enum": [
+        "800",
+        "801",
+        "802",
+        "803",
+        "804",
+        "805"
+      ],
+      "type": "string"
+    },
+    "FiniteNumber": {
+      "description": "A finite decimal that JSON can represent without losing its value to null.",
+      "format": "double",
+      "type": "number"
+    }
+  },
+  "$id": "biodata.with-unit-finite-number-faers-age-unit/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A source number with its explicitly stated unit; missing units stay absent.",
+  "properties": {
+    "unit": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FaersAgeUnit"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Publisher unit or code, without conversion or inference."
+    },
+    "value": {
+      "$ref": "#/$defs/FiniteNumber",
+      "description": "Unchanged numeric source value."
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "title": "WithUnit_FiniteNumber_FaersAgeUnit",
+  "type": "object"
+}

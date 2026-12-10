@@ -1,0 +1,432 @@
+{
+  "$defs": {
+    "Distance": {
+      "description": "A positive distance or an unknown distance.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "The stated distance.",
+          "properties": {
+            "known": {
+              "description": "The stated distance.",
+              "format": "uint32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "known"
+          ],
+          "type": "object"
+        },
+        {
+          "const": "unknown",
+          "description": "`?`.",
+          "type": "string"
+        }
+      ]
+    },
+    "Extension": {
+      "description": "An extension at the start or stop.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "Extension upstream of the initiation site.",
+          "properties": {
+            "start": {
+              "description": "Extension upstream of the initiation site.",
+              "properties": {
+                "site": {
+                  "$ref": "#/$defs/HgvsProteinSite",
+                  "description": "The reference site."
+                },
+                "to": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Residue"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "The replacement, when written."
+                },
+                "upstream": {
+                  "$ref": "#/$defs/Distance",
+                  "description": "The upstream distance."
+                }
+              },
+              "required": [
+                "site",
+                "upstream"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "start"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Extension beyond a termination site.",
+          "properties": {
+            "stop": {
+              "description": "Extension beyond a termination site.",
+              "properties": {
+                "site": {
+                  "$ref": "#/$defs/HgvsProteinSite",
+                  "description": "The termination site."
+                },
+                "stop": {
+                  "$ref": "#/$defs/Distance",
+                  "description": "The distance to the new termination."
+                },
+                "to": {
+                  "$ref": "#/$defs/Residue",
+                  "description": "The replacement residue."
+                }
+              },
+              "required": [
+                "site",
+                "to",
+                "stop"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "stop"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "HgvsProteinSite": {
+      "description": "A numbered reference residue.",
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/Position1",
+          "description": "The position counted from one."
+        },
+        "residue": {
+          "$ref": "#/$defs/Residue",
+          "description": "The reference residue."
+        }
+      },
+      "required": [
+        "residue",
+        "position"
+      ],
+      "type": "object"
+    },
+    "Position1": {
+      "description": "A positive one-based position, without an assembly or biological meaning.",
+      "format": "uint32",
+      "maximum": 4294967295,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "ProteinRange": {
+      "description": "One site or an inclusive range.\n\nA written last site lies after the first. [`ProteinRange::new`] checks\nthat order, and the parser refuses text that breaks it.",
+      "properties": {
+        "end": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/HgvsProteinSite"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The last site, when written."
+        },
+        "start": {
+          "$ref": "#/$defs/HgvsProteinSite",
+          "description": "The first site."
+        }
+      },
+      "required": [
+        "start"
+      ],
+      "type": "object"
+    },
+    "Residue": {
+      "enum": [
+        "Ala",
+        "Arg",
+        "Asn",
+        "Asp",
+        "Cys",
+        "Gln",
+        "Glu",
+        "Gly",
+        "His",
+        "Ile",
+        "Leu",
+        "Lys",
+        "Met",
+        "Phe",
+        "Pro",
+        "Ser",
+        "Thr",
+        "Trp",
+        "Tyr",
+        "Val",
+        "Sec",
+        "Pyl",
+        "Ter",
+        "Asx",
+        "Glx",
+        "Xaa"
+      ],
+      "type": "string"
+    },
+    "SameLocation": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/HgvsProteinSite"
+        },
+        {
+          "$ref": "#/$defs/ProteinRange"
+        }
+      ]
+    }
+  },
+  "$id": "biodata.hgvs-protein-change/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A protein change with no spelling choices retained.",
+  "oneOf": [
+    {
+      "additionalProperties": false,
+      "description": "A replacement residue.",
+      "properties": {
+        "substitution": {
+          "description": "A replacement residue.",
+          "properties": {
+            "site": {
+              "$ref": "#/$defs/HgvsProteinSite",
+              "description": "The reference site."
+            },
+            "to": {
+              "$ref": "#/$defs/Residue",
+              "description": "The replacement."
+            }
+          },
+          "required": [
+            "site",
+            "to"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "substitution"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "A deleted site or range.",
+      "properties": {
+        "deletion": {
+          "$ref": "#/$defs/ProteinRange",
+          "description": "A deleted site or range."
+        }
+      },
+      "required": [
+        "deletion"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "A duplicated site or range.",
+      "properties": {
+        "duplication": {
+          "$ref": "#/$defs/ProteinRange",
+          "description": "A duplicated site or range."
+        }
+      },
+      "required": [
+        "duplication"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "Residues inserted between two sites.",
+      "properties": {
+        "insertion": {
+          "description": "Residues inserted between two sites.",
+          "properties": {
+            "after": {
+              "$ref": "#/$defs/HgvsProteinSite",
+              "description": "The left flank."
+            },
+            "before": {
+              "$ref": "#/$defs/HgvsProteinSite",
+              "description": "The right flank."
+            },
+            "inserted": {
+              "description": "The inserted sequence.",
+              "items": {
+                "$ref": "#/$defs/Residue"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "after",
+            "before",
+            "inserted"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "insertion"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "A replacement sequence.",
+      "properties": {
+        "delins": {
+          "description": "A replacement sequence.",
+          "properties": {
+            "inserted": {
+              "description": "The replacement sequence.",
+              "items": {
+                "$ref": "#/$defs/Residue"
+              },
+              "type": "array"
+            },
+            "range": {
+              "$ref": "#/$defs/ProteinRange",
+              "description": "The replaced range."
+            }
+          },
+          "required": [
+            "range",
+            "inserted"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "delins"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "A shifted reading frame.",
+      "properties": {
+        "frameshift": {
+          "description": "A shifted reading frame.",
+          "properties": {
+            "site": {
+              "$ref": "#/$defs/HgvsProteinSite",
+              "description": "The first changed site."
+            },
+            "stop": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Distance"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The distance to termination, if specified."
+            },
+            "to": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Residue"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The new residue, if specified."
+            }
+          },
+          "required": [
+            "site"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "frameshift"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "A longer protein at either end.",
+      "properties": {
+        "extension": {
+          "$ref": "#/$defs/Extension",
+          "description": "A longer protein at either end."
+        }
+      },
+      "required": [
+        "extension"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "No change at a site, over a range, or across the protein.\n\nHGVS writes `p.Ala2=`, `p.Ala2_Gly3=` and `p.=`. A one-site\nlocation serializes as the site itself, as it always has; a range\nserializes with `start` and `end`, as a deletion's range does.",
+      "properties": {
+        "same": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SameLocation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "No change at a site, over a range, or across the protein.\n\nHGVS writes `p.Ala2=`, `p.Ala2_Gly3=` and `p.=`. A one-site\nlocation serializes as the site itself, as it always has; a range\nserializes with `start` and `end`, as a deletion's range does."
+        }
+      },
+      "required": [
+        "same"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "An unknown change, either at a site or across the protein.",
+      "properties": {
+        "unknown": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/HgvsProteinSite"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "An unknown change, either at a site or across the protein."
+        }
+      },
+      "required": [
+        "unknown"
+      ],
+      "type": "object"
+    },
+    {
+      "const": "no_protein",
+      "description": "No protein product.",
+      "type": "string"
+    }
+  ],
+  "title": "ProteinChange"
+}

@@ -1,0 +1,392 @@
+{
+  "$defs": {
+    "MaudeDevice": {
+      "description": "One device entry with its identifiers and details about use, removal and evaluation.",
+      "properties": {
+        "availability": {
+          "description": "Reported device availability as text from FDA MAUDE's `device_availability`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "brand_name": {
+          "description": "Trade or proprietary name of the device.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "catalog_number": {
+          "description": "Catalog number for ordering or identifying the device.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "combination_product_flag": {
+          "description": "Indicates whether the reporter identified it as a combination product.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "device_age_text": {
+          "description": "Device age as supplied, including any unit written in the text.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "device_event_id": {
+          "description": "Opaque identifier for the device event from FDA MAUDE's `device_event_key`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "device_operator": {
+          "description": "Reporter's code for who operated the device.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "expiration_date": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ReportDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Reported device expiration date from FDA MAUDE's `expiration_date_of_device`. If parsing fails, this holds the supplied text."
+        },
+        "generic_name": {
+          "description": "Common name of the device as recorded by the reporter.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "implant_flag": {
+          "description": "Reported flag for whether the device was implanted.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "implanted": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ReportDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Reported implant date or year from FDA MAUDE's `implant_date_year`. If parsing fails, this holds the supplied text."
+        },
+        "lot_number": {
+          "description": "Lot or batch number of the device.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "manufacturer": {
+          "description": "Reported name of the device manufacturer from FDA MAUDE's `manufacturer_d_name`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "manufacturer_evaluation": {
+          "description": "Reported indication of whether the manufacturer evaluated the device from FDA MAUDE's `device_evaluated_by_manufacturer`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "model_number": {
+          "description": "Manufacturer's model designation for the device.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "other_id": {
+          "description": "Other reported device identifier as text from FDA MAUDE's `other_id_number`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "product_code": {
+          "description": "Reported device product code from FDA MAUDE's `device_report_product_code`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "received": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ReportDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Date the device record was received from FDA MAUDE's `date_received`. If parsing fails, this holds the supplied text."
+        },
+        "removal_flag": {
+          "description": "Flag associated with the reported removal date from FDA MAUDE's `date_removed_flag`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "removed": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ReportDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Reported removal date or year from FDA MAUDE's `date_removed_year`. If parsing fails, this holds the supplied text."
+        },
+        "sequence": {
+          "description": "Device row sequence number as text from FDA MAUDE's `device_sequence_number`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "third_party_service_flag": {
+          "description": "Flag indicating reported service by a third party from FDA MAUDE's `serviced_by_3rd_party_flag`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "udi_di": {
+          "description": "Device identifier portion of the Unique Device Identifier, from FDA MAUDE's `udi_di`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "udi_public": {
+          "description": "Public Unique Device Identifier text from FDA MAUDE's `udi_public`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "MaudeNarrative": {
+      "description": "Complete narrative entry with the narrative kind and patient sequence when supplied.",
+      "properties": {
+        "kind_code": {
+          "description": "Code for the kind of narrative text from FDA MAUDE's `text_type_code`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "narrative_id": {
+          "description": "Opaque identifier for the narrative row from FDA MAUDE's `mdr_text_key`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "patient_sequence": {
+          "description": "Sequence number of the patient row as text from FDA MAUDE's `patient_sequence_number`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "text": {
+          "description": "Narrative supplied for this event, including an empty string.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "PartialDate": {
+      "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
+      "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
+      "type": "string"
+    },
+    "ReportDate": {
+      "description": "An adverse-event date at its stated precision, or source text that could not be parsed.",
+      "oneOf": [
+        {
+          "description": "Checked calendar date.",
+          "properties": {
+            "kind": {
+              "const": "date",
+              "description": "Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `date`.",
+              "type": "string"
+            },
+            "value": {
+              "$ref": "#/$defs/PartialDate",
+              "description": "Checked calendar date."
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Unchanged text, including a present empty value.",
+          "properties": {
+            "kind": {
+              "const": "source_text",
+              "description": "Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `source_text`.",
+              "type": "string"
+            },
+            "value": {
+              "description": "Unchanged text, including a present empty value.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ReportId": {
+      "description": "Opaque published digits with source carried separately, never a prefixed wrapper.",
+      "pattern": "^[0-9]+$",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.maude-report/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One medical device event report with separate reported counts and lists of device and narrative entries.",
+  "properties": {
+    "devices": {
+      "description": "Device entries in the order the report supplied them.",
+      "items": {
+        "$ref": "#/$defs/MaudeDevice"
+      },
+      "type": "array"
+    },
+    "event_date": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ReportDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Date the event occurred from FDA MAUDE's `date_of_event`. If parsing fails, this holds the supplied text."
+    },
+    "event_type": {
+      "description": "Reporter's event category, such as injury or malfunction.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "narrative": {
+      "description": "Narrative entries in the order supplied. The list can be empty.",
+      "items": {
+        "$ref": "#/$defs/MaudeNarrative"
+      },
+      "type": "array"
+    },
+    "received": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ReportDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Date the report was received from FDA MAUDE's `date_received`. If parsing fails, this holds the supplied text."
+    },
+    "report_date": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ReportDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Source report date, with the original text when the date cannot be checked."
+    },
+    "report_id": {
+      "$ref": "#/$defs/ReportId",
+      "description": "Opaque medical device report key from FDA MAUDE's `mdr_report_key`."
+    },
+    "report_number": {
+      "description": "Number assigned to the medical device report by its submitter.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reported": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ReportDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Reported date from FDA MAUDE's `date_report`. If parsing fails, this holds the supplied text."
+    },
+    "reported_device_count": {
+      "description": "Reported number of devices in the event as text from FDA MAUDE's `number_devices_in_event`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reported_patient_count": {
+      "description": "Reported number of patients in the event as text from FDA MAUDE's `number_patients_in_event`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reported_to_fda": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ReportDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Date reported to the FDA from FDA MAUDE's `date_report_to_fda`. If parsing fails, this holds the supplied text."
+    }
+  },
+  "required": [
+    "report_id"
+  ],
+  "title": "MaudeReport",
+  "type": "object"
+}

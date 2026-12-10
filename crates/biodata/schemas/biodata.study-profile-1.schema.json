@@ -1,0 +1,101 @@
+{
+  "$defs": {
+    "StudyId": {
+      "description": "Opaque case-sensitive cBioPortal study identity, without repair.",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+      "type": "string"
+    },
+    "StudyProfileId": {
+      "description": "Exact cBioPortal molecular profile identity.",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.study-profile/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Molecular profile reference with exact study membership.",
+  "properties": {
+    "datatype": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Label for the kind of values in the molecular profile."
+    },
+    "description": {
+      "description": "Text describing the measurements included in this molecular profile.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "genericAssayType": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Assay type named for a generic assay profile."
+    },
+    "molecularAlterationType": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Extensible source alteration-type label."
+    },
+    "molecularProfileId": {
+      "$ref": "#/$defs/StudyProfileId",
+      "description": "Identifier assigned to the molecular profile by cBioPortal."
+    },
+    "name": {
+      "description": "Source profile name.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "patientLevel": {
+      "description": "Whether the profile is marked as holding patient-level data in cBioPortal.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "showProfileInAnalysisTab": {
+      "description": "Whether cBioPortal shows the molecular profile on the analysis tab.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "studyId": {
+      "$ref": "#/$defs/StudyId",
+      "description": "Identifier of the cBioPortal study that owns the profile."
+    }
+  },
+  "required": [
+    "molecularProfileId",
+    "studyId"
+  ],
+  "title": "StudyProfile",
+  "type": "object"
+}

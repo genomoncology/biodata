@@ -1,0 +1,25 @@
+{
+  "$id": "biodata.edit-kind/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Minimal edit class, independent of inserted or deleted bases.\nTerms follow [Sequence Ontology 2026-08-07](https://raw.githubusercontent.com/The-Sequence-Ontology/SO-Ontologies/master/Ontology_Files/so.obo).",
+  "enum": [
+    "Substitution",
+    "Deletion",
+    "Insertion",
+    "Duplication",
+    "Inversion",
+    "Delins",
+    "Same"
+  ],
+  "title": "EditKind",
+  "type": "string",
+  "x-enum-descriptions": [
+    "A single-base substitution.",
+    "Removed bases.",
+    "Inserted bases.",
+    "Repeated adjacent bases.",
+    "Reverse-complement replacement.",
+    "Deleted bases replaced with inserted bases.",
+    "A stated reference with no sequence alteration."
+  ]
+}

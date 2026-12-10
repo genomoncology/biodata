@@ -1,0 +1,23 @@
+{
+  "$id": "biodata.hgvs-molecule/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The kind of sequence.",
+  "enum": [
+    "genomic",
+    "coding",
+    "noncoding",
+    "rna",
+    "mitochondrial",
+    "circular"
+  ],
+  "title": "Molecule",
+  "type": "string",
+  "x-enum-descriptions": [
+    "g.",
+    "c.",
+    "n.",
+    "r.",
+    "m.",
+    "o."
+  ]
+}

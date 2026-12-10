@@ -1,0 +1,42 @@
+{
+  "$id": "biodata.alteration-star-suffix/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A suffix on a star allele.",
+  "oneOf": [
+    {
+      "additionalProperties": false,
+      "description": "An uppercase ASCII letter.",
+      "properties": {
+        "letter": {
+          "description": "An uppercase ASCII letter.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "letter"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "A decimal suballele number, rendered with at least three digits.",
+      "properties": {
+        "sub": {
+          "description": "A decimal suballele number, rendered with at least three digits.",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "sub"
+      ],
+      "type": "object"
+    }
+  ],
+  "title": "StarSuffix"
+}

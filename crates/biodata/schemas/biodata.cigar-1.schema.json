@@ -1,0 +1,7 @@
+{
+  "$id": "biodata.cigar/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Parsed CIGAR operations with the genome as reference.",
+  "title": "Cigar",
+  "type": "string"
+}

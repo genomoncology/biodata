@@ -1,0 +1,20 @@
+{
+  "$id": "biodata.predicate/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Relationship between the subject and object of a VA-Spec 1.1 proposition.",
+  "enum": [
+    "is_causal_for",
+    "is_oncogenic_for",
+    "has_clinical_significance_for",
+    "predicts_sensitivity_to",
+    "predicts_resistance_to",
+    "is_diagnostic_inclusion_criterion_for",
+    "is_diagnostic_exclusion_criterion_for",
+    "associated_with_better_outcome_for",
+    "associated_with_worse_outcome_for",
+    "impacts_function_of"
+  ],
+  "title": "Predicate",
+  "type": "string",
+  "x-enum-open": true
+}
