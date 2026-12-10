@@ -1827,6 +1827,10 @@
     "schema_name": "PurpleBookLicense",
     "type": "PurpleBookLicense"
   },
+  "biodata.purple-book-licensed-product/1": {
+    "schema_name": "PurpleBookLicensedProduct",
+    "type": "PurpleBookLicensedProduct"
+  },
   "biodata.purple-book-presentation/1": {
     "schema_name": "PurpleBookPresentation",
     "type": "PurpleBookPresentation"

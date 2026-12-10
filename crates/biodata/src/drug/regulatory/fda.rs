@@ -91,13 +91,13 @@ crate::serde_object::object_record! {
         pub event: AuthorizationEvent,
         /// Submission number, scoped by application and submission type.
         pub submission_number: Text,
-        /// Review priority as published.
+        /// FDA's review priority for the submission, such as STANDARD or PRIORITY, as published.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub review_priority: Option<Text>,
-        /// Submission class code as published.
+        /// FDA's code for the kind of change the submission makes, such as EFFICACY or LABELING.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -168,7 +168,7 @@ crate::serde_object::object_record! {
     pub struct DrugFdaOriginalApproval {
         /// Submission status date of the original submission.
         pub date: PartialDate,
-        /// Number of the original submission.
+        /// Drugs@FDA's sequence number for the original submission within its application.
         pub submission_number: Text,
     }
 }

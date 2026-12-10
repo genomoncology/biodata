@@ -1,0 +1,26 @@
+{
+  "$id": "biodata.purple-book-licensed-product/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One product FDA's Purple Book lists under a licence: its BLA and names.",
+  "properties": {
+    "brand": {
+      "description": "Proprietary name, empty when the list gives none.",
+      "type": "string"
+    },
+    "number": {
+      "description": "FDA's BLA number as the Purple Book prints it, six digits without a prefix.",
+      "type": "string"
+    },
+    "proper": {
+      "description": "Proper name, empty when the list gives none.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "number",
+    "brand",
+    "proper"
+  ],
+  "title": "PurpleBookLicensedProduct",
+  "type": "object"
+}

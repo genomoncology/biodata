@@ -457,6 +457,7 @@
     ("biodata.publication-type/1", include_str!("biodata.publication-type-1.schema.json")),
     ("biodata.purple-book-designation-count/1", include_str!("biodata.purple-book-designation-count-1.schema.json")),
     ("biodata.purple-book-license/1", include_str!("biodata.purple-book-license-1.schema.json")),
+    ("biodata.purple-book-licensed-product/1", include_str!("biodata.purple-book-licensed-product-1.schema.json")),
     ("biodata.purple-book-presentation/1", include_str!("biodata.purple-book-presentation-1.schema.json")),
     ("biodata.purple-book-product/1", include_str!("biodata.purple-book-product-1.schema.json")),
     ("biodata.purple-book-reference/1", include_str!("biodata.purple-book-reference-1.schema.json")),
