@@ -65,7 +65,6 @@ fn trial_protocol_keeps_registry_titles_stop_reason_enrollment_and_results_dates
 fn trial_protocol_summary_keeps_what_a_search_row_shows() -> Result<(), Box<dyn std::error::Error>>
 {
     let data = json!({
-        "id": {"namespace": "nct", "id": "NCT00000003"},
         "title": "Synthetic brief title",
         "acronym": "SYN-3",
         "status": "TERMINATED",
