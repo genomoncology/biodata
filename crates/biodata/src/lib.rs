@@ -116,7 +116,7 @@ pub use drug::{
     DrugIdentity, DrugIdentityLevel, DrugIdentityRelation, DrugIndication, DrugIndicationClaim,
     DrugInteractionClaim, DrugLabelReference, DrugLabelSection, DrugLabelVersion,
     DrugMarketAuthorization, DrugNativeReference, DrugNativeTarget, DrugProduct,
-    DrugRecordDetails, DrugStage, DrugTargetRelation,
+    DrugRecordDetails, DrugStage, DrugTargetRelation, DrugEssentialMedicineDecision, DrugEssentialMedicineListing, DrugFdaDocument, DrugFdaIngredient, DrugFdaLatestSubmission, DrugFdaLetterPurpose, DrugFdaOriginalApproval, DrugFdaProduct, DrugFdaProperty, DrugFdaSubmission, DrugRecall, DrugRecallClassification, DrugRecallHeader, DrugSafetyCommunication, DrugSafetySignal, DrugWhoRow, DrugWithdrawal, PurpleBookDesignationCount, PurpleBookLicense, PurpleBookLicensedProduct, PurpleBookPresentation, PurpleBookProduct, PurpleBookReference, WhoDateStatus,
 };
 
 mod adverse_event;

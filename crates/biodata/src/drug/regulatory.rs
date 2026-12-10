@@ -1,3 +1,21 @@
+mod fda;
+mod notices;
+mod purple_book;
+mod recall;
+mod who;
+pub use fda::{
+    DrugFdaDocument, DrugFdaIngredient, DrugFdaLatestSubmission, DrugFdaLetterPurpose,
+    DrugFdaOriginalApproval, DrugFdaProduct, DrugFdaProperty, DrugFdaSubmission,
+};
+pub use notices::{DrugSafetyCommunication, DrugSafetySignal, DrugWithdrawal};
+pub use purple_book::{
+    PurpleBookDesignationCount, PurpleBookLicense, PurpleBookLicensedProduct,
+    PurpleBookPresentation, PurpleBookProduct, PurpleBookReference,
+};
+pub use recall::{DrugRecall, DrugRecallClassification, DrugRecallHeader};
+pub use who::{
+    DrugEssentialMedicineDecision, DrugEssentialMedicineListing, DrugWhoRow, WhoDateStatus,
+};
 use super::DrugId;
 use crate::{Attribution, PartialDate, Text};
 #[cfg(feature = "serde")]
