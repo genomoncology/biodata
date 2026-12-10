@@ -203,6 +203,10 @@
     "schema_name": "AuthorPaperHeader",
     "type": "AuthorPaperHeader"
   },
+  "biodata.authorization-date-role/1": {
+    "schema_name": "AuthorizationDateRole",
+    "type": "AuthorizationDateRole"
+  },
   "biodata.authorization-date/3": {
     "schema_name": "AuthorizationDate",
     "type": "AuthorizationDate"
@@ -623,6 +627,46 @@
     "schema_name": "DrugDiseaseReference",
     "type": "DrugDiseaseReference"
   },
+  "biodata.drug-essential-medicine-decision/1": {
+    "schema_name": "DrugEssentialMedicineDecision",
+    "type": "DrugEssentialMedicineDecision"
+  },
+  "biodata.drug-essential-medicine-listing/1": {
+    "schema_name": "DrugEssentialMedicineListing",
+    "type": "DrugEssentialMedicineListing"
+  },
+  "biodata.drug-fda-document/1": {
+    "schema_name": "DrugFdaDocument",
+    "type": "DrugFdaDocument"
+  },
+  "biodata.drug-fda-ingredient/1": {
+    "schema_name": "DrugFdaIngredient",
+    "type": "DrugFdaIngredient"
+  },
+  "biodata.drug-fda-latest-submission/1": {
+    "schema_name": "DrugFdaLatestSubmission",
+    "type": "DrugFdaLatestSubmission"
+  },
+  "biodata.drug-fda-letter-purpose/1": {
+    "schema_name": "DrugFdaLetterPurpose",
+    "type": "DrugFdaLetterPurpose"
+  },
+  "biodata.drug-fda-original-approval/1": {
+    "schema_name": "DrugFdaOriginalApproval",
+    "type": "DrugFdaOriginalApproval"
+  },
+  "biodata.drug-fda-product/1": {
+    "schema_name": "DrugFdaProduct",
+    "type": "DrugFdaProduct"
+  },
+  "biodata.drug-fda-property/1": {
+    "schema_name": "DrugFdaProperty",
+    "type": "DrugFdaProperty"
+  },
+  "biodata.drug-fda-submission/1": {
+    "schema_name": "DrugFdaSubmission",
+    "type": "DrugFdaSubmission"
+  },
   "biodata.drug-id/2": {
     "schema_name": "DrugId",
     "type": "DrugId"
@@ -643,6 +687,10 @@
     "schema_name": "DrugIndicationClaim",
     "type": "DrugIndicationClaim"
   },
+  "biodata.drug-indication/1": {
+    "schema_name": "DrugIndication",
+    "type": "DrugIndication"
+  },
   "biodata.drug-interaction-claim/8": {
     "schema_name": "DrugInteractionClaim",
     "type": "DrugInteractionClaim"
@@ -654,6 +702,14 @@
   "biodata.drug-label-section/4": {
     "schema_name": "DrugLabelSection",
     "type": "DrugLabelSection"
+  },
+  "biodata.drug-label-version/1": {
+    "schema_name": "DrugLabelVersion",
+    "type": "DrugLabelVersion"
+  },
+  "biodata.drug-market-authorization/1": {
+    "schema_name": "DrugMarketAuthorization",
+    "type": "DrugMarketAuthorization"
   },
   "biodata.drug-native-reference/2": {
     "schema_name": "DrugNativeReference",
@@ -667,9 +723,33 @@
     "schema_name": "DrugProduct",
     "type": "DrugProduct"
   },
+  "biodata.drug-recall-classification/1": {
+    "schema_name": "DrugRecallClassification",
+    "type": "DrugRecallClassification"
+  },
+  "biodata.drug-recall-header/1": {
+    "schema_name": "DrugRecallHeader",
+    "type": "DrugRecallHeader"
+  },
   "biodata.drug-recall-number/1": {
     "schema_name": "DrugRecallNumber",
     "type": "DrugRecallNumber"
+  },
+  "biodata.drug-recall/1": {
+    "schema_name": "DrugRecall",
+    "type": "DrugRecall"
+  },
+  "biodata.drug-record-details/1": {
+    "schema_name": "DrugRecordDetails",
+    "type": "DrugRecordDetails"
+  },
+  "biodata.drug-safety-communication/1": {
+    "schema_name": "DrugSafetyCommunication",
+    "type": "DrugSafetyCommunication"
+  },
+  "biodata.drug-safety-signal/1": {
+    "schema_name": "DrugSafetySignal",
+    "type": "DrugSafetySignal"
   },
   "biodata.drug-stage/1": {
     "schema_name": "DrugStage",
@@ -678,6 +758,14 @@
   "biodata.drug-target-relation/8": {
     "schema_name": "DrugTargetRelation",
     "type": "DrugTargetRelation"
+  },
+  "biodata.drug-who-row/1": {
+    "schema_name": "DrugWhoRow",
+    "type": "DrugWhoRow"
+  },
+  "biodata.drug-withdrawal/1": {
+    "schema_name": "DrugWithdrawal",
+    "type": "DrugWithdrawal"
   },
   "biodata.edit-kind/1": {
     "schema_name": "EditKind",
@@ -1375,6 +1463,10 @@
     "schema_name": "PgxDiplotypeResult",
     "type": "PgxDiplotypeResult"
   },
+  "biodata.pgx-drug-identity/1": {
+    "schema_name": "PgxDrugIdentity",
+    "type": "PgxDrugIdentity"
+  },
   "biodata.pgx-drug-recommendation/1": {
     "schema_name": "PgxDrugRecommendation",
     "type": "PgxDrugRecommendation"
@@ -1590,6 +1682,26 @@
   "biodata.publication-type/1": {
     "schema_name": "PublicationType",
     "type": "PublicationType"
+  },
+  "biodata.purple-book-designation-count/1": {
+    "schema_name": "PurpleBookDesignationCount",
+    "type": "PurpleBookDesignationCount"
+  },
+  "biodata.purple-book-license/1": {
+    "schema_name": "PurpleBookLicense",
+    "type": "PurpleBookLicense"
+  },
+  "biodata.purple-book-presentation/1": {
+    "schema_name": "PurpleBookPresentation",
+    "type": "PurpleBookPresentation"
+  },
+  "biodata.purple-book-product/1": {
+    "schema_name": "PurpleBookProduct",
+    "type": "PurpleBookProduct"
+  },
+  "biodata.purple-book-reference/1": {
+    "schema_name": "PurpleBookReference",
+    "type": "PurpleBookReference"
   },
   "biodata.rcv-id/2": {
     "schema_name": "RcvId",
@@ -1874,6 +1986,10 @@
   "biodata.vrs-id/1": {
     "schema_name": "VrsId",
     "type": "VrsId"
+  },
+  "biodata.who-date-status/1": {
+    "schema_name": "WhoDateStatus",
+    "type": "WhoDateStatus"
   },
   "biodata.who-ivd-product/1": {
     "schema_name": "WhoIvdProduct",
