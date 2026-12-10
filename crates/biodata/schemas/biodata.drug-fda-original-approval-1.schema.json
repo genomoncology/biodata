@@ -23,7 +23,7 @@
     },
     "submission_number": {
       "$ref": "#/$defs/Text",
-      "description": "Number of the original submission."
+      "description": "Drugs@FDA's sequence number for the original submission within its application."
     }
   },
   "required": [

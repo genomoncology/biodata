@@ -252,7 +252,7 @@
           "type": "null"
         }
       ],
-      "description": "Review priority as published."
+      "description": "FDA's review priority for the submission, such as STANDARD or PRIORITY, as published."
     },
     "submission_class_code": {
       "anyOf": [
@@ -263,7 +263,7 @@
           "type": "null"
         }
       ],
-      "description": "Submission class code as published."
+      "description": "FDA's code for the kind of change the submission makes, such as EFFICACY or LABELING."
     },
     "submission_class_code_description": {
       "anyOf": [

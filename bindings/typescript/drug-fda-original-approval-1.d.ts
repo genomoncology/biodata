@@ -9,6 +9,6 @@ type Def_Text = string;
 export type DrugFdaOriginalApproval = {
   /** Submission status date of the original submission. */
   "date": Def_PartialDate;
-  /** Number of the original submission. */
+  /** Drugs@FDA's sequence number for the original submission within its application. */
   "submission_number": Def_Text;
 };

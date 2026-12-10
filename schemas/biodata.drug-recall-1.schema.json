@@ -121,7 +121,7 @@
           "type": "null"
         }
       ],
-      "description": "Distribution pattern as published."
+      "description": "Where the recalled product was distributed, in the firm's words as FDA publishes them."
     },
     "header": {
       "$ref": "#/$defs/DrugRecallHeader",
