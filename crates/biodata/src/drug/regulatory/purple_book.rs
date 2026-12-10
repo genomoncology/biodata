@@ -223,17 +223,3 @@ crate::serde_object::object_record! {
         pub first_interchangeable_exclusivity_expiration_unreported: Option<u32>,
     }
 }
-crate::serde_object::object_record! {
-    /// One product FDA's Purple Book lists under a licence: its BLA and names.
-    #[derive(Clone, Debug, PartialEq, Eq)]
-    #[cfg_attr(feature = "serde", derive(Serialize))]
-    #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
-    pub struct PurpleBookLicensedProduct {
-        /// FDA's BLA number as the Purple Book prints it, six digits without a prefix.
-        pub number: Box<str>,
-        /// Proprietary name, empty when the list gives none.
-        pub brand: Box<str>,
-        /// Proper name, empty when the list gives none.
-        pub proper: Box<str>,
-    }
-}

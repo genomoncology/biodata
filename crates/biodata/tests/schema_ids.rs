@@ -348,7 +348,6 @@ fn schema_group_drug_regulatory() -> BTreeMap<&'static str, serde_json::Value> {
         DrugWithdrawal,
         PurpleBookDesignationCount,
         PurpleBookLicense,
-        PurpleBookLicensedProduct,
         PurpleBookPresentation,
         PurpleBookProduct,
         PurpleBookReference,
