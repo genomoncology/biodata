@@ -169,7 +169,7 @@ Under the restated rule, this revision moved six types out of source identity. `
 - `CivicGene` and `DrugWhoCard` each carry one field to drop on a move: the connection total and the request echo. If the PM reads those fields as making them wrappers, the candidate count falls by two and the wrapper count rises by two.
 - `CosmicCoordinates`, `AlphaGenomeVariant` and `AlphaGenomeInterval` hold coordinates in a publisher's convention. BioMCP would map them to BioData's checked types and not move them as they are.
 - The six source timestamp types could also be read as neutral timestamp notation. This review files them as replies because BioMCP uses them only as reply freshness stamps.
-- `DrugHeader` duplicates BioData's `DrugIdentity` but carries BioMCP's `DrugSource`, so it is filed as a reply. `DiseaseHeader` carries BioMCP's `DiseaseOntology` selector, so it is filed as a reply.
+- `DrugHeader` duplicates BioData's `DrugIdentity` but carries BioMCP's `DrugSource`, so it is filed as a reply. Ticket 0044 gives `DrugIdentity` the version, effective date, application numbers and routes the header copied, so the header can hold a `DrugIdentity` and name its namespace as its source. `DiseaseHeader` carries BioMCP's `DiseaseOntology` selector, so it is filed as a reply.
 - `HotspotRecord` carries a membership match and is filed as a raw source row. `VariantComponent` holds a version and license next to BioMCP's component terms and is filed as source identity.
 - The AlphaGenome stream decoders in `biomcp-adapters` (`Envelope`, `ScoreEnvelope` and `TensorStream`) are filed as replies because they assemble an adapter reply. They fit none of the kinds exactly.
 

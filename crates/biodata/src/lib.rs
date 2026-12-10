@@ -126,10 +126,11 @@ pub use disease::{
 
 mod drug;
 pub use drug::{
-    AuthorizationDate, AuthorizationEvent, DrugDiseaseReference, DrugId, DrugIdentity,
-    DrugIdentityLevel, DrugIdentityRelation, DrugIndicationClaim, DrugInteractionClaim,
-    DrugLabelReference, DrugLabelSection, DrugNativeReference, DrugNativeTarget, DrugProduct,
-    DrugStage, DrugTargetRelation, DrugEssentialMedicineDecision, DrugEssentialMedicineListing, DrugFdaDocument, DrugFdaIngredient, DrugFdaLatestSubmission, DrugFdaLetterPurpose, DrugFdaOriginalApproval, DrugFdaProduct, DrugFdaProperty, DrugFdaSubmission, DrugRecall, DrugRecallClassification, DrugRecallHeader, DrugSafetyCommunication, DrugSafetySignal, DrugWhoRow, DrugWithdrawal, PurpleBookDesignationCount, PurpleBookLicense, PurpleBookLicensedProduct, PurpleBookPresentation, PurpleBookProduct, PurpleBookReference, WhoDateStatus,
+    AuthorizationDate, AuthorizationDateRole, AuthorizationEvent, DrugDiseaseReference, DrugId,
+    DrugIdentity, DrugIdentityLevel, DrugIdentityRelation, DrugIndication, DrugIndicationClaim,
+    DrugInteractionClaim, DrugLabelReference, DrugLabelSection, DrugLabelVersion,
+    DrugMarketAuthorization, DrugNativeReference, DrugNativeTarget, DrugProduct,
+    DrugRecordDetails, DrugStage, DrugTargetRelation, DrugEssentialMedicineDecision, DrugEssentialMedicineListing, DrugFdaDocument, DrugFdaIngredient, DrugFdaLatestSubmission, DrugFdaLetterPurpose, DrugFdaOriginalApproval, DrugFdaProduct, DrugFdaProperty, DrugFdaSubmission, DrugRecall, DrugRecallClassification, DrugRecallHeader, DrugSafetyCommunication, DrugSafetySignal, DrugWhoRow, DrugWithdrawal, PurpleBookDesignationCount, PurpleBookLicense, PurpleBookLicensedProduct, PurpleBookPresentation, PurpleBookProduct, PurpleBookReference, WhoDateStatus,
 };
 
 mod adverse_event;
