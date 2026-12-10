@@ -841,6 +841,22 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `GwasAncestry` in `src/gwas/records.rs` | Ticket 0035: one study stage's sample size, ancestry groups and countries. |
 | `GnomadCounts` in `src/variant/population/counts.rs` | Ticket 0035: gnomAD allele counts for a dataset or group, holding a checked `PopulationFrequency` when the release is known. |
 | `GnomadPopulation` in `src/variant/population/counts.rs` | Ticket 0035: one gnomAD allele's exome and genome counts in one dataset. |
+| `PublisherRecord` in `src/variant/statement/record.rs` | Ticket 0041: a publisher's own entry: its identifier, issuing authority and link, as CIViC profiles, variants and claims carry it. |
+| `CivicProfile` in `src/variant/statement/civic.rs` | Ticket 0041: a CIViC molecular profile with its name, raw expression, subject, complex flag and every member variant, without its claims. |
+| `CivicProfileName` in `src/variant/statement/civic.rs` | Ticket 0041: a CIViC profile named by its identifier, name and complex flag only. |
+| `CivicMember` in `src/variant/statement/civic.rs` | Ticket 0041: one CIViC variant in a profile, with its feature, feature type, HGVS descriptions, subject and stated reference build. |
+| `CivicStatement` in `src/variant/statement/civic.rs` | Ticket 0041: one CIViC evidence item or assertion: its common statement or CIViC facts, identifier, type, status, direction, significance, AMP level and therapy relationship. |
+| `CivicCommonStatement` in `src/variant/statement/civic.rs` | Ticket 0041: a CIViC claim as a `Statement`, flattened, with CIViC's therapy relationship. |
+| `CivicNativeClaim` in `src/variant/statement/civic.rs` | Ticket 0041: a CIViC claim's facts when no common statement holds them; its disease is a `DiseaseConcept`. |
+| `CivicTherapy` in `src/variant/statement/civic.rs` | Ticket 0041: one therapy a CIViC claim names, with an optional numeric CIViC identifier. |
+| `CivicStatus` in `src/variant/statement/civic.rs` | Ticket 0041: CIViC's curation status; a status added later is kept as published. |
+| `CivicKind` in `src/variant/statement/civic.rs` | Ticket 0041: CIViC's evidence or assertion type; a type added later is kept as published. |
+| `CivicSignificance` in `src/variant/statement/civic.rs` | Ticket 0041: CIViC's significance; a value added later is kept as published. |
+| `CivicFeatureType` in `src/variant/statement/civic.rs` | Ticket 0041: the kind of feature a CIViC variant is on; a kind added later is kept as published. |
+| `CuratedVariant` in `src/variant/statement/curated.rs` | Ticket 0041: a curated knowledge base's entry for one variant: resolved gene and alteration, data release and curation flags (shape only, no publisher data). |
+| `CuratedImplication` in `src/variant/statement/curated.rs` | Ticket 0041: a therapeutic, diagnostic or prognostic implication a knowledge base states for an alteration group in a tumor type (shape only). |
+| `TextCitation` in `src/variant/statement/curated.rs` | Ticket 0041: a citation given as text and a link rather than a PubMed identifier. |
+| `DrugConcept` in `src/variant/statement/curated.rs` | Ticket 0041: a drug whose label and identifier are supplied independently. |
 
 ## Approved author namespace removal
 
