@@ -841,6 +841,16 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `GwasAncestry` in `src/gwas/records.rs` | Ticket 0035: one study stage's sample size, ancestry groups and countries. |
 | `GnomadCounts` in `src/variant/population/counts.rs` | Ticket 0035: gnomAD allele counts for a dataset or group, holding a checked `PopulationFrequency` when the release is known. |
 | `GnomadPopulation` in `src/variant/population/counts.rs` | Ticket 0035: one gnomAD allele's exome and genome counts in one dataset. |
+| `VariantAssertion` in `src/variant/statement/assertion.rs` | Ticket 0040: One ClinVar or ClinGen assertion row at its native record and domain boundary, with its statement, unmapped conclusion or detail. |
+| `UnmappedAssertion` in `src/variant/statement/assertion.rs` | Ticket 0040: A publisher conclusion and provenance kept when the statement form cannot carry its category. |
+| `ClinvarIncluded` in `src/variant/statement/assertion.rs` | Ticket 0040: A ClinVar record with no direct submissions and the VCV records that include it. |
+| `AssertionKind` in `src/variant/statement/assertion.rs` | Ticket 0040: The record scope of an assertion row: VCV, RCV, SCV or evidence-repository document. |
+| `AssertionDomain` in `src/variant/statement/assertion.rs` | Ticket 0040: The classification domain a publisher keeps apart: germline, somatic clinical impact, oncogenicity or unclassified. |
+| `AssertionDetail` in `src/variant/statement/assertion_detail.rs` | Ticket 0040: Publisher detail of an assertion that the statement cannot hold. |
+| `AssertionCondition` in `src/variant/statement/assertion_detail.rs` | Ticket 0040: A named condition with optional database, accession, identifier and label. |
+| `AssertionConditionRelationship` in `src/variant/statement/assertion_detail.rs` | Ticket 0040: A trait relationship the publisher states, with the conditions on each side. |
+| `AssertionDocument` in `src/variant/statement/assertion_detail.rs` | Ticket 0040: Facts of a ClinGen Evidence Repository interpretation document. |
+| `AssertionAssessment` in `src/variant/statement/assertion_detail.rs` | Ticket 0040: One criterion assessment in an evidence-repository document. |
 
 ## Approved author namespace removal
 
