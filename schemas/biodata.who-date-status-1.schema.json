@@ -1,0 +1,11 @@
+{
+  "$id": "biodata.who-date-status/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Why a WHO prequalification row carries no prequalification date.",
+  "enum": [
+    "not-published",
+    "unreadable"
+  ],
+  "title": "WhoDateStatus",
+  "type": "string"
+}

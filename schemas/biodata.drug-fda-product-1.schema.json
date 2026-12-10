@@ -1,0 +1,137 @@
+{
+  "$defs": {
+    "DrugFdaIngredient": {
+      "description": "One active ingredient and its strength as Drugs@FDA lists them, without normalization.",
+      "properties": {
+        "name": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Ingredient name as listed."
+        },
+        "strength": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Strength wording as listed."
+        }
+      },
+      "type": "object"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.drug-fda-product/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One product listed within a Drugs@FDA application, as Drugs@FDA states it.",
+  "properties": {
+    "active_ingredients": {
+      "description": "Every listed active ingredient with its strength.",
+      "items": {
+        "$ref": "#/$defs/DrugFdaIngredient"
+      },
+      "type": "array"
+    },
+    "brand_name": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Brand name as Drugs@FDA words it, without inferred ingredient equivalence."
+    },
+    "dosage_form": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Dosage form as listed."
+    },
+    "marketing_status": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Product marketing status, independent of submission history."
+    },
+    "product_number": {
+      "$ref": "#/$defs/Text",
+      "description": "Product number, scoped by its application."
+    },
+    "reference_drug": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Reference listed drug designation as published."
+    },
+    "reference_standard": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Reference standard designation as published, when supplied."
+    },
+    "route": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Route of administration as listed."
+    },
+    "te_code": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Therapeutic equivalence code, when supplied."
+    }
+  },
+  "required": [
+    "product_number"
+  ],
+  "title": "DrugFdaProduct",
+  "type": "object"
+}

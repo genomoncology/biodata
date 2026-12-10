@@ -1,0 +1,58 @@
+{
+  "$defs": {
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.drug-withdrawal/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One indication FDA lists as withdrawn from accelerated approval for cancer, as FDA printed it.",
+  "properties": {
+    "approval_date": {
+      "description": "The accelerated approval date as FDA printed it.",
+      "type": "string"
+    },
+    "drug": {
+      "description": "The drug name as FDA printed it.",
+      "type": "string"
+    },
+    "indication": {
+      "description": "The indication FDA withdrew.",
+      "type": "string"
+    },
+    "indication_url": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The approval notice linked from the indication, including archived notices.",
+      "format": "uri"
+    },
+    "url": {
+      "$ref": "#/$defs/Text",
+      "description": "FDA's source table.",
+      "format": "uri"
+    },
+    "withdrawal_date": {
+      "description": "The withdrawal date as FDA printed it.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "drug",
+    "indication",
+    "approval_date",
+    "withdrawal_date",
+    "url"
+  ],
+  "title": "DrugWithdrawal",
+  "type": "object"
+}

@@ -1,0 +1,68 @@
+{
+  "$defs": {
+    "PartialDate": {
+      "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
+      "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.drug-fda-latest-submission/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "An application's most recent dated submission as Drugs@FDA states it; often a labeling or efficacy supplement.",
+  "properties": {
+    "date": {
+      "$ref": "#/$defs/PartialDate",
+      "description": "Submission status date."
+    },
+    "status": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Submission status, such as AP."
+    },
+    "submission_class_code": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Submission class code, such as EFFICACY or LABELING."
+    },
+    "submission_number": {
+      "$ref": "#/$defs/Text",
+      "description": "Submission number, scoped by application and type."
+    },
+    "submission_type": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Submission type, such as ORIG or SUPPL."
+    }
+  },
+  "required": [
+    "date",
+    "submission_number"
+  ],
+  "title": "DrugFdaLatestSubmission",
+  "type": "object"
+}
