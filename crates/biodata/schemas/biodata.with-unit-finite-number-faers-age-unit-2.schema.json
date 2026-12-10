@@ -1,0 +1,74 @@
+{
+  "$defs": {
+    "FaersAgeUnit": {
+      "description": "The unit code of the patient's age at onset with its published meaning.",
+      "properties": {
+        "code": {
+          "description": "Original code from FDA FAERS's `patientonsetageunit`, including an empty or unrecognized string.",
+          "type": "string"
+        },
+        "meaning": {
+          "$ref": "#/$defs/FaersAgeUnitMeaning",
+          "description": "Meaning openFDA publishes for the code, or `unrecognized` for a code outside its list."
+        }
+      },
+      "required": [
+        "meaning",
+        "code"
+      ],
+      "type": "object"
+    },
+    "FaersAgeUnitMeaning": {
+      "description": "Meaning of FDA FAERS's `patientonsetageunit` code.",
+      "enum": [
+        "decade",
+        "year",
+        "month",
+        "week",
+        "day",
+        "hour",
+        "unrecognized"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Code 800: Decade.",
+        " Code 801: Year.",
+        " Code 802: Month.",
+        " Code 803: Week.",
+        " Code 804: Day.",
+        " Code 805: Hour.",
+        " Any other code, including an empty string."
+      ]
+    },
+    "FiniteNumber": {
+      "description": "A finite decimal that JSON can represent without losing its value to null.",
+      "format": "double",
+      "type": "number"
+    }
+  },
+  "$id": "biodata.with-unit-finite-number-faers-age-unit/2",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A source number with its explicitly stated unit; missing units stay absent.",
+  "properties": {
+    "unit": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FaersAgeUnit"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Publisher unit or code, without conversion or inference."
+    },
+    "value": {
+      "$ref": "#/$defs/FiniteNumber",
+      "description": "Unchanged numeric source value."
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "title": "WithUnit_FiniteNumber_FaersAgeUnit",
+  "type": "object"
+}

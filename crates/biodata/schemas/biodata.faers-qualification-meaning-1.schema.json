@@ -1,0 +1,23 @@
+{
+  "$id": "biodata.faers-qualification-meaning/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Meaning of FDA FAERS's `primarysource.qualification` code.",
+  "enum": [
+    "physician",
+    "pharmacist",
+    "other_health_professional",
+    "lawyer",
+    "consumer",
+    "unrecognized"
+  ],
+  "title": "FaersQualificationMeaning",
+  "type": "string",
+  "x-enum-descriptions": [
+    " Code 1: Physician.",
+    " Code 2: Pharmacist.",
+    " Code 3: Other health professional.",
+    " Code 4: Lawyer.",
+    " Code 5: Consumer or non-health professional.",
+    " Any other code, including an empty string."
+  ]
+}

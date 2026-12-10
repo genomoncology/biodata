@@ -1,6 +1,7 @@
 # 0033 — Family A records: adverse events
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 8689f51d4145bae0ee5a4480c534b3b761c769eb
 
 ## Outcome
 
@@ -23,3 +24,13 @@ Only the "BioData half" of the paragraph above is this ticket. The types and the
 ## Proof
 
 - Proof: one round-trip test per new record from a recorded or synthetic value; `make gate`.
+
+## Notes from the build
+
+- Seven FAERS codes are code and meaning pairs, read like `FaersSeriousnessFlag`: `FaersSerious` (report-level `serious`), `FaersSex`, `FaersAgeUnit`, `FaersQualification`, `FaersDrugRole`, `FaersActionTaken` and `FaersReactionOutcome`, each with a `...Meaning` vocabulary that ends in `unrecognized`. The meanings and their descriptions follow openFDA's drug event field reference. `FaersAgeUnit` changes from a code enum to the pair, so an off-list unit keeps its code.
+- `FaersReportHead` and `MaudeReportHead` are the reports without their row lists; `FaersReport` and `MaudeReport` flatten them, so their JSON and schemas keep the same properties. `FaersReportHead` gains `case_event_date` (`patient.summary.narrativeincludeclinical`), which the consumer used to carry beside the record.
+- A changed shape gets a new schema version (PM ruling after review). `FaersAgeUnit` and every existing record whose JSON changed with it move to version 2: `biodata.faers-age-unit/2`, `biodata.with-unit-finite-number-faers-age-unit/2`, `biodata.faers-patient/2`, `biodata.faers-reporter/2`, `biodata.faers-drug/2`, `biodata.faers-reaction/2` and `biodata.faers-report/2`. The MAUDE records and `FaersSeriousness` keep version 1; their JSON is unchanged.
+- `AdverseEventReportSummary` is the identity line a consumer repeats on each search row and section page: `id`, `version`, `serious`, `event_type` and `first_received`, under those names (PM ruling on question 460). `first_received` stays the source's text, as search rows show it.
+- `FaersReactionCount` is one `term` and `count` bucket from an openFDA count reply (PM ruling: count reply terms are publisher content).
+- CDC WONDER VAERS tables: `VaersTable`, `VaersRow`, `VaersScope`, `VaersNotice`, with cells as `VaersCell` text maps.
+- Tests: `values_adverse_event_records.rs` round-trips every new record from synthetic values, including the summary and the count bucket; the recorded FAERS fixture is unchanged and its test converts the `serious` code.

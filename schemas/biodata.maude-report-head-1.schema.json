@@ -1,0 +1,154 @@
+{
+  "$defs": {
+    "PartialDate": {
+      "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
+      "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
+      "type": "string"
+    },
+    "ReportDate": {
+      "description": "An adverse-event date at its stated precision, or source text that could not be parsed.",
+      "oneOf": [
+        {
+          "description": "Checked calendar date.",
+          "properties": {
+            "kind": {
+              "const": "date",
+              "description": "Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `date`.",
+              "type": "string"
+            },
+            "value": {
+              "$ref": "#/$defs/PartialDate",
+              "description": "Checked calendar date."
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Unchanged text, including a present empty value.",
+          "properties": {
+            "kind": {
+              "const": "source_text",
+              "description": "Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `source_text`.",
+              "type": "string"
+            },
+            "value": {
+              "description": "Unchanged text, including a present empty value.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ReportId": {
+      "description": "Opaque published digits with source carried separately, never a prefixed wrapper.",
+      "pattern": "^[0-9]+$",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.maude-report-head/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Report-level MAUDE facts and reported counts without the device and narrative entries, so a summary can hold them alone.",
+  "properties": {
+    "event_date": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ReportDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Date the event occurred from FDA MAUDE's `date_of_event`. If parsing fails, this holds the supplied text."
+    },
+    "event_type": {
+      "description": "Reporter's event category, such as injury or malfunction.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "received": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ReportDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Date the report was received from FDA MAUDE's `date_received`. If parsing fails, this holds the supplied text."
+    },
+    "report_date": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ReportDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Source report date, with the original text when the date cannot be checked."
+    },
+    "report_id": {
+      "$ref": "#/$defs/ReportId",
+      "description": "Opaque medical device report key from FDA MAUDE's `mdr_report_key`."
+    },
+    "report_number": {
+      "description": "Number assigned to the medical device report by its submitter.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reported": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ReportDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Reported date from FDA MAUDE's `date_report`. If parsing fails, this holds the supplied text."
+    },
+    "reported_device_count": {
+      "description": "Reported number of devices in the event as text from FDA MAUDE's `number_devices_in_event`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reported_patient_count": {
+      "description": "Reported number of patients in the event as text from FDA MAUDE's `number_patients_in_event`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reported_to_fda": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ReportDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Date reported to the FDA from FDA MAUDE's `date_report_to_fda`. If parsing fails, this holds the supplied text."
+    }
+  },
+  "required": [
+    "report_id"
+  ],
+  "title": "MaudeReportHead",
+  "type": "object"
+}

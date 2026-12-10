@@ -1,0 +1,143 @@
+{
+  "$defs": {
+    "FaersAgeUnit": {
+      "description": "The unit code of the patient's age at onset with its published meaning.",
+      "properties": {
+        "code": {
+          "description": "Original code from FDA FAERS's `patientonsetageunit`, including an empty or unrecognized string.",
+          "type": "string"
+        },
+        "meaning": {
+          "$ref": "#/$defs/FaersAgeUnitMeaning",
+          "description": "Meaning openFDA publishes for the code, or `unrecognized` for a code outside its list."
+        }
+      },
+      "required": [
+        "meaning",
+        "code"
+      ],
+      "type": "object"
+    },
+    "FaersAgeUnitMeaning": {
+      "description": "Meaning of FDA FAERS's `patientonsetageunit` code.",
+      "enum": [
+        "decade",
+        "year",
+        "month",
+        "week",
+        "day",
+        "hour",
+        "unrecognized"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Code 800: Decade.",
+        " Code 801: Year.",
+        " Code 802: Month.",
+        " Code 803: Week.",
+        " Code 804: Day.",
+        " Code 805: Hour.",
+        " Any other code, including an empty string."
+      ]
+    },
+    "FaersSex": {
+      "description": "The patient's sex code with its published meaning.",
+      "properties": {
+        "code": {
+          "description": "Original code from FDA FAERS's `patientsex`, including an empty or unrecognized string.",
+          "type": "string"
+        },
+        "meaning": {
+          "$ref": "#/$defs/FaersSexMeaning",
+          "description": "Meaning openFDA publishes for the code, or `unrecognized` for a code outside its list."
+        }
+      },
+      "required": [
+        "meaning",
+        "code"
+      ],
+      "type": "object"
+    },
+    "FaersSexMeaning": {
+      "description": "Meaning of FDA FAERS's `patientsex` code.",
+      "enum": [
+        "unknown",
+        "male",
+        "female",
+        "unrecognized"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Code 0: Unknown.",
+        " Code 1: Male.",
+        " Code 2: Female.",
+        " Any other code, including an empty string."
+      ]
+    },
+    "FiniteNumber": {
+      "description": "A finite decimal that JSON can represent without losing its value to null.",
+      "format": "double",
+      "type": "number"
+    },
+    "WithUnit_FiniteNumber_FaersAgeUnit": {
+      "description": "A source number with its explicitly stated unit; missing units stay absent.",
+      "properties": {
+        "unit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FaersAgeUnit"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Publisher unit or code, without conversion or inference."
+        },
+        "value": {
+          "$ref": "#/$defs/FiniteNumber",
+          "description": "Unchanged numeric source value."
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "biodata.faers-patient/2",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Patient age at onset, sex and weight as recorded independently in the report.",
+  "properties": {
+    "age": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/WithUnit_FiniteNumber_FaersAgeUnit"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Numeric age at onset with the reported unit code and its meaning from FDA FAERS's `patientonsetage` and `patientonsetageunit`."
+    },
+    "sex": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FaersSex"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Reported sex code and its meaning from FDA FAERS's `patientsex`, retaining an empty code."
+    },
+    "weight": {
+      "description": "Patient weight in kilograms as text from FDA FAERS's `patientweight`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "title": "FaersPatient",
+  "type": "object"
+}

@@ -1,4 +1,7 @@
-use super::{FaersSeriousnessFlag, ReportDate, ReportId};
+use super::{
+    FaersActionTaken, FaersAgeUnit, FaersDrugRole, FaersQualification, FaersReactionOutcome,
+    FaersSerious, FaersSeriousnessFlag, FaersSex, ReportDate, ReportId,
+};
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};
 crate::serde_object::object_record! {
@@ -51,18 +54,18 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct FaersPatient {
-        /// Numeric age at onset with the reported unit code from FDA FAERS's `patientonsetage` and `patientonsetageunit`.
+        /// Numeric age at onset with the reported unit code and its meaning from FDA FAERS's `patientonsetage` and `patientonsetageunit`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub age: Option<crate::WithUnit<crate::FiniteNumber, super::FaersAgeUnit>>,
-        /// Reported sex code as text, retaining empty strings from FDA FAERS's `patientsex`.
+        pub age: Option<crate::WithUnit<crate::FiniteNumber, FaersAgeUnit>>,
+        /// Reported sex code and its meaning from FDA FAERS's `patientsex`, retaining an empty code.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub sex: Option<Box<str>>,
+        pub sex: Option<FaersSex>,
         /// Patient weight in kilograms as text from FDA FAERS's `patientweight`.
         #[cfg_attr(
             feature = "serde",
@@ -77,12 +80,12 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct FaersReporter {
-        /// Reporter qualification code as supplied, including an empty string.
+        /// Reporter qualification code and its meaning from FDA FAERS's `qualification`, including an empty code.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub qualification: Option<Box<str>>,
+        pub qualification: Option<FaersQualification>,
         /// Reporter's country code as text, retaining empty strings from FDA FAERS's `reportercountry`.
         #[cfg_attr(
             feature = "serde",
@@ -152,12 +155,12 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub product_name: Option<Box<str>>,
-        /// Code for the drug's reported role as text from FDA FAERS's `drugcharacterization`.
+        /// Code for the drug's reported role and its meaning from FDA FAERS's `drugcharacterization`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub role: Option<Box<str>>,
+        pub role: Option<FaersDrugRole>,
         /// Reported reason for using the drug as text from FDA FAERS's `drugindication`.
         #[cfg_attr(
             feature = "serde",
@@ -278,12 +281,12 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub treatment_duration_unit: Option<Box<str>>,
-        /// Reported action taken with the drug, as a code string from FDA FAERS's `actiondrug`.
+        /// Reported action taken with the drug, as a code and its meaning from FDA FAERS's `actiondrug`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub action_taken: Option<Box<str>>,
+        pub action_taken: Option<FaersActionTaken>,
         /// Additional drug information code as text from FDA FAERS's `drugadditional`.
         #[cfg_attr(
             feature = "serde",
@@ -316,20 +319,20 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub vocabulary_version: Option<Box<str>>,
-        /// Reported reaction outcome code as text from FDA FAERS's `reactionoutcome`.
+        /// Reported reaction outcome code and its meaning from FDA FAERS's `reactionoutcome`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub outcome: Option<Box<str>>,
+        pub outcome: Option<FaersReactionOutcome>,
     }
 }
 crate::serde_object::object_record! {
-    /// Neutral kept FAERS facts with independent ordered drug and reaction arrays.
+    /// Report-level FAERS facts without the drug and reaction rows, so a summary can hold them alone.
     #[derive(Clone, Debug, PartialEq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
-    pub struct FaersReport {
+    pub struct FaersReportHead {
         /// Opaque report identifier from FDA FAERS's `safetyreportid`.
         pub report_id: ReportId,
         /// Report version as text from FDA FAERS's `safetyreportversion`.
@@ -371,12 +374,12 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub transmitted_format: Option<Box<str>>,
-        /// Report-level seriousness code as supplied, including an empty string.
+        /// Report-level seriousness code and its meaning from FDA FAERS's `serious`, including an empty code.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub serious: Option<Box<str>>,
+        pub serious: Option<FaersSerious>,
         /// Separate flags for the outcomes used to report seriousness.
         #[cfg_attr(
             feature = "serde",
@@ -395,6 +398,23 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub reporter: Option<FaersReporter>,
+        /// Unchanged text of FDA FAERS's `patient.summary.narrativeincludeclinical`; openFDA fills it with the case event date only, and its public data carries no case narrative.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub case_event_date: Option<Box<str>>,
+    }
+}
+crate::serde_object::object_record! {
+    /// Neutral kept FAERS facts with independent ordered drug and reaction arrays.
+    #[derive(Clone, Debug, PartialEq)]
+    #[cfg_attr(feature = "serde", derive(Serialize))]
+    #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+    pub struct FaersReport {
+        /// Report-level facts: identity, dates, seriousness, patient and reporter.
+        #[cfg_attr(feature = "serde", serde(flatten))]
+        pub head: FaersReportHead,
         /// Drug rows in source order from FDA FAERS's `drug`.
         #[cfg_attr(
             feature = "serde",

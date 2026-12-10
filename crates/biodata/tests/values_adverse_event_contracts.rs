@@ -1,5 +1,5 @@
 //! adverse-event-types: caller-owned no-I/O report contracts.
-use biodata::{FaersReport, MaudeReport, ReportDate};
+use biodata::{FaersReport, FaersSerious, MaudeReport, ReportDate};
 use serde::{Serialize, de::DeserializeOwned};
 use serde_json::{Value, json};
 fn roundtrip<T: Serialize + DeserializeOwned>(value: Value) -> Result<Value, serde_json::Error> {
@@ -11,11 +11,11 @@ fn report_records_preserve_array_order_empty_strings_and_missing_reporter_qualif
         .map(|n| json!({"product_name":format!("synthetic-{n}"),"identifiers":{"unii":["A","B"]}}))
         .collect();
     let reactions: Vec<_> = (0..22)
-        .map(|n| json!({"term":{"label":format!("synthetic reaction {n}")},"outcome":"1"}))
+        .map(|n| json!({"term":{"label":format!("synthetic reaction {n}")},"outcome":{"meaning":"recovered","code":"1"}}))
         .collect();
     let report = json!(
         {"report_id":"26940567","report_version":"1","received":{"kind":"date","value":"2024-01-01"},"received_format":"102","latest_received":{"kind":"source_text","value":"20240201"},"seriousness":{"death":{"status":"recorded","code":"1"},
-        "hospitalization":{"status":"not_recorded","code":"2"},"other":{"status":"unrecognized","code":""}},"reporter":{"country":""},"patient":{"age":{"value":42.5,"unit":"801"}},"drugs":drugs,"reactions":reactions}
+        "hospitalization":{"status":"not_recorded","code":"2"},"other":{"status":"unrecognized","code":""}},"reporter":{"country":""},"serious":{"meaning":"serious","code":"1"},"case_event_date":"20240101","patient":{"age":{"value":42.5,"unit":{"meaning":"year","code":"801"}},"sex":{"meaning":"unrecognized","code":""}},"drugs":drugs,"reactions":reactions}
     );
     assert_eq!(roundtrip::<FaersReport>(report.clone()).unwrap(), report);
     for length in [0, 5] {
@@ -36,6 +36,10 @@ fn recorded_faers_dates_round_trip_to_the_published_text() {
         serde_json::from_str(include_str!("fixtures/adverse-event/faers.json")).unwrap();
     for raw in recorded {
         let mut report = raw.clone();
+        let code = report["serious"].take();
+        report["serious"] =
+            serde_json::to_value(FaersSerious::from(Box::<str>::from(code.as_str().unwrap())))
+                .unwrap();
         faers_dates(&mut report, |date, format| {
             *date =
                 serde_json::to_value(ReportDate::from_e2b(date.as_str().unwrap().into(), format))
@@ -44,6 +48,8 @@ fn recorded_faers_dates_round_trip_to_the_published_text() {
         .unwrap();
         let mut restored = roundtrip::<FaersReport>(report).unwrap();
         faers_dates(&mut restored, |date, _| restore_date_text(date).unwrap()).unwrap();
+        let serious = restored["serious"]["code"].take();
+        restored["serious"] = serious;
         assert_eq!(restored, raw);
     }
 }

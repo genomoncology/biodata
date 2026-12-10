@@ -1,0 +1,45 @@
+{
+  "$defs": {
+    "FaersReactionOutcomeMeaning": {
+      "description": "Meaning of FDA FAERS's `reactionoutcome` code.",
+      "enum": [
+        "recovered",
+        "recovering",
+        "not_recovered",
+        "recovered_with_sequelae",
+        "fatal",
+        "unknown",
+        "unrecognized"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Code 1: Recovered/resolved.",
+        " Code 2: Recovering/resolving.",
+        " Code 3: Not recovered/not resolved.",
+        " Code 4: Recovered/resolved with sequelae (consequent health issues).",
+        " Code 5: Fatal.",
+        " Code 6: Unknown.",
+        " Any other code, including an empty string."
+      ]
+    }
+  },
+  "$id": "biodata.faers-reaction-outcome/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A reaction's outcome code with its published meaning.",
+  "properties": {
+    "code": {
+      "description": "Original code from FDA FAERS's `reactionoutcome`, including an empty or unrecognized string.",
+      "type": "string"
+    },
+    "meaning": {
+      "$ref": "#/$defs/FaersReactionOutcomeMeaning",
+      "description": "Meaning openFDA publishes for the code, or `unrecognized` for a code outside its list."
+    }
+  },
+  "required": [
+    "meaning",
+    "code"
+  ],
+  "title": "FaersReactionOutcome",
+  "type": "object"
+}

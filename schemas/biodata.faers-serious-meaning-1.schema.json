@@ -1,0 +1,17 @@
+{
+  "$id": "biodata.faers-serious-meaning/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Meaning of FDA FAERS's report-level `serious` code.",
+  "enum": [
+    "serious",
+    "not_serious",
+    "unrecognized"
+  ],
+  "title": "FaersSeriousMeaning",
+  "type": "string",
+  "x-enum-descriptions": [
+    " Code 1: the adverse event resulted in death, a life threatening condition, hospitalization, disability, congenital anomaly, or other serious condition.",
+    " Code 2: the adverse event did not result in any of the above.",
+    " Any other code, including an empty string."
+  ]
+}

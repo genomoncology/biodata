@@ -1,14 +1,22 @@
 //! Neutral spontaneous report records; codes and arrays carry no causal inference.
-mod age;
+mod codes;
 mod faers;
-pub use age::FaersAgeUnit;
 mod maude;
+mod summary;
+mod vaers;
 mod values;
-pub use faers::{
-    FaersDrug, FaersIdentifiers, FaersPatient, FaersReaction, FaersReport, FaersReporter,
-    FaersSeriousness,
+pub use codes::{
+    FaersActionTaken, FaersActionTakenMeaning, FaersAgeUnit, FaersAgeUnitMeaning, FaersDrugRole,
+    FaersDrugRoleMeaning, FaersQualification, FaersQualificationMeaning, FaersReactionOutcome,
+    FaersReactionOutcomeMeaning, FaersSerious, FaersSeriousMeaning, FaersSex, FaersSexMeaning,
 };
-pub use maude::{MaudeDevice, MaudeNarrative, MaudeReport};
+pub use faers::{
+    FaersDrug, FaersIdentifiers, FaersPatient, FaersReaction, FaersReport, FaersReportHead,
+    FaersReporter, FaersSeriousness,
+};
+pub use maude::{MaudeDevice, MaudeNarrative, MaudeReport, MaudeReportHead};
+pub use summary::{AdverseEventReportSummary, FaersReactionCount};
+pub use vaers::{VaersCell, VaersNotice, VaersRow, VaersScope, VaersTable};
 pub use values::{FaersSeriousnessFlag, FaersSeriousnessStatus, ReportDate};
 /// Opaque published digits with source carried separately, never a prefixed wrapper.
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]

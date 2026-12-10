@@ -15,6 +15,10 @@
     "schema_name": "AcmgAmp2015Code",
     "type": "AcmgAmp2015Code"
   },
+  "biodata.adverse-event-report-summary/1": {
+    "schema_name": "AdverseEventReportSummary",
+    "type": "AdverseEventReportSummary"
+  },
   "biodata.allele-key/1": {
     "schema_name": "AlleleKey",
     "type": "AlleleKey"
@@ -703,11 +707,31 @@
     "schema_name": "Expression",
     "type": "Expression"
   },
-  "biodata.faers-age-unit/1": {
+  "biodata.faers-action-taken-meaning/1": {
+    "schema_name": "FaersActionTakenMeaning",
+    "type": "FaersActionTakenMeaning"
+  },
+  "biodata.faers-action-taken/1": {
+    "schema_name": "FaersActionTaken",
+    "type": "FaersActionTaken"
+  },
+  "biodata.faers-age-unit-meaning/1": {
+    "schema_name": "FaersAgeUnitMeaning",
+    "type": "FaersAgeUnitMeaning"
+  },
+  "biodata.faers-age-unit/2": {
     "schema_name": "FaersAgeUnit",
     "type": "FaersAgeUnit"
   },
-  "biodata.faers-drug/1": {
+  "biodata.faers-drug-role-meaning/1": {
+    "schema_name": "FaersDrugRoleMeaning",
+    "type": "FaersDrugRoleMeaning"
+  },
+  "biodata.faers-drug-role/1": {
+    "schema_name": "FaersDrugRole",
+    "type": "FaersDrugRole"
+  },
+  "biodata.faers-drug/2": {
     "schema_name": "FaersDrug",
     "type": "FaersDrug"
   },
@@ -715,21 +739,53 @@
     "schema_name": "FaersIdentifiers",
     "type": "FaersIdentifiers"
   },
-  "biodata.faers-patient/1": {
+  "biodata.faers-patient/2": {
     "schema_name": "FaersPatient",
     "type": "FaersPatient"
   },
-  "biodata.faers-reaction/1": {
+  "biodata.faers-qualification-meaning/1": {
+    "schema_name": "FaersQualificationMeaning",
+    "type": "FaersQualificationMeaning"
+  },
+  "biodata.faers-qualification/1": {
+    "schema_name": "FaersQualification",
+    "type": "FaersQualification"
+  },
+  "biodata.faers-reaction-count/1": {
+    "schema_name": "FaersReactionCount",
+    "type": "FaersReactionCount"
+  },
+  "biodata.faers-reaction-outcome-meaning/1": {
+    "schema_name": "FaersReactionOutcomeMeaning",
+    "type": "FaersReactionOutcomeMeaning"
+  },
+  "biodata.faers-reaction-outcome/1": {
+    "schema_name": "FaersReactionOutcome",
+    "type": "FaersReactionOutcome"
+  },
+  "biodata.faers-reaction/2": {
     "schema_name": "FaersReaction",
     "type": "FaersReaction"
   },
-  "biodata.faers-report/1": {
+  "biodata.faers-report-head/1": {
+    "schema_name": "FaersReportHead",
+    "type": "FaersReportHead"
+  },
+  "biodata.faers-report/2": {
     "schema_name": "FaersReport",
     "type": "FaersReport"
   },
-  "biodata.faers-reporter/1": {
+  "biodata.faers-reporter/2": {
     "schema_name": "FaersReporter",
     "type": "FaersReporter"
+  },
+  "biodata.faers-serious-meaning/1": {
+    "schema_name": "FaersSeriousMeaning",
+    "type": "FaersSeriousMeaning"
+  },
+  "biodata.faers-serious/1": {
+    "schema_name": "FaersSerious",
+    "type": "FaersSerious"
   },
   "biodata.faers-seriousness-flag/1": {
     "schema_name": "FaersSeriousnessFlag",
@@ -742,6 +798,14 @@
   "biodata.faers-seriousness/1": {
     "schema_name": "FaersSeriousness",
     "type": "FaersSeriousness"
+  },
+  "biodata.faers-sex-meaning/1": {
+    "schema_name": "FaersSexMeaning",
+    "type": "FaersSexMeaning"
+  },
+  "biodata.faers-sex/1": {
+    "schema_name": "FaersSex",
+    "type": "FaersSex"
   },
   "biodata.fda-drug-application/1": {
     "schema_name": "FdaDrugApplication",
@@ -1198,6 +1262,10 @@
   "biodata.maude-narrative/1": {
     "schema_name": "MaudeNarrative",
     "type": "MaudeNarrative"
+  },
+  "biodata.maude-report-head/1": {
+    "schema_name": "MaudeReportHead",
+    "type": "MaudeReportHead"
   },
   "biodata.maude-report/1": {
     "schema_name": "MaudeReport",
@@ -1855,6 +1923,22 @@
     "schema_name": "UniProtIsoform",
     "type": "UniProtIsoform"
   },
+  "biodata.vaers-notice/1": {
+    "schema_name": "VaersNotice",
+    "type": "VaersNotice"
+  },
+  "biodata.vaers-row/1": {
+    "schema_name": "VaersRow",
+    "type": "VaersRow"
+  },
+  "biodata.vaers-scope/1": {
+    "schema_name": "VaersScope",
+    "type": "VaersScope"
+  },
+  "biodata.vaers-table/1": {
+    "schema_name": "VaersTable",
+    "type": "VaersTable"
+  },
   "biodata.variant-id/3": {
     "schema_name": "VariantId",
     "type": "VariantId"
@@ -1895,7 +1979,7 @@
     "schema_name": "WikiPathwaysId",
     "type": "WikiPathwaysId"
   },
-  "biodata.with-unit-finite-number-faers-age-unit/1": {
+  "biodata.with-unit-finite-number-faers-age-unit/2": {
     "schema_name": "WithUnit_FiniteNumber_FaersAgeUnit",
     "type": "WithUnit<biodata::FiniteNumber,biodata::FaersAgeUnit>"
   },

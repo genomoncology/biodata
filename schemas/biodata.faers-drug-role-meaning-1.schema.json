@@ -1,0 +1,19 @@
+{
+  "$id": "biodata.faers-drug-role-meaning/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Meaning of FDA FAERS's `drugcharacterization` code.",
+  "enum": [
+    "suspect",
+    "concomitant",
+    "interacting",
+    "unrecognized"
+  ],
+  "title": "FaersDrugRoleMeaning",
+  "type": "string",
+  "x-enum-descriptions": [
+    " Code 1: Suspect (the drug was considered by the reporter to be the cause).",
+    " Code 2: Concomitant (the drug was reported as being taken along with the suspect drug).",
+    " Code 3: Interacting (the drug was considered by the reporter to have interacted with the suspect drug).",
+    " Any other code, including an empty string."
+  ]
+}

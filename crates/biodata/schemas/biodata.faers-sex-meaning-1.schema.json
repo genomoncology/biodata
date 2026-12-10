@@ -1,0 +1,19 @@
+{
+  "$id": "biodata.faers-sex-meaning/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Meaning of FDA FAERS's `patientsex` code.",
+  "enum": [
+    "unknown",
+    "male",
+    "female",
+    "unrecognized"
+  ],
+  "title": "FaersSexMeaning",
+  "type": "string",
+  "x-enum-descriptions": [
+    " Code 0: Unknown.",
+    " Code 1: Male.",
+    " Code 2: Female.",
+    " Any other code, including an empty string."
+  ]
+}

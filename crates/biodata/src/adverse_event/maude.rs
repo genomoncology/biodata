@@ -186,11 +186,11 @@ crate::serde_object::object_record! {
     }
 }
 crate::serde_object::object_record! {
-    /// One medical device event report with separate reported counts and lists of device and narrative entries.
+    /// Report-level MAUDE facts and reported counts without the device and narrative entries, so a summary can hold them alone.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
-    pub struct MaudeReport {
+    pub struct MaudeReportHead {
         /// Opaque medical device report key from FDA MAUDE's `mdr_report_key`.
         pub report_id: ReportId,
         /// Number assigned to the medical device report by its submitter.
@@ -247,6 +247,17 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub reported_patient_count: Option<Box<str>>,
+    }
+}
+crate::serde_object::object_record! {
+    /// One medical device event report with separate reported counts and lists of device and narrative entries.
+    #[derive(Clone, Debug, PartialEq, Eq)]
+    #[cfg_attr(feature = "serde", derive(Serialize))]
+    #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+    pub struct MaudeReport {
+        /// Report-level facts: identity, event type, dates and reported counts.
+        #[cfg_attr(feature = "serde", serde(flatten))]
+        pub head: MaudeReportHead,
         /// Device entries in the order the report supplied them.
         #[cfg_attr(
             feature = "serde",

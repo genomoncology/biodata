@@ -563,7 +563,7 @@ This waits for the SDK milestone, as the plan says. No proposal yet.
 | `ProfileNode` in `src/variant/statement/profile.rs` | none | MOVE |  | `ProfileNode` in `src/variant/statement/profile.rs` |
 | `CodingChange` in `src/variant/coding_change.rs` | none | MOVE |  | `CodingChange` in `src/variant/coding_change.rs` |
 | `DrugRecallNumber` in `src/diagnostic/id.rs` | none | MOVE |  | `DrugRecallNumber` in `src/diagnostic/id.rs` |
-| `FaersAgeUnit` in `src/adverse_event/age.rs` | none | MOVE |  | `FaersAgeUnit` in `src/adverse_event/age.rs` |
+| `FaersAgeUnit` in `src/adverse_event/age.rs` | none | MOVE | Ticket 0033: the unit code and its published meaning, as seriousness flags are. | `FaersAgeUnit` in `src/adverse_event/codes.rs` |
 | `GtrConditionReference` in `src/diagnostic/gtr.rs` | none | MOVE |  | `GtrConditionReference` in `src/diagnostic/gtr.rs` |
 | `GtrGeneReference` in `src/diagnostic/gtr.rs` | none | MOVE |  | `GtrGeneReference` in `src/diagnostic/gtr.rs` |
 | `Identifier` in `src/identifier.rs` | none | MOVE |  | `Identifier` in `src/source_identifier.rs` |
@@ -777,6 +777,28 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `FaersSeriousnessFlag` in `src/adverse_event/values.rs` | Ticket 0029: pair a flag’s meaning with the source code, including unknown and empty codes. |
 | `FaersSeriousnessStatus` in `src/adverse_event/values.rs` | Ticket 0029: distinguish recorded, not recorded and unrecognized flags. |
 | `ReportDate` in `src/adverse_event/values.rs` | Ticket 0029: hold a checked date at the source precision or the unchanged source text. |
+| `FaersSerious` in `src/adverse_event/codes.rs` | Ticket 0033: pair the report-level `serious` code with its published meaning, keeping unknown and empty codes. |
+| `FaersSex` in `src/adverse_event/codes.rs` | Ticket 0033: pair the `patientsex` code with its published meaning, keeping unknown and empty codes. |
+| `FaersQualification` in `src/adverse_event/codes.rs` | Ticket 0033: pair the `primarysource.qualification` code with its published meaning, keeping unknown and empty codes. |
+| `FaersDrugRole` in `src/adverse_event/codes.rs` | Ticket 0033: pair the `drugcharacterization` code with its published meaning, keeping unknown and empty codes. |
+| `FaersActionTaken` in `src/adverse_event/codes.rs` | Ticket 0033: pair the `actiondrug` code with its published meaning, keeping unknown and empty codes. |
+| `FaersReactionOutcome` in `src/adverse_event/codes.rs` | Ticket 0033: pair the `reactionoutcome` code with its published meaning, keeping unknown and empty codes. |
+| `FaersSeriousMeaning` in `src/adverse_event/codes.rs` | Ticket 0033: the meanings openFDA publishes for report-level `serious`, plus unrecognized. |
+| `FaersSexMeaning` in `src/adverse_event/codes.rs` | Ticket 0033: the meanings openFDA publishes for `patientsex`, plus unrecognized. |
+| `FaersAgeUnitMeaning` in `src/adverse_event/codes.rs` | Ticket 0033: the meanings openFDA publishes for `patientonsetageunit`, plus unrecognized. |
+| `FaersQualificationMeaning` in `src/adverse_event/codes.rs` | Ticket 0033: the meanings openFDA publishes for `primarysource.qualification`, plus unrecognized. |
+| `FaersDrugRoleMeaning` in `src/adverse_event/codes.rs` | Ticket 0033: the meanings openFDA publishes for `drugcharacterization`, plus unrecognized. |
+| `FaersActionTakenMeaning` in `src/adverse_event/codes.rs` | Ticket 0033: the meanings openFDA publishes for `actiondrug`, plus unrecognized. |
+| `FaersReactionOutcomeMeaning` in `src/adverse_event/codes.rs` | Ticket 0033: the meanings openFDA publishes for `reactionoutcome`, plus unrecognized. |
+| `FaersReportHead` in `src/adverse_event/faers.rs` | Ticket 0033: a FAERS report without its drug and reaction rows; `FaersReport` flattens it. |
+| `MaudeReportHead` in `src/adverse_event/maude.rs` | Ticket 0033: a MAUDE report without its device and narrative rows; `MaudeReport` flattens it. |
+| `VaersCell` in `src/adverse_event/vaers.rs` | Ticket 0033: one CDC WONDER cell as its attribute names and unchanged text. |
+| `VaersRow` in `src/adverse_event/vaers.rs` | Ticket 0033: one CDC WONDER table row of label, count and percent cells. |
+| `VaersNotice` in `src/adverse_event/vaers.rs` | Ticket 0033: one publisher message, footnote or caveat. |
+| `VaersScope` in `src/adverse_event/vaers.rs` | Ticket 0033: the fixed geographic selection of a table. |
+| `VaersTable` in `src/adverse_event/vaers.rs` | Ticket 0033: one CDC WONDER VAERS summary table with its notices. |
+| `AdverseEventReportSummary` in `src/adverse_event/summary.rs` | Ticket 0033: a FAERS or MAUDE report's identity line (id, version, seriousness, event type, first receipt text) that search rows and section pages repeat. |
+| `FaersReactionCount` in `src/adverse_event/summary.rs` | Ticket 0033: one reaction term and its report count from an openFDA count reply. |
 | `Article` in `src/article.rs` | Publication content with at least one checked identifier. |
 | `ArticleCitation` in `src/article.rs` | Bibliographic metadata. |
 | `ArticleIdentity` in `src/article/identity.rs` | Checked identifiers for a publication. |

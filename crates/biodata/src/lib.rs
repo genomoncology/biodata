@@ -120,9 +120,14 @@ pub use drug::{
 
 mod adverse_event;
 pub use adverse_event::{
-    FaersAgeUnit, FaersDrug, FaersIdentifiers, FaersPatient, FaersReaction, FaersReport,
-    FaersReporter, FaersSeriousness, FaersSeriousnessFlag, FaersSeriousnessStatus, MaudeDevice,
-    MaudeNarrative, MaudeReport, ReportDate, ReportId,
+    AdverseEventReportSummary, FaersActionTaken, FaersActionTakenMeaning, FaersAgeUnit,
+    FaersAgeUnitMeaning, FaersDrug, FaersDrugRole, FaersDrugRoleMeaning, FaersIdentifiers,
+    FaersPatient, FaersQualification, FaersQualificationMeaning, FaersReaction, FaersReactionCount,
+    FaersReactionOutcome, FaersReactionOutcomeMeaning, FaersReport, FaersReportHead, FaersReporter,
+    FaersSerious, FaersSeriousMeaning, FaersSeriousness, FaersSeriousnessFlag,
+    FaersSeriousnessStatus, FaersSex, FaersSexMeaning, MaudeDevice, MaudeNarrative, MaudeReport,
+    MaudeReportHead, ReportDate, ReportId, VaersCell, VaersNotice, VaersRow, VaersScope,
+    VaersTable,
 };
 
 mod pgx;
