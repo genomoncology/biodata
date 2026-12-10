@@ -60,3 +60,25 @@ fn trial_protocol_keeps_registry_titles_stop_reason_enrollment_and_results_dates
     assert_eq!(serde_json::to_value(trial)?, data);
     Ok(())
 }
+
+#[test]
+fn trial_protocol_summary_keeps_what_a_search_row_shows() -> Result<(), Box<dyn std::error::Error>>
+{
+    let data = json!({
+        "id": {"namespace": "nct", "id": "NCT00000003"},
+        "title": "Synthetic brief title",
+        "acronym": "SYN-3",
+        "status": "TERMINATED",
+        "why_stopped": "Synthetic sponsor decision",
+        "phases": ["PHASE1", "PHASE2"],
+        "primary_purpose": "TREATMENT",
+        "sponsor": "Synthetic Sponsor",
+        "start": {"date": "2019-01", "kind": "ACTUAL"},
+        "updated": "2021-06-30",
+        "has_results": false,
+        "url": "https://example.org/trial"
+    });
+    let summary: biodata::TrialProtocolSummary = serde_json::from_value(data.clone())?;
+    assert_eq!(serde_json::to_value(summary)?, data);
+    Ok(())
+}

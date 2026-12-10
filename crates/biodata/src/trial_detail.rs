@@ -32,17 +32,14 @@ impl TrialIdentifier {
 }
 
 crate::serde_object::object_record! {
-    /// Protocol as reported by one trial registry.
+    /// The protocol values a registry search row shows: identity, titles, status, phases,
+    /// sponsor and key dates. `TrialProtocol` holds these with the rest of the protocol.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
-    pub struct TrialProtocol {
+    pub struct TrialProtocolSummary {
         /// Primary identifier in the publisher's registry.
         pub id: Identifier<Text>,
-        /// Additional identifiers in source order. An empty list records that the source
-        /// gave none. An absent field means the identifiers were omitted or unavailable.
-        #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Option::is_none"))]
-        pub secondary_ids: Option<Box<[TrialIdentifier]>>,
         /// Source brief title, absent when missing or rejected.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub title: Option<Box<str>>,
@@ -73,15 +70,54 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
         pub phases: Box<[Box<str>]>,
-        /// Exact study type spelling reported by the registry.
-        #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
-        pub study_type: Option<Box<str>>,
         /// Primary purpose of the study as the registry spells it, such as TREATMENT.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub primary_purpose: Option<Box<str>>,
+        /// Lead sponsor as registered.
+        #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+        pub sponsor: Option<Box<str>>,
+        /// Source start date, when present.
+        #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+        pub start: Option<TrialDate>,
+        /// Source primary completion date, when present.
+        #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+        pub primary_completion: Option<TrialDate>,
+        /// Last posted registry update, absent when missing or rejected.
+        #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+        pub updated: Option<PartialDate>,
+        /// Whether the registry says results have been posted, absent when the record carries
+        /// no flag.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub has_results: Option<bool>,
+        /// Canonical publisher record URL, when available.
+        #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+        #[cfg_attr(feature = "schema", schemars(extend("format" = "uri")))]
+        pub url: Option<Box<str>>,
+    }
+}
+
+crate::serde_object::object_record! {
+    /// Protocol as reported by one trial registry.
+    #[derive(Clone, Debug, PartialEq, Eq)]
+    #[cfg_attr(feature = "serde", derive(Serialize))]
+    #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+    pub struct TrialProtocol {
+        /// Identity, titles, status, phases, sponsor and key dates.
+        #[cfg_attr(feature = "serde", serde(flatten))]
+        pub summary: TrialProtocolSummary,
+        /// Additional identifiers in source order. An empty list records that the source
+        /// gave none. An absent field means the identifiers were omitted or unavailable.
+        #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Option::is_none"))]
+        pub secondary_ids: Option<Box<[TrialIdentifier]>>,
+        /// Exact study type spelling reported by the registry.
+        #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+        pub study_type: Option<Box<str>>,
         /// Registered enrollment, absent when the record carries no usable count.
         #[cfg_attr(
             feature = "serde",
@@ -100,31 +136,12 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
         pub interventions: Box<[Box<str>]>,
-        /// Lead sponsor as registered.
-        #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
-        pub sponsor: Option<Box<str>>,
-        /// Source start date, when present.
-        #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
-        pub start: Option<TrialDate>,
-        /// Source primary completion date, when present.
-        #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
-        pub primary_completion: Option<TrialDate>,
         /// Source completion date, when present.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub completion: Option<TrialDate>,
-        /// Last posted registry update, absent when missing or rejected.
-        #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
-        pub updated: Option<PartialDate>,
         /// Qualifier attached to the posted update date when the registry supplies one.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub updated_kind: Option<TrialDateKind>,
-        /// Whether the registry says results have been posted, absent when the record carries
-        /// no flag.
-        #[cfg_attr(
-            feature = "serde",
-            serde(default, skip_serializing_if = "Option::is_none")
-        )]
-        pub has_results: Option<bool>,
         /// Date results were first posted publicly, distinct from submission and update dates.
         #[cfg_attr(
             feature = "serde",
@@ -134,10 +151,6 @@ crate::serde_object::object_record! {
         /// Whole brief summary, preserving whitespace.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub brief_summary: Option<Markdown>,
-        /// Canonical publisher record URL, when available.
-        #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
-        #[cfg_attr(feature = "schema", schemars(extend("format" = "uri")))]
-        pub url: Option<Box<str>>,
     }
 }
 /// Source age limit; absence is explicit and never a fabricated number.
