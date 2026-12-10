@@ -56,7 +56,7 @@ pub use trial::{CtgovStudyType, CtgovTrialPhase, CtgovTrialStatus, NctId, TrialS
 mod trial_detail;
 pub use trial_detail::{
     TrialAgeBound, TrialArm, TrialEligibility, TrialIdentifier, TrialIntervention, TrialOutcome,
-    TrialOutcomeKind, TrialProtocol,
+    TrialOutcomeKind, TrialProtocol, TrialProtocolSummary,
 };
 
 pub use trial_detail::{TrialDate, TrialDateKind};

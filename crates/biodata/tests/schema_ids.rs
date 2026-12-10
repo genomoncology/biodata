@@ -222,6 +222,7 @@ fn schema_group_trial_results() -> BTreeMap<&'static str, serde_json::Value> {
         TrialFlowReason,
         TrialParticipantFlow,
         TrialPostedOutcome,
+        TrialProtocolSummary,
         TrialResultAnalysis,
         TrialResultCategory,
         TrialResultClass,
