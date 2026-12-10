@@ -1,0 +1,101 @@
+{
+  "$defs": {
+    "License": {
+      "description": "License reported by the bucket metadata record.",
+      "enum": [
+        "cc_by",
+        "cc_by_nc",
+        "cc_by_sa",
+        "cc_by_nc_sa",
+        "cc_by_nd",
+        "cc_by_nc_nd",
+        "cc0",
+        "public_domain",
+        "tdm",
+        "other"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Creative Commons Attribution.",
+        " Creative Commons Attribution NonCommercial.",
+        " Creative Commons Attribution ShareAlike.",
+        " Creative Commons Attribution NonCommercial ShareAlike.",
+        " Creative Commons Attribution NoDerivatives.",
+        " Creative Commons Attribution NonCommercial NoDerivatives.",
+        " Creative Commons public-domain dedication.",
+        " Public domain.",
+        " Text and data mining manuscript terms.",
+        " The bucket reports another license."
+      ],
+      "x-enum-open": true
+    },
+    "OpenAccessStatus": {
+      "description": "Open-access category a paper-link provider states for a paper's PDF.",
+      "enum": [
+        "gold",
+        "hybrid",
+        "bronze",
+        "green",
+        "closed"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Published open access by the publisher.",
+        " Open article in a subscription journal.",
+        " Free publisher copy without an open license.",
+        " Repository copy.",
+        " No open copy."
+      ],
+      "x-enum-open": true
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.article-pdf-link/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A link to a paper's PDF with the access category and license the provider states.",
+  "properties": {
+    "license": {
+      "$ref": "#/$defs/License",
+      "description": "The license the provider states; other grants no reuse rights."
+    },
+    "status": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/OpenAccessStatus"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The provider's access category; empty when it states one outside the listed values."
+    },
+    "unlisted_status": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "An access category outside the listed values, kept as the provider wrote it while\nstatus stays empty."
+    },
+    "url": {
+      "$ref": "#/$defs/Text",
+      "description": "The publisher's PDF address.",
+      "format": "uri"
+    }
+  },
+  "required": [
+    "url",
+    "license"
+  ],
+  "title": "ArticlePdfLink",
+  "type": "object"
+}

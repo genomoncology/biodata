@@ -1,0 +1,81 @@
+{
+  "$defs": {
+    "Markdown": {
+      "description": "Nonempty source Markdown retains LF, CR and tab formatting; unsafe controls use visible escapes. The parser additionally rejects whitespace-only values.",
+      "format": "markdown",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "SupplementFileKind": {
+      "description": "Format of a supplementary file, from its declared media type or else its file suffix.",
+      "enum": [
+        "xlsx",
+        "csv",
+        "tsv",
+        "txt",
+        "pdf",
+        "other"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Excel workbook.",
+        " Comma-separated text.",
+        " Tab-separated text.",
+        " Plain text lines.",
+        " PDF document.",
+        " Any other format."
+      ],
+      "x-enum-open": true
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.supplement-file/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A supplementary file an article declares and its archive holds.",
+  "properties": {
+    "caption": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Markdown"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The file's caption, when the article gives one."
+    },
+    "kind": {
+      "$ref": "#/$defs/SupplementFileKind",
+      "description": "The file's format."
+    },
+    "label": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The file's label, when the article gives one."
+    },
+    "name": {
+      "$ref": "#/$defs/Text",
+      "description": "Exact file name in the archive."
+    }
+  },
+  "required": [
+    "name",
+    "kind"
+  ],
+  "title": "SupplementFile",
+  "type": "object"
+}

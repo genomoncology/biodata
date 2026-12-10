@@ -1,0 +1,22 @@
+{
+  "$id": "biodata.open-access-status/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Open-access category a paper-link provider states for a paper's PDF.",
+  "enum": [
+    "gold",
+    "hybrid",
+    "bronze",
+    "green",
+    "closed"
+  ],
+  "title": "OpenAccessStatus",
+  "type": "string",
+  "x-enum-descriptions": [
+    " Published open access by the publisher.",
+    " Open article in a subscription journal.",
+    " Free publisher copy without an open license.",
+    " Repository copy.",
+    " No open copy."
+  ],
+  "x-enum-open": true
+}

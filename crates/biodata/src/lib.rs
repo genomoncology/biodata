@@ -95,8 +95,8 @@ pub use article::{
 };
 pub use article::{
     AnnotatedEntity, AnnotationKind, ArticleCitationCounts, ArticleIndexing, ArticlePdfLink,
-    ArticleSentence, ArticleTldr, CitationIntent, FigureCaption, LitVarCandidate,
-    OpenAccessStatus, PmcRecordVersion, SupplementFile, SupplementFileKind,
+    ArticleSentence, ArticleTldr, CitationIntent, FigureCaption, LitVarCandidate, OpenAccessStatus,
+    PmcRecordVersion, SupplementFile, SupplementFileKind,
 };
 
 mod disease;
