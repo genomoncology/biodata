@@ -24,6 +24,7 @@ fn public_schema_ids_have_unique_owners_and_keep_inherited_types() {
     schemas.extend(schema_group_gene_sections());
     schemas.extend(schema_group_diagnostic());
     schemas.extend(schema_group_gwas_population());
+    schemas.extend(schema_group_drug_identity());
     let mut seen = BTreeSet::new();
     for (id, owner) in owners {
         let (family, version) = id.split_once('/').unwrap();
@@ -244,5 +245,16 @@ fn schema_group_gwas_population() -> BTreeMap<&'static str, serde_json::Value> {
         GwasStudy,
         GwasStudySample,
         GwasTrait,
+    )
+}
+
+fn schema_group_drug_identity() -> BTreeMap<&'static str, serde_json::Value> {
+    group!(
+        AuthorizationDateRole,
+        DrugIndication,
+        DrugLabelVersion,
+        DrugMarketAuthorization,
+        DrugRecordDetails,
+        PgxDrugIdentity,
     )
 }

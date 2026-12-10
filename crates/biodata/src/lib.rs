@@ -112,10 +112,11 @@ pub use disease::{
 
 mod drug;
 pub use drug::{
-    AuthorizationDate, AuthorizationEvent, DrugDiseaseReference, DrugId, DrugIdentity,
-    DrugIdentityLevel, DrugIdentityRelation, DrugIndicationClaim, DrugInteractionClaim,
-    DrugLabelReference, DrugLabelSection, DrugNativeReference, DrugNativeTarget, DrugProduct,
-    DrugStage, DrugTargetRelation,
+    AuthorizationDate, AuthorizationDateRole, AuthorizationEvent, DrugDiseaseReference, DrugId,
+    DrugIdentity, DrugIdentityLevel, DrugIdentityRelation, DrugIndication, DrugIndicationClaim,
+    DrugInteractionClaim, DrugLabelReference, DrugLabelSection, DrugLabelVersion,
+    DrugMarketAuthorization, DrugNativeReference, DrugNativeTarget, DrugProduct,
+    DrugRecordDetails, DrugStage, DrugTargetRelation,
 };
 
 mod adverse_event;

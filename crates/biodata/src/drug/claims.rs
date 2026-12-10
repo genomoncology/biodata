@@ -49,13 +49,11 @@ crate::serde_object::object_record! {
     }
 }
 crate::serde_object::object_record! {
-    /// A source indication retaining its full population and combination wording.
+    /// One indication as its source words it: populations, combination members, stage and references, without the drug it belongs to or its provenance.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
-    pub struct DrugIndicationClaim {
-        /// Source drug identity.
-        pub drug: DrugIdentity,
+    pub struct DrugIndication {
         /// Full wording of the indication as published on the label.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub indication: Option<Text>,
@@ -89,6 +87,19 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "<[ _ ]>::is_empty")
         )]
         pub combination: Box<[DrugIdentity]>,
+    }
+}
+crate::serde_object::object_record! {
+    /// A source indication retaining its full population and combination wording.
+    #[derive(Clone, Debug, PartialEq, Eq)]
+    #[cfg_attr(feature = "serde", derive(Serialize))]
+    #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+    pub struct DrugIndicationClaim {
+        /// Source drug identity.
+        pub drug: DrugIdentity,
+        /// The indication's wording, disease references, stage, references, population and combination.
+        #[cfg_attr(feature = "serde", serde(flatten))]
+        pub statement: DrugIndication,
         /// Publisher and source record from which the claim was taken.
         pub attribution: Attribution,
     }

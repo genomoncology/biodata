@@ -1,5 +1,5 @@
 use super::DrugId;
-use crate::{Attribution, Text};
+use crate::{Attribution, PartialDate, Text};
 #[cfg(feature = "serde")]
 use serde::Serialize;
 crate::canonical_enum! {
@@ -59,6 +59,30 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub r#type: Option<Text>,
+        /// Revision of the record as the publisher numbers it, such as a label's SPL version.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub version: Option<Text>,
+        /// Date the publisher states the record took effect, such as a label's effective time.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub effective_date: Option<PartialDate>,
+        /// Regulator application numbers the record names, such as NDA216340, as the publisher spells them.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "<[ _ ]>::is_empty")
+        )]
+        pub application_numbers: Box<[Text]>,
+        /// Routes of administration the record states, such as ORAL or TOPICAL, as published.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "<[ _ ]>::is_empty")
+        )]
+        pub route: Box<[Text]>,
         /// Web address of the original drug record.
         #[cfg_attr(
             feature = "serde",
@@ -98,5 +122,37 @@ crate::serde_object::object_record! {
         pub formulations: Box<[DrugIdentityRelation]>,
         /// Publisher and record information for the drug product.
         pub attribution: Attribution,
+    }
+}
+crate::serde_object::object_record! {
+    /// What a drug record states besides its identity and links: its other names and its revision.
+    #[derive(Clone, Debug, PartialEq, Eq)]
+    #[cfg_attr(feature = "serde", derive(Serialize))]
+    #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+    pub struct DrugRecordDetails {
+        /// Other names the record gives the drug, as published, without expansion from other sources.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "<[ _ ]>::is_empty")
+        )]
+        pub alternate_names: Box<[Text]>,
+        /// Those other names the record types as official, such as INN, USAN, BAN, JAN or FDA names.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "<[ _ ]>::is_empty")
+        )]
+        pub official_names: Box<[Text]>,
+        /// Revision of the whole record as the publisher numbers it.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub version: Option<Text>,
+        /// Date the publisher states the record was last updated.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub updated: Option<PartialDate>,
     }
 }

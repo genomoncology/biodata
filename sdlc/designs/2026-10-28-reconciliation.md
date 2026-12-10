@@ -841,6 +841,12 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `GwasAncestry` in `src/gwas/records.rs` | Ticket 0035: one study stage's sample size, ancestry groups and countries. |
 | `GnomadCounts` in `src/variant/population/counts.rs` | Ticket 0035: gnomAD allele counts for a dataset or group, holding a checked `PopulationFrequency` when the release is known. |
 | `GnomadPopulation` in `src/variant/population/counts.rs` | Ticket 0035: one gnomAD allele's exome and genome counts in one dataset. |
+| `AuthorizationDateRole` in `src/drug/authorization.rs` | Ticket 0044: one regulator date role with the regulator's own caption and procedure reference. |
+| `DrugIndication` in `src/drug/claims.rs` | Ticket 0044: an indication's wording, references, population and combination, without its drug or provenance; `DrugIndicationClaim` flattens it. |
+| `DrugLabelVersion` in `src/drug/authorization.rs` | Ticket 0044: one archived label version, its supplement, approval date, label and letter. |
+| `DrugMarketAuthorization` in `src/drug/authorization.rs` | Ticket 0044: one market's own authorization record for a drug name. |
+| `DrugRecordDetails` in `src/drug/identity.rs` | Ticket 0044: a drug record's other names, official names, revision and update date. |
+| `PgxDrugIdentity` in `src/pgx/cpic.rs` | Ticket 0044: one drug in CPIC's drug list and its ClinPGx accession. |
 
 ## Approved author namespace removal
 
