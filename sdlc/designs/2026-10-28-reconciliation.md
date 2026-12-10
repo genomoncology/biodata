@@ -841,6 +841,36 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `GwasAncestry` in `src/gwas/records.rs` | Ticket 0035: one study stage's sample size, ancestry groups and countries. |
 | `GnomadCounts` in `src/variant/population/counts.rs` | Ticket 0035: gnomAD allele counts for a dataset or group, holding a checked `PopulationFrequency` when the release is known. |
 | `GnomadPopulation` in `src/variant/population/counts.rs` | Ticket 0035: one gnomAD allele's exome and genome counts in one dataset. |
+| `DiseaseSite` in `src/disease/site.rs` | Ticket 0038: a publisher catalog site code, label and active flag. |
+| `DiseaseXref` in `src/disease/xref.rs` | Ticket 0038: a publisher cross-reference relation with the outbound link the publisher gives. |
+| `OrphanetPrevalence` in `src/disease/epidemiology.rs` | Ticket 0038: one Orphanet prevalence or incidence estimate as published. |
+| `OrphanetEpidemiology` in `src/disease/epidemiology.rs` | Ticket 0038: one Orphanet disorder's estimates, ages of onset and types of inheritance. |
+| `HpoTermMatch` in `src/disease/hpo.rs` | Ticket 0038: a requested HPO term and the release annotations that satisfy it. |
+| `HpoGeneLink` in `src/disease/hpo.rs` | Ticket 0038: a gene link an HPO release supplies for a disease. |
+| `HpoDiseaseMatch` in `src/disease/hpo.rs` | Ticket 0038: a disease in an HPO release with annotations for every requested term. |
+| `PhenotypeMatch` in `src/phenotype/matches.rs` | Ticket 0038: one entity Monarch ranks for a set of phenotype terms, with its scores. |
+| `PhenotypeBestMatch` in `src/phenotype/matches.rs` | Ticket 0038: a queried term's best-matching phenotype within a ranked entity. |
+| `PhenotypeMatchTerm` in `src/phenotype/matches.rs` | Ticket 0038: a queried HP term with the label Monarch matched. |
+| `PhenotypeMatchMethod` in `src/phenotype/matches.rs` | Ticket 0038: Monarch's stated similarity settings. |
+| `PhenotypeAncestor` in `src/phenotype/ancestors.rs` | Ticket 0038: an HP term and its OLS label. |
+| `PhenotypeTermStatus` in `src/phenotype/ancestors.rs` | Ticket 0038: whether OLS marks a term obsolete, and its named replacements. |
+| `AlphaGenomeOntology` in `src/variant/alphagenome.rs` | Ticket 0042: an ontology term as AlphaGenome identifies it, with any vocabulary number outside the list kept as sent. |
+| `AlphaGenomeBiosample` in `src/variant/alphagenome.rs` | Ticket 0042: the biosample AlphaGenome names for a track. |
+| `AlphaGenomeTrack` in `src/variant/alphagenome.rs` | Ticket 0042: AlphaGenome's description of one output track; a strand or endedness number outside the list is kept, never dropping the track. |
+| `AlphaGenomeGene` in `src/variant/alphagenome.rs` | Ticket 0042: AlphaGenome's description of the gene for one score tensor row. |
+| `AlphaGenomeValue` in `src/variant/alphagenome.rs` | Ticket 0042: one AlphaGenome score with its tensor place, track and gene. |
+| `AlphaGenomeScalar` in `src/variant/alphagenome.rs` | Ticket 0042: one AlphaGenome scalar: a finite number, or the named kind of a nonfinite value. |
+| `AlphaGenomeStrand` in `src/variant/alphagenome/vocabulary.rs` | Ticket 0042: AlphaGenome's strand vocabulary. |
+| `AlphaGenomeOntologyType` in `src/variant/alphagenome/vocabulary.rs` | Ticket 0042: AlphaGenome's ontology vocabulary. |
+| `AlphaGenomeBiosampleType` in `src/variant/alphagenome/vocabulary.rs` | Ticket 0042: AlphaGenome's biosample category vocabulary. |
+| `AlphaGenomeEndedness` in `src/variant/alphagenome/vocabulary.rs` | Ticket 0042: AlphaGenome's sequencing endedness vocabulary. |
+| `AlphaGenomeDataType` in `src/variant/alphagenome/vocabulary.rs` | Ticket 0042: how AlphaGenome stores a score tensor's scalars. |
+| `AlphaGenomeNonfiniteKind` in `src/variant/alphagenome/vocabulary.rs` | Ticket 0042: the kind of a nonfinite scalar. |
+| `CosmicRecord` in `src/variant/cosmic.rs` | Ticket 0042: the shape of a COSMIC record as an aggregator carries it, with its GRCh37 interval; no COSMIC data. |
+| `HotspotRecord` in `src/variant/hotspot.rs` | Ticket 0042: tumor counts Cancer Hotspots reports for one gene, transcript and residue. |
+| `HotspotAlternate` in `src/variant/hotspot.rs` | Ticket 0042: one alternate amino acid at a hotspot residue and its count. |
+| `PredictorContext` in `src/variant/predictor.rs` | Ticket 0042: the values a source gives under one context field path, unaligned. |
+| `VariantTranscript` in `src/variant/transcript_annotation.rs` | Ticket 0042: one transcript with the coding and protein notation an annotation component pairs with it. |
 
 ## Approved author namespace removal
 
