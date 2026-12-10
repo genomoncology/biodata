@@ -42,4 +42,4 @@ Ian's rule: the first users are public datasets, experiments and papers that we 
 
 ## Checks
 
-`make gate`, run through `pm job`.
+`make gate`, run once per ticket through Relay (`relay ticket check`); focused builds use one combined `relay-job` per commit.
