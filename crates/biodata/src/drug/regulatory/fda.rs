@@ -78,6 +78,7 @@ crate::serde_object::object_record! {
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
+        #[cfg_attr(feature = "schema", schemars(with = "Text"))]
         pub strength: Option<Text>,
     }
 }
