@@ -23,3 +23,10 @@ Only the "BioData half" of the paragraph above is this ticket. The types and the
 ## Proof
 
 - Proof: one round-trip test per new record from a recorded or synthetic value; `make gate`.
+
+## Report
+
+- `DrugIdentity` gains `version`, `effective_date`, `application_numbers` and `route`, each omitted when the source states none, so BioMCP's drug header holds a `DrugIdentity`. Its schema ID rises to `biodata.drug-identity/5`, and the five records that hold it rise too: `drug-identity-relation/6`, `drug-product/6`, `drug-target-relation/8`, `drug-interaction-claim/8` and `drug-indication-claim/8`. Their JSON is unchanged for every value that states none of the new fields.
+- `DrugIndication` (new) holds an indication's wording, disease references, stage, references, population and combination. `DrugIndicationClaim` flattens it under `statement`, so the claim's JSON is unchanged, and BioMCP's indication row, which leaves the drug to its reply, holds the same record instead of a copy.
+- New records: `DrugMarketAuthorization` (one market's own authorization record: number, name, holder, statuses, first approval with its date role, page), `AuthorizationDateRole` (the date-role vocabulary: a role with the regulator's caption and procedure reference), `DrugLabelVersion` (one archived label version: approval date, submission, label and letter), `DrugRecordDetails` (a drug record's other names, official names, revision and update date) and `PgxDrugIdentity` (one drug in CPIC's drug list with its ClinPGx accession).
+- Proof: one round-trip test per new or changed record from synthetic values in `crates/biodata/tests/values_drug_identity_records.rs`, including a market record that states only its number and a date role with no caption; object-input witnesses for each record; schema IDs registered.
