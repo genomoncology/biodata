@@ -67,6 +67,7 @@ def default_id(name, title):
 ENUM_PAYLOADS = {
     "kind": {"record", "relation", "value"},
     "namespace": {"id"},
+    "record": {"data"},
     "system": {"code"},
 }
 
@@ -93,6 +94,7 @@ ENUM_TAG_SUBJECTS = {
     "level": "which kind of variant or genomic subject this object describes",
     "namespace": "which database assigned the pathway identifier",
     "operator": "how the variant references in this expression are combined",
+    "record": "which kind of posted trial-results record this object holds",
     "source": "which publisher supplied the phenotype record",
     "state": "whether the registry supplied a trial age limit",
     "system": "which vocabulary defines the reported code",
