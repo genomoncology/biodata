@@ -102,6 +102,36 @@
       ],
       "type": "object"
     },
+    "DrugDiseaseReference": {
+      "description": "Disease ID from the source, with the label that accompanies it.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Text",
+          "description": "Exact identifier spelling, without CURIE conversion."
+        },
+        "label": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Label attached to this identifier by the source."
+        },
+        "namespace": {
+          "$ref": "#/$defs/Text",
+          "description": "Source namespace spelling, such as EFO or MeSH."
+        }
+      },
+      "required": [
+        "namespace",
+        "id"
+      ],
+      "type": "object",
+      "x-identifier": true
+    },
     "DrugId": {
       "description": "A published native drug record identifier, without a consumer source prefix.",
       "pattern": "^(?:[A-Z][A-Z0-9_.-]*:)?[A-Za-z0-9][A-Za-z0-9_.-]*(/[A-Za-z0-9_.-]+)*$",
@@ -110,6 +140,24 @@
     "DrugIdentity": {
       "description": "One source record identity, without any equivalence or authorization claim.",
       "properties": {
+        "application_numbers": {
+          "description": "Regulator application numbers the record names, such as NDA216340, as the publisher spells them.",
+          "items": {
+            "$ref": "#/$defs/Text"
+          },
+          "type": "array"
+        },
+        "effective_date": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PartialDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Date the publisher states the record took effect, such as a label's effective time."
+        },
         "id": {
           "$ref": "#/$defs/DrugId",
           "description": "Identifier of the published drug record."
@@ -125,6 +173,13 @@
         "namespace": {
           "$ref": "#/$defs/Text",
           "description": "Source responsible for this identity."
+        },
+        "route": {
+          "description": "Routes of administration the record states, such as ORAL or TOPICAL, as published.",
+          "items": {
+            "$ref": "#/$defs/Text"
+          },
+          "type": "array"
         },
         "type": {
           "anyOf": [
@@ -148,6 +203,17 @@
           ],
           "description": "Web address of the original drug record.",
           "format": "uri"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Revision of the record as the publisher numbers it, such as a label's SPL version."
         }
       },
       "required": [
@@ -193,6 +259,60 @@
       ],
       "x-enum-open": true
     },
+    "DrugNativeReference": {
+      "description": "Typed source reference shared by mechanism and indication records.",
+      "properties": {
+        "ref_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source reference identifier, when supplied."
+        },
+        "ref_type": {
+          "$ref": "#/$defs/Text",
+          "description": "Category assigned to the linked record by the source."
+        },
+        "ref_url": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source reference link, when supplied.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "ref_type"
+      ],
+      "type": "object"
+    },
+    "DrugStage": {
+      "description": "One source development-stage field and its unchanged value.",
+      "properties": {
+        "field": {
+          "description": "Name of the source field from which the reference came.",
+          "type": "string"
+        },
+        "value": {
+          "description": "Exact source string, without an authorization interpretation.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "field",
+        "value"
+      ],
+      "type": "object"
+    },
     "PartialDate": {
       "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
       "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
@@ -206,28 +326,77 @@
       "type": "string"
     }
   },
-  "$id": "biodata.drug-identity-relation/5",
+  "$id": "biodata.drug-indication-claim/8",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "One explicitly source-stated identifier, parent, product or formulation relation.",
+  "description": "A source indication retaining its full population and combination wording.",
   "properties": {
     "attribution": {
       "$ref": "#/$defs/Attribution",
-      "description": "Record supplying the relationship."
+      "description": "Publisher and source record from which the claim was taken."
     },
-    "identity": {
+    "combination": {
+      "description": "Complete source-stated combination members, without local joins.",
+      "items": {
+        "$ref": "#/$defs/DrugIdentity"
+      },
+      "type": "array"
+    },
+    "disease_references": {
+      "description": "Disease identifiers and labels explicitly linked to the claim by the source.",
+      "items": {
+        "$ref": "#/$defs/DrugDiseaseReference"
+      },
+      "type": "array"
+    },
+    "drug": {
       "$ref": "#/$defs/DrugIdentity",
-      "description": "Identity at the other end of the source relation."
+      "description": "Source drug identity."
     },
-    "relation": {
-      "$ref": "#/$defs/Text",
-      "description": "Publisher's label for the relationship between these drug records."
+    "indication": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Full wording of the indication as published on the label."
+    },
+    "population": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Population wording explicitly supplied separately."
+    },
+    "references": {
+      "description": "References cited by the publisher in support of the claim.",
+      "items": {
+        "$ref": "#/$defs/DrugNativeReference"
+      },
+      "type": "array"
+    },
+    "stage": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DrugStage"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Source-stated development stage, separate from authorization events."
     }
   },
   "required": [
-    "identity",
-    "relation",
+    "drug",
     "attribution"
   ],
-  "title": "DrugIdentityRelation",
+  "title": "DrugIndicationClaim",
   "type": "object"
 }
