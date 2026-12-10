@@ -120,8 +120,9 @@ pub use drug::{
     DrugLabelReference, DrugLabelSection, DrugLabelVersion, DrugMarketAuthorization,
     DrugNativeReference, DrugNativeTarget, DrugProduct, DrugRecall, DrugRecallClassification,
     DrugRecallHeader, DrugRecordDetails, DrugSafetyCommunication, DrugSafetySignal, DrugStage,
-    DrugTargetRelation, DrugWhoRow, DrugWithdrawal, PurpleBookDesignationCount, PurpleBookLicense, PurpleBookLicensedProduct,
-    PurpleBookPresentation, PurpleBookProduct, PurpleBookReference, WhoDateStatus,
+    DrugTargetRelation, DrugWhoRow, DrugWithdrawal, PurpleBookDesignationCount, PurpleBookLicense,
+    PurpleBookLicensedProduct, PurpleBookPresentation, PurpleBookProduct, PurpleBookReference,
+    WhoDateStatus,
 };
 
 mod adverse_event;

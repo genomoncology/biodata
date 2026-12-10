@@ -422,6 +422,7 @@ export type { PublicationRelationKind } from "./publication-relation-kind-1";
 export type { PublicationType } from "./publication-type-1";
 export type { PurpleBookDesignationCount } from "./purple-book-designation-count-1";
 export type { PurpleBookLicense } from "./purple-book-license-1";
+export type { PurpleBookLicensedProduct } from "./purple-book-licensed-product-1";
 export type { PurpleBookPresentation } from "./purple-book-presentation-1";
 export type { PurpleBookProduct } from "./purple-book-product-1";
 export type { PurpleBookReference } from "./purple-book-reference-1";
