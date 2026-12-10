@@ -227,6 +227,10 @@
     "schema_name": "CaId",
     "type": "CaId"
   },
+  "biodata.cancer-ptpm/1": {
+    "schema_name": "CancerPtpm",
+    "type": "CancerPtpm"
+  },
   "biodata.category/1": {
     "schema_name": "Category",
     "type": "Category"
@@ -298,6 +302,38 @@
   "biodata.civic-evidence-level-code/1": {
     "schema_name": "CivicEvidenceLevelCode",
     "type": "CivicEvidenceLevelCode"
+  },
+  "biodata.civic-gene/1": {
+    "schema_name": "CivicGene",
+    "type": "CivicGene"
+  },
+  "biodata.clin-gen-actionability-pair/1": {
+    "schema_name": "ClinGenActionabilityPair",
+    "type": "ClinGenActionabilityPair"
+  },
+  "biodata.clin-gen-actionability-row/1": {
+    "schema_name": "ClinGenActionabilityRow",
+    "type": "ClinGenActionabilityRow"
+  },
+  "biodata.clin-gen-dosage/1": {
+    "schema_name": "ClinGenDosage",
+    "type": "ClinGenDosage"
+  },
+  "biodata.clin-gen-gene-dosage/1": {
+    "schema_name": "ClinGenGeneDosage",
+    "type": "ClinGenGeneDosage"
+  },
+  "biodata.clin-gen-region-dosage/1": {
+    "schema_name": "ClinGenRegionDosage",
+    "type": "ClinGenRegionDosage"
+  },
+  "biodata.clin-gen-region/1": {
+    "schema_name": "ClinGenRegion",
+    "type": "ClinGenRegion"
+  },
+  "biodata.clin-gen-validity/1": {
+    "schema_name": "ClinGenValidity",
+    "type": "ClinGenValidity"
   },
   "biodata.clingen-cgc-vicc2022-code/1": {
     "schema_name": "ClingenCgcVicc2022Code",
@@ -402,6 +438,10 @@
   "biodata.condition-count/1": {
     "schema_name": "ConditionCount",
     "type": "ConditionCount"
+  },
+  "biodata.constraint/1": {
+    "schema_name": "Constraint",
+    "type": "Constraint"
   },
   "biodata.contig/1": {
     "schema_name": "Contig",
@@ -718,6 +758,14 @@
   "biodata.fraction/1": {
     "schema_name": "Fraction",
     "type": "Fraction"
+  },
+  "biodata.gencc-submission/1": {
+    "schema_name": "GenccSubmission",
+    "type": "GenccSubmission"
+  },
+  "biodata.gene-expression/1": {
+    "schema_name": "GeneExpression",
+    "type": "GeneExpression"
   },
   "biodata.gene-location/1": {
     "schema_name": "GeneLocation",
@@ -1139,6 +1187,14 @@
     "schema_name": "OmimId",
     "type": "OmimId"
   },
+  "biodata.oncokb-card/1": {
+    "schema_name": "OncokbCard",
+    "type": "OncokbCard"
+  },
+  "biodata.oncokb-gene-type/1": {
+    "schema_name": "OncokbGeneType",
+    "type": "OncokbGeneType"
+  },
   "biodata.oncokb-level-code/1": {
     "schema_name": "OncokbLevelCode",
     "type": "OncokbLevelCode"
@@ -1146,6 +1202,14 @@
   "biodata.oncokb-oncogenicity-code/1": {
     "schema_name": "OncokbOncogenicityCode",
     "type": "OncokbOncogenicityCode"
+  },
+  "biodata.oncokb-transcript/1": {
+    "schema_name": "OncokbTranscript",
+    "type": "OncokbTranscript"
+  },
+  "biodata.oncokb/1": {
+    "schema_name": "Oncokb",
+    "type": "Oncokb"
   },
   "biodata.orcid-assertion-source/1": {
     "schema_name": "OrcidAssertionSource",
@@ -1511,6 +1575,14 @@
     "schema_name": "Residue",
     "type": "Residue"
   },
+  "biodata.rna-abundance/1": {
+    "schema_name": "RnaAbundance",
+    "type": "RnaAbundance"
+  },
+  "biodata.rna-unit/1": {
+    "schema_name": "RnaUnit",
+    "type": "RnaUnit"
+  },
   "biodata.rs-id/2": {
     "schema_name": "RsId",
     "type": "RsId"
@@ -1634,6 +1706,10 @@
   "biodata.text/2": {
     "schema_name": "Text",
     "type": "Text"
+  },
+  "biodata.tissue-ntpm/1": {
+    "schema_name": "TissueNtpm",
+    "type": "TissueNtpm"
   },
   "biodata.transcript-consequence/1": {
     "schema_name": "TranscriptConsequence",
@@ -1774,5 +1850,9 @@
   "biodata.with-unit-finite-number-text/1": {
     "schema_name": "WithUnit_FiniteNumber_Text",
     "type": "WithUnit<biodata::FiniteNumber>"
+  },
+  "biodata.withdrawn-gene/1": {
+    "schema_name": "WithdrawnGene",
+    "type": "WithdrawnGene"
   }
 }

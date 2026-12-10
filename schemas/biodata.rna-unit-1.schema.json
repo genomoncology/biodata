@@ -1,0 +1,11 @@
+{
+  "$id": "biodata.rna-unit/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "RNA abundance units the Human Protein Atlas publishes.",
+  "enum": [
+    "nTPM",
+    "pTPM"
+  ],
+  "title": "RnaUnit",
+  "type": "string"
+}

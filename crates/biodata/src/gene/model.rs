@@ -1,4 +1,4 @@
-use super::{GeneStatus, LocusGroup, LocusType, Summary};
+use super::{GeneStatus, HgncStatus, LocusGroup, LocusType, Summary};
 use crate::Mane;
 use crate::{
     EnsemblGeneId, GeneLocation, GeneSymbol, GenomicInterval, HgncId, NcbiGeneId, OmimId, Text,
@@ -76,5 +76,25 @@ crate::serde_object::object_record! {
         /// Whole attributed summary, if stated.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub summary: Option<Summary>,
+    }
+}
+crate::serde_object::object_record! {
+    /// One withdrawn HGNC record and the records HGNC says it was merged into.
+    #[derive(Clone, Debug, PartialEq, Eq)]
+    #[cfg_attr(feature = "serde", derive(Serialize))]
+    #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+    pub struct WithdrawnGene {
+        /// HGNC identifier the withdrawn record had.
+        pub hgnc_id: HgncId,
+        /// Symbol the withdrawn record had.
+        pub symbol: GeneSymbol,
+        /// Status HGNC's withdrawn file gives the record.
+        pub hgnc_status: HgncStatus,
+        /// Every HGNC record the withdrawn file names as a merge destination.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "<[_]>::is_empty")
+        )]
+        pub merged_into: Box<[HgncId]>,
     }
 }

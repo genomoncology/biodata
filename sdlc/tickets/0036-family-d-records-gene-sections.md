@@ -1,6 +1,7 @@
 # 0036 — Family D records: gene sections
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: e579f085a905adf966044de421d0979cad3f0f3e
 
 ## Outcome
 
@@ -23,3 +24,12 @@ Only the "BioData half" of the paragraph above is this ticket. The types and the
 ## Proof
 
 - Proof: one round-trip test per new record from a recorded or synthetic value; `make gate`.
+
+## Changes
+
+- `gene::clingen`: `ClinGenDosage` (the gene dosage summary row, with `dosage_date` so BioMCP's reply keeps its field name when it flattens the record), `ClinGenGeneDosage`, `ClinGenActionabilityRow`, `ClinGenActionabilityPair`, `ClinGenRegion`, `ClinGenRegionDosage`.
+- `disease::curation`: `ClinGenValidity` and `GenccSubmission`, beside `DiseaseAssociation`. They move as they are (PM decision 10): the shapes are not merged into `DiseaseAssociation`.
+- `gene::expression`: `GeneExpression`, `TissueNtpm`, `CancerPtpm`, `RnaAbundance`, `RnaUnit`. `gene::oncokb`: `Oncokb`, `OncokbCard`, `OncokbTranscript`, `OncokbGeneType` (shapes only; every test value is synthetic). `gene::annotations`: `Constraint`, `CivicGene`. `gene::model`: `WithdrawnGene`.
+- Field names, types and serialization rules are BioMCP's. Descriptions were reworded where the schema description check found they only restated the field name.
+- Kept in BioMCP as wrappers, with the reason recorded in BioMCP's ticket: `ClinGenGene` and `ClinGenActionability` (they hold BioMCP's read outcomes), `GeneHeader` (a search-row projection of `Gene`) and `DiseaseCurationGene` (two BioData identifiers).
+- Proof: `crates/biodata/tests/values_gene_section_contracts.rs` round-trips one synthetic value per record; `object_inputs.rs` has a witness per record; `schema_ids.rs` registers each type.

@@ -67,18 +67,6 @@ Paths are under each crate's `src/`, and adapter paths say so. "Dependents" name
 | `biomcp-types` `response/alphagenome.rs` `AlphaGenomeVariant` | `vcf` or `variant` | Duplicates `vcf::Site` with one alternate. | `ScoreReply` (adapter), `VariantAlphaGenome` | It is a contig, position, reference and alternate. |
 | `biomcp-types` `response/alphagenome.rs` `AlphaGenomeInterval` | `coordinate` | Duplicates `GenomicInterval`. | `VariantAlphaGenome` | It is a contig, start, end and strand. |
 | `biomcp-types` `response/disease.rs` `DiseaseSite` | `disease` | None. | `DiseaseSites` (macro) | It is a SEER cancer site code and label. |
-| `biomcp-types` `response/gene/constraint.rs` `Constraint` | `gene::annotations` | None. | gnomad `GeneConstraint` (adapter), `GeneSections` | It holds gene constraint scores for one transcript. |
-| `biomcp-types` `response/gene/clingen.rs` `ClinGenValidity` | `disease` | Extends `DiseaseAssociation`. | `ClinGenGene` | It is a curated gene-disease validity classification. |
-| `biomcp-adapters` `clingen/mod.rs` `Dosage` | `gene::annotations` | None. Its fields are the dosage fields that the reply `ClinGenGene` repeats. | No type field uses it. The clingen adapter returns it, and `ClinGenGene` copies its fields. | It is a gene's curated haploinsufficiency and triplosensitivity with their date. |
-| `biomcp-types` `response/gene/gencc.rs` `GenccSubmission` | `disease` | Extends `DiseaseAssociation`. | `GenccGene` | It is a curated gene-disease submission. |
-| `biomcp-types` `response/gene/expression.rs` `GeneExpression` | `gene::annotations` | None. | `GeneSections` | It holds tissue and cancer RNA expression and subcellular location. |
-| `biomcp-types` `response/gene/expression.rs` `TissueNtpm` | `gene::annotations` | None. | `GeneExpression` | It is one tissue's expression value. |
-| `biomcp-types` `response/gene/expression.rs` `CancerPtpm` | `gene::annotations` | None. | `GeneExpression` | It is one cancer's expression value. |
-| `biomcp-types` `response/gene/expression.rs` `RnaAbundance` | `gene::annotations` or `number` | None. It wraps `FiniteNumber`. | `TissueNtpm`, `CancerPtpm` | It is a checked expression quantity. |
-| `biomcp-types` `response/gene/oncokb.rs` `OncokbCard` | `gene::annotations` | None. | oncokb `GeneData` (adapter), `GeneItem` | It holds a gene's stated type and highest levels. |
-| `biomcp-types` `response/gene/oncokb.rs` `OncokbTranscript` | `gene::annotations` | None. | `Oncokb` | It is a gene's isoform and RefSeq pair for one build. |
-| `biomcp-types` `response/gene/oncokb.rs` `Oncokb` | `gene::annotations` | None. | oncokb `GeneData` (adapter), `GeneSections` | It holds a gene's summary, background and transcripts. |
-| `biomcp-types` `response/gene/civic.rs` `CivicGene` | `variant::statement` | None. | `GeneSections`, civic `GeneCivic` (adapter) | It is CIViC's gene record with identifier, link and description. Its `variant_count` comes from a connection total, which is a page concern to drop on a move. |
 | `biomcp-adapters` `hgnc/mod.rs` `Withdrawn` | `gene` | Extends `Gene` status, using `HgncId`, `GeneSymbol` and `HgncStatus`. | `HgncBundle` (adapter), and `GeneResolution` by copy | It states that an HGNC entry was withdrawn and which entries it merged into. |
 | `biomcp-types` `response/nci_detail.rs` `NciEligibility` | `trial_detail` | Extends `TrialEligibility`. | nci `Detail` (adapter) | It holds a trial's structured and free-text eligibility. |
 | `biomcp-types` `response/nci_detail.rs` `NciCriterion` | `trial_detail` | None. | `NciEligibility`, `NciEligibilityPage` | It is one eligibility criterion. |
@@ -133,7 +121,6 @@ Some vocabularies in `biomcp-types` are written with BioData's `canonical_enum!`
 - `AnnotationKind` (`response/article_sections.rs`), which names gene, variant, disease and chemical mentions. Its declared order is BioMCP's tie order, which a move would not keep.
 - `CivicStatus`, `CivicKind` and `CivicSignificance` (`response/civic_vocabulary.rs`).
 - `AssertionKind` (`response/variant_assertions.rs`), which names the VCV, RCV, SCV and expert-panel record scopes. `AssertionDomain` (same file), which names the germline, somatic clinical impact and oncogenicity classification domains.
-- `OncokbGeneType` (`response/gene/oncokb.rs`) and `RnaUnit` (`response/gene/expression.rs`).
 - `DrugRecallClassification` (`drug/recall.rs`).
 - `NciTrialPhase` (`response/nci_phase.rs`) and `NciBiomarkerUse` (`query/trial/biomarker.rs`), which names inclusion and exclusion use of a trial biomarker.
 
@@ -143,6 +130,7 @@ Some vocabularies in `biomcp-types` are written with BioData's `canonical_enum!`
 
 - Articles use `ArticleCitation` for bibliographic metadata and `Article` for a publication with checked identifiers. `AbstractPart`, `MeshHeading`, `MeshQualifier`, `PublicationType`, and `PublicationRelation` (with its kind and direction) are BioData values.
 - Diseases use `Disease` for publisher content and `DiseaseConcept` for the source identifier and label.
+- Gene sections use `ClinGenDosage`, `ClinGenGeneDosage`, `ClinGenActionabilityRow`, `ClinGenActionabilityPair`, `ClinGenRegion` and `ClinGenRegionDosage` for ClinGen; `ClinGenValidity` and `GenccSubmission` (in `disease`) for gene-disease curations; `Constraint` for gnomAD constraint; `GeneExpression`, `TissueNtpm`, `CancerPtpm`, `RnaAbundance` and `RnaUnit` for Human Protein Atlas expression; `Oncokb`, `OncokbCard`, `OncokbTranscript` and `OncokbGeneType` for OncoKB's gene statements (shapes only, no OncoKB data); `CivicGene` for CIViC's gene entry; and `WithdrawnGene` for a withdrawn HGNC record. They move with their field names unchanged, so BioMCP's replies keep their JSON.
 - Diagnostics use `GtrTestVersion` under the names BioMCP's replies show, split into `GtrTestHeader` (identity, name, `GtrLaboratory`, method categories and specimens) and `GtrTestDetails` (`GtrNativeStatus`, dates, codes, `GtrLabCertification`, `GtrLabAddress`, directors and links). GTR gene and condition rows are `GtrGeneRow` and `GtrConditionRow` with `GtrConditionMention`. FDA records are `DeviceSubmissionHeader` and `DeviceSubmissionMetadata` (parts of `DeviceSubmission`), `DeviceClearance`, `DeviceRecallHeader`, `DeviceRecall` and `DeviceRecallSummary`; WHO search rows are `WhoIvdSummary`; companion diagnostic rows are `CompanionRowText`, `CompanionBiomarkerText` and `CompanionRowLinks`.
 
 ## Counts

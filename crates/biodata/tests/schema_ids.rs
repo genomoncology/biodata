@@ -21,6 +21,7 @@ fn public_schema_ids_have_unique_owners_and_keep_inherited_types() {
     schemas.extend(schema_group_1());
     schemas.extend(schema_group_2());
     schemas.extend(schema_group_records());
+    schemas.extend(schema_group_gene_sections());
     schemas.extend(schema_group_diagnostic());
     let mut seen = BTreeSet::new();
     for (id, owner) in owners {
@@ -176,6 +177,31 @@ fn schema_group_records() -> BTreeMap<&'static str, serde_json::Value> {
         schemars::schema_for!(biodata::Article).to_value(),
     );
     schemas
+}
+
+fn schema_group_gene_sections() -> BTreeMap<&'static str, serde_json::Value> {
+    group!(
+        CancerPtpm,
+        CivicGene,
+        ClinGenActionabilityPair,
+        ClinGenActionabilityRow,
+        ClinGenDosage,
+        ClinGenGeneDosage,
+        ClinGenRegion,
+        ClinGenRegionDosage,
+        ClinGenValidity,
+        Constraint,
+        GenccSubmission,
+        GeneExpression,
+        Oncokb,
+        OncokbCard,
+        OncokbGeneType,
+        OncokbTranscript,
+        RnaAbundance,
+        RnaUnit,
+        TissueNtpm,
+        WithdrawnGene,
+    )
 }
 
 fn schema_group_diagnostic() -> BTreeMap<&'static str, serde_json::Value> {

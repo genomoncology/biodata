@@ -789,6 +789,26 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `PublicationRelationKind` in `src/article/publication.rs` | Category of a publication relationship. |
 | `Disease` in `src/disease/record.rs` | Publisher disease record and its attribution. |
 | `DiseaseConcept` in `src/disease/record.rs` | Optional source identifier and label for a disease. |
+| `CancerPtpm` in `src/gene/expression.rs` | Ticket 0036: one cancer's Human Protein Atlas RNA abundance in pTPM. |
+| `CivicGene` in `src/gene/annotations.rs` | Ticket 0036: CIViC's gene-level entry without evidence or variant lists. |
+| `ClinGenActionabilityPair` in `src/gene/clingen.rs` | Ticket 0036: a ClinGen actionability outcome-intervention pair and its scores. |
+| `ClinGenActionabilityRow` in `src/gene/clingen.rs` | Ticket 0036: one gene-condition row of a ClinGen actionability summary. |
+| `ClinGenDosage` in `src/gene/clingen.rs` | Ticket 0036: a gene's ClinGen dosage assessments and their date. |
+| `ClinGenGeneDosage` in `src/gene/clingen.rs` | Ticket 0036: ClinGen gene dosage score and supporting PubMed identifiers for one direction. |
+| `ClinGenRegion` in `src/gene/clingen.rs` | Ticket 0036: one ClinGen ISCA region dosage curation. |
+| `ClinGenRegionDosage` in `src/gene/clingen.rs` | Ticket 0036: one ClinGen region dosage assessment. |
+| `ClinGenValidity` in `src/disease/curation.rs` | Ticket 0036: one ClinGen gene-disease validity record. |
+| `Constraint` in `src/gene/annotations.rs` | Ticket 0036: gnomAD gene constraint metrics for one transcript. |
+| `GenccSubmission` in `src/disease/curation.rs` | Ticket 0036: one GenCC submitter's gene-disease submission. |
+| `GeneExpression` in `src/gene/expression.rs` | Ticket 0036: a gene's Human Protein Atlas expression and subcellular locations. |
+| `Oncokb` in `src/gene/oncokb.rs` | Ticket 0036: OncoKB's gene summary, background and transcripts. |
+| `OncokbCard` in `src/gene/oncokb.rs` | Ticket 0036: OncoKB's gene type and highest levels. |
+| `OncokbGeneType` in `src/gene/oncokb.rs` | Ticket 0036: OncoKB's five published gene classifications. |
+| `OncokbTranscript` in `src/gene/oncokb.rs` | Ticket 0036: the transcript OncoKB uses on one genome build. |
+| `RnaAbundance` in `src/gene/expression.rs` | Ticket 0036: a finite nonnegative RNA abundance. |
+| `RnaUnit` in `src/gene/expression.rs` | Ticket 0036: the Human Protein Atlas RNA abundance units. |
+| `TissueNtpm` in `src/gene/expression.rs` | Ticket 0036: one tissue's Human Protein Atlas RNA abundance in nTPM. |
+| `WithdrawnGene` in `src/gene/model.rs` | Ticket 0036: a withdrawn HGNC record and its merge destinations. |
 | `CompanionBiomarkerText` in `src/diagnostic/companion.rs` | Ticket 0034: the two biomarker cells of FDA's individual companion diagnostic table, as text. |
 | `CompanionRowLinks` in `src/diagnostic/companion.rs` | Ticket 0034: the links in each cell of a companion diagnostic row, under the cell's name. |
 | `CompanionRowText` in `src/diagnostic/companion.rs` | Ticket 0034: the row date and the cells both FDA companion diagnostic tables carry, each stated once. |

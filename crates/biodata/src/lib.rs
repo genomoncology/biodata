@@ -30,6 +30,11 @@ pub use id::{Cytoband, EnsemblGeneId, UniProtAcc};
 
 mod gene;
 pub use gene::{
+    CancerPtpm, CivicGene, ClinGenActionabilityPair, ClinGenActionabilityRow, ClinGenDosage,
+    ClinGenGeneDosage, ClinGenRegion, ClinGenRegionDosage, Constraint, GeneExpression, Oncokb,
+    OncokbCard, OncokbGeneType, OncokbTranscript, RnaAbundance, RnaUnit, TissueNtpm, WithdrawnGene,
+};
+pub use gene::{
     Gene, GeneLocation, GeneLocationKind, GeneStatus, HgncStatus, LocusGroup, LocusType, MatchKind,
     SourceGeneRef, Summary, SummarySource,
 };
@@ -95,6 +100,7 @@ pub use article::{
 };
 
 mod disease;
+pub use disease::{ClinGenValidity, GenccSubmission};
 pub use disease::{
     Disease, DiseaseAssociation, DiseaseAssociationQualifier, DiseaseAssociationReference,
     DiseaseConcept, DiseaseEndpoint, DiseaseRelation, DiseaseStatistic, DiseaseSynonym,

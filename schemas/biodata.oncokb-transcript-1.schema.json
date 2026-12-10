@@ -1,0 +1,40 @@
+{
+  "$defs": {
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.oncokb-transcript/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The transcript OncoKB uses for a gene on one genome build.",
+  "properties": {
+    "isoform": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Ensembl isoform OncoKB names, kept apart from HGNC's MANE transcript."
+    },
+    "refseq": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "RefSeq transcript OncoKB names."
+    }
+  },
+  "title": "OncokbTranscript",
+  "type": "object"
+}

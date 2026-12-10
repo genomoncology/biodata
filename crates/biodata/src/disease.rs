@@ -1,5 +1,7 @@
 mod record;
 pub use record::{Disease, DiseaseConcept};
+mod curation;
+pub use curation::{ClinGenValidity, GenccSubmission};
 
 use crate::{Attribution, Curie, FiniteNumber, Text};
 #[cfg(feature = "serde")]

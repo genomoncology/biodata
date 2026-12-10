@@ -1,0 +1,22 @@
+{
+  "$id": "biodata.oncokb-gene-type/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "OncoKB's stated gene classification.",
+  "enum": [
+    "ONCOGENE_AND_TSG",
+    "ONCOGENE",
+    "TSG",
+    "INSUFFICIENT_EVIDENCE",
+    "NEITHER"
+  ],
+  "title": "OncokbGeneType",
+  "type": "string",
+  "x-enum-descriptions": [
+    " OncoKB states both roles.",
+    " OncoKB states an oncogene.",
+    " OncoKB states a tumor suppressor.",
+    " OncoKB states insufficient evidence.",
+    " OncoKB states neither role."
+  ],
+  "x-enum-open": true
+}
