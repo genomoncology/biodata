@@ -9,7 +9,9 @@ mod target;
 pub use claims::{DrugIndicationClaim, DrugLabelReference, DrugLabelSection};
 pub use id::DrugId;
 pub use identity::{DrugIdentity, DrugIdentityLevel, DrugIdentityRelation, DrugProduct};
-pub use regulatory::{AuthorizationDate, AuthorizationEvent};
+pub use regulatory::{
+    AuthorizationDate, AuthorizationEvent, DrugEssentialMedicineDecision, DrugEssentialMedicineListing, DrugFdaDocument, DrugFdaIngredient, DrugFdaLatestSubmission, DrugFdaLetterPurpose, DrugFdaOriginalApproval, DrugFdaProduct, DrugFdaProperty, DrugFdaSubmission, DrugRecall, DrugRecallClassification, DrugRecallHeader, DrugSafetyCommunication, DrugSafetySignal, DrugWhoRow, DrugWithdrawal, PurpleBookDesignationCount, PurpleBookLicense, PurpleBookLicensedProduct, PurpleBookPresentation, PurpleBookProduct, PurpleBookReference, WhoDateStatus,
+};
 
 pub use interaction::DrugInteractionClaim;
 pub use native::{DrugDiseaseReference, DrugNativeReference, DrugNativeTarget, DrugStage};
