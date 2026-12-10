@@ -1,4 +1,8 @@
+mod ancestors;
+pub use ancestors::{PhenotypeAncestor, PhenotypeTermStatus};
+mod matches;
 use crate::{Attribution, Curie, FiniteNumber};
+pub use matches::{PhenotypeBestMatch, PhenotypeMatch, PhenotypeMatchMethod, PhenotypeMatchTerm};
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};
 use std::{fmt, str::FromStr};

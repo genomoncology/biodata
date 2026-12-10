@@ -119,6 +119,10 @@ pub use disease::{
     DiseaseConcept, DiseaseEndpoint, DiseaseRelation, DiseaseStatistic, DiseaseSynonym,
     StatisticEstimate, StatisticSelector,
 };
+pub use disease::{
+    DiseaseSite, DiseaseXref, HpoDiseaseMatch, HpoGeneLink, HpoTermMatch, OrphanetEpidemiology,
+    OrphanetPrevalence,
+};
 
 mod drug;
 pub use drug::{

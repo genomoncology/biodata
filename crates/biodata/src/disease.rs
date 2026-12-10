@@ -2,6 +2,14 @@ mod record;
 pub use record::{Disease, DiseaseConcept};
 mod curation;
 pub use curation::{ClinGenValidity, GenccSubmission};
+mod epidemiology;
+pub use epidemiology::{OrphanetEpidemiology, OrphanetPrevalence};
+mod hpo;
+pub use hpo::{HpoDiseaseMatch, HpoGeneLink, HpoTermMatch};
+mod site;
+pub use site::DiseaseSite;
+mod xref;
+pub use xref::DiseaseXref;
 
 use crate::{Attribution, Curie, FiniteNumber, Text};
 #[cfg(feature = "serde")]

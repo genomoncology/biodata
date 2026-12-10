@@ -615,6 +615,10 @@
     "schema_name": "DiseaseRelation",
     "type": "DiseaseRelation"
   },
+  "biodata.disease-site/1": {
+    "schema_name": "DiseaseSite",
+    "type": "DiseaseSite"
+  },
   "biodata.disease-statistic/4": {
     "schema_name": "DiseaseStatistic",
     "type": "DiseaseStatistic"
@@ -622,6 +626,10 @@
   "biodata.disease-synonym/3": {
     "schema_name": "DiseaseSynonym",
     "type": "DiseaseSynonym"
+  },
+  "biodata.disease-xref/1": {
+    "schema_name": "DiseaseXref",
+    "type": "DiseaseXref"
   },
   "biodata.disease/1": {
     "schema_name": "Disease",
@@ -1115,9 +1123,21 @@
     "schema_name": "HpId",
     "type": "HpId"
   },
+  "biodata.hpo-disease-match/1": {
+    "schema_name": "HpoDiseaseMatch",
+    "type": "HpoDiseaseMatch"
+  },
+  "biodata.hpo-gene-link/1": {
+    "schema_name": "HpoGeneLink",
+    "type": "HpoGeneLink"
+  },
   "biodata.hpo-inheritance-code/1": {
     "schema_name": "HpoInheritanceCode",
     "type": "HpoInheritanceCode"
+  },
+  "biodata.hpo-term-match/1": {
+    "schema_name": "HpoTermMatch",
+    "type": "HpoTermMatch"
   },
   "biodata.identifier-int64/1": {
     "schema_name": "Identifier_int64",
@@ -1375,6 +1395,14 @@
     "schema_name": "OrcidWorkGroup",
     "type": "OrcidWorkGroup"
   },
+  "biodata.orphanet-epidemiology/1": {
+    "schema_name": "OrphanetEpidemiology",
+    "type": "OrphanetEpidemiology"
+  },
+  "biodata.orphanet-prevalence/1": {
+    "schema_name": "OrphanetPrevalence",
+    "type": "OrphanetPrevalence"
+  },
   "biodata.pa-id/2": {
     "schema_name": "PaId",
     "type": "PaId"
@@ -1503,9 +1531,17 @@
     "schema_name": "PgxUnobserved",
     "type": "PgxUnobserved"
   },
+  "biodata.phenotype-ancestor/1": {
+    "schema_name": "PhenotypeAncestor",
+    "type": "PhenotypeAncestor"
+  },
   "biodata.phenotype-association-count/1": {
     "schema_name": "PhenotypeAssociationCount",
     "type": "PhenotypeAssociationCount"
+  },
+  "biodata.phenotype-best-match/1": {
+    "schema_name": "PhenotypeBestMatch",
+    "type": "PhenotypeBestMatch"
   },
   "biodata.phenotype-card/1": {
     "schema_name": "PhenotypeCard",
@@ -1523,6 +1559,18 @@
     "schema_name": "PhenotypeHierarchyRelation",
     "type": "PhenotypeHierarchyRelation"
   },
+  "biodata.phenotype-match-method/1": {
+    "schema_name": "PhenotypeMatchMethod",
+    "type": "PhenotypeMatchMethod"
+  },
+  "biodata.phenotype-match-term/1": {
+    "schema_name": "PhenotypeMatchTerm",
+    "type": "PhenotypeMatchTerm"
+  },
+  "biodata.phenotype-match/1": {
+    "schema_name": "PhenotypeMatch",
+    "type": "PhenotypeMatch"
+  },
   "biodata.phenotype-synonym-class/1": {
     "schema_name": "PhenotypeSynonymClass",
     "type": "PhenotypeSynonymClass"
@@ -1530,6 +1578,10 @@
   "biodata.phenotype-synonym/1": {
     "schema_name": "PhenotypeSynonym",
     "type": "PhenotypeSynonym"
+  },
+  "biodata.phenotype-term-status/1": {
+    "schema_name": "PhenotypeTermStatus",
+    "type": "PhenotypeTermStatus"
   },
   "biodata.phenotype-xref/1": {
     "schema_name": "PhenotypeXref",

@@ -877,6 +877,19 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `GwasAncestry` in `src/gwas/records.rs` | Ticket 0035: one study stage's sample size, ancestry groups and countries. |
 | `GnomadCounts` in `src/variant/population/counts.rs` | Ticket 0035: gnomAD allele counts for a dataset or group, holding a checked `PopulationFrequency` when the release is known. |
 | `GnomadPopulation` in `src/variant/population/counts.rs` | Ticket 0035: one gnomAD allele's exome and genome counts in one dataset. |
+| `DiseaseSite` in `src/disease/site.rs` | Ticket 0038: a publisher catalog site code, label and active flag. |
+| `DiseaseXref` in `src/disease/xref.rs` | Ticket 0038: a publisher cross-reference relation with the outbound link the publisher gives. |
+| `OrphanetPrevalence` in `src/disease/epidemiology.rs` | Ticket 0038: one Orphanet prevalence or incidence estimate as published. |
+| `OrphanetEpidemiology` in `src/disease/epidemiology.rs` | Ticket 0038: one Orphanet disorder's estimates, ages of onset and types of inheritance. |
+| `HpoTermMatch` in `src/disease/hpo.rs` | Ticket 0038: a requested HPO term and the release annotations that satisfy it. |
+| `HpoGeneLink` in `src/disease/hpo.rs` | Ticket 0038: a gene link an HPO release supplies for a disease. |
+| `HpoDiseaseMatch` in `src/disease/hpo.rs` | Ticket 0038: a disease in an HPO release with annotations for every requested term. |
+| `PhenotypeMatch` in `src/phenotype/matches.rs` | Ticket 0038: one entity Monarch ranks for a set of phenotype terms, with its scores. |
+| `PhenotypeBestMatch` in `src/phenotype/matches.rs` | Ticket 0038: a queried term's best-matching phenotype within a ranked entity. |
+| `PhenotypeMatchTerm` in `src/phenotype/matches.rs` | Ticket 0038: a queried HP term with the label Monarch matched. |
+| `PhenotypeMatchMethod` in `src/phenotype/matches.rs` | Ticket 0038: Monarch's stated similarity settings. |
+| `PhenotypeAncestor` in `src/phenotype/ancestors.rs` | Ticket 0038: an HP term and its OLS label. |
+| `PhenotypeTermStatus` in `src/phenotype/ancestors.rs` | Ticket 0038: whether OLS marks a term obsolete, and its named replacements. |
 
 ## Approved author namespace removal
 

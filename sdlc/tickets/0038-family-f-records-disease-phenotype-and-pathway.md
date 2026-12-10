@@ -1,6 +1,7 @@
 # 0038 — Family F records: disease, phenotype and pathway
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: ff454c30371c90552e9491fd1002b6e17a7209c5
 
 ## Outcome
 
@@ -23,3 +24,11 @@ Only the "BioData half" of the paragraph above is this ticket. The types and the
 ## Proof
 
 - Proof: one round-trip test per new record from a recorded or synthetic value; `make gate`.
+
+## Notes (developer, 2026-12-10)
+
+- Thirteen plain records: `DiseaseSite`, `DiseaseXref`, `OrphanetPrevalence`, `OrphanetEpidemiology`, `HpoTermMatch`, `HpoGeneLink`, `HpoDiseaseMatch` under `disease/`, and `PhenotypeMatch`, `PhenotypeBestMatch`, `PhenotypeMatchTerm`, `PhenotypeMatchMethod`, `PhenotypeAncestor`, `PhenotypeTermStatus` under `phenotype/`. Fields, names and serialization are BioMCP's as they were, so its replies do not change.
+- Beyond the eight the scope counted: `HpoTermMatch` (held by `HpoDiseaseMatch`), `DiseaseXref` (a relation plus the publisher's outbound link), `PhenotypeMatchTerm` and `PhenotypeAncestor` (the existing `PhenotypeHeader` and `PhenotypeHierarchyLink` require fields these rows do not carry), and `PhenotypeTermStatus` (OLS's obsolete flag and named replacements).
+- `OrphanetEpidemiology` leaves out the per-export attributions and the reuse notice; BioMCP's wrapper keeps those.
+- Pathway search rows need no new record: they are `Pathway` without its description, summaries or references.
+- Each record has a synthetic object witness in `tests/object_inputs.rs`, which reads it, writes it back, reads it from the binary layout and refuses a positional array.

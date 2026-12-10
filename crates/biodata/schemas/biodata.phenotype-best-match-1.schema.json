@@ -1,0 +1,69 @@
+{
+  "$defs": {
+    "Curie": {
+      "description": "Checked prefix:local ontology identifier.",
+      "pattern": "^[A-Za-z0-9_.-]+:[^:/\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\x00-\\x1f\\x7f-\\x9f][^:\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\x00-\\x1f\\x7f-\\x9f]*$",
+      "type": "string"
+    },
+    "FiniteNumber": {
+      "description": "A finite decimal that JSON can represent without losing its value to null.",
+      "format": "double",
+      "type": "number"
+    }
+  },
+  "$id": "biodata.phenotype-best-match/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One queried term's best match within a ranked entity.",
+  "properties": {
+    "ancestor": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Curie"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Most informative common ancestor of the two terms."
+    },
+    "ancestor_label": {
+      "description": "Monarch label of that ancestor.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "matched": {
+      "$ref": "#/$defs/Curie",
+      "description": "The entity's phenotype that matched it best."
+    },
+    "matched_label": {
+      "description": "Monarch label of the matched phenotype.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "score": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FiniteNumber"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Monarch's score for this pair under the stated metric."
+    },
+    "term": {
+      "$ref": "#/$defs/Curie",
+      "description": "Queried HP term."
+    }
+  },
+  "required": [
+    "term",
+    "matched"
+  ],
+  "title": "PhenotypeBestMatch",
+  "type": "object"
+}

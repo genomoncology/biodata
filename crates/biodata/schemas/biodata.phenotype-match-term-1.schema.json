@@ -1,0 +1,30 @@
+{
+  "$defs": {
+    "HpId": {
+      "description": "Exact Human Phenotype Ontology identifier with seven decimal digits.",
+      "pattern": "^HP:[0-9]{7}$",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.phenotype-match-term/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One queried HP term and the label Monarch matched for it.",
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/HpId",
+      "description": "Queried HP term."
+    },
+    "label": {
+      "description": "Monarch label; absent when Monarch has no such term.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "id"
+  ],
+  "title": "PhenotypeMatchTerm",
+  "type": "object"
+}

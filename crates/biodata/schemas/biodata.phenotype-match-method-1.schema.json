@@ -1,0 +1,44 @@
+{
+  "$id": "biodata.phenotype-match-method/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Monarch's stated search settings, unchanged.",
+  "properties": {
+    "directionality": {
+      "description": "Which best matches Monarch averaged into the score.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "engine": {
+      "description": "Monarch engine that served the search.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "information_content": {
+      "description": "Where Monarch's information content comes from.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "metric": {
+      "description": "Similarity metric Monarch used.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "search_mode": {
+      "description": "Monarch candidate selection; hybrid scores only a Jaccard-prefiltered set, so a richly annotated entity can be left out.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "title": "PhenotypeMatchMethod",
+  "type": "object"
+}
