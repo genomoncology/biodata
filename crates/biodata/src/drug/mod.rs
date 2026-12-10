@@ -14,7 +14,7 @@ pub use identity::{
     DrugIdentity, DrugIdentityLevel, DrugIdentityRelation, DrugProduct, DrugRecordDetails,
 };
 pub use regulatory::{
-    AuthorizationDate, AuthorizationEvent, DrugEssentialMedicineDecision, DrugEssentialMedicineListing, DrugFdaDocument, DrugFdaIngredient, DrugFdaLatestSubmission, DrugFdaLetterPurpose, DrugFdaOriginalApproval, DrugFdaProduct, DrugFdaProperty, DrugFdaSubmission, DrugRecall, DrugRecallClassification, DrugRecallHeader, DrugSafetyCommunication, DrugSafetySignal, DrugWhoRow, DrugWithdrawal, PurpleBookDesignationCount, PurpleBookLicense, PurpleBookLicensedProduct, PurpleBookPresentation, PurpleBookProduct, PurpleBookReference, WhoDateStatus,
+    AuthorizationDate, AuthorizationEvent, DrugEssentialMedicineDecision, DrugEssentialMedicineListing, DrugFdaDocument, DrugFdaIngredient, DrugFdaLatestSubmission, DrugFdaLetterPurpose, DrugFdaOriginalApproval, DrugFdaProduct, DrugFdaProperty, DrugFdaSubmission, DrugRecall, DrugRecallClassification, DrugRecallHeader, DrugSafetyCommunication, DrugSafetySignal, DrugWhoRow, DrugWithdrawal, PurpleBookDesignationCount, PurpleBookLicense, PurpleBookPresentation, PurpleBookProduct, PurpleBookReference, WhoDateStatus,
 };
 
 pub use interaction::DrugInteractionClaim;
