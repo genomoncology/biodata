@@ -866,6 +866,7 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `DrugWithdrawal` in `src/drug/regulatory/notices.rs` | Ticket 0045: One indication FDA lists as withdrawn from accelerated approval. |
 | `PurpleBookDesignationCount` in `src/drug/regulatory/purple_book.rs` | Ticket 0045: How many of an application's presentations carry one Purple Book designation. |
 | `PurpleBookLicense` in `src/drug/regulatory/purple_book.rs` | Ticket 0045: FDA's Purple Book license type. |
+| `PurpleBookLicensedProduct` in `src/drug/regulatory/purple_book.rs` | Ticket 0045: One product the Purple Book lists under a licence: its BLA number and names. |
 | `PurpleBookPresentation` in `src/drug/regulatory/purple_book.rs` | Ticket 0045: One presentation in a Purple Book release, with its reference product. |
 | `PurpleBookProduct` in `src/drug/regulatory/purple_book.rs` | Ticket 0045: One licensed application in a Purple Book release, summarizing its presentations. |
 | `PurpleBookReference` in `src/drug/regulatory/purple_book.rs` | Ticket 0045: One reference product the Purple Book names, with the applications its names match. |

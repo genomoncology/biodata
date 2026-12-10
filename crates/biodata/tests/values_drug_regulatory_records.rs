@@ -85,6 +85,8 @@ round_trips! {
         "interchangeability_dates":["02/03/2026"],"interchangeability_date_unreported":2,
         "first_interchangeable_exclusivity_expirations":["03/04/2027"],
         "first_interchangeable_exclusivity_expiration_unreported":2});
+    purple_book_licensed_product: biodata::PurpleBookLicensedProduct =>
+        json!({"number":"000001","brand":"Synthetic","proper":"synthetic"});
     recall_header_record: biodata::DrugRecallHeader => recall_header();
     recall: biodata::DrugRecall => json!({"header":recall_header(),"reason":"synthetic reason",
         "distribution_pattern":"Nationwide","code_info":"Lot 1","voluntary_mandated":"Voluntary"});

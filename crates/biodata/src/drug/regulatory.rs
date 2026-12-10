@@ -11,7 +11,7 @@ pub use fda::{
 };
 pub use notices::{DrugSafetyCommunication, DrugSafetySignal, DrugWithdrawal};
 pub use purple_book::{
-    PurpleBookDesignationCount, PurpleBookLicense, PurpleBookPresentation, PurpleBookProduct,
+    PurpleBookDesignationCount, PurpleBookLicense, PurpleBookLicensedProduct, PurpleBookPresentation, PurpleBookProduct,
     PurpleBookReference,
 };
 pub use recall::{DrugRecall, DrugRecallClassification, DrugRecallHeader};
