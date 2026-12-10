@@ -38,3 +38,25 @@ fn trial_protocol_keeps_registry_identity_and_native_values()
     }
     Ok(())
 }
+
+#[test]
+fn trial_protocol_keeps_registry_titles_stop_reason_enrollment_and_results_dates()
+-> Result<(), Box<dyn std::error::Error>> {
+    let data = json!({
+        "id": {"namespace": "nct", "id": "NCT00000002"},
+        "title": "Synthetic brief title",
+        "acronym": "SYN-2",
+        "official_title": "A Synthetic Official Title",
+        "status": "A_STATUS_THE_REGISTRY_ADDS_LATER",
+        "why_stopped": "Synthetic reason: slow accrual",
+        "phases": ["PHASE2"],
+        "study_type": "INTERVENTIONAL",
+        "primary_purpose": "TREATMENT",
+        "enrollment": {"count": 40, "kind": "ESTIMATED"},
+        "has_results": true,
+        "results_first_posted": "2020-02"
+    });
+    let trial: TrialProtocol = serde_json::from_value(data.clone())?;
+    assert_eq!(serde_json::to_value(trial)?, data);
+    Ok(())
+}

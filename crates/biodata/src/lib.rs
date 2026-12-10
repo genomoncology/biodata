@@ -74,6 +74,14 @@ mod trial_publications;
 pub use trial_publications::{TrialDocument, TrialReference, TrialReferenceKind};
 mod trial_upload_time;
 pub use trial_upload_time::TrialUploadTime;
+mod trial_results;
+pub use trial_results::{
+    TrialAdverseEvents, TrialBaseline, TrialBaselineMeasure, TrialEnrollment, TrialEvent,
+    TrialEventGroup, TrialEventStats, TrialFlowAchievement, TrialFlowDrop, TrialFlowMilestone,
+    TrialFlowPeriod, TrialFlowReason, TrialParticipantFlow, TrialPostedOutcome, TrialResultAnalysis,
+    TrialResultCategory, TrialResultClass, TrialResultCount, TrialResultDenominator,
+    TrialResultGroup, TrialResultMeasurement, TrialResultRecord,
+};
 
 pub use variant::{
     AcmgAmp2015Code, AmpAscoCap2017LevelCode, AmpAscoCap2017TierCode, Attribution,

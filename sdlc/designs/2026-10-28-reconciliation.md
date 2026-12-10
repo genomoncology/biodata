@@ -809,6 +809,28 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `RnaUnit` in `src/gene/expression.rs` | Ticket 0036: the Human Protein Atlas RNA abundance units. |
 | `TissueNtpm` in `src/gene/expression.rs` | Ticket 0036: one tissue's Human Protein Atlas RNA abundance in nTPM. |
 | `WithdrawnGene` in `src/gene/model.rs` | Ticket 0036: a withdrawn HGNC record and its merge destinations. |
+| `TrialEnrollment` in `src/trial_results.rs` | Ticket 0043: Registered enrollment count with the registry's actual or estimated qualifier, and any other qualifier kept as published. |
+| `TrialResultRecord` in `src/trial_results.rs` | Ticket 0043: One whole record of a trial's posted results, tagged by kind: outcome, flow, baseline or adverse event. |
+| `TrialPostedOutcome` in `src/trial_results.rs` | Ticket 0043: A posted outcome measure with its groups, denominators, values and analyses. |
+| `TrialResultGroup` in `src/trial_results.rs` | Ticket 0043: An arm or comparison group of the posted results, named by its registry group ID. |
+| `TrialResultDenominator` in `src/trial_results.rs` | Ticket 0043: The number analyzed in each group for one unit. |
+| `TrialResultCount` in `src/trial_results.rs` | Ticket 0043: One group's reported count, kept as the registry's string. |
+| `TrialResultClass` in `src/trial_results.rs` | Ticket 0043: One row of reported values with its categories. |
+| `TrialResultCategory` in `src/trial_results.rs` | Ticket 0043: One category of a row with its values by group. |
+| `TrialResultMeasurement` in `src/trial_results.rs` | Ticket 0043: One group's reported value with its spread or limits, as strings. |
+| `TrialResultAnalysis` in `src/trial_results.rs` | Ticket 0043: One posted statistical analysis and the groups it compares. |
+| `TrialAdverseEvents` in `src/trial_results.rs` | Ticket 0043: How the trial collected adverse events. |
+| `TrialEventGroup` in `src/trial_results.rs` | Ticket 0043: An adverse-event group with its reported death, serious and other counts. |
+| `TrialEvent` in `src/trial_results.rs` | Ticket 0043: One adverse-event term with its statistics by group. |
+| `TrialEventStats` in `src/trial_results.rs` | Ticket 0043: One group's counts for an adverse-event term. |
+| `TrialParticipantFlow` in `src/trial_results.rs` | Ticket 0043: Participant-flow recruitment and pre-assignment notes. |
+| `TrialFlowPeriod` in `src/trial_results.rs` | Ticket 0043: One participant-flow period with its milestones and dropout reasons. |
+| `TrialFlowMilestone` in `src/trial_results.rs` | Ticket 0043: One milestone of a flow period with its counts by group. |
+| `TrialFlowAchievement` in `src/trial_results.rs` | Ticket 0043: Participants reaching a milestone in one flow group. |
+| `TrialFlowDrop` in `src/trial_results.rs` | Ticket 0043: One reason participants did not complete a flow period. |
+| `TrialFlowReason` in `src/trial_results.rs` | Ticket 0043: Participants leaving for one reason in one flow group. |
+| `TrialBaseline` in `src/trial_results.rs` | Ticket 0043: The baseline analysis population and its denominators. |
+| `TrialBaselineMeasure` in `src/trial_results.rs` | Ticket 0043: One baseline characteristic with its values by group. |
 | `CompanionBiomarkerText` in `src/diagnostic/companion.rs` | Ticket 0034: the two biomarker cells of FDA's individual companion diagnostic table, as text. |
 | `CompanionRowLinks` in `src/diagnostic/companion.rs` | Ticket 0034: the links in each cell of a companion diagnostic row, under the cell's name. |
 | `CompanionRowText` in `src/diagnostic/companion.rs` | Ticket 0034: the row date and the cells both FDA companion diagnostic tables carry, each stated once. |

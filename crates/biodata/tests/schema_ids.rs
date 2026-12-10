@@ -22,6 +22,7 @@ fn public_schema_ids_have_unique_owners_and_keep_inherited_types() {
     schemas.extend(schema_group_2());
     schemas.extend(schema_group_records());
     schemas.extend(schema_group_gene_sections());
+    schemas.extend(schema_group_trial_results());
     schemas.extend(schema_group_diagnostic());
     schemas.extend(schema_group_gwas_population());
     let mut seen = BTreeSet::new();
@@ -202,6 +203,33 @@ fn schema_group_gene_sections() -> BTreeMap<&'static str, serde_json::Value> {
         RnaUnit,
         TissueNtpm,
         WithdrawnGene,
+    )
+}
+
+fn schema_group_trial_results() -> BTreeMap<&'static str, serde_json::Value> {
+    group!(
+        TrialAdverseEvents,
+        TrialBaseline,
+        TrialBaselineMeasure,
+        TrialEnrollment,
+        TrialEvent,
+        TrialEventGroup,
+        TrialEventStats,
+        TrialFlowAchievement,
+        TrialFlowDrop,
+        TrialFlowMilestone,
+        TrialFlowPeriod,
+        TrialFlowReason,
+        TrialParticipantFlow,
+        TrialPostedOutcome,
+        TrialResultAnalysis,
+        TrialResultCategory,
+        TrialResultClass,
+        TrialResultCount,
+        TrialResultDenominator,
+        TrialResultGroup,
+        TrialResultMeasurement,
+        TrialResultRecord
     )
 }
 
