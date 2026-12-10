@@ -2,6 +2,8 @@
 use crate::{Attribution, Build, Fraction, Text, VariantRef};
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};
+mod counts;
+pub use counts::{GnomadCounts, GnomadPopulation};
 /// One checked stratum of one source dataset release.
 #[derive(Clone, Debug, PartialEq)]
 #[cfg_attr(feature = "serde", derive(Serialize))]

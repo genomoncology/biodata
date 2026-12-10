@@ -1,0 +1,86 @@
+{
+  "$defs": {
+    "GwasReportedGene": {
+      "description": "Gene the study authors reported at a locus, never inferred from names or position.",
+      "properties": {
+        "ensembl_ids": {
+          "description": "Ensembl gene accessions the Catalog attaches to the reported gene.",
+          "items": {
+            "$ref": "#/$defs/Text"
+          },
+          "type": "array"
+        },
+        "entrez_ids": {
+          "description": "NCBI Entrez gene numbers the Catalog attaches to the reported gene.",
+          "items": {
+            "$ref": "#/$defs/Text"
+          },
+          "type": "array"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Gene symbol the authors reported."
+        }
+      },
+      "type": "object"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.gwas-locus/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One association locus with its risk-allele wording and author-reported genes.",
+  "properties": {
+    "author_reported_genes": {
+      "description": "Genes the study authors reported at this locus.",
+      "items": {
+        "$ref": "#/$defs/GwasReportedGene"
+      },
+      "type": "array"
+    },
+    "description": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Catalog's whole description of the locus, such as `Single variant`."
+    },
+    "source_url": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Catalog web address of this locus record.",
+      "format": "uri"
+    },
+    "strongest_risk_alleles": {
+      "description": "Strongest risk alleles written as rsID and allele, such as `rs7329174-G`.",
+      "items": {
+        "$ref": "#/$defs/Text"
+      },
+      "type": "array"
+    }
+  },
+  "title": "GwasLocus",
+  "type": "object"
+}

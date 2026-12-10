@@ -1,0 +1,43 @@
+{
+  "$defs": {
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.gwas-reported-gene/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Gene the study authors reported at a locus, never inferred from names or position.",
+  "properties": {
+    "ensembl_ids": {
+      "description": "Ensembl gene accessions the Catalog attaches to the reported gene.",
+      "items": {
+        "$ref": "#/$defs/Text"
+      },
+      "type": "array"
+    },
+    "entrez_ids": {
+      "description": "NCBI Entrez gene numbers the Catalog attaches to the reported gene.",
+      "items": {
+        "$ref": "#/$defs/Text"
+      },
+      "type": "array"
+    },
+    "name": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Gene symbol the authors reported."
+    }
+  },
+  "title": "GwasReportedGene",
+  "type": "object"
+}

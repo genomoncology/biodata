@@ -1,0 +1,36 @@
+{
+  "$defs": {
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.gwas-effect-allele/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Catalog effect allele paired with the dbSNP rsID it belongs to.",
+  "properties": {
+    "allele": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Effect allele bases or wording; absent when the Catalog names none."
+    },
+    "rs_id": {
+      "$ref": "#/$defs/Text",
+      "description": "dbSNP reference SNP that carries the allele, such as `rs7329174`."
+    }
+  },
+  "required": [
+    "rs_id"
+  ],
+  "title": "GwasEffectAllele",
+  "type": "object"
+}

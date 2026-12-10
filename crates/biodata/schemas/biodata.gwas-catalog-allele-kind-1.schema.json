@@ -1,0 +1,15 @@
+{
+  "$id": "biodata.gwas-catalog-allele-kind/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Syntax of a Catalog allele identifier outside dbSNP.",
+  "enum": [
+    "position",
+    "hla_allele"
+  ],
+  "title": "GwasCatalogAlleleKind",
+  "type": "string",
+  "x-enum-descriptions": [
+    "Catalog chromosome and position with no inferred assembly.",
+    "Named HLA allele."
+  ]
+}

@@ -10,4 +10,7 @@ pub use predictor::PredictorScore;
 mod statement;
 pub use statement::*;
 mod population;
-pub use population::{GenotypeFilter, PopulationDataType, PopulationFrequency, PopulationSex};
+pub use population::{
+    GenotypeFilter, GnomadCounts, GnomadPopulation, PopulationDataType, PopulationFrequency,
+    PopulationSex,
+};

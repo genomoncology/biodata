@@ -803,6 +803,14 @@
     "schema_name": "StudyFileKind",
     "type": "StudyFileKind"
   },
+  "biodata.gnomad-counts/1": {
+    "schema_name": "GnomadCounts",
+    "type": "GnomadCounts"
+  },
+  "biodata.gnomad-population/1": {
+    "schema_name": "GnomadPopulation",
+    "type": "GnomadPopulation"
+  },
   "biodata.gtr-condition-mention/1": {
     "schema_name": "GtrConditionMention",
     "type": "GtrConditionMention"
@@ -879,17 +887,61 @@
     "schema_name": "GtrTestVersion",
     "type": "GtrTestVersion"
   },
+  "biodata.gwas-ancestry/1": {
+    "schema_name": "GwasAncestry",
+    "type": "GwasAncestry"
+  },
   "biodata.gwas-association-id/1": {
     "schema_name": "GwasAssociationId",
     "type": "GwasAssociationId"
+  },
+  "biodata.gwas-association/1": {
+    "schema_name": "GwasAssociation",
+    "type": "GwasAssociation"
+  },
+  "biodata.gwas-catalog-allele-kind/1": {
+    "schema_name": "GwasCatalogAlleleKind",
+    "type": "GwasCatalogAlleleKind"
+  },
+  "biodata.gwas-catalog-allele/1": {
+    "schema_name": "GwasCatalogAllele",
+    "type": "GwasCatalogAllele"
+  },
+  "biodata.gwas-country/1": {
+    "schema_name": "GwasCountry",
+    "type": "GwasCountry"
+  },
+  "biodata.gwas-effect-allele/1": {
+    "schema_name": "GwasEffectAllele",
+    "type": "GwasEffectAllele"
+  },
+  "biodata.gwas-locus/1": {
+    "schema_name": "GwasLocus",
+    "type": "GwasLocus"
+  },
+  "biodata.gwas-reported-gene/1": {
+    "schema_name": "GwasReportedGene",
+    "type": "GwasReportedGene"
   },
   "biodata.gwas-study-id/1": {
     "schema_name": "GwasStudyId",
     "type": "GwasStudyId"
   },
+  "biodata.gwas-study-sample/1": {
+    "schema_name": "GwasStudySample",
+    "type": "GwasStudySample"
+  },
+  "biodata.gwas-study/1": {
+    "schema_name": "GwasStudy",
+    "type": "GwasStudy"
+  },
   "biodata.gwas-trait-id/1": {
     "schema_name": "GwasTraitId",
     "type": "GwasTraitId"
+  },
+  "biodata.gwas-trait/1": {
+    "schema_name": "GwasTrait",
+    "type": "GwasTrait"
   },
   "biodata.hgnc-id/2": {
     "schema_name": "HgncId",

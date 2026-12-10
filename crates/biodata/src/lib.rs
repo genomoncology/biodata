@@ -83,7 +83,10 @@ pub use variant::{
     Term, VariantRef,
 };
 
-pub use variant::{GenotypeFilter, PopulationDataType, PopulationFrequency, PopulationSex};
+pub use variant::{
+    GenotypeFilter, GnomadCounts, GnomadPopulation, PopulationDataType, PopulationFrequency,
+    PopulationSex,
+};
 
 mod number;
 pub use number::{Fraction, WithUnit};
@@ -128,7 +131,11 @@ mod diagnostic;
 pub use diagnostic::*;
 
 mod gwas;
-pub use gwas::{GwasAssociationId, GwasStudyId, GwasTraitId, ScientificPValue};
+pub use gwas::{
+    GwasAncestry, GwasAssociation, GwasAssociationId, GwasCatalogAllele, GwasCatalogAlleleKind,
+    GwasCountry, GwasEffectAllele, GwasLocus, GwasReportedGene, GwasStudy, GwasStudyId,
+    GwasStudySample, GwasTrait, GwasTraitId, ScientificPValue,
+};
 mod phenotype;
 pub use phenotype::*;
 mod pathway;

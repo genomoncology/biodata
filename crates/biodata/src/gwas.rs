@@ -126,3 +126,8 @@ text_value!(
 
 mod probability;
 pub use probability::ScientificPValue;
+mod records;
+pub use records::{
+    GwasAncestry, GwasAssociation, GwasCatalogAllele, GwasCatalogAlleleKind, GwasCountry,
+    GwasEffectAllele, GwasLocus, GwasReportedGene, GwasStudy, GwasStudySample, GwasTrait,
+};

@@ -1,6 +1,7 @@
 # 0035 — Family C records: GWAS and population
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 5627b96bceb9f71d2c18c64c169c315bf55dc565
 
 ## Outcome
 
@@ -23,3 +24,9 @@ Only the "BioData half" of the paragraph above is this ticket. The types and the
 ## Proof
 
 - Proof: one round-trip test per new record from a recorded or synthetic value; `make gate`.
+
+## Notes
+
+- The eleven GWAS records move with BioMCP's field names and JSON shapes, in `src/gwas/records.rs`; `GwasTrait::new` moves with its record.
+- The group count record is `GnomadCounts` in `src/variant/population/counts.rs`, holding a checked `PopulationFrequency` beside gnomAD's own counts. `GnomadPopulation` is the content half of BioMCP's `VariantPopulation`: the allele, dataset, release and exome and genome counts. Joint totals stay a separate `GnomadCounts`, because BioMCP reports them in a reply section with their own state. BioMCP's seven gnomAD adapter carriers become private wire rows that build these two records, so they need no BioData type of their own.
+- Round trips are synthetic values in each source's shape, in `tests/values_gwas_contracts.rs`; each record also has an object witness in `tests/object_inputs.rs`.
