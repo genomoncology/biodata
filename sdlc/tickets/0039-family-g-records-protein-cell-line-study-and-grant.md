@@ -1,6 +1,7 @@
 # 0039 — Family G records: protein, cell line, study and grant
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: f731e6296cddde5b9103470442d6ba1139d2a214
 
 ## Outcome
 
@@ -23,3 +24,11 @@ Only the "BioData half" of the paragraph above is this ticket. The types and the
 ## Proof
 
 - Proof: one round-trip test per new record from a recorded or synthetic value; `make gate`.
+
+## Notes
+
+- Records added: `ProteinInteraction`, `InteractionEvidence`, `ProteinChemblTarget` (`protein/interaction.rs`); `CellLineChemblRecord` (`cell_line/chembl.rs`); `SourceRelease` (`source_release.rs`); `StudySample`, `StudyMutation`, `StudyMutationAllele`, `StudyStructuralVariant`, `StudyCopyNumberCounts` (`study/rows.rs`); `Grant`, `GrantInstitute`, `GrantOrganization`, `GrantInvestigator` (new `grant` module). Fourteen in all.
+- Field names stay as BioMCP publishes them. The cBioPortal rows keep snake case, unlike the camel-case study metadata records. STRING scores use `FiniteNumber`, as other BioData scores do.
+- BioMCP's cell line header and card hold `CellLineIdentity`, and its recurrence study holds `Study`. BioData does not hold a second record for either (review of the first handoff). Decision 4 lets BioMCP's reply JSON change before 1.0, so the reply carries complete species and disease lists.
+- The publisher release is `SourceRelease`, not a cell line record, because Cellosaurus and ChEMBL both state one. `Attribution` has a different shape from `{version, updated}`.
+- `StudyMutationAllele` is the genomic allele BioMCP reads for page-local recurrence counts; it is not in BioMCP's replies.

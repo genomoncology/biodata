@@ -1,0 +1,93 @@
+{
+  "$defs": {
+    "FiniteNumber": {
+      "description": "A finite decimal that JSON can represent without losing its value to null.",
+      "format": "double",
+      "type": "number"
+    }
+  },
+  "$id": "biodata.interaction-evidence/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "STRING evidence channel scores (0 to 1); zero channels are omitted.",
+  "properties": {
+    "coexpression": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FiniteNumber"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Score from co-expression across samples."
+    },
+    "cooccurrence": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FiniteNumber"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Score from phylogenetic co-occurrence across genomes."
+    },
+    "databases": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FiniteNumber"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Score from curated pathway and complex databases."
+    },
+    "experiments": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FiniteNumber"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Score from experimental and biochemical data."
+    },
+    "fusion": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FiniteNumber"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Score from gene fusion events."
+    },
+    "neighborhood": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FiniteNumber"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Score from conserved gene neighborhood on the genome."
+    },
+    "textmining": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FiniteNumber"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Score from co-mention in the literature."
+    }
+  },
+  "title": "InteractionEvidence",
+  "type": "object"
+}

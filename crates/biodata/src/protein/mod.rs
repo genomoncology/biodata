@@ -10,6 +10,8 @@ mod complex;
 pub use complex::*;
 mod sequence;
 pub use sequence::*;
+mod interaction;
+pub use interaction::*;
 crate::wire_enum! {
     /// Coordinate convention used by the publisher for the original protein feature.
     ProteinCoordinateConvention {

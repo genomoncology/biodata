@@ -21,6 +21,7 @@ fn public_schema_ids_have_unique_owners_and_keep_inherited_types() {
     schemas.extend(schema_group_1());
     schemas.extend(schema_group_2());
     schemas.extend(schema_group_records());
+    schemas.extend(schema_group_interaction_cell_study_grant());
     schemas.extend(schema_group_disease_phenotype());
     schemas.extend(schema_group_nci_trials());
     schemas.extend(schema_group_adverse_events());
@@ -181,6 +182,25 @@ fn schema_group_records() -> BTreeMap<&'static str, serde_json::Value> {
         schemars::schema_for!(biodata::Article).to_value(),
     );
     schemas
+}
+
+fn schema_group_interaction_cell_study_grant() -> BTreeMap<&'static str, serde_json::Value> {
+    group!(
+        CellLineChemblRecord,
+        Grant,
+        GrantInstitute,
+        GrantInvestigator,
+        GrantOrganization,
+        InteractionEvidence,
+        ProteinChemblTarget,
+        ProteinInteraction,
+        SourceRelease,
+        StudyCopyNumberCounts,
+        StudyMutation,
+        StudyMutationAllele,
+        StudySample,
+        StudyStructuralVariant,
+    )
 }
 
 fn schema_group_disease_phenotype() -> BTreeMap<&'static str, serde_json::Value> {

@@ -251,6 +251,10 @@
     "schema_name": "CbioportalCancerTypeId",
     "type": "CbioportalCancerTypeId"
   },
+  "biodata.cell-line-chembl-record/1": {
+    "schema_name": "CellLineChemblRecord",
+    "type": "CellLineChemblRecord"
+  },
   "biodata.cell-line-entry-dates/1": {
     "schema_name": "CellLineEntryDates",
     "type": "CellLineEntryDates"
@@ -891,6 +895,22 @@
     "schema_name": "GnomadPopulation",
     "type": "GnomadPopulation"
   },
+  "biodata.grant-institute/1": {
+    "schema_name": "GrantInstitute",
+    "type": "GrantInstitute"
+  },
+  "biodata.grant-investigator/1": {
+    "schema_name": "GrantInvestigator",
+    "type": "GrantInvestigator"
+  },
+  "biodata.grant-organization/1": {
+    "schema_name": "GrantOrganization",
+    "type": "GrantOrganization"
+  },
+  "biodata.grant/1": {
+    "schema_name": "Grant",
+    "type": "Grant"
+  },
   "biodata.gtr-condition-mention/1": {
     "schema_name": "GtrConditionMention",
     "type": "GtrConditionMention"
@@ -1154,6 +1174,10 @@
   "biodata.identifier-text/1": {
     "schema_name": "Identifier_Text",
     "type": "Identifier<biodata::Text>"
+  },
+  "biodata.interaction-evidence/1": {
+    "schema_name": "InteractionEvidence",
+    "type": "InteractionEvidence"
   },
   "biodata.interpro-domain-location/1": {
     "schema_name": "ProteinDomainLocation",
@@ -1647,6 +1671,10 @@
     "schema_name": "ProteinAudit",
     "type": "ProteinAudit"
   },
+  "biodata.protein-chembl-target/1": {
+    "schema_name": "ProteinChemblTarget",
+    "type": "ProteinChemblTarget"
+  },
   "biodata.protein-complex-header/1": {
     "schema_name": "ProteinComplexHeader",
     "type": "ProteinComplexHeader"
@@ -1674,6 +1702,10 @@
   "biodata.protein-header/1": {
     "schema_name": "ProteinHeader",
     "type": "ProteinHeader"
+  },
+  "biodata.protein-interaction/1": {
+    "schema_name": "ProteinInteraction",
+    "type": "ProteinInteraction"
   },
   "biodata.protein-isoform/1": {
     "schema_name": "ProteinIsoform",
@@ -1803,6 +1835,10 @@
     "schema_name": "SoCode",
     "type": "SoCode"
   },
+  "biodata.source-release/1": {
+    "schema_name": "SourceRelease",
+    "type": "SourceRelease"
+  },
   "biodata.source-text/1": {
     "schema_name": "SourceText",
     "type": "SourceText"
@@ -1831,6 +1867,10 @@
     "schema_name": "StudyBlobSha",
     "type": "StudyBlobSha"
   },
+  "biodata.study-copy-number-counts/1": {
+    "schema_name": "StudyCopyNumberCounts",
+    "type": "StudyCopyNumberCounts"
+  },
   "biodata.study-file/1": {
     "schema_name": "StudyFile",
     "type": "StudyFile"
@@ -1846,6 +1886,14 @@
   "biodata.study-import-time/1": {
     "schema_name": "StudyImportTime",
     "type": "StudyImportTime"
+  },
+  "biodata.study-mutation-allele/1": {
+    "schema_name": "StudyMutationAllele",
+    "type": "StudyMutationAllele"
+  },
+  "biodata.study-mutation/1": {
+    "schema_name": "StudyMutation",
+    "type": "StudyMutation"
   },
   "biodata.study-profile-id/1": {
     "schema_name": "StudyProfileId",
@@ -1870,6 +1918,14 @@
   "biodata.study-sample-list/1": {
     "schema_name": "StudySampleList",
     "type": "StudySampleList"
+  },
+  "biodata.study-sample/1": {
+    "schema_name": "StudySample",
+    "type": "StudySample"
+  },
+  "biodata.study-structural-variant/1": {
+    "schema_name": "StudyStructuralVariant",
+    "type": "StudyStructuralVariant"
   },
   "biodata.study/1": {
     "schema_name": "Study",

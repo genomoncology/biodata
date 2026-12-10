@@ -2,6 +2,8 @@
 mod id;
 use crate::{Pmid, Text};
 pub use id::*;
+mod rows;
+pub use rows::*;
 #[cfg(feature = "serde")]
 use serde::Serialize;
 crate::serde_object::object_record! {

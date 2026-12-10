@@ -1,0 +1,64 @@
+{
+  "$defs": {
+    "NcbiGeneId": {
+      "description": "A positive NCBI Gene identifier in canonical decimal text.",
+      "pattern": "^(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0})$",
+      "type": "string"
+    },
+    "StudyId": {
+      "description": "Opaque case-sensitive cBioPortal study identity, without repair.",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+      "type": "string"
+    },
+    "StudyProfileId": {
+      "description": "Exact cBioPortal molecular profile identity.",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.study-copy-number-counts/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "cBioPortal's own sample counts for one gene's amplification and deep-deletion calls in one\ndiscrete copy-number (GISTIC) profile; a consumer counts nothing itself.",
+  "properties": {
+    "amplified": {
+      "description": "cBioPortal's `numberOfSamplesWithAlterationInGene` for call 2, high-level amplification;\n0 when cBioPortal omits it, as it does when no sample has the call.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "deep_deleted": {
+      "description": "cBioPortal's `numberOfSamplesWithAlterationInGene` for call -2, deep (homozygous) deletion;\n0 when cBioPortal omits it, as it does when no sample has the call.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "entrez_gene_id": {
+      "$ref": "#/$defs/NcbiGeneId",
+      "description": "NCBI Gene identifier cBioPortal counted."
+    },
+    "molecular_profile_id": {
+      "$ref": "#/$defs/StudyProfileId",
+      "description": "Discrete copy-number profile the counts come from."
+    },
+    "number_of_samples": {
+      "description": "cBioPortal's `numberOfSamples`: samples in the profile.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "study_id": {
+      "$ref": "#/$defs/StudyId",
+      "description": "cBioPortal study that owns the profile."
+    }
+  },
+  "required": [
+    "study_id",
+    "molecular_profile_id",
+    "entrez_gene_id",
+    "number_of_samples",
+    "amplified",
+    "deep_deleted"
+  ],
+  "title": "StudyCopyNumberCounts",
+  "type": "object"
+}

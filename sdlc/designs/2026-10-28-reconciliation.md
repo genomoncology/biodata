@@ -811,6 +811,20 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `PublicationRelationKind` in `src/article/publication.rs` | Category of a publication relationship. |
 | `Disease` in `src/disease/record.rs` | Publisher disease record and its attribution. |
 | `DiseaseConcept` in `src/disease/record.rs` | Optional source identifier and label for a disease. |
+| `ProteinInteraction` in `src/protein/interaction.rs` | One STRING functional association with its combined confidence and evidence channels. |
+| `InteractionEvidence` in `src/protein/interaction.rs` | STRING evidence channel scores above zero. |
+| `ProteinChemblTarget` in `src/protein/interaction.rs` | One ChEMBL single-protein target with ChEMBL's own assay and activity totals. |
+| `SourceRelease` in `src/source_release.rs` | A publisher's database release number and date, apart from record data and retrieval time. |
+| `CellLineChemblRecord` in `src/cell_line/chembl.rs` | ChEMBL cell record joined to a Cellosaurus accession. |
+| `StudySample` in `src/study/rows.rs` | Sample identity and type, without patient or clinical attributes. |
+| `StudyMutation` in `src/study/rows.rs` | Mutation observed in one sample with its unnormalized protein change. |
+| `StudyMutationAllele` in `src/study/rows.rs` | Mutation's genomic allele in one sample with one-based inclusive positions. |
+| `StudyStructuralVariant` in `src/study/rows.rs` | Fusion or rearrangement observed in one sample. |
+| `StudyCopyNumberCounts` in `src/study/rows.rs` | cBioPortal's sample counts for one gene's amplification and deep-deletion calls. |
+| `Grant` in `src/grant.rs` | One NIH RePORTER award row for one fiscal year. |
+| `GrantInstitute` in `src/grant.rs` | Administering NIH institute or center. |
+| `GrantOrganization` in `src/grant.rs` | Funded organization as RePORTER spells it. |
+| `GrantInvestigator` in `src/grant.rs` | Principal investigator on an award row. |
 | `TrialDisease` in `src/trial_nci.rs` | Ticket 0037: a disease concept NCI attaches to a trial, with its NCIt code, lead marker and coding marker. |
 | `TrialDiseaseRef` in `src/trial_nci.rs` | Ticket 0037: a trial disease named by its NCIt code and name only. |
 | `TrialBiomarker` in `src/trial_nci.rs` | Ticket 0037: a biomarker NCI lists in a trial's eligibility, with its published use. |
