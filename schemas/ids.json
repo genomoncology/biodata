@@ -299,13 +299,57 @@
     "schema_name": "Cigar",
     "type": "Cigar"
   },
+  "biodata.civic-common-statement/1": {
+    "schema_name": "CivicCommonStatement",
+    "type": "CivicCommonStatement"
+  },
   "biodata.civic-evidence-level-code/1": {
     "schema_name": "CivicEvidenceLevelCode",
     "type": "CivicEvidenceLevelCode"
   },
+  "biodata.civic-feature-type/1": {
+    "schema_name": "CivicFeatureType",
+    "type": "CivicFeatureType"
+  },
   "biodata.civic-gene/1": {
     "schema_name": "CivicGene",
     "type": "CivicGene"
+  },
+  "biodata.civic-kind/1": {
+    "schema_name": "CivicKind",
+    "type": "CivicKind"
+  },
+  "biodata.civic-member/1": {
+    "schema_name": "CivicMember",
+    "type": "CivicMember"
+  },
+  "biodata.civic-native-claim/1": {
+    "schema_name": "CivicNativeClaim",
+    "type": "CivicNativeClaim"
+  },
+  "biodata.civic-profile-name/1": {
+    "schema_name": "CivicProfileName",
+    "type": "CivicProfileName"
+  },
+  "biodata.civic-profile/1": {
+    "schema_name": "CivicProfile",
+    "type": "CivicProfile"
+  },
+  "biodata.civic-significance/1": {
+    "schema_name": "CivicSignificance",
+    "type": "CivicSignificance"
+  },
+  "biodata.civic-statement/1": {
+    "schema_name": "CivicStatement",
+    "type": "CivicStatement"
+  },
+  "biodata.civic-status/1": {
+    "schema_name": "CivicStatus",
+    "type": "CivicStatus"
+  },
+  "biodata.civic-therapy/1": {
+    "schema_name": "CivicTherapy",
+    "type": "CivicTherapy"
   },
   "biodata.clin-gen-actionability-pair/1": {
     "schema_name": "ClinGenActionabilityPair",
@@ -515,6 +559,14 @@
     "schema_name": "TrialUploadTime",
     "type": "TrialUploadTime"
   },
+  "biodata.curated-implication/1": {
+    "schema_name": "CuratedImplication",
+    "type": "CuratedImplication"
+  },
+  "biodata.curated-variant/1": {
+    "schema_name": "CuratedVariant",
+    "type": "CuratedVariant"
+  },
   "biodata.curie/1": {
     "schema_name": "Curie",
     "type": "Curie"
@@ -618,6 +670,10 @@
   "biodata.doi/2": {
     "schema_name": "Doi",
     "type": "Doi"
+  },
+  "biodata.drug-concept/1": {
+    "schema_name": "DrugConcept",
+    "type": "DrugConcept"
   },
   "biodata.drug-disease-reference/3": {
     "schema_name": "DrugDiseaseReference",
@@ -1591,6 +1647,10 @@
     "schema_name": "PublicationType",
     "type": "PublicationType"
   },
+  "biodata.publisher-record/1": {
+    "schema_name": "PublisherRecord",
+    "type": "PublisherRecord"
+  },
   "biodata.rcv-id/2": {
     "schema_name": "RcvId",
     "type": "RcvId"
@@ -1754,6 +1814,10 @@
   "biodata.term/1": {
     "schema_name": "Term",
     "type": "Term"
+  },
+  "biodata.text-citation/1": {
+    "schema_name": "TextCitation",
+    "type": "TextCitation"
   },
   "biodata.text/2": {
     "schema_name": "Text",

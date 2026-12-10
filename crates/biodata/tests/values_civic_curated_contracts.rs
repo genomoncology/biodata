@@ -41,17 +41,17 @@ fn member() -> Value {
 
 fn statement() -> Value {
     json!({"subject":{"level":"gene","label":"SYNTH1"},"proposition":"therapeutic_response",
-        "classification":{"label":"SENSITIVITYRESPONSE","codings":[]},"attribution":attribution()})
+        "classification":{"label":"SENSITIVITYRESPONSE"},"attribution":attribution()})
 }
 
 fn implication() -> Value {
-    json!({"level":{"label":"SYNTHETIC_LEVEL","codings":[]},
+    json!({"level":{"label":"SYNTHETIC_LEVEL"},
         "tumor_type":{"id":"synthetic:1","label":"synthetic tumor"},
         "drugs":[{"id":"synthetic:2","label":"synthetic drug"},{"label":"another synthetic drug"}],
         "alterations":["A1T","Synthetic group"],"statement_unmapped":true,"citations":["1","2"],
         "abstracts":[{"text":" synthetic abstract ","link":"https://example.org/abstract/1"}],
         "description":"synthetic description ","excluded_tumor_types":[{"label":"synthetic excluded tumor"}],
-        "approved_indications":["synthetic indication"],"fda_level":{"label":"SYNTHETIC_FDA_LEVEL","codings":[]}})
+        "approved_indications":["synthetic indication"],"fda_level":{"label":"SYNTHETIC_FDA_LEVEL"}})
 }
 
 round_trips! {
@@ -62,15 +62,15 @@ round_trips! {
     civic_profile_name: biodata::CivicProfileName => json!({"id":"1","label":"SYNTH1 A1T","compound":false});
     civic_member: biodata::CivicMember => member();
     civic_statement: biodata::CivicStatement => json!({"statement":{"subject":{"level":"gene","label":"SYNTH1"},
-        "proposition":"therapeutic_response","classification":{"label":"SENSITIVITYRESPONSE","codings":[]},
+        "proposition":"therapeutic_response","classification":{"label":"SENSITIVITYRESPONSE"},
         "attribution":attribution(),"therapy_interaction_type":"COMBINATION"},
         "record":record("4"),"kind":"PREDICTIVE","status":"ACCEPTED","direction":"SUPPORTS",
         "significance":"SENSITIVITYRESPONSE","amp_level":"NA","therapy_interaction_type":"COMBINATION"});
     civic_unmapped_statement: biodata::CivicStatement => json!({"statement_unmapped":true,
-        "native":{"classification":{"label":"NA","codings":[]},"strength":{"label":"B","codings":[]},
+        "native":{"classification":{"label":"NA"},"strength":{"label":"B"},
             "condition":{"id":"DOID:1","label":"synthetic disease"},
             "therapies":[{"id":{"namespace":"CIViC","id":5},"label":"synthetic therapy"},{"label":"synthetic therapy two"}],
-            "allele_origin":{"label":"SOMATIC","codings":[]},"citations":["1"],"attribution":attribution()},
+            "allele_origin":{"label":"SOMATIC"},"citations":["1"],"attribution":attribution()},
         "record":record("5"),"kind":"FUNCTIONAL","status":"SUBMITTED","direction":"NA","significance":"NA"});
     civic_common_statement: biodata::CivicCommonStatement => {
         let mut wire = statement();
@@ -116,9 +116,15 @@ fn a_civic_value_added_later_is_kept_as_published() -> Result<(), serde_json::Er
         Some("SYNTHETIC_SIGNIFICANCE")
     );
     let feature = CivicFeatureType::from_graphql("SYNTHETIC_FEATURE");
-    assert!(feature.is_unknown(), "an unlisted feature type is marked unknown");
+    assert!(
+        feature.is_unknown(),
+        "an unlisted feature type is marked unknown"
+    );
     assert_eq!(serde_json::to_value(&feature)?, json!("SYNTHETIC_FEATURE"));
-    assert_eq!(CivicFeatureType::from_graphql("FUSION"), CivicFeatureType::Fusion);
+    assert_eq!(
+        CivicFeatureType::from_graphql("FUSION"),
+        CivicFeatureType::Fusion
+    );
     Ok(())
 }
 
