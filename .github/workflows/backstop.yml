@@ -1,0 +1,66 @@
+name: Backstop
+
+# The backstop run: `make gate` on one landed main commit, after every few
+# landings. Nobody waits on it and it never holds a landing; a failure becomes a
+# bug ticket. Started only by manual dispatch on main: no push, pull request or
+# schedule trigger, no secrets, one run at a time.
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Full main commit to check; blank checks the dispatched main tip
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backstop
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    # No measured run yet; set this a little above the slowest green run.
+    timeout-minutes: 120
+    steps:
+      - name: Refuse any ref but main
+        env:
+          REF: ${{ github.ref }}
+        run: |
+          if [ "$REF" != refs/heads/main ]; then
+            echo "The backstop runs only on main, not $REF" >&2
+            exit 1
+          fi
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+          # Git's INFINITE_DEPTH keeps checkout's targeted ref fetch while
+          # retrieving every ancestor, so an older main commit can be selected.
+          fetch-depth: 2147483647
+          fetch-tags: false
+      - name: Select the main commit to check
+        env:
+          REVISION: ${{ inputs.revision }}
+        run: |
+          if [ -n "$REVISION" ]; then
+            if ! printf '%s\n' "$REVISION" | grep -Eqx '[0-9a-f]{40}'; then
+              echo 'revision must be a full commit ID' >&2
+              exit 1
+            fi
+            if ! git merge-base --is-ancestor "$REVISION" HEAD; then
+              echo "$REVISION is not on main" >&2
+              exit 1
+            fi
+            git checkout --quiet --detach "$REVISION"
+          fi
+          echo "Backstop commit: $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Install the Rust toolchain that rust-toolchain.toml pins
+        run: rustup toolchain install
+      - name: Run the full suite
+        run: make gate
