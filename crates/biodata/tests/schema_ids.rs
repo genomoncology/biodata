@@ -22,6 +22,8 @@ fn public_schema_ids_have_unique_owners_and_keep_inherited_types() {
     schemas.extend(schema_group_2());
     schemas.extend(schema_group_records());
     schemas.extend(schema_group_diagnostic());
+    schemas.extend(schema_group_gwas_population());
+    schemas.extend(schema_group_article_sections());
     let mut seen = BTreeSet::new();
     for (id, owner) in owners {
         let (family, version) = id.split_once('/').unwrap();
@@ -200,4 +202,45 @@ fn schema_group_diagnostic() -> BTreeMap<&'static str, serde_json::Value> {
         GtrTestHeader,
         WhoIvdSummary,
     )
+}
+
+fn schema_group_gwas_population() -> BTreeMap<&'static str, serde_json::Value> {
+    group!(
+        GnomadCounts,
+        GnomadPopulation,
+        GwasAncestry,
+        GwasAssociation,
+        GwasCatalogAllele,
+        GwasCatalogAlleleKind,
+        GwasCountry,
+        GwasEffectAllele,
+        GwasLocus,
+        GwasReportedGene,
+        GwasStudy,
+        GwasStudySample,
+        GwasTrait,
+    )
+}
+
+fn schema_group_article_sections() -> BTreeMap<&'static str, serde_json::Value> {
+    let mut schemas = group!(
+        AnnotatedEntity,
+        AnnotationKind,
+        ArticleCitationCounts,
+        ArticlePdfLink,
+        ArticleSentence,
+        ArticleTldr,
+        CitationIntent,
+        FigureCaption,
+        LitVarCandidate,
+        OpenAccessStatus,
+        PmcRecordVersion,
+        SupplementFile,
+        SupplementFileKind,
+    );
+    schemas.insert(
+        "ArticleIndexing<Box<[biodata::Text]>>",
+        schemars::schema_for!(biodata::ArticleIndexing).to_value(),
+    );
+    schemas
 }
