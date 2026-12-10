@@ -22,7 +22,6 @@ fn public_schema_ids_have_unique_owners_and_keep_inherited_types() {
     schemas.extend(schema_group_2());
     schemas.extend(schema_group_records());
     schemas.extend(schema_group_diagnostic());
-    schemas.extend(schema_group_gwas_population());
     schemas.extend(schema_group_article_sections());
     let mut seen = BTreeSet::new();
     for (id, owner) in owners {
@@ -201,24 +200,6 @@ fn schema_group_diagnostic() -> BTreeMap<&'static str, serde_json::Value> {
         GtrTestDetails,
         GtrTestHeader,
         WhoIvdSummary,
-    )
-}
-
-fn schema_group_gwas_population() -> BTreeMap<&'static str, serde_json::Value> {
-    group!(
-        GnomadCounts,
-        GnomadPopulation,
-        GwasAncestry,
-        GwasAssociation,
-        GwasCatalogAllele,
-        GwasCatalogAlleleKind,
-        GwasCountry,
-        GwasEffectAllele,
-        GwasLocus,
-        GwasReportedGene,
-        GwasStudy,
-        GwasStudySample,
-        GwasTrait,
     )
 }
 

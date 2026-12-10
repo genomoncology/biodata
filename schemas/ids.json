@@ -1187,14 +1187,6 @@
     "schema_name": "OncokbOncogenicityCode",
     "type": "OncokbOncogenicityCode"
   },
-  "biodata.oncokb-transcript/1": {
-    "schema_name": "OncokbTranscript",
-    "type": "OncokbTranscript"
-  },
-  "biodata.oncokb/1": {
-    "schema_name": "Oncokb",
-    "type": "Oncokb"
-  },
   "biodata.open-access-status/1": {
     "schema_name": "OpenAccessStatus",
     "type": "OpenAccessStatus"

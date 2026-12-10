@@ -808,19 +808,6 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `GtrTestDetails` in `src/diagnostic/gtr.rs` | Ticket 0034: a GTR test version's status flags, dates, codes and laboratory registry details. |
 | `GtrTestHeader` in `src/diagnostic/gtr.rs` | Ticket 0034: a GTR test version's identity, name, laboratory, method categories and specimens. |
 | `WhoIvdSummary` in `src/diagnostic/regulatory.rs` | Ticket 0034: a WHO product with cells from its first matching row. |
-| `GwasAssociation` in `src/gwas/records.rs` | Ticket 0035: a GWAS Catalog association with its traits, effect alleles, p-value and effect sizes, moved from BioMCP. |
-| `GwasEffectAllele` in `src/gwas/records.rs` | Ticket 0035: a Catalog effect allele paired with its rsID. |
-| `GwasCatalogAllele` in `src/gwas/records.rs` | Ticket 0035: a Catalog effect allele identified by position or HLA name. |
-| `GwasCatalogAlleleKind` in `src/gwas/records.rs` | Ticket 0035: the syntax of a Catalog allele identifier outside dbSNP. |
-| `GwasTrait` in `src/gwas/records.rs` | Ticket 0035: an ontology term the Catalog mapped a trait to, with its label. |
-| `GwasReportedGene` in `src/gwas/records.rs` | Ticket 0035: an author-reported gene with Ensembl and Entrez identifiers. |
-| `GwasLocus` in `src/gwas/records.rs` | Ticket 0035: an association locus with risk alleles and reported genes. |
-| `GwasStudy` in `src/gwas/records.rs` | Ticket 0035: a GWAS Catalog study record. |
-| `GwasStudySample` in `src/gwas/records.rs` | Ticket 0035: an ancestry category and its sample size. |
-| `GwasCountry` in `src/gwas/records.rs` | Ticket 0035: a country, area and region triple. |
-| `GwasAncestry` in `src/gwas/records.rs` | Ticket 0035: one study stage's sample size, ancestry groups and countries. |
-| `GnomadCounts` in `src/variant/population/counts.rs` | Ticket 0035: gnomAD allele counts for a dataset or group, holding a checked `PopulationFrequency` when the release is known. |
-| `GnomadPopulation` in `src/variant/population/counts.rs` | Ticket 0035: one gnomAD allele's exome and genome counts in one dataset. |
 | `ArticleIndexing` in `src/article/sections.rs` | Ticket 0046: an article's MeSH headings, keywords, affiliations and ORCID identifiers from its citation record. |
 | `ArticleTldr` in `src/article/sections.rs` | Ticket 0046: a machine-written one-sentence summary of a paper, its model and the provider's citation counts. |
 | `ArticleCitationCounts` in `src/article/sections.rs` | Ticket 0046: citing, clinical-citing and reference counts and the final relative citation ratio for one PubMed paper. |
