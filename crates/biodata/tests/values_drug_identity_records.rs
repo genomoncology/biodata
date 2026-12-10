@@ -52,7 +52,7 @@ round_trips! {
         "label":"Marketing authorisation date","procedure":"SYN/H/C/000001"});
     drug_label_version: biodata::DrugLabelVersion => json!({"approved":"2019-05-06","submission":"SUPPL 4",
         "label":"https://example.org/label/SUPPL-4.pdf","letter":"https://example.org/letter/SUPPL-4.pdf"});
-    pgx_drug_identity: biodata::PgxDrugIdentity => json!({"name":"synthamide","clinpgxid":"PA000001"});
+    pgx_drug_identity: biodata::PgxDrugIdentity => json!({"name":"synthamide","clinpgxid":"PA100001"});
 }
 
 // A market record that states nothing but its number still round-trips, and a role the
