@@ -22,6 +22,7 @@ fn public_schema_ids_have_unique_owners_and_keep_inherited_types() {
     schemas.extend(schema_group_2());
     schemas.extend(schema_group_records());
     schemas.extend(schema_group_diagnostic());
+    schemas.extend(schema_group_variant_assertions());
     let mut seen = BTreeSet::new();
     for (id, owner) in owners {
         let (family, version) = id.split_once('/').unwrap();
@@ -199,5 +200,20 @@ fn schema_group_diagnostic() -> BTreeMap<&'static str, serde_json::Value> {
         GtrTestDetails,
         GtrTestHeader,
         WhoIvdSummary,
+    )
+}
+
+fn schema_group_variant_assertions() -> BTreeMap<&'static str, serde_json::Value> {
+    group!(
+        AssertionAssessment,
+        AssertionCondition,
+        AssertionConditionRelationship,
+        AssertionDetail,
+        AssertionDocument,
+        AssertionDomain,
+        AssertionKind,
+        ClinvarIncluded,
+        UnmappedAssertion,
+        VariantAssertion,
     )
 }

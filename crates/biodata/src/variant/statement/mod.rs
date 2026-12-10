@@ -11,6 +11,15 @@ mod haplotype;
 pub use haplotype::{ClinvarHaplotype, ClinvarHaplotypeMember};
 mod reference;
 pub use reference::{Curie, VariantRef};
+mod assertion;
+pub use assertion::{
+    AssertionDomain, AssertionKind, ClinvarIncluded, UnmappedAssertion, VariantAssertion,
+};
+mod assertion_detail;
+pub use assertion_detail::{
+    AssertionAssessment, AssertionCondition, AssertionConditionRelationship, AssertionDetail,
+    AssertionDocument,
+};
 crate::serde_object::object_record! {
     /// One source claim, kept in its own framework and context.
     #[derive(Clone, Debug, PartialEq, Eq)]

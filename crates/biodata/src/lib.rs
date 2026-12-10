@@ -79,6 +79,12 @@ pub use variant::{
 };
 
 pub use variant::{GenotypeFilter, PopulationDataType, PopulationFrequency, PopulationSex};
+pub use variant::{
+    AssertionAssessment, AssertionCondition, AssertionConditionRelationship, AssertionDetail,
+    AssertionDocument, AssertionDomain, AssertionKind, ClinvarIncluded, UnmappedAssertion,
+    VariantAssertion,
+};
+
 
 mod number;
 pub use number::{Fraction, WithUnit};
