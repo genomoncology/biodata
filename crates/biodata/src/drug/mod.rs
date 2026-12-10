@@ -19,7 +19,7 @@ pub use regulatory::{
     DrugFdaLetterPurpose, DrugFdaOriginalApproval, DrugFdaProduct, DrugFdaProperty,
     DrugFdaSubmission, DrugRecall, DrugRecallClassification, DrugRecallHeader,
     DrugSafetyCommunication, DrugSafetySignal, DrugWhoRow, DrugWithdrawal,
-    PurpleBookDesignationCount, PurpleBookLicense, PurpleBookPresentation, PurpleBookProduct,
+    PurpleBookDesignationCount, PurpleBookLicense, PurpleBookLicensedProduct, PurpleBookPresentation, PurpleBookProduct,
     PurpleBookReference, WhoDateStatus,
 };
 

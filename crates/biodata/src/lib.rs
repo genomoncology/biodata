@@ -134,7 +134,7 @@ pub use drug::{
     DrugLabelReference, DrugLabelSection, DrugLabelVersion, DrugMarketAuthorization,
     DrugNativeReference, DrugNativeTarget, DrugProduct, DrugRecall, DrugRecallClassification,
     DrugRecallHeader, DrugRecordDetails, DrugSafetyCommunication, DrugSafetySignal, DrugStage,
-    DrugTargetRelation, DrugWhoRow, DrugWithdrawal, PurpleBookDesignationCount, PurpleBookLicense,
+    DrugTargetRelation, DrugWhoRow, DrugWithdrawal, PurpleBookDesignationCount, PurpleBookLicense, PurpleBookLicensedProduct,
     PurpleBookPresentation, PurpleBookProduct, PurpleBookReference, WhoDateStatus,
 };
 
