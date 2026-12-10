@@ -1,0 +1,56 @@
+{
+  "$defs": {
+    "TrialArmKind": {
+      "description": "Category assigned to a group of participants by the trial registry.",
+      "enum": [
+        "EXPERIMENTAL",
+        "ACTIVE_COMPARATOR",
+        "PLACEBO_COMPARATOR",
+        "SHAM_COMPARATOR",
+        "NO_INTERVENTION",
+        "OTHER"
+      ],
+      "type": "string",
+      "x-enum-open": true
+    }
+  },
+  "$id": "biodata.trial-coded-arm/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A registry arm with its published plain-text description; an arm type outside the listed\nkinds is kept as published.",
+  "properties": {
+    "description": {
+      "description": "Registry description of the arm in its published plain text.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "kind": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TrialArmKind"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Registry category of the arm, such as experimental or active comparator."
+    },
+    "label": {
+      "description": "Exact arm label.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "unlisted_kind": {
+      "description": "Registry arm type that is not one of the listed kinds, kept as published while kind\nstays empty.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "title": "TrialCodedArm",
+  "type": "object"
+}

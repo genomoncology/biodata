@@ -12,7 +12,7 @@ This repository becomes public. Public text, tests, commit messages and diagnost
 
 ## Gates
 
-`make gate` runs formatting, lint and tests. Run it through `pm job` before review.
+`make gate` runs formatting, lint and tests. The gate runs through Relay: `relay ticket check` runs it before review. Focused builds and tests run through `relay-job`, never in a local shell.
 
 ## Value contracts
 

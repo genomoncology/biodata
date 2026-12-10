@@ -219,6 +219,14 @@
     "schema_name": "Base",
     "type": "Base"
   },
+  "biodata.biomarker-concept-detail/1": {
+    "schema_name": "BiomarkerConceptDetail",
+    "type": "BiomarkerConceptDetail"
+  },
+  "biodata.biomarker-concept/1": {
+    "schema_name": "BiomarkerConcept",
+    "type": "BiomarkerConcept"
+  },
   "biodata.bound/1": {
     "schema_name": "Bound",
     "type": "Bound"
@@ -1291,6 +1299,14 @@
     "schema_name": "NcbiGeneId",
     "type": "NcbiGeneId"
   },
+  "biodata.nci-trial-phase/1": {
+    "schema_name": "NciTrialPhase",
+    "type": "NciTrialPhase"
+  },
+  "biodata.nci-trial-status/1": {
+    "schema_name": "NciTrialStatus",
+    "type": "NciTrialStatus"
+  },
   "biodata.ncit-id/1": {
     "schema_name": "NcitId",
     "type": "NcitId"
@@ -1851,6 +1867,18 @@
     "schema_name": "TrialArm",
     "type": "TrialArm"
   },
+  "biodata.trial-biomarker/1": {
+    "schema_name": "TrialBiomarker",
+    "type": "TrialBiomarker"
+  },
+  "biodata.trial-coded-arm/1": {
+    "schema_name": "TrialCodedArm",
+    "type": "TrialCodedArm"
+  },
+  "biodata.trial-coded-outcome/1": {
+    "schema_name": "TrialCodedOutcome",
+    "type": "TrialCodedOutcome"
+  },
   "biodata.trial-contact/1": {
     "schema_name": "TrialContact",
     "type": "TrialContact"
@@ -1859,9 +1887,21 @@
     "schema_name": "TrialCoordinates",
     "type": "TrialCoordinates"
   },
+  "biodata.trial-criterion/1": {
+    "schema_name": "TrialCriterion",
+    "type": "TrialCriterion"
+  },
   "biodata.trial-date/1": {
     "schema_name": "TrialDate",
     "type": "TrialDate"
+  },
+  "biodata.trial-disease-ref/1": {
+    "schema_name": "TrialDiseaseRef",
+    "type": "TrialDiseaseRef"
+  },
+  "biodata.trial-disease/1": {
+    "schema_name": "TrialDisease",
+    "type": "TrialDisease"
   },
   "biodata.trial-document/1": {
     "schema_name": "TrialDocument",
@@ -1875,6 +1915,10 @@
     "schema_name": "TrialIdentifier",
     "type": "TrialIdentifier"
   },
+  "biodata.trial-intervention-concept/1": {
+    "schema_name": "TrialInterventionConcept",
+    "type": "TrialInterventionConcept"
+  },
   "biodata.trial-intervention/1": {
     "schema_name": "TrialIntervention",
     "type": "TrialIntervention"
@@ -1887,6 +1931,10 @@
     "schema_name": "TrialOfficial",
     "type": "TrialOfficial"
   },
+  "biodata.trial-organization/1": {
+    "schema_name": "TrialOrganization",
+    "type": "TrialOrganization"
+  },
   "biodata.trial-outcome/1": {
     "schema_name": "TrialOutcome",
     "type": "TrialOutcome"
@@ -1898,6 +1946,14 @@
   "biodata.trial-reference/1": {
     "schema_name": "TrialReference",
     "type": "TrialReference"
+  },
+  "biodata.trial-site-summary/1": {
+    "schema_name": "TrialSiteSummary",
+    "type": "TrialSiteSummary"
+  },
+  "biodata.trial-structured-eligibility/1": {
+    "schema_name": "TrialStructuredEligibility",
+    "type": "TrialStructuredEligibility"
   },
   "biodata.uncertain-location/1": {
     "schema_name": "UncertainLocation",

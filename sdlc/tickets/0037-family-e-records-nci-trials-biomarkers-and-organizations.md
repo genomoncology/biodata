@@ -1,6 +1,7 @@
 # 0037 — Family E records: NCI trials, biomarkers and organizations
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 253bbef3c916d79f56cb62ffd910c78b1e40a248
 
 ## Outcome
 
@@ -23,3 +24,11 @@ Only the "BioData half" of the paragraph above is this ticket. The types and the
 ## Proof
 
 - Proof: one round-trip test per new record from a recorded or synthetic value; `make gate`.
+
+## Notes
+
+- New records, each with a schema ID and a round-trip test in `crates/biodata/tests/values_nci_trial_contracts.rs`: `TrialDisease`, `TrialDiseaseRef`, `TrialBiomarker`, `TrialInterventionConcept`, `TrialCriterion`, `TrialStructuredEligibility`, `TrialCodedOutcome`, `TrialCodedArm`, `TrialSiteSummary` and the closed `NciTrialPhase` and `NciTrialStatus` vocabularies in `src/trial_nci.rs`; `TrialOrganization` in `src/trial_organization.rs`; `BiomarkerConcept` and `BiomarkerConceptDetail` in `src/biomarker.rs`. New files keep the parallel family branches apart; `trial_detail.rs` is unchanged.
+- A new or missing publisher value never drops a record or loses NCI's text (review of 67ad1d0). `TrialCodedOutcome` has an optional `kind` and keeps NCI's `kind_code` whenever NCI publishes one, so an outcome with a missing or new code is kept. `TrialCodedArm` has an optional `kind` and an `unlisted_kind` for an arm type outside `TrialArmKind`. `TrialStructuredEligibility` flattens `TrialEligibility`, adds NCI's numeric ages, and has `unlisted_sex` for a sex value outside `TrialSex`. The closed shared lists stay closed; a listed value appears only in `kind` or `sex`.
+- Outcome and arm descriptions are NCI's plain text (`Box<str>`), as NCI publishes them, not `Markdown`, so BioMCP's Markdown view keeps them in tables. No existing record or layout changed.
+- Names follow the paragraph's renames: `ncit_id`, `inclusion`, `lead`, no `org_` prefix, outcome `measure`, `time_frame` and `kind`. Organization coordinates are `TrialCoordinates` (`latitude`, `longitude`). Field names the paragraph does not name, such as `eligibility_criterion`, `display_order`, `type` and the biomarker card's `header`, move as they are.
+- The biomarker and organization `count` fields are the publisher's trial counts, so they are content here.

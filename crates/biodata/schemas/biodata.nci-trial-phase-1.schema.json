@@ -1,0 +1,17 @@
+{
+  "$id": "biodata.nci-trial-phase/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Trial phase in NCI Clinical Trials Search's own spelling.",
+  "enum": [
+    "NA",
+    "0",
+    "I",
+    "I_II",
+    "II",
+    "II_III",
+    "III",
+    "IV"
+  ],
+  "title": "NciTrialPhase",
+  "type": "string"
+}

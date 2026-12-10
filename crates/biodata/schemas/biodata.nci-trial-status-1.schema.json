@@ -1,0 +1,20 @@
+{
+  "$id": "biodata.nci-trial-status/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Current trial status in NCI Clinical Trials Search's own spelling.",
+  "enum": [
+    "Active",
+    "Administratively Complete",
+    "Approved",
+    "Closed to Accrual",
+    "Closed to Accrual and Intervention",
+    "Complete",
+    "INACTIVE",
+    "Enrolling by Invitation",
+    "Temporarily Closed to Accrual",
+    "Temporarily Closed to Accrual and Intervention",
+    "Withdrawn"
+  ],
+  "title": "NciTrialStatus",
+  "type": "string"
+}

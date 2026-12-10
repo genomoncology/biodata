@@ -21,6 +21,7 @@ fn public_schema_ids_have_unique_owners_and_keep_inherited_types() {
     schemas.extend(schema_group_1());
     schemas.extend(schema_group_2());
     schemas.extend(schema_group_records());
+    schemas.extend(schema_group_nci_trials());
     schemas.extend(schema_group_adverse_events());
     schemas.extend(schema_group_gene_sections());
     schemas.extend(schema_group_diagnostic());
@@ -179,6 +180,25 @@ fn schema_group_records() -> BTreeMap<&'static str, serde_json::Value> {
         schemars::schema_for!(biodata::Article).to_value(),
     );
     schemas
+}
+
+fn schema_group_nci_trials() -> BTreeMap<&'static str, serde_json::Value> {
+    group!(
+        BiomarkerConcept,
+        BiomarkerConceptDetail,
+        NciTrialPhase,
+        NciTrialStatus,
+        TrialBiomarker,
+        TrialCodedArm,
+        TrialCodedOutcome,
+        TrialCriterion,
+        TrialDisease,
+        TrialDiseaseRef,
+        TrialInterventionConcept,
+        TrialOrganization,
+        TrialSiteSummary,
+        TrialStructuredEligibility
+    )
 }
 
 fn schema_group_adverse_events() -> BTreeMap<&'static str, serde_json::Value> {

@@ -1,0 +1,59 @@
+{
+  "$defs": {
+    "TrialOutcomeKind": {
+      "description": "Registry outcome collection.",
+      "enum": [
+        "primary",
+        "secondary",
+        "other"
+      ],
+      "type": "string"
+    }
+  },
+  "$id": "biodata.trial-coded-outcome/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A registered outcome with the registry's own code for its collection, such as\nOTHER_PRE_SPECIFIED for an other outcome; a missing or new code never drops the outcome.",
+  "properties": {
+    "description": {
+      "description": "Registry explanation of how the outcome is measured, in its published plain text.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "kind": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TrialOutcomeKind"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Primary, secondary or other collection; empty when the registry code is missing or\nnot one of those."
+    },
+    "kind_code": {
+      "description": "Registry spelling of the collection code, kept whether or not it was read as a kind.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "measure": {
+      "description": "Name of the outcome or endpoint measured in the trial.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "time_frame": {
+      "description": "When the outcome is assessed, in the registry's original wording.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "title": "TrialCodedOutcome",
+  "type": "object"
+}

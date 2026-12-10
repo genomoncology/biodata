@@ -1,0 +1,37 @@
+{
+  "$defs": {
+    "NcitId": {
+      "description": "A native NCI Thesaurus concept code.",
+      "pattern": "^C[0-9]+$",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.trial-biomarker/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A biomarker the registry lists in a trial's eligibility; it does not establish that any\npatient is eligible.",
+  "properties": {
+    "eligibility_criterion": {
+      "description": "Whether the registry lists the biomarker among inclusion or exclusion criteria,\nwithout a positivity inference.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "inclusion": {
+      "description": "Registry coding marker for this concept, such as TRIAL or TREE, kept without\ninterpretation.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "ncit_id": {
+      "$ref": "#/$defs/NcitId",
+      "description": "NCI Thesaurus concept that identifies the biomarker."
+    }
+  },
+  "required": [
+    "ncit_id"
+  ],
+  "title": "TrialBiomarker",
+  "type": "object"
+}

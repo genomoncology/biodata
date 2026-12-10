@@ -811,6 +811,20 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `PublicationRelationKind` in `src/article/publication.rs` | Category of a publication relationship. |
 | `Disease` in `src/disease/record.rs` | Publisher disease record and its attribution. |
 | `DiseaseConcept` in `src/disease/record.rs` | Optional source identifier and label for a disease. |
+| `TrialDisease` in `src/trial_nci.rs` | Ticket 0037: a disease concept NCI attaches to a trial, with its NCIt code, lead marker and coding marker. |
+| `TrialDiseaseRef` in `src/trial_nci.rs` | Ticket 0037: a trial disease named by its NCIt code and name only. |
+| `TrialBiomarker` in `src/trial_nci.rs` | Ticket 0037: a biomarker NCI lists in a trial's eligibility, with its published use. |
+| `TrialInterventionConcept` in `src/trial_nci.rs` | Ticket 0037: an NCIt-coded intervention attached to a trial arm. |
+| `TrialCriterion` in `src/trial_nci.rs` | Ticket 0037: one whole eligibility criterion with its inclusion marker and display order. |
+| `TrialStructuredEligibility` in `src/trial_nci.rs` | Ticket 0037: `TrialEligibility` plus NCI's numeric age limits and any sex value outside `TrialSex`, kept as published. |
+| `TrialCodedOutcome` in `src/trial_nci.rs` | Ticket 0037: a registered outcome whose collection may be missing or new, with the registry's own collection code and plain-text description. |
+| `TrialCodedArm` in `src/trial_nci.rs` | Ticket 0037: a registry arm with its plain-text description and any arm type outside `TrialArmKind`, kept as published. |
+| `TrialSiteSummary` in `src/trial_nci.rs` | Ticket 0037: a trial site's published name, place and recruitment status. |
+| `NciTrialPhase` in `src/trial_nci.rs` | Ticket 0037: NCI's closed phase vocabulary. |
+| `NciTrialStatus` in `src/trial_nci.rs` | Ticket 0037: NCI's closed current trial status vocabulary. |
+| `TrialOrganization` in `src/trial_organization.rs` | Ticket 0037: an organization a trial registry lists, with `TrialCoordinates`. |
+| `BiomarkerConcept` in `src/biomarker.rs` | Ticket 0037: an NCIt biomarker concept's codes, name, categories and trial count. |
+| `BiomarkerConceptDetail` in `src/biomarker.rs` | Ticket 0037: a biomarker concept with its synonyms, hierarchy and eligibility uses. |
 | `CancerPtpm` in `src/gene/expression.rs` | Ticket 0036: one cancer's Human Protein Atlas RNA abundance in pTPM. |
 | `CivicGene` in `src/gene/annotations.rs` | Ticket 0036: CIViC's gene-level entry without evidence or variant lists. |
 | `ClinGenActionabilityPair` in `src/gene/clingen.rs` | Ticket 0036: a ClinGen actionability outcome-intervention pair and its scores. |

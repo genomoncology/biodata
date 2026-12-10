@@ -74,6 +74,16 @@ mod trial_publications;
 pub use trial_publications::{TrialDocument, TrialReference, TrialReferenceKind};
 mod trial_upload_time;
 pub use trial_upload_time::TrialUploadTime;
+mod trial_nci;
+pub use trial_nci::{
+    NciTrialPhase, NciTrialStatus, TrialBiomarker, TrialCodedArm, TrialCodedOutcome,
+    TrialCriterion, TrialDisease, TrialDiseaseRef, TrialInterventionConcept, TrialSiteSummary,
+    TrialStructuredEligibility,
+};
+mod trial_organization;
+pub use trial_organization::TrialOrganization;
+mod biomarker;
+pub use biomarker::{BiomarkerConcept, BiomarkerConceptDetail};
 
 pub use variant::{
     AcmgAmp2015Code, AmpAscoCap2017LevelCode, AmpAscoCap2017TierCode, Attribution,

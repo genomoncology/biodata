@@ -1,0 +1,80 @@
+{
+  "$defs": {
+    "NcitId": {
+      "description": "A native NCI Thesaurus concept code.",
+      "pattern": "^C[0-9]+$",
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.trial-disease/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A disease concept the registry attaches to a trial, with its coding markers.",
+  "properties": {
+    "inclusion": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Registry coding marker for this concept, such as TRIAL or TREE, kept without\ninterpretation."
+    },
+    "lead": {
+      "description": "Whether the registry marks this disease as the trial's lead disease.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "name": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Disease or condition name as the registry lists it."
+    },
+    "ncit_id": {
+      "$ref": "#/$defs/NcitId",
+      "description": "NCI Thesaurus concept that identifies the disease."
+    },
+    "parents": {
+      "description": "Immediate parent concepts in the registry's disease hierarchy.",
+      "items": {
+        "$ref": "#/$defs/Text"
+      },
+      "type": "array"
+    },
+    "synonyms": {
+      "description": "Alternative disease names the registry lists.",
+      "items": {
+        "$ref": "#/$defs/Text"
+      },
+      "type": "array"
+    },
+    "type": {
+      "description": "Registry categories of the concept, such as maintype, subtype or stage.",
+      "items": {
+        "$ref": "#/$defs/Text"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "ncit_id"
+  ],
+  "title": "TrialDisease",
+  "type": "object"
+}

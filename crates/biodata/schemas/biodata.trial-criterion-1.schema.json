@@ -1,0 +1,32 @@
+{
+  "$id": "biodata.trial-criterion/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One whole eligibility criterion; the registry supplies its inclusion marker.",
+  "properties": {
+    "description": {
+      "description": "Whole criterion wording, preserving every character.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "display_order": {
+      "description": "Position the registry gives the criterion when it is displayed.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "inclusion": {
+      "description": "True for an inclusion criterion and false for an exclusion criterion.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "title": "TrialCriterion",
+  "type": "object"
+}
