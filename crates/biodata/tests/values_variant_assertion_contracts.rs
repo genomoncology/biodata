@@ -106,11 +106,10 @@ fn record_scope_and_domain_keep_their_spellings() -> Result<(), serde_json::Erro
 }
 
 #[test]
-fn attribution_comes_from_the_statement_or_the_unmapped_conclusion()
--> Result<(), serde_json::Error> {
-    let mapped: biodata::VariantAssertion = serde_json::from_value(
-        json!({"kind":"scv","domain":"germline","statement":statement()}),
-    )?;
+fn attribution_comes_from_the_statement_or_the_unmapped_conclusion() -> Result<(), serde_json::Error>
+{
+    let mapped: biodata::VariantAssertion =
+        serde_json::from_value(json!({"kind":"scv","domain":"germline","statement":statement()}))?;
     let unmapped: biodata::VariantAssertion = serde_json::from_value(json!({"kind":"rcv",
         "domain":"germline","statement_unmapped":true,
         "unmapped":{"attribution":{"source":"ClinVar","record":"RCV000000001"}}}))?;
@@ -123,7 +122,11 @@ fn attribution_comes_from_the_statement_or_the_unmapped_conclusion()
     };
     assert_eq!(record(&mapped).as_deref(), Some("SCV000000001"));
     assert_eq!(record(&unmapped).as_deref(), Some("RCV000000001"));
-    assert_eq!(record(&bare), None, "a row with no conclusion has no attribution");
+    assert_eq!(
+        record(&bare),
+        None,
+        "a row with no conclusion has no attribution"
+    );
     Ok(())
 }
 

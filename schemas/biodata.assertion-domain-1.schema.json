@@ -1,0 +1,13 @@
+{
+  "$id": "biodata.assertion-domain/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Classification domain a publisher keeps apart from the others. The record element that holds the classification decides it.",
+  "enum": [
+    "germline",
+    "somatic_clinical_impact",
+    "oncogenicity",
+    "unclassified"
+  ],
+  "title": "AssertionDomain",
+  "type": "string"
+}
