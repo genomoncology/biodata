@@ -29,7 +29,7 @@ crate::serde_object::object_record! {
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub unlisted_namespace: Option<i32>,
+        pub unlisted_namespace: Option<i64>,
         /// AlphaGenome's numeric identifier within the vocabulary.
         pub id: i64,
     }
@@ -52,7 +52,7 @@ crate::serde_object::object_record! {
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub unlisted_type: Option<i32>,
+        pub unlisted_type: Option<i64>,
         /// AlphaGenome's biosample name.
         pub name: Box<str>,
         /// AlphaGenome's developmental stage text, when it gives one.
@@ -83,7 +83,7 @@ crate::serde_object::object_record! {
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub unlisted_strand: Option<i32>,
+        pub unlisted_strand: Option<i64>,
         /// The ontology term AlphaGenome gives for the track, when it gives one.
         #[cfg_attr(
             feature = "serde",
@@ -137,7 +137,7 @@ crate::serde_object::object_record! {
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub unlisted_endedness: Option<i32>,
+        pub unlisted_endedness: Option<i64>,
         /// Whether AlphaGenome marks the sample as genetically modified.
         #[cfg_attr(
             feature = "serde",
@@ -178,7 +178,7 @@ crate::serde_object::object_record! {
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub unlisted_strand: Option<i32>,
+        pub unlisted_strand: Option<i64>,
         /// AlphaGenome's gene type text.
         #[cfg_attr(
             feature = "serde",
