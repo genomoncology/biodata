@@ -28,7 +28,7 @@ type Def_Text = string;
 export type DrugRecall = {
   /** Product code information as published. */
   "code_info"?: Def_Text | null;
-  /** Distribution pattern as published. */
+  /** Where the recalled product was distributed, in the firm's words as FDA publishes them. */
   "distribution_pattern"?: Def_Text | null;
   /** The recall's header. */
   "header": Def_DrugRecallHeader;

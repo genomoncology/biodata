@@ -63,9 +63,9 @@ type Def_Text = string;
 export type DrugFdaSubmission = {
   /** Submission status, type and status date as a regulator event; no product applicability is implied. */
   "event": Def_AuthorizationEvent;
-  /** Review priority as published. */
+  /** FDA's review priority for the submission, such as STANDARD or PRIORITY, as published. */
   "review_priority"?: Def_Text | null;
-  /** Submission class code as published. */
+  /** FDA's code for the kind of change the submission makes, such as EFFICACY or LABELING. */
   "submission_class_code"?: Def_Text | null;
   /** Description Drugs@FDA gives the submission class code. */
   "submission_class_code_description"?: Def_Text | null;
