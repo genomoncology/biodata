@@ -8,7 +8,7 @@ type Def_TrialDateKind = "ACTUAL" | "ESTIMATED";
  * derived number.
  */
 export type TrialEnrollment = {
-  /** Participants enrolled or planned, as registered. */
+  /** Participants enrolled, or expected to enroll when estimated, as registered. */
   "count": number;
   /** The registry's actual or estimated qualifier, the same pair it uses for dates. */
   "kind"?: Def_TrialDateKind | null;
