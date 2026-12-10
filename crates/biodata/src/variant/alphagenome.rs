@@ -13,23 +13,17 @@ pub use vocabulary::{
 
 crate::serde_object::object_record! {
     /// An ontology term as AlphaGenome identifies it: its vocabulary and numeric identifier.
+    ///
+    /// A term whose vocabulary number is outside AlphaGenome's published list is kept on the
+    /// track as `unlisted_ontology_namespace` and `unlisted_ontology_id`, so this identifier
+    /// always names its vocabulary.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     #[cfg_attr(feature = "schema", schemars(extend("x-identifier" = true)))]
     pub struct AlphaGenomeOntology {
-        /// AlphaGenome's ontology vocabulary; empty when AlphaGenome sends a number outside its list.
-        #[cfg_attr(
-            feature = "serde",
-            serde(default, skip_serializing_if = "Option::is_none")
-        )]
-        pub namespace: Option<AlphaGenomeOntologyType>,
-        /// AlphaGenome's ontology vocabulary number when it is outside the published list.
-        #[cfg_attr(
-            feature = "serde",
-            serde(default, skip_serializing_if = "Option::is_none")
-        )]
-        pub unlisted_namespace: Option<i64>,
+        /// AlphaGenome's ontology vocabulary.
+        pub namespace: AlphaGenomeOntologyType,
         /// AlphaGenome's numeric identifier within the vocabulary.
         pub id: i64,
     }
@@ -90,6 +84,19 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub ontology_term: Option<AlphaGenomeOntology>,
+        /// AlphaGenome's ontology vocabulary number when it is outside the published list;
+        /// `ontology_term` is then empty and `unlisted_ontology_id` holds the term's identifier.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub unlisted_ontology_namespace: Option<i64>,
+        /// AlphaGenome's numeric term identifier when its vocabulary number is outside the list.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub unlisted_ontology_id: Option<i64>,
         /// The biosample AlphaGenome gives for the track, when it gives one.
         #[cfg_attr(
             feature = "serde",

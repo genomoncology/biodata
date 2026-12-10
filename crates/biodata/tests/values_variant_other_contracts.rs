@@ -55,6 +55,26 @@ fn alphagenome_track_keeps_a_strand_number_outside_the_list() -> Check {
 }
 
 #[test]
+fn alphagenome_track_keeps_an_ontology_term_whose_vocabulary_is_outside_the_list() -> Check {
+    let reply = json!({
+        "name": "synthetic track",
+        "unlisted_ontology_namespace": 99,
+        "unlisted_ontology_id": 7
+    });
+    let unlisted: AlphaGenomeTrack = serde_json::from_value(reply.clone())?;
+    assert_eq!(unlisted.ontology_term, None);
+    assert_eq!(serde_json::to_value(&unlisted)?, reply);
+    assert!(
+        serde_json::from_value::<AlphaGenomeTrack>(
+            json!({"name": "synthetic track", "ontology_term": {"id": 7}})
+        )
+        .is_err(),
+        "an ontology identifier always names its vocabulary"
+    );
+    Ok(())
+}
+
+#[test]
 fn cosmic_shape_holds_a_checked_interval() -> Check {
     let record: CosmicRecord = serde_json::from_value(json!({
         "cosmic_id": "COSM999999",
