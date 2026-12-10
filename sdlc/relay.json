@@ -1,1 +1,1 @@
-{"runner": "pueue", "gate": ["sh", "-c", "ulimit -n 8192 && make gate"], "machine": "m5"}
+{"runner": "pueue", "gate": ["sh", "-c", "make gate"], "machine": "m5"}
