@@ -317,3 +317,21 @@ crate::serde_object::object_record! {
         pub drug_group: DiagnosticCell,
     }
 }
+crate::serde_object::object_record! {
+    /// A WHO product with the name, manufacturer, marker and prequalification year from its first matching row: the short form of a `WhoIvdProduct`.
+    #[derive(Clone, Debug, PartialEq)]
+    #[cfg_attr(feature = "serde", derive(Serialize))]
+    #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+    pub struct WhoIvdSummary {
+        /// Identifier for the WHO product listing.
+        pub id: WhoProductId,
+        /// Full name under which the product is listed by WHO, unmodified.
+        pub product_name: Box<str>,
+        /// Manufacturer named in the row, unmodified.
+        pub manufacturer: Box<str>,
+        /// Marker text as recorded on the row, unmodified.
+        pub marker: Box<str>,
+        /// Year of prequalification written in the same row's cell, unmodified.
+        pub prequalification_year: Box<str>,
+    }
+}

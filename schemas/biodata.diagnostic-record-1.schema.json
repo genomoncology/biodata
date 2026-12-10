@@ -513,6 +513,166 @@
       ],
       "type": "object"
     },
+    "GtrLabAddress": {
+      "description": "A laboratory's mailing address as GTR's XML release publishes it, without validation.",
+      "properties": {
+        "city": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "City of the address."
+        },
+        "country": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Country of the address."
+        },
+        "lines": {
+          "description": "Street lines in order.",
+          "items": {
+            "$ref": "#/$defs/Text"
+          },
+          "type": "array"
+        },
+        "postcode": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Postal code of the address."
+        },
+        "state": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "State or region of the address."
+        }
+      },
+      "type": "object"
+    },
+    "GtrLabCertification": {
+      "description": "One laboratory certification as GTR's XML release publishes it; an expiration date is shown, never judged.",
+      "properties": {
+        "expiration_date": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The date the laboratory says the certification lapses, kept as the XML release writes it."
+        },
+        "name": {
+          "$ref": "#/$defs/Text",
+          "description": "Certification name, such as CLIA or CAP."
+        },
+        "number": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Certification number, when published."
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "GtrLaboratory": {
+      "description": "The laboratory a GTR test-version row names: its identifier, name, institution and facility location.",
+      "properties": {
+        "country": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Country in which the facility operates, from `facility_country`; absent when the cell is empty."
+        },
+        "id": {
+          "$ref": "#/$defs/Text",
+          "description": "GTR's laboratory identifier, from `lab_id`."
+        },
+        "institution": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Institution associated with the laboratory, from `name_of_institution`; absent when the cell is empty."
+        },
+        "name": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Name of the laboratory, from `name_of_laboratory`; absent when the cell is empty."
+        },
+        "postcode": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Postal code of the facility, from `facility_postcode`; absent when the cell is empty."
+        },
+        "state": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "State or province of the laboratory's facility, from `facility_state`; absent when the cell is empty."
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
     "GtrMethod": {
       "description": "An entry in a test's method category, method or platform list.",
       "properties": {
@@ -551,6 +711,39 @@
         "platforms"
       ],
       "type": "string"
+    },
+    "GtrNativeStatus": {
+      "description": "GTR's five status flags for a test version, each keeping its distinct meaning and exact source code.",
+      "properties": {
+        "lab_currStat": {
+          "description": "Whether the laboratory is marked current, as text from GTR's `lab_currStat`.",
+          "type": "string"
+        },
+        "lab_pubStat": {
+          "description": "Whether the laboratory is marked public, as text from GTR's `lab_pubStat`.",
+          "type": "string"
+        },
+        "now_current": {
+          "description": "GTR flag for whether this row is the current version of the test; 1 marks the current version. It is not clinical availability.",
+          "type": "string"
+        },
+        "test_currStat": {
+          "description": "Whether the test is marked current, as text from GTR's `test_currStat`.",
+          "type": "string"
+        },
+        "test_pubStat": {
+          "description": "Whether the test is marked public, as text from GTR's `test_pubStat`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "now_current",
+        "test_currStat",
+        "test_pubStat",
+        "lab_currStat",
+        "lab_pubStat"
+      ],
+      "type": "object"
     },
     "GtrTestId": {
       "description": "Complete native GTR accession and positive version.",
@@ -629,165 +822,200 @@
       "type": "string"
     },
     "GtrTestVersion": {
-      "description": "One complete GTR test-version row. Text cells retain empty strings and pipe-separated values.",
+      "description": "One GTR test version as GTR's test-version report and XML release state it, under BioData's names. List cells the report gives as pipe-separated text stay whole.",
       "properties": {
-        "CLIA_number": {
-          "description": "Laboratory CLIA number as text from NCBI GTR's `CLIA_number`.",
+        "clia_number": {
+          "description": "Laboratory CLIA number from the report's `CLIA_number`; never an authorization.",
           "type": "string"
         },
         "condition_identifiers": {
-          "description": "Identifying codes for conditions associated with the test, retained as one cell.",
+          "description": "Identifying codes for conditions associated with the test, as the report's pipe-separated `condition_identifiers` cell.",
           "type": "string"
         },
         "drug_responses": {
-          "description": "Drug responses listed for the test as text.",
-          "type": "string"
-        },
-        "facility_country": {
-          "description": "Country in which the laboratory facility operates.",
-          "type": "string"
-        },
-        "facility_postcode": {
-          "description": "Postal code for the facility as text.",
-          "type": "string"
-        },
-        "facility_state": {
-          "description": "State or province of the laboratory's facility.",
+          "description": "Drug responses listed for the test, as the report's `drug_responses` cell.",
           "type": "string"
         },
         "genes": {
-          "description": "Genes listed for the test as text.",
+          "description": "Genes listed for the test, as the report's pipe-separated `genes` cell, including an empty cell.",
           "type": "string"
         },
+        "id": {
+          "$ref": "#/$defs/GtrTestId",
+          "description": "Complete accession and version, from the report's `test_accession_ver`."
+        },
         "indication_types": {
-          "description": "Categories of clinical indications attached to the test.",
+          "description": "Categories of clinical indications attached to the test, as the report's `indication_types` cell.",
           "type": "string"
         },
         "inheritances": {
-          "description": "Inheritance labels as reported.",
-          "type": "string"
-        },
-        "lab_currStat": {
-          "description": "Whether the laboratory is marked current, as text from NCBI GTR's `lab_currStat`.",
-          "type": "string"
-        },
-        "lab_id": {
-          "description": "Laboratory identifier as text.",
-          "type": "string"
-        },
-        "lab_pubStat": {
-          "description": "Whether the laboratory is marked public, as text from NCBI GTR's `lab_pubStat`.",
+          "description": "Inheritance labels as the report's `inheritances` cell states them.",
           "type": "string"
         },
         "lab_test_id": {
-          "description": "Laboratory's own test identifier as text.",
+          "description": "The laboratory's own test identifier, from `lab_test_id`, including an empty cell.",
           "type": "string"
         },
-        "lab_test_name": {
-          "description": "Laboratory's name for the test.",
-          "type": "string"
+        "laboratory": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GtrLaboratory"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The laboratory that offers the test; absent when the row gives no laboratory identifier."
+        },
+        "laboratory_address": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GtrLabAddress"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The laboratory's mailing address as GTR's XML release lists it; absent when it lists none."
+        },
+        "laboratory_certifications": {
+          "description": "The laboratory's certifications, such as CLIA, CAP and ISO15189, as GTR's XML release lists them; state licenses stay in `state_licenses`.",
+          "items": {
+            "$ref": "#/$defs/GtrLabCertification"
+          },
+          "type": "array"
+        },
+        "laboratory_directors": {
+          "description": "The laboratory's directors, by GTR's display name, as its XML release lists them.",
+          "items": {
+            "$ref": "#/$defs/Text"
+          },
+          "type": "array"
         },
         "last_touch_date": {
-          "description": "Date the test record was last updated, in YYYY-MM-DD when supplied.",
-          "type": "string"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Date the test record was last updated, from `last_touch_date`; absent when the cell is empty."
         },
         "manufacturer_test_name": {
-          "description": "Manufacturer's name for the test.",
+          "description": "Manufacturer's name for the test, from `manufacturer_test_name`, including an empty cell.",
           "type": "string"
         },
         "method_categories": {
-          "description": "Test method categories as reported.",
-          "type": "string"
+          "description": "Test method categories in source order, such as deletion/duplication analysis, from the `method_categories` cell; empty entries are left out.",
+          "items": {
+            "$ref": "#/$defs/Text"
+          },
+          "type": "array"
         },
         "methods": {
-          "description": "Test methods as reported.",
+          "description": "Test methods as the report's pipe-separated `methods` cell states them.",
           "type": "string"
         },
-        "name_of_institution": {
-          "description": "Institution associated with the laboratory offering this test.",
-          "type": "string"
+        "name": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The laboratory's name for the test, from `lab_test_name`; absent when the cell is empty."
         },
-        "name_of_laboratory": {
-          "description": "Name of the laboratory that offers this test.",
-          "type": "string"
+        "native_status": {
+          "$ref": "#/$defs/GtrNativeStatus",
+          "description": "The five status flags, each with its own meaning and exact source code."
         },
-        "now_current": {
-          "description": "GTR flag for whether this row is the current version of the test. A value of 1 marks the current version.",
-          "type": "string"
+        "order_url": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The laboratory's how-to-order link for this test, as published; absent when GTR lists none."
         },
         "platforms": {
-          "description": "Test platforms as reported.",
+          "description": "Test platforms as the report's pipe-separated `platforms` cell states them.",
           "type": "string"
         },
+        "specimens": {
+          "description": "Specimen types in source order from GTR's XML release for this exact accession and version; empty when it lists none.",
+          "items": {
+            "$ref": "#/$defs/Text"
+          },
+          "type": "array"
+        },
         "state_license_numbers": {
-          "description": "Identifiers assigned to the laboratory's state licenses, retained as one cell.",
+          "description": "Identifiers of the laboratory's state licenses as one cell, kept apart from the license list.",
           "type": "string"
         },
         "state_licenses": {
-          "description": "State licensing information reported for the laboratory, as a single cell.",
+          "description": "State licensing information for the laboratory as one cell, not paired with numbers by position.",
           "type": "string"
-        },
-        "test_accession_ver": {
-          "$ref": "#/$defs/GtrTestId",
-          "description": "Complete accession and version."
         },
         "test_create_date": {
-          "description": "Date this test record was created, in YYYY-MM-DD when supplied.",
-          "type": "string"
-        },
-        "test_currStat": {
-          "description": "Whether the test is marked current, as text from NCBI GTR's `test_currStat`.",
-          "type": "string"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Date the test record was created, from `test_create_date`; absent when the cell is empty."
         },
         "test_deletion_date": {
-          "description": "Date this test record was deleted, in YYYY-MM-DD when supplied.",
+          "description": "Date the test record was deleted, from `test_deletion_date`, including an empty cell.",
           "type": "string"
         },
         "test_development": {
-          "description": "Reported test development category as text.",
+          "description": "Reported test development category, from `test_development`, without regulatory inference.",
           "type": "string"
         },
         "test_order_code": {
-          "description": "Lab's code for ordering the test as text.",
+          "description": "The laboratory's code for ordering the test, from `test_order_code`, including an empty cell.",
           "type": "string"
         },
-        "test_pubStat": {
-          "description": "Whether the test is marked public, as text from NCBI GTR's `test_pubStat`.",
-          "type": "string"
+        "test_url": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The laboratory's own page for this test, as published; absent when GTR lists none."
         }
       },
       "required": [
-        "test_accession_ver",
-        "name_of_laboratory",
-        "name_of_institution",
-        "facility_state",
-        "facility_postcode",
-        "facility_country",
-        "CLIA_number",
-        "state_licenses",
-        "state_license_numbers",
-        "lab_test_id",
-        "last_touch_date",
-        "lab_test_name",
+        "id",
+        "native_status",
+        "test_deletion_date",
         "manufacturer_test_name",
         "test_development",
-        "lab_id",
+        "lab_test_id",
+        "test_order_code",
+        "clia_number",
+        "state_licenses",
+        "state_license_numbers",
+        "genes",
         "condition_identifiers",
         "indication_types",
         "inheritances",
-        "method_categories",
         "methods",
         "platforms",
-        "genes",
-        "drug_responses",
-        "now_current",
-        "test_currStat",
-        "test_pubStat",
-        "lab_currStat",
-        "lab_pubStat",
-        "test_create_date",
-        "test_deletion_date",
-        "test_order_code"
+        "drug_responses"
       ],
       "type": "object"
     },

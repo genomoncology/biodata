@@ -163,6 +163,43 @@ type Def_GtrGeneRelation = {
   /** Test category reported on the gene relation row. */
   "test_type"?: Def_GtrTestType | null;
 };
+/** A laboratory's mailing address as GTR's XML release publishes it, without validation. */
+type Def_GtrLabAddress = {
+  /** City of the address. */
+  "city"?: Def_Text | null;
+  /** Country of the address. */
+  "country"?: Def_Text | null;
+  /** Street lines in order. */
+  "lines"?: Array<Def_Text>;
+  /** Postal code of the address. */
+  "postcode"?: Def_Text | null;
+  /** State or region of the address. */
+  "state"?: Def_Text | null;
+};
+/** One laboratory certification as GTR's XML release publishes it; an expiration date is shown, never judged. */
+type Def_GtrLabCertification = {
+  /** The date the laboratory says the certification lapses, kept as the XML release writes it. */
+  "expiration_date"?: Def_Text | null;
+  /** Certification name, such as CLIA or CAP. */
+  "name": Def_Text;
+  /** Certification number, when published. */
+  "number"?: Def_Text | null;
+};
+/** The laboratory a GTR test-version row names: its identifier, name, institution and facility location. */
+type Def_GtrLaboratory = {
+  /** Country in which the facility operates, from `facility_country`; absent when the cell is empty. */
+  "country"?: Def_Text | null;
+  /** GTR's laboratory identifier, from `lab_id`. */
+  "id": Def_Text;
+  /** Institution associated with the laboratory, from `name_of_institution`; absent when the cell is empty. */
+  "institution"?: Def_Text | null;
+  /** Name of the laboratory, from `name_of_laboratory`; absent when the cell is empty. */
+  "name"?: Def_Text | null;
+  /** Postal code of the facility, from `facility_postcode`; absent when the cell is empty. */
+  "postcode"?: Def_Text | null;
+  /** State or province of the laboratory's facility, from `facility_state`; absent when the cell is empty. */
+  "state"?: Def_Text | null;
+};
 /** An entry in a test's method category, method or platform list. */
 type Def_GtrMethod = {
   /** Zero-based position of the entry within its list. */
@@ -176,6 +213,19 @@ type Def_GtrMethod = {
 };
 /** The three separately supplied lists of test method categories, methods and platforms. */
 type Def_GtrMethodList = "method_categories" | "methods" | "platforms";
+/** GTR's five status flags for a test version, each keeping its distinct meaning and exact source code. */
+type Def_GtrNativeStatus = {
+  /** Whether the laboratory is marked current, as text from GTR's `lab_currStat`. */
+  "lab_currStat": string;
+  /** Whether the laboratory is marked public, as text from GTR's `lab_pubStat`. */
+  "lab_pubStat": string;
+  /** GTR flag for whether this row is the current version of the test; 1 marks the current version. It is not clinical availability. */
+  "now_current": string;
+  /** Whether the test is marked current, as text from GTR's `test_currStat`. */
+  "test_currStat": string;
+  /** Whether the test is marked public, as text from GTR's `test_pubStat`. */
+  "test_pubStat": string;
+};
 /** Complete native GTR accession and positive version. */
 type Def_GtrTestId = string;
 /** Test membership for a gene or condition, or an entry from one of the test's method lists. */
@@ -197,70 +247,64 @@ type Def_GtrTestRelation = {
 };
 /** GTR's category for the test named in a relation row, such as clinical or research. */
 type Def_GtrTestType = "Clinical" | "Research" | "Clinical microbial";
-/** One complete GTR test-version row. Text cells retain empty strings and pipe-separated values. */
+/** One GTR test version as GTR's test-version report and XML release state it, under BioData's names. List cells the report gives as pipe-separated text stay whole. */
 type Def_GtrTestVersion = {
-  /** Laboratory CLIA number as text from NCBI GTR's `CLIA_number`. */
-  "CLIA_number": string;
-  /** Identifying codes for conditions associated with the test, retained as one cell. */
+  /** Laboratory CLIA number from the report's `CLIA_number`; never an authorization. */
+  "clia_number": string;
+  /** Identifying codes for conditions associated with the test, as the report's pipe-separated `condition_identifiers` cell. */
   "condition_identifiers": string;
-  /** Drug responses listed for the test as text. */
+  /** Drug responses listed for the test, as the report's `drug_responses` cell. */
   "drug_responses": string;
-  /** Country in which the laboratory facility operates. */
-  "facility_country": string;
-  /** Postal code for the facility as text. */
-  "facility_postcode": string;
-  /** State or province of the laboratory's facility. */
-  "facility_state": string;
-  /** Genes listed for the test as text. */
+  /** Genes listed for the test, as the report's pipe-separated `genes` cell, including an empty cell. */
   "genes": string;
-  /** Categories of clinical indications attached to the test. */
+  /** Complete accession and version, from the report's `test_accession_ver`. */
+  "id": Def_GtrTestId;
+  /** Categories of clinical indications attached to the test, as the report's `indication_types` cell. */
   "indication_types": string;
-  /** Inheritance labels as reported. */
+  /** Inheritance labels as the report's `inheritances` cell states them. */
   "inheritances": string;
-  /** Whether the laboratory is marked current, as text from NCBI GTR's `lab_currStat`. */
-  "lab_currStat": string;
-  /** Laboratory identifier as text. */
-  "lab_id": string;
-  /** Whether the laboratory is marked public, as text from NCBI GTR's `lab_pubStat`. */
-  "lab_pubStat": string;
-  /** Laboratory's own test identifier as text. */
+  /** The laboratory's own test identifier, from `lab_test_id`, including an empty cell. */
   "lab_test_id": string;
-  /** Laboratory's name for the test. */
-  "lab_test_name": string;
-  /** Date the test record was last updated, in YYYY-MM-DD when supplied. */
-  "last_touch_date": string;
-  /** Manufacturer's name for the test. */
+  /** The laboratory that offers the test; absent when the row gives no laboratory identifier. */
+  "laboratory"?: Def_GtrLaboratory | null;
+  /** The laboratory's mailing address as GTR's XML release lists it; absent when it lists none. */
+  "laboratory_address"?: Def_GtrLabAddress | null;
+  /** The laboratory's certifications, such as CLIA, CAP and ISO15189, as GTR's XML release lists them; state licenses stay in `state_licenses`. */
+  "laboratory_certifications"?: Array<Def_GtrLabCertification>;
+  /** The laboratory's directors, by GTR's display name, as its XML release lists them. */
+  "laboratory_directors"?: Array<Def_Text>;
+  /** Date the test record was last updated, from `last_touch_date`; absent when the cell is empty. */
+  "last_touch_date"?: Def_Text | null;
+  /** Manufacturer's name for the test, from `manufacturer_test_name`, including an empty cell. */
   "manufacturer_test_name": string;
-  /** Test method categories as reported. */
-  "method_categories": string;
-  /** Test methods as reported. */
+  /** Test method categories in source order, such as deletion/duplication analysis, from the `method_categories` cell; empty entries are left out. */
+  "method_categories"?: Array<Def_Text>;
+  /** Test methods as the report's pipe-separated `methods` cell states them. */
   "methods": string;
-  /** Institution associated with the laboratory offering this test. */
-  "name_of_institution": string;
-  /** Name of the laboratory that offers this test. */
-  "name_of_laboratory": string;
-  /** GTR flag for whether this row is the current version of the test. A value of 1 marks the current version. */
-  "now_current": string;
-  /** Test platforms as reported. */
+  /** The laboratory's name for the test, from `lab_test_name`; absent when the cell is empty. */
+  "name"?: Def_Text | null;
+  /** The five status flags, each with its own meaning and exact source code. */
+  "native_status": Def_GtrNativeStatus;
+  /** The laboratory's how-to-order link for this test, as published; absent when GTR lists none. */
+  "order_url"?: Def_Text | null;
+  /** Test platforms as the report's pipe-separated `platforms` cell states them. */
   "platforms": string;
-  /** Identifiers assigned to the laboratory's state licenses, retained as one cell. */
+  /** Specimen types in source order from GTR's XML release for this exact accession and version; empty when it lists none. */
+  "specimens"?: Array<Def_Text>;
+  /** Identifiers of the laboratory's state licenses as one cell, kept apart from the license list. */
   "state_license_numbers": string;
-  /** State licensing information reported for the laboratory, as a single cell. */
+  /** State licensing information for the laboratory as one cell, not paired with numbers by position. */
   "state_licenses": string;
-  /** Complete accession and version. */
-  "test_accession_ver": Def_GtrTestId;
-  /** Date this test record was created, in YYYY-MM-DD when supplied. */
-  "test_create_date": string;
-  /** Whether the test is marked current, as text from NCBI GTR's `test_currStat`. */
-  "test_currStat": string;
-  /** Date this test record was deleted, in YYYY-MM-DD when supplied. */
+  /** Date the test record was created, from `test_create_date`; absent when the cell is empty. */
+  "test_create_date"?: Def_Text | null;
+  /** Date the test record was deleted, from `test_deletion_date`, including an empty cell. */
   "test_deletion_date": string;
-  /** Reported test development category as text. */
+  /** Reported test development category, from `test_development`, without regulatory inference. */
   "test_development": string;
-  /** Lab's code for ordering the test as text. */
+  /** The laboratory's code for ordering the test, from `test_order_code`, including an empty cell. */
   "test_order_code": string;
-  /** Whether the test is marked public, as text from NCBI GTR's `test_pubStat`. */
-  "test_pubStat": string;
+  /** The laboratory's own page for this test, as published; absent when GTR lists none. */
+  "test_url"?: Def_Text | null;
 };
 /** A positive NCBI Gene identifier in canonical decimal text. */
 type Def_NcbiGeneId = string;

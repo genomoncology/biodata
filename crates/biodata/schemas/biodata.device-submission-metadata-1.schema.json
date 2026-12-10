@@ -1,0 +1,58 @@
+{
+  "$id": "biodata.device-submission-metadata/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The dates, review panel, product code and supplement fields of an FDA premarket approval submission.",
+  "properties": {
+    "advisory_committee": {
+      "description": "Code for the FDA review panel for the device category. An empty string differs from an absent value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "advisory_committee_description": {
+      "description": "Full name of the FDA review panel for the device category. An empty string differs from an absent value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "date_received": {
+      "description": "Date the FDA received the submission, in YYYY-MM-DD in openFDA. An empty string differs from an absent value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "fed_reg_notice_date": {
+      "description": "Date of the Federal Register notice, in YYYY-MM-DD in openFDA. An empty string differs from an absent value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "product_code": {
+      "description": "FDA's three-letter code for the device category. An empty string differs from an absent value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "supplement_reason": {
+      "description": "Reason for the supplement, such as a change in labeling. An empty string differs from an absent value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "supplement_type": {
+      "description": "Review track or category for the supplement. An empty string differs from an absent value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "title": "DeviceSubmissionMetadata",
+  "type": "object"
+}

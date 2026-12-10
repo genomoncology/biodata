@@ -1,6 +1,7 @@
 # 0034 — Family B records: diagnostics
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 0f8c8ac461ee468b4e7a8b1f0f39fbc07a522b58
 
 ## Outcome
 
@@ -23,3 +24,10 @@ Only the "BioData half" of the paragraph above is this ticket. The types and the
 ## Proof
 
 - Proof: one round-trip test per new record from a recorded or synthetic value; `make gate`.
+
+## Notes
+
+- The second consumer reads no diagnostic record: its main branch names no `GtrTestVersion`, `DeviceSubmission` or companion type, so the GTR rename (PM decision 3) proceeds.
+- `GtrTestVersion` now uses the names BioMCP's diagnostic replies show. It flattens `GtrTestHeader` and `GtrTestDetails`, so BioMCP's header and card hold those two records, and keeps the report's other list cells whole. Laboratory address, certifications, directors and links from GTR's XML release are in `GtrTestDetails`.
+- `DeviceSubmission` is kept as it is. `DeviceSubmissionHeader` and `DeviceSubmissionMetadata` are its two parts that BioMCP's PMA rows show, with `From<&DeviceSubmission>`; `GtrGeneRow` and `GtrConditionRow` are the relation rows without the test identifier, with `From` the relation records. `GtrConditionRow` has its own `GtrConditionMention`, because a condition taken from the version's list of labels has no MedGen identifier and `GtrConditionReference` requires one.
+- Search rows that show part of a record get a short form: `DeviceRecallSummary` and `WhoIvdSummary`. Companion diagnostic rows get `CompanionRowText`, `CompanionBiomarkerText` and `CompanionRowLinks`, the cell text BioMCP's rows state once under one name in both tables; the header-keyed `CompanionIndividualCells` and `CompanionGroupCells` stay.

@@ -1,6 +1,10 @@
+mod companion;
+mod device;
 mod gtr;
 mod id;
 mod regulatory;
+pub use companion::*;
+pub use device::*;
 pub use gtr::*;
 pub use id::*;
 pub use regulatory::*;

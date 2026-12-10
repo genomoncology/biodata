@@ -54,8 +54,6 @@ Paths are under each crate's `src/`, and adapter paths say so. "Dependents" name
 | `biomcp-types` `drug/recall.rs` `DrugRecallCard` | `drug::regulatory` | None. | Used directly as a reply body. | It is the full FDA drug enforcement record. |
 | `biomcp-types` `drug/who.rs` `DrugWhoRow` | `drug::regulatory` | Parallel to `WhoIvdRow`. | `DrugWhoCard`, `DrugWhoPage` | It is a WHO prequalified medicine row, kept as published. |
 | `biomcp-types` `drug/who.rs` `DrugWhoCard` | `drug::regulatory` | Mirrors `WhoIvdProduct`. | Used directly as a reply body. | It groups a WHO product's native rows. Its `reference` field echoes the request and should be dropped on a move. |
-| `biomcp-types` `response/device_recall.rs` `DeviceRecallHeader` | `diagnostic::regulatory` | None. It uses `DeviceRecallNumber`. | `DeviceRecallCard`, `DiagnosticCandidate` | It is an FDA device recall header. |
-| `biomcp-types` `response/device_recall.rs` `DeviceRecallCard` | `diagnostic::regulatory` | None. | `DiagnosticCard` | It is the full FDA device recall record. |
 | `biomcp-types` `gwas/response.rs` `GwasReportedGene` | `gwas` | None. | `GwasLocus` | It is an author-reported gene with Ensembl and Entrez identifiers. |
 | `biomcp-types` `gwas/response.rs` `GwasLocus` | `gwas` | None. | `GwasLoci` | It is an association locus with risk alleles and reported genes. |
 | `biomcp-types` `gwas/response.rs` `GwasStudy` | `gwas` | Extends `GwasStudyId`. | Used directly as a reply body. | It is a GWAS Catalog study record. |
@@ -68,12 +66,6 @@ Paths are under each crate's `src/`, and adapter paths say so. "Dependents" name
 | `biomcp-types` `predictor.rs` `CosmicCoordinates` | `coordinate` | Duplicates `Span0` or `GenomicInterval`. | `CosmicRecord` | It is an unchecked start and end pair. |
 | `biomcp-types` `response/alphagenome.rs` `AlphaGenomeVariant` | `vcf` or `variant` | Duplicates `vcf::Site` with one alternate. | `ScoreReply` (adapter), `VariantAlphaGenome` | It is a contig, position, reference and alternate. |
 | `biomcp-types` `response/alphagenome.rs` `AlphaGenomeInterval` | `coordinate` | Duplicates `GenomicInterval`. | `VariantAlphaGenome` | It is a contig, start, end and strand. |
-| `biomcp-types` `response/diagnostic.rs` `DiagnosticLaboratory` | `diagnostic::gtr` | Duplicates the laboratory fields of `GtrTestVersion`. | `GtrHeader` | It names a GTR laboratory and institution. |
-| `biomcp-types` `response/diagnostic.rs` `GtrHeader` | `diagnostic::gtr` | Duplicates part of `GtrTestVersion`. | `DiagnosticCandidate`, `GtrCard` | It is a GTR test identity, name and laboratory. |
-| `biomcp-types` `response/diagnostic.rs` `GtrNativeStatus` | `diagnostic::gtr` | Duplicates the status fields of `GtrTestVersion`. | `GtrCard` | It holds the publisher's currency and public flags for a test, which are entity status. |
-| `biomcp-types` `response/diagnostic.rs` `DiagnosticPmaHeader` | `diagnostic::regulatory` | Duplicates part of `DeviceSubmission`. | `DiagnosticPmaCard`, `DiagnosticRegulatoryFragment`, `DiagnosticSupplements` (macro) | It is a PMA submission header. |
-| `biomcp-types` `response/diagnostic.rs` `DiagnosticPmaRegulatory` | `diagnostic::regulatory` | Duplicates the remaining fields of `DeviceSubmission`. | `DiagnosticRegulatoryFragment` | It holds PMA dates, committee and supplement fields. |
-| `biomcp-types` `response/diagnostic.rs` `DiagnosticClearance` | `diagnostic::regulatory` | Extends `DiagnosticDeviceId`, parallel to `DeviceSubmission`. | `DiagnosticCard` | It is a 510(k) clearance record. |
 | `biomcp-types` `response/disease.rs` `DiseaseSite` | `disease` | None. | `DiseaseSites` (macro) | It is a SEER cancer site code and label. |
 | `biomcp-types` `response/gene/constraint.rs` `Constraint` | `gene::annotations` | None. | gnomad `GeneConstraint` (adapter), `GeneSections` | It holds gene constraint scores for one transcript. |
 | `biomcp-types` `response/gene/clingen.rs` `ClinGenValidity` | `disease` | Extends `DiseaseAssociation`. | `ClinGenGene` | It is a curated gene-disease validity classification. |
@@ -151,6 +143,7 @@ Some vocabularies in `biomcp-types` are written with BioData's `canonical_enum!`
 
 - Articles use `ArticleCitation` for bibliographic metadata and `Article` for a publication with checked identifiers. `AbstractPart`, `MeshHeading`, `MeshQualifier`, `PublicationType`, and `PublicationRelation` (with its kind and direction) are BioData values.
 - Diseases use `Disease` for publisher content and `DiseaseConcept` for the source identifier and label.
+- Diagnostics use `GtrTestVersion` under the names BioMCP's replies show, split into `GtrTestHeader` (identity, name, `GtrLaboratory`, method categories and specimens) and `GtrTestDetails` (`GtrNativeStatus`, dates, codes, `GtrLabCertification`, `GtrLabAddress`, directors and links). GTR gene and condition rows are `GtrGeneRow` and `GtrConditionRow` with `GtrConditionMention`. FDA records are `DeviceSubmissionHeader` and `DeviceSubmissionMetadata` (parts of `DeviceSubmission`), `DeviceClearance`, `DeviceRecallHeader`, `DeviceRecall` and `DeviceRecallSummary`; WHO search rows are `WhoIvdSummary`; companion diagnostic rows are `CompanionRowText`, `CompanionBiomarkerText` and `CompanionRowLinks`.
 
 ## Counts
 

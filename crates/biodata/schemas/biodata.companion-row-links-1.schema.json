@@ -1,0 +1,74 @@
+{
+  "$defs": {
+    "DiagnosticCellLink": {
+      "description": "Source link without a name-based identity inference.",
+      "properties": {
+        "href": {
+          "description": "Original source URL.",
+          "format": "uri-reference",
+          "type": "string"
+        },
+        "label": {
+          "description": "Text displayed for the link in the table cell, when supplied.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "href"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "biodata.companion-row-links/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The links inside each cell of an FDA companion diagnostic row, under the name of the cell that holds them; a cell without links is empty.",
+  "properties": {
+    "biomarker": {
+      "description": "Links in the individual table's biomarker cell, in FDA's order.",
+      "items": {
+        "$ref": "#/$defs/DiagnosticCellLink"
+      },
+      "type": "array"
+    },
+    "biomarker_details": {
+      "description": "Links in the individual table's biomarker details cell, in FDA's order.",
+      "items": {
+        "$ref": "#/$defs/DiagnosticCellLink"
+      },
+      "type": "array"
+    },
+    "device": {
+      "description": "Links in the device cell, in FDA's order.",
+      "items": {
+        "$ref": "#/$defs/DiagnosticCellLink"
+      },
+      "type": "array"
+    },
+    "diagnostic": {
+      "description": "Links in the diagnostic cell, in FDA's order.",
+      "items": {
+        "$ref": "#/$defs/DiagnosticCellLink"
+      },
+      "type": "array"
+    },
+    "drug": {
+      "description": "Links in the drug cell, in FDA's order.",
+      "items": {
+        "$ref": "#/$defs/DiagnosticCellLink"
+      },
+      "type": "array"
+    },
+    "indication": {
+      "description": "Links in the indication cell, in FDA's order.",
+      "items": {
+        "$ref": "#/$defs/DiagnosticCellLink"
+      },
+      "type": "array"
+    }
+  },
+  "title": "CompanionRowLinks",
+  "type": "object"
+}

@@ -367,6 +367,10 @@
     "schema_name": "CohortUnit",
     "type": "CohortUnit"
   },
+  "biodata.companion-biomarker-text/1": {
+    "schema_name": "CompanionBiomarkerText",
+    "type": "CompanionBiomarkerText"
+  },
   "biodata.companion-diagnostic-relation/1": {
     "schema_name": "CompanionDiagnosticRelation",
     "type": "CompanionDiagnosticRelation"
@@ -378,6 +382,14 @@
   "biodata.companion-individual-cells/1": {
     "schema_name": "CompanionIndividualCells",
     "type": "CompanionIndividualCells"
+  },
+  "biodata.companion-row-links/1": {
+    "schema_name": "CompanionRowLinks",
+    "type": "CompanionRowLinks"
+  },
+  "biodata.companion-row-text/1": {
+    "schema_name": "CompanionRowText",
+    "type": "CompanionRowText"
   },
   "biodata.complex-portal-id/1": {
     "schema_name": "ComplexPortalId",
@@ -471,9 +483,33 @@
     "schema_name": "Cytoband",
     "type": "Cytoband"
   },
+  "biodata.device-clearance/1": {
+    "schema_name": "DeviceClearance",
+    "type": "DeviceClearance"
+  },
+  "biodata.device-recall-header/1": {
+    "schema_name": "DeviceRecallHeader",
+    "type": "DeviceRecallHeader"
+  },
   "biodata.device-recall-number/1": {
     "schema_name": "DeviceRecallNumber",
     "type": "DeviceRecallNumber"
+  },
+  "biodata.device-recall-summary/1": {
+    "schema_name": "DeviceRecallSummary",
+    "type": "DeviceRecallSummary"
+  },
+  "biodata.device-recall/1": {
+    "schema_name": "DeviceRecall",
+    "type": "DeviceRecall"
+  },
+  "biodata.device-submission-header/1": {
+    "schema_name": "DeviceSubmissionHeader",
+    "type": "DeviceSubmissionHeader"
+  },
+  "biodata.device-submission-metadata/1": {
+    "schema_name": "DeviceSubmissionMetadata",
+    "type": "DeviceSubmissionMetadata"
   },
   "biodata.device-submission/1": {
     "schema_name": "DeviceSubmission",
@@ -719,6 +755,10 @@
     "schema_name": "StudyFileKind",
     "type": "StudyFileKind"
   },
+  "biodata.gtr-condition-mention/1": {
+    "schema_name": "GtrConditionMention",
+    "type": "GtrConditionMention"
+  },
   "biodata.gtr-condition-reference/1": {
     "schema_name": "GtrConditionReference",
     "type": "GtrConditionReference"
@@ -726,6 +766,10 @@
   "biodata.gtr-condition-relation/1": {
     "schema_name": "GtrConditionRelation",
     "type": "GtrConditionRelation"
+  },
+  "biodata.gtr-condition-row/1": {
+    "schema_name": "GtrConditionRow",
+    "type": "GtrConditionRow"
   },
   "biodata.gtr-gene-reference/1": {
     "schema_name": "GtrGeneReference",
@@ -735,6 +779,22 @@
     "schema_name": "GtrGeneRelation",
     "type": "GtrGeneRelation"
   },
+  "biodata.gtr-gene-row/1": {
+    "schema_name": "GtrGeneRow",
+    "type": "GtrGeneRow"
+  },
+  "biodata.gtr-lab-address/1": {
+    "schema_name": "GtrLabAddress",
+    "type": "GtrLabAddress"
+  },
+  "biodata.gtr-lab-certification/1": {
+    "schema_name": "GtrLabCertification",
+    "type": "GtrLabCertification"
+  },
+  "biodata.gtr-laboratory/1": {
+    "schema_name": "GtrLaboratory",
+    "type": "GtrLaboratory"
+  },
   "biodata.gtr-method-list/1": {
     "schema_name": "GtrMethodList",
     "type": "GtrMethodList"
@@ -742,6 +802,18 @@
   "biodata.gtr-method/1": {
     "schema_name": "GtrMethod",
     "type": "GtrMethod"
+  },
+  "biodata.gtr-native-status/1": {
+    "schema_name": "GtrNativeStatus",
+    "type": "GtrNativeStatus"
+  },
+  "biodata.gtr-test-details/1": {
+    "schema_name": "GtrTestDetails",
+    "type": "GtrTestDetails"
+  },
+  "biodata.gtr-test-header/1": {
+    "schema_name": "GtrTestHeader",
+    "type": "GtrTestHeader"
   },
   "biodata.gtr-test-id/1": {
     "schema_name": "GtrTestId",
@@ -1682,6 +1754,10 @@
   "biodata.who-ivd-row/1": {
     "schema_name": "WhoIvdRow",
     "type": "WhoIvdRow"
+  },
+  "biodata.who-ivd-summary/1": {
+    "schema_name": "WhoIvdSummary",
+    "type": "WhoIvdSummary"
   },
   "biodata.who-product-id/1": {
     "schema_name": "WhoProductId",

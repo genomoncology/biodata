@@ -1,0 +1,72 @@
+{
+  "$defs": {
+    "DiagnosticDeviceId": {
+      "description": "Source device identifier; DEN and H identifiers imply no executable get.",
+      "pattern": "^(P[0-9]{6}(/S(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2}))?|K[0-9]{6}|DEN[0-9]{6}|H[0-9]{6})$",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.device-clearance/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "An FDA 510(k) premarket notification or De Novo request as openFDA's 510(k) dataset states it, separate from premarket approval.",
+  "properties": {
+    "applicant": {
+      "description": "Company that submitted the premarket notification. An empty string differs from an absent value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "date_received": {
+      "description": "Date the FDA received the submission, in YYYY-MM-DD in openFDA. An empty string differs from an absent value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "decision_code": {
+      "description": "FDA code for the decision, such as SESE for substantially equivalent or DENG for a De Novo grant. An empty string differs from an absent value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "decision_date": {
+      "description": "Date of the FDA's decision, in YYYY-MM-DD in openFDA. An empty string differs from an absent value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "decision_description": {
+      "description": "openFDA's description of the decision code, as given. An empty string differs from an absent value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "device_name": {
+      "description": "Name of the device as openFDA gives it. An empty string differs from an absent value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "k_number": {
+      "$ref": "#/$defs/DiagnosticDeviceId",
+      "description": "FDA's K number or De Novo DEN number for the submission."
+    },
+    "product_code": {
+      "description": "FDA's three-letter code for the device category. An empty string differs from an absent value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "k_number"
+  ],
+  "title": "DeviceClearance",
+  "type": "object"
+}

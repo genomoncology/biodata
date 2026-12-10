@@ -789,6 +789,25 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `PublicationRelationKind` in `src/article/publication.rs` | Category of a publication relationship. |
 | `Disease` in `src/disease/record.rs` | Publisher disease record and its attribution. |
 | `DiseaseConcept` in `src/disease/record.rs` | Optional source identifier and label for a disease. |
+| `CompanionBiomarkerText` in `src/diagnostic/companion.rs` | Ticket 0034: the two biomarker cells of FDA's individual companion diagnostic table, as text. |
+| `CompanionRowLinks` in `src/diagnostic/companion.rs` | Ticket 0034: the links in each cell of a companion diagnostic row, under the cell's name. |
+| `CompanionRowText` in `src/diagnostic/companion.rs` | Ticket 0034: the row date and the cells both FDA companion diagnostic tables carry, each stated once. |
+| `DeviceClearance` in `src/diagnostic/device.rs` | Ticket 0034: an FDA 510(k) or De Novo record as openFDA states it. |
+| `DeviceRecall` in `src/diagnostic/device.rs` | Ticket 0034: an FDA device product recall record with its matching enforcement fields. |
+| `DeviceRecallHeader` in `src/diagnostic/device.rs` | Ticket 0034: the identity of one FDA device product recall record. |
+| `DeviceRecallSummary` in `src/diagnostic/device.rs` | Ticket 0034: a recall's header with its classification, product description and reason. |
+| `DeviceSubmissionHeader` in `src/diagnostic/device.rs` | Ticket 0034: the identity and decision part of a `DeviceSubmission`. |
+| `DeviceSubmissionMetadata` in `src/diagnostic/device.rs` | Ticket 0034: the dates, review panel, product code and supplement part of a `DeviceSubmission`. |
+| `GtrConditionMention` in `src/diagnostic/gtr.rs` | Ticket 0034: a condition named for a GTR test version, by MedGen identifier when given and label. |
+| `GtrConditionRow` in `src/diagnostic/gtr.rs` | Ticket 0034: one condition listed for a GTR test version, without the version's identifier. |
+| `GtrGeneRow` in `src/diagnostic/gtr.rs` | Ticket 0034: one gene listed for a GTR test version, without the version's identifier. |
+| `GtrLabAddress` in `src/diagnostic/gtr.rs` | Ticket 0034: a laboratory's mailing address from GTR's XML release. |
+| `GtrLabCertification` in `src/diagnostic/gtr.rs` | Ticket 0034: one laboratory certification from GTR's XML release. |
+| `GtrLaboratory` in `src/diagnostic/gtr.rs` | Ticket 0034: the laboratory a GTR test-version row names. |
+| `GtrNativeStatus` in `src/diagnostic/gtr.rs` | Ticket 0034: GTR's five status flags with their exact source codes. |
+| `GtrTestDetails` in `src/diagnostic/gtr.rs` | Ticket 0034: a GTR test version's status flags, dates, codes and laboratory registry details. |
+| `GtrTestHeader` in `src/diagnostic/gtr.rs` | Ticket 0034: a GTR test version's identity, name, laboratory, method categories and specimens. |
+| `WhoIvdSummary` in `src/diagnostic/regulatory.rs` | Ticket 0034: a WHO product with cells from its first matching row. |
 
 ## Approved author namespace removal
 

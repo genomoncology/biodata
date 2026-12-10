@@ -1,0 +1,134 @@
+{
+  "$defs": {
+    "GtrLaboratory": {
+      "description": "The laboratory a GTR test-version row names: its identifier, name, institution and facility location.",
+      "properties": {
+        "country": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Country in which the facility operates, from `facility_country`; absent when the cell is empty."
+        },
+        "id": {
+          "$ref": "#/$defs/Text",
+          "description": "GTR's laboratory identifier, from `lab_id`."
+        },
+        "institution": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Institution associated with the laboratory, from `name_of_institution`; absent when the cell is empty."
+        },
+        "name": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Name of the laboratory, from `name_of_laboratory`; absent when the cell is empty."
+        },
+        "postcode": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Postal code of the facility, from `facility_postcode`; absent when the cell is empty."
+        },
+        "state": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "State or province of the laboratory's facility, from `facility_state`; absent when the cell is empty."
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "GtrTestId": {
+      "description": "Complete native GTR accession and positive version.",
+      "pattern": "^GTR[0-9]{9}\\.[1-9][0-9]*$",
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.gtr-test-header/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A GTR test version's identity, name, laboratory, method categories and specimens.",
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/GtrTestId",
+      "description": "Complete accession and version, from the report's `test_accession_ver`."
+    },
+    "laboratory": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/GtrLaboratory"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The laboratory that offers the test; absent when the row gives no laboratory identifier."
+    },
+    "method_categories": {
+      "description": "Test method categories in source order, such as deletion/duplication analysis, from the `method_categories` cell; empty entries are left out.",
+      "items": {
+        "$ref": "#/$defs/Text"
+      },
+      "type": "array"
+    },
+    "name": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The laboratory's name for the test, from `lab_test_name`; absent when the cell is empty."
+    },
+    "specimens": {
+      "description": "Specimen types in source order from GTR's XML release for this exact accession and version; empty when it lists none.",
+      "items": {
+        "$ref": "#/$defs/Text"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "id"
+  ],
+  "title": "GtrTestHeader",
+  "type": "object"
+}
