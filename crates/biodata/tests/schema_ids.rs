@@ -25,6 +25,7 @@ fn public_schema_ids_have_unique_owners_and_keep_inherited_types() {
     schemas.extend(schema_group_diagnostic());
     schemas.extend(schema_group_gwas_population());
     schemas.extend(schema_group_drug_identity());
+    schemas.extend(schema_group_drug_regulatory());
     let mut seen = BTreeSet::new();
     for (id, owner) in owners {
         let (family, version) = id.split_once('/').unwrap();
@@ -256,5 +257,34 @@ fn schema_group_drug_identity() -> BTreeMap<&'static str, serde_json::Value> {
         DrugMarketAuthorization,
         DrugRecordDetails,
         PgxDrugIdentity,
+    )
+}
+
+fn schema_group_drug_regulatory() -> BTreeMap<&'static str, serde_json::Value> {
+    group!(
+        DrugEssentialMedicineDecision,
+        DrugEssentialMedicineListing,
+        DrugFdaDocument,
+        DrugFdaIngredient,
+        DrugFdaLatestSubmission,
+        DrugFdaLetterPurpose,
+        DrugFdaOriginalApproval,
+        DrugFdaProduct,
+        DrugFdaProperty,
+        DrugFdaSubmission,
+        DrugRecall,
+        DrugRecallClassification,
+        DrugRecallHeader,
+        DrugSafetyCommunication,
+        DrugSafetySignal,
+        DrugWhoRow,
+        DrugWithdrawal,
+        PurpleBookDesignationCount,
+        PurpleBookLicense,
+        PurpleBookLicensedProduct,
+        PurpleBookPresentation,
+        PurpleBookProduct,
+        PurpleBookReference,
+        WhoDateStatus,
     )
 }
