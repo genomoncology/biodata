@@ -32,14 +32,13 @@ impl TrialIdentifier {
 }
 
 crate::serde_object::object_record! {
-    /// The protocol values a registry search row shows: identity, titles, status, phases,
-    /// sponsor and key dates. `TrialProtocol` holds these with the rest of the protocol.
+    /// The protocol values a registry search row shows beside the trial's identity: titles,
+    /// status, phases, sponsor and key dates. `TrialProtocol` holds these with its identity and
+    /// the rest of the protocol.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct TrialProtocolSummary {
-        /// Primary identifier in the publisher's registry.
-        pub id: Identifier<Text>,
         /// Source brief title, absent when missing or rejected.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub title: Option<Box<str>>,
@@ -108,7 +107,9 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct TrialProtocol {
-        /// Identity, titles, status, phases, sponsor and key dates.
+        /// Primary identifier in the publisher's registry.
+        pub id: Identifier<Text>,
+        /// Titles, status, phases, sponsor and key dates.
         #[cfg_attr(feature = "serde", serde(flatten))]
         pub summary: TrialProtocolSummary,
         /// Additional identifiers in source order. An empty list records that the source

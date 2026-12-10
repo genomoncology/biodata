@@ -1,41 +1,8 @@
 {
   "$defs": {
-    "IdentifierNamespace": {
-      "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
-      "maxLength": 1048576,
-      "minLength": 1,
-      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
-      "type": "string"
-    },
-    "Identifier_Text": {
-      "description": "Identifier paired with its issuing authority. The unknown namespace means no authority was stated.",
-      "properties": {
-        "id": {
-          "$ref": "#/$defs/Text",
-          "description": "Identifier as supplied, preserving its scalar type and precision."
-        },
-        "namespace": {
-          "$ref": "#/$defs/IdentifierNamespace",
-          "description": "Issuing authority as written. The literal unknown represents an unstated authority."
-        }
-      },
-      "required": [
-        "namespace",
-        "id"
-      ],
-      "type": "object",
-      "x-identifier": true
-    },
     "PartialDate": {
       "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
       "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
-      "type": "string"
-    },
-    "Text": {
-      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
-      "maxLength": 1048576,
-      "minLength": 1,
-      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
       "type": "string"
     },
     "TrialDate": {
@@ -73,7 +40,7 @@
   },
   "$id": "biodata.trial-protocol-summary/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "The protocol values a registry search row shows: identity, titles, status, phases,\nsponsor and key dates. `TrialProtocol` holds these with the rest of the protocol.",
+  "description": "The protocol values a registry search row shows beside the trial's identity: titles,\nstatus, phases, sponsor and key dates. `TrialProtocol` holds these with its identity and\nthe rest of the protocol.",
   "properties": {
     "acronym": {
       "description": "Short name or acronym the registry lists for the study.",
@@ -88,10 +55,6 @@
         "boolean",
         "null"
       ]
-    },
-    "id": {
-      "$ref": "#/$defs/Identifier_Text",
-      "description": "Primary identifier in the publisher's registry."
     },
     "official_title": {
       "description": "Official protocol title the registry lists.",
@@ -184,9 +147,6 @@
       ]
     }
   },
-  "required": [
-    "id"
-  ],
   "title": "TrialProtocolSummary",
   "type": "object"
 }
