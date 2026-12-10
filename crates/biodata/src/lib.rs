@@ -79,6 +79,11 @@ pub use variant::{
 };
 
 pub use variant::{GenotypeFilter, PopulationDataType, PopulationFrequency, PopulationSex};
+pub use variant::{
+    CivicCommonStatement, CivicFeatureType, CivicKind, CivicMember, CivicNativeClaim, CivicProfile,
+    CivicProfileName, CivicSignificance, CivicStatement, CivicStatus, CivicTherapy,
+    CuratedImplication, CuratedVariant, DrugConcept, PublisherRecord, TextCitation,
+};
 
 mod number;
 pub use number::{Fraction, WithUnit};

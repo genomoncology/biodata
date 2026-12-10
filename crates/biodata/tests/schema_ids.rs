@@ -22,6 +22,7 @@ fn public_schema_ids_have_unique_owners_and_keep_inherited_types() {
     schemas.extend(schema_group_2());
     schemas.extend(schema_group_records());
     schemas.extend(schema_group_diagnostic());
+    schemas.extend(schema_group_civic_curated());
     let mut seen = BTreeSet::new();
     for (id, owner) in owners {
         let (family, version) = id.split_once('/').unwrap();
@@ -199,5 +200,26 @@ fn schema_group_diagnostic() -> BTreeMap<&'static str, serde_json::Value> {
         GtrTestDetails,
         GtrTestHeader,
         WhoIvdSummary,
+    )
+}
+
+fn schema_group_civic_curated() -> BTreeMap<&'static str, serde_json::Value> {
+    group!(
+        CivicCommonStatement,
+        CivicFeatureType,
+        CivicKind,
+        CivicMember,
+        CivicNativeClaim,
+        CivicProfile,
+        CivicProfileName,
+        CivicSignificance,
+        CivicStatement,
+        CivicStatus,
+        CivicTherapy,
+        CuratedImplication,
+        CuratedVariant,
+        DrugConcept,
+        PublisherRecord,
+        TextCitation,
     )
 }
