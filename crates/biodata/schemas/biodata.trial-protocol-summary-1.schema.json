@@ -1,0 +1,192 @@
+{
+  "$defs": {
+    "IdentifierNamespace": {
+      "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "Identifier_Text": {
+      "description": "Identifier paired with its issuing authority. The unknown namespace means no authority was stated.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Text",
+          "description": "Identifier as supplied, preserving its scalar type and precision."
+        },
+        "namespace": {
+          "$ref": "#/$defs/IdentifierNamespace",
+          "description": "Issuing authority as written. The literal unknown represents an unstated authority."
+        }
+      },
+      "required": [
+        "namespace",
+        "id"
+      ],
+      "type": "object",
+      "x-identifier": true
+    },
+    "PartialDate": {
+      "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
+      "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "TrialDate": {
+      "description": "A registry date retains its actual or estimated qualifier.",
+      "properties": {
+        "date": {
+          "$ref": "#/$defs/PartialDate",
+          "description": "Checked source date at its original precision."
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TrialDateKind"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source qualifier, absent only if the registry omitted it."
+        }
+      },
+      "required": [
+        "date"
+      ],
+      "type": "object"
+    },
+    "TrialDateKind": {
+      "description": "Registry date qualifier, without local interpretation.",
+      "enum": [
+        "ACTUAL",
+        "ESTIMATED"
+      ],
+      "type": "string"
+    }
+  },
+  "$id": "biodata.trial-protocol-summary/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The protocol values a registry search row shows: identity, titles, status, phases,\nsponsor and key dates. `TrialProtocol` holds these with the rest of the protocol.",
+  "properties": {
+    "acronym": {
+      "description": "Short name or acronym the registry lists for the study.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "has_results": {
+      "description": "Whether the registry says results have been posted, absent when the record carries\nno flag.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "id": {
+      "$ref": "#/$defs/Identifier_Text",
+      "description": "Primary identifier in the publisher's registry."
+    },
+    "official_title": {
+      "description": "Official protocol title the registry lists.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "phases": {
+      "description": "Exact phase spellings reported by the registry.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "primary_completion": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TrialDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Source primary completion date, when present."
+    },
+    "primary_purpose": {
+      "description": "Primary purpose of the study as the registry spells it, such as TREATMENT.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sponsor": {
+      "description": "Lead sponsor as registered.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "start": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TrialDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Source start date, when present."
+    },
+    "status": {
+      "description": "Exact overall status spelling reported by the registry.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "title": {
+      "description": "Source brief title, absent when missing or rejected.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "updated": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PartialDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Last posted registry update, absent when missing or rejected."
+    },
+    "url": {
+      "description": "Canonical publisher record URL, when available.",
+      "format": "uri",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "why_stopped": {
+      "description": "The registry's own reason the study stopped early, absent when it gives none.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "id"
+  ],
+  "title": "TrialProtocolSummary",
+  "type": "object"
+}

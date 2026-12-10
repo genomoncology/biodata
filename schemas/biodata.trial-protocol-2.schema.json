@@ -78,6 +78,39 @@
       ],
       "type": "string"
     },
+    "TrialEnrollment": {
+      "description": "Registered enrollment with the registry's own actual or estimated qualifier; never a\nderived number.",
+      "properties": {
+        "count": {
+          "description": "Participants enrolled or planned, as registered.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TrialDateKind"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The registry's actual or estimated qualifier, the same pair it uses for dates."
+        },
+        "unlisted_kind": {
+          "description": "Registry qualifier that is neither actual nor estimated, kept as published while kind\nstays empty.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "count"
+      ],
+      "type": "object"
+    },
     "TrialIdentifier": {
       "description": "A trial cross-reference with its publisher-assigned identifier and issuing authority.",
       "properties": {
@@ -109,10 +142,17 @@
       "x-identifier": true
     }
   },
-  "$id": "biodata.trial-protocol/1",
+  "$id": "biodata.trial-protocol/2",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "Protocol as reported by one trial registry.",
   "properties": {
+    "acronym": {
+      "description": "Short name or acronym the registry lists for the study.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
     "brief_summary": {
       "anyOf": [
         {
@@ -142,6 +182,24 @@
       },
       "type": "array"
     },
+    "enrollment": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TrialEnrollment"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Registered enrollment, absent when the record carries no usable count."
+    },
+    "has_results": {
+      "description": "Whether the registry says results have been posted, absent when the record carries\nno flag.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
     "id": {
       "$ref": "#/$defs/Identifier_Text",
       "description": "Primary identifier in the publisher's registry."
@@ -152,6 +210,13 @@
         "type": "string"
       },
       "type": "array"
+    },
+    "official_title": {
+      "description": "Official protocol title the registry lists.",
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "phases": {
       "description": "Exact phase spellings reported by the registry.",
@@ -170,6 +235,24 @@
         }
       ],
       "description": "Source primary completion date, when present."
+    },
+    "primary_purpose": {
+      "description": "Primary purpose of the study as the registry spells it, such as TREATMENT.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "results_first_posted": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PartialDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Date results were first posted publicly, distinct from submission and update dates."
     },
     "secondary_ids": {
       "description": "Additional identifiers in source order. An empty list records that the source\ngave none. An absent field means the identifiers were omitted or unavailable.",
@@ -245,6 +328,13 @@
     "url": {
       "description": "Canonical publisher record URL, when available.",
       "format": "uri",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "why_stopped": {
+      "description": "The registry's own reason the study stopped early, absent when it gives none.",
       "type": [
         "string",
         "null"

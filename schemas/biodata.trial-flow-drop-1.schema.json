@@ -1,0 +1,59 @@
+{
+  "$defs": {
+    "TrialFlowReason": {
+      "description": "Participants leaving for one reason in one flow group, as reported.",
+      "properties": {
+        "comment": {
+          "description": "Registry note on the count.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "groupId": {
+          "description": "Registry group ID the count belongs to.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "numSubjects": {
+          "description": "Participants leaving for the reason, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    }
+  },
+  "$id": "biodata.trial-flow-drop/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One reason participants did not complete a flow period.",
+  "properties": {
+    "comment": {
+      "description": "Registry note on the reason.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reasons": {
+      "description": "Participants leaving for this reason in each group.",
+      "items": {
+        "$ref": "#/$defs/TrialFlowReason"
+      },
+      "type": "array"
+    },
+    "type": {
+      "description": "Reason, such as Withdrawal by Subject, as written.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "title": "TrialFlowDrop",
+  "type": "object"
+}
