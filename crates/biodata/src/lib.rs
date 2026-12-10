@@ -73,9 +73,9 @@ mod trial_results;
 pub use trial_results::{
     TrialAdverseEvents, TrialBaseline, TrialBaselineMeasure, TrialEnrollment, TrialEvent,
     TrialEventGroup, TrialEventStats, TrialFlowAchievement, TrialFlowDrop, TrialFlowMilestone,
-    TrialFlowPeriod, TrialFlowReason, TrialParticipantFlow, TrialPostedOutcome, TrialResultAnalysis,
-    TrialResultCategory, TrialResultClass, TrialResultCount, TrialResultDenominator,
-    TrialResultGroup, TrialResultMeasurement, TrialResultRecord,
+    TrialFlowPeriod, TrialFlowReason, TrialParticipantFlow, TrialPostedOutcome,
+    TrialResultAnalysis, TrialResultCategory, TrialResultClass, TrialResultCount,
+    TrialResultDenominator, TrialResultGroup, TrialResultMeasurement, TrialResultRecord,
 };
 
 pub use variant::{

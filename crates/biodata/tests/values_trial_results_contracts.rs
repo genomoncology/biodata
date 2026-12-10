@@ -219,14 +219,23 @@ fn baseline_records_keep_their_values() -> Check {
 fn result_record_names_each_kind_of_record() -> Check {
     for (record, data) in [
         ("outcome", outcome()),
-        ("participant-flow", json!({"recruitmentDetails": "Synthetic."})),
+        (
+            "participant-flow",
+            json!({"recruitmentDetails": "Synthetic."}),
+        ),
         ("flow-group", group("FG000")),
-        ("flow-period", json!({"title": "Overall Study", "milestones": [milestone()]})),
+        (
+            "flow-period",
+            json!({"title": "Overall Study", "milestones": [milestone()]}),
+        ),
         ("baseline", json!({"populationDescription": "Synthetic."})),
         ("baseline-group", group("BG000")),
         ("baseline-measure", json!({"title": "Sex: Female, Male"})),
         ("adverse-events", json!({"frequencyThreshold": "5"})),
-        ("adverse-event-group", json!({"id": "EG000", "seriousNumAffected": 1})),
+        (
+            "adverse-event-group",
+            json!({"id": "EG000", "seriousNumAffected": 1}),
+        ),
         ("serious-event", event()),
         ("other-event", event()),
     ] {

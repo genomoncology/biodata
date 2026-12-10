@@ -1,0 +1,66 @@
+{
+  "$defs": {
+    "TrialFlowAchievement": {
+      "description": "Participants reaching a milestone in one flow group, as reported.",
+      "properties": {
+        "comment": {
+          "description": "Registry note on the count.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "groupId": {
+          "description": "Registry group ID the count belongs to.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "numSubjects": {
+          "description": "Participants reaching the milestone, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "numUnits": {
+          "description": "Units reaching the milestone when units are not participants, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    }
+  },
+  "$id": "biodata.trial-flow-milestone/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One milestone of a flow period, such as STARTED, COMPLETED or NOT COMPLETED.",
+  "properties": {
+    "achievements": {
+      "description": "Participants reaching the milestone in each group.",
+      "items": {
+        "$ref": "#/$defs/TrialFlowAchievement"
+      },
+      "type": "array"
+    },
+    "comment": {
+      "description": "Registry note on the milestone.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "type": {
+      "description": "Milestone name, as written.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "title": "TrialFlowMilestone",
+  "type": "object"
+}

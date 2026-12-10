@@ -1,0 +1,37 @@
+{
+  "$id": "biodata.trial-flow-achievement/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Participants reaching a milestone in one flow group, as reported.",
+  "properties": {
+    "comment": {
+      "description": "Registry note on the count.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "groupId": {
+      "description": "Registry group ID the count belongs to.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "numSubjects": {
+      "description": "Participants reaching the milestone, as written.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "numUnits": {
+      "description": "Units reaching the milestone when units are not participants, as written.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "title": "TrialFlowAchievement",
+  "type": "object"
+}
