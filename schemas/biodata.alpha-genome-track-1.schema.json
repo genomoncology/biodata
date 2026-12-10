@@ -1,0 +1,253 @@
+{
+  "$defs": {
+    "AlphaGenomeBiosample": {
+      "description": "The biosample AlphaGenome names for a track.",
+      "properties": {
+        "name": {
+          "description": "AlphaGenome's biosample name.",
+          "type": "string"
+        },
+        "stage": {
+          "description": "AlphaGenome's developmental stage text, when it gives one.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "type": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AlphaGenomeBiosampleType"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "AlphaGenome's biosample category; empty when AlphaGenome sends a number outside its list."
+        },
+        "unlisted_type": {
+          "description": "AlphaGenome's biosample category number when it is outside the published list.",
+          "format": "int32",
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "AlphaGenomeBiosampleType": {
+      "description": "AlphaGenome's biosample category vocabulary.",
+      "enum": [
+        "BIOSAMPLE_TYPE_UNSPECIFIED",
+        "BIOSAMPLE_TYPE_PRIMARY_CELL",
+        "BIOSAMPLE_TYPE_IN_VITRO_DIFFERENTIATED_CELLS",
+        "BIOSAMPLE_TYPE_CELL_LINE",
+        "BIOSAMPLE_TYPE_TISSUE",
+        "BIOSAMPLE_TYPE_TECHNICAL_SAMPLE",
+        "BIOSAMPLE_TYPE_ORGANOID"
+      ],
+      "type": "string"
+    },
+    "AlphaGenomeEndedness": {
+      "description": "AlphaGenome's sequencing endedness vocabulary.",
+      "enum": [
+        "ENDEDNESS_UNSPECIFIED",
+        "ENDEDNESS_SINGLE",
+        "ENDEDNESS_PAIRED"
+      ],
+      "type": "string"
+    },
+    "AlphaGenomeOntology": {
+      "description": "An ontology term as AlphaGenome identifies it: its vocabulary and numeric identifier.",
+      "properties": {
+        "id": {
+          "description": "AlphaGenome's numeric identifier within the vocabulary.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "namespace": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AlphaGenomeOntologyType"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "AlphaGenome's ontology vocabulary; empty when AlphaGenome sends a number outside its list."
+        },
+        "unlisted_namespace": {
+          "description": "AlphaGenome's ontology vocabulary number when it is outside the published list.",
+          "format": "int32",
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object",
+      "x-identifier": true
+    },
+    "AlphaGenomeOntologyType": {
+      "description": "AlphaGenome's ontology vocabulary.",
+      "enum": [
+        "ONTOLOGY_TYPE_UNSPECIFIED",
+        "ONTOLOGY_TYPE_CLO",
+        "ONTOLOGY_TYPE_UBERON",
+        "ONTOLOGY_TYPE_CL",
+        "ONTOLOGY_TYPE_EFO",
+        "ONTOLOGY_TYPE_NTR"
+      ],
+      "type": "string"
+    },
+    "AlphaGenomeStrand": {
+      "description": "AlphaGenome's strand vocabulary.",
+      "enum": [
+        "STRAND_UNSPECIFIED",
+        "STRAND_POSITIVE",
+        "STRAND_NEGATIVE",
+        "STRAND_UNSTRANDED"
+      ],
+      "type": "string"
+    },
+    "FiniteNumber": {
+      "description": "A finite decimal that JSON can represent without losing its value to null.",
+      "format": "double",
+      "type": "number"
+    }
+  },
+  "$id": "biodata.alpha-genome-track/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "AlphaGenome's description of one output track.",
+  "properties": {
+    "assay": {
+      "description": "AlphaGenome's assay text.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "biosample": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AlphaGenomeBiosample"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The biosample AlphaGenome gives for the track, when it gives one."
+    },
+    "data_source": {
+      "description": "The data source AlphaGenome names for the track.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "endedness": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AlphaGenomeEndedness"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "AlphaGenome's sequencing endedness; empty when absent or outside the published list."
+    },
+    "genetically_modified": {
+      "description": "Whether AlphaGenome marks the sample as genetically modified.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "gtex_tissue": {
+      "description": "AlphaGenome's GTEx tissue name.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "histone_mark_code": {
+      "description": "AlphaGenome's histone mark code.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "name": {
+      "description": "AlphaGenome's track name.",
+      "type": "string"
+    },
+    "nonzero_mean": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FiniteNumber"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "AlphaGenome's nonzero mean for the track, with no unit assigned."
+    },
+    "ontology_term": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AlphaGenomeOntology"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The ontology term AlphaGenome gives for the track, when it gives one."
+    },
+    "strand": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AlphaGenomeStrand"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "AlphaGenome's track strand; empty when AlphaGenome sends a number outside its list."
+    },
+    "transcription_factor_code": {
+      "description": "AlphaGenome's transcription factor code.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "unlisted_endedness": {
+      "description": "AlphaGenome's endedness number when it is outside the published list.",
+      "format": "int32",
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "unlisted_strand": {
+      "description": "AlphaGenome's track strand number when it is outside the published list.",
+      "format": "int32",
+      "type": [
+        "integer",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "title": "AlphaGenomeTrack",
+  "type": "object"
+}

@@ -1,7 +1,7 @@
 //! Hotspot, COSMIC-shaped, predictor context, AlphaGenome and VCF site contracts, from synthetic values.
 use biodata::{
-    AlphaGenomeNonfiniteKind, AlphaGenomeScalar, AlphaGenomeStrand, AlphaGenomeTrack,
-    CosmicRecord, vcf::Site,
+    AlphaGenomeNonfiniteKind, AlphaGenomeScalar, AlphaGenomeStrand, AlphaGenomeTrack, CosmicRecord,
+    vcf::Site,
 };
 use serde_json::json;
 type Check = Result<(), Box<dyn std::error::Error>>;
@@ -57,14 +57,14 @@ fn alphagenome_track_keeps_a_strand_number_outside_the_list() -> Check {
 #[test]
 fn cosmic_shape_holds_a_checked_interval() -> Check {
     let record: CosmicRecord = serde_json::from_value(json!({
-        "cosmic_id": "COSV000000001",
+        "cosmic_id": "COSM999999",
         "hg19": {"build": "GRCh37", "chromosome": "1", "span": {"start": 9, "end": 10}}
     }))?;
     let interval = record.hg19.ok_or("interval")?;
     assert_eq!((interval.span().start(), interval.span().end()), (9, 10));
     assert!(
         serde_json::from_value::<CosmicRecord>(json!({
-            "cosmic_id": "COSV000000001",
+            "cosmic_id": "COSM999999",
             "hg19": {"chromosome": "1", "span": {"start": 10, "end": 9}}
         }))
         .is_err(),
@@ -80,7 +80,8 @@ fn vcf_site_round_trips_and_refuses_invalid_fields() -> Check {
     assert_eq!(site.position().get(), 10);
     assert_eq!(site.alternates().len(), 3);
     assert_eq!(serde_json::to_value(&site)?, value);
-    let without_id = json!({"chromosome": "chr1", "position": 10, "reference": "A", "alternates": ["T"]});
+    let without_id =
+        json!({"chromosome": "chr1", "position": 10, "reference": "A", "alternates": ["T"]});
     assert_eq!(
         serde_json::to_value(serde_json::from_value::<Site>(without_id.clone())?)?,
         without_id

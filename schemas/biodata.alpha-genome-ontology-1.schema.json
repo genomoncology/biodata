@@ -1,0 +1,51 @@
+{
+  "$defs": {
+    "AlphaGenomeOntologyType": {
+      "description": "AlphaGenome's ontology vocabulary.",
+      "enum": [
+        "ONTOLOGY_TYPE_UNSPECIFIED",
+        "ONTOLOGY_TYPE_CLO",
+        "ONTOLOGY_TYPE_UBERON",
+        "ONTOLOGY_TYPE_CL",
+        "ONTOLOGY_TYPE_EFO",
+        "ONTOLOGY_TYPE_NTR"
+      ],
+      "type": "string"
+    }
+  },
+  "$id": "biodata.alpha-genome-ontology/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "An ontology term as AlphaGenome identifies it: its vocabulary and numeric identifier.",
+  "properties": {
+    "id": {
+      "description": "AlphaGenome's numeric identifier within the vocabulary.",
+      "format": "int64",
+      "type": "integer"
+    },
+    "namespace": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AlphaGenomeOntologyType"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "AlphaGenome's ontology vocabulary; empty when AlphaGenome sends a number outside its list."
+    },
+    "unlisted_namespace": {
+      "description": "AlphaGenome's ontology vocabulary number when it is outside the published list.",
+      "format": "int32",
+      "type": [
+        "integer",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "id"
+  ],
+  "title": "AlphaGenomeOntology",
+  "type": "object",
+  "x-identifier": true
+}

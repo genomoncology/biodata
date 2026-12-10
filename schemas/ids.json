@@ -23,6 +23,54 @@
     "schema_name": "Allele",
     "type": "Allele"
   },
+  "biodata.alpha-genome-biosample-type/1": {
+    "schema_name": "AlphaGenomeBiosampleType",
+    "type": "AlphaGenomeBiosampleType"
+  },
+  "biodata.alpha-genome-biosample/1": {
+    "schema_name": "AlphaGenomeBiosample",
+    "type": "AlphaGenomeBiosample"
+  },
+  "biodata.alpha-genome-data-type/1": {
+    "schema_name": "AlphaGenomeDataType",
+    "type": "AlphaGenomeDataType"
+  },
+  "biodata.alpha-genome-endedness/1": {
+    "schema_name": "AlphaGenomeEndedness",
+    "type": "AlphaGenomeEndedness"
+  },
+  "biodata.alpha-genome-gene/1": {
+    "schema_name": "AlphaGenomeGene",
+    "type": "AlphaGenomeGene"
+  },
+  "biodata.alpha-genome-nonfinite-kind/1": {
+    "schema_name": "AlphaGenomeNonfiniteKind",
+    "type": "AlphaGenomeNonfiniteKind"
+  },
+  "biodata.alpha-genome-ontology-type/1": {
+    "schema_name": "AlphaGenomeOntologyType",
+    "type": "AlphaGenomeOntologyType"
+  },
+  "biodata.alpha-genome-ontology/1": {
+    "schema_name": "AlphaGenomeOntology",
+    "type": "AlphaGenomeOntology"
+  },
+  "biodata.alpha-genome-scalar/1": {
+    "schema_name": "AlphaGenomeScalar",
+    "type": "AlphaGenomeScalar"
+  },
+  "biodata.alpha-genome-strand/1": {
+    "schema_name": "AlphaGenomeStrand",
+    "type": "AlphaGenomeStrand"
+  },
+  "biodata.alpha-genome-track/1": {
+    "schema_name": "AlphaGenomeTrack",
+    "type": "AlphaGenomeTrack"
+  },
+  "biodata.alpha-genome-value/1": {
+    "schema_name": "AlphaGenomeValue",
+    "type": "AlphaGenomeValue"
+  },
   "biodata.alteration-category/1": {
     "schema_name": "Category",
     "type": "alteration::Category"
@@ -462,6 +510,10 @@
   "biodata.cosmic-id/1": {
     "schema_name": "CosmicId",
     "type": "CosmicId"
+  },
+  "biodata.cosmic-record/1": {
+    "schema_name": "CosmicRecord",
+    "type": "CosmicRecord"
   },
   "biodata.ctgov-study-type/1": {
     "schema_name": "CtgovStudyType",
@@ -1039,6 +1091,14 @@
     "schema_name": "Hgvs",
     "type": "hgvs::Hgvs"
   },
+  "biodata.hotspot-alternate/1": {
+    "schema_name": "HotspotAlternate",
+    "type": "HotspotAlternate"
+  },
+  "biodata.hotspot-record/1": {
+    "schema_name": "HotspotRecord",
+    "type": "HotspotRecord"
+  },
   "biodata.hp-id/1": {
     "schema_name": "HpId",
     "type": "HpId"
@@ -1491,6 +1551,10 @@
     "schema_name": "Predicate",
     "type": "Predicate"
   },
+  "biodata.predictor-context/1": {
+    "schema_name": "PredictorContext",
+    "type": "PredictorContext"
+  },
   "biodata.predictor-score/1": {
     "schema_name": "PredictorScore",
     "type": "PredictorScore"
@@ -1863,9 +1927,21 @@
     "schema_name": "VariantRef",
     "type": "VariantRef"
   },
+  "biodata.variant-transcript/1": {
+    "schema_name": "VariantTranscript",
+    "type": "VariantTranscript"
+  },
   "biodata.variant/7": {
     "schema_name": "Variant",
     "type": "Variant"
+  },
+  "biodata.vcf-alternate/1": {
+    "schema_name": "VcfAlternate",
+    "type": "vcf::Alternate"
+  },
+  "biodata.vcf-site/1": {
+    "schema_name": "VcfSite",
+    "type": "vcf::Site"
   },
   "biodata.vcv-id/2": {
     "schema_name": "VcvId",
