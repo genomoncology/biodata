@@ -890,6 +890,12 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `PhenotypeMatchMethod` in `src/phenotype/matches.rs` | Ticket 0038: Monarch's stated similarity settings. |
 | `PhenotypeAncestor` in `src/phenotype/ancestors.rs` | Ticket 0038: an HP term and its OLS label. |
 | `PhenotypeTermStatus` in `src/phenotype/ancestors.rs` | Ticket 0038: whether OLS marks a term obsolete, and its named replacements. |
+| `AuthorizationDateRole` in `src/drug/authorization.rs` | Ticket 0044: one regulator date role with the regulator's own caption and procedure reference. |
+| `DrugIndication` in `src/drug/claims.rs` | Ticket 0044: an indication's wording, references, population and combination, without its drug or provenance; `DrugIndicationClaim` flattens it. |
+| `DrugLabelVersion` in `src/drug/authorization.rs` | Ticket 0044: one archived label version, its supplement, approval date, label and letter. |
+| `DrugMarketAuthorization` in `src/drug/authorization.rs` | Ticket 0044: one market's own authorization record for a drug name. |
+| `DrugRecordDetails` in `src/drug/identity.rs` | Ticket 0044: a drug record's other names, official names, revision and update date. |
+| `PgxDrugIdentity` in `src/pgx/cpic.rs` | Ticket 0044: one drug in CPIC's drug list and its ClinPGx accession. |
 
 ## Approved author namespace removal
 
