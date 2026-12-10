@@ -23,3 +23,12 @@ Only the "BioData half" of the paragraph above is this ticket. The types and the
 ## Proof
 
 - Proof: one round-trip test per new record from a recorded or synthetic value; `make gate`.
+
+## Report
+
+- `drug::regulatory` gains the family's records in five files: Drugs@FDA (`DrugFdaProduct`, `DrugFdaIngredient`, `DrugFdaSubmission`, `DrugFdaProperty`, `DrugFdaDocument`, `DrugFdaOriginalApproval`, `DrugFdaLatestSubmission`, `DrugFdaLetterPurpose`), the Purple Book (`PurpleBookLicense`, `PurpleBookPresentation`, `PurpleBookDesignationCount`, `PurpleBookReference`, `PurpleBookProduct`, `PurpleBookLicensedProduct`), recalls (`DrugRecallClassification`, `DrugRecallHeader`, `DrugRecall`), FDA safety notices (`DrugSafetyCommunication`, `DrugSafetySignal`, `DrugWithdrawal`) and WHO (`WhoDateStatus`, `DrugWhoRow`, `DrugEssentialMedicineListing`, `DrugEssentialMedicineDecision`).
+- `DrugFdaSubmission` holds an `AuthorizationEvent` with the submission's own number, review priority, class code and property codes. It does not hold the application's documents: BioMCP pairs each `DrugFdaDocument` with letter text it reads, so it keeps the list.
+- `DrugRecall` is the full recall record BioMCP calls its recall card. `PurpleBookLicensedProduct` is a row of the Purple Book's licence list BioMCP ships for products outside its searchable release. `DrugFdaLetterPurpose` is the purpose an approval letter states; BioMCP keeps the state of reading it.
+- `PurpleBookProduct` and `PurpleBookDesignationCount` summarize one application's presentations in a release; they move because the Purple Book product row BioMCP returns is that summary, and BioData holds no other record for it.
+- Built on ticket 0044's records, whose exports share the same lines.
+- Proof: `tests/values_drug_regulatory_records.rs` round-trips one synthetic value per record, keeps unknown publisher values, and keeps a missing property list apart from an empty one; object-input witnesses and schema IDs cover every record.

@@ -896,6 +896,30 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `DrugMarketAuthorization` in `src/drug/authorization.rs` | Ticket 0044: one market's own authorization record for a drug name. |
 | `DrugRecordDetails` in `src/drug/identity.rs` | Ticket 0044: a drug record's other names, official names, revision and update date. |
 | `PgxDrugIdentity` in `src/pgx/cpic.rs` | Ticket 0044: one drug in CPIC's drug list and its ClinPGx accession. |
+| `DrugEssentialMedicineDecision` in `src/drug/regulatory/who.rs` | Ticket 0045: One WHO Expert Committee decision on a listing. |
+| `DrugEssentialMedicineListing` in `src/drug/regulatory/who.rs` | Ticket 0045: One WHO Model List of Essential Medicines listing for one indication. |
+| `DrugFdaDocument` in `src/drug/regulatory/fda.rs` | Ticket 0045: One application document Drugs@FDA links. |
+| `DrugFdaIngredient` in `src/drug/regulatory/fda.rs` | Ticket 0045: One active ingredient and strength as Drugs@FDA lists them. |
+| `DrugFdaLatestSubmission` in `src/drug/regulatory/fda.rs` | Ticket 0045: An application's most recent dated submission. |
+| `DrugFdaLetterPurpose` in `src/drug/regulatory/fda.rs` | Ticket 0045: The purpose an FDA approval letter states for an efficacy supplement, with the letter it came from. |
+| `DrugFdaOriginalApproval` in `src/drug/regulatory/fda.rs` | Ticket 0045: An application's original approval date and submission number. |
+| `DrugFdaProduct` in `src/drug/regulatory/fda.rs` | Ticket 0045: One product within a Drugs@FDA application, with its ingredients, form, route, marketing status and reference designations. |
+| `DrugFdaProperty` in `src/drug/regulatory/fda.rs` | Ticket 0045: One Drugs@FDA submission property code. |
+| `DrugFdaSubmission` in `src/drug/regulatory/fda.rs` | Ticket 0045: One Drugs@FDA submission: an `AuthorizationEvent` plus the submission's number, review priority, class code and property codes. |
+| `DrugRecall` in `src/drug/regulatory/recall.rs` | Ticket 0045: One FDA drug recall record in full. |
+| `DrugRecallClassification` in `src/drug/regulatory/recall.rs` | Ticket 0045: FDA's drug recall classification. |
+| `DrugRecallHeader` in `src/drug/regulatory/recall.rs` | Ticket 0045: One FDA drug recall record's header. |
+| `DrugSafetyCommunication` in `src/drug/regulatory/notices.rs` | Ticket 0045: One FDA Drug Safety Communication as its index lists it and its page states. |
+| `DrugSafetySignal` in `src/drug/regulatory/notices.rs` | Ticket 0045: One row of FDA's quarterly potential safety signals. |
+| `DrugWhoRow` in `src/drug/regulatory/who.rs` | Ticket 0045: Every cell of one WHO prequalified product record. |
+| `DrugWithdrawal` in `src/drug/regulatory/notices.rs` | Ticket 0045: One indication FDA lists as withdrawn from accelerated approval. |
+| `PurpleBookDesignationCount` in `src/drug/regulatory/purple_book.rs` | Ticket 0045: How many of an application's presentations carry one Purple Book designation. |
+| `PurpleBookLicense` in `src/drug/regulatory/purple_book.rs` | Ticket 0045: FDA's Purple Book license type. |
+| `PurpleBookLicensedProduct` in `src/drug/regulatory/purple_book.rs` | Ticket 0045: One product the Purple Book lists under a licence: its BLA number and names. |
+| `PurpleBookPresentation` in `src/drug/regulatory/purple_book.rs` | Ticket 0045: One presentation in a Purple Book release, with its reference product. |
+| `PurpleBookProduct` in `src/drug/regulatory/purple_book.rs` | Ticket 0045: One licensed application in a Purple Book release, summarizing its presentations. |
+| `PurpleBookReference` in `src/drug/regulatory/purple_book.rs` | Ticket 0045: One reference product the Purple Book names, with the applications its names match. |
+| `WhoDateStatus` in `src/drug/regulatory/who.rs` | Ticket 0045: Why a WHO prequalification row carries no date. |
 
 ## Approved author namespace removal
 
