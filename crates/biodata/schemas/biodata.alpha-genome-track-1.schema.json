@@ -27,7 +27,7 @@
         },
         "unlisted_type": {
           "description": "AlphaGenome's biosample category number when it is outside the published list.",
-          "format": "int32",
+          "format": "int64",
           "type": [
             "integer",
             "null"
@@ -82,7 +82,7 @@
         },
         "unlisted_namespace": {
           "description": "AlphaGenome's ontology vocabulary number when it is outside the published list.",
-          "format": "int32",
+          "format": "int64",
           "type": [
             "integer",
             "null"
@@ -230,7 +230,7 @@
     },
     "unlisted_endedness": {
       "description": "AlphaGenome's endedness number when it is outside the published list.",
-      "format": "int32",
+      "format": "int64",
       "type": [
         "integer",
         "null"
@@ -238,7 +238,7 @@
     },
     "unlisted_strand": {
       "description": "AlphaGenome's track strand number when it is outside the published list.",
-      "format": "int32",
+      "format": "int64",
       "type": [
         "integer",
         "null"

@@ -69,7 +69,7 @@
     },
     "unlisted_strand": {
       "description": "AlphaGenome's gene strand number when it is outside the published list.",
-      "format": "int32",
+      "format": "int64",
       "type": [
         "integer",
         "null"
