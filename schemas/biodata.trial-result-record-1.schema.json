@@ -903,11 +903,12 @@
       "description": "Posted outcome measure, including group denominators, values and analyses.",
       "properties": {
         "data": {
-          "$ref": "#/$defs/TrialPostedOutcome"
+          "$ref": "#/$defs/TrialPostedOutcome",
+          "description": "Posted outcome measure, including group denominators, values and analyses."
         },
         "record": {
           "const": "outcome",
-          "description": "Selects among the supported values (`adverse-event-group`, `adverse-events`, `baseline`, `baseline-group`, `baseline-measure`, `flow-group`, `flow-period`, `other-event`, `outcome`, `participant-flow`, `serious-event`). This branch uses `outcome`.",
+          "description": "Selects which kind of posted trial-results record this object holds. This branch uses `outcome`.",
           "type": "string"
         }
       },
@@ -921,11 +922,12 @@
       "description": "Recruitment and pre-assignment notes for the participant flow.",
       "properties": {
         "data": {
-          "$ref": "#/$defs/TrialParticipantFlow"
+          "$ref": "#/$defs/TrialParticipantFlow",
+          "description": "Recruitment and pre-assignment notes for the participant flow."
         },
         "record": {
           "const": "participant-flow",
-          "description": "Selects among the supported values (`adverse-event-group`, `adverse-events`, `baseline`, `baseline-group`, `baseline-measure`, `flow-group`, `flow-period`, `other-event`, `outcome`, `participant-flow`, `serious-event`). This branch uses `participant-flow`.",
+          "description": "Selects which kind of posted trial-results record this object holds. This branch uses `participant-flow`.",
           "type": "string"
         }
       },
@@ -939,11 +941,12 @@
       "description": "One participant-flow arm, named by the group IDs in the flow periods.",
       "properties": {
         "data": {
-          "$ref": "#/$defs/TrialResultGroup"
+          "$ref": "#/$defs/TrialResultGroup",
+          "description": "One participant-flow arm, named by the group IDs in the flow periods."
         },
         "record": {
           "const": "flow-group",
-          "description": "Selects among the supported values (`adverse-event-group`, `adverse-events`, `baseline`, `baseline-group`, `baseline-measure`, `flow-group`, `flow-period`, `other-event`, `outcome`, `participant-flow`, `serious-event`). This branch uses `flow-group`.",
+          "description": "Selects which kind of posted trial-results record this object holds. This branch uses `flow-group`.",
           "type": "string"
         }
       },
@@ -957,11 +960,12 @@
       "description": "One flow period: started, completed and not completed by arm, with reasons.",
       "properties": {
         "data": {
-          "$ref": "#/$defs/TrialFlowPeriod"
+          "$ref": "#/$defs/TrialFlowPeriod",
+          "description": "One flow period: started, completed and not completed by arm, with reasons."
         },
         "record": {
           "const": "flow-period",
-          "description": "Selects among the supported values (`adverse-event-group`, `adverse-events`, `baseline`, `baseline-group`, `baseline-measure`, `flow-group`, `flow-period`, `other-event`, `outcome`, `participant-flow`, `serious-event`). This branch uses `flow-period`.",
+          "description": "Selects which kind of posted trial-results record this object holds. This branch uses `flow-period`.",
           "type": "string"
         }
       },
@@ -975,11 +979,12 @@
       "description": "Baseline analysis population and its participant counts by group.",
       "properties": {
         "data": {
-          "$ref": "#/$defs/TrialBaseline"
+          "$ref": "#/$defs/TrialBaseline",
+          "description": "Baseline analysis population and its participant counts by group."
         },
         "record": {
           "const": "baseline",
-          "description": "Selects among the supported values (`adverse-event-group`, `adverse-events`, `baseline`, `baseline-group`, `baseline-measure`, `flow-group`, `flow-period`, `other-event`, `outcome`, `participant-flow`, `serious-event`). This branch uses `baseline`.",
+          "description": "Selects which kind of posted trial-results record this object holds. This branch uses `baseline`.",
           "type": "string"
         }
       },
@@ -993,11 +998,12 @@
       "description": "One baseline group, named by the group IDs in the baseline measures.",
       "properties": {
         "data": {
-          "$ref": "#/$defs/TrialResultGroup"
+          "$ref": "#/$defs/TrialResultGroup",
+          "description": "One baseline group, named by the group IDs in the baseline measures."
         },
         "record": {
           "const": "baseline-group",
-          "description": "Selects among the supported values (`adverse-event-group`, `adverse-events`, `baseline`, `baseline-group`, `baseline-measure`, `flow-group`, `flow-period`, `other-event`, `outcome`, `participant-flow`, `serious-event`). This branch uses `baseline-group`.",
+          "description": "Selects which kind of posted trial-results record this object holds. This branch uses `baseline-group`.",
           "type": "string"
         }
       },
@@ -1011,11 +1017,12 @@
       "description": "One baseline characteristic with its values by group.",
       "properties": {
         "data": {
-          "$ref": "#/$defs/TrialBaselineMeasure"
+          "$ref": "#/$defs/TrialBaselineMeasure",
+          "description": "One baseline characteristic with its values by group."
         },
         "record": {
           "const": "baseline-measure",
-          "description": "Selects among the supported values (`adverse-event-group`, `adverse-events`, `baseline`, `baseline-group`, `baseline-measure`, `flow-group`, `flow-period`, `other-event`, `outcome`, `participant-flow`, `serious-event`). This branch uses `baseline-measure`.",
+          "description": "Selects which kind of posted trial-results record this object holds. This branch uses `baseline-measure`.",
           "type": "string"
         }
       },
@@ -1029,11 +1036,12 @@
       "description": "Adverse-event collection scope.",
       "properties": {
         "data": {
-          "$ref": "#/$defs/TrialAdverseEvents"
+          "$ref": "#/$defs/TrialAdverseEvents",
+          "description": "Adverse-event collection scope."
         },
         "record": {
           "const": "adverse-events",
-          "description": "Selects among the supported values (`adverse-event-group`, `adverse-events`, `baseline`, `baseline-group`, `baseline-measure`, `flow-group`, `flow-period`, `other-event`, `outcome`, `participant-flow`, `serious-event`). This branch uses `adverse-events`.",
+          "description": "Selects which kind of posted trial-results record this object holds. This branch uses `adverse-events`.",
           "type": "string"
         }
       },
@@ -1047,11 +1055,12 @@
       "description": "One adverse-event group with its reported counts.",
       "properties": {
         "data": {
-          "$ref": "#/$defs/TrialEventGroup"
+          "$ref": "#/$defs/TrialEventGroup",
+          "description": "One adverse-event group with its reported counts."
         },
         "record": {
           "const": "adverse-event-group",
-          "description": "Selects among the supported values (`adverse-event-group`, `adverse-events`, `baseline`, `baseline-group`, `baseline-measure`, `flow-group`, `flow-period`, `other-event`, `outcome`, `participant-flow`, `serious-event`). This branch uses `adverse-event-group`.",
+          "description": "Selects which kind of posted trial-results record this object holds. This branch uses `adverse-event-group`.",
           "type": "string"
         }
       },
@@ -1065,11 +1074,12 @@
       "description": "One serious adverse-event term with its group statistics.",
       "properties": {
         "data": {
-          "$ref": "#/$defs/TrialEvent"
+          "$ref": "#/$defs/TrialEvent",
+          "description": "One serious adverse-event term with its group statistics."
         },
         "record": {
           "const": "serious-event",
-          "description": "Selects among the supported values (`adverse-event-group`, `adverse-events`, `baseline`, `baseline-group`, `baseline-measure`, `flow-group`, `flow-period`, `other-event`, `outcome`, `participant-flow`, `serious-event`). This branch uses `serious-event`.",
+          "description": "Selects which kind of posted trial-results record this object holds. This branch uses `serious-event`.",
           "type": "string"
         }
       },
@@ -1083,11 +1093,12 @@
       "description": "One other (not serious) adverse-event term with its group statistics.",
       "properties": {
         "data": {
-          "$ref": "#/$defs/TrialEvent"
+          "$ref": "#/$defs/TrialEvent",
+          "description": "One other (not serious) adverse-event term with its group statistics."
         },
         "record": {
           "const": "other-event",
-          "description": "Selects among the supported values (`adverse-event-group`, `adverse-events`, `baseline`, `baseline-group`, `baseline-measure`, `flow-group`, `flow-period`, `other-event`, `outcome`, `participant-flow`, `serious-event`). This branch uses `other-event`.",
+          "description": "Selects which kind of posted trial-results record this object holds. This branch uses `other-event`.",
           "type": "string"
         }
       },

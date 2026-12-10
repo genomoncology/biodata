@@ -294,47 +294,58 @@ type Def_TrialResultMeasurement = {
  * baseline, and adverse-event scope, groups, serious and other terms.
  */
 export type TrialResultRecord = {
+  /** Posted outcome measure, including group denominators, values and analyses. */
   "data": Def_TrialPostedOutcome;
-  /** Selects among the supported values (`adverse-event-group`, `adverse-events`, `baseline`, `baseline-group`, `baseline-measure`, `flow-group`, `flow-period`, `other-event`, `outcome`, `participant-flow`, `serious-event`). This branch uses `outcome`. */
+  /** Selects which kind of posted trial-results record this object holds. This branch uses `outcome`. */
   "record": "outcome";
 } | {
+  /** Recruitment and pre-assignment notes for the participant flow. */
   "data": Def_TrialParticipantFlow;
-  /** Selects among the supported values (`adverse-event-group`, `adverse-events`, `baseline`, `baseline-group`, `baseline-measure`, `flow-group`, `flow-period`, `other-event`, `outcome`, `participant-flow`, `serious-event`). This branch uses `participant-flow`. */
+  /** Selects which kind of posted trial-results record this object holds. This branch uses `participant-flow`. */
   "record": "participant-flow";
 } | {
+  /** One participant-flow arm, named by the group IDs in the flow periods. */
   "data": Def_TrialResultGroup;
-  /** Selects among the supported values (`adverse-event-group`, `adverse-events`, `baseline`, `baseline-group`, `baseline-measure`, `flow-group`, `flow-period`, `other-event`, `outcome`, `participant-flow`, `serious-event`). This branch uses `flow-group`. */
+  /** Selects which kind of posted trial-results record this object holds. This branch uses `flow-group`. */
   "record": "flow-group";
 } | {
+  /** One flow period: started, completed and not completed by arm, with reasons. */
   "data": Def_TrialFlowPeriod;
-  /** Selects among the supported values (`adverse-event-group`, `adverse-events`, `baseline`, `baseline-group`, `baseline-measure`, `flow-group`, `flow-period`, `other-event`, `outcome`, `participant-flow`, `serious-event`). This branch uses `flow-period`. */
+  /** Selects which kind of posted trial-results record this object holds. This branch uses `flow-period`. */
   "record": "flow-period";
 } | {
+  /** Baseline analysis population and its participant counts by group. */
   "data": Def_TrialBaseline;
-  /** Selects among the supported values (`adverse-event-group`, `adverse-events`, `baseline`, `baseline-group`, `baseline-measure`, `flow-group`, `flow-period`, `other-event`, `outcome`, `participant-flow`, `serious-event`). This branch uses `baseline`. */
+  /** Selects which kind of posted trial-results record this object holds. This branch uses `baseline`. */
   "record": "baseline";
 } | {
+  /** One baseline group, named by the group IDs in the baseline measures. */
   "data": Def_TrialResultGroup;
-  /** Selects among the supported values (`adverse-event-group`, `adverse-events`, `baseline`, `baseline-group`, `baseline-measure`, `flow-group`, `flow-period`, `other-event`, `outcome`, `participant-flow`, `serious-event`). This branch uses `baseline-group`. */
+  /** Selects which kind of posted trial-results record this object holds. This branch uses `baseline-group`. */
   "record": "baseline-group";
 } | {
+  /** One baseline characteristic with its values by group. */
   "data": Def_TrialBaselineMeasure;
-  /** Selects among the supported values (`adverse-event-group`, `adverse-events`, `baseline`, `baseline-group`, `baseline-measure`, `flow-group`, `flow-period`, `other-event`, `outcome`, `participant-flow`, `serious-event`). This branch uses `baseline-measure`. */
+  /** Selects which kind of posted trial-results record this object holds. This branch uses `baseline-measure`. */
   "record": "baseline-measure";
 } | {
+  /** Adverse-event collection scope. */
   "data": Def_TrialAdverseEvents;
-  /** Selects among the supported values (`adverse-event-group`, `adverse-events`, `baseline`, `baseline-group`, `baseline-measure`, `flow-group`, `flow-period`, `other-event`, `outcome`, `participant-flow`, `serious-event`). This branch uses `adverse-events`. */
+  /** Selects which kind of posted trial-results record this object holds. This branch uses `adverse-events`. */
   "record": "adverse-events";
 } | {
+  /** One adverse-event group with its reported counts. */
   "data": Def_TrialEventGroup;
-  /** Selects among the supported values (`adverse-event-group`, `adverse-events`, `baseline`, `baseline-group`, `baseline-measure`, `flow-group`, `flow-period`, `other-event`, `outcome`, `participant-flow`, `serious-event`). This branch uses `adverse-event-group`. */
+  /** Selects which kind of posted trial-results record this object holds. This branch uses `adverse-event-group`. */
   "record": "adverse-event-group";
 } | {
+  /** One serious adverse-event term with its group statistics. */
   "data": Def_TrialEvent;
-  /** Selects among the supported values (`adverse-event-group`, `adverse-events`, `baseline`, `baseline-group`, `baseline-measure`, `flow-group`, `flow-period`, `other-event`, `outcome`, `participant-flow`, `serious-event`). This branch uses `serious-event`. */
+  /** Selects which kind of posted trial-results record this object holds. This branch uses `serious-event`. */
   "record": "serious-event";
 } | {
+  /** One other (not serious) adverse-event term with its group statistics. */
   "data": Def_TrialEvent;
-  /** Selects among the supported values (`adverse-event-group`, `adverse-events`, `baseline`, `baseline-group`, `baseline-measure`, `flow-group`, `flow-period`, `other-event`, `outcome`, `participant-flow`, `serious-event`). This branch uses `other-event`. */
+  /** Selects which kind of posted trial-results record this object holds. This branch uses `other-event`. */
   "record": "other-event";
 };
