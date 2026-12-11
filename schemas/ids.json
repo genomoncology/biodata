@@ -151,15 +151,39 @@
     "schema_name": "AmpAscoCap2017TierCode",
     "type": "AmpAscoCap2017TierCode"
   },
+  "biodata.annotated-entity/1": {
+    "schema_name": "AnnotatedEntity",
+    "type": "AnnotatedEntity"
+  },
+  "biodata.annotation-kind/1": {
+    "schema_name": "AnnotationKind",
+    "type": "AnnotationKind"
+  },
+  "biodata.article-citation-counts/1": {
+    "schema_name": "ArticleCitationCounts",
+    "type": "ArticleCitationCounts"
+  },
   "biodata.article-citation/1": {
     "schema_name": "ArticleCitation",
     "type": "ArticleCitation"
   },
-  "biodata.article-identity/1": {
+  "biodata.article-identity/2": {
     "schema_name": "ArticleIdentity",
     "type": "ArticleIdentity"
   },
-  "biodata.article/1": {
+  "biodata.article-indexing/1": {
+    "schema_name": "ArticleIndexing",
+    "type": "ArticleIndexing<Box<[biodata::Text]>>"
+  },
+  "biodata.article-sentence/1": {
+    "schema_name": "ArticleSentence",
+    "type": "ArticleSentence"
+  },
+  "biodata.article-tldr/1": {
+    "schema_name": "ArticleTldr",
+    "type": "ArticleTldr"
+  },
+  "biodata.article/2": {
     "schema_name": "Article",
     "type": "Article<Box<[biodata::Text]>>"
   },
@@ -314,6 +338,10 @@
   "biodata.cigar/1": {
     "schema_name": "Cigar",
     "type": "Cigar"
+  },
+  "biodata.citation-intent/1": {
+    "schema_name": "CitationIntent",
+    "type": "CitationIntent"
   },
   "biodata.civic-common-statement/1": {
     "schema_name": "CivicCommonStatement",
@@ -891,6 +919,10 @@
     "schema_name": "PmaNumber",
     "type": "PmaNumber"
   },
+  "biodata.figure-caption/1": {
+    "schema_name": "FigureCaption",
+    "type": "FigureCaption"
+  },
   "biodata.finite-number/1": {
     "schema_name": "FiniteNumber",
     "type": "FiniteNumber"
@@ -1339,6 +1371,10 @@
     "schema_name": "License",
     "type": "License"
   },
+  "biodata.litvar-candidate/1": {
+    "schema_name": "LitVarCandidate",
+    "type": "LitVarCandidate"
+  },
   "biodata.locus-group/1": {
     "schema_name": "LocusGroup",
     "type": "LocusGroup"
@@ -1679,6 +1715,10 @@
     "schema_name": "PmaSupplement",
     "type": "PmaSupplement"
   },
+  "biodata.pmc-record-version/1": {
+    "schema_name": "PmcRecordVersion",
+    "type": "PmcRecordVersion"
+  },
   "biodata.pmcid/2": {
     "schema_name": "Pmcid",
     "type": "Pmcid"
@@ -1998,6 +2038,14 @@
   "biodata.summary-source/1": {
     "schema_name": "SummarySource",
     "type": "SummarySource"
+  },
+  "biodata.supplement-file-kind/1": {
+    "schema_name": "SupplementFileKind",
+    "type": "SupplementFileKind"
+  },
+  "biodata.supplement-file/1": {
+    "schema_name": "SupplementFile",
+    "type": "SupplementFile"
   },
   "biodata.symbol-gene-ref/1": {
     "schema_name": "SymbolGeneRef",

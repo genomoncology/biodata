@@ -166,6 +166,11 @@
       ],
       "x-enum-open": true
     },
+    "SemanticScholarId": {
+      "description": "Semantic Scholar's stable 40-character hexadecimal paper identifier.",
+      "pattern": "^[A-Fa-f0-9]{40}$",
+      "type": "string"
+    },
     "Text": {
       "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
       "maxLength": 1048576,
@@ -174,7 +179,7 @@
       "type": "string"
     }
   },
-  "$id": "biodata.article/1",
+  "$id": "biodata.article/2",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "anyOf": [
     {
@@ -195,6 +200,11 @@
     {
       "required": [
         "pmcid"
+      ]
+    },
+    {
+      "required": [
+        "semantic_scholar_id"
       ]
     }
   ],
@@ -278,6 +288,10 @@
     "pmid": {
       "$ref": "#/$defs/Pmid",
       "description": "Checked PubMed identifier when supplied."
+    },
+    "semantic_scholar_id": {
+      "$ref": "#/$defs/SemanticScholarId",
+      "description": "Checked Semantic Scholar paper identifier when supplied."
     },
     "title": {
       "$ref": "#/$defs/Text",

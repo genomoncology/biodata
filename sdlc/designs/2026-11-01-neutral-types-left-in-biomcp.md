@@ -39,10 +39,6 @@ Paths are under each crate's `src/`, and adapter paths say so. "Dependents" name
 | BioMCP path and type | BioData module | BioData type it duplicates or extends | BioMCP dependents | Reason |
 |---|---|---|---|---|
 | `biomcp-types` `article/input.rs` `ArticleInput` | `id::article` | Extends `Pmid`, `Pmcid`, `Doi` and `EuropePmcId` as one union, as `AuthorId` does for authors. | `ArticleCardItem`, `ArticlePdf` | Each variant is an article identifier. |
-| `biomcp-types` `response/article.rs` `ArticleKey` | `id::article` | Overlaps `ArticleInput` and adds `SemanticScholarId`. | `ArticleItem` | Each variant is an article identifier. |
-| `biomcp-types` `response/article_sections.rs` `Tldr` | `article` | Overlaps the citation counts in `AuthorPaperDetail`. | `ArticleSections` | It holds a paper's published summary, its model, and the publisher's citation counts, with no request, page, index or fetch status. |
-| `biomcp-adapters` `semantic_scholar/search.rs` `ExternalIds` | `id::article` | Overlaps `ArticleKey`. | semantic_scholar `Paper` (adapter) | It is a paper's PMID, PMCID and DOI. |
-| `biomcp-adapters` `semantic_scholar/search.rs` `Author` | `author` | Duplicates `AuthorByline` field for field. | semantic_scholar `Paper` (adapter) | It is an author identifier and name. |
 | `biomcp-types` `drug/fda.rs` `DrugFdaProduct` | `drug::regulatory` | Parallel to `DrugProduct`. | `DrugApprovals`, `DrugFdaCandidate` | It is a Drugs@FDA product with form, route, marketing status and ingredients. |
 | `biomcp-types` `drug/fda.rs` `DrugFdaIngredient` | `drug::regulatory` | None. | `DrugFdaProduct` | It is an active ingredient name and strength. |
 | `biomcp-types` `drug/fda.rs` `DrugFdaSubmission` | `drug::regulatory` | Extends `AuthorizationEvent`. | `DrugApprovals` | It is a Drugs@FDA submission around a BioData authorization event. |
@@ -125,6 +121,7 @@ Some vocabularies in `biomcp-types` are written with BioData's `canonical_enum!`
 ## Moved records
 
 - Articles use `ArticleCitation` for bibliographic metadata and `Article` for a publication with checked identifiers. `AbstractPart`, `MeshHeading`, `MeshQualifier`, `PublicationType`, and `PublicationRelation` (with its kind and direction) are BioData values.
+- Article sections use `ArticleIndexing`, `ArticleTldr`, `ArticleCitationCounts`, `AnnotatedEntity` with `AnnotationKind`, `FigureCaption`, `SupplementFile` with `SupplementFileKind`, and `PmcRecordVersion`; a PDF link is the paper access record `AuthorPaperAccess`, which keeps the access category and license as Semantic Scholar writes them; literature search uses `CitationIntent`, `LitVarCandidate` and `ArticleSentence`. An article row's key is an `ArticleIdentity` holding its preferred identifier, which may now be a Semantic Scholar paper ID; Semantic Scholar's external IDs are an `ArticleIdentity` and its authors are `AuthorByline`.
 - Diseases use `Disease` for publisher content and `DiseaseConcept` for the source identifier and label.
 - Protein cards use `ProteinInteraction` and `InteractionEvidence` for STRING partners and `ProteinChemblTarget` for ChEMBL targets.
 - Cell lines use `CellLineChemblRecord` for ChEMBL's cell record. A publisher's release version and date is `SourceRelease`, which Cellosaurus and ChEMBL both state. BioMCP's cell line header and card hold `CellLineIdentity`, which resolves the `CellLineHeader` row above: the reply carries complete species and disease lists, and only the Markdown view caps them.

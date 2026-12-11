@@ -1,0 +1,25 @@
+{
+  "$id": "biodata.pmc-record-version/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Which copy of an article a PubMed Central Open Access record holds.",
+  "properties": {
+    "manuscript": {
+      "description": "Whether the record holds the author's accepted manuscript.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "processing_version": {
+      "description": "The record's processing version, which orders PMC's reprocessing and is not a\npublication date.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    }
+  },
+  "title": "PmcRecordVersion",
+  "type": "object"
+}

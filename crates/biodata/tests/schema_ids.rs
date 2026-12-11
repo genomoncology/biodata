@@ -28,6 +28,7 @@ fn public_schema_ids_have_unique_owners_and_keep_inherited_types() {
     schemas.extend(schema_group_gene_sections());
     schemas.extend(schema_group_diagnostic());
     schemas.extend(schema_group_gwas_population());
+    schemas.extend(schema_group_article_sections());
     schemas.extend(schema_group_civic_curated());
     let mut seen = BTreeSet::new();
     for (id, owner) in owners {
@@ -333,6 +334,27 @@ fn schema_group_gwas_population() -> BTreeMap<&'static str, serde_json::Value> {
         GwasStudySample,
         GwasTrait,
     )
+}
+
+fn schema_group_article_sections() -> BTreeMap<&'static str, serde_json::Value> {
+    let mut schemas = group!(
+        AnnotatedEntity,
+        AnnotationKind,
+        ArticleCitationCounts,
+        ArticleSentence,
+        ArticleTldr,
+        CitationIntent,
+        FigureCaption,
+        LitVarCandidate,
+        PmcRecordVersion,
+        SupplementFile,
+        SupplementFileKind,
+    );
+    schemas.insert(
+        "ArticleIndexing<Box<[biodata::Text]>>",
+        schemars::schema_for!(biodata::ArticleIndexing).to_value(),
+    );
+    schemas
 }
 
 fn schema_group_civic_curated() -> BTreeMap<&'static str, serde_json::Value> {

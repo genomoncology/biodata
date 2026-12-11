@@ -904,6 +904,18 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `PhenotypeMatchMethod` in `src/phenotype/matches.rs` | Ticket 0038: Monarch's stated similarity settings. |
 | `PhenotypeAncestor` in `src/phenotype/ancestors.rs` | Ticket 0038: an HP term and its OLS label. |
 | `PhenotypeTermStatus` in `src/phenotype/ancestors.rs` | Ticket 0038: whether OLS marks a term obsolete, and its named replacements. |
+| `ArticleIndexing` in `src/article/sections.rs` | Ticket 0046: an article's MeSH headings, keywords, affiliations and ORCID identifiers from its citation record. |
+| `ArticleTldr` in `src/article/sections.rs` | Ticket 0046: a machine-written one-sentence summary of a paper, its model and the provider's citation counts. |
+| `ArticleCitationCounts` in `src/article/sections.rs` | Ticket 0046: citing, clinical-citing and reference counts and the final relative citation ratio for one PubMed paper. |
+| `AnnotationKind` in `src/article/sections.rs` | Ticket 0046: category of a text-mined concept. |
+| `AnnotatedEntity` in `src/article/sections.rs` | Ticket 0046: one normalized text-mined concept with its mention count and identifiers. |
+| `FigureCaption` in `src/article/files.rs` | Ticket 0046: a figure's label and caption. |
+| `SupplementFileKind` in `src/article/files.rs` | Ticket 0046: format of a supplementary file. |
+| `SupplementFile` in `src/article/files.rs` | Ticket 0046: a supplementary file an article declares and its archive holds. |
+| `PmcRecordVersion` in `src/article/files.rs` | Ticket 0046: the processing version and manuscript flag of a PMC Open Access record. |
+| `CitationIntent` in `src/article/search.rs` | Ticket 0046: a provider's reason for one paper citing another. |
+| `LitVarCandidate` in `src/article/search.rs` | Ticket 0046: a variant a literature service offers for a search term. |
+| `ArticleSentence` in `src/article/search.rs` | Ticket 0046: a sentence a search service found resembling a query. |
 | `PublisherRecord` in `src/variant/statement/record.rs` | Ticket 0041: a publisher's own entry: its identifier, issuing authority and link, as CIViC profiles, variants and claims carry it. |
 | `CivicProfile` in `src/variant/statement/civic.rs` | Ticket 0041: a CIViC molecular profile with its name, raw expression, subject, complex flag and every member variant, without its claims. |
 | `CivicProfileName` in `src/variant/statement/civic.rs` | Ticket 0041: a CIViC profile named by its identifier, name and complex flag only. |

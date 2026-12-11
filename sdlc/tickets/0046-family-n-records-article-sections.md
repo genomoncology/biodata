@@ -1,6 +1,7 @@
 # 0046 — Family N records: article sections
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: b5d6ed0fb5df60619a8d543c76c5c89d20898a0c
 
 ## Outcome
 
@@ -23,3 +24,17 @@ Only the "BioData half" of the paragraph above is this ticket. The types and the
 ## Proof
 
 - Proof: one round-trip test per new record from a recorded or synthetic value; `make gate`.
+
+## Report
+
+New records, each with a schema ID at `/1`, a field description on every field, an object-input witness and a round trip in `crates/biodata/tests/values_article_sections.rs`:
+
+- `article/sections.rs`: `ArticleIndexing` (MeSH headings, keywords, affiliations and ORCIDs; generic over the affiliation list so a consumer may cap it, defaulting to a full list), `ArticleTldr`, `ArticleCitationCounts`, `AnnotatedEntity` and the vocabulary `AnnotationKind`.
+- `article/files.rs`: `FigureCaption`, `SupplementFile` with the vocabulary `SupplementFileKind`, and `PmcRecordVersion`.
+- `article/search.rs`: `LitVarCandidate`, `ArticleSentence` and the vocabulary `CitationIntent`.
+
+`ArticleIdentity` gains `semantic_scholar_id`, so a paper known only to Semantic Scholar has an identity. That changes the record's shape, so `article-identity` and `article`, which holds it, move to `/2`. BioMCP's PM approved the change on condition that every identifier an agent passes back keeps its spelling; only the JSON shape of BioMCP's row key changes.
+
+A paper's PDF link reuses `AuthorPaperAccess`, the record that already holds Semantic Scholar's `openAccessPdf` object, so BioData keeps one record for it (review, 2026-12-10). Its access category and license are text kept as the source writes them, so a new category or license label never drops the link and is never read as another value; a round trip covers both. An earlier draft added `ArticlePdfLink` with an `OpenAccessStatus` vocabulary; both are gone. The name `AuthorPaperAccess` comes from the author papers family and reads oddly on an article; renaming it (for example to `PaperAccess`) would change its schema ID, so it is left for the PM to decide. An annotation kind outside the vocabulary is refused, because the consumer reads only the six listed kinds as a scope filter.
+
+`scripts/check-schema-compatibility.py` gains the concrete comparison `ArticleIndexing<Box<[biodata::Text]>>` that a public generic schema needs. Generated schemas and TypeScript come from `make update-schemas` and `make update-typescript`.
