@@ -1,6 +1,7 @@
 # 0041 — Family I records: civic and oncokb statements
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: b35626a941c51076a4b3d59b1cb7d150281c0ece
 
 ## Outcome
 
@@ -23,3 +24,15 @@ Only the "BioData half" of the paragraph above is this ticket. The types and the
 ## Proof
 
 - Proof: one round-trip test per new record from a recorded or synthetic value; `make gate`.
+
+## Report
+
+Added 16 public types, every field described, each with a schema ID (`make update-schemas`), TypeScript (`make update-typescript`), an object witness, a `schema_ids.rs` entry, a reconciliation row and a line in the neutral-types note.
+
+- `variant/statement/civic.rs`: `CivicProfile` (record, name, raw expression, subject, complex flag, members; no claims, so the drug route and the variant route hold the same record), `CivicProfileName`, `CivicMember` (gains `reference_build`, which the drug route's member added, so BioMCP's `DrugCivicMember` goes), `CivicStatement`, `CivicCommonStatement` (flattens `Statement`), `CivicNativeClaim`, `CivicTherapy`, and the `CivicStatus`, `CivicKind`, `CivicSignificance` and `CivicFeatureType` vocabularies. Each vocabulary keeps a value CIViC adds later as published; `CivicFeatureType` was a closed list in BioMCP and is now open too.
+- `variant/statement/record.rs`: `PublisherRecord` (namespace, identifier, link), the shape of BioMCP's own `SourceRecord`, which CIViC profiles, members and claims carry. BioMCP keeps `SourceRecord` for problems and headers (its closing ticket can make it a re-export).
+- `variant/statement/curated.rs`, neutral names, shapes only, no OncoKB data anywhere: `CuratedVariant` (resolved gene and alteration, release, curation flags), `CuratedImplication`, `TextCitation`, `DrugConcept`.
+- Reused, not duplicated: `CivicCondition` and OncoKB's tumor concept were `DiseaseConcept` field for field, so both use it; `Statement`, `Term`, `Attribution`, `Pmid`, `Curie`, `VariantRef` and `Identifier` as before. Family D's `CivicGene` and OncoKB gene records are untouched.
+- Left in BioMCP as wrappers, because BioMCP adds them: the allele match class, claim pages and counts of BioMCP's own query, the OncoKB request echo, and the OncoKB narrative text windows with their field names and positions.
+
+Proof: `crates/biodata/tests/values_civic_curated_contracts.rs` round-trips every record from synthetic values and checks that an unlisted CIViC status, kind, significance and feature type are kept, and that each claim type reads only its own vocabulary.

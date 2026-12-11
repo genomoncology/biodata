@@ -94,6 +94,11 @@ pub use variant::{
 };
 
 pub use variant::{
+    CivicCommonStatement, CivicFeatureType, CivicKind, CivicMember, CivicNativeClaim, CivicProfile,
+    CivicProfileName, CivicSignificance, CivicStatement, CivicStatus, CivicTherapy,
+    CuratedImplication, CuratedVariant, DrugConcept, PublisherRecord, TextCitation,
+};
+pub use variant::{
     GenotypeFilter, GnomadCounts, GnomadPopulation, PopulationDataType, PopulationFrequency,
     PopulationSex,
 };

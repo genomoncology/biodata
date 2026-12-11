@@ -11,6 +11,15 @@ mod haplotype;
 pub use haplotype::{ClinvarHaplotype, ClinvarHaplotypeMember};
 mod reference;
 pub use reference::{Curie, VariantRef};
+mod record;
+pub use record::PublisherRecord;
+mod civic;
+pub use civic::{
+    CivicCommonStatement, CivicFeatureType, CivicKind, CivicMember, CivicNativeClaim, CivicProfile,
+    CivicProfileName, CivicSignificance, CivicStatement, CivicStatus, CivicTherapy,
+};
+mod curated;
+pub use curated::{CuratedImplication, CuratedVariant, DrugConcept, TextCitation};
 crate::serde_object::object_record! {
     /// One source claim, kept in its own framework and context.
     #[derive(Clone, Debug, PartialEq, Eq)]
