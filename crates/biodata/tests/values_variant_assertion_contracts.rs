@@ -39,7 +39,7 @@ fn unknown_condition() -> Value {
 fn assessment() -> Value {
     json!({"criterion":"PM2","criterion_id":"SYN:1","criterion_iri":"https://example.org/criterion/1",
         "default_strength":"moderate","default_strength_id":"SYN:2",
-        "default_strength_iri":"https://example.org/strength/2","outcome":"Met","outcome_conflict":true,
+        "default_strength_iri":"https://example.org/strength/2","outcome":"Met",
         "outcome_id":"SYN:3","outcome_iri":"https://example.org/outcome/3"})
 }
 
@@ -100,9 +100,52 @@ fn record_scope_and_domain_keep_their_spellings() -> Result<(), serde_json::Erro
         "oncogenicity",
         "unclassified",
     ] {
-        round_trip::<biodata::AssertionDomain>(json!(domain))?;
+        round_trip::<biodata::ClassificationType>(json!(domain))?;
     }
     Ok(())
+}
+
+#[test]
+fn a_classification_type_clinvar_adds_later_keeps_its_element_name() -> Result<(), serde_json::Error>
+{
+    // Synthetic: ClinVar has no such element today.
+    let element = "SomaticPredispositionClassification";
+    let domain: biodata::ClassificationType = serde_json::from_value(json!(element))?;
+    assert!(
+        domain.is_unknown(),
+        "an unlisted type is not read as a known one"
+    );
+    assert_eq!(domain.as_str(), element);
+    assert!(
+        biodata::ClinvarClassificationCode::try_from(domain).is_err(),
+        "an unlisted type has no shared classification code"
+    );
+    let row = json!({"kind":"scv","domain":element,"statement_unmapped":true,
+        "unmapped":{"classification":"Predisposing",
+            "attribution":{"source":"ClinVar","record":"SCV000000001"}}});
+    round_trip::<biodata::VariantAssertion>(row)?;
+    Ok(())
+}
+
+#[test]
+fn the_shared_classification_code_and_the_type_use_one_spelling() {
+    for code in [
+        biodata::ClinvarClassificationCode::GERMLINE,
+        biodata::ClinvarClassificationCode::SOMATIC_CLINICAL_IMPACT,
+        biodata::ClinvarClassificationCode::ONCOGENICITY,
+    ] {
+        let domain = code.classification_type();
+        assert!(!domain.is_unknown());
+        assert_eq!(domain.as_str(), code.code());
+        assert_eq!(
+            biodata::ClinvarClassificationCode::try_from(domain),
+            Ok(code)
+        );
+    }
+    assert!(
+        biodata::ClinvarClassificationCode::try_from(biodata::ClassificationType::NoClassification)
+            .is_err()
+    );
 }
 
 #[test]

@@ -1,6 +1,6 @@
 //! ClinVar and ClinGen assertion rows kept at their native record and domain boundaries.
 use super::{AssertionCondition, AssertionDetail, Attribution, Statement};
-use crate::{Text, VcvId};
+use crate::{ClassificationType, Text, VcvId};
 #[cfg(feature = "serde")]
 use serde::Serialize;
 
@@ -12,8 +12,8 @@ crate::serde_object::object_record! {
     pub struct VariantAssertion {
         /// Scope of the publisher record that holds the assertion: aggregate, submission or expert-panel document.
         pub kind: AssertionKind,
-        /// Classification domain the publisher kept the assertion under.
-        pub domain: AssertionDomain,
+        /// ClinVar classification type the assertion sits under; an expert-panel document is germline. A type ClinVar adds later keeps its element name.
+        pub domain: ClassificationType,
         /// Accession of the publisher record, in the same place on mapped and unmapped rows.
         #[cfg_attr(
             feature = "serde",
@@ -119,20 +119,6 @@ crate::wire_enum! {
         Scv => "scv",
         /// ClinGen Evidence Repository expert-panel document.
         Erepo => "erepo",
-    }
-}
-
-crate::wire_enum! {
-    /// Classification domain a publisher keeps apart from the others. The record element that holds the classification decides it.
-    AssertionDomain {
-        /// Germline classification.
-        Germline => "germline",
-        /// Somatic clinical impact.
-        SomaticClinicalImpact => "somatic_clinical_impact",
-        /// Somatic oncogenicity.
-        Oncogenicity => "oncogenicity",
-        /// A ClinVar record with no classification assigned.
-        Unclassified => "unclassified",
     }
 }
 

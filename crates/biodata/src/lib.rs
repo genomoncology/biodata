@@ -89,8 +89,7 @@ pub use variant::{
 };
 pub use variant::{
     AssertionAssessment, AssertionCondition, AssertionConditionRelationship, AssertionDetail,
-    AssertionDocument, AssertionDomain, AssertionKind, ClinvarIncluded, UnmappedAssertion,
-    VariantAssertion,
+    AssertionDocument, AssertionKind, ClinvarIncluded, UnmappedAssertion, VariantAssertion,
 };
 
 mod number;

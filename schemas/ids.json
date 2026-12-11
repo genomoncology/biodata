@@ -179,10 +179,6 @@
     "schema_name": "AssertionDocument",
     "type": "AssertionDocument"
   },
-  "biodata.assertion-domain/1": {
-    "schema_name": "AssertionDomain",
-    "type": "AssertionDomain"
-  },
   "biodata.assertion-kind/1": {
     "schema_name": "AssertionKind",
     "type": "AssertionKind"
@@ -395,7 +391,7 @@
     "schema_name": "ClinvarClassificationCode",
     "type": "ClinvarClassificationCode"
   },
-  "biodata.clinvar-classification-type/1": {
+  "biodata.clinvar-classification-type/2": {
     "schema_name": "ClassificationType",
     "type": "ClassificationType"
   },

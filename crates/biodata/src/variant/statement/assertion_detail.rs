@@ -269,9 +269,6 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub outcome: Option<Text>,
-        /// True when the document's outcome identifier contradicts its own met or not-met wording.
-        #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "is_false"))]
-        pub outcome_conflict: bool,
         /// Outcome identifier the document gives, kept even when it conflicts with the wording.
         #[cfg_attr(
             feature = "serde",
