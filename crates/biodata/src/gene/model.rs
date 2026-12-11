@@ -23,8 +23,16 @@ crate::serde_object::object_record! {
         /// Ensembl gene identifier, if stated.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub ensembl_id: Option<EnsemblGeneId>,
-        /// HGNC record status.
-        pub status: GeneStatus,
+        /// HGNC record status, absent if HGNC gave one outside the listed statuses.
+        #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+        pub status: Option<GeneStatus>,
+        /// HGNC record status outside the listed statuses, kept as HGNC spells it while status
+        /// stays empty.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub unlisted_status: Option<Text>,
         /// HGNC locus group.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub locus_group: Option<LocusGroup>,
@@ -88,8 +96,17 @@ crate::serde_object::object_record! {
         pub hgnc_id: HgncId,
         /// Symbol the withdrawn record had.
         pub symbol: GeneSymbol,
-        /// Status HGNC's withdrawn file gives the record.
-        pub hgnc_status: HgncStatus,
+        /// Status HGNC's withdrawn file gives the record, absent if HGNC gave one outside the
+        /// listed statuses.
+        #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+        pub hgnc_status: Option<HgncStatus>,
+        /// Withdrawn-file status outside the listed statuses, kept as HGNC spells it while
+        /// hgnc_status stays empty.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub unlisted_hgnc_status: Option<Text>,
         /// Every HGNC record the withdrawn file names as a merge destination.
         #[cfg_attr(
             feature = "serde",

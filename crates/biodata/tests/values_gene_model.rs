@@ -22,7 +22,8 @@ fn gene() -> Result<Gene, Box<dyn std::error::Error>> {
         entrez_id: None,
         ensembl_id: None,
         name: Some(Text::new("BRAF name")?),
-        status: GeneStatus::Approved,
+        status: Some(GeneStatus::Approved),
+        unlisted_status: None,
         locus_group: Some(LocusGroup::ProteinCoding),
         locus_type: None,
         location: None,
@@ -44,6 +45,18 @@ fn gene_metadata_can_be_absent_without_losing_identity() -> Check {
     let missing_metadata = serde_json::to_value(missing_metadata)?;
     assert!(missing_metadata.get("name").is_none());
     assert!(missing_metadata.get("locus_group").is_none());
+    Ok(())
+}
+#[test]
+fn gene_keeps_a_status_hgnc_adds_later() -> Check {
+    let wire =
+        json!({"hgnc_id":"HGNC:1","symbol":"SYNTH1","unlisted_status":"Synthetic Later Status"});
+    // A record with a status HGNC adds later reads, and the status returns as HGNC spelled it.
+    let unlisted: Gene = serde_json::from_value(wire.clone())?;
+    assert_eq!(unlisted.status, None);
+    assert_eq!(serde_json::to_value(&unlisted)?, wire);
+    // A listed status keeps its spelling and JSON.
+    assert_eq!(serde_json::to_value(gene()?)?["status"], "approved");
     Ok(())
 }
 #[test]
