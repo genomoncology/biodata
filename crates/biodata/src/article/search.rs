@@ -1,8 +1,46 @@
 //! What literature services state when they find papers: citation intents, variant candidates
 //! and matching sentences.
-use crate::{License, Text};
+use crate::{Error, License, Text, text_value};
 #[cfg(feature = "serde")]
 use serde::Serialize;
+use std::{fmt, str::FromStr};
+
+/// LitVar's identifier for one variant record: `litvar@` and the record's own key.
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+pub struct LitVarId(Box<str>);
+impl LitVarId {
+    /// Borrow the identifier as LitVar writes it.
+    pub fn as_str(&self) -> &str {
+        &self.0
+    }
+}
+impl FromStr for LitVarId {
+    type Err = Error;
+    fn from_str(value: &str) -> Result<Self, Error> {
+        let key = value
+            .strip_prefix("litvar@")
+            .ok_or(Error::ArticleIdInvalid)?;
+        if key.is_empty()
+            || key.trim_end() != key
+            || value.chars().any(crate::text_control::unsafe_control)
+            || value.chars().count() > Text::MAX_CHARS
+        {
+            return Err(Error::ArticleIdInvalid);
+        }
+        Ok(Self(value.into()))
+    }
+}
+impl fmt::Display for LitVarId {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter.write_str(&self.0)
+    }
+}
+text_value!(
+    LitVarId,
+    "LitVarId",
+    r"^litvar@(?![\s\S]*[\x00-\x1f\x7f-\x9f\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069])[\s\S]*\S$",
+    "LitVar's identifier for one variant record: litvar@ and the record's own key."
+);
 
 crate::canonical_enum! {
     /// Reason a provider reports for one paper citing another.

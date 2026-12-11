@@ -19,6 +19,10 @@
     "schema_name": "AdverseEventReportSummary",
     "type": "AdverseEventReportSummary"
   },
+  "biodata.affiliation/1": {
+    "schema_name": "Affiliation",
+    "type": "Affiliation"
+  },
   "biodata.allele-key/1": {
     "schema_name": "AlleleKey",
     "type": "AlleleKey"
@@ -207,6 +211,30 @@
     "schema_name": "AnnotationKind",
     "type": "AnnotationKind"
   },
+  "biodata.article-access/1": {
+    "schema_name": "ArticleAccess",
+    "type": "ArticleAccess"
+  },
+  "biodata.article-body-block/1": {
+    "schema_name": "ArticleBodyBlock",
+    "type": "ArticleBodyBlock"
+  },
+  "biodata.article-body-context/1": {
+    "schema_name": "ArticleBodyContext",
+    "type": "ArticleBodyContext"
+  },
+  "biodata.article-body-excerpt/1": {
+    "schema_name": "ArticleBodyExcerpt",
+    "type": "ArticleBodyExcerpt"
+  },
+  "biodata.article-body-part-kind/1": {
+    "schema_name": "ArticleBodyPartKind",
+    "type": "ArticleBodyPartKind"
+  },
+  "biodata.article-body-part/1": {
+    "schema_name": "ArticleBodyPart",
+    "type": "ArticleBodyPart"
+  },
   "biodata.article-citation-counts/1": {
     "schema_name": "ArticleCitationCounts",
     "type": "ArticleCitationCounts"
@@ -215,6 +243,10 @@
     "schema_name": "ArticleCitation",
     "type": "ArticleCitation"
   },
+  "biodata.article-front-matter/1": {
+    "schema_name": "ArticleFrontMatter",
+    "type": "ArticleFrontMatter"
+  },
   "biodata.article-identity/2": {
     "schema_name": "ArticleIdentity",
     "type": "ArticleIdentity"
@@ -222,6 +254,14 @@
   "biodata.article-indexing/1": {
     "schema_name": "ArticleIndexing",
     "type": "ArticleIndexing<Box<[biodata::Text]>>"
+  },
+  "biodata.article-paragraph/1": {
+    "schema_name": "ArticleParagraph",
+    "type": "ArticleParagraph"
+  },
+  "biodata.article-reference/1": {
+    "schema_name": "ArticleReference",
+    "type": "ArticleReference"
   },
   "biodata.article-sentence/1": {
     "schema_name": "ArticleSentence",
@@ -414,6 +454,14 @@
   "biodata.cigar/1": {
     "schema_name": "Cigar",
     "type": "Cigar"
+  },
+  "biodata.citation-classification/1": {
+    "schema_name": "CitationClassification",
+    "type": "CitationClassification"
+  },
+  "biodata.citation-context/1": {
+    "schema_name": "CitationContext",
+    "type": "CitationContext"
   },
   "biodata.citation-intent/1": {
     "schema_name": "CitationIntent",
@@ -1479,6 +1527,10 @@
     "schema_name": "License",
     "type": "License"
   },
+  "biodata.lit-var-id/1": {
+    "schema_name": "LitVarId",
+    "type": "LitVarId"
+  },
   "biodata.litvar-candidate/1": {
     "schema_name": "LitVarCandidate",
     "type": "LitVarCandidate"
@@ -2162,6 +2214,14 @@
   "biodata.supplement-file/1": {
     "schema_name": "SupplementFile",
     "type": "SupplementFile"
+  },
+  "biodata.supplement-sheet-row/1": {
+    "schema_name": "SupplementSheetRow",
+    "type": "SupplementSheetRow"
+  },
+  "biodata.supplement-sheet/1": {
+    "schema_name": "SupplementSheet",
+    "type": "SupplementSheet"
   },
   "biodata.symbol-gene-ref/1": {
     "schema_name": "SymbolGeneRef",

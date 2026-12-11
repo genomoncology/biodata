@@ -31,6 +31,7 @@ fn public_schema_ids_have_unique_owners_and_keep_inherited_types() {
     schemas.extend(schema_group_gwas_population());
     schemas.extend(schema_group_drug_identity());
     schemas.extend(schema_group_article_sections());
+    schemas.extend(schema_group_article_values());
     schemas.extend(schema_group_civic_curated());
     schemas.extend(schema_group_variant_other());
     schemas.extend(schema_group_variant_assertions());
@@ -398,6 +399,26 @@ fn schema_group_article_sections() -> BTreeMap<&'static str, serde_json::Value> 
         schemars::schema_for!(biodata::ArticleIndexing).to_value(),
     );
     schemas
+}
+
+fn schema_group_article_values() -> BTreeMap<&'static str, serde_json::Value> {
+    group!(
+        Affiliation,
+        ArticleAccess,
+        ArticleBodyBlock,
+        ArticleBodyContext,
+        ArticleBodyExcerpt,
+        ArticleBodyPart,
+        ArticleBodyPartKind,
+        ArticleFrontMatter,
+        ArticleParagraph,
+        ArticleReference,
+        CitationClassification,
+        CitationContext,
+        LitVarId,
+        SupplementSheet,
+        SupplementSheetRow,
+    )
 }
 
 fn schema_group_civic_curated() -> BTreeMap<&'static str, serde_json::Value> {

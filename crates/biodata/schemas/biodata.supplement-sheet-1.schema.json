@@ -1,0 +1,32 @@
+{
+  "$defs": {
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.supplement-sheet/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One sheet of a supplementary spreadsheet.",
+  "properties": {
+    "name": {
+      "$ref": "#/$defs/Text",
+      "description": "The sheet's name in the workbook, or the reader's name for a text file's only sheet."
+    },
+    "rows": {
+      "description": "The sheet's last one-based row number, counting empty rows between filled ones.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "name",
+    "rows"
+  ],
+  "title": "SupplementSheet",
+  "type": "object"
+}

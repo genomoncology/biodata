@@ -1,0 +1,8 @@
+{
+  "$id": "biodata.lit-var-id/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "LitVar's identifier for one variant record: litvar@ and the record's own key.",
+  "pattern": "^litvar@(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])[\\s\\S]*\\S$",
+  "title": "LitVarId",
+  "type": "string"
+}

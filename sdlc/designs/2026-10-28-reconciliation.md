@@ -945,6 +945,21 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `CitationIntent` in `src/article/search.rs` | Ticket 0046: a provider's reason for one paper citing another. |
 | `LitVarCandidate` in `src/article/search.rs` | Ticket 0046: a variant a literature service offers for a search term. |
 | `ArticleSentence` in `src/article/search.rs` | Ticket 0046: a sentence a search service found resembling a query. |
+| `LitVarId` in `src/article/search.rs` | Ticket 0048: LitVar's identifier for one variant record. |
+| `Affiliation` in `src/article/sections.rs` | Ticket 0048: an institution an author lists, as the citation record writes it. |
+| `CitationClassification` in `src/article/citing.rs` | Ticket 0048: the intents (listed, and unlisted as spelled) and influential flag a citation index states for one citation. |
+| `CitationContext` in `src/article/citing.rs` | Ticket 0048: a passage of a citing paper that carries a citation, unchanged. |
+| `ArticleAccess` in `src/article/citing.rs` | Ticket 0048: an archive's open-access flag and stated license for a paper. |
+| `ArticleFrontMatter` in `src/article/body.rs` | Ticket 0048: the title and typed identifiers a full-text record states. |
+| `ArticleReference` in `src/article/body.rs` | Ticket 0048: one reference list entry with its own label, PMID and DOI. |
+| `ArticleParagraph` in `src/article/body.rs` | Ticket 0048: one body paragraph and the reference entries it cites. |
+| `ArticleBodyBlock` in `src/article/body.rs` | Ticket 0048: one body block's plain text, Markdown, citations and paragraphs. |
+| `ArticleBodyPartKind` in `src/article/body.rs` | Ticket 0048: whether a body part is a section or a table. |
+| `ArticleBodyPart` in `src/article/body.rs` | Ticket 0048: a body section's title or table's label, and its kind. |
+| `ArticleBodyContext` in `src/article/body.rs` | Ticket 0048: the headings above body text and a table's caption and column headings. |
+| `ArticleBodyExcerpt` in `src/article/body.rs` | Ticket 0048: a run of body text with the titles of the sections that hold it. |
+| `SupplementSheet` in `src/article/files.rs` | Ticket 0048: one supplementary spreadsheet sheet's name and last row number. |
+| `SupplementSheetRow` in `src/article/files.rs` | Ticket 0048: one supplementary spreadsheet row's number and cells. |
 | `PublisherRecord` in `src/variant/statement/record.rs` | Ticket 0041: a publisher's own entry: its identifier, issuing authority and link, as CIViC profiles, variants and claims carry it. |
 | `CivicProfile` in `src/variant/statement/civic.rs` | Ticket 0041: a CIViC molecular profile with its name, raw expression, subject, complex flag and every member variant, without its claims. |
 | `CivicProfileName` in `src/variant/statement/civic.rs` | Ticket 0041: a CIViC profile named by its identifier, name and complex flag only. |

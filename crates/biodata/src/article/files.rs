@@ -1,5 +1,5 @@
 //! What an article's publisher or archive states about its figures, files and copies.
-use crate::{Markdown, Text};
+use crate::{Markdown, SourceText, Text};
 #[cfg(feature = "serde")]
 use serde::Serialize;
 
@@ -67,5 +67,39 @@ crate::serde_object::object_record! {
         /// Whether the record holds the author's accepted manuscript.
         #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Option::is_none"))]
         pub manuscript: Option<bool>,
+    }
+}
+
+crate::serde_object::object_record! {
+    /// One sheet of a supplementary spreadsheet.
+    #[derive(Clone, Debug, PartialEq, Eq)]
+    #[cfg_attr(feature = "serde", derive(Serialize))]
+    #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+    pub struct SupplementSheet {
+        /// The sheet's name in the workbook, or the reader's name for a text file's only sheet.
+        pub name: Text,
+        /// The sheet's last one-based row number, counting empty rows between filled ones.
+        pub rows: u32,
+    }
+}
+
+crate::serde_object::object_record! {
+    /// One row of a supplementary spreadsheet, its cells in column order.
+    #[derive(Clone, Debug, PartialEq, Eq)]
+    #[cfg_attr(feature = "serde", derive(Serialize))]
+    #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+    pub struct SupplementSheetRow {
+        /// Name of the sheet holding the row, when the row is given apart from its sheet.
+        #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Option::is_none"))]
+        pub sheet: Option<Text>,
+        /// The row's one-based number in its sheet.
+        pub row: u32,
+        /// The row's cells as the file holds them, empty cells before filled columns included;
+        /// a reader that shows the row in pieces may leave them out.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "<[_]>::is_empty")
+        )]
+        pub cells: Box<[SourceText]>,
     }
 }

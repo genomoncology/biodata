@@ -431,8 +431,16 @@ plain_records! {
     AnnotatedEntity => biodata::AnnotatedEntity, json!({"kind":"gene","name":null,"count":1,"entrez_id":null,"mesh":null,"identifier":null,"hgvs":null,"rsid":null}), ["kind", "name", "count", "entrez_id", "mesh", "identifier", "hgvs", "rsid"];
     Article => biodata::Article, json!({"pmid": "1", "authors": []}), ["europepmc_id", "pmid", "doi", "pmcid", "semantic_scholar_id", "title", "book_title", "bookshelf_url", "journal", "date", "electronic_date", "types", "corrections", "authors", "abstract_parts"], flattened_record;
     ArticleCitation => biodata::ArticleCitation, json!({"pmid": "1", "author_count": 0, "types": [], "types_unknown": false}), ["pmid", "doi", "pmcid", "europepmc_id", "title", "journal", "date", "electronic_date", "types", "types_unknown", "first_author", "first_author_id", "author_count"];
+    ArticleAccess => biodata::ArticleAccess, json!({"open_access":null,"license":null}), ["open_access", "license"];
+    ArticleBodyBlock => biodata::ArticleBodyBlock, json!({"plain":"synthetic text","markdown":"synthetic *text*","references":[],"paragraphs":[]}), ["plain", "markdown", "references", "paragraphs"];
+    ArticleBodyContext => biodata::ArticleBodyContext, json!({"heading_path":[],"table_heading":null}), ["heading_path", "table_heading"];
+    ArticleBodyExcerpt => biodata::ArticleBodyExcerpt, json!({"markdown":"synthetic text","heading_path":[]}), ["markdown", "heading_path"];
+    ArticleBodyPart => biodata::ArticleBodyPart, json!({"title":null,"kind":"section"}), ["title", "kind"];
     ArticleCitationCounts => biodata::ArticleCitationCounts, json!({"cited_by":null,"cited_by_clinical":null,"references":null,"rcr":null}), ["cited_by", "cited_by_clinical", "references", "rcr"];
+    ArticleFrontMatter => biodata::ArticleFrontMatter, json!({"title":null,"identifiers":[]}), ["title", "identifiers"];
     ArticleIndexing => biodata::ArticleIndexing, json!({"mesh":[],"keywords":[],"affiliations":[],"orcids":[]}), ["mesh", "keywords", "affiliations", "orcids"];
+    ArticleParagraph => biodata::ArticleParagraph, json!({"markdown":"","references":[]}), ["markdown", "references"];
+    ArticleReference => biodata::ArticleReference, json!({"id":"synthetic-ref1","pmid":null,"doi":null}), ["id", "pmid", "doi"];
     ArticleSentence => biodata::ArticleSentence, json!({"license":null,"section":null,"text":null}), ["license", "section", "text"];
     ArticleTldr => biodata::ArticleTldr, json!({"text":null,"model":null,"machine_written":true,"cited_by":null,"influential_cited_by":null}), ["text", "model", "machine_written", "cited_by", "influential_cited_by"];
     AssertionAssessment => biodata::AssertionAssessment, json!({"criterion":null,"criterion_id":null,"criterion_iri":null,"default_strength":null,"default_strength_id":null,"default_strength_iri":null,"outcome":null,"outcome_id":null,"outcome_iri":null}), ["criterion", "criterion_id", "criterion_iri", "default_strength", "default_strength_id", "default_strength_iri", "outcome", "outcome_id", "outcome_iri"];
@@ -454,6 +462,7 @@ plain_records! {
     AuthorizationEvent => biodata::AuthorizationEvent, json!({"record":"CHEMBL1","product_number":null,"jurisdiction":null,"status":null,"kind":null,"dates":[],"indication":null,"attribution":{"approved":null,"published":null,"source":"synthetic text","record":null,"version":null,"release":null,"submitter":null,"evaluated":null,"url":null}}), ["record", "product_number", "jurisdiction", "status", "kind", "dates", "indication", "attribution"];
     CancerPtpm => biodata::CancerPtpm, json!({"tissue":"synthetic cancer","ptpm":{"value":1.5,"unit":"pTPM"}}), ["tissue", "ptpm"];
     CellLineChemblRecord => biodata::CellLineChemblRecord, json!({"id":"CHEMBL1","cell_id":{"namespace":"ChEMBL","id":1},"cellosaurus_id":"CVCL_0001","name":null,"description":null,"organism":null,"taxon":null,"tissue":null,"clo":null,"efo":null}), ["id", "cell_id", "cellosaurus_id", "name", "description", "organism", "taxon", "tissue", "clo", "efo"];
+    CitationClassification => biodata::CitationClassification, json!({"intents":null,"unlisted_intents":[],"influential":null}), ["intents", "unlisted_intents", "influential"];
     CellLineEntryDates => biodata::CellLineEntryDates, json!({"created":null,"updated":null,"version":null}), ["created", "updated", "version"];
     CellLineGene => biodata::CellLineGene, json!({"reference":{"namespace":"synthetic text","id":"synthetic text","label":null,"url":null,"category":null,"iri":null,"discontinued":null},"hgnc":null}), ["reference", "hgnc"];
     CellLineIdentity => biodata::CellLineIdentity, json!({"accession":"CVCL_0001","name":"synthetic text","category":"synthetic text","species":[],"diseases":[],"age":null,"sex":null}), ["accession", "name", "category", "species", "diseases", "age", "sex"];
@@ -677,6 +686,8 @@ plain_records! {
     StudyStructuralVariant => biodata::StudyStructuralVariant, json!({"sample_id":"synthetic text","site1_hugo_symbol":null,"site2_hugo_symbol":null,"variant_class":null,"event_info":null}), ["sample_id", "site1_hugo_symbol", "site2_hugo_symbol", "variant_class", "event_info"];
     Summary => biodata::Summary, json!({"text":"synthetic text","source":"refseq","dated":null}), ["text", "source", "dated"];
     SupplementFile => biodata::SupplementFile, json!({"name":"synthetic.csv","kind":"csv","label":null,"caption":null}), ["name", "kind", "label", "caption"];
+    SupplementSheet => biodata::SupplementSheet, json!({"name":"synthetic sheet","rows":0}), ["name", "rows"];
+    SupplementSheetRow => biodata::SupplementSheetRow, json!({"sheet":null,"row":1,"cells":[]}), ["sheet", "row", "cells"];
     Term => biodata::Term, json!({"label":"synthetic text","codings":[]}), ["label", "codings"];
     TextCitation => biodata::TextCitation, json!({"text":null,"link":null}), ["text", "link"];
     TissueNtpm => biodata::TissueNtpm, json!({"tissue":"synthetic tissue","ntpm":{"value":1.5,"unit":"nTPM"}}), ["tissue", "ntpm"];

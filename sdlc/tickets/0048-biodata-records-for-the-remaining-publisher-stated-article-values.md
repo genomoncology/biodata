@@ -1,6 +1,7 @@
 # 0048 — BioData records for the remaining publisher-stated article values
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: bfb1264b4e331314febecb0475e2ff0627beddaf
 
 ## Outcome
 
@@ -21,3 +22,16 @@ Family N's first move (ticket 0046 and its core pair) left 32 publisher-value fi
 ## Proof
 
 - Proof: one record or field per listed value with a sample from each source's saved reply; `make gate`.
+
+## Report
+
+New records and values, each with a schema ID, a schema ID test case, an object witness and a synthetic round trip in `crates/biodata/tests/values_article_values.rs`:
+
+- Search rows: `ArticleAccess` (an archive's open-access flag and stated license) and `CitationClassification` (a citation's intents, any reason outside the listed intents kept as text in `unlisted_intents`, and its influential flag; absent is not false). A row's iCite count reuses `ArticleCitationCounts`, which with `FiniteNumber` now implements `Eq`, so the consumer row keeps its equality.
+- Citing passages: `CitationContext`, the passage unchanged as the index supplies it, so a consumer's offsets into it stay exact.
+- `LitVarId`: `litvar@` and a non-empty key without trailing whitespace or unsafe controls; anything else is refused with the article ID code.
+- `Affiliation`: checked text for one affiliation, so a consumer can cap a list of them and still hold BioData values.
+- Full-text body: `ArticleFrontMatter` (title and typed identifiers), `ArticleReference` (a reference list entry's own label, PMID and DOI), `ArticleParagraph`, `ArticleBodyBlock` (a block's plain text, Markdown, cited labels and paragraphs), `ArticleBodyPart` with `ArticleBodyPartKind` (section or table), `ArticleBodyContext` (headings above body text and a table's caption and column headings) and `ArticleBodyExcerpt` (body Markdown with its headings). Paragraph and block text is `SourceText`, so an empty paragraph keeps its place.
+- Supplementary spreadsheets: `SupplementSheet` (name and last row number) and `SupplementSheetRow` (optional sheet name, row number and cells, empty cells kept).
+
+No existing schema changed shape, so no major version moved. Samples are synthetic rather than taken from the sources' saved replies, because this repository republishes no provider text.

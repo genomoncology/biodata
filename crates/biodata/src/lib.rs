@@ -136,6 +136,11 @@ pub use article::{
     PublicationRelation, PublicationRelationDirection, PublicationRelationKind, PublicationType,
 };
 pub use article::{
+    Affiliation, ArticleAccess, ArticleBodyBlock, ArticleBodyContext, ArticleBodyExcerpt,
+    ArticleBodyPart, ArticleBodyPartKind, ArticleFrontMatter, ArticleParagraph, ArticleReference,
+    CitationClassification, CitationContext, LitVarId, SupplementSheet, SupplementSheetRow,
+};
+pub use article::{
     AnnotatedEntity, AnnotationKind, ArticleCitationCounts, ArticleIndexing, ArticleSentence,
     ArticleTldr, CitationIntent, FigureCaption, LitVarCandidate, PmcRecordVersion, SupplementFile,
     SupplementFileKind,

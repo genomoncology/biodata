@@ -1,0 +1,16 @@
+{
+  "$id": "biodata.article-body-part-kind/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Whether a part of an article's body is one of its sections or one of its tables.",
+  "enum": [
+    "section",
+    "table"
+  ],
+  "title": "ArticleBodyPartKind",
+  "type": "string",
+  "x-enum-descriptions": [
+    " A section of the body.",
+    " A table with its caption and rows."
+  ],
+  "x-enum-open": true
+}

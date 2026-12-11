@@ -33,6 +33,47 @@ crate::serde_object::object_record! {
     }
 }
 
+/// An institution an author lists as an affiliation, as the citation record writes it.
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(transparent))]
+pub struct Affiliation(Text);
+impl Affiliation {
+    /// Borrow the affiliation as written.
+    pub fn as_str(&self) -> &str {
+        self.0.as_str()
+    }
+    /// The affiliation as checked text.
+    pub fn text(&self) -> &Text {
+        &self.0
+    }
+}
+impl From<Text> for Affiliation {
+    fn from(value: Text) -> Self {
+        Self(value)
+    }
+}
+impl std::fmt::Display for Affiliation {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        formatter.write_str(self.as_str())
+    }
+}
+#[cfg(feature = "schema")]
+impl schemars::JsonSchema for Affiliation {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "Affiliation".into()
+    }
+    fn json_schema(generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        let mut schema = <Text as schemars::JsonSchema>::json_schema(generator);
+        schema.insert(
+            "description".into(),
+            "An institution an author lists as an affiliation, as the citation record writes it."
+                .into(),
+        );
+        schema
+    }
+}
+
 crate::serde_object::object_record! {
     /// A machine-written one-sentence summary of a paper, with the provider's citation counts.
     #[derive(Clone, Debug, PartialEq, Eq)]
@@ -59,7 +100,7 @@ crate::serde_object::object_record! {
 crate::serde_object::object_record! {
     /// Citation counts a citation database reports for one PubMed paper; an absent count is
     /// never a confirmed zero.
-    #[derive(Clone, Debug, PartialEq)]
+    #[derive(Clone, Debug, PartialEq, Eq, Default)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct ArticleCitationCounts {

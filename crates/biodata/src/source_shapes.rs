@@ -212,6 +212,8 @@ pub enum TranscriptId {
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[cfg_attr(feature = "serde", serde(try_from = "f64", into = "f64"))]
 pub struct FiniteNumber(f64);
+// Every value is finite, never NaN, so equality is reflexive.
+impl Eq for FiniteNumber {}
 impl FiniteNumber {
     /// Refuse a NaN or infinity.
     pub fn new(value: f64) -> Result<Self, NumberError> {
