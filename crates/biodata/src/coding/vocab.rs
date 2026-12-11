@@ -181,19 +181,31 @@ codes!(frozen OncokbOncogenicityCode, "Oncogenicity code used by OncoKB." {
 });
 /// A ClinVar classification type that carries an actual classification.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct ClinvarClassificationCode(&'static str);
+pub struct ClinvarClassificationCode(Classified);
+
+// One byte, so every `Coding` stays small; the spellings are `ClassificationType`'s.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Classified {
+    Germline,
+    Somatic,
+    Oncogenicity,
+}
 
 impl ClinvarClassificationCode {
     /// Germline disease classification.
-    pub const GERMLINE: Self = Self("germline");
+    pub const GERMLINE: Self = Self(Classified::Germline);
     /// Somatic clinical impact classification.
-    pub const SOMATIC_CLINICAL_IMPACT: Self = Self("somatic_clinical_impact");
+    pub const SOMATIC_CLINICAL_IMPACT: Self = Self(Classified::Somatic);
     /// Oncogenicity classification.
-    pub const ONCOGENICITY: Self = Self("oncogenicity");
+    pub const ONCOGENICITY: Self = Self(Classified::Oncogenicity);
 
     /// Published code text, the same spelling `ClassificationType` uses.
     pub const fn code(self) -> &'static str {
-        self.0
+        match self.0 {
+            Classified::Germline => "germline",
+            Classified::Somatic => "somatic_clinical_impact",
+            Classified::Oncogenicity => "oncogenicity",
+        }
     }
 
     pub(super) fn from_code(code: &str) -> Option<Self> {
@@ -203,12 +215,16 @@ impl ClinvarClassificationCode {
             Self::ONCOGENICITY,
         ]
         .into_iter()
-        .find(|value| value.0 == code)
+        .find(|value| value.code() == code)
     }
 
     /// Existing ClinVar classification type.
     pub fn classification_type(self) -> ClassificationType {
-        ClassificationType::from(self.0.to_owned())
+        match self.0 {
+            Classified::Germline => ClassificationType::Germline,
+            Classified::Somatic => ClassificationType::Somatic,
+            Classified::Oncogenicity => ClassificationType::Oncogenicity,
+        }
     }
 }
 codes!(HpoInheritanceCode, "Mode of inheritance identified by a Human Phenotype Ontology accession." {
