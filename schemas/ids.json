@@ -747,7 +747,7 @@
     "schema_name": "DrugRecallClassification",
     "type": "DrugRecallClassification"
   },
-  "biodata.drug-recall-header/1": {
+  "biodata.drug-recall-header/3": {
     "schema_name": "DrugRecallHeader",
     "type": "DrugRecallHeader"
   },
@@ -779,7 +779,7 @@
     "schema_name": "DrugTargetRelation",
     "type": "DrugTargetRelation"
   },
-  "biodata.drug-who-row/1": {
+  "biodata.drug-who-row/3": {
     "schema_name": "DrugWhoRow",
     "type": "DrugWhoRow"
   },

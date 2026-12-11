@@ -32,3 +32,4 @@ Only the "BioData half" of the paragraph above is this ticket. The types and the
 - `PurpleBookProduct` and `PurpleBookDesignationCount` summarize one application's presentations in a release; they move because the Purple Book product row BioMCP returns is that summary, and BioData holds no other record for it.
 - Built on ticket 0044's records, whose exports share the same lines.
 - Proof: `tests/values_drug_regulatory_records.rs` round-trips one synthetic value per record, keeps unknown publisher values, and keeps a missing property list apart from an empty one; object-input witnesses and schema IDs cover every record.
+- `DrugWhoRow` and `DrugRecallHeader` are published at major 3, not 1: BioMCP published them as `biomcp.drug-who-row/2` and `biomcp.drug-recall-header/2`, and its schema check accepts a namespace move only to a higher major with a reviewed successor. Their fields are unchanged (PM, question 1106).
