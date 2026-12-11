@@ -8,5 +8,5 @@ export type DrugFdaIngredient = {
   /** Ingredient name as listed. */
   "name"?: Def_Text | null;
   /** Strength wording as listed. */
-  "strength"?: Def_Text | null;
+  "strength"?: Def_Text;
 };
