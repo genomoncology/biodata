@@ -603,6 +603,10 @@
     "schema_name": "ClinVarVariationId",
     "type": "ClinVarVariationId"
   },
+  "biodata.clinvar-variation-title/1": {
+    "schema_name": "ClinvarVariationTitle",
+    "type": "ClinvarVariationTitle"
+  },
   "biodata.coding-change/1": {
     "schema_name": "CodingChange",
     "type": "CodingChange"
@@ -891,6 +895,22 @@
     "schema_name": "DrugInteractionClaim",
     "type": "DrugInteractionClaim"
   },
+  "biodata.drug-interaction-level/1": {
+    "schema_name": "DrugInteractionLevel",
+    "type": "DrugInteractionLevel"
+  },
+  "biodata.drug-label-heading/1": {
+    "schema_name": "DrugLabelHeading",
+    "type": "DrugLabelHeading"
+  },
+  "biodata.drug-label-outline/1": {
+    "schema_name": "DrugLabelOutline",
+    "type": "DrugLabelOutline"
+  },
+  "biodata.drug-label-passage/1": {
+    "schema_name": "DrugLabelPassage",
+    "type": "DrugLabelPassage"
+  },
   "biodata.drug-label-reference/4": {
     "schema_name": "DrugLabelReference",
     "type": "DrugLabelReference"
@@ -923,7 +943,7 @@
     "schema_name": "DrugRecallNumber",
     "type": "DrugRecallNumber"
   },
-  "biodata.drug-record-details/1": {
+  "biodata.drug-record-details/2": {
     "schema_name": "DrugRecordDetails",
     "type": "DrugRecordDetails"
   },

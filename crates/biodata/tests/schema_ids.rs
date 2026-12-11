@@ -373,6 +373,10 @@ fn schema_group_drug_identity() -> BTreeMap<&'static str, serde_json::Value> {
     group!(
         AuthorizationDateRole,
         DrugIndication,
+        DrugInteractionLevel,
+        DrugLabelHeading,
+        DrugLabelOutline,
+        DrugLabelPassage,
         DrugLabelVersion,
         DrugMarketAuthorization,
         DrugRecordDetails,
@@ -479,6 +483,7 @@ fn schema_group_variant_assertions() -> BTreeMap<&'static str, serde_json::Value
         AssertionKind,
         ClassificationType,
         ClinvarIncluded,
+        ClinvarVariationTitle,
         UnmappedAssertion,
         VariantAssertion,
     )

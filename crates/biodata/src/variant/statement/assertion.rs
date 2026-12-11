@@ -108,6 +108,21 @@ crate::serde_object::object_record! {
     }
 }
 
+crate::serde_object::object_record! {
+    /// ClinVar's own title for a variation record, kept as published.
+    #[derive(Clone, Debug, PartialEq, Eq)]
+    #[cfg_attr(feature = "serde", derive(Serialize))]
+    #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+    pub struct ClinvarVariationTitle {
+        /// The variation's name as ClinVar gives it, including range records that have no small-variant HGVS; absent when ClinVar gives none.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub label: Option<Text>,
+    }
+}
+
 crate::wire_enum! {
     /// Scope of the publisher record an assertion row comes from. The row's place in the record decides it, not a publisher spelling.
     AssertionKind {

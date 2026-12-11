@@ -4,6 +4,7 @@ mod claims;
 mod id;
 mod identity;
 mod interaction;
+mod label;
 mod native;
 mod regulatory;
 mod target;
@@ -15,6 +16,7 @@ pub use identity::{
 };
 pub use regulatory::{AuthorizationDate, AuthorizationEvent};
 
-pub use interaction::DrugInteractionClaim;
+pub use interaction::{DrugInteractionClaim, DrugInteractionLevel};
+pub use label::{DrugLabelHeading, DrugLabelOutline, DrugLabelPassage};
 pub use native::{DrugDiseaseReference, DrugNativeReference, DrugNativeTarget, DrugStage};
 pub use target::DrugTargetRelation;

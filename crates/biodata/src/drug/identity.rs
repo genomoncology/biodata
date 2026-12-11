@@ -125,23 +125,35 @@ crate::serde_object::object_record! {
     }
 }
 crate::serde_object::object_record! {
-    /// What a drug record states besides its identity and links: its other names and its revision.
+    /// What a drug record states besides its identity and links: its other names, their kinds, and its revision.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct DrugRecordDetails {
-        /// Other names the record gives the drug, as published, without expansion from other sources.
+        /// Other names the record gives the drug, as published, of no kind listed beside them; each name appears in one list only.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[ _ ]>::is_empty")
         )]
         pub alternate_names: Box<[Text]>,
-        /// Those other names the record types as official, such as INN, USAN, BAN, JAN or FDA names.
+        /// Names the record types as official, such as INN, USAN, BAN, JAN or FDA names, as published.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[ _ ]>::is_empty")
         )]
         pub official_names: Box<[Text]>,
+        /// Names the record types as brand or trade names, and not as official, as published.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "<[ _ ]>::is_empty")
+        )]
+        pub brand_names: Box<[Text]>,
+        /// Names the record types as research or development codes, and not as official or brand names, as published.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "<[ _ ]>::is_empty")
+        )]
+        pub code_names: Box<[Text]>,
         /// Revision of the whole record as the publisher numbers it.
         #[cfg_attr(
             feature = "serde",

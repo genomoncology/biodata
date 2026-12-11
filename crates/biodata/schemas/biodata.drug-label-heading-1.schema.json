@@ -1,0 +1,25 @@
+{
+  "$defs": {
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.drug-label-heading/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One heading as the drug label prints it, numbering included.",
+  "properties": {
+    "heading": {
+      "$ref": "#/$defs/Text",
+      "description": "The heading exactly as the label gives it, such as `6.2 Postmarketing Experience`, or the field name the publisher files the text under."
+    }
+  },
+  "required": [
+    "heading"
+  ],
+  "title": "DrugLabelHeading",
+  "type": "object"
+}

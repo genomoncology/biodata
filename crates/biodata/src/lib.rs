@@ -103,7 +103,8 @@ pub use variant::{
 
 pub use variant::{
     AssertionAssessment, AssertionCondition, AssertionConditionRelationship, AssertionDetail,
-    AssertionDocument, AssertionKind, ClinvarIncluded, UnmappedAssertion, VariantAssertion,
+    AssertionDocument, AssertionKind, ClinvarIncluded, ClinvarVariationTitle, UnmappedAssertion,
+    VariantAssertion,
 };
 
 pub use variant::{
@@ -162,7 +163,8 @@ mod drug;
 pub use drug::{
     AuthorizationDate, AuthorizationDateRole, AuthorizationEvent, DrugDiseaseReference, DrugId,
     DrugIdentity, DrugIdentityLevel, DrugIdentityRelation, DrugIndication, DrugIndicationClaim,
-    DrugInteractionClaim, DrugLabelReference, DrugLabelSection, DrugLabelVersion,
+    DrugInteractionClaim, DrugInteractionLevel, DrugLabelHeading, DrugLabelOutline,
+    DrugLabelPassage, DrugLabelReference, DrugLabelSection, DrugLabelVersion,
     DrugMarketAuthorization, DrugNativeReference, DrugNativeTarget, DrugProduct, DrugRecordDetails,
     DrugStage, DrugTargetRelation,
 };

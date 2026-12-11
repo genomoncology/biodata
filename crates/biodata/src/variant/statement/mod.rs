@@ -12,7 +12,9 @@ pub use haplotype::{ClinvarHaplotype, ClinvarHaplotypeMember};
 mod reference;
 pub use reference::{Curie, VariantRef};
 mod assertion;
-pub use assertion::{AssertionKind, ClinvarIncluded, UnmappedAssertion, VariantAssertion};
+pub use assertion::{
+    AssertionKind, ClinvarIncluded, ClinvarVariationTitle, UnmappedAssertion, VariantAssertion,
+};
 mod assertion_detail;
 pub use assertion_detail::{
     AssertionAssessment, AssertionCondition, AssertionConditionRelationship, AssertionDetail,

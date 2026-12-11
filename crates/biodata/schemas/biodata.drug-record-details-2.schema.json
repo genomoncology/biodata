@@ -13,19 +13,33 @@
       "type": "string"
     }
   },
-  "$id": "biodata.drug-record-details/1",
+  "$id": "biodata.drug-record-details/2",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "What a drug record states besides its identity and links: its other names and its revision.",
+  "description": "What a drug record states besides its identity and links: its other names, their kinds, and its revision.",
   "properties": {
     "alternate_names": {
-      "description": "Other names the record gives the drug, as published, without expansion from other sources.",
+      "description": "Other names the record gives the drug, as published, of no kind listed beside them; each name appears in one list only.",
+      "items": {
+        "$ref": "#/$defs/Text"
+      },
+      "type": "array"
+    },
+    "brand_names": {
+      "description": "Names the record types as brand or trade names, and not as official, as published.",
+      "items": {
+        "$ref": "#/$defs/Text"
+      },
+      "type": "array"
+    },
+    "code_names": {
+      "description": "Names the record types as research or development codes, and not as official or brand names, as published.",
       "items": {
         "$ref": "#/$defs/Text"
       },
       "type": "array"
     },
     "official_names": {
-      "description": "Those other names the record types as official, such as INN, USAN, BAN, JAN or FDA names.",
+      "description": "Names the record types as official, such as INN, USAN, BAN, JAN or FDA names, as published.",
       "items": {
         "$ref": "#/$defs/Text"
       },

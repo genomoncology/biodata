@@ -933,6 +933,10 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `DrugMarketAuthorization` in `src/drug/authorization.rs` | Ticket 0044: one market's own authorization record for a drug name. |
 | `DrugRecordDetails` in `src/drug/identity.rs` | Ticket 0044: a drug record's other names, official names, revision and update date. |
 | `PgxDrugIdentity` in `src/pgx/cpic.rs` | Ticket 0044: one drug in CPIC's drug list and its ClinPGx accession. |
+| `DrugLabelHeading` in `src/drug/label.rs` | Ticket 0049: one heading as the drug label prints it, numbering included. |
+| `DrugLabelOutline` in `src/drug/label.rs` | Ticket 0049: the label's own recent major changes lines and section headings. |
+| `DrugLabelPassage` in `src/drug/label.rs` | Ticket 0049: the subsection heading above a passage in a drug label. |
+| `DrugInteractionLevel` in `src/drug/interaction.rs` | Ticket 0049: a drug interaction level as the source publishes it. |
 | `ArticleIndexing` in `src/article/sections.rs` | Ticket 0046: an article's MeSH headings, keywords, affiliations and ORCID identifiers from its citation record. |
 | `ArticleTldr` in `src/article/sections.rs` | Ticket 0046: a machine-written one-sentence summary of a paper, its model and the provider's citation counts. |
 | `ArticleCitationCounts` in `src/article/sections.rs` | Ticket 0046: citing, clinical-citing and reference counts and the final relative citation ratio for one PubMed paper. |
@@ -996,6 +1000,7 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `VariantAssertion` in `src/variant/statement/assertion.rs` | Ticket 0040: One ClinVar or ClinGen assertion row at its native record and domain boundary, with its statement, unmapped conclusion or detail. |
 | `UnmappedAssertion` in `src/variant/statement/assertion.rs` | Ticket 0040: A publisher conclusion and provenance kept when the statement form cannot carry its category. |
 | `ClinvarIncluded` in `src/variant/statement/assertion.rs` | Ticket 0040: A ClinVar record with no direct submissions and the VCV records that include it. |
+| `ClinvarVariationTitle` in `src/variant/statement/assertion.rs` | Ticket 0049: ClinVar's own title for a variation record. |
 | `AssertionKind` in `src/variant/statement/assertion.rs` | Ticket 0040: The record scope of an assertion row: VCV, RCV, SCV or evidence-repository document. |
 | `AssertionDetail` in `src/variant/statement/assertion_detail.rs` | Ticket 0040: Publisher detail of an assertion that the statement cannot hold. |
 | `AssertionCondition` in `src/variant/statement/assertion_detail.rs` | Ticket 0040: A named condition with optional database, accession, identifier and label. |
