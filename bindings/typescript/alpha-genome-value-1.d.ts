@@ -35,14 +35,18 @@ type Def_AlphaGenomeGene = {
 };
 /** The kind of a nonfinite scalar, with no missing-value meaning given to it. */
 type Def_AlphaGenomeNonfiniteKind = "nan" | "positive-infinity" | "negative-infinity";
-/** An ontology term as AlphaGenome identifies it: its vocabulary and numeric identifier. */
+/**
+ * An ontology term as AlphaGenome identifies it: its vocabulary and numeric identifier.
+ *
+ * A term whose vocabulary number is outside AlphaGenome's published list is kept on the
+ * track as `unlisted_ontology_namespace` and `unlisted_ontology_id`, so this identifier
+ * always names its vocabulary.
+ */
 type Def_AlphaGenomeOntology = {
   /** AlphaGenome's numeric identifier within the vocabulary. */
   "id": number;
-  /** AlphaGenome's ontology vocabulary; empty when AlphaGenome sends a number outside its list. */
-  "namespace"?: Def_AlphaGenomeOntologyType | null;
-  /** AlphaGenome's ontology vocabulary number when it is outside the published list. */
-  "unlisted_namespace"?: number | null;
+  /** AlphaGenome's ontology vocabulary. */
+  "namespace": Def_AlphaGenomeOntologyType;
 };
 /** AlphaGenome's ontology vocabulary. */
 type Def_AlphaGenomeOntologyType = "ONTOLOGY_TYPE_UNSPECIFIED" | "ONTOLOGY_TYPE_CLO" | "ONTOLOGY_TYPE_UBERON" | "ONTOLOGY_TYPE_CL" | "ONTOLOGY_TYPE_EFO" | "ONTOLOGY_TYPE_NTR";
@@ -81,6 +85,13 @@ type Def_AlphaGenomeTrack = {
   "transcription_factor_code"?: string | null;
   /** AlphaGenome's endedness number when it is outside the published list. */
   "unlisted_endedness"?: number | null;
+  /** AlphaGenome's numeric term identifier when its vocabulary number is outside the list. */
+  "unlisted_ontology_id"?: number | null;
+  /**
+   * AlphaGenome's ontology vocabulary number when it is outside the published list;
+   * `ontology_term` is then empty and `unlisted_ontology_id` holds the term's identifier.
+   */
+  "unlisted_ontology_namespace"?: number | null;
   /** AlphaGenome's track strand number when it is outside the published list. */
   "unlisted_strand"?: number | null;
 };

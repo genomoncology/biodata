@@ -15,7 +15,7 @@
   },
   "$id": "biodata.alpha-genome-ontology/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "An ontology term as AlphaGenome identifies it: its vocabulary and numeric identifier.",
+  "description": "An ontology term as AlphaGenome identifies it: its vocabulary and numeric identifier.\n\nA term whose vocabulary number is outside AlphaGenome's published list is kept on the\ntrack as `unlisted_ontology_namespace` and `unlisted_ontology_id`, so this identifier\nalways names its vocabulary.",
   "properties": {
     "id": {
       "description": "AlphaGenome's numeric identifier within the vocabulary.",
@@ -23,26 +23,12 @@
       "type": "integer"
     },
     "namespace": {
-      "anyOf": [
-        {
-          "$ref": "#/$defs/AlphaGenomeOntologyType"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "description": "AlphaGenome's ontology vocabulary; empty when AlphaGenome sends a number outside its list."
-    },
-    "unlisted_namespace": {
-      "description": "AlphaGenome's ontology vocabulary number when it is outside the published list.",
-      "format": "int64",
-      "type": [
-        "integer",
-        "null"
-      ]
+      "$ref": "#/$defs/AlphaGenomeOntologyType",
+      "description": "AlphaGenome's ontology vocabulary."
     }
   },
   "required": [
+    "namespace",
     "id"
   ],
   "title": "AlphaGenomeOntology",

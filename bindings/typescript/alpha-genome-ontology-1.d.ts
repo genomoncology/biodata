@@ -3,12 +3,16 @@
 
 /** AlphaGenome's ontology vocabulary. */
 type Def_AlphaGenomeOntologyType = "ONTOLOGY_TYPE_UNSPECIFIED" | "ONTOLOGY_TYPE_CLO" | "ONTOLOGY_TYPE_UBERON" | "ONTOLOGY_TYPE_CL" | "ONTOLOGY_TYPE_EFO" | "ONTOLOGY_TYPE_NTR";
-/** An ontology term as AlphaGenome identifies it: its vocabulary and numeric identifier. */
+/**
+ * An ontology term as AlphaGenome identifies it: its vocabulary and numeric identifier.
+ *
+ * A term whose vocabulary number is outside AlphaGenome's published list is kept on the
+ * track as `unlisted_ontology_namespace` and `unlisted_ontology_id`, so this identifier
+ * always names its vocabulary.
+ */
 export type AlphaGenomeOntology = {
   /** AlphaGenome's numeric identifier within the vocabulary. */
   "id": number;
-  /** AlphaGenome's ontology vocabulary; empty when AlphaGenome sends a number outside its list. */
-  "namespace"?: Def_AlphaGenomeOntologyType | null;
-  /** AlphaGenome's ontology vocabulary number when it is outside the published list. */
-  "unlisted_namespace"?: number | null;
+  /** AlphaGenome's ontology vocabulary. */
+  "namespace": Def_AlphaGenomeOntologyType;
 };

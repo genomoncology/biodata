@@ -133,7 +133,7 @@
       "type": "string"
     },
     "AlphaGenomeOntology": {
-      "description": "An ontology term as AlphaGenome identifies it: its vocabulary and numeric identifier.",
+      "description": "An ontology term as AlphaGenome identifies it: its vocabulary and numeric identifier.\n\nA term whose vocabulary number is outside AlphaGenome's published list is kept on the\ntrack as `unlisted_ontology_namespace` and `unlisted_ontology_id`, so this identifier\nalways names its vocabulary.",
       "properties": {
         "id": {
           "description": "AlphaGenome's numeric identifier within the vocabulary.",
@@ -141,26 +141,12 @@
           "type": "integer"
         },
         "namespace": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/AlphaGenomeOntologyType"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "description": "AlphaGenome's ontology vocabulary; empty when AlphaGenome sends a number outside its list."
-        },
-        "unlisted_namespace": {
-          "description": "AlphaGenome's ontology vocabulary number when it is outside the published list.",
-          "format": "int64",
-          "type": [
-            "integer",
-            "null"
-          ]
+          "$ref": "#/$defs/AlphaGenomeOntologyType",
+          "description": "AlphaGenome's ontology vocabulary."
         }
       },
       "required": [
+        "namespace",
         "id"
       ],
       "type": "object",
@@ -316,6 +302,22 @@
         },
         "unlisted_endedness": {
           "description": "AlphaGenome's endedness number when it is outside the published list.",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "unlisted_ontology_id": {
+          "description": "AlphaGenome's numeric term identifier when its vocabulary number is outside the list.",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "unlisted_ontology_namespace": {
+          "description": "AlphaGenome's ontology vocabulary number when it is outside the published list;\n`ontology_term` is then empty and `unlisted_ontology_id` holds the term's identifier.",
           "format": "int64",
           "type": [
             "integer",
