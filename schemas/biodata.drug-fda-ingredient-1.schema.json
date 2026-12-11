@@ -24,14 +24,7 @@
       "description": "Ingredient name as listed."
     },
     "strength": {
-      "anyOf": [
-        {
-          "$ref": "#/$defs/Text"
-        },
-        {
-          "type": "null"
-        }
-      ],
+      "$ref": "#/$defs/Text",
       "description": "Strength wording as listed."
     }
   },
