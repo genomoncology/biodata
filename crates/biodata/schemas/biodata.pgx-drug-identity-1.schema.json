@@ -1,0 +1,34 @@
+{
+  "$defs": {
+    "ClinPgxAccession": {
+      "description": "A ClinPGx object accession, distinct from the protein allele namespace PaId.",
+      "pattern": "^PA[1-9][0-9]*$",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.pgx-drug-identity/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One drug in CPIC's drug list: the name CPIC files its gene-drug pairs under, and its ClinPGx accession.",
+  "properties": {
+    "clinpgxid": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ClinPgxAccession"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "ClinPGx accession CPIC records for the drug."
+    },
+    "name": {
+      "description": "Drug name as CPIC's drug list states it.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "title": "PgxDrugIdentity",
+  "type": "object"
+}

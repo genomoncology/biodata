@@ -260,3 +260,16 @@ crate::serde_object::object_record! {
         pub lookupkey: Option<BTreeMap<super::PgxGeneKey, Box<str>>>,
     }
 }
+crate::serde_object::object_record! {
+    /// One drug in CPIC's drug list: the name CPIC files its gene-drug pairs under, and its ClinPGx accession.
+    #[derive(Clone, Debug, PartialEq, Eq)]
+    #[cfg_attr(feature = "serde", derive(Serialize))]
+    #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+    pub struct PgxDrugIdentity {
+        /// Drug name as CPIC's drug list states it.
+        pub name: Box<str>,
+        /// ClinPGx accession CPIC records for the drug.
+        #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+        pub clinpgxid: Option<ClinPgxAccession>,
+    }
+}

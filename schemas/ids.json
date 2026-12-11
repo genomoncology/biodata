@@ -231,6 +231,10 @@
     "schema_name": "AuthorPaperHeader",
     "type": "AuthorPaperHeader"
   },
+  "biodata.authorization-date-role/1": {
+    "schema_name": "AuthorizationDateRole",
+    "type": "AuthorizationDateRole"
+  },
   "biodata.authorization-date/3": {
     "schema_name": "AuthorizationDate",
     "type": "AuthorizationDate"
@@ -739,19 +743,23 @@
     "schema_name": "DrugIdentityLevel",
     "type": "DrugIdentityLevel"
   },
-  "biodata.drug-identity-relation/5": {
+  "biodata.drug-identity-relation/6": {
     "schema_name": "DrugIdentityRelation",
     "type": "DrugIdentityRelation"
   },
-  "biodata.drug-identity/4": {
+  "biodata.drug-identity/5": {
     "schema_name": "DrugIdentity",
     "type": "DrugIdentity"
   },
-  "biodata.drug-indication-claim/7": {
+  "biodata.drug-indication-claim/8": {
     "schema_name": "DrugIndicationClaim",
     "type": "DrugIndicationClaim"
   },
-  "biodata.drug-interaction-claim/7": {
+  "biodata.drug-indication/1": {
+    "schema_name": "DrugIndication",
+    "type": "DrugIndication"
+  },
+  "biodata.drug-interaction-claim/8": {
     "schema_name": "DrugInteractionClaim",
     "type": "DrugInteractionClaim"
   },
@@ -763,6 +771,14 @@
     "schema_name": "DrugLabelSection",
     "type": "DrugLabelSection"
   },
+  "biodata.drug-label-version/1": {
+    "schema_name": "DrugLabelVersion",
+    "type": "DrugLabelVersion"
+  },
+  "biodata.drug-market-authorization/1": {
+    "schema_name": "DrugMarketAuthorization",
+    "type": "DrugMarketAuthorization"
+  },
   "biodata.drug-native-reference/2": {
     "schema_name": "DrugNativeReference",
     "type": "DrugNativeReference"
@@ -771,7 +787,7 @@
     "schema_name": "DrugNativeTarget",
     "type": "DrugNativeTarget"
   },
-  "biodata.drug-product/5": {
+  "biodata.drug-product/6": {
     "schema_name": "DrugProduct",
     "type": "DrugProduct"
   },
@@ -779,11 +795,15 @@
     "schema_name": "DrugRecallNumber",
     "type": "DrugRecallNumber"
   },
+  "biodata.drug-record-details/1": {
+    "schema_name": "DrugRecordDetails",
+    "type": "DrugRecordDetails"
+  },
   "biodata.drug-stage/1": {
     "schema_name": "DrugStage",
     "type": "DrugStage"
   },
-  "biodata.drug-target-relation/7": {
+  "biodata.drug-target-relation/8": {
     "schema_name": "DrugTargetRelation",
     "type": "DrugTargetRelation"
   },
@@ -1602,6 +1622,10 @@
   "biodata.pgx-diplotype-result/1": {
     "schema_name": "PgxDiplotypeResult",
     "type": "PgxDiplotypeResult"
+  },
+  "biodata.pgx-drug-identity/1": {
+    "schema_name": "PgxDrugIdentity",
+    "type": "PgxDrugIdentity"
   },
   "biodata.pgx-drug-recommendation/1": {
     "schema_name": "PgxDrugRecommendation",
