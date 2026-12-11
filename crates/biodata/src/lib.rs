@@ -94,6 +94,11 @@ pub use variant::{
 };
 
 pub use variant::{
+    AssertionAssessment, AssertionCondition, AssertionConditionRelationship, AssertionDetail,
+    AssertionDocument, AssertionKind, ClinvarIncluded, UnmappedAssertion, VariantAssertion,
+};
+
+pub use variant::{
     CivicCommonStatement, CivicFeatureType, CivicKind, CivicMember, CivicNativeClaim, CivicProfile,
     CivicProfileName, CivicSignificance, CivicStatement, CivicStatus, CivicTherapy,
     CuratedImplication, CuratedVariant, DrugConcept, PublisherRecord, TextCitation,

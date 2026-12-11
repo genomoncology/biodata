@@ -25,20 +25,18 @@ impl std::fmt::Display for ClinVarValueError {
 }
 impl std::error::Error for ClinVarValueError {}
 
-/// The kind of classification reported by ClinVar.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-#[cfg_attr(feature = "serde", derive(serde::Serialize))]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
-#[cfg_attr(feature = "schema", schemars(transform = crate::schema_pattern::closed_choice))]
-pub enum ClassificationType {
-    /// Germline disease classification.
-    Germline,
-    /// Somatic clinical impact classification.
-    Somatic,
-    /// Oncogenicity classification.
-    Oncogenicity,
-    /// Publisher states that no classification was supplied.
-    NoClassification,
+crate::native_enum! {
+    /// The kind of classification reported by ClinVar, which ClinVar keeps in its own record element. A kind ClinVar adds later keeps the name of its element, such as `SomaticPredispositionClassification`.
+    ClassificationType {
+        /// Germline disease classification.
+        Germline => "germline",
+        /// Somatic clinical impact classification.
+        Somatic => "somatic_clinical_impact",
+        /// Oncogenicity classification.
+        Oncogenicity => "oncogenicity",
+        /// Publisher states that no classification was supplied.
+        NoClassification => "unclassified",
+    }
 }
 
 /// Publisher review status for an aggregate or submitted classification.

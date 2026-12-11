@@ -235,6 +235,30 @@
     "schema_name": "Article",
     "type": "Article<Box<[biodata::Text]>>"
   },
+  "biodata.assertion-assessment/1": {
+    "schema_name": "AssertionAssessment",
+    "type": "AssertionAssessment"
+  },
+  "biodata.assertion-condition-relationship/1": {
+    "schema_name": "AssertionConditionRelationship",
+    "type": "AssertionConditionRelationship"
+  },
+  "biodata.assertion-condition/1": {
+    "schema_name": "AssertionCondition",
+    "type": "AssertionCondition"
+  },
+  "biodata.assertion-detail/1": {
+    "schema_name": "AssertionDetail",
+    "type": "AssertionDetail"
+  },
+  "biodata.assertion-document/1": {
+    "schema_name": "AssertionDocument",
+    "type": "AssertionDocument"
+  },
+  "biodata.assertion-kind/1": {
+    "schema_name": "AssertionKind",
+    "type": "AssertionKind"
+  },
   "biodata.attribution/1": {
     "schema_name": "Attribution",
     "type": "Attribution"
@@ -507,7 +531,7 @@
     "schema_name": "ClinvarClassificationCode",
     "type": "ClinvarClassificationCode"
   },
-  "biodata.clinvar-classification-type/1": {
+  "biodata.clinvar-classification-type/2": {
     "schema_name": "ClassificationType",
     "type": "ClassificationType"
   },
@@ -518,6 +542,10 @@
   "biodata.clinvar-haplotype/1": {
     "schema_name": "ClinvarHaplotype",
     "type": "ClinvarHaplotype"
+  },
+  "biodata.clinvar-included/1": {
+    "schema_name": "ClinvarIncluded",
+    "type": "ClinvarIncluded"
   },
   "biodata.clinvar-review-status/1": {
     "schema_name": "ClinvarReviewStatusCode",
@@ -2287,6 +2315,10 @@
     "schema_name": "UniProtIsoform",
     "type": "UniProtIsoform"
   },
+  "biodata.unmapped-assertion/1": {
+    "schema_name": "UnmappedAssertion",
+    "type": "UnmappedAssertion"
+  },
   "biodata.vaers-notice/1": {
     "schema_name": "VaersNotice",
     "type": "VaersNotice"
@@ -2302,6 +2334,10 @@
   "biodata.vaers-table/1": {
     "schema_name": "VaersTable",
     "type": "VaersTable"
+  },
+  "biodata.variant-assertion/1": {
+    "schema_name": "VariantAssertion",
+    "type": "VariantAssertion"
   },
   "biodata.variant-id/3": {
     "schema_name": "VariantId",

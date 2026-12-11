@@ -955,6 +955,15 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `HotspotAlternate` in `src/variant/hotspot.rs` | Ticket 0042: one alternate amino acid at a hotspot residue and its count. |
 | `PredictorContext` in `src/variant/predictor.rs` | Ticket 0042: the values a source gives under one context field path, unaligned. |
 | `VariantTranscript` in `src/variant/transcript_annotation.rs` | Ticket 0042: one transcript with the coding and protein notation an annotation component pairs with it. |
+| `VariantAssertion` in `src/variant/statement/assertion.rs` | Ticket 0040: One ClinVar or ClinGen assertion row at its native record and domain boundary, with its statement, unmapped conclusion or detail. |
+| `UnmappedAssertion` in `src/variant/statement/assertion.rs` | Ticket 0040: A publisher conclusion and provenance kept when the statement form cannot carry its category. |
+| `ClinvarIncluded` in `src/variant/statement/assertion.rs` | Ticket 0040: A ClinVar record with no direct submissions and the VCV records that include it. |
+| `AssertionKind` in `src/variant/statement/assertion.rs` | Ticket 0040: The record scope of an assertion row: VCV, RCV, SCV or evidence-repository document. |
+| `AssertionDetail` in `src/variant/statement/assertion_detail.rs` | Ticket 0040: Publisher detail of an assertion that the statement cannot hold. |
+| `AssertionCondition` in `src/variant/statement/assertion_detail.rs` | Ticket 0040: A named condition with optional database, accession, identifier and label. |
+| `AssertionConditionRelationship` in `src/variant/statement/assertion_detail.rs` | Ticket 0040: A trait relationship the publisher states, with the conditions on each side. |
+| `AssertionDocument` in `src/variant/statement/assertion_detail.rs` | Ticket 0040: Facts of a ClinGen Evidence Repository interpretation document. |
+| `AssertionAssessment` in `src/variant/statement/assertion_detail.rs` | Ticket 0040: One criterion assessment in an evidence-repository document. |
 
 ## Approved author namespace removal
 
