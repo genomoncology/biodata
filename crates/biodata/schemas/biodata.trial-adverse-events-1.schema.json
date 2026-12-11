@@ -1,0 +1,30 @@
+{
+  "$id": "biodata.trial-adverse-events/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "How the trial collected adverse events, stated once for all event records.",
+  "properties": {
+    "description": {
+      "description": "Registry description of how adverse events were defined or collected.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "frequencyThreshold": {
+      "description": "Frequency in percent above which other adverse events were reported, as written.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "timeFrame": {
+      "description": "Period over which adverse events were collected, in the registry's words.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "title": "TrialAdverseEvents",
+  "type": "object"
+}

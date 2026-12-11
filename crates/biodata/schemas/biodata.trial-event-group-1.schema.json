@@ -1,0 +1,84 @@
+{
+  "$id": "biodata.trial-event-group/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One adverse-event group with the counts the registry reports for it; no rates are\nderived.",
+  "properties": {
+    "deathsNumAffected": {
+      "description": "Participants in the group who died, as reported.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "deathsNumAtRisk": {
+      "description": "Participants in the group at risk of death, as reported.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "description": {
+      "description": "Registry description of the group.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "id": {
+      "description": "Registry group ID, such as EG000, that event statistics refer to.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "otherNumAffected": {
+      "description": "Participants in the group with another adverse event, as reported.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "otherNumAtRisk": {
+      "description": "Participants in the group at risk of another adverse event, as reported.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "seriousNumAffected": {
+      "description": "Participants in the group with a serious adverse event, as reported.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "seriousNumAtRisk": {
+      "description": "Participants in the group at risk of a serious adverse event, as reported.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "title": {
+      "description": "Title of the group.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "title": "TrialEventGroup",
+  "type": "object"
+}

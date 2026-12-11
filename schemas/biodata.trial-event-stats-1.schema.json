@@ -1,0 +1,43 @@
+{
+  "$id": "biodata.trial-event-stats/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One group's counts for an adverse-event term, as reported.",
+  "properties": {
+    "groupId": {
+      "description": "Registry group ID the counts belong to.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "numAffected": {
+      "description": "Participants in the group with the event.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "numAtRisk": {
+      "description": "Participants in the group at risk of the event.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "numEvents": {
+      "description": "Number of events in the group.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    }
+  },
+  "title": "TrialEventStats",
+  "type": "object"
+}

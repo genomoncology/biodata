@@ -839,6 +839,29 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `TrialOrganization` in `src/trial_organization.rs` | Ticket 0037: an organization a trial registry lists, with `TrialCoordinates`. |
 | `BiomarkerConcept` in `src/biomarker.rs` | Ticket 0037: an NCIt biomarker concept's codes, name, categories and trial count. |
 | `BiomarkerConceptDetail` in `src/biomarker.rs` | Ticket 0037: a biomarker concept with its synonyms, hierarchy and eligibility uses. |
+| `TrialProtocolSummary` in `src/trial_detail.rs` | Ticket 0043: the protocol values a registry search row shows beside the trial's identity (titles, status, stop reason, phases, purpose, sponsor, key dates, results flag, URL); `TrialProtocol` holds it flattened, so the protocol's JSON keeps its field names. |
+| `TrialEnrollment` in `src/trial_results.rs` | Ticket 0043: Registered enrollment count with the registry's actual or estimated qualifier, and any other qualifier kept as published. |
+| `TrialResultRecord` in `src/trial_results.rs` | Ticket 0043: One whole record of a trial's posted results, tagged by kind: outcome, flow, baseline or adverse event. |
+| `TrialPostedOutcome` in `src/trial_results.rs` | Ticket 0043: A posted outcome measure with its groups, denominators, values and analyses. |
+| `TrialResultGroup` in `src/trial_results.rs` | Ticket 0043: An arm or comparison group of the posted results, named by its registry group ID. |
+| `TrialResultDenominator` in `src/trial_results.rs` | Ticket 0043: The number analyzed in each group for one unit. |
+| `TrialResultCount` in `src/trial_results.rs` | Ticket 0043: One group's reported count, kept as the registry's string. |
+| `TrialResultClass` in `src/trial_results.rs` | Ticket 0043: One row of reported values with its categories. |
+| `TrialResultCategory` in `src/trial_results.rs` | Ticket 0043: One category of a row with its values by group. |
+| `TrialResultMeasurement` in `src/trial_results.rs` | Ticket 0043: One group's reported value with its spread or limits, as strings. |
+| `TrialResultAnalysis` in `src/trial_results.rs` | Ticket 0043: One posted statistical analysis and the groups it compares. |
+| `TrialAdverseEvents` in `src/trial_results.rs` | Ticket 0043: How the trial collected adverse events. |
+| `TrialEventGroup` in `src/trial_results.rs` | Ticket 0043: An adverse-event group with its reported death, serious and other counts. |
+| `TrialEvent` in `src/trial_results.rs` | Ticket 0043: One adverse-event term with its statistics by group. |
+| `TrialEventStats` in `src/trial_results.rs` | Ticket 0043: One group's counts for an adverse-event term. |
+| `TrialParticipantFlow` in `src/trial_results.rs` | Ticket 0043: Participant-flow recruitment and pre-assignment notes. |
+| `TrialFlowPeriod` in `src/trial_results.rs` | Ticket 0043: One participant-flow period with its milestones and dropout reasons. |
+| `TrialFlowMilestone` in `src/trial_results.rs` | Ticket 0043: One milestone of a flow period with its counts by group. |
+| `TrialFlowAchievement` in `src/trial_results.rs` | Ticket 0043: Participants reaching a milestone in one flow group. |
+| `TrialFlowDrop` in `src/trial_results.rs` | Ticket 0043: One reason participants did not complete a flow period. |
+| `TrialFlowReason` in `src/trial_results.rs` | Ticket 0043: Participants leaving for one reason in one flow group. |
+| `TrialBaseline` in `src/trial_results.rs` | Ticket 0043: The baseline analysis population and its denominators. |
+| `TrialBaselineMeasure` in `src/trial_results.rs` | Ticket 0043: One baseline characteristic with its values by group. |
 | `CancerPtpm` in `src/gene/expression.rs` | Ticket 0036: one cancer's Human Protein Atlas RNA abundance in pTPM. |
 | `CivicGene` in `src/gene/annotations.rs` | Ticket 0036: CIViC's gene-level entry without evidence or variant lists. |
 | `ClinGenActionabilityPair` in `src/gene/clingen.rs` | Ticket 0036: a ClinGen actionability outcome-intervention pair and its scores. |

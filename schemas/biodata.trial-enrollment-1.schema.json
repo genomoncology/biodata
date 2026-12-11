@@ -1,0 +1,46 @@
+{
+  "$defs": {
+    "TrialDateKind": {
+      "description": "Registry date qualifier, without local interpretation.",
+      "enum": [
+        "ACTUAL",
+        "ESTIMATED"
+      ],
+      "type": "string"
+    }
+  },
+  "$id": "biodata.trial-enrollment/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Registered enrollment with the registry's own actual or estimated qualifier; never a\nderived number.",
+  "properties": {
+    "count": {
+      "description": "Participants enrolled, or expected to enroll when estimated, as registered.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "kind": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TrialDateKind"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The registry's actual or estimated qualifier, the same pair it uses for dates."
+    },
+    "unlisted_kind": {
+      "description": "Registry qualifier that is neither actual nor estimated, kept as published while kind\nstays empty.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "count"
+  ],
+  "title": "TrialEnrollment",
+  "type": "object"
+}

@@ -56,7 +56,7 @@ pub use trial::{CtgovStudyType, CtgovTrialPhase, CtgovTrialStatus, NctId, TrialS
 mod trial_detail;
 pub use trial_detail::{
     TrialAgeBound, TrialArm, TrialEligibility, TrialIdentifier, TrialIntervention, TrialOutcome,
-    TrialOutcomeKind, TrialProtocol,
+    TrialOutcomeKind, TrialProtocol, TrialProtocolSummary,
 };
 
 pub use trial_detail::{TrialDate, TrialDateKind};
@@ -84,6 +84,14 @@ mod trial_organization;
 pub use trial_organization::TrialOrganization;
 mod biomarker;
 pub use biomarker::{BiomarkerConcept, BiomarkerConceptDetail};
+mod trial_results;
+pub use trial_results::{
+    TrialAdverseEvents, TrialBaseline, TrialBaselineMeasure, TrialEnrollment, TrialEvent,
+    TrialEventGroup, TrialEventStats, TrialFlowAchievement, TrialFlowDrop, TrialFlowMilestone,
+    TrialFlowPeriod, TrialFlowReason, TrialParticipantFlow, TrialPostedOutcome,
+    TrialResultAnalysis, TrialResultCategory, TrialResultClass, TrialResultCount,
+    TrialResultDenominator, TrialResultGroup, TrialResultMeasurement, TrialResultRecord,
+};
 
 pub use variant::{
     AcmgAmp2015Code, AmpAscoCap2017LevelCode, AmpAscoCap2017TierCode, Attribution,

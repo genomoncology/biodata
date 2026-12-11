@@ -2195,13 +2195,25 @@
     "schema_name": "TranscriptReference",
     "type": "TranscriptReference"
   },
+  "biodata.trial-adverse-events/1": {
+    "schema_name": "TrialAdverseEvents",
+    "type": "TrialAdverseEvents"
+  },
   "biodata.trial-age-bound/1": {
     "schema_name": "TrialAgeBound",
     "type": "TrialAgeBound"
   },
-  "biodata.trial-arm/1": {
+  "biodata.trial-arm/2": {
     "schema_name": "TrialArm",
     "type": "TrialArm"
+  },
+  "biodata.trial-baseline-measure/1": {
+    "schema_name": "TrialBaselineMeasure",
+    "type": "TrialBaselineMeasure"
+  },
+  "biodata.trial-baseline/1": {
+    "schema_name": "TrialBaseline",
+    "type": "TrialBaseline"
   },
   "biodata.trial-biomarker/1": {
     "schema_name": "TrialBiomarker",
@@ -2227,7 +2239,7 @@
     "schema_name": "TrialCriterion",
     "type": "TrialCriterion"
   },
-  "biodata.trial-date/1": {
+  "biodata.trial-date/2": {
     "schema_name": "TrialDate",
     "type": "TrialDate"
   },
@@ -2243,9 +2255,45 @@
     "schema_name": "TrialDocument",
     "type": "TrialDocument"
   },
-  "biodata.trial-eligibility/1": {
+  "biodata.trial-eligibility/2": {
     "schema_name": "TrialEligibility",
     "type": "TrialEligibility"
+  },
+  "biodata.trial-enrollment/1": {
+    "schema_name": "TrialEnrollment",
+    "type": "TrialEnrollment"
+  },
+  "biodata.trial-event-group/1": {
+    "schema_name": "TrialEventGroup",
+    "type": "TrialEventGroup"
+  },
+  "biodata.trial-event-stats/1": {
+    "schema_name": "TrialEventStats",
+    "type": "TrialEventStats"
+  },
+  "biodata.trial-event/1": {
+    "schema_name": "TrialEvent",
+    "type": "TrialEvent"
+  },
+  "biodata.trial-flow-achievement/1": {
+    "schema_name": "TrialFlowAchievement",
+    "type": "TrialFlowAchievement"
+  },
+  "biodata.trial-flow-drop/1": {
+    "schema_name": "TrialFlowDrop",
+    "type": "TrialFlowDrop"
+  },
+  "biodata.trial-flow-milestone/1": {
+    "schema_name": "TrialFlowMilestone",
+    "type": "TrialFlowMilestone"
+  },
+  "biodata.trial-flow-period/1": {
+    "schema_name": "TrialFlowPeriod",
+    "type": "TrialFlowPeriod"
+  },
+  "biodata.trial-flow-reason/1": {
+    "schema_name": "TrialFlowReason",
+    "type": "TrialFlowReason"
   },
   "biodata.trial-identifier/1": {
     "schema_name": "TrialIdentifier",
@@ -2255,7 +2303,7 @@
     "schema_name": "TrialInterventionConcept",
     "type": "TrialInterventionConcept"
   },
-  "biodata.trial-intervention/1": {
+  "biodata.trial-intervention/2": {
     "schema_name": "TrialIntervention",
     "type": "TrialIntervention"
   },
@@ -2275,13 +2323,57 @@
     "schema_name": "TrialOutcome",
     "type": "TrialOutcome"
   },
-  "biodata.trial-protocol/1": {
+  "biodata.trial-participant-flow/1": {
+    "schema_name": "TrialParticipantFlow",
+    "type": "TrialParticipantFlow"
+  },
+  "biodata.trial-posted-outcome/1": {
+    "schema_name": "TrialPostedOutcome",
+    "type": "TrialPostedOutcome"
+  },
+  "biodata.trial-protocol-summary/1": {
+    "schema_name": "TrialProtocolSummary",
+    "type": "TrialProtocolSummary"
+  },
+  "biodata.trial-protocol/2": {
     "schema_name": "TrialProtocol",
     "type": "TrialProtocol"
   },
   "biodata.trial-reference/1": {
     "schema_name": "TrialReference",
     "type": "TrialReference"
+  },
+  "biodata.trial-result-analysis/1": {
+    "schema_name": "TrialResultAnalysis",
+    "type": "TrialResultAnalysis"
+  },
+  "biodata.trial-result-category/1": {
+    "schema_name": "TrialResultCategory",
+    "type": "TrialResultCategory"
+  },
+  "biodata.trial-result-class/1": {
+    "schema_name": "TrialResultClass",
+    "type": "TrialResultClass"
+  },
+  "biodata.trial-result-count/1": {
+    "schema_name": "TrialResultCount",
+    "type": "TrialResultCount"
+  },
+  "biodata.trial-result-denominator/1": {
+    "schema_name": "TrialResultDenominator",
+    "type": "TrialResultDenominator"
+  },
+  "biodata.trial-result-group/1": {
+    "schema_name": "TrialResultGroup",
+    "type": "TrialResultGroup"
+  },
+  "biodata.trial-result-measurement/1": {
+    "schema_name": "TrialResultMeasurement",
+    "type": "TrialResultMeasurement"
+  },
+  "biodata.trial-result-record/1": {
+    "schema_name": "TrialResultRecord",
+    "type": "TrialResultRecord"
   },
   "biodata.trial-site-summary/1": {
     "schema_name": "TrialSiteSummary",
