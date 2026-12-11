@@ -938,6 +938,23 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `CuratedImplication` in `src/variant/statement/curated.rs` | Ticket 0041: a therapeutic, diagnostic or prognostic implication a knowledge base states for an alteration group in a tumor type (shape only). |
 | `TextCitation` in `src/variant/statement/curated.rs` | Ticket 0041: a citation given as text and a link rather than a PubMed identifier. |
 | `DrugConcept` in `src/variant/statement/curated.rs` | Ticket 0041: a drug whose label and identifier are supplied independently. |
+| `AlphaGenomeOntology` in `src/variant/alphagenome.rs` | Ticket 0042: an ontology term as AlphaGenome identifies it, with any vocabulary number outside the list kept as sent. |
+| `AlphaGenomeBiosample` in `src/variant/alphagenome.rs` | Ticket 0042: the biosample AlphaGenome names for a track. |
+| `AlphaGenomeTrack` in `src/variant/alphagenome.rs` | Ticket 0042: AlphaGenome's description of one output track; a strand or endedness number outside the list is kept, never dropping the track. |
+| `AlphaGenomeGene` in `src/variant/alphagenome.rs` | Ticket 0042: AlphaGenome's description of the gene for one score tensor row. |
+| `AlphaGenomeValue` in `src/variant/alphagenome.rs` | Ticket 0042: one AlphaGenome score with its tensor place, track and gene. |
+| `AlphaGenomeScalar` in `src/variant/alphagenome.rs` | Ticket 0042: one AlphaGenome scalar: a finite number, or the named kind of a nonfinite value. |
+| `AlphaGenomeStrand` in `src/variant/alphagenome/vocabulary.rs` | Ticket 0042: AlphaGenome's strand vocabulary. |
+| `AlphaGenomeOntologyType` in `src/variant/alphagenome/vocabulary.rs` | Ticket 0042: AlphaGenome's ontology vocabulary. |
+| `AlphaGenomeBiosampleType` in `src/variant/alphagenome/vocabulary.rs` | Ticket 0042: AlphaGenome's biosample category vocabulary. |
+| `AlphaGenomeEndedness` in `src/variant/alphagenome/vocabulary.rs` | Ticket 0042: AlphaGenome's sequencing endedness vocabulary. |
+| `AlphaGenomeDataType` in `src/variant/alphagenome/vocabulary.rs` | Ticket 0042: how AlphaGenome stores a score tensor's scalars. |
+| `AlphaGenomeNonfiniteKind` in `src/variant/alphagenome/vocabulary.rs` | Ticket 0042: the kind of a nonfinite scalar. |
+| `CosmicRecord` in `src/variant/cosmic.rs` | Ticket 0042: the shape of a COSMIC record as an aggregator carries it, with its GRCh37 interval; no COSMIC data. |
+| `HotspotRecord` in `src/variant/hotspot.rs` | Ticket 0042: tumor counts Cancer Hotspots reports for one gene, transcript and residue. |
+| `HotspotAlternate` in `src/variant/hotspot.rs` | Ticket 0042: one alternate amino acid at a hotspot residue and its count. |
+| `PredictorContext` in `src/variant/predictor.rs` | Ticket 0042: the values a source gives under one context field path, unaligned. |
+| `VariantTranscript` in `src/variant/transcript_annotation.rs` | Ticket 0042: one transcript with the coding and protein notation an annotation component pairs with it. |
 
 ## Approved author namespace removal
 

@@ -6,7 +6,19 @@ pub use notation::{Expression, ExpressionError, ExpressionSyntax};
 mod coding_change;
 pub use coding_change::CodingChange;
 mod predictor;
-pub use predictor::PredictorScore;
+pub use predictor::{PredictorContext, PredictorScore};
+mod alphagenome;
+pub use alphagenome::{
+    AlphaGenomeBiosample, AlphaGenomeBiosampleType, AlphaGenomeDataType, AlphaGenomeEndedness,
+    AlphaGenomeGene, AlphaGenomeNonfiniteKind, AlphaGenomeOntology, AlphaGenomeOntologyType,
+    AlphaGenomeScalar, AlphaGenomeStrand, AlphaGenomeTrack, AlphaGenomeValue,
+};
+mod cosmic;
+pub use cosmic::CosmicRecord;
+mod hotspot;
+pub use hotspot::{HotspotAlternate, HotspotRecord};
+mod transcript_annotation;
+pub use transcript_annotation::VariantTranscript;
 mod statement;
 pub use statement::*;
 mod population;

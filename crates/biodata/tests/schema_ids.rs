@@ -31,6 +31,7 @@ fn public_schema_ids_have_unique_owners_and_keep_inherited_types() {
     schemas.extend(schema_group_drug_identity());
     schemas.extend(schema_group_article_sections());
     schemas.extend(schema_group_civic_curated());
+    schemas.extend(schema_group_variant_other());
     let mut seen = BTreeSet::new();
     for (id, owner) in owners {
         let (family, version) = id.split_once('/').unwrap();
@@ -388,4 +389,31 @@ fn schema_group_civic_curated() -> BTreeMap<&'static str, serde_json::Value> {
         PublisherRecord,
         TextCitation,
     )
+}
+
+fn schema_group_variant_other() -> BTreeMap<&'static str, serde_json::Value> {
+    let mut schemas = group!(
+        AlphaGenomeBiosample,
+        AlphaGenomeBiosampleType,
+        AlphaGenomeDataType,
+        AlphaGenomeEndedness,
+        AlphaGenomeGene,
+        AlphaGenomeNonfiniteKind,
+        AlphaGenomeOntology,
+        AlphaGenomeOntologyType,
+        AlphaGenomeScalar,
+        AlphaGenomeStrand,
+        AlphaGenomeTrack,
+        AlphaGenomeValue,
+        CosmicRecord,
+        HotspotAlternate,
+        HotspotRecord,
+        PredictorContext,
+        VariantTranscript,
+    );
+    schemas.insert(
+        "vcf::Site",
+        schemars::schema_for!(biodata::vcf::Site).to_value(),
+    );
+    schemas
 }

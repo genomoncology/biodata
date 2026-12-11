@@ -1,0 +1,57 @@
+{
+  "$defs": {
+    "AlphaGenomeBiosampleType": {
+      "description": "AlphaGenome's biosample category vocabulary.",
+      "enum": [
+        "BIOSAMPLE_TYPE_UNSPECIFIED",
+        "BIOSAMPLE_TYPE_PRIMARY_CELL",
+        "BIOSAMPLE_TYPE_IN_VITRO_DIFFERENTIATED_CELLS",
+        "BIOSAMPLE_TYPE_CELL_LINE",
+        "BIOSAMPLE_TYPE_TISSUE",
+        "BIOSAMPLE_TYPE_TECHNICAL_SAMPLE",
+        "BIOSAMPLE_TYPE_ORGANOID"
+      ],
+      "type": "string"
+    }
+  },
+  "$id": "biodata.alpha-genome-biosample/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The biosample AlphaGenome names for a track.",
+  "properties": {
+    "name": {
+      "description": "AlphaGenome's biosample name.",
+      "type": "string"
+    },
+    "stage": {
+      "description": "AlphaGenome's developmental stage text, when it gives one.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "type": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AlphaGenomeBiosampleType"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "AlphaGenome's biosample category; empty when AlphaGenome sends a number outside its list."
+    },
+    "unlisted_type": {
+      "description": "AlphaGenome's biosample category number when it is outside the published list.",
+      "format": "int64",
+      "type": [
+        "integer",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "title": "AlphaGenomeBiosample",
+  "type": "object"
+}

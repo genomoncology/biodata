@@ -1,0 +1,8 @@
+{
+  "$id": "biodata.vcf-alternate/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One VCF ALT value as VCF spells it: bases, *, ., an angle-bracket symbolic allele or a breakend.",
+  "minLength": 1,
+  "title": "VcfAlternate",
+  "type": "string"
+}

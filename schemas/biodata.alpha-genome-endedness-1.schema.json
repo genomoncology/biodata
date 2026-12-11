@@ -1,0 +1,12 @@
+{
+  "$id": "biodata.alpha-genome-endedness/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "AlphaGenome's sequencing endedness vocabulary.",
+  "enum": [
+    "ENDEDNESS_UNSPECIFIED",
+    "ENDEDNESS_SINGLE",
+    "ENDEDNESS_PAIRED"
+  ],
+  "title": "AlphaGenomeEndedness",
+  "type": "string"
+}

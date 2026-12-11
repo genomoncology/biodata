@@ -107,6 +107,12 @@ mod number;
 pub use number::{Fraction, WithUnit};
 
 pub use variant::PredictorScore;
+pub use variant::{
+    AlphaGenomeBiosample, AlphaGenomeBiosampleType, AlphaGenomeDataType, AlphaGenomeEndedness,
+    AlphaGenomeGene, AlphaGenomeNonfiniteKind, AlphaGenomeOntology, AlphaGenomeOntologyType,
+    AlphaGenomeScalar, AlphaGenomeStrand, AlphaGenomeTrack, AlphaGenomeValue, CosmicRecord,
+    HotspotAlternate, HotspotRecord, PredictorContext, VariantTranscript,
+};
 
 mod license;
 pub use license::License;
