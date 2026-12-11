@@ -54,8 +54,6 @@ type Def_AssertionAssessment = {
   "default_strength_iri"?: Def_Text | null;
   /** Assessment outcome wording, such as met or not met. */
   "outcome"?: Def_Text | null;
-  /** True when the document's outcome identifier contradicts its own met or not-met wording. */
-  "outcome_conflict"?: boolean;
   /** Outcome identifier the document gives, kept even when it conflicts with the wording. */
   "outcome_id"?: Def_Text | null;
   /** Outcome IRI the document gives. */
@@ -135,8 +133,6 @@ type Def_AssertionDocument = {
   /** Document UUID, checked against the selected summary link. */
   "uuid": Def_Text;
 };
-/** Classification domain a publisher keeps apart from the others. The record element that holds the classification decides it. */
-type Def_AssertionDomain = "germline" | "somatic_clinical_impact" | "oncogenicity" | "unclassified";
 /** Scope of the publisher record an assertion row comes from. The row's place in the record decides it, not a publisher spelling. */
 type Def_AssertionKind = "vcv" | "rcv" | "scv" | "erepo";
 /** Provenance for one source record. */
@@ -197,6 +193,8 @@ type Def_CivicEvidenceLevelCode = (
   /** An association inferred indirectly from results that did not directly test the claim. */
   | "e"
 );
+/** Native publisher vocabulary; new values are retained unchanged. Known values: germline; somatic_clinical_impact; oncogenicity; unclassified; */
+type Def_ClassificationType = string;
 /**  An allele identifier inside a ClinVar record, not a variant identifier. */
 type Def_ClinVarAlleleId = string;
 /**  A ClinVar variation record, which may represent a compound. */
@@ -924,8 +922,8 @@ type Def_VcvId = string;
 export type VariantAssertion = {
   /** Publisher detail the statement cannot hold. Compact aggregate rows keep their conditions here. */
   "detail"?: Def_AssertionDetail | null;
-  /** Classification domain the publisher kept the assertion under. */
-  "domain": Def_AssertionDomain;
+  /** ClinVar classification type the assertion sits under; an expert-panel document is germline. A type ClinVar adds later keeps its element name. */
+  "domain": Def_ClassificationType;
   /** Scope of the publisher record that holds the assertion: aggregate, submission or expert-panel document. */
   "kind": Def_AssertionKind;
   /** Accession of the publisher record, in the same place on mapped and unmapped rows. */

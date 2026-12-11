@@ -17,8 +17,6 @@ type Def_AssertionAssessment = {
   "default_strength_iri"?: Def_Text | null;
   /** Assessment outcome wording, such as met or not met. */
   "outcome"?: Def_Text | null;
-  /** True when the document's outcome identifier contradicts its own met or not-met wording. */
-  "outcome_conflict"?: boolean;
   /** Outcome identifier the document gives, kept even when it conflicts with the wording. */
   "outcome_id"?: Def_Text | null;
   /** Outcome IRI the document gives. */
