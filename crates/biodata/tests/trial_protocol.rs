@@ -81,3 +81,38 @@ fn trial_protocol_summary_keeps_what_a_search_row_shows() -> Result<(), Box<dyn 
     assert_eq!(serde_json::to_value(summary)?, data);
     Ok(())
 }
+
+fn same<T: serde::Serialize + serde::de::DeserializeOwned>(
+    value: serde_json::Value,
+) -> Result<(), serde_json::Error> {
+    let record: T = serde_json::from_value(value.clone())?;
+    assert_eq!(serde_json::to_value(record)?, value);
+    Ok(())
+}
+
+#[test]
+fn registry_values_outside_a_published_list_round_trip_as_text() -> Result<(), serde_json::Error> {
+    same::<biodata::TrialEligibility>(json!({"sex": "FEMALE"}))?;
+    same::<biodata::TrialEligibility>(json!({"unlisted_sex": "SYNTHETIC_SEX"}))?;
+    same::<biodata::TrialDate>(json!({"date": "2026-01", "kind": "ESTIMATED"}))?;
+    same::<biodata::TrialDate>(json!({"date": "2026-01", "unlisted_kind": "ANTICIPATED"}))?;
+    same::<biodata::TrialArm>(json!({"label": "Arm A", "unlisted_kind": "SYNTHETIC_ARM"}))?;
+    same::<biodata::TrialIntervention>(
+        json!({"name": "Drug X", "unlisted_kind": "SYNTHETIC_TYPE"}),
+    )?;
+    let protocol: TrialProtocol = serde_json::from_value(json!({
+        "id": {"namespace": "nct", "id": "NCT00000004"},
+        "updated": "2026-01-02",
+        "updated_unlisted_kind": "SYNTHETIC_QUALIFIER"
+    }))?;
+    assert_eq!(protocol.updated_kind, None);
+    assert_eq!(
+        protocol.updated_unlisted_kind.as_deref(),
+        Some("SYNTHETIC_QUALIFIER")
+    );
+    assert_eq!(
+        serde_json::to_value(&protocol)?["updated_unlisted_kind"],
+        "SYNTHETIC_QUALIFIER"
+    );
+    Ok(())
+}

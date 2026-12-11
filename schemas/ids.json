@@ -1783,7 +1783,7 @@
     "schema_name": "TrialAgeBound",
     "type": "TrialAgeBound"
   },
-  "biodata.trial-arm/1": {
+  "biodata.trial-arm/2": {
     "schema_name": "TrialArm",
     "type": "TrialArm"
   },
@@ -1803,7 +1803,7 @@
     "schema_name": "TrialCoordinates",
     "type": "TrialCoordinates"
   },
-  "biodata.trial-date/1": {
+  "biodata.trial-date/2": {
     "schema_name": "TrialDate",
     "type": "TrialDate"
   },
@@ -1811,7 +1811,7 @@
     "schema_name": "TrialDocument",
     "type": "TrialDocument"
   },
-  "biodata.trial-eligibility/1": {
+  "biodata.trial-eligibility/2": {
     "schema_name": "TrialEligibility",
     "type": "TrialEligibility"
   },
@@ -1855,7 +1855,7 @@
     "schema_name": "TrialIdentifier",
     "type": "TrialIdentifier"
   },
-  "biodata.trial-intervention/1": {
+  "biodata.trial-intervention/2": {
     "schema_name": "TrialIntervention",
     "type": "TrialIntervention"
   },

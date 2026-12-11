@@ -143,6 +143,13 @@ crate::serde_object::object_record! {
         /// Qualifier attached to the posted update date when the registry supplies one.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub updated_kind: Option<TrialDateKind>,
+        /// Update-date qualifier that is neither actual nor estimated, kept as published while
+        /// updated_kind stays empty.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub updated_unlisted_kind: Option<Box<str>>,
         /// Date results were first posted publicly, distinct from submission and update dates.
         #[cfg_attr(
             feature = "serde",
@@ -183,6 +190,13 @@ crate::serde_object::object_record! {
         /// Registry sex restriction.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub sex: Option<TrialSex>,
+        /// Registry sex restriction outside ALL, FEMALE and MALE, kept as published while sex
+        /// stays empty.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub unlisted_sex: Option<Box<str>>,
         /// Registry healthy volunteer flag.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub healthy_volunteers: Option<bool>,
@@ -233,6 +247,13 @@ crate::serde_object::object_record! {
         /// Registry category of the study arm, such as experimental or active comparator.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub kind: Option<TrialArmKind>,
+        /// Registry arm category outside the published list, kept as published while kind stays
+        /// empty.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub unlisted_kind: Option<Box<str>>,
         /// Original arm description.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub description: Option<Markdown>,
@@ -256,6 +277,13 @@ crate::serde_object::object_record! {
         /// Registry category of the intervention, such as drug or procedure.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub kind: Option<TrialInterventionKind>,
+        /// Registry intervention category outside the published list, kept as published while kind
+        /// stays empty.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub unlisted_kind: Option<Box<str>>,
         /// Registry explanation of what the intervention involves.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub description: Option<Markdown>,
@@ -291,9 +319,16 @@ crate::serde_object::object_record! {
     pub struct TrialDate {
         /// Checked source date at its original precision.
         pub date: PartialDate,
-        /// Source qualifier, absent only if the registry omitted it.
+        /// Source qualifier, absent if the registry omitted it or gave another one.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub kind: Option<TrialDateKind>,
+        /// Registry qualifier that is neither actual nor estimated, kept as published while kind
+        /// stays empty.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub unlisted_kind: Option<Box<str>>,
     }
 }
 crate::wire_enum! {
