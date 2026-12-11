@@ -1,0 +1,24 @@
+{
+  "$id": "biodata.annotation-kind/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Category of a concept a text-mining service found in an article, in a fixed tie order.",
+  "enum": [
+    "gene",
+    "variant",
+    "disease",
+    "chemical",
+    "species",
+    "cell-line"
+  ],
+  "title": "AnnotationKind",
+  "type": "string",
+  "x-enum-descriptions": [
+    " Gene mention.",
+    " Genetic variant mention.",
+    " Disease mention.",
+    " Chemical mention.",
+    " Species mention.",
+    " Cell line mention."
+  ],
+  "x-enum-open": true
+}

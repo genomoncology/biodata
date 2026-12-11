@@ -1,11 +1,19 @@
 //! Bibliographic records and publication relations.
+mod files;
 mod identity;
 mod publication;
+mod search;
+mod sections;
 use crate::{Doi, EuropePmcId, PartialDate, Pmcid, Pmid, Text};
+pub use files::{FigureCaption, PmcRecordVersion, SupplementFile, SupplementFileKind};
 pub use identity::ArticleIdentity;
 pub use publication::{
     AbstractPart, MeshHeading, MeshQualifier, PublicationRelation, PublicationRelationDirection,
     PublicationRelationKind,
+};
+pub use search::{ArticleSentence, CitationIntent, LitVarCandidate};
+pub use sections::{
+    AnnotatedEntity, AnnotationKind, ArticleCitationCounts, ArticleIndexing, ArticleTldr,
 };
 #[cfg(feature = "serde")]
 use serde::Serialize;

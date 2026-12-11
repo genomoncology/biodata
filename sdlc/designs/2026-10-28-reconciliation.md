@@ -841,6 +841,18 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `GwasAncestry` in `src/gwas/records.rs` | Ticket 0035: one study stage's sample size, ancestry groups and countries. |
 | `GnomadCounts` in `src/variant/population/counts.rs` | Ticket 0035: gnomAD allele counts for a dataset or group, holding a checked `PopulationFrequency` when the release is known. |
 | `GnomadPopulation` in `src/variant/population/counts.rs` | Ticket 0035: one gnomAD allele's exome and genome counts in one dataset. |
+| `ArticleIndexing` in `src/article/sections.rs` | Ticket 0046: an article's MeSH headings, keywords, affiliations and ORCID identifiers from its citation record. |
+| `ArticleTldr` in `src/article/sections.rs` | Ticket 0046: a machine-written one-sentence summary of a paper, its model and the provider's citation counts. |
+| `ArticleCitationCounts` in `src/article/sections.rs` | Ticket 0046: citing, clinical-citing and reference counts and the final relative citation ratio for one PubMed paper. |
+| `AnnotationKind` in `src/article/sections.rs` | Ticket 0046: category of a text-mined concept. |
+| `AnnotatedEntity` in `src/article/sections.rs` | Ticket 0046: one normalized text-mined concept with its mention count and identifiers. |
+| `FigureCaption` in `src/article/files.rs` | Ticket 0046: a figure's label and caption. |
+| `SupplementFileKind` in `src/article/files.rs` | Ticket 0046: format of a supplementary file. |
+| `SupplementFile` in `src/article/files.rs` | Ticket 0046: a supplementary file an article declares and its archive holds. |
+| `PmcRecordVersion` in `src/article/files.rs` | Ticket 0046: the processing version and manuscript flag of a PMC Open Access record. |
+| `CitationIntent` in `src/article/search.rs` | Ticket 0046: a provider's reason for one paper citing another. |
+| `LitVarCandidate` in `src/article/search.rs` | Ticket 0046: a variant a literature service offers for a search term. |
+| `ArticleSentence` in `src/article/search.rs` | Ticket 0046: a sentence a search service found resembling a query. |
 
 ## Approved author namespace removal
 

@@ -1,4 +1,4 @@
-use crate::{Doi, Error, EuropePmcId, Pmcid, Pmid};
+use crate::{Doi, Error, EuropePmcId, Pmcid, Pmid, SemanticScholarId};
 
 macro_rules! identity {
     ($( $(#[$doc:meta])* $field:ident: $ty:ident => $schema:literal, )*) => {
@@ -59,6 +59,8 @@ identity! {
     doi: Doi => "Doi",
     /// Checked PMC identifier when supplied.
     pmcid: Pmcid => "Pmcid",
+    /// Checked Semantic Scholar paper identifier when supplied.
+    semantic_scholar_id: SemanticScholarId => "SemanticScholarId",
 }
 
 impl ArticleIdentity {
@@ -80,5 +82,10 @@ impl ArticleIdentity {
     /// The PMC identifier.
     pub fn pmcid(&self) -> Option<Pmcid> {
         self.pmcid
+    }
+
+    /// The Semantic Scholar paper identifier.
+    pub fn semantic_scholar_id(&self) -> Option<&SemanticScholarId> {
+        self.semantic_scholar_id.as_ref()
     }
 }

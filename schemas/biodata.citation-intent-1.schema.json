@@ -1,0 +1,18 @@
+{
+  "$id": "biodata.citation-intent/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Reason a provider reports for one paper citing another.",
+  "enum": [
+    "background",
+    "result",
+    "methodology"
+  ],
+  "title": "CitationIntent",
+  "type": "string",
+  "x-enum-descriptions": [
+    " Cites background information.",
+    " Cites a reported result.",
+    " Cites a method."
+  ],
+  "x-enum-open": true
+}

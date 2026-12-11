@@ -1,0 +1,56 @@
+{
+  "$defs": {
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.litvar-candidate/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A variant a literature service offers for a search term, without a clinical ranking.",
+  "properties": {
+    "count": {
+      "description": "Number of publications the service links to the variant.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "gene": {
+      "description": "Gene symbols the service links to the variant.",
+      "items": {
+        "$ref": "#/$defs/Text"
+      },
+      "type": "array"
+    },
+    "name": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The service's name for the variant."
+    },
+    "rsid": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Reference SNP identifier the service links to the variant."
+    }
+  },
+  "title": "LitVarCandidate",
+  "type": "object"
+}
