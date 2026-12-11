@@ -7,8 +7,13 @@ type Def_PartialDate = string;
 type Def_TrialDate = {
   /** Checked source date at its original precision. */
   "date": Def_PartialDate;
-  /** Source qualifier, absent only if the registry omitted it. */
+  /** Source qualifier, absent if the registry omitted it or gave another one. */
   "kind"?: Def_TrialDateKind | null;
+  /**
+   * Registry qualifier that is neither actual nor estimated, kept as published while kind
+   * stays empty.
+   */
+  "unlisted_kind"?: string | null;
 };
 /** Registry date qualifier, without local interpretation. */
 type Def_TrialDateKind = "ACTUAL" | "ESTIMATED";

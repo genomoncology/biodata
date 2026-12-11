@@ -62,7 +62,14 @@
               "type": "null"
             }
           ],
-          "description": "Source qualifier, absent only if the registry omitted it."
+          "description": "Source qualifier, absent if the registry omitted it or gave another one."
+        },
+        "unlisted_kind": {
+          "description": "Registry qualifier that is neither actual nor estimated, kept as published while kind\nstays empty.",
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "required": [
@@ -324,6 +331,13 @@
         }
       ],
       "description": "Qualifier attached to the posted update date when the registry supplies one."
+    },
+    "updated_unlisted_kind": {
+      "description": "Update-date qualifier that is neither actual nor estimated, kept as published while\nupdated_kind stays empty.",
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "url": {
       "description": "Canonical publisher record URL, when available.",

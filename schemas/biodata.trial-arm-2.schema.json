@@ -22,7 +22,7 @@
       "x-enum-open": true
     }
   },
-  "$id": "biodata.trial-arm/1",
+  "$id": "biodata.trial-arm/2",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "Registry arm with source intervention relationships.",
   "properties": {
@@ -57,6 +57,13 @@
     },
     "label": {
       "description": "Exact arm label.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "unlisted_kind": {
+      "description": "Registry arm category outside the published list, kept as published while kind stays\nempty.",
       "type": [
         "string",
         "null"

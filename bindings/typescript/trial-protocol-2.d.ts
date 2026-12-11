@@ -20,8 +20,13 @@ type Def_Text = string;
 type Def_TrialDate = {
   /** Checked source date at its original precision. */
   "date": Def_PartialDate;
-  /** Source qualifier, absent only if the registry omitted it. */
+  /** Source qualifier, absent if the registry omitted it or gave another one. */
   "kind"?: Def_TrialDateKind | null;
+  /**
+   * Registry qualifier that is neither actual nor estimated, kept as published while kind
+   * stays empty.
+   */
+  "unlisted_kind"?: string | null;
 };
 /** Registry date qualifier, without local interpretation. */
 type Def_TrialDateKind = "ACTUAL" | "ESTIMATED";
@@ -99,6 +104,11 @@ export type TrialProtocol = {
   "updated"?: Def_PartialDate | null;
   /** Qualifier attached to the posted update date when the registry supplies one. */
   "updated_kind"?: Def_TrialDateKind | null;
+  /**
+   * Update-date qualifier that is neither actual nor estimated, kept as published while
+   * updated_kind stays empty.
+   */
+  "updated_unlisted_kind"?: string | null;
   /** Canonical publisher record URL, when available. */
   "url"?: string | null;
   /** The registry's own reason the study stopped early, absent when it gives none. */

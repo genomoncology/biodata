@@ -27,7 +27,7 @@
       "x-enum-open": true
     }
   },
-  "$id": "biodata.trial-intervention/1",
+  "$id": "biodata.trial-intervention/2",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "Registry intervention, retaining aliases and arm labels.",
   "properties": {
@@ -73,6 +73,13 @@
         "type": "string"
       },
       "type": "array"
+    },
+    "unlisted_kind": {
+      "description": "Registry intervention category outside the published list, kept as published while kind\nstays empty.",
+      "type": [
+        "string",
+        "null"
+      ]
     }
   },
   "title": "TrialIntervention",

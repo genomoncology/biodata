@@ -14,7 +14,7 @@
       "type": "string"
     }
   },
-  "$id": "biodata.trial-date/1",
+  "$id": "biodata.trial-date/2",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "A registry date retains its actual or estimated qualifier.",
   "properties": {
@@ -31,7 +31,14 @@
           "type": "null"
         }
       ],
-      "description": "Source qualifier, absent only if the registry omitted it."
+      "description": "Source qualifier, absent if the registry omitted it or gave another one."
+    },
+    "unlisted_kind": {
+      "description": "Registry qualifier that is neither actual nor estimated, kept as published while kind\nstays empty.",
+      "type": [
+        "string",
+        "null"
+      ]
     }
   },
   "required": [

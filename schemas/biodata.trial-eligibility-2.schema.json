@@ -56,7 +56,7 @@
       "type": "string"
     }
   },
-  "$id": "biodata.trial-eligibility/1",
+  "$id": "biodata.trial-eligibility/2",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "Structured eligibility fields and complete original criteria.",
   "properties": {
@@ -110,6 +110,13 @@
         }
       ],
       "description": "Registry sex restriction."
+    },
+    "unlisted_sex": {
+      "description": "Registry sex restriction outside ALL, FEMALE and MALE, kept as published while sex\nstays empty.",
+      "type": [
+        "string",
+        "null"
+      ]
     }
   },
   "title": "TrialEligibility",
