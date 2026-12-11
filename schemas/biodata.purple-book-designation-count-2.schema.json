@@ -16,9 +16,9 @@
       "x-enum-open": true
     }
   },
-  "$id": "biodata.purple-book-designation-count/1",
+  "$id": "biodata.purple-book-designation-count/2",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "How many of an application's matching presentations carry one FDA designation.",
+  "description": "How many of an application's matching presentations carry one FDA designation; a designation outside the\nlisted license types is kept as published.",
   "properties": {
     "count": {
       "description": "Presentations carrying this designation.",
@@ -27,12 +27,25 @@
       "type": "integer"
     },
     "license_type": {
-      "$ref": "#/$defs/PurpleBookLicense",
-      "description": "Published FDA designation."
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PurpleBookLicense"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Published FDA designation, when it is one of the listed license types."
+    },
+    "unlisted_license_type": {
+      "description": "A designation FDA prints that is not one of the listed license types, kept as published while license_type stays empty.",
+      "type": [
+        "string",
+        "null"
+      ]
     }
   },
   "required": [
-    "license_type",
     "count"
   ],
   "title": "PurpleBookDesignationCount",
