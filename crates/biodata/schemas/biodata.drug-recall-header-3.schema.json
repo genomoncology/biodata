@@ -18,7 +18,7 @@
       "type": "string"
     }
   },
-  "$id": "biodata.drug-recall-header/1",
+  "$id": "biodata.drug-recall-header/3",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "One FDA drug recall record's header, independent of its recall event.",
   "properties": {
