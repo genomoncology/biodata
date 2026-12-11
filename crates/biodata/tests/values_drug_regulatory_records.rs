@@ -122,6 +122,38 @@ fn unknown_publisher_values_are_kept() -> Result<(), serde_json::Error> {
 }
 
 #[test]
+fn an_unknown_purple_book_license_type_is_kept() -> Result<(), serde_json::Error> {
+    let unknown = "351(z) Synthetic Pathway";
+    round_trip::<biodata::PurpleBookPresentation>(json!({"bla":"BLA000004",
+        "product_number":"001","name":"Synthetic-new","proper_name":"synthetic-new",
+        "reference_name":"","reference_proper_name":"","unlisted_license_type":unknown,
+        "interchangeable":false}))?;
+    round_trip::<biodata::PurpleBookDesignationCount>(json!({"unlisted_license_type":unknown,
+        "count":1}))?;
+    round_trip::<biodata::PurpleBookProduct>(json!({"bla":"BLA000004","name":"Synthetic-new",
+        "proper_name":"synthetic-new","presentation_count":1,
+        "designations":[{"unlisted_license_type":unknown,"count":1}]}))
+}
+
+#[test]
+fn unknown_submission_marketing_recall_and_eml_values_are_kept() -> Result<(), serde_json::Error> {
+    round_trip::<biodata::DrugFdaSubmission>(json!({"event":{"record":"NDA000001",
+        "status":"SYNTHETIC-STATUS","kind":"SYNTHETIC-TYPE",
+        "attribution":{"source":"drugsfda","record":"NDA000001"}},"submission_number":"2"}))?;
+    round_trip::<biodata::DrugFdaLatestSubmission>(json!({"date":"2026-01-02",
+        "submission_type":"SYNTHETIC-TYPE","submission_number":"3",
+        "status":"SYNTHETIC-STATUS"}))?;
+    round_trip::<biodata::DrugFdaProduct>(json!({"product_number":"002",
+        "brand_name":"SYNTHETIC BRAND",
+        "marketing_status":"Synthetic Marketing Status"}))?;
+    round_trip::<biodata::DrugRecallHeader>(json!({"recall_number":"D-0003-2026",
+        "status":"Synthetic Recall Status"}))?;
+    round_trip::<biodata::DrugEssentialMedicineListing>(json!({"id":"2",
+        "url":"https://example.org/eml/2","list":"synthetic list",
+        "status":"SyntheticEmlStatus"}))
+}
+
+#[test]
 fn an_empty_property_list_is_not_a_missing_one() -> Result<(), serde_json::Error> {
     let missing: biodata::DrugFdaSubmission = serde_json::from_value(json!({
         "event":{"record":"NDA000001","attribution":{"source":"drugsfda"}},

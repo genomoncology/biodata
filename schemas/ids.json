@@ -1683,7 +1683,7 @@
     "schema_name": "PublicationType",
     "type": "PublicationType"
   },
-  "biodata.purple-book-designation-count/1": {
+  "biodata.purple-book-designation-count/2": {
     "schema_name": "PurpleBookDesignationCount",
     "type": "PurpleBookDesignationCount"
   },
@@ -1695,11 +1695,11 @@
     "schema_name": "PurpleBookLicensedProduct",
     "type": "PurpleBookLicensedProduct"
   },
-  "biodata.purple-book-presentation/1": {
+  "biodata.purple-book-presentation/2": {
     "schema_name": "PurpleBookPresentation",
     "type": "PurpleBookPresentation"
   },
-  "biodata.purple-book-product/1": {
+  "biodata.purple-book-product/2": {
     "schema_name": "PurpleBookProduct",
     "type": "PurpleBookProduct"
   },
