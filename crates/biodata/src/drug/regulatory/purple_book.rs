@@ -14,7 +14,8 @@ crate::canonical_enum! {
     }
 }
 crate::serde_object::object_record! {
-    /// One product presentation in a dated FDA Purple Book release, with the reference product FDA names for it.
+    /// One product presentation in a dated FDA Purple Book release, with the reference product FDA names for it;
+    /// a license type outside the listed types is kept as published.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -67,8 +68,18 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub route: Option<Box<str>>,
-        /// FDA's published license type for this presentation.
-        pub license_type: PurpleBookLicense,
+        /// FDA's published license type for this presentation, when it is one of the listed types.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub license_type: Option<PurpleBookLicense>,
+        /// A license type FDA prints that is not one of the listed types, kept as published while license_type stays empty.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub unlisted_license_type: Option<Box<str>>,
         /// Whether FDA lists the presentation as interchangeable.
         pub interchangeable: bool,
         /// Approval date cell as FDA prints it.
@@ -92,13 +103,24 @@ crate::serde_object::object_record! {
     }
 }
 crate::serde_object::object_record! {
-    /// How many of an application's matching presentations carry one FDA designation.
+    /// How many of an application's matching presentations carry one FDA designation; a designation outside the
+    /// listed license types is kept as published.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct PurpleBookDesignationCount {
-        /// Published FDA designation.
-        pub license_type: PurpleBookLicense,
+        /// Published FDA designation, when it is one of the listed license types.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub license_type: Option<PurpleBookLicense>,
+        /// A designation FDA prints that is not one of the listed license types, kept as published while license_type stays empty.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub unlisted_license_type: Option<Box<str>>,
         /// Presentations carrying this designation.
         pub count: u32,
     }
