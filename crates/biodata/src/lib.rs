@@ -10,6 +10,7 @@ mod source_identifier;
 pub use source_identifier::{Identifier, IdentifierNamespace};
 
 mod source_text_value;
+pub use source_text_value::DocumentText;
 pub use source_text_value::SourceText;
 mod ontology_id;
 mod source_text;
@@ -39,6 +40,7 @@ pub use gene::{
     Gene, GeneLocation, GeneLocationKind, GeneStatus, HgncStatus, LocusGroup, LocusType, MatchKind,
     SourceGeneRef, Summary, SummarySource,
 };
+pub use gene::{GeneMatch, OncokbText};
 
 mod markdown;
 pub use markdown::Markdown;
@@ -77,6 +79,7 @@ pub use trial_publications::{TrialDocument, TrialReference, TrialReferenceKind};
 mod trial_upload_time;
 pub use trial_upload_time::TrialUploadTime;
 mod trial_nci;
+pub use trial_nci::NciTrialText;
 pub use trial_nci::{
     NciTrialPhase, NciTrialStatus, TrialBiomarker, TrialCodedArm, TrialCodedOutcome,
     TrialCriterion, TrialDisease, TrialDiseaseRef, TrialInterventionConcept, TrialSiteSummary,
@@ -123,6 +126,7 @@ mod number;
 pub use number::{Fraction, WithUnit};
 
 pub use variant::PredictorScore;
+pub use variant::VariantComponentNote;
 pub use variant::{
     AlphaGenomeBiosample, AlphaGenomeBiosampleType, AlphaGenomeDataType, AlphaGenomeEndedness,
     AlphaGenomeGene, AlphaGenomeNonfiniteKind, AlphaGenomeOntology, AlphaGenomeOntologyType,
@@ -151,6 +155,7 @@ pub use article::{
     ArticleTldr, CitationIntent, FigureCaption, LitVarCandidate, PmcRecordVersion, SupplementFile,
     SupplementFileKind,
 };
+pub use article::{SupplementCellText, SupplementUrl};
 
 mod disease;
 pub use disease::{ClinGenValidity, GenccSubmission};
@@ -183,6 +188,7 @@ pub use drug::{
 pub use drug::{
     DrugFdaApplication, DrugFdaLetterReference, DrugLabelTableContext, DrugSafetySignalReport,
 };
+pub use drug::{DrugLabelWording, DrugSafetyCommunicationText};
 
 mod adverse_event;
 pub use adverse_event::{

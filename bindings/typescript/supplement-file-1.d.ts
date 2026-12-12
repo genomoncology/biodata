@@ -18,6 +18,8 @@ type Def_SupplementFileKind = (
   /**  Any other format. */
   | "other"
 );
+/** The address of a supplementary file as an archive's file list gives it, apart from surrounding whitespace. */
+type Def_SupplementUrl = string;
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
 /** A supplementary file an article declares and its archive holds. */
@@ -30,4 +32,9 @@ export type SupplementFile = {
   "label"?: Def_Text | null;
   /** Exact file name in the archive. */
   "name": Def_Text;
+  /**
+   * The file's address as the archive's file list gives it, when a reader matched the
+   * file to that list; it is not fetched to state it.
+   */
+  "url"?: Def_SupplementUrl | null;
 };

@@ -318,3 +318,8 @@ crate::wire_enum! {
         Withdrawn => "Withdrawn",
     }
 }
+crate::source_text_value::publisher_text!(
+    NciTrialText(Box<str>),
+    "All or part of a text field NCI's trial registry publishes for a trial, such as its summary, \
+     whitespace included."
+);

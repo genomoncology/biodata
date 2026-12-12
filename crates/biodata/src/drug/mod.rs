@@ -27,7 +27,9 @@ pub use regulatory::{
 
 pub use interaction::{DrugInteractionClaim, DrugInteractionLevel};
 pub use label::DrugLabelTableContext;
+pub use label::DrugLabelWording;
 pub use label::{DrugLabelHeading, DrugLabelOutline, DrugLabelPassage};
 pub use native::{DrugDiseaseReference, DrugNativeReference, DrugNativeTarget, DrugStage};
+pub use regulatory::DrugSafetyCommunicationText;
 pub use regulatory::{DrugFdaApplication, DrugFdaLetterReference, DrugSafetySignalReport};
 pub use target::DrugTargetRelation;

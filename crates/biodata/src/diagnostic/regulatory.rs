@@ -335,3 +335,7 @@ crate::serde_object::object_record! {
         pub prequalification_year: Box<str>,
     }
 }
+crate::source_text_value::publisher_text!(
+    PmaApprovalOrderText(Box<str>),
+    "All or part of the approval order statement in an FDA premarket approval record, unmodified."
+);

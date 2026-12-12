@@ -10,6 +10,7 @@ pub use fda::{
     DrugFdaDocument, DrugFdaIngredient, DrugFdaLatestSubmission, DrugFdaLetterPurpose,
     DrugFdaOriginalApproval, DrugFdaProduct, DrugFdaProperty, DrugFdaSubmission,
 };
+pub use notices::DrugSafetyCommunicationText;
 pub use notices::DrugSafetySignalReport;
 pub use notices::{DrugSafetyCommunication, DrugSafetySignal, DrugWithdrawal};
 pub use purple_book::{

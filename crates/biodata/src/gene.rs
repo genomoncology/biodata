@@ -15,11 +15,13 @@ mod expression;
 pub use expression::{CancerPtpm, GeneExpression, RnaAbundance, RnaUnit, TissueNtpm};
 
 mod oncokb;
+pub use oncokb::OncokbText;
 pub use oncokb::{Oncokb, OncokbCard, OncokbGeneType, OncokbTranscript};
 pub use values::{GeneStatus, HgncStatus, LocusGroup, LocusType, MatchKind, SummarySource};
 
 mod model;
 pub use model::Gene;
+pub use model::GeneMatch;
 pub use model::GeneSearchRow;
 pub use model::WithdrawnGene;
 

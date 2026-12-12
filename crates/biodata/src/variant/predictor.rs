@@ -53,3 +53,8 @@ crate::serde_object::object_record! {
         pub values: Box<[Text]>,
     }
 }
+crate::source_text_value::publisher_text!(
+    VariantComponentNote(Text),
+    "A caveat an aggregator such as MyVariant states about one component's snapshot, as it words \
+     it apart from surrounding whitespace."
+);

@@ -6,6 +6,7 @@ pub use notation::{Expression, ExpressionError, ExpressionSyntax};
 mod coding_change;
 pub use coding_change::CodingChange;
 mod predictor;
+pub use predictor::VariantComponentNote;
 pub use predictor::{PredictorContext, PredictorScore};
 mod alphagenome;
 pub use alphagenome::{

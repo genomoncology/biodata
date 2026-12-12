@@ -67,3 +67,8 @@ crate::serde_object::object_record! {
         pub table_caption: Option<Box<str>>,
     }
 }
+crate::source_text_value::publisher_text!(
+    DrugLabelWording(Box<str>),
+    "Wording from a drug label section as the label prints it, whitespace included: a slice of \
+     the section's text, or the words around a match with an ellipsis where a reader clipped them."
+);

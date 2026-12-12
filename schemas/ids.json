@@ -863,6 +863,10 @@
     "schema_name": "Disease",
     "type": "Disease"
   },
+  "biodata.document-text/1": {
+    "schema_name": "DocumentText",
+    "type": "DocumentText"
+  },
   "biodata.doi/2": {
     "schema_name": "Doi",
     "type": "Doi"
@@ -983,6 +987,10 @@
     "schema_name": "DrugLabelVersion",
     "type": "DrugLabelVersion"
   },
+  "biodata.drug-label-wording/1": {
+    "schema_name": "DrugLabelWording",
+    "type": "DrugLabelWording"
+  },
   "biodata.drug-market-authorization/1": {
     "schema_name": "DrugMarketAuthorization",
     "type": "DrugMarketAuthorization"
@@ -1022,6 +1030,10 @@
   "biodata.drug-record/1": {
     "schema_name": "DrugRecord",
     "type": "DrugRecord"
+  },
+  "biodata.drug-safety-communication-text/1": {
+    "schema_name": "DrugSafetyCommunicationText",
+    "type": "DrugSafetyCommunicationText"
   },
   "biodata.drug-safety-communication/1": {
     "schema_name": "DrugSafetyCommunication",
@@ -1206,6 +1218,10 @@
   "biodata.gene-location/1": {
     "schema_name": "GeneLocation",
     "type": "GeneLocation"
+  },
+  "biodata.gene-match/1": {
+    "schema_name": "GeneMatch",
+    "type": "GeneMatch"
   },
   "biodata.gene-ref/3": {
     "schema_name": "GeneRef",
@@ -1739,6 +1755,10 @@
     "schema_name": "NciTrialStatus",
     "type": "NciTrialStatus"
   },
+  "biodata.nci-trial-text/1": {
+    "schema_name": "NciTrialText",
+    "type": "NciTrialText"
+  },
   "biodata.ncit-id/1": {
     "schema_name": "NcitId",
     "type": "NcitId"
@@ -1770,6 +1790,10 @@
   "biodata.oncokb-oncogenicity-code/1": {
     "schema_name": "OncokbOncogenicityCode",
     "type": "OncokbOncogenicityCode"
+  },
+  "biodata.oncokb-text/1": {
+    "schema_name": "OncokbText",
+    "type": "OncokbText"
   },
   "biodata.oncokb-transcript/1": {
     "schema_name": "OncokbTranscript",
@@ -2006,6 +2030,10 @@
   "biodata.phenotype-xref/1": {
     "schema_name": "PhenotypeXref",
     "type": "PhenotypeXref"
+  },
+  "biodata.pma-approval-order-text/1": {
+    "schema_name": "PmaApprovalOrderText",
+    "type": "PmaApprovalOrderText"
   },
   "biodata.pma-identity/1": {
     "schema_name": "PmaIdentity",
@@ -2387,6 +2415,10 @@
     "schema_name": "SummarySource",
     "type": "SummarySource"
   },
+  "biodata.supplement-cell-text/1": {
+    "schema_name": "SupplementCellText",
+    "type": "SupplementCellText"
+  },
   "biodata.supplement-file-kind/1": {
     "schema_name": "SupplementFileKind",
     "type": "SupplementFileKind"
@@ -2402,6 +2434,10 @@
   "biodata.supplement-sheet/1": {
     "schema_name": "SupplementSheet",
     "type": "SupplementSheet"
+  },
+  "biodata.supplement-url/1": {
+    "schema_name": "SupplementUrl",
+    "type": "SupplementUrl"
   },
   "biodata.symbol-gene-ref/1": {
     "schema_name": "SymbolGeneRef",
@@ -2674,6 +2710,10 @@
   "biodata.variant-assertion/1": {
     "schema_name": "VariantAssertion",
     "type": "VariantAssertion"
+  },
+  "biodata.variant-component-note/1": {
+    "schema_name": "VariantComponentNote",
+    "type": "VariantComponentNote"
   },
   "biodata.variant-id/3": {
     "schema_name": "VariantId",

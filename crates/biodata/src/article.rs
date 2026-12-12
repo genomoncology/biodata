@@ -16,6 +16,7 @@ pub use files::{
     FigureCaption, PmcRecordVersion, SupplementFile, SupplementFileKind, SupplementSheet,
     SupplementSheetRow,
 };
+pub use files::{SupplementCellText, SupplementUrl};
 pub use identity::ArticleIdentity;
 pub use publication::{
     AbstractPart, MeshHeading, MeshQualifier, PublicationRelation, PublicationRelationDirection,

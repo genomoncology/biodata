@@ -1049,6 +1049,16 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `HgvsNormalizationField` in `src/variant/normalization.rs` | Ticket 0053: one mapping or version row: the provider's field name or assembly label and its unchanged text. |
 | `HgvsTranscriptFit` in `src/variant/normalization.rs` | Ticket 0053: one transcript where VariantValidator found the given reference base, with its genomic description. |
 | `HgvsNormalizationMessage` in `src/variant/normalization.rs` | Ticket 0055: the unchanged body of one message a normalization service returns; its category and code stay with the consumer. |
+| `DrugLabelWording` in `src/drug/label.rs` | Ticket 0056: wording from a drug label section as printed: a slice of the section, or the words around a match. |
+| `DrugSafetyCommunicationText` in `src/drug/regulatory/notices.rs` | Ticket 0056: an FDA Drug Safety Communication page's text as FDA wrote it, as checked text. |
+| `DocumentText` in `src/source_text_value.rs` | Ticket 0056: text read from a published document such as a PDF, verbatim: the whole text or a passage. |
+| `PmaApprovalOrderText` in `src/diagnostic/regulatory.rs` | Ticket 0056: all or part of a premarket approval record's approval order statement, unmodified. |
+| `NciTrialText` in `src/trial_nci.rs` | Ticket 0056: all or part of a text field NCI's trial registry publishes, whitespace included. |
+| `OncokbText` in `src/gene/oncokb.rs` | Ticket 0056: all or part of a narrative text field in an OncoKB reply (shape only, no OncoKB data). |
+| `SupplementUrl` in `src/article/files.rs` | Ticket 0056: a supplementary file's address as an archive's file list gives it; `SupplementFile` gains it as an optional `url`. |
+| `SupplementCellText` in `src/article/files.rs` | Ticket 0056: all or part of one supplementary file cell's text, as the file holds it. |
+| `GeneMatch` in `src/gene/model.rs` | Ticket 0056: how a gene input matched a source's record (`MatchKind`) and the record's text that matched. |
+| `VariantComponentNote` in `src/variant/predictor.rs` | Ticket 0056: an aggregator's caveat about one component's snapshot, as checked text. |
 
 ## Approved author namespace removal
 

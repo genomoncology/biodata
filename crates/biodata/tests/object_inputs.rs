@@ -692,7 +692,7 @@ plain_records! {
     StudySampleList => biodata::StudySampleList, json!({"sampleListId":"synthetic_list","studyId":"synthetic_study","category":null,"name":null,"description":null,"sampleCount":null}), ["sampleListId", "studyId", "category", "name", "description", "sampleCount"];
     StudyStructuralVariant => biodata::StudyStructuralVariant, json!({"sample_id":"synthetic text","site1_hugo_symbol":null,"site2_hugo_symbol":null,"variant_class":null,"event_info":null}), ["sample_id", "site1_hugo_symbol", "site2_hugo_symbol", "variant_class", "event_info"];
     Summary => biodata::Summary, json!({"text":"synthetic text","source":"refseq","dated":null}), ["text", "source", "dated"];
-    SupplementFile => biodata::SupplementFile, json!({"name":"synthetic.csv","kind":"csv","label":null,"caption":null}), ["name", "kind", "label", "caption"];
+    SupplementFile => biodata::SupplementFile, json!({"name":"synthetic.csv","kind":"csv","label":null,"caption":null,"url":null}), ["name", "kind", "label", "caption", "url"];
     SupplementSheet => biodata::SupplementSheet, json!({"name":"synthetic sheet","rows":0}), ["name", "rows"];
     SupplementSheetRow => biodata::SupplementSheetRow, json!({"sheet":null,"row":1,"cells":[]}), ["sheet", "row", "cells"];
     Term => biodata::Term, json!({"label":"synthetic text","codings":[]}), ["label", "codings"];
@@ -790,4 +790,5 @@ plain_records! {
     HgvsNormalizationField => biodata::HgvsNormalizationField, json!({"field":"synthetic field","value":""}), ["field", "value"];
     HgvsTranscriptFit => biodata::HgvsTranscriptFit, json!({"hgvs":"NM_000001.1:c.1A>T","genomic":null}), ["hgvs", "genomic"];
     TrialDocumentCover => biodata::TrialDocumentCover, json!({"version":null}), ["version"];
+    GeneMatch => biodata::GeneMatch, json!({"kind":"alias","text":"SYNTH1A"}), ["kind", "text"];
 }

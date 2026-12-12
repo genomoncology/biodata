@@ -1,4 +1,5 @@
-//! OncoKB's gene-level statements: its gene type, highest levels, prose and transcripts.
+//! OncoKB's gene-level statements: its gene type, highest levels, prose and transcripts, and the
+//! narrative text of its replies.
 use crate::{SourceText, Text};
 #[cfg(feature = "serde")]
 use serde::Serialize;
@@ -105,3 +106,7 @@ crate::serde_object::object_record! {
         pub grch38: OncokbTranscript,
     }
 }
+crate::source_text_value::publisher_text!(
+    OncokbText(Box<str>),
+    "All or part of a narrative text field in an OncoKB reply, without trimming or rewriting."
+);

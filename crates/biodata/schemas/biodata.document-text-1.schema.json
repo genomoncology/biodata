@@ -1,0 +1,7 @@
+{
+  "$id": "biodata.document-text/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Text read from a published document such as a PDF, verbatim and in document order: the whole text or a passage of it.",
+  "title": "DocumentText",
+  "type": "string"
+}

@@ -51,8 +51,24 @@ crate::serde_object::object_record! {
         /// The file's caption, when the article gives one.
         #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Option::is_none"))]
         pub caption: Option<Markdown>,
+        /// The file's address as the archive's file list gives it, when a reader matched the
+        /// file to that list; it is not fetched to state it.
+        #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Option::is_none"))]
+        pub url: Option<SupplementUrl>,
     }
 }
+
+crate::source_text_value::publisher_text!(
+    SupplementUrl(Text),
+    "The address of a supplementary file as an archive's file list gives it, apart from \
+     surrounding whitespace.",
+    format = "uri"
+);
+
+crate::source_text_value::publisher_text!(
+    SupplementCellText(Box<str>),
+    "All or part of one cell's text in a supplementary file, as the file holds it."
+);
 
 crate::serde_object::object_record! {
     /// Which copy of an article a PubMed Central Open Access record holds.

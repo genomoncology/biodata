@@ -1,4 +1,4 @@
-use super::{GeneStatus, HgncStatus, LocusGroup, LocusType, Summary};
+use super::{GeneStatus, HgncStatus, LocusGroup, LocusType, MatchKind, Summary};
 use crate::Mane;
 use crate::{
     EnsemblGeneId, GeneLocation, GeneSymbol, GenomicInterval, HgncId, NcbiGeneId, OmimId, Text,
@@ -116,6 +116,20 @@ crate::serde_object::object_record! {
         /// Gene name.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub name: Option<Text>,
+    }
+}
+crate::serde_object::object_record! {
+    /// How a gene input matched a source's gene record, and the source's text that matched.
+    #[derive(Clone, Debug, PartialEq, Eq)]
+    #[cfg_attr(feature = "serde", derive(Serialize))]
+    #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+    pub struct GeneMatch {
+        /// Which of the record's values held the matching text, such as a previous symbol or an
+        /// alias.
+        pub kind: MatchKind,
+        /// The record's value that matched the input, such as a symbol, alias or band, as the
+        /// source writes it.
+        pub text: Text,
     }
 }
 impl From<Gene> for GeneSearchRow {
