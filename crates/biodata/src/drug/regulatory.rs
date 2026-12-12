@@ -5,10 +5,12 @@ mod recall;
 mod who;
 use super::DrugId;
 use crate::{Attribution, PartialDate, Text};
+pub use fda::{DrugFdaApplication, DrugFdaLetterReference};
 pub use fda::{
     DrugFdaDocument, DrugFdaIngredient, DrugFdaLatestSubmission, DrugFdaLetterPurpose,
     DrugFdaOriginalApproval, DrugFdaProduct, DrugFdaProperty, DrugFdaSubmission,
 };
+pub use notices::DrugSafetySignalReport;
 pub use notices::{DrugSafetyCommunication, DrugSafetySignal, DrugWithdrawal};
 pub use purple_book::{
     PurpleBookDesignationCount, PurpleBookLicense, PurpleBookLicensedProduct,

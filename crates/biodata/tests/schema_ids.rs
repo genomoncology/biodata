@@ -36,6 +36,7 @@ fn public_schema_ids_have_unique_owners_and_keep_inherited_types() {
     schemas.extend(schema_group_civic_curated());
     schemas.extend(schema_group_variant_other());
     schemas.extend(schema_group_variant_assertions());
+    schemas.extend(schema_group_closing_values());
     let mut seen = BTreeSet::new();
     for (id, owner) in owners {
         let (family, version) = id.split_once('/').unwrap();
@@ -518,5 +519,25 @@ fn schema_group_variant_assertions() -> BTreeMap<&'static str, serde_json::Value
         ClinvarVariationTitle,
         UnmappedAssertion,
         VariantAssertion,
+    )
+}
+
+fn schema_group_closing_values() -> BTreeMap<&'static str, serde_json::Value> {
+    group!(
+        AuthorList,
+        DeviceProductCodeCount,
+        DrugFdaApplication,
+        DrugFdaLetterReference,
+        DrugLabelTableContext,
+        DrugSafetySignalReport,
+        HgvsNormalization,
+        HgvsNormalizationField,
+        HgvsTranscriptFit,
+        PgxPhenotype,
+        SourceLocalTimestampValue,
+        SourceReleaseDate,
+        SourceReleaseVersion,
+        SourceTimestampValue,
+        TrialDocumentCover,
     )
 }

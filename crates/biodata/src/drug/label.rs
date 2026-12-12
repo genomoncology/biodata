@@ -46,3 +46,24 @@ crate::serde_object::object_record! {
         pub heading: Option<Text>,
     }
 }
+crate::serde_object::object_record! {
+    /// The column headings and caption of the label table a matching row sits in, as the label
+    /// gives them.
+    #[derive(Clone, Debug, PartialEq, Eq)]
+    #[cfg_attr(feature = "serde", derive(Serialize))]
+    #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+    pub struct DrugLabelTableContext {
+        /// Column headings from the same table, when preserved by the source.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub table_header: Option<Box<str>>,
+        /// Caption from the same table, when preserved by the source.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub table_caption: Option<Box<str>>,
+    }
+}

@@ -92,3 +92,15 @@ crate::serde_object::object_record! {
         pub indication_url: Option<Text>,
     }
 }
+crate::serde_object::object_record! {
+    /// What FDA's quarterly potential-signal reports say a listing does and does not mean, as FDA
+    /// words it.
+    #[derive(Clone, Debug, PartialEq, Eq)]
+    #[cfg_attr(feature = "serde", derive(Serialize))]
+    #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+    pub struct DrugSafetySignalReport {
+        /// FDA's statement on the meaning of a listing: appearing on a report is not a finding of
+        /// risk or causation.
+        pub caution: Box<str>,
+    }
+}

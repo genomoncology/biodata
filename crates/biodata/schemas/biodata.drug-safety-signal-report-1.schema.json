@@ -1,0 +1,16 @@
+{
+  "$id": "biodata.drug-safety-signal-report/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What FDA's quarterly potential-signal reports say a listing does and does not mean, as FDA\nwords it.",
+  "properties": {
+    "caution": {
+      "description": "FDA's statement on the meaning of a listing: appearing on a report is not a finding of\nrisk or causation.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "caution"
+  ],
+  "title": "DrugSafetySignalReport",
+  "type": "object"
+}

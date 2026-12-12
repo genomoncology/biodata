@@ -70,3 +70,20 @@ crate::wire_enum! {
         Derived => "DERIVED",
     }
 }
+
+crate::serde_object::object_record! {
+    /// What a posted trial document prints on its cover, read from the document itself rather
+    /// than the registry's manifest; it sits beside the `TrialDocument` it was read from.
+    #[derive(Clone, Debug, PartialEq, Eq)]
+    #[cfg_attr(feature = "serde", derive(Serialize))]
+    #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+    pub struct TrialDocumentCover {
+        /// Protocol or plan version printed on the PDF cover, as printed; absent when the cover
+        /// states none.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub version: Option<Box<str>>,
+    }
+}

@@ -1,0 +1,27 @@
+{
+  "$defs": {
+    "SourceText": {
+      "description": "Unchanged free source text, including empty values and surrounding whitespace.",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.hgvs-normalization-field/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One row of a normalization service's mapping or version output: the provider's field name\nor assembly label and its unchanged text.",
+  "properties": {
+    "field": {
+      "$ref": "#/$defs/SourceText",
+      "description": "Native field path or assembly label."
+    },
+    "value": {
+      "$ref": "#/$defs/SourceText",
+      "description": "Unchanged source text, often an HGVS description."
+    }
+  },
+  "required": [
+    "field",
+    "value"
+  ],
+  "title": "HgvsNormalizationField",
+  "type": "object"
+}

@@ -1,0 +1,7 @@
+{
+  "$id": "biodata.pgx-phenotype/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A phenotype as CPIC words it for one gene, such as Poor Metabolizer; wording CPIC adds later is kept as text.",
+  "title": "PgxPhenotype",
+  "type": "string"
+}

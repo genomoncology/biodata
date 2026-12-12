@@ -1,0 +1,33 @@
+{
+  "$defs": {
+    "SourceText": {
+      "description": "Unchanged free source text, including empty values and surrounding whitespace.",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.hgvs-transcript-fit/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One transcript where VariantValidator found the given reference base, with its genomic\ndescription of the same change.",
+  "properties": {
+    "genomic": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SourceText"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "VariantValidator's genomic description on the requested assembly; transcripts with the\nsame genomic description are one allele."
+    },
+    "hgvs": {
+      "$ref": "#/$defs/SourceText",
+      "description": "VariantValidator's transcript description of the change."
+    }
+  },
+  "required": [
+    "hgvs"
+  ],
+  "title": "HgvsTranscriptFit",
+  "type": "object"
+}

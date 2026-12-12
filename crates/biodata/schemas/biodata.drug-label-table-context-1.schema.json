@@ -1,0 +1,23 @@
+{
+  "$id": "biodata.drug-label-table-context/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The column headings and caption of the label table a matching row sits in, as the label\ngives them.",
+  "properties": {
+    "table_caption": {
+      "description": "Caption from the same table, when preserved by the source.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "table_header": {
+      "description": "Column headings from the same table, when preserved by the source.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "title": "DrugLabelTableContext",
+  "type": "object"
+}

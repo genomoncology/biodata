@@ -327,6 +327,10 @@
     "schema_name": "AuthorId",
     "type": "AuthorId"
   },
+  "biodata.author-list/1": {
+    "schema_name": "AuthorList",
+    "type": "AuthorList"
+  },
   "biodata.author-paper-access/1": {
     "schema_name": "AuthorPaperAccess",
     "type": "AuthorPaperAccess"
@@ -759,6 +763,10 @@
     "schema_name": "DeviceClearance",
     "type": "DeviceClearance"
   },
+  "biodata.device-product-code-count/1": {
+    "schema_name": "DeviceProductCodeCount",
+    "type": "DeviceProductCodeCount"
+  },
   "biodata.device-recall-header/1": {
     "schema_name": "DeviceRecallHeader",
     "type": "DeviceRecallHeader"
@@ -875,6 +883,10 @@
     "schema_name": "DrugEssentialMedicineListing",
     "type": "DrugEssentialMedicineListing"
   },
+  "biodata.drug-fda-application/1": {
+    "schema_name": "DrugFdaApplication",
+    "type": "DrugFdaApplication"
+  },
   "biodata.drug-fda-document/1": {
     "schema_name": "DrugFdaDocument",
     "type": "DrugFdaDocument"
@@ -890,6 +902,10 @@
   "biodata.drug-fda-letter-purpose/1": {
     "schema_name": "DrugFdaLetterPurpose",
     "type": "DrugFdaLetterPurpose"
+  },
+  "biodata.drug-fda-letter-reference/1": {
+    "schema_name": "DrugFdaLetterReference",
+    "type": "DrugFdaLetterReference"
   },
   "biodata.drug-fda-original-approval/1": {
     "schema_name": "DrugFdaOriginalApproval",
@@ -959,6 +975,10 @@
     "schema_name": "DrugLabelSection",
     "type": "DrugLabelSection"
   },
+  "biodata.drug-label-table-context/1": {
+    "schema_name": "DrugLabelTableContext",
+    "type": "DrugLabelTableContext"
+  },
   "biodata.drug-label-version/1": {
     "schema_name": "DrugLabelVersion",
     "type": "DrugLabelVersion"
@@ -1006,6 +1026,10 @@
   "biodata.drug-safety-communication/1": {
     "schema_name": "DrugSafetyCommunication",
     "type": "DrugSafetyCommunication"
+  },
+  "biodata.drug-safety-signal-report/1": {
+    "schema_name": "DrugSafetySignalReport",
+    "type": "DrugSafetySignalReport"
   },
   "biodata.drug-safety-signal/1": {
     "schema_name": "DrugSafetySignal",
@@ -1427,6 +1451,14 @@
     "schema_name": "NaEdit",
     "type": "hgvs::NaEdit"
   },
+  "biodata.hgvs-normalization-field/1": {
+    "schema_name": "HgvsNormalizationField",
+    "type": "HgvsNormalizationField"
+  },
+  "biodata.hgvs-normalization/1": {
+    "schema_name": "HgvsNormalization",
+    "type": "HgvsNormalization"
+  },
   "biodata.hgvs-nucleotide/1": {
     "schema_name": "Nucleotide",
     "type": "hgvs::Nucleotide"
@@ -1462,6 +1494,10 @@
   "biodata.hgvs-text/4": {
     "schema_name": "HgvsText",
     "type": "HgvsText"
+  },
+  "biodata.hgvs-transcript-fit/1": {
+    "schema_name": "HgvsTranscriptFit",
+    "type": "HgvsTranscriptFit"
   },
   "biodata.hgvs-whole/1": {
     "schema_name": "Whole",
@@ -1899,6 +1935,10 @@
     "schema_name": "PgxPair",
     "type": "PgxPair"
   },
+  "biodata.pgx-phenotype/1": {
+    "schema_name": "PgxPhenotype",
+    "type": "PgxPhenotype"
+  },
   "biodata.pgx-recommendation/1": {
     "schema_name": "PgxRecommendation",
     "type": "PgxRecommendation"
@@ -2223,6 +2263,18 @@
     "schema_name": "SoCode",
     "type": "SoCode"
   },
+  "biodata.source-local-timestamp-value/1": {
+    "schema_name": "SourceLocalTimestampValue",
+    "type": "SourceLocalTimestampValue"
+  },
+  "biodata.source-release-date/1": {
+    "schema_name": "SourceReleaseDate",
+    "type": "SourceReleaseDate"
+  },
+  "biodata.source-release-version/1": {
+    "schema_name": "SourceReleaseVersion",
+    "type": "SourceReleaseVersion"
+  },
   "biodata.source-release/1": {
     "schema_name": "SourceRelease",
     "type": "SourceRelease"
@@ -2230,6 +2282,10 @@
   "biodata.source-text/1": {
     "schema_name": "SourceText",
     "type": "SourceText"
+  },
+  "biodata.source-timestamp-value/1": {
+    "schema_name": "SourceTimestampValue",
+    "type": "SourceTimestampValue"
   },
   "biodata.span0/1": {
     "schema_name": "Span0",
@@ -2430,6 +2486,10 @@
   "biodata.trial-disease/1": {
     "schema_name": "TrialDisease",
     "type": "TrialDisease"
+  },
+  "biodata.trial-document-cover/1": {
+    "schema_name": "TrialDocumentCover",
+    "type": "TrialDocumentCover"
   },
   "biodata.trial-document/1": {
     "schema_name": "TrialDocument",

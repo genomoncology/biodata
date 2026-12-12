@@ -1033,6 +1033,21 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `AssertionConditionRelationship` in `src/variant/statement/assertion_detail.rs` | Ticket 0040: A trait relationship the publisher states, with the conditions on each side. |
 | `AssertionDocument` in `src/variant/statement/assertion_detail.rs` | Ticket 0040: Facts of a ClinGen Evidence Repository interpretation document. |
 | `AssertionAssessment` in `src/variant/statement/assertion_detail.rs` | Ticket 0040: One criterion assessment in an evidence-repository document. |
+| `DrugFdaApplication` in `src/drug/regulatory/fda.rs` | Ticket 0053: one Drugs@FDA application's shared brand, products, latest submission and original approval, as a search row summarizes it. |
+| `DrugFdaLetterReference` in `src/drug/regulatory/fda.rs` | Ticket 0053: the document identifier and address of the FDA letter a submission links, each when supplied. |
+| `DrugSafetySignalReport` in `src/drug/regulatory/notices.rs` | Ticket 0053: FDA's own caution on what a listing in its quarterly potential-signal reports means. |
+| `DrugLabelTableContext` in `src/drug/label.rs` | Ticket 0053: the column headings and caption of the label table a matching row sits in. |
+| `SourceReleaseDate` in `src/source_release.rs` | Ticket 0053: a release date or month exactly as the publisher writes it; an unfamiliar form is kept as text. |
+| `SourceReleaseVersion` in `src/source_release.rs` | Ticket 0053: a release version a publisher or registry states, as checked text. |
+| `SourceTimestampValue` in `src/source_timestamp.rs` | Ticket 0053: checked RFC 3339 publisher text kept with its offset and precision. |
+| `SourceLocalTimestampValue` in `src/source_timestamp.rs` | Ticket 0053: checked publisher calendar and clock text that states no timezone. |
+| `DeviceProductCodeCount` in `src/diagnostic/device.rs` | Ticket 0053: one FDA product code and its 510(k) record count from an openFDA count reply. |
+| `PgxPhenotype` in `src/pgx/cpic.rs` | Ticket 0053: a phenotype as CPIC words it for one gene, kept as text. |
+| `TrialDocumentCover` in `src/trial_publications.rs` | Ticket 0053: the version a posted trial document prints on its cover, beside its `TrialDocument`. |
+| `AuthorList` in `src/author/records.rs` | Ticket 0053: the author names one paper's citation record states, in source order. |
+| `HgvsNormalization` in `src/variant/normalization.rs` | Ticket 0053: one normalization service's normalized and corrected HGVS, mapping and version rows, resolved description and transcript fits. |
+| `HgvsNormalizationField` in `src/variant/normalization.rs` | Ticket 0053: one mapping or version row: the provider's field name or assembly label and its unchanged text. |
+| `HgvsTranscriptFit` in `src/variant/normalization.rs` | Ticket 0053: one transcript where VariantValidator found the given reference base, with its genomic description. |
 
 ## Approved author namespace removal
 

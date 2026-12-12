@@ -218,3 +218,59 @@ crate::serde_object::object_record! {
         pub url: Text,
     }
 }
+crate::serde_object::object_record! {
+    /// One Drugs@FDA application as a search row summarizes it: the brand its products share,
+    /// its products, and its latest and original submissions.
+    #[derive(Clone, Debug, PartialEq, Eq)]
+    #[cfg_attr(feature = "serde", derive(Serialize))]
+    #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+    pub struct DrugFdaApplication {
+        /// Exact brand wording shared by every product; omitted for zero or differing brands.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        #[cfg_attr(feature = "schema", schemars(with = "Text"))]
+        pub name: Option<Text>,
+        /// Every product the application lists, in Drugs@FDA's order.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "<[ _ ]>::is_empty")
+        )]
+        pub products: Box<[DrugFdaProduct]>,
+        /// The submission with the latest status date; omitted when no submission is dated.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub latest_submission: Option<DrugFdaLatestSubmission>,
+        /// The earliest approved original (ORIG, status AP) submission; omitted when there is none.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub original_approval: Option<DrugFdaOriginalApproval>,
+    }
+}
+crate::serde_object::object_record! {
+    /// The FDA letter a submission links, named by its Drugs@FDA document identifier and address,
+    /// without the purpose it states.
+    #[derive(Clone, Debug, PartialEq, Eq)]
+    #[cfg_attr(feature = "serde", derive(Serialize))]
+    #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+    pub struct DrugFdaLetterReference {
+        /// Identifier of the letter among the submission's documents, when one was linked.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub document_id: Option<Text>,
+        /// Web address of the letter, when Drugs@FDA supplies one.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        #[cfg_attr(feature = "schema", schemars(extend("format" = "uri")))]
+        pub url: Option<Text>,
+    }
+}

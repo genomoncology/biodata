@@ -322,3 +322,15 @@ crate::serde_object::object_record! {
         pub reason: Option<Text>,
     }
 }
+crate::serde_object::object_record! {
+    /// One FDA product code and the matching 510(k) records openFDA's count facet files under it.
+    #[derive(Clone, Debug, PartialEq, Eq)]
+    #[cfg_attr(feature = "serde", derive(Serialize))]
+    #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+    pub struct DeviceProductCodeCount {
+        /// FDA's three-letter device product code exactly as the count reply's `term` gives it.
+        pub product_code: Text,
+        /// Matching 510(k) records with this product code, from the count reply's `count`.
+        pub count: u64,
+    }
+}

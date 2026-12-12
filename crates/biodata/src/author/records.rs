@@ -199,3 +199,15 @@ crate::serde_object::object_record! {
         pub authors: Option<Box<[AuthorByline]>>,
     }
 }
+crate::serde_object::object_record! {
+    /// The author names one paper's citation record states, in its order; equal names are not
+    /// taken to be one person. `Article` holds the same list with the rest of the paper.
+    #[derive(Clone, Debug, PartialEq, Eq)]
+    #[cfg_attr(feature = "serde", derive(Serialize))]
+    #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+    pub struct AuthorList {
+        /// Author names as the citation source writes them, in source order; a consumer may show
+        /// only the first ones of a long list.
+        pub authors: Box<[Text]>,
+    }
+}

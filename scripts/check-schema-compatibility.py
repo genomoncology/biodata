@@ -100,7 +100,7 @@ def export(root, target, require_record_schemas=False):
     values = []
     for name in names:
         values.append(json.dumps(name) + ':{"schema":schemars::schema_for!(biodata::' + name + ').to_value(),"schema_id":<biodata::' + name + ' as schemars::JsonSchema>::schema_id()}')
-    example.write_text('//! Export public schema contracts.\n#![recursion_limit="2048"]\nfn main(){let schemas=schemars::json_schema!({' + ",".join(values) + '});println!("{}",schemas.to_value());}\n')
+    example.write_text('//! Export public schema contracts.\n#![recursion_limit="4096"]\nfn main(){let schemas=schemars::json_schema!({' + ",".join(values) + '});println!("{}",schemas.to_value());}\n')
     try:
         result = run(["cargo", "run", "--quiet", "-p", "biodata", "--features", "schema", "--locked", "--example", "schema_comparison"], root, env, capture_output=True, text=True)
         return json.loads(result.stdout)

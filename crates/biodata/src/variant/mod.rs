@@ -13,6 +13,8 @@ pub use alphagenome::{
     AlphaGenomeGene, AlphaGenomeNonfiniteKind, AlphaGenomeOntology, AlphaGenomeOntologyType,
     AlphaGenomeScalar, AlphaGenomeStrand, AlphaGenomeTrack, AlphaGenomeValue,
 };
+mod normalization;
+pub use normalization::{HgvsNormalization, HgvsNormalizationField, HgvsTranscriptFit};
 mod cosmic;
 pub use cosmic::CosmicRecord;
 mod hotspot;

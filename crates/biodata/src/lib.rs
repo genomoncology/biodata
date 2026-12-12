@@ -72,6 +72,7 @@ pub use trial_sites::{
 
 mod trial_publications;
 
+pub use trial_publications::TrialDocumentCover;
 pub use trial_publications::{TrialDocument, TrialReference, TrialReferenceKind};
 mod trial_upload_time;
 pub use trial_upload_time::TrialUploadTime;
@@ -128,6 +129,7 @@ pub use variant::{
     AlphaGenomeScalar, AlphaGenomeStrand, AlphaGenomeTrack, AlphaGenomeValue, CosmicRecord,
     HotspotAlternate, HotspotRecord, PredictorContext, VariantTranscript,
 };
+pub use variant::{HgvsNormalization, HgvsNormalizationField, HgvsTranscriptFit};
 
 mod license;
 pub use license::License;
@@ -176,6 +178,9 @@ pub use drug::{
     PurpleBookLicensedProduct, PurpleBookPresentation, PurpleBookProduct, PurpleBookReference,
     WhoDateStatus,
 };
+pub use drug::{
+    DrugFdaApplication, DrugFdaLetterReference, DrugLabelTableContext, DrugSafetySignalReport,
+};
 
 mod adverse_event;
 pub use adverse_event::{
@@ -223,6 +228,9 @@ mod grant;
 pub use grant::*;
 mod source_release;
 pub use source_release::SourceRelease;
+pub use source_release::{SourceReleaseDate, SourceReleaseVersion};
+mod source_timestamp;
+pub use source_timestamp::{SourceLocalTimestampValue, SourceTimestampValue};
 
 /// Omit an optional collection when the source supplied no values.
 pub fn absent_or_empty<T>(value: &Option<Box<[T]>>) -> bool {

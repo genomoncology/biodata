@@ -1,0 +1,111 @@
+{
+  "$defs": {
+    "HgvsNormalizationField": {
+      "description": "One row of a normalization service's mapping or version output: the provider's field name\nor assembly label and its unchanged text.",
+      "properties": {
+        "field": {
+          "$ref": "#/$defs/SourceText",
+          "description": "Native field path or assembly label."
+        },
+        "value": {
+          "$ref": "#/$defs/SourceText",
+          "description": "Unchanged source text, often an HGVS description."
+        }
+      },
+      "required": [
+        "field",
+        "value"
+      ],
+      "type": "object"
+    },
+    "HgvsTranscriptFit": {
+      "description": "One transcript where VariantValidator found the given reference base, with its genomic\ndescription of the same change.",
+      "properties": {
+        "genomic": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceText"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "VariantValidator's genomic description on the requested assembly; transcripts with the\nsame genomic description are one allele."
+        },
+        "hgvs": {
+          "$ref": "#/$defs/SourceText",
+          "description": "VariantValidator's transcript description of the change."
+        }
+      },
+      "required": [
+        "hgvs"
+      ],
+      "type": "object"
+    },
+    "SourceText": {
+      "description": "Unchanged free source text, including empty values and surrounding whitespace.",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.hgvs-normalization/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What one normalization service, such as Mutalyzer or VariantValidator, states about an\nHGVS description: its normalized and corrected forms, mapping and version rows, and the\ntranscripts the change fits. Nothing here is edited or chosen locally.",
+  "properties": {
+    "corrected": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SourceText"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Source corrected description, without local edits."
+    },
+    "fits": {
+      "description": "After the service reports a reference mismatch, the same change on the gene's other\nRefSeq transcripts where VariantValidator found the given reference base.",
+      "items": {
+        "$ref": "#/$defs/HgvsTranscriptFit"
+      },
+      "type": "array"
+    },
+    "hgvs": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SourceText"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The description these statements resolve when it is not the one asked about: a\ntranscript where VariantValidator found the given reference base."
+    },
+    "mappings": {
+      "description": "Mapping rows in native service order, labeled by their provider field.",
+      "items": {
+        "$ref": "#/$defs/HgvsNormalizationField"
+      },
+      "type": "array"
+    },
+    "normalized": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SourceText"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Source normalized description, without local edits."
+    },
+    "version": {
+      "description": "Version fields exactly as returned; absent when the service states none.",
+      "items": {
+        "$ref": "#/$defs/HgvsNormalizationField"
+      },
+      "type": "array"
+    }
+  },
+  "title": "HgvsNormalization",
+  "type": "object"
+}

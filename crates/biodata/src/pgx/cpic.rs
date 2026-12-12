@@ -273,3 +273,48 @@ crate::serde_object::object_record! {
         pub clinpgxid: Option<ClinPgxAccession>,
     }
 }
+
+/// A phenotype as CPIC words it for one gene, such as `Poor Metabolizer`; wording CPIC adds
+/// later is kept as text, never refused.
+#[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
+#[cfg_attr(feature = "serde", derive(Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(transparent))]
+pub struct PgxPhenotype(Box<str>);
+impl PgxPhenotype {
+    /// Borrow the phenotype as CPIC wrote it.
+    pub fn as_str(&self) -> &str {
+        &self.0
+    }
+}
+impl From<&str> for PgxPhenotype {
+    fn from(value: &str) -> Self {
+        Self(value.into())
+    }
+}
+impl From<String> for PgxPhenotype {
+    fn from(value: String) -> Self {
+        Self(value.into_boxed_str())
+    }
+}
+impl From<Box<str>> for PgxPhenotype {
+    fn from(value: Box<str>) -> Self {
+        Self(value)
+    }
+}
+impl std::fmt::Display for PgxPhenotype {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        formatter.write_str(self.as_str())
+    }
+}
+#[cfg(feature = "schema")]
+impl schemars::JsonSchema for PgxPhenotype {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "PgxPhenotype".into()
+    }
+    fn json_schema(_: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        schemars::json_schema!({
+            "type": "string",
+            "description": "A phenotype as CPIC words it for one gene, such as Poor Metabolizer; wording CPIC adds later is kept as text."
+        })
+    }
+}
