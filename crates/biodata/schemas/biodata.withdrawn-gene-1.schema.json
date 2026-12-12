@@ -22,16 +22,9 @@
         " Entry merged or split."
       ],
       "x-enum-open": true
-    },
-    "Text": {
-      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
-      "maxLength": 1048576,
-      "minLength": 1,
-      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
-      "type": "string"
     }
   },
-  "$id": "biodata.withdrawn-gene/2",
+  "$id": "biodata.withdrawn-gene/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "One withdrawn HGNC record and the records HGNC says it was merged into.",
   "properties": {
@@ -40,15 +33,8 @@
       "description": "HGNC identifier the withdrawn record had."
     },
     "hgnc_status": {
-      "anyOf": [
-        {
-          "$ref": "#/$defs/HgncStatus"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "description": "Status HGNC's withdrawn file gives the record, absent if HGNC gave one outside the\nlisted statuses."
+      "$ref": "#/$defs/HgncStatus",
+      "description": "Status HGNC's withdrawn file gives the record."
     },
     "merged_into": {
       "description": "Every HGNC record the withdrawn file names as a merge destination.",
@@ -60,22 +46,12 @@
     "symbol": {
       "$ref": "#/$defs/GeneSymbol",
       "description": "Symbol the withdrawn record had."
-    },
-    "unlisted_hgnc_status": {
-      "anyOf": [
-        {
-          "$ref": "#/$defs/Text"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "description": "Withdrawn-file status outside the listed statuses, kept as HGNC spells it while\nhgnc_status stays empty."
     }
   },
   "required": [
     "hgnc_id",
-    "symbol"
+    "symbol",
+    "hgnc_status"
   ],
   "title": "WithdrawnGene",
   "type": "object"

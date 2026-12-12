@@ -299,7 +299,7 @@
     ("biodata.gene-status/1", include_str!("biodata.gene-status-1.schema.json")),
     ("biodata.gene-summary/3", include_str!("biodata.gene-summary-3.schema.json")),
     ("biodata.gene-symbol/2", include_str!("biodata.gene-symbol-2.schema.json")),
-    ("biodata.gene/8", include_str!("biodata.gene-8.schema.json")),
+    ("biodata.gene/7", include_str!("biodata.gene-7.schema.json")),
     ("biodata.genomic-interval/2", include_str!("biodata.genomic-interval-2.schema.json")),
     ("biodata.genotype-filter/1", include_str!("biodata.genotype-filter-1.schema.json")),
     ("biodata.github-contents-entry-kind/1", include_str!("biodata.github-contents-entry-kind-1.schema.json")),
@@ -667,5 +667,5 @@
     ("biodata.wikipathways-id/1", include_str!("biodata.wikipathways-id-1.schema.json")),
     ("biodata.with-unit-finite-number-faers-age-unit/2", include_str!("biodata.with-unit-finite-number-faers-age-unit-2.schema.json")),
     ("biodata.with-unit-finite-number-text/1", include_str!("biodata.with-unit-finite-number-text-1.schema.json")),
-    ("biodata.withdrawn-gene/2", include_str!("biodata.withdrawn-gene-2.schema.json")),
+    ("biodata.withdrawn-gene/1", include_str!("biodata.withdrawn-gene-1.schema.json")),
 ]

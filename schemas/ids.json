@@ -1195,7 +1195,7 @@
     "schema_name": "GeneSymbol",
     "type": "GeneSymbol"
   },
-  "biodata.gene/8": {
+  "biodata.gene/7": {
     "schema_name": "Gene",
     "type": "Gene"
   },
@@ -2667,7 +2667,7 @@
     "schema_name": "WithUnit_FiniteNumber_Text",
     "type": "WithUnit<biodata::FiniteNumber>"
   },
-  "biodata.withdrawn-gene/2": {
+  "biodata.withdrawn-gene/1": {
     "schema_name": "WithdrawnGene",
     "type": "WithdrawnGene"
   }

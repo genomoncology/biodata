@@ -93,11 +93,3 @@ fn rna_abundance_refuses_negative_and_nonfinite_amounts() {
         "a non-finite abundance is refused"
     );
 }
-
-#[test]
-fn withdrawn_gene_keeps_a_status_hgnc_adds_later() -> Result<(), serde_json::Error> {
-    let wire = json!({"hgnc_id":"HGNC:1","symbol":"SYNTH1",
-        "unlisted_hgnc_status":"Synthetic Later Status","merged_into":["HGNC:2"]});
-    // A record with a status HGNC adds later reads, and the status returns as HGNC spelled it.
-    round_trip::<biodata::WithdrawnGene>(wire)
-}
