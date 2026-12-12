@@ -1,0 +1,300 @@
+{
+  "$defs": {
+    "Attribution": {
+      "description": "Provenance for one source record.",
+      "properties": {
+        "approved": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PartialDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Date the publisher approved the record, with its supplied calendar precision."
+        },
+        "evaluated": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PartialDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Date the claim was evaluated by the source, with its supplied calendar precision."
+        },
+        "published": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PartialDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Date the record was made public, with its supplied calendar precision."
+        },
+        "record": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Identifier of the record in which the publisher made the assertion."
+        },
+        "release": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Release of the publisher's dataset that contained this record."
+        },
+        "source": {
+          "$ref": "#/$defs/Text",
+          "description": "Source responsible for the claim."
+        },
+        "submitter": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source submitter or panel."
+        },
+        "url": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "URL for the published record that supports this attribution.",
+          "format": "uri"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Version identifier assigned to the particular source record."
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "type": "object"
+    },
+    "AuthorizationDate": {
+      "description": "A date from a regulatory record together with the event or milestone it describes.",
+      "properties": {
+        "date": {
+          "$ref": "#/$defs/PartialDate",
+          "description": "Source date at its stated precision."
+        },
+        "role": {
+          "$ref": "#/$defs/Text",
+          "description": "Label identifying the event or milestone that this date describes."
+        }
+      },
+      "required": [
+        "role",
+        "date"
+      ],
+      "type": "object"
+    },
+    "AuthorizationEvent": {
+      "description": "A source-scoped regulator event; never an identity-card field.",
+      "properties": {
+        "attribution": {
+          "$ref": "#/$defs/Attribution",
+          "description": "Source and record identifying the regulatory event."
+        },
+        "dates": {
+          "description": "Dates recorded for the event, each with its separately stated role.",
+          "items": {
+            "$ref": "#/$defs/AuthorizationDate"
+          },
+          "type": "array"
+        },
+        "indication": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Original indication scope when present."
+        },
+        "jurisdiction": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Jurisdiction explicitly stated by the source."
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Category of regulatory event as reported, such as approval or withdrawal."
+        },
+        "product_number": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Product number when the regulator explicitly identifies a product."
+        },
+        "record": {
+          "$ref": "#/$defs/DrugId",
+          "description": "Identifier assigned by the regulator to the record explaining the event."
+        },
+        "status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Original source status; historical positives imply no current status."
+        }
+      },
+      "required": [
+        "record",
+        "attribution"
+      ],
+      "type": "object"
+    },
+    "DrugFdaProperty": {
+      "description": "One submission property Drugs@FDA states, without interpretation.",
+      "properties": {
+        "code": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Property code as published."
+        }
+      },
+      "type": "object"
+    },
+    "DrugId": {
+      "description": "A published native drug record identifier, without a consumer source prefix.",
+      "pattern": "^(?:[A-Z][A-Z0-9_.-]*:)?[A-Za-z0-9][A-Za-z0-9_.-]*(/[A-Za-z0-9_.-]+)*$",
+      "type": "string"
+    },
+    "PartialDate": {
+      "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
+      "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.drug-fda-submission/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One Drugs@FDA submission of an application: its regulator event and the submission's own codes.",
+  "properties": {
+    "event": {
+      "$ref": "#/$defs/AuthorizationEvent",
+      "description": "Submission status, type and status date as a regulator event; no product applicability is implied."
+    },
+    "review_priority": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "FDA's review priority for the submission, such as STANDARD or PRIORITY, as published."
+    },
+    "submission_class_code": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "FDA's code for the kind of change the submission makes, such as EFFICACY or LABELING."
+    },
+    "submission_class_code_description": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Description Drugs@FDA gives the submission class code."
+    },
+    "submission_number": {
+      "$ref": "#/$defs/Text",
+      "description": "Submission number, scoped by application and submission type."
+    },
+    "submission_property_type": {
+      "description": "Submission property codes; a missing list stays missing and an empty list stays empty.",
+      "items": {
+        "$ref": "#/$defs/DrugFdaProperty"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "event",
+    "submission_number"
+  ],
+  "title": "DrugFdaSubmission",
+  "type": "object"
+}

@@ -1,0 +1,53 @@
+{
+  "$defs": {
+    "PurpleBookLicense": {
+      "description": "FDA's published license type for one Purple Book presentation.",
+      "enum": [
+        "351(a)",
+        "351(k) Biosimilar",
+        "351(k) Interchangeable"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " FDA lists the presentation under a standalone license.",
+        " FDA lists the presentation as biosimilar.",
+        " FDA lists the presentation as interchangeable."
+      ],
+      "x-enum-open": true
+    }
+  },
+  "$id": "biodata.purple-book-designation-count/2",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "How many of an application's matching presentations carry one FDA designation; a designation outside the\nlisted license types is kept as published.",
+  "properties": {
+    "count": {
+      "description": "Presentations carrying this designation.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "license_type": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PurpleBookLicense"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Published FDA designation, when it is one of the listed license types."
+    },
+    "unlisted_license_type": {
+      "description": "A designation FDA prints that is not one of the listed license types, kept as published while license_type stays empty.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "count"
+  ],
+  "title": "PurpleBookDesignationCount",
+  "type": "object"
+}

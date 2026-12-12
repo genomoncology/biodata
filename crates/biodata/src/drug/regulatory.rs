@@ -1,7 +1,25 @@
+mod fda;
+mod notices;
+mod purple_book;
+mod recall;
+mod who;
 use super::DrugId;
 use crate::{Attribution, PartialDate, Text};
+pub use fda::{
+    DrugFdaDocument, DrugFdaIngredient, DrugFdaLatestSubmission, DrugFdaLetterPurpose,
+    DrugFdaOriginalApproval, DrugFdaProduct, DrugFdaProperty, DrugFdaSubmission,
+};
+pub use notices::{DrugSafetyCommunication, DrugSafetySignal, DrugWithdrawal};
+pub use purple_book::{
+    PurpleBookDesignationCount, PurpleBookLicense, PurpleBookLicensedProduct,
+    PurpleBookPresentation, PurpleBookProduct, PurpleBookReference,
+};
+pub use recall::{DrugRecall, DrugRecallClassification, DrugRecallHeader};
 #[cfg(feature = "serde")]
 use serde::Serialize;
+pub use who::{
+    DrugEssentialMedicineDecision, DrugEssentialMedicineListing, DrugWhoRow, WhoDateStatus,
+};
 crate::serde_object::object_record! {
     /// A date from a regulatory record together with the event or milestone it describes.
     #[derive(Clone, Debug, PartialEq, Eq)]

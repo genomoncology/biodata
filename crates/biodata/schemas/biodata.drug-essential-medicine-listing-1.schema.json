@@ -1,0 +1,194 @@
+{
+  "$defs": {
+    "DrugEssentialMedicineDecision": {
+      "description": "One WHO Expert Committee decision on an essential medicine listing.",
+      "properties": {
+        "date": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PartialDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The decision's date."
+        },
+        "decision": {
+          "$ref": "#/$defs/Text",
+          "description": "The decision as the eEML types it, such as `DecisionToAdd`."
+        },
+        "list": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "`core` or `complementary`, as for the listing."
+        }
+      },
+      "required": [
+        "decision"
+      ],
+      "type": "object"
+    },
+    "PartialDate": {
+      "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
+      "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.drug-essential-medicine-listing/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One WHO eEML recommendation: a medicine's listing on the Model List of Essential Medicines for one indication.",
+  "properties": {
+    "added": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PartialDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The earliest Expert Committee decision to add this listing: the edition it was added in."
+    },
+    "alternative_to": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The listed medicine, when the drug asked for is only its therapeutic alternative here."
+    },
+    "alternatives": {
+      "description": "Therapeutic alternatives the listing names (the Model List's square box).",
+      "items": {
+        "$ref": "#/$defs/Text"
+      },
+      "type": "array"
+    },
+    "atc": {
+      "description": "ATC codes of the listed medicine.",
+      "items": {
+        "$ref": "#/$defs/Text"
+      },
+      "type": "array"
+    },
+    "children": {
+      "description": "Whether the listing is also on the EML for children (EMLc).",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "committee": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The Expert Committee's recommendation text; omitted when it repeats the listing before it."
+    },
+    "decisions": {
+      "description": "Each distinct Expert Committee decision on this listing, latest first, as the eEML gives them.",
+      "items": {
+        "$ref": "#/$defs/DrugEssentialMedicineDecision"
+      },
+      "type": "array"
+    },
+    "formulations": {
+      "description": "Listed formulations and strengths.",
+      "items": {
+        "$ref": "#/$defs/Text"
+      },
+      "type": "array"
+    },
+    "icd11": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The indication's ICD-11 code."
+    },
+    "id": {
+      "$ref": "#/$defs/Text",
+      "description": "eEML recommendation number."
+    },
+    "indication": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Indication, as the eEML names it."
+    },
+    "list": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "`core` or `complementary`: which part of the Model List holds this listing; any other eEML value as published."
+    },
+    "section": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "EML section, numbered as the Model List numbers it."
+    },
+    "status": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The eEML's status for this indication, as published, such as `AddedToEml`."
+    },
+    "url": {
+      "$ref": "#/$defs/Text",
+      "description": "The recommendation's eEML page.",
+      "format": "uri"
+    }
+  },
+  "required": [
+    "id",
+    "url"
+  ],
+  "title": "DrugEssentialMedicineListing",
+  "type": "object"
+}

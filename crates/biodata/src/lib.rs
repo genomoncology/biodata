@@ -161,12 +161,18 @@ pub use disease::{
 
 mod drug;
 pub use drug::{
-    AuthorizationDate, AuthorizationDateRole, AuthorizationEvent, DrugDiseaseReference, DrugId,
-    DrugIdentity, DrugIdentityLevel, DrugIdentityRelation, DrugIndication, DrugIndicationClaim,
-    DrugInteractionClaim, DrugInteractionLevel, DrugLabelHeading, DrugLabelOutline,
-    DrugLabelPassage, DrugLabelReference, DrugLabelSection, DrugLabelVersion,
-    DrugMarketAuthorization, DrugNativeReference, DrugNativeTarget, DrugProduct, DrugRecordDetails,
-    DrugStage, DrugTargetRelation,
+    AuthorizationDate, AuthorizationDateRole, AuthorizationEvent, DrugDiseaseReference,
+    DrugEssentialMedicineDecision, DrugEssentialMedicineListing, DrugFdaDocument,
+    DrugFdaIngredient, DrugFdaLatestSubmission, DrugFdaLetterPurpose, DrugFdaOriginalApproval,
+    DrugFdaProduct, DrugFdaProperty, DrugFdaSubmission, DrugId, DrugIdentity, DrugIdentityLevel,
+    DrugIdentityRelation, DrugIndication, DrugIndicationClaim, DrugInteractionClaim,
+    DrugInteractionLevel, DrugLabelHeading, DrugLabelOutline, DrugLabelPassage, DrugLabelReference,
+    DrugLabelSection, DrugLabelVersion, DrugMarketAuthorization, DrugNativeReference,
+    DrugNativeTarget, DrugProduct, DrugRecall, DrugRecallClassification, DrugRecallHeader,
+    DrugRecordDetails, DrugSafetyCommunication, DrugSafetySignal, DrugStage, DrugTargetRelation,
+    DrugWhoRow, DrugWithdrawal, PurpleBookDesignationCount, PurpleBookLicense,
+    PurpleBookLicensedProduct, PurpleBookPresentation, PurpleBookProduct, PurpleBookReference,
+    WhoDateStatus,
 };
 
 mod adverse_event;
