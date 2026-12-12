@@ -74,6 +74,9 @@ round_trips! {
         "url":"https://example.org/genes/1","description":"synthetic description"});
     withdrawn_gene: biodata::WithdrawnGene => json!({"hgnc_id":"HGNC:1","symbol":"SYNTH1",
         "hgnc_status":"merged_split","merged_into":["HGNC:2","HGNC:3"]});
+    gene_search_row: biodata::GeneSearchRow => json!({"hgnc_id":"HGNC:1","symbol":"SYNTH1",
+        "locus_group":"protein_coding","location":"1p36.33","status":"withdrawn",
+        "name":"synthetic gene name"});
 }
 
 #[test]
@@ -100,4 +103,32 @@ fn withdrawn_gene_keeps_a_status_hgnc_adds_later() -> Result<(), serde_json::Err
         "unlisted_hgnc_status":"Synthetic Later Status","merged_into":["HGNC:2"]});
     // A record with a status HGNC adds later reads, and the status returns as HGNC spelled it.
     round_trip::<biodata::WithdrawnGene>(wire)
+}
+
+#[test]
+fn gene_search_row_keeps_a_status_hgnc_adds_later() -> Result<(), serde_json::Error> {
+    let wire = json!({"hgnc_id":"HGNC:1","symbol":"SYNTH1",
+        "unlisted_status":"Synthetic Later Status"});
+    // A row with a status HGNC adds later reads, and the status returns as HGNC spelled it.
+    round_trip::<biodata::GeneSearchRow>(wire)
+}
+
+#[test]
+fn gene_search_row_keeps_the_values_its_gene_states() -> Result<(), serde_json::Error> {
+    let gene: biodata::Gene = serde_json::from_value(json!({"hgnc_id":"HGNC:1","symbol":"SYNTH1",
+        "unlisted_status":"Synthetic Later Status","locus_group":"pseudogene",
+        "location":"1p36.33","aliases":["SYNTH-ALIAS"],"name":"synthetic gene name"}))?;
+    let row = json!({"hgnc_id":"HGNC:1","symbol":"SYNTH1","locus_group":"pseudogene",
+        "location":"1p36.33","unlisted_status":"Synthetic Later Status",
+        "name":"synthetic gene name"});
+    // The row keeps exactly the shown values, whether it borrows the gene or takes it.
+    assert_eq!(
+        serde_json::to_value(biodata::GeneSearchRow::from(&gene))?,
+        row
+    );
+    assert_eq!(
+        serde_json::to_value(biodata::GeneSearchRow::from(gene))?,
+        row
+    );
+    Ok(())
 }

@@ -29,6 +29,7 @@ pub use error::Error;
 pub use id::{Cytoband, EnsemblGeneId, UniProtAcc};
 
 mod gene;
+pub use gene::GeneSearchRow;
 pub use gene::{
     CancerPtpm, CivicGene, ClinGenActionabilityPair, ClinGenActionabilityRow, ClinGenDosage,
     ClinGenGeneDosage, ClinGenRegion, ClinGenRegionDosage, Constraint, GeneExpression, Oncokb,

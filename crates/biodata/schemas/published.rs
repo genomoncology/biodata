@@ -296,6 +296,7 @@
     ("biodata.gene-expression/1", include_str!("biodata.gene-expression-1.schema.json")),
     ("biodata.gene-location/1", include_str!("biodata.gene-location-1.schema.json")),
     ("biodata.gene-ref/3", include_str!("biodata.gene-ref-3.schema.json")),
+    ("biodata.gene-search-row/1", include_str!("biodata.gene-search-row-1.schema.json")),
     ("biodata.gene-status/1", include_str!("biodata.gene-status-1.schema.json")),
     ("biodata.gene-summary/3", include_str!("biodata.gene-summary-3.schema.json")),
     ("biodata.gene-symbol/2", include_str!("biodata.gene-symbol-2.schema.json")),

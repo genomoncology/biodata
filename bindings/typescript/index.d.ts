@@ -296,6 +296,7 @@ export type { Gene } from "./gene-8";
 export type { GeneExpression } from "./gene-expression-1";
 export type { GeneLocation } from "./gene-location-1";
 export type { GeneRef } from "./gene-ref-3";
+export type { GeneSearchRow } from "./gene-search-row-1";
 export type { GeneStatus } from "./gene-status-1";
 export type { Summary } from "./gene-summary-3";
 export type { GeneSymbol } from "./gene-symbol-2";

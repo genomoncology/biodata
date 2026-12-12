@@ -20,6 +20,7 @@ pub use values::{GeneStatus, HgncStatus, LocusGroup, LocusType, MatchKind, Summa
 
 mod model;
 pub use model::Gene;
+pub use model::GeneSearchRow;
 pub use model::WithdrawnGene;
 
 mod reference;

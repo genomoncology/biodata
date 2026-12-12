@@ -87,6 +87,66 @@ crate::serde_object::object_record! {
     }
 }
 crate::serde_object::object_record! {
+    /// The HGNC values a gene search row shows: identity, name, locus group, location and
+    /// status. `Gene` holds these with the rest of the gene's identity and annotations.
+    #[derive(Clone, Debug, PartialEq, Eq)]
+    #[cfg_attr(feature = "serde", derive(Serialize))]
+    #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+    pub struct GeneSearchRow {
+        /// Stable identifier assigned by HGNC in HGNC:number form.
+        pub hgnc_id: HgncId,
+        /// Source-preserved symbol.
+        pub symbol: GeneSymbol,
+        /// HGNC locus group.
+        #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+        pub locus_group: Option<LocusGroup>,
+        /// Source-stated location, including unparsed publisher text.
+        #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+        pub location: Option<GeneLocation>,
+        /// HGNC record status, absent if HGNC gave one outside the listed statuses.
+        #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+        pub status: Option<GeneStatus>,
+        /// HGNC record status outside the listed statuses, kept as HGNC spells it while status
+        /// stays empty.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub unlisted_status: Option<Text>,
+        /// Gene name.
+        #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+        pub name: Option<Text>,
+    }
+}
+impl From<Gene> for GeneSearchRow {
+    /// Keep the values a search row shows and drop the rest of the gene.
+    fn from(gene: Gene) -> Self {
+        Self {
+            hgnc_id: gene.hgnc_id,
+            symbol: gene.symbol,
+            locus_group: gene.locus_group,
+            location: gene.location,
+            status: gene.status,
+            unlisted_status: gene.unlisted_status,
+            name: gene.name,
+        }
+    }
+}
+impl From<&Gene> for GeneSearchRow {
+    /// Copy the values a search row shows from a gene.
+    fn from(gene: &Gene) -> Self {
+        Self {
+            hgnc_id: gene.hgnc_id,
+            symbol: gene.symbol.clone(),
+            locus_group: gene.locus_group,
+            location: gene.location.clone(),
+            status: gene.status,
+            unlisted_status: gene.unlisted_status.clone(),
+            name: gene.name.clone(),
+        }
+    }
+}
+crate::serde_object::object_record! {
     /// One withdrawn HGNC record and the records HGNC says it was merged into.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]

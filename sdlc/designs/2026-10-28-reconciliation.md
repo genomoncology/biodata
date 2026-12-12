@@ -882,6 +882,7 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `RnaUnit` in `src/gene/expression.rs` | Ticket 0036: the Human Protein Atlas RNA abundance units. |
 | `TissueNtpm` in `src/gene/expression.rs` | Ticket 0036: one tissue's Human Protein Atlas RNA abundance in nTPM. |
 | `WithdrawnGene` in `src/gene/model.rs` | Ticket 0036: a withdrawn HGNC record and its merge destinations. |
+| `GeneSearchRow` in `src/gene/model.rs` | Ticket 0051: the HGNC values a gene search row shows (identity, locus group, location, status, unlisted status, name), with `Gene`'s field names; `From<Gene>` and `From<&Gene>` keep those values. |
 | `CompanionBiomarkerText` in `src/diagnostic/companion.rs` | Ticket 0034: the two biomarker cells of FDA's individual companion diagnostic table, as text. |
 | `CompanionRowLinks` in `src/diagnostic/companion.rs` | Ticket 0034: the links in each cell of a companion diagnostic row, under the cell's name. |
 | `CompanionRowText` in `src/diagnostic/companion.rs` | Ticket 0034: the row date and the cells both FDA companion diagnostic tables carry, each stated once. |

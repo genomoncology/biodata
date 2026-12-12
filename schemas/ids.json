@@ -1183,6 +1183,10 @@
     "schema_name": "GeneRef",
     "type": "SourceGeneRef"
   },
+  "biodata.gene-search-row/1": {
+    "schema_name": "GeneSearchRow",
+    "type": "GeneSearchRow"
+  },
   "biodata.gene-status/1": {
     "schema_name": "GeneStatus",
     "type": "GeneStatus"
