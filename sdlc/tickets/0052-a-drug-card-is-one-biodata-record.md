@@ -1,6 +1,7 @@
 # 0052 — A drug card is one BioData record
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 92acb7051d685480998e79b6873ea8dc2d8c2a49
 
 ## Outcome
 
@@ -21,3 +22,9 @@ The existing records unchanged. The name-partition rule: each drug name appears 
 ## Proof
 
 A round-trip test with every list filled and with every list empty, and the gate.
+
+## Report
+
+- `DrugRecord` (`biodata.drug-record/1`, in `src/drug/identity.rs`): `identity` (`DrugIdentity`), the record's `DrugRecordDetails` flattened under their own field names (names by kind, `version`, `updated`), and `cross_references`, `parents`, `products` and `formulations` (`DrugIdentityRelation` lists, each left out of the JSON when empty). The identity stays nested because `DrugIdentity` and `DrugRecordDetails` both have a `version` field. A plain record with public fields, like `DrugProduct`; the existing drug records are unchanged.
+- `DrugRecordDetails::partitioned` lists each name once, as official, else brand, else code, else among the other names, keeping the publisher's order and leaving out only repeats, so a consumer that holds every name among `alternate_names` (as BioMCP's card does in memory) can write the partition the record describes.
+- Tests: `values_drug_identity_records.rs` round-trips a record with every list filled and one with only its identity, and checks the partition; `object_inputs.rs` adds its flattened witness; `schema_ids.rs` lists it. Schemas and TypeScript come from `make update-schemas` and the TypeScript generator.

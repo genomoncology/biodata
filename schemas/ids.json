@@ -999,6 +999,10 @@
     "schema_name": "DrugRecordDetails",
     "type": "DrugRecordDetails"
   },
+  "biodata.drug-record/1": {
+    "schema_name": "DrugRecord",
+    "type": "DrugRecord"
+  },
   "biodata.drug-safety-communication/1": {
     "schema_name": "DrugSafetyCommunication",
     "type": "DrugSafetyCommunication"

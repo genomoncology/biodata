@@ -381,6 +381,7 @@ fn schema_group_drug_identity() -> BTreeMap<&'static str, serde_json::Value> {
         DrugLabelPassage,
         DrugLabelVersion,
         DrugMarketAuthorization,
+        DrugRecord,
         DrugRecordDetails,
         PgxDrugIdentity,
     )

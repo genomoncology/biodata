@@ -933,6 +933,7 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `DrugLabelVersion` in `src/drug/authorization.rs` | Ticket 0044: one archived label version, its supplement, approval date, label and letter. |
 | `DrugMarketAuthorization` in `src/drug/authorization.rs` | Ticket 0044: one market's own authorization record for a drug name. |
 | `DrugRecordDetails` in `src/drug/identity.rs` | Ticket 0044: a drug record's other names, official names, revision and update date. |
+| `DrugRecord` in `src/drug/identity.rs` | Ticket 0052: one drug card as one record: its `DrugIdentity`, its flattened `DrugRecordDetails` and its cross-reference, parent, product and formulation `DrugIdentityRelation` lists. |
 | `PgxDrugIdentity` in `src/pgx/cpic.rs` | Ticket 0044: one drug in CPIC's drug list and its ClinPGx accession. |
 | `DrugEssentialMedicineDecision` in `src/drug/regulatory/who.rs` | Ticket 0045: One WHO Expert Committee decision on a listing. |
 | `DrugEssentialMedicineListing` in `src/drug/regulatory/who.rs` | Ticket 0045: One WHO Model List of Essential Medicines listing for one indication. |

@@ -161,6 +161,7 @@ pub use disease::{
 };
 
 mod drug;
+pub use drug::DrugRecord;
 pub use drug::{
     AuthorizationDate, AuthorizationDateRole, AuthorizationEvent, DrugDiseaseReference,
     DrugEssentialMedicineDecision, DrugEssentialMedicineListing, DrugFdaDocument,

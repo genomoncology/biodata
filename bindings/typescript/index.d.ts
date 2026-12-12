@@ -248,6 +248,7 @@ export type { DrugRecall } from "./drug-recall-1";
 export type { DrugRecallClassification } from "./drug-recall-classification-1";
 export type { DrugRecallHeader } from "./drug-recall-header-3";
 export type { DrugRecallNumber } from "./drug-recall-number-1";
+export type { DrugRecord } from "./drug-record-1";
 export type { DrugRecordDetails } from "./drug-record-details-2";
 export type { DrugSafetyCommunication } from "./drug-safety-communication-1";
 export type { DrugSafetySignal } from "./drug-safety-signal-1";

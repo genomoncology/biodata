@@ -168,3 +168,63 @@ crate::serde_object::object_record! {
         pub updated: Option<PartialDate>,
     }
 }
+impl DrugRecordDetails {
+    /// The same details with each name listed once: as official, else brand, else code, else
+    /// among the other names, keeping the publisher's order within each list. Only a repeat of a
+    /// name already listed is left out.
+    pub fn partitioned(mut self) -> Self {
+        let mut seen = std::collections::BTreeSet::new();
+        for list in [
+            &mut self.official_names,
+            &mut self.brand_names,
+            &mut self.code_names,
+            &mut self.alternate_names,
+        ] {
+            let kept: Vec<Text> = list
+                .iter()
+                .filter(|name| seen.insert(name.as_str().to_owned()))
+                .cloned()
+                .collect();
+            *list = kept.into();
+        }
+        self
+    }
+}
+crate::serde_object::object_record! {
+    /// One published drug record as a whole: its identity, what it states besides that identity,
+    /// and the cross-references, parents, products and formulations it names.
+    #[derive(Clone, Debug, PartialEq, Eq)]
+    #[cfg_attr(feature = "serde", derive(Serialize))]
+    #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+    pub struct DrugRecord {
+        /// The record's own identity, as its publisher states it.
+        pub identity: DrugIdentity,
+        /// The record's other names by kind, its revision and its update date; each name appears in one list only.
+        #[cfg_attr(feature = "serde", serde(flatten))]
+        pub details: DrugRecordDetails,
+        /// Identifiers the record states for the same drug in other sources, with the publisher's relation.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "<[ _ ]>::is_empty")
+        )]
+        pub cross_references: Box<[DrugIdentityRelation]>,
+        /// Parent records the record names, such as the ingredient of a salt, with the publisher's relation.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "<[ _ ]>::is_empty")
+        )]
+        pub parents: Box<[DrugIdentityRelation]>,
+        /// Products the record names, with the publisher's relation.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "<[ _ ]>::is_empty")
+        )]
+        pub products: Box<[DrugIdentityRelation]>,
+        /// Formulations the record names, with the publisher's relation.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "<[ _ ]>::is_empty")
+        )]
+        pub formulations: Box<[DrugIdentityRelation]>,
+    }
+}

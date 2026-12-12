@@ -250,6 +250,7 @@
     ("biodata.drug-recall-number/1", include_str!("biodata.drug-recall-number-1.schema.json")),
     ("biodata.drug-recall/1", include_str!("biodata.drug-recall-1.schema.json")),
     ("biodata.drug-record-details/2", include_str!("biodata.drug-record-details-2.schema.json")),
+    ("biodata.drug-record/1", include_str!("biodata.drug-record-1.schema.json")),
     ("biodata.drug-safety-communication/1", include_str!("biodata.drug-safety-communication-1.schema.json")),
     ("biodata.drug-safety-signal/1", include_str!("biodata.drug-safety-signal-1.schema.json")),
     ("biodata.drug-stage/1", include_str!("biodata.drug-stage-1.schema.json")),

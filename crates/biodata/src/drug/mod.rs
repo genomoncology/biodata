@@ -11,6 +11,7 @@ mod target;
 pub use authorization::{AuthorizationDateRole, DrugLabelVersion, DrugMarketAuthorization};
 pub use claims::{DrugIndication, DrugIndicationClaim, DrugLabelReference, DrugLabelSection};
 pub use id::DrugId;
+pub use identity::DrugRecord;
 pub use identity::{
     DrugIdentity, DrugIdentityLevel, DrugIdentityRelation, DrugProduct, DrugRecordDetails,
 };

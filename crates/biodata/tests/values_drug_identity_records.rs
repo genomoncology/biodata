@@ -78,3 +78,71 @@ round_trips! {
     clinvar_variation_title: biodata::ClinvarVariationTitle => json!({"label":"GRCh38/hg38 1p36.33(chr1:1-2)x1"});
     clinvar_variation_title_absent: biodata::ClinvarVariationTitle => json!({});
 }
+
+fn relation(id: &str, relation: &str) -> Value {
+    json!({"identity":{"id":id,"namespace":"synthetic source","identity_level":"unknown"},
+        "relation":relation,"attribution":attribution()})
+}
+
+// Ticket 0052: one drug card as one record, with every list filled and with every list empty.
+round_trips! {
+    drug_record_every_list: biodata::DrugRecord => json!({"identity":identity(),
+        "alternate_names":["SYNTHAMINE"],"official_names":["SYNTHAMIDE"],
+        "brand_names":["SYNTHABRAND"],"code_names":["SYN-001"],"version":"7","updated":"2026-02",
+        "cross_references":[relation("SYN:X1","synthetic cross-reference")],
+        "parents":[relation("SYN:P1","synthetic parent")],
+        "products":[relation("SYN:R1","synthetic product")],
+        "formulations":[relation("SYN:F1","synthetic formulation")]});
+    drug_record_no_list: biodata::DrugRecord => json!({"identity":identity()});
+}
+
+#[test]
+fn drug_record_lists_each_name_once() -> Result<(), serde_json::Error> {
+    let details: biodata::DrugRecordDetails = serde_json::from_value(json!({
+        "alternate_names":["SYNTHAMINE","SYNTHAMIDE","SYNTHABRAND","SYN-001","SYNTHAMINE"],
+        "official_names":["SYNTHAMIDE"],"brand_names":["SYNTHABRAND","SYNTHAMIDE"],
+        "code_names":["SYN-001"]}))?;
+    // Each name stays in its first kind, official before brand before code before the others,
+    // and a name the publisher states only once is never left out.
+    assert_eq!(
+        serde_json::to_value(details.partitioned())?,
+        json!({"alternate_names":["SYNTHAMINE"],"official_names":["SYNTHAMIDE"],
+            "brand_names":["SYNTHABRAND"],"code_names":["SYN-001"]})
+    );
+    Ok(())
+}
+
+// The details sit flattened beside the record's own fields, so a details field named like one of
+// them would be read into the record's field and silently drop the details' value. A round trip
+// cannot see that, so compare the two key sets.
+#[cfg(feature = "schema")]
+#[test]
+fn drug_record_details_keys_stay_apart_from_the_records_own() {
+    use std::collections::BTreeSet;
+    fn keys(schema: &schemars::Schema) -> BTreeSet<String> {
+        schema
+            .get("properties")
+            .and_then(Value::as_object)
+            .map(|properties| properties.keys().cloned().collect())
+            .unwrap_or_default()
+    }
+    let details = keys(&schemars::schema_for!(biodata::DrugRecordDetails));
+    let own: BTreeSet<String> = [
+        "identity",
+        "cross_references",
+        "parents",
+        "products",
+        "formulations",
+    ]
+    .map(String::from)
+    .into();
+    assert!(
+        details.is_disjoint(&own),
+        "a details key repeats a record key"
+    );
+    assert_eq!(
+        keys(&schemars::schema_for!(biodata::DrugRecord)),
+        &details | &own,
+        "the record holds its own fields and every details field"
+    );
+}
