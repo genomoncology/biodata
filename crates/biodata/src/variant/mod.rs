@@ -14,7 +14,9 @@ pub use alphagenome::{
     AlphaGenomeScalar, AlphaGenomeStrand, AlphaGenomeTrack, AlphaGenomeValue,
 };
 mod normalization;
-pub use normalization::{HgvsNormalization, HgvsNormalizationField, HgvsTranscriptFit};
+pub use normalization::{
+    HgvsNormalization, HgvsNormalizationField, HgvsNormalizationMessage, HgvsTranscriptFit,
+};
 mod cosmic;
 pub use cosmic::CosmicRecord;
 mod hotspot;

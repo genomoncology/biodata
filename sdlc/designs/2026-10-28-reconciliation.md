@@ -1048,6 +1048,7 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `HgvsNormalization` in `src/variant/normalization.rs` | Ticket 0053: one normalization service's normalized and corrected HGVS, mapping and version rows, resolved description and transcript fits. |
 | `HgvsNormalizationField` in `src/variant/normalization.rs` | Ticket 0053: one mapping or version row: the provider's field name or assembly label and its unchanged text. |
 | `HgvsTranscriptFit` in `src/variant/normalization.rs` | Ticket 0053: one transcript where VariantValidator found the given reference base, with its genomic description. |
+| `HgvsNormalizationMessage` in `src/variant/normalization.rs` | Ticket 0055: the unchanged body of one message a normalization service returns; its category and code stay with the consumer. |
 
 ## Approved author namespace removal
 

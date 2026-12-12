@@ -364,6 +364,7 @@
     ("biodata.hgvs-na-change/1", include_str!("biodata.hgvs-na-change-1.schema.json")),
     ("biodata.hgvs-na-edit/1", include_str!("biodata.hgvs-na-edit-1.schema.json")),
     ("biodata.hgvs-normalization-field/1", include_str!("biodata.hgvs-normalization-field-1.schema.json")),
+    ("biodata.hgvs-normalization-message/1", include_str!("biodata.hgvs-normalization-message-1.schema.json")),
     ("biodata.hgvs-normalization/1", include_str!("biodata.hgvs-normalization-1.schema.json")),
     ("biodata.hgvs-nucleotide/1", include_str!("biodata.hgvs-nucleotide-1.schema.json")),
     ("biodata.hgvs-nucleotides/1", include_str!("biodata.hgvs-nucleotides-1.schema.json")),

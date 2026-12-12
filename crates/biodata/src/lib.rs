@@ -129,7 +129,9 @@ pub use variant::{
     AlphaGenomeScalar, AlphaGenomeStrand, AlphaGenomeTrack, AlphaGenomeValue, CosmicRecord,
     HotspotAlternate, HotspotRecord, PredictorContext, VariantTranscript,
 };
-pub use variant::{HgvsNormalization, HgvsNormalizationField, HgvsTranscriptFit};
+pub use variant::{
+    HgvsNormalization, HgvsNormalizationField, HgvsNormalizationMessage, HgvsTranscriptFit,
+};
 
 mod license;
 pub use license::License;

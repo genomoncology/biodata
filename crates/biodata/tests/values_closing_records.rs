@@ -48,6 +48,7 @@ round_trips! {
     hgvs_normalization_unavailable: biodata::HgvsNormalization => json!({});
     hgvs_normalization_field: biodata::HgvsNormalizationField => json!({"field":"GRCh38","value":""});
     hgvs_transcript_fit: biodata::HgvsTranscriptFit => json!({"hgvs":"NM_000003.1:c.1A>T"});
+    hgvs_normalization_message: biodata::HgvsNormalizationMessage => json!("Synthetic warning: reference base differs");
     source_release_date: biodata::SourceReleaseDate => json!("2026-11-30");
     source_release_month: biodata::SourceReleaseDate => json!("November 2026");
     source_release_version: biodata::SourceReleaseVersion => json!("2026-11");
@@ -98,6 +99,22 @@ fn a_phenotype_cpic_adds_later_is_kept_as_written() -> Result<(), serde_json::Er
         "Synthetic Later Phenotype (Provisional)",
         "the wording returns unchanged"
     );
+    Ok(())
+}
+
+#[test]
+fn a_normalization_message_keeps_its_whitespace_and_may_be_empty() -> Result<(), serde_json::Error>
+{
+    // A service's message body returns exactly as written, spacing and line breaks included.
+    for wire in ["  Synthetic message\n  with a second line  ", ""] {
+        let message: biodata::HgvsNormalizationMessage = serde_json::from_value(json!(wire))?;
+        assert_eq!(message.as_str(), wire, "the message stays as written");
+        assert_eq!(
+            serde_json::to_value(&message)?,
+            json!(wire),
+            "JSON keeps the text"
+        );
+    }
     Ok(())
 }
 

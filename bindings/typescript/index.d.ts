@@ -365,6 +365,7 @@ export type { NaChange } from "./hgvs-na-change-1";
 export type { NaEdit } from "./hgvs-na-edit-1";
 export type { HgvsNormalization } from "./hgvs-normalization-1";
 export type { HgvsNormalizationField } from "./hgvs-normalization-field-1";
+export type { HgvsNormalizationMessage } from "./hgvs-normalization-message-1";
 export type { Nucleotide } from "./hgvs-nucleotide-1";
 export type { Nucleotides } from "./hgvs-nucleotides-1";
 export type { Position } from "./hgvs-position-1";

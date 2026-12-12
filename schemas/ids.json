@@ -1455,6 +1455,10 @@
     "schema_name": "HgvsNormalizationField",
     "type": "HgvsNormalizationField"
   },
+  "biodata.hgvs-normalization-message/1": {
+    "schema_name": "HgvsNormalizationMessage",
+    "type": "HgvsNormalizationMessage"
+  },
   "biodata.hgvs-normalization/1": {
     "schema_name": "HgvsNormalization",
     "type": "HgvsNormalization"

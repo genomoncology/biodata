@@ -81,3 +81,49 @@ crate::serde_object::object_record! {
         pub genomic: Option<SourceText>,
     }
 }
+
+/// The body of one message a normalization service returns about an HGVS description, such as a
+/// warning or error, unchanged with its whitespace; the service's category and code for the
+/// message are held beside it by the consumer.
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(transparent))]
+pub struct HgvsNormalizationMessage(Box<str>);
+impl HgvsNormalizationMessage {
+    /// Borrow the message as the service wrote it.
+    pub fn as_str(&self) -> &str {
+        &self.0
+    }
+}
+impl From<&str> for HgvsNormalizationMessage {
+    fn from(value: &str) -> Self {
+        Self(value.into())
+    }
+}
+impl From<String> for HgvsNormalizationMessage {
+    fn from(value: String) -> Self {
+        Self(value.into_boxed_str())
+    }
+}
+impl From<Box<str>> for HgvsNormalizationMessage {
+    fn from(value: Box<str>) -> Self {
+        Self(value)
+    }
+}
+impl std::fmt::Display for HgvsNormalizationMessage {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        formatter.write_str(self.as_str())
+    }
+}
+#[cfg(feature = "schema")]
+impl schemars::JsonSchema for HgvsNormalizationMessage {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "HgvsNormalizationMessage".into()
+    }
+    fn json_schema(_: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        schemars::json_schema!({
+            "type": "string",
+            "description": "The body of one message a normalization service returns about an HGVS description, unchanged with its whitespace."
+        })
+    }
+}
