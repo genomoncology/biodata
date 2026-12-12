@@ -1,0 +1,65 @@
+{
+  "$defs": {
+    "Contig": {
+      "description": "A source chromosome or scaffold name without spelling normalization.",
+      "pattern": "^[\\x21-\\x7e]{1,255}$",
+      "type": "string"
+    },
+    "Position1": {
+      "description": "A positive one-based position, without an assembly or biological meaning.",
+      "format": "uint32",
+      "maximum": 4294967295,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "Sequence": {
+      "description": "A literal IUPAC DNA sequence; empty sequences express insertions or deletions.",
+      "pattern": "^[ACGTNRYSWKMBDHV]*$",
+      "type": "string"
+    },
+    "VcfAlternate": {
+      "description": "One VCF ALT value as VCF spells it: bases, *, ., an angle-bracket symbolic allele or a breakend.",
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "$id": "biodata.vcf-site/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A VCF site's chromosome, one-based position, optional ID, padded reference and ordered alternates.",
+  "properties": {
+    "alternates": {
+      "description": "ALT values in VCF order.",
+      "items": {
+        "$ref": "#/$defs/VcfAlternate"
+      },
+      "type": "array"
+    },
+    "chromosome": {
+      "$ref": "#/$defs/Contig",
+      "description": "CHROM exactly as spelled."
+    },
+    "id": {
+      "description": "VCF ID, omitted for the dot marker.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "position": {
+      "$ref": "#/$defs/Position1",
+      "description": "One-based POS."
+    },
+    "reference": {
+      "$ref": "#/$defs/Sequence",
+      "description": "Padded REF bases, never empty."
+    }
+  },
+  "required": [
+    "chromosome",
+    "position",
+    "reference",
+    "alternates"
+  ],
+  "title": "VcfSite",
+  "type": "object"
+}

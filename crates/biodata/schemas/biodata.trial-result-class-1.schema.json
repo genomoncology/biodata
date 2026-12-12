@@ -1,0 +1,140 @@
+{
+  "$defs": {
+    "TrialResultCategory": {
+      "description": "One category of a row, such as a response level, with its values by group.",
+      "properties": {
+        "measurements": {
+          "description": "Values reported for each group.",
+          "items": {
+            "$ref": "#/$defs/TrialResultMeasurement"
+          },
+          "type": "array"
+        },
+        "title": {
+          "description": "Title of the category, absent when the row has a single category.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "TrialResultCount": {
+      "description": "One group's reported count, kept as the registry's string.",
+      "properties": {
+        "groupId": {
+          "description": "Registry group ID the count belongs to.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "value": {
+          "description": "Reported count, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "TrialResultDenominator": {
+      "description": "Number analyzed in each group for one unit, as reported.",
+      "properties": {
+        "counts": {
+          "description": "Count for each group.",
+          "items": {
+            "$ref": "#/$defs/TrialResultCount"
+          },
+          "type": "array"
+        },
+        "units": {
+          "description": "Unit that was counted, such as participants.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "TrialResultMeasurement": {
+      "description": "One group's reported value with its spread or limits; the strings are never recomputed.",
+      "properties": {
+        "comment": {
+          "description": "Registry note on the value, such as why it was not estimable.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "groupId": {
+          "description": "Registry group ID the value belongs to.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lowerLimit": {
+          "description": "Reported lower limit of a range or interval, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "spread": {
+          "description": "Reported spread, such as a standard deviation, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "upperLimit": {
+          "description": "Reported upper limit of a range or interval, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "value": {
+          "description": "Reported value, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    }
+  },
+  "$id": "biodata.trial-result-class/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One row of reported values, such as a subgroup or a time point; never regrouped.",
+  "properties": {
+    "categories": {
+      "description": "Categories of the row, each holding its values by group.",
+      "items": {
+        "$ref": "#/$defs/TrialResultCategory"
+      },
+      "type": "array"
+    },
+    "denoms": {
+      "description": "Number analyzed in each group for this row, when it differs from the measure's.",
+      "items": {
+        "$ref": "#/$defs/TrialResultDenominator"
+      },
+      "type": "array"
+    },
+    "title": {
+      "description": "Title of the row, absent when the measure has a single row.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "title": "TrialResultClass",
+  "type": "object"
+}

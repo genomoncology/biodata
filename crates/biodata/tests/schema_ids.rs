@@ -21,14 +21,21 @@ fn public_schema_ids_have_unique_owners_and_keep_inherited_types() {
     schemas.extend(schema_group_1());
     schemas.extend(schema_group_2());
     schemas.extend(schema_group_records());
+    schemas.extend(schema_group_interaction_cell_study_grant());
     schemas.extend(schema_group_disease_phenotype());
     schemas.extend(schema_group_nci_trials());
+    schemas.extend(schema_group_trial_results());
     schemas.extend(schema_group_adverse_events());
     schemas.extend(schema_group_gene_sections());
     schemas.extend(schema_group_diagnostic());
     schemas.extend(schema_group_gwas_population());
     schemas.extend(schema_group_drug_identity());
     schemas.extend(schema_group_drug_regulatory());
+    schemas.extend(schema_group_article_sections());
+    schemas.extend(schema_group_article_values());
+    schemas.extend(schema_group_civic_curated());
+    schemas.extend(schema_group_variant_other());
+    schemas.extend(schema_group_variant_assertions());
     let mut seen = BTreeSet::new();
     for (id, owner) in owners {
         let (family, version) = id.split_once('/').unwrap();
@@ -185,6 +192,53 @@ fn schema_group_records() -> BTreeMap<&'static str, serde_json::Value> {
     schemas
 }
 
+fn schema_group_trial_results() -> BTreeMap<&'static str, serde_json::Value> {
+    group!(
+        TrialAdverseEvents,
+        TrialBaseline,
+        TrialBaselineMeasure,
+        TrialEnrollment,
+        TrialEvent,
+        TrialEventGroup,
+        TrialEventStats,
+        TrialFlowAchievement,
+        TrialFlowDrop,
+        TrialFlowMilestone,
+        TrialFlowPeriod,
+        TrialFlowReason,
+        TrialParticipantFlow,
+        TrialPostedOutcome,
+        TrialProtocolSummary,
+        TrialResultAnalysis,
+        TrialResultCategory,
+        TrialResultClass,
+        TrialResultCount,
+        TrialResultDenominator,
+        TrialResultGroup,
+        TrialResultMeasurement,
+        TrialResultRecord
+    )
+}
+
+fn schema_group_interaction_cell_study_grant() -> BTreeMap<&'static str, serde_json::Value> {
+    group!(
+        CellLineChemblRecord,
+        Grant,
+        GrantInstitute,
+        GrantInvestigator,
+        GrantOrganization,
+        InteractionEvidence,
+        ProteinChemblTarget,
+        ProteinInteraction,
+        SourceRelease,
+        StudyCopyNumberCounts,
+        StudyMutation,
+        StudyMutationAllele,
+        StudySample,
+        StudyStructuralVariant,
+    )
+}
+
 fn schema_group_disease_phenotype() -> BTreeMap<&'static str, serde_json::Value> {
     group!(
         DiseaseSite,
@@ -320,6 +374,10 @@ fn schema_group_drug_identity() -> BTreeMap<&'static str, serde_json::Value> {
     group!(
         AuthorizationDateRole,
         DrugIndication,
+        DrugInteractionLevel,
+        DrugLabelHeading,
+        DrugLabelOutline,
+        DrugLabelPassage,
         DrugLabelVersion,
         DrugMarketAuthorization,
         DrugRecordDetails,
@@ -353,5 +411,110 @@ fn schema_group_drug_regulatory() -> BTreeMap<&'static str, serde_json::Value> {
         PurpleBookProduct,
         PurpleBookReference,
         WhoDateStatus,
+    )
+}
+
+fn schema_group_article_sections() -> BTreeMap<&'static str, serde_json::Value> {
+    let mut schemas = group!(
+        AnnotatedEntity,
+        AnnotationKind,
+        ArticleCitationCounts,
+        ArticleSentence,
+        ArticleTldr,
+        CitationIntent,
+        FigureCaption,
+        LitVarCandidate,
+        PmcRecordVersion,
+        SupplementFile,
+        SupplementFileKind,
+    );
+    schemas.insert(
+        "ArticleIndexing<Box<[biodata::Text]>>",
+        schemars::schema_for!(biodata::ArticleIndexing).to_value(),
+    );
+    schemas
+}
+
+fn schema_group_article_values() -> BTreeMap<&'static str, serde_json::Value> {
+    group!(
+        Affiliation,
+        ArticleAccess,
+        ArticleBodyBlock,
+        ArticleBodyContext,
+        ArticleBodyExcerpt,
+        ArticleBodyPart,
+        ArticleBodyPartKind,
+        ArticleFrontMatter,
+        ArticleParagraph,
+        ArticleReference,
+        CitationClassification,
+        CitationContext,
+        LitVarId,
+        SupplementSheet,
+        SupplementSheetRow,
+    )
+}
+
+fn schema_group_civic_curated() -> BTreeMap<&'static str, serde_json::Value> {
+    group!(
+        CivicCommonStatement,
+        CivicFeatureType,
+        CivicKind,
+        CivicMember,
+        CivicNativeClaim,
+        CivicProfile,
+        CivicProfileName,
+        CivicSignificance,
+        CivicStatement,
+        CivicStatus,
+        CivicTherapy,
+        CuratedImplication,
+        CuratedVariant,
+        DrugConcept,
+        PublisherRecord,
+        TextCitation,
+    )
+}
+
+fn schema_group_variant_other() -> BTreeMap<&'static str, serde_json::Value> {
+    let mut schemas = group!(
+        AlphaGenomeBiosample,
+        AlphaGenomeBiosampleType,
+        AlphaGenomeDataType,
+        AlphaGenomeEndedness,
+        AlphaGenomeGene,
+        AlphaGenomeNonfiniteKind,
+        AlphaGenomeOntology,
+        AlphaGenomeOntologyType,
+        AlphaGenomeScalar,
+        AlphaGenomeStrand,
+        AlphaGenomeTrack,
+        AlphaGenomeValue,
+        CosmicRecord,
+        HotspotAlternate,
+        HotspotRecord,
+        PredictorContext,
+        VariantTranscript,
+    );
+    schemas.insert(
+        "vcf::Site",
+        schemars::schema_for!(biodata::vcf::Site).to_value(),
+    );
+    schemas
+}
+
+fn schema_group_variant_assertions() -> BTreeMap<&'static str, serde_json::Value> {
+    group!(
+        AssertionAssessment,
+        AssertionCondition,
+        AssertionConditionRelationship,
+        AssertionDetail,
+        AssertionDocument,
+        AssertionKind,
+        ClassificationType,
+        ClinvarIncluded,
+        ClinvarVariationTitle,
+        UnmappedAssertion,
+        VariantAssertion,
     )
 }

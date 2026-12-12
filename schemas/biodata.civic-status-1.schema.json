@@ -1,0 +1,7 @@
+{
+  "$id": "biodata.civic-status/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Native publisher vocabulary; new values are retained unchanged. Known values: ACCEPTED; SUBMITTED; REJECTED; ",
+  "title": "CivicStatus",
+  "type": "string"
+}

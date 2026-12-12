@@ -1,0 +1,68 @@
+{
+  "$defs": {
+    "ArticleParagraph": {
+      "description": "One paragraph of an article's body, with the reference list entries it cites.",
+      "properties": {
+        "markdown": {
+          "$ref": "#/$defs/SourceText",
+          "description": "The paragraph's words with their inline markup written as Markdown; empty when the\nparagraph holds no text."
+        },
+        "references": {
+          "description": "Labels of the reference list entries the paragraph cites, in the order it first cites\nthem.",
+          "items": {
+            "$ref": "#/$defs/Text"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "markdown"
+      ],
+      "type": "object"
+    },
+    "SourceText": {
+      "description": "Unchanged free source text, including empty values and surrounding whitespace.",
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.article-body-block/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One block of an article's body in reading order: a paragraph, list, figure caption,\nsection title or table row.",
+  "properties": {
+    "markdown": {
+      "$ref": "#/$defs/SourceText",
+      "description": "The block's words with their markup written as Markdown; a table row is one Markdown\ntable line."
+    },
+    "paragraphs": {
+      "description": "The paragraphs the block holds, nested list paragraphs included.",
+      "items": {
+        "$ref": "#/$defs/ArticleParagraph"
+      },
+      "type": "array"
+    },
+    "plain": {
+      "$ref": "#/$defs/SourceText",
+      "description": "The block's words without markup, as a search reads them."
+    },
+    "references": {
+      "description": "Labels of the reference list entries the block cites, in the order it first cites them.",
+      "items": {
+        "$ref": "#/$defs/Text"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "plain",
+    "markdown"
+  ],
+  "title": "ArticleBodyBlock",
+  "type": "object"
+}

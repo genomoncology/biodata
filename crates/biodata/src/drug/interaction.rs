@@ -84,3 +84,17 @@ impl TryFrom<Fields> for DrugInteractionClaim {
 
 #[cfg(feature = "serde")]
 crate::serde_object::object_deserialize!(DrugInteractionClaim, Fields);
+crate::serde_object::object_record! {
+    /// A drug interaction level as the source publishes it, without a calculated severity.
+    #[derive(Clone, Debug, PartialEq, Eq)]
+    #[cfg_attr(feature = "serde", derive(Serialize))]
+    #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+    pub struct DrugInteractionLevel {
+        /// Source label for the interaction level, such as Major; absent when the source row gives none.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub level: Option<Text>,
+    }
+}

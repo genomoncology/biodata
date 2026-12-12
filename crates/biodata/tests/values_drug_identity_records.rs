@@ -35,7 +35,7 @@ fn attribution() -> Value {
 
 round_trips! {
     drug_identity: biodata::DrugIdentity => identity();
-    drug_record_details: biodata::DrugRecordDetails => json!({"alternate_names":["SYNTHAMIDE","SYN-001"],
+    drug_record_details: biodata::DrugRecordDetails => json!({"alternate_names":["SYN-001"],
         "official_names":["SYNTHAMIDE"],"version":"7","updated":"2026-02"});
     drug_indication: biodata::DrugIndication => json!({"indication":"synthetic condition in adults",
         "disease_references":[{"namespace":"synthetic","id":"SYN:1","label":"synthetic condition"}],
@@ -60,4 +60,21 @@ round_trips! {
 round_trips! {
     drug_market_authorization_sparse: biodata::DrugMarketAuthorization => json!({"record":"SYN-0002"});
     authorization_date_role_bare: biodata::AuthorizationDateRole => json!({"role":"unlisted_role"});
+}
+
+// Ticket 0049: the kind of a record's other names, a label's own headings and outline, a
+// published interaction level and ClinVar's own variation title keep their published wording.
+round_trips! {
+    drug_record_details_name_kinds: biodata::DrugRecordDetails => json!({"alternate_names":["SYNTHAMINE"],
+        "official_names":["SYNTHAMIDE"],"brand_names":["SYNTHABRAND"],"code_names":["SYN-001"]});
+    drug_label_heading: biodata::DrugLabelHeading => json!({"heading":"6.2 Synthetic Postmarketing Experience"});
+    drug_label_outline: biodata::DrugLabelOutline => json!({"recent_major_changes":["Synthetic Warnings (5.1) 01/2026"],
+        "sections":["1 SYNTHETIC USAGE","5 SYNTHETIC WARNINGS"]});
+    drug_label_outline_empty: biodata::DrugLabelOutline => json!({});
+    drug_interaction_level: biodata::DrugInteractionLevel => json!({"level":"Synthetic level"});
+    drug_interaction_level_absent: biodata::DrugInteractionLevel => json!({});
+    drug_label_passage: biodata::DrugLabelPassage => json!({"heading":"6.2 Synthetic Postmarketing Experience"});
+    drug_label_passage_unnamed: biodata::DrugLabelPassage => json!({});
+    clinvar_variation_title: biodata::ClinvarVariationTitle => json!({"label":"GRCh38/hg38 1p36.33(chr1:1-2)x1"});
+    clinvar_variation_title_absent: biodata::ClinvarVariationTitle => json!({});
 }

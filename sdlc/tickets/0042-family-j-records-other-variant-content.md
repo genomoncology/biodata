@@ -1,6 +1,7 @@
 # 0042 — Family J records: other variant content
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: f4f8ecdc58e68cbf1615c56dbe769fc69106d881
 
 ## Outcome
 
@@ -23,3 +24,12 @@ Only the "BioData half" of the paragraph above is this ticket. The types and the
 ## Proof
 
 - Proof: one round-trip test per new record from a recorded or synthetic value; `make gate`.
+
+## Notes (developer, 2026-12-10)
+
+- New records under `src/variant/`: `HotspotRecord` and `HotspotAlternate` (`hotspot.rs`), `CosmicRecord` (`cosmic.rs`, a shape only; every fixture value is synthetic), `PredictorContext` (`predictor.rs`), `VariantTranscript` (`transcript_annotation.rs`), and `AlphaGenomeOntology`, `AlphaGenomeBiosample`, `AlphaGenomeTrack`, `AlphaGenomeGene`, `AlphaGenomeValue`, `AlphaGenomeScalar` with the six vocabularies `AlphaGenomeStrand`, `AlphaGenomeOntologyType`, `AlphaGenomeBiosampleType`, `AlphaGenomeEndedness`, `AlphaGenomeDataType` and `AlphaGenomeNonfiniteKind` (`alphagenome.rs`, `alphagenome/vocabulary.rs`).
+- What BioMCP assigns stays in BioMCP's wrappers: hotspot membership, the COSMIC identity class and the aggregator record key, the transcript match flag and the source.
+- `CosmicRecord.hg19` is a `GenomicInterval` (GRCh37, zero-based half-open), as the plan names; BioMCP converts the carried one-based start and end.
+- AlphaGenome's requested variant and interval need no new record: `vcf::Site` gains JSON reading and writing and a schema (`VcfSite`, alternates spelled as VCF writes them), and the interval is a `GenomicInterval`.
+- A vocabulary number AlphaGenome sends outside its list is kept, as a 64-bit integer (BioMCP's reply schema contract has no 32-bit format), in `unlisted_type`, `unlisted_strand` or `unlisted_endedness` while the typed field stays empty, so a new publisher value never drops a track or gene. The track strand becomes optional for that reason. An ontology term whose vocabulary number is outside the list is kept on the track as `unlisted_ontology_namespace` and `unlisted_ontology_id`, so `AlphaGenomeOntology` keeps a required vocabulary, as BioMCP's identifier rule (every `x-identifier` object requires `namespace` and `id`) asks.
+- AlphaGenome publisher text fields are `Box<str>` and the track's nonzero mean is a `FiniteNumber`; JSON is unchanged.

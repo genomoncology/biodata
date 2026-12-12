@@ -1,0 +1,30 @@
+{
+  "$id": "biodata.trial-result-group/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One arm or comparison group of the posted results, named by its group ID.",
+  "properties": {
+    "description": {
+      "description": "Registry description of the group.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "id": {
+      "description": "Registry group ID, such as OG000, that values and counts refer to.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "title": {
+      "description": "Title of the group.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "title": "TrialResultGroup",
+  "type": "object"
+}

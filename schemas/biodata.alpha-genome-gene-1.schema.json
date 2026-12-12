@@ -1,0 +1,84 @@
+{
+  "$defs": {
+    "AlphaGenomeStrand": {
+      "description": "AlphaGenome's strand vocabulary.",
+      "enum": [
+        "STRAND_UNSPECIFIED",
+        "STRAND_POSITIVE",
+        "STRAND_NEGATIVE",
+        "STRAND_UNSTRANDED"
+      ],
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.alpha-genome-gene/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "AlphaGenome's description of the gene for one row of a score tensor.",
+  "properties": {
+    "gene_id": {
+      "$ref": "#/$defs/Text",
+      "description": "AlphaGenome's gene identifier as sent."
+    },
+    "junction_end": {
+      "description": "AlphaGenome's splice junction end, when it gives one.",
+      "format": "int64",
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "junction_start": {
+      "description": "AlphaGenome's splice junction start, when it gives one.",
+      "format": "int64",
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "name": {
+      "description": "AlphaGenome's gene name.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "strand": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AlphaGenomeStrand"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "AlphaGenome's gene strand; empty when absent or outside the published list."
+    },
+    "type": {
+      "description": "AlphaGenome's gene type text.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "unlisted_strand": {
+      "description": "AlphaGenome's gene strand number when it is outside the published list.",
+      "format": "int64",
+      "type": [
+        "integer",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "gene_id"
+  ],
+  "title": "AlphaGenomeGene",
+  "type": "object"
+}

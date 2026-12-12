@@ -181,38 +181,50 @@ codes!(frozen OncokbOncogenicityCode, "Oncogenicity code used by OncoKB." {
 });
 /// A ClinVar classification type that carries an actual classification.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct ClinvarClassificationCode(ClassificationType);
+pub struct ClinvarClassificationCode(Classified);
+
+// One byte, so every `Coding` stays small; the spellings are `ClassificationType`'s.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Classified {
+    Germline,
+    Somatic,
+    Oncogenicity,
+}
 
 impl ClinvarClassificationCode {
     /// Germline disease classification.
-    pub const GERMLINE: Self = Self(ClassificationType::Germline);
+    pub const GERMLINE: Self = Self(Classified::Germline);
     /// Somatic clinical impact classification.
-    pub const SOMATIC_CLINICAL_IMPACT: Self = Self(ClassificationType::Somatic);
+    pub const SOMATIC_CLINICAL_IMPACT: Self = Self(Classified::Somatic);
     /// Oncogenicity classification.
-    pub const ONCOGENICITY: Self = Self(ClassificationType::Oncogenicity);
+    pub const ONCOGENICITY: Self = Self(Classified::Oncogenicity);
 
-    /// Published code text.
+    /// Published code text, the same spelling `ClassificationType` uses.
     pub const fn code(self) -> &'static str {
         match self.0 {
-            ClassificationType::Germline => "germline",
-            ClassificationType::Somatic => "somatic_clinical_impact",
-            ClassificationType::Oncogenicity => "oncogenicity",
-            ClassificationType::NoClassification => unreachable!(),
+            Classified::Germline => "germline",
+            Classified::Somatic => "somatic_clinical_impact",
+            Classified::Oncogenicity => "oncogenicity",
         }
     }
 
     pub(super) fn from_code(code: &str) -> Option<Self> {
-        match code {
-            "germline" => Some(Self::GERMLINE),
-            "somatic_clinical_impact" => Some(Self::SOMATIC_CLINICAL_IMPACT),
-            "oncogenicity" => Some(Self::ONCOGENICITY),
-            _ => None,
-        }
+        [
+            Self::GERMLINE,
+            Self::SOMATIC_CLINICAL_IMPACT,
+            Self::ONCOGENICITY,
+        ]
+        .into_iter()
+        .find(|value| value.code() == code)
     }
 
     /// Existing ClinVar classification type.
-    pub const fn classification_type(self) -> ClassificationType {
-        self.0
+    pub fn classification_type(self) -> ClassificationType {
+        match self.0 {
+            Classified::Germline => ClassificationType::Germline,
+            Classified::Somatic => ClassificationType::Somatic,
+            Classified::Oncogenicity => ClassificationType::Oncogenicity,
+        }
     }
 }
 codes!(HpoInheritanceCode, "Mode of inheritance identified by a Human Phenotype Ontology accession." {
@@ -286,7 +298,9 @@ impl TryFrom<ClassificationType> for ClinvarClassificationCode {
             ClassificationType::Germline => Ok(Self::GERMLINE),
             ClassificationType::Somatic => Ok(Self::SOMATIC_CLINICAL_IMPACT),
             ClassificationType::Oncogenicity => Ok(Self::ONCOGENICITY),
-            ClassificationType::NoClassification => Err(super::CodingError),
+            ClassificationType::NoClassification | ClassificationType::Unknown(_) => {
+                Err(super::CodingError)
+            }
         }
     }
 }

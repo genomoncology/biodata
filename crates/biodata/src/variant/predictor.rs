@@ -36,3 +36,20 @@ crate::serde_object::object_record! {
         pub attribution: Attribution,
     }
 }
+
+crate::serde_object::object_record! {
+    /// The values a source gives under one context field path, kept unchanged and unaligned.
+    #[derive(Clone, Debug, PartialEq, Eq)]
+    #[cfg_attr(feature = "serde", derive(Serialize))]
+    #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+    pub struct PredictorContext {
+        /// The source's field path.
+        pub field: Text,
+        /// Every value under the field, in the source's array order.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "<[_]>::is_empty")
+        )]
+        pub values: Box<[Text]>,
+    }
+}

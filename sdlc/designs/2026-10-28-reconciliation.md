@@ -811,6 +811,20 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `PublicationRelationKind` in `src/article/publication.rs` | Category of a publication relationship. |
 | `Disease` in `src/disease/record.rs` | Publisher disease record and its attribution. |
 | `DiseaseConcept` in `src/disease/record.rs` | Optional source identifier and label for a disease. |
+| `ProteinInteraction` in `src/protein/interaction.rs` | One STRING functional association with its combined confidence and evidence channels. |
+| `InteractionEvidence` in `src/protein/interaction.rs` | STRING evidence channel scores above zero. |
+| `ProteinChemblTarget` in `src/protein/interaction.rs` | One ChEMBL single-protein target with ChEMBL's own assay and activity totals. |
+| `SourceRelease` in `src/source_release.rs` | A publisher's database release number and date, apart from record data and retrieval time. |
+| `CellLineChemblRecord` in `src/cell_line/chembl.rs` | ChEMBL cell record joined to a Cellosaurus accession. |
+| `StudySample` in `src/study/rows.rs` | Sample identity and type, without patient or clinical attributes. |
+| `StudyMutation` in `src/study/rows.rs` | Mutation observed in one sample with its unnormalized protein change. |
+| `StudyMutationAllele` in `src/study/rows.rs` | Mutation's genomic allele in one sample with one-based inclusive positions. |
+| `StudyStructuralVariant` in `src/study/rows.rs` | Fusion or rearrangement observed in one sample. |
+| `StudyCopyNumberCounts` in `src/study/rows.rs` | cBioPortal's sample counts for one gene's amplification and deep-deletion calls. |
+| `Grant` in `src/grant.rs` | One NIH RePORTER award row for one fiscal year. |
+| `GrantInstitute` in `src/grant.rs` | Administering NIH institute or center. |
+| `GrantOrganization` in `src/grant.rs` | Funded organization as RePORTER spells it. |
+| `GrantInvestigator` in `src/grant.rs` | Principal investigator on an award row. |
 | `TrialDisease` in `src/trial_nci.rs` | Ticket 0037: a disease concept NCI attaches to a trial, with its NCIt code, lead marker and coding marker. |
 | `TrialDiseaseRef` in `src/trial_nci.rs` | Ticket 0037: a trial disease named by its NCIt code and name only. |
 | `TrialBiomarker` in `src/trial_nci.rs` | Ticket 0037: a biomarker NCI lists in a trial's eligibility, with its published use. |
@@ -825,6 +839,29 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `TrialOrganization` in `src/trial_organization.rs` | Ticket 0037: an organization a trial registry lists, with `TrialCoordinates`. |
 | `BiomarkerConcept` in `src/biomarker.rs` | Ticket 0037: an NCIt biomarker concept's codes, name, categories and trial count. |
 | `BiomarkerConceptDetail` in `src/biomarker.rs` | Ticket 0037: a biomarker concept with its synonyms, hierarchy and eligibility uses. |
+| `TrialProtocolSummary` in `src/trial_detail.rs` | Ticket 0043: the protocol values a registry search row shows beside the trial's identity (titles, status, stop reason, phases, purpose, sponsor, key dates, results flag, URL); `TrialProtocol` holds it flattened, so the protocol's JSON keeps its field names. |
+| `TrialEnrollment` in `src/trial_results.rs` | Ticket 0043: Registered enrollment count with the registry's actual or estimated qualifier, and any other qualifier kept as published. |
+| `TrialResultRecord` in `src/trial_results.rs` | Ticket 0043: One whole record of a trial's posted results, tagged by kind: outcome, flow, baseline or adverse event. |
+| `TrialPostedOutcome` in `src/trial_results.rs` | Ticket 0043: A posted outcome measure with its groups, denominators, values and analyses. |
+| `TrialResultGroup` in `src/trial_results.rs` | Ticket 0043: An arm or comparison group of the posted results, named by its registry group ID. |
+| `TrialResultDenominator` in `src/trial_results.rs` | Ticket 0043: The number analyzed in each group for one unit. |
+| `TrialResultCount` in `src/trial_results.rs` | Ticket 0043: One group's reported count, kept as the registry's string. |
+| `TrialResultClass` in `src/trial_results.rs` | Ticket 0043: One row of reported values with its categories. |
+| `TrialResultCategory` in `src/trial_results.rs` | Ticket 0043: One category of a row with its values by group. |
+| `TrialResultMeasurement` in `src/trial_results.rs` | Ticket 0043: One group's reported value with its spread or limits, as strings. |
+| `TrialResultAnalysis` in `src/trial_results.rs` | Ticket 0043: One posted statistical analysis and the groups it compares. |
+| `TrialAdverseEvents` in `src/trial_results.rs` | Ticket 0043: How the trial collected adverse events. |
+| `TrialEventGroup` in `src/trial_results.rs` | Ticket 0043: An adverse-event group with its reported death, serious and other counts. |
+| `TrialEvent` in `src/trial_results.rs` | Ticket 0043: One adverse-event term with its statistics by group. |
+| `TrialEventStats` in `src/trial_results.rs` | Ticket 0043: One group's counts for an adverse-event term. |
+| `TrialParticipantFlow` in `src/trial_results.rs` | Ticket 0043: Participant-flow recruitment and pre-assignment notes. |
+| `TrialFlowPeriod` in `src/trial_results.rs` | Ticket 0043: One participant-flow period with its milestones and dropout reasons. |
+| `TrialFlowMilestone` in `src/trial_results.rs` | Ticket 0043: One milestone of a flow period with its counts by group. |
+| `TrialFlowAchievement` in `src/trial_results.rs` | Ticket 0043: Participants reaching a milestone in one flow group. |
+| `TrialFlowDrop` in `src/trial_results.rs` | Ticket 0043: One reason participants did not complete a flow period. |
+| `TrialFlowReason` in `src/trial_results.rs` | Ticket 0043: Participants leaving for one reason in one flow group. |
+| `TrialBaseline` in `src/trial_results.rs` | Ticket 0043: The baseline analysis population and its denominators. |
+| `TrialBaselineMeasure` in `src/trial_results.rs` | Ticket 0043: One baseline characteristic with its values by group. |
 | `CancerPtpm` in `src/gene/expression.rs` | Ticket 0036: one cancer's Human Protein Atlas RNA abundance in pTPM. |
 | `CivicGene` in `src/gene/annotations.rs` | Ticket 0036: CIViC's gene-level entry without evidence or variant lists. |
 | `ClinGenActionabilityPair` in `src/gene/clingen.rs` | Ticket 0036: a ClinGen actionability outcome-intervention pair and its scores. |
@@ -920,6 +957,80 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `PurpleBookProduct` in `src/drug/regulatory/purple_book.rs` | Ticket 0045: One licensed application in a Purple Book release, summarizing its presentations. |
 | `PurpleBookReference` in `src/drug/regulatory/purple_book.rs` | Ticket 0045: One reference product the Purple Book names, with the applications its names match. |
 | `WhoDateStatus` in `src/drug/regulatory/who.rs` | Ticket 0045: Why a WHO prequalification row carries no date. |
+| `DrugLabelHeading` in `src/drug/label.rs` | Ticket 0049: one heading as the drug label prints it, numbering included. |
+| `DrugLabelOutline` in `src/drug/label.rs` | Ticket 0049: the label's own recent major changes lines and section headings. |
+| `DrugLabelPassage` in `src/drug/label.rs` | Ticket 0049: the subsection heading above a passage in a drug label. |
+| `DrugInteractionLevel` in `src/drug/interaction.rs` | Ticket 0049: a drug interaction level as the source publishes it. |
+| `ArticleIndexing` in `src/article/sections.rs` | Ticket 0046: an article's MeSH headings, keywords, affiliations and ORCID identifiers from its citation record. |
+| `ArticleTldr` in `src/article/sections.rs` | Ticket 0046: a machine-written one-sentence summary of a paper, its model and the provider's citation counts. |
+| `ArticleCitationCounts` in `src/article/sections.rs` | Ticket 0046: citing, clinical-citing and reference counts and the final relative citation ratio for one PubMed paper. |
+| `AnnotationKind` in `src/article/sections.rs` | Ticket 0046: category of a text-mined concept. |
+| `AnnotatedEntity` in `src/article/sections.rs` | Ticket 0046: one normalized text-mined concept with its mention count and identifiers. |
+| `FigureCaption` in `src/article/files.rs` | Ticket 0046: a figure's label and caption. |
+| `SupplementFileKind` in `src/article/files.rs` | Ticket 0046: format of a supplementary file. |
+| `SupplementFile` in `src/article/files.rs` | Ticket 0046: a supplementary file an article declares and its archive holds. |
+| `PmcRecordVersion` in `src/article/files.rs` | Ticket 0046: the processing version and manuscript flag of a PMC Open Access record. |
+| `CitationIntent` in `src/article/search.rs` | Ticket 0046: a provider's reason for one paper citing another. |
+| `LitVarCandidate` in `src/article/search.rs` | Ticket 0046: a variant a literature service offers for a search term. |
+| `ArticleSentence` in `src/article/search.rs` | Ticket 0046: a sentence a search service found resembling a query. |
+| `LitVarId` in `src/article/search.rs` | Ticket 0048: LitVar's identifier for one variant record. |
+| `Affiliation` in `src/article/sections.rs` | Ticket 0048: an institution an author lists, as the citation record writes it. |
+| `CitationClassification` in `src/article/citing.rs` | Ticket 0048: the intents (listed, and unlisted as spelled) and influential flag a citation index states for one citation. |
+| `CitationContext` in `src/article/citing.rs` | Ticket 0048: a passage of a citing paper that carries a citation, unchanged. |
+| `ArticleAccess` in `src/article/citing.rs` | Ticket 0048: an archive's open-access flag and stated license for a paper. |
+| `ArticleFrontMatter` in `src/article/body.rs` | Ticket 0048: the title and typed identifiers a full-text record states. |
+| `ArticleReference` in `src/article/body.rs` | Ticket 0048: one reference list entry with its own label, PMID and DOI. |
+| `ArticleParagraph` in `src/article/body.rs` | Ticket 0048: one body paragraph and the reference entries it cites. |
+| `ArticleBodyBlock` in `src/article/body.rs` | Ticket 0048: one body block's plain text, Markdown, citations and paragraphs. |
+| `ArticleBodyPartKind` in `src/article/body.rs` | Ticket 0048: whether a body part is a section or a table. |
+| `ArticleBodyPart` in `src/article/body.rs` | Ticket 0048: a body section's title or table's label, and its kind. |
+| `ArticleBodyContext` in `src/article/body.rs` | Ticket 0048: the headings above body text and a table's caption and column headings. |
+| `ArticleBodyExcerpt` in `src/article/body.rs` | Ticket 0048: a run of body text with the titles of the sections that hold it. |
+| `SupplementSheet` in `src/article/files.rs` | Ticket 0048: one supplementary spreadsheet sheet's name and last row number. |
+| `SupplementSheetRow` in `src/article/files.rs` | Ticket 0048: one supplementary spreadsheet row's number and cells. |
+| `PublisherRecord` in `src/variant/statement/record.rs` | Ticket 0041: a publisher's own entry: its identifier, issuing authority and link, as CIViC profiles, variants and claims carry it. |
+| `CivicProfile` in `src/variant/statement/civic.rs` | Ticket 0041: a CIViC molecular profile with its name, raw expression, subject, complex flag and every member variant, without its claims. |
+| `CivicProfileName` in `src/variant/statement/civic.rs` | Ticket 0041: a CIViC profile named by its identifier, name and complex flag only. |
+| `CivicMember` in `src/variant/statement/civic.rs` | Ticket 0041: one CIViC variant in a profile, with its feature, feature type, HGVS descriptions, subject and stated reference build. |
+| `CivicStatement` in `src/variant/statement/civic.rs` | Ticket 0041: one CIViC evidence item or assertion: its common statement or CIViC facts, identifier, type, status, direction, significance, AMP level and therapy relationship. |
+| `CivicCommonStatement` in `src/variant/statement/civic.rs` | Ticket 0041: a CIViC claim as a `Statement`, flattened, with CIViC's therapy relationship. |
+| `CivicNativeClaim` in `src/variant/statement/civic.rs` | Ticket 0041: a CIViC claim's facts when no common statement holds them; its disease is a `DiseaseConcept`. |
+| `CivicTherapy` in `src/variant/statement/civic.rs` | Ticket 0041: one therapy a CIViC claim names, with an optional numeric CIViC identifier. |
+| `CivicStatus` in `src/variant/statement/civic.rs` | Ticket 0041: CIViC's curation status; a status added later is kept as published. |
+| `CivicKind` in `src/variant/statement/civic.rs` | Ticket 0041: CIViC's evidence or assertion type; a type added later is kept as published. |
+| `CivicSignificance` in `src/variant/statement/civic.rs` | Ticket 0041: CIViC's significance; a value added later is kept as published. |
+| `CivicFeatureType` in `src/variant/statement/civic.rs` | Ticket 0041: the kind of feature a CIViC variant is on; a kind added later is kept as published. |
+| `CuratedVariant` in `src/variant/statement/curated.rs` | Ticket 0041: a curated knowledge base's entry for one variant: resolved gene and alteration, data release and curation flags (shape only, no publisher data). |
+| `CuratedImplication` in `src/variant/statement/curated.rs` | Ticket 0041: a therapeutic, diagnostic or prognostic implication a knowledge base states for an alteration group in a tumor type (shape only). |
+| `TextCitation` in `src/variant/statement/curated.rs` | Ticket 0041: a citation given as text and a link rather than a PubMed identifier. |
+| `DrugConcept` in `src/variant/statement/curated.rs` | Ticket 0041: a drug whose label and identifier are supplied independently. |
+| `AlphaGenomeOntology` in `src/variant/alphagenome.rs` | Ticket 0042: an ontology term as AlphaGenome identifies it, with any vocabulary number outside the list kept as sent. |
+| `AlphaGenomeBiosample` in `src/variant/alphagenome.rs` | Ticket 0042: the biosample AlphaGenome names for a track. |
+| `AlphaGenomeTrack` in `src/variant/alphagenome.rs` | Ticket 0042: AlphaGenome's description of one output track; a strand or endedness number outside the list is kept, never dropping the track. |
+| `AlphaGenomeGene` in `src/variant/alphagenome.rs` | Ticket 0042: AlphaGenome's description of the gene for one score tensor row. |
+| `AlphaGenomeValue` in `src/variant/alphagenome.rs` | Ticket 0042: one AlphaGenome score with its tensor place, track and gene. |
+| `AlphaGenomeScalar` in `src/variant/alphagenome.rs` | Ticket 0042: one AlphaGenome scalar: a finite number, or the named kind of a nonfinite value. |
+| `AlphaGenomeStrand` in `src/variant/alphagenome/vocabulary.rs` | Ticket 0042: AlphaGenome's strand vocabulary. |
+| `AlphaGenomeOntologyType` in `src/variant/alphagenome/vocabulary.rs` | Ticket 0042: AlphaGenome's ontology vocabulary. |
+| `AlphaGenomeBiosampleType` in `src/variant/alphagenome/vocabulary.rs` | Ticket 0042: AlphaGenome's biosample category vocabulary. |
+| `AlphaGenomeEndedness` in `src/variant/alphagenome/vocabulary.rs` | Ticket 0042: AlphaGenome's sequencing endedness vocabulary. |
+| `AlphaGenomeDataType` in `src/variant/alphagenome/vocabulary.rs` | Ticket 0042: how AlphaGenome stores a score tensor's scalars. |
+| `AlphaGenomeNonfiniteKind` in `src/variant/alphagenome/vocabulary.rs` | Ticket 0042: the kind of a nonfinite scalar. |
+| `CosmicRecord` in `src/variant/cosmic.rs` | Ticket 0042: the shape of a COSMIC record as an aggregator carries it, with its GRCh37 interval; no COSMIC data. |
+| `HotspotRecord` in `src/variant/hotspot.rs` | Ticket 0042: tumor counts Cancer Hotspots reports for one gene, transcript and residue. |
+| `HotspotAlternate` in `src/variant/hotspot.rs` | Ticket 0042: one alternate amino acid at a hotspot residue and its count. |
+| `PredictorContext` in `src/variant/predictor.rs` | Ticket 0042: the values a source gives under one context field path, unaligned. |
+| `VariantTranscript` in `src/variant/transcript_annotation.rs` | Ticket 0042: one transcript with the coding and protein notation an annotation component pairs with it. |
+| `VariantAssertion` in `src/variant/statement/assertion.rs` | Ticket 0040: One ClinVar or ClinGen assertion row at its native record and domain boundary, with its statement, unmapped conclusion or detail. |
+| `UnmappedAssertion` in `src/variant/statement/assertion.rs` | Ticket 0040: A publisher conclusion and provenance kept when the statement form cannot carry its category. |
+| `ClinvarIncluded` in `src/variant/statement/assertion.rs` | Ticket 0040: A ClinVar record with no direct submissions and the VCV records that include it. |
+| `ClinvarVariationTitle` in `src/variant/statement/assertion.rs` | Ticket 0049: ClinVar's own title for a variation record. |
+| `AssertionKind` in `src/variant/statement/assertion.rs` | Ticket 0040: The record scope of an assertion row: VCV, RCV, SCV or evidence-repository document. |
+| `AssertionDetail` in `src/variant/statement/assertion_detail.rs` | Ticket 0040: Publisher detail of an assertion that the statement cannot hold. |
+| `AssertionCondition` in `src/variant/statement/assertion_detail.rs` | Ticket 0040: A named condition with optional database, accession, identifier and label. |
+| `AssertionConditionRelationship` in `src/variant/statement/assertion_detail.rs` | Ticket 0040: A trait relationship the publisher states, with the conditions on each side. |
+| `AssertionDocument` in `src/variant/statement/assertion_detail.rs` | Ticket 0040: Facts of a ClinGen Evidence Repository interpretation document. |
+| `AssertionAssessment` in `src/variant/statement/assertion_detail.rs` | Ticket 0040: One criterion assessment in an evidence-repository document. |
 
 ## Approved author namespace removal
 

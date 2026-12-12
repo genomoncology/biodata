@@ -1,1 +1,1 @@
-{"runner": "pueue", "gate": ["sh", "-c", "CARGO_TARGET_DIR=$PWD/target make gate"], "machine": "m5"}
+{"runner": "pueue", "gate": ["sh", "-c", "CARGO_TARGET_DIR=$PWD/target make gate"], "machine": "m5", "public": true, "backstop": {"target": "github:backstop.yml", "everyLandings": 10, "everyHours": 24, "maxPerDay": 3}, "preflight": ["sh", "-c", "cargo fmt --all --check"]}

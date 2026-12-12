@@ -1,0 +1,13 @@
+{
+  "$id": "biodata.alpha-genome-strand/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "AlphaGenome's strand vocabulary.",
+  "enum": [
+    "STRAND_UNSPECIFIED",
+    "STRAND_POSITIVE",
+    "STRAND_NEGATIVE",
+    "STRAND_UNSTRANDED"
+  ],
+  "title": "AlphaGenomeStrand",
+  "type": "string"
+}

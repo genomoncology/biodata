@@ -1,6 +1,7 @@
 # 0044 — Family L records: drug identity, card, indications, markets and label versions
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 73b265833d36e4cf14eb79d0760e4c6f45486109
 
 ## Outcome
 

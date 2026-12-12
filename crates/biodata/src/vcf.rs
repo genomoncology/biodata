@@ -126,3 +126,140 @@ impl Site {
         &self.alternates
     }
 }
+
+impl std::fmt::Display for Alternate {
+    /// The ALT spelling, as VCF writes it.
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::Sequence(sequence) => sequence.fmt(f),
+            Self::Star => f.write_str("*"),
+            Self::Symbolic(text) | Self::Breakend(text) => f.write_str(text),
+            Self::Missing => f.write_str("."),
+        }
+    }
+}
+
+#[cfg(feature = "serde")]
+impl serde::Serialize for Alternate {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.collect_str(self)
+    }
+}
+
+#[cfg(feature = "serde")]
+impl<'de> serde::Deserialize<'de> for Alternate {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let text = <String as serde::Deserialize>::deserialize(deserializer)?;
+        Self::parse(&text).map_err(serde::de::Error::custom)
+    }
+}
+
+#[cfg(feature = "serde")]
+impl serde::Serialize for Site {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeStruct;
+        let mut site = serializer.serialize_struct("Site", 4 + usize::from(self.id.is_some()))?;
+        site.serialize_field("chromosome", &self.chromosome)?;
+        site.serialize_field("position", &self.position)?;
+        if let Some(id) = &self.id {
+            site.serialize_field("id", id)?;
+        } else {
+            site.skip_field("id")?;
+        }
+        site.serialize_field("reference", &self.reference)?;
+        site.serialize_field("alternates", &self.alternates)?;
+        site.end()
+    }
+}
+
+#[cfg(feature = "serde")]
+#[derive(serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+struct SiteFields {
+    chromosome: Contig,
+    position: Position1,
+    #[serde(default)]
+    id: Option<Box<str>>,
+    reference: Sequence,
+    alternates: Box<[Alternate]>,
+}
+#[cfg(feature = "serde")]
+impl TryFrom<SiteFields> for Site {
+    type Error = SiteError;
+    fn try_from(value: SiteFields) -> Result<Self, Self::Error> {
+        Self::new(
+            value.chromosome,
+            value.position,
+            value.id,
+            value.reference,
+            value.alternates,
+        )
+    }
+}
+#[cfg(feature = "serde")]
+crate::serde_object::object_deserialize!(Site, SiteFields);
+
+#[cfg(feature = "schema")]
+impl schemars::JsonSchema for Alternate {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "VcfAlternate".into()
+    }
+    fn json_schema(_: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        schemars::json_schema!({
+          "description": "One VCF ALT value as VCF spells it: bases, *, ., an angle-bracket symbolic allele or a breakend.",
+          "minLength": 1,
+          "type": "string"
+        })
+    }
+}
+
+#[cfg(feature = "schema")]
+impl schemars::JsonSchema for Site {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "VcfSite".into()
+    }
+    fn json_schema(generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        let _ = generator.subschema_for::<Contig>();
+        let _ = generator.subschema_for::<Position1>();
+        let _ = generator.subschema_for::<Sequence>();
+        let _ = generator.subschema_for::<Alternate>();
+        schemars::json_schema!({
+          "description": "A VCF site's chromosome, one-based position, optional ID, padded reference and ordered alternates.",
+          "properties": {
+            "alternates": {
+              "description": "ALT values in VCF order.",
+              "items": {
+                "$ref": "#/$defs/VcfAlternate"
+              },
+              "type": "array"
+            },
+            "chromosome": {
+              "$ref": "#/$defs/Contig",
+              "description": "CHROM exactly as spelled."
+            },
+            "id": {
+              "description": "VCF ID, omitted for the dot marker.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "position": {
+              "$ref": "#/$defs/Position1",
+              "description": "One-based POS."
+            },
+            "reference": {
+              "$ref": "#/$defs/Sequence",
+              "description": "Padded REF bases, never empty."
+            }
+          },
+          "required": [
+            "chromosome",
+            "position",
+            "reference",
+            "alternates"
+          ],
+          "type": "object"
+        })
+    }
+}

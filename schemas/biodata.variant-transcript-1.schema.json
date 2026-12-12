@@ -1,0 +1,63 @@
+{
+  "$defs": {
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.variant-transcript/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One transcript and the coding and protein notation an annotation component pairs with it.",
+  "properties": {
+    "component": {
+      "$ref": "#/$defs/Text",
+      "description": "The component and field that carry the row, such as snpeff.ann."
+    },
+    "gene": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Gene symbol the component states."
+    },
+    "hgvs_c": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Transcript notation from the component's coding field, including n. or r. forms."
+    },
+    "hgvs_p": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Protein notation from the component, never translated from the coding notation."
+    },
+    "transcript": {
+      "$ref": "#/$defs/Text",
+      "description": "Transcript identifier exactly as published, including its version."
+    }
+  },
+  "required": [
+    "component",
+    "transcript"
+  ],
+  "title": "VariantTranscript",
+  "type": "object"
+}

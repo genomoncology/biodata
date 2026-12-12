@@ -56,7 +56,7 @@ pub use trial::{CtgovStudyType, CtgovTrialPhase, CtgovTrialStatus, NctId, TrialS
 mod trial_detail;
 pub use trial_detail::{
     TrialAgeBound, TrialArm, TrialEligibility, TrialIdentifier, TrialIntervention, TrialOutcome,
-    TrialOutcomeKind, TrialProtocol,
+    TrialOutcomeKind, TrialProtocol, TrialProtocolSummary,
 };
 
 pub use trial_detail::{TrialDate, TrialDateKind};
@@ -84,6 +84,14 @@ mod trial_organization;
 pub use trial_organization::TrialOrganization;
 mod biomarker;
 pub use biomarker::{BiomarkerConcept, BiomarkerConceptDetail};
+mod trial_results;
+pub use trial_results::{
+    TrialAdverseEvents, TrialBaseline, TrialBaselineMeasure, TrialEnrollment, TrialEvent,
+    TrialEventGroup, TrialEventStats, TrialFlowAchievement, TrialFlowDrop, TrialFlowMilestone,
+    TrialFlowPeriod, TrialFlowReason, TrialParticipantFlow, TrialPostedOutcome,
+    TrialResultAnalysis, TrialResultCategory, TrialResultClass, TrialResultCount,
+    TrialResultDenominator, TrialResultGroup, TrialResultMeasurement, TrialResultRecord,
+};
 
 pub use variant::{
     AcmgAmp2015Code, AmpAscoCap2017LevelCode, AmpAscoCap2017TierCode, Attribution,
@@ -94,6 +102,17 @@ pub use variant::{
 };
 
 pub use variant::{
+    AssertionAssessment, AssertionCondition, AssertionConditionRelationship, AssertionDetail,
+    AssertionDocument, AssertionKind, ClinvarIncluded, ClinvarVariationTitle, UnmappedAssertion,
+    VariantAssertion,
+};
+
+pub use variant::{
+    CivicCommonStatement, CivicFeatureType, CivicKind, CivicMember, CivicNativeClaim, CivicProfile,
+    CivicProfileName, CivicSignificance, CivicStatement, CivicStatus, CivicTherapy,
+    CuratedImplication, CuratedVariant, DrugConcept, PublisherRecord, TextCitation,
+};
+pub use variant::{
     GenotypeFilter, GnomadCounts, GnomadPopulation, PopulationDataType, PopulationFrequency,
     PopulationSex,
 };
@@ -102,6 +121,12 @@ mod number;
 pub use number::{Fraction, WithUnit};
 
 pub use variant::PredictorScore;
+pub use variant::{
+    AlphaGenomeBiosample, AlphaGenomeBiosampleType, AlphaGenomeDataType, AlphaGenomeEndedness,
+    AlphaGenomeGene, AlphaGenomeNonfiniteKind, AlphaGenomeOntology, AlphaGenomeOntologyType,
+    AlphaGenomeScalar, AlphaGenomeStrand, AlphaGenomeTrack, AlphaGenomeValue, CosmicRecord,
+    HotspotAlternate, HotspotRecord, PredictorContext, VariantTranscript,
+};
 
 mod license;
 pub use license::License;
@@ -110,6 +135,16 @@ mod article;
 pub use article::{
     AbstractPart, Article, ArticleCitation, ArticleIdentity, MeshHeading, MeshQualifier,
     PublicationRelation, PublicationRelationDirection, PublicationRelationKind, PublicationType,
+};
+pub use article::{
+    Affiliation, ArticleAccess, ArticleBodyBlock, ArticleBodyContext, ArticleBodyExcerpt,
+    ArticleBodyPart, ArticleBodyPartKind, ArticleFrontMatter, ArticleParagraph, ArticleReference,
+    CitationClassification, CitationContext, LitVarId, SupplementSheet, SupplementSheetRow,
+};
+pub use article::{
+    AnnotatedEntity, AnnotationKind, ArticleCitationCounts, ArticleIndexing, ArticleSentence,
+    ArticleTldr, CitationIntent, FigureCaption, LitVarCandidate, PmcRecordVersion, SupplementFile,
+    SupplementFileKind,
 };
 
 mod disease;
@@ -131,10 +166,11 @@ pub use drug::{
     DrugFdaIngredient, DrugFdaLatestSubmission, DrugFdaLetterPurpose, DrugFdaOriginalApproval,
     DrugFdaProduct, DrugFdaProperty, DrugFdaSubmission, DrugId, DrugIdentity, DrugIdentityLevel,
     DrugIdentityRelation, DrugIndication, DrugIndicationClaim, DrugInteractionClaim,
-    DrugLabelReference, DrugLabelSection, DrugLabelVersion, DrugMarketAuthorization,
-    DrugNativeReference, DrugNativeTarget, DrugProduct, DrugRecall, DrugRecallClassification,
-    DrugRecallHeader, DrugRecordDetails, DrugSafetyCommunication, DrugSafetySignal, DrugStage,
-    DrugTargetRelation, DrugWhoRow, DrugWithdrawal, PurpleBookDesignationCount, PurpleBookLicense,
+    DrugInteractionLevel, DrugLabelHeading, DrugLabelOutline, DrugLabelPassage, DrugLabelReference,
+    DrugLabelSection, DrugLabelVersion, DrugMarketAuthorization, DrugNativeReference,
+    DrugNativeTarget, DrugProduct, DrugRecall, DrugRecallClassification, DrugRecallHeader,
+    DrugRecordDetails, DrugSafetyCommunication, DrugSafetySignal, DrugStage, DrugTargetRelation,
+    DrugWhoRow, DrugWithdrawal, PurpleBookDesignationCount, PurpleBookLicense,
     PurpleBookLicensedProduct, PurpleBookPresentation, PurpleBookProduct, PurpleBookReference,
     WhoDateStatus,
 };
@@ -180,6 +216,11 @@ pub use cell_line::*;
 
 mod author;
 pub use author::*;
+
+mod grant;
+pub use grant::*;
+mod source_release;
+pub use source_release::SourceRelease;
 
 /// Omit an optional collection when the source supplied no values.
 pub fn absent_or_empty<T>(value: &Option<Box<[T]>>) -> bool {
