@@ -20,7 +20,7 @@ A consumer's rule (decided 2026-12-13): a value a publisher states from its own 
 - A published notation that does not parse is kept in a text value that says it was not checked; it never becomes an `Expression`.
 - The assembly and the unchecked notation each get a place on the variant representation record.
 - Open forms, retaining any unknown value unchanged, for the closed vocabularies the consumer reads from publishers: HGNC locus group and locus type, ClinicalTrials.gov contact role, official role, site status and reference kind, GTR test type, UniProt isoform status, and publication type (PM decision 2026-12-13, from the consumer's classification).
-- A general publisher date value that holds a `PartialDate` when the text parses and keeps the text when it does not, so any record can use it; the adverse-event `ReportDate` already has this shape, so generalise it or build on it rather than adding a second form.
+- Publisher dates are not in this ticket; they are BioData 0059.
 - Known values serialise exactly as today, so the JSON of existing records does not change for any value BioData already knows. Prefer forms that keep existing Rust APIs; if a change breaks one, say which in the handoff, because a second consumer reads these types.
 - Each new or opened type lands with a synthetic case.
 - This is a minor version; tag it as the next minor release. Publishing to the registry waits.
