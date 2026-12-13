@@ -22,6 +22,7 @@ crate::serde_object::object_record! {
         /// Identifier as supplied, preserving its scalar type and precision; a numeric
         /// identifier stays within the safe integer range.
         #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
+        #[cfg_attr(feature = "schema", schemars(transform = crate::safe_integer::bound_schema))]
         pub id: T,
     }
 }

@@ -332,6 +332,7 @@ crate::serde_object::object_record! {
         pub product_code: Text,
         /// Matching 510(k) records with this product code, from the count reply's `count`.
         #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
+        #[cfg_attr(feature = "schema", schemars(transform = crate::safe_integer::bound_schema))]
         pub count: u64,
     }
 }

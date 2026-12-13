@@ -55,6 +55,36 @@ impl<T: SafeInteger> SafeInteger for Box<[T]> {
     }
 }
 
+/// State the wire bounds on a field's schema, including any array items.
+#[cfg(feature = "schema")]
+pub(crate) fn bound_schema(schema: &mut schemars::Schema) {
+    // MAX and its negative are both exactly representable as f64. Keep any
+    // tighter bounds already present and write new bounds as JSON integers.
+    let signed = match schema.get("format").and_then(|value| value.as_str()) {
+        Some("int64") => Some(true),
+        Some("uint64") => Some(false),
+        _ => None,
+    };
+    if let Some(signed) = signed {
+        if schema
+            .get("maximum")
+            .and_then(|value| value.as_f64())
+            .is_none_or(|maximum| maximum > MAX as f64)
+        {
+            schema.insert("maximum".into(), MAX.into());
+        }
+        if signed
+            && schema
+                .get("minimum")
+                .and_then(|value| value.as_f64())
+                .is_none_or(|minimum| minimum < -(MAX as f64))
+        {
+            schema.insert("minimum".into(), (-(MAX as i64)).into());
+        }
+    }
+    schemars::transform::transform_subschemas(&mut bound_schema, schema);
+}
+
 /// Write a value and refuse any integer outside the safe range.
 #[cfg(feature = "serde")]
 pub(crate) fn serialize<S, T>(value: &T, serializer: S) -> Result<S::Ok, S::Error>

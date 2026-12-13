@@ -59,6 +59,7 @@ struct Fields {
             serialize_with = "crate::safe_integer::serialize"
         )
     )]
+    #[cfg_attr(feature = "schema", schemars(transform = crate::safe_integer::bound_schema))]
     allele_count: Option<u64>,
     /// Total number of allele copies examined at this site.
     #[cfg_attr(
@@ -72,6 +73,7 @@ struct Fields {
             serialize_with = "crate::safe_integer::serialize"
         )
     )]
+    #[cfg_attr(feature = "schema", schemars(transform = crate::safe_integer::bound_schema))]
     allele_number: Option<u64>,
     /// Reported allele frequency as a fraction from 0 to 1.
     #[cfg_attr(
@@ -91,6 +93,7 @@ struct Fields {
             serialize_with = "crate::safe_integer::serialize"
         )
     )]
+    #[cfg_attr(feature = "schema", schemars(transform = crate::safe_integer::bound_schema))]
     homozygote_count: Option<u64>,
     /// Number of reported hemizygotes for the allele.
     #[cfg_attr(
@@ -104,6 +107,7 @@ struct Fields {
             serialize_with = "crate::safe_integer::serialize"
         )
     )]
+    #[cfg_attr(feature = "schema", schemars(transform = crate::safe_integer::bound_schema))]
     hemizygote_count: Option<u64>,
     /// Reported filtering allele frequency at the 95% confidence level, as a fraction from 0 to 1.
     #[cfg_attr(
@@ -141,6 +145,7 @@ struct Fields {
             serialize_with = "crate::safe_integer::serialize"
         )
     )]
+    #[cfg_attr(feature = "schema", schemars(transform = crate::safe_integer::bound_schema))]
     heterozygote_count: Option<u64>,
     /// Number of reported homoplasmic observations of the mitochondrial allele.
     #[cfg_attr(
@@ -154,6 +159,7 @@ struct Fields {
             serialize_with = "crate::safe_integer::serialize"
         )
     )]
+    #[cfg_attr(feature = "schema", schemars(transform = crate::safe_integer::bound_schema))]
     homoplasmic_count: Option<u64>,
     /// Number of reported heteroplasmic observations of the mitochondrial allele.
     #[cfg_attr(
@@ -167,6 +173,7 @@ struct Fields {
             serialize_with = "crate::safe_integer::serialize"
         )
     )]
+    #[cfg_attr(feature = "schema", schemars(transform = crate::safe_integer::bound_schema))]
     heteroplasmic_count: Option<u64>,
     /// Reported homoplasmic frequency as a fraction from 0 to 1.
     #[cfg_attr(

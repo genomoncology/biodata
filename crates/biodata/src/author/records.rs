@@ -20,10 +20,12 @@ crate::serde_object::object_record! {
         /// Number of papers indexed by Semantic Scholar for this author.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         #[cfg_attr(feature = "serde", serde(default, deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
+        #[cfg_attr(feature = "schema", schemars(transform = crate::safe_integer::bound_schema))]
         pub paper_count: Option<u64>,
         /// Number of citations Semantic Scholar counts for the author's indexed papers.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         #[cfg_attr(feature = "serde", serde(default, deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
+        #[cfg_attr(feature = "schema", schemars(transform = crate::safe_integer::bound_schema))]
         pub citation_count: Option<u64>,
         /// The author's h-index computed by Semantic Scholar over its indexed papers.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
@@ -169,14 +171,17 @@ crate::serde_object::object_record! {
         /// Number of references cited by this paper that Semantic Scholar counts.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         #[cfg_attr(feature = "serde", serde(default, deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
+        #[cfg_attr(feature = "schema", schemars(transform = crate::safe_integer::bound_schema))]
         pub reference_count: Option<u64>,
         /// Number of citations to this paper counted by Semantic Scholar.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         #[cfg_attr(feature = "serde", serde(default, deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
+        #[cfg_attr(feature = "schema", schemars(transform = crate::safe_integer::bound_schema))]
         pub citation_count: Option<u64>,
         /// Number of citations to this paper classified as influential by Semantic Scholar.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         #[cfg_attr(feature = "serde", serde(default, deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
+        #[cfg_attr(feature = "schema", schemars(transform = crate::safe_integer::bound_schema))]
         pub influential_citation_count: Option<u64>,
         /// Whether Semantic Scholar marks the paper as open access.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]

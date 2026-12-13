@@ -227,6 +227,7 @@ crate::serde_object::object_record! {
         /// Number of SNPs the Catalog lists for the study; absent differs from zero.
         #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Option::is_none"))]
         #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
+        #[cfg_attr(feature = "schema", schemars(transform = crate::safe_integer::bound_schema))]
         pub snp_count: Option<u64>,
         /// Description of the genotyping platforms the study used.
         #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Option::is_none"))]
@@ -273,6 +274,7 @@ crate::serde_object::object_record! {
         pub ancestry: Text,
         /// Number of individuals in that ancestry category.
         #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
+        #[cfg_attr(feature = "schema", schemars(transform = crate::safe_integer::bound_schema))]
         pub count: u64,
     }
 }
@@ -307,6 +309,7 @@ crate::serde_object::object_record! {
         /// Number of individuals the row counts; no unique-person total is implied.
         #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Option::is_none"))]
         #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
+        #[cfg_attr(feature = "schema", schemars(transform = crate::safe_integer::bound_schema))]
         pub number_of_individuals: Option<u64>,
         /// Catalog ancestry categories for the row, such as `European`.
         #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "<[_]>::is_empty"))]

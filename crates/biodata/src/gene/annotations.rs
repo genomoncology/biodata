@@ -79,6 +79,7 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
+        #[cfg_attr(feature = "schema", schemars(transform = crate::safe_integer::bound_schema))]
         pub variant_count: Option<u64>,
         /// Link to the gene's CIViC page.
         #[cfg_attr(feature = "schema", schemars(extend("format" = "uri")))]

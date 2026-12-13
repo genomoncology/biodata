@@ -92,6 +92,7 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
+        #[cfg_attr(feature = "schema", schemars(transform = crate::safe_integer::bound_schema))]
         pub sample_count: Option<u64>,
     }
 }
@@ -129,6 +130,7 @@ crate::serde_object::object_record! {
         pub sha: StudyBlobSha,
         /// GitHub size in repository blob bytes; LFS content size is unknown.
         #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
+        #[cfg_attr(feature = "schema", schemars(transform = crate::safe_integer::bound_schema))]
         pub repository_blob_size: u64,
         /// Whether the GitHub contents entry is a file, directory or other reported kind.
         pub kind: StudyFileKind,

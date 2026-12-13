@@ -125,6 +125,7 @@ pub enum PhenotypeCard {
                 serialize_with = "crate::safe_integer::serialize"
             )
         )]
+        #[cfg_attr(feature = "schema", schemars(transform = crate::safe_integer::bound_schema))]
         hpo_descendant_count: Option<u64>,
         /// Publisher provenance.
         attribution: Attribution,
@@ -165,6 +166,7 @@ pub enum PhenotypeCard {
                 serialize_with = "crate::safe_integer::serialize"
             )
         )]
+        #[cfg_attr(feature = "schema", schemars(transform = crate::safe_integer::bound_schema))]
         monarch_descendant_count: Option<u64>,
         /// Association counts separated by the categories and scopes used by Monarch.
         #[cfg_attr(
@@ -198,6 +200,7 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
+        #[cfg_attr(feature = "schema", schemars(transform = crate::safe_integer::bound_schema))]
         pub count: Option<u64>,
         /// Number of directly linked associations in the collection.
         #[cfg_attr(
@@ -205,6 +208,7 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
+        #[cfg_attr(feature = "schema", schemars(transform = crate::safe_integer::bound_schema))]
         pub count_direct: Option<u64>,
         /// Number of associations after the source includes orthologs.
         #[cfg_attr(
@@ -212,6 +216,7 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
+        #[cfg_attr(feature = "schema", schemars(transform = crate::safe_integer::bound_schema))]
         pub count_with_orthologs: Option<u64>,
     }
 }

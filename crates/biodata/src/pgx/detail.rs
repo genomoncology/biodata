@@ -40,6 +40,7 @@ crate::serde_object::object_record! {
         /// Integer revision number attached to this history entry.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         #[cfg_attr(feature = "serde", serde(default, deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
+        #[cfg_attr(feature = "schema", schemars(transform = crate::safe_integer::bound_schema))]
         pub version: Option<i64>,
         /// Text describing the history entry.
         #[cfg_attr(

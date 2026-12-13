@@ -25,6 +25,7 @@ crate::serde_object::object_record! {
         pub predicted: Option<bool>,
         /// Actual participants in this exact complex, never a complex search total.
         #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
+        #[cfg_attr(feature = "schema", schemars(transform = crate::safe_integer::bound_schema))]
         pub participant_total: u64,
         /// Identifier of the participant that matched the lookup.
         pub matched_participant: Text,

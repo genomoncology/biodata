@@ -120,6 +120,7 @@ crate::serde_object::object_record! {
         #[cfg_attr(feature = "serde", serde(rename = "gpPosition"))]
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         #[cfg_attr(feature = "serde", serde(default, deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
+        #[cfg_attr(feature = "schema", schemars(transform = crate::safe_integer::bound_schema))]
         pub gp_position: Option<i64>,
         /// Haplotype references for this location.
         #[cfg_attr(
@@ -145,6 +146,7 @@ crate::serde_object::object_record! {
         #[cfg_attr(feature = "serde", serde(rename = "refSeqPosition"))]
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         #[cfg_attr(feature = "serde", serde(default, deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
+        #[cfg_attr(feature = "schema", schemars(transform = crate::safe_integer::bound_schema))]
         pub ref_seq_position: Option<i64>,
         /// dbSNP identifier as reported.
         #[cfg_attr(

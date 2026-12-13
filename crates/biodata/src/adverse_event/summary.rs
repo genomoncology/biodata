@@ -49,6 +49,7 @@ crate::serde_object::object_record! {
         pub term: crate::Text,
         /// Number of matching reports that contain this term, from the count reply's `count`; not exposed people.
         #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
+        #[cfg_attr(feature = "schema", schemars(transform = crate::safe_integer::bound_schema))]
         pub count: u64,
     }
 }

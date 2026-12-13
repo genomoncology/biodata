@@ -26,6 +26,7 @@ struct Parts {
             serialize_with = "crate::safe_integer::serialize"
         )
     )]
+    #[cfg_attr(feature = "schema", schemars(transform = crate::safe_integer::bound_schema))]
     exponent: i64,
 }
 impl TryFrom<Parts> for ScientificPValue {

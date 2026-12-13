@@ -1,6 +1,7 @@
 # 0070 — Derived schemas state the same integer bounds as the published ones
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 6441a781a62fc2347c26dc2e0178dad797b03a84
 
 ## Outcome
 

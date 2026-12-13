@@ -113,6 +113,7 @@ crate::serde_object::object_record! {
         pub schema_class: Option<Text>,
         /// Number of source physical entity contexts carrying this exact reference.
         #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
+        #[cfg_attr(feature = "schema", schemars(transform = crate::safe_integer::bound_schema))]
         pub physical_context_count: u64,
         /// Complete physical contexts, disclosed only by the explicit details view.
         #[cfg_attr(
