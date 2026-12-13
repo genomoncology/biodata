@@ -287,7 +287,7 @@
     "schema_name": "AssertionCondition",
     "type": "AssertionCondition"
   },
-  "biodata.assertion-detail/2": {
+  "biodata.assertion-detail/3": {
     "schema_name": "AssertionDetail",
     "type": "AssertionDetail"
   },
@@ -515,7 +515,7 @@
     "schema_name": "CivicSignificance",
     "type": "CivicSignificance"
   },
-  "biodata.civic-statement/2": {
+  "biodata.civic-statement/3": {
     "schema_name": "CivicStatement",
     "type": "CivicStatement"
   },
@@ -2307,7 +2307,7 @@
     "schema_name": "SourceLocalTimestampValue",
     "type": "SourceLocalTimestampValue"
   },
-  "biodata.source-reference-role/1": {
+  "biodata.source-reference-role/2": {
     "schema_name": "SourceReferenceRole",
     "type": "SourceReferenceRole"
   },
@@ -2315,7 +2315,7 @@
     "schema_name": "SourceReferenceSystem",
     "type": "SourceReferenceSystem"
   },
-  "biodata.source-reference/1": {
+  "biodata.source-reference/2": {
     "schema_name": "SourceReference",
     "type": "SourceReference"
   },
@@ -2735,7 +2735,7 @@
     "schema_name": "VaersTable",
     "type": "VaersTable"
   },
-  "biodata.variant-assertion/2": {
+  "biodata.variant-assertion/3": {
     "schema_name": "VariantAssertion",
     "type": "VariantAssertion"
   },

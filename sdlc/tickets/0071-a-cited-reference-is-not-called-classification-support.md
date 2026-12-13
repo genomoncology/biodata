@@ -1,6 +1,7 @@
 # 0071 — A cited reference is not called classification support
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 58450591e448d708e3b2a5d51ac733e8f5a82a13
 
 ## Outcome
 

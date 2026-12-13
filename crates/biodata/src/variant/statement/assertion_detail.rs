@@ -1,6 +1,6 @@
 //! Publisher detail of a ClinVar or ClinGen assertion that the shared statement cannot hold.
 use super::{Concept, Curie};
-use crate::{Pmid, PublisherDate, SourceGeneRef, Text};
+use crate::{Pmid, PublisherDate, SourceGeneRef, SourceText, Text};
 #[cfg(feature = "serde")]
 use serde::Serialize;
 
@@ -119,8 +119,7 @@ crate::serde_object::object_record! {
 }
 
 impl AssertionDetail {
-    /// PubMed IDs of the references whose role is classification support, in publisher
-    /// order; method references are never support.
+    /// PubMed IDs of the references whose role is classification support, in publisher order.
     pub fn supporting_pmids(&self) -> Box<[Pmid]> {
         self.references
             .iter()
@@ -185,9 +184,9 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct SourceReference {
-        /// Whether the reference supports the classification or documents the assessment method.
+        /// Where the publisher attached the citation in the assertion.
         pub role: SourceReferenceRole,
-        /// Assessment method label the reference documents, when the publisher groups it under one.
+        /// Assessment or observation method label, when the publisher groups the reference under one.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -203,6 +202,18 @@ crate::serde_object::object_record! {
         pub system_name: Option<Text>,
         /// Reference identifier exactly as the publisher wrote it.
         pub id: Text,
+        /// Publisher's own category for the citation, such as a practice guideline.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub citation_type: Option<SourceText>,
+        /// Short citation label supplied by the publisher.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub abbreviation: Option<SourceText>,
     }
 }
 
@@ -219,12 +230,14 @@ impl SourceReference {
 
 crate::wire_enum! {
     described
-    /// Role a publisher gives a reference: support for the classification or documentation of the method.
+    /// Citation role based on where the publisher places the reference.
     SourceReferenceRole {
-        /// Cited in support of the classification.
+        /// Cited with the classification itself.
         ClassificationSupport => "classification_support",
-        /// Cited for the assessment method, never as support.
+        /// Cited with an assessment or observation method.
         Method => "method",
+        /// Cited elsewhere in the publisher's record.
+        Cited => "cited",
     }
 }
 

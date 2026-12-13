@@ -86,6 +86,26 @@ fn assertion_detail_keeps_every_reference_and_observation() -> Check {
 }
 
 #[test]
+fn citation_roles_round_trip_with_original_publisher_text() -> Check {
+    let mut references = Vec::new();
+    for (role, id) in [
+        ("classification_support", "31"),
+        ("method", "32"),
+        ("cited", "33"),
+    ] {
+        references.push(pubmed(role, id));
+        let mut annotated = pubmed(role, id);
+        annotated["citation_type"] = json!(" Synthetic Publisher Type ");
+        annotated["abbreviation"] = json!("Synthetic, 2020");
+        references.push(annotated);
+    }
+    let wire = json!({"references": references});
+    same::<biodata::AssertionDetail>(&wire)?;
+    assert_eq!(pmids(&detail(wire)?), ["31", "31"]);
+    Ok(())
+}
+
+#[test]
 fn civic_statement_keeps_a_reference_outside_pubmed() -> Check {
     same::<biodata::CivicStatement>(&json!({
         "statement_unmapped": true,
