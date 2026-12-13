@@ -43,3 +43,7 @@ Ian's rule: the first users are public datasets, experiments and papers that we 
 ## Checks
 
 `make gate`, run once per ticket through Relay (`relay ticket check`); focused builds use one combined `relay-job` per commit.
+
+## After 1.0 (cross-project review, 2026-12-13)
+
+Planned, not blocking 1.0: an exact-quantity value (original decimal text, scale, unit, conversion rule, loss reason); a versioned serialization profile for signed bytes, since two JSON writers produced different bytes for the same value; clinical assertion content once two callers consume it; a strict contig helper and a VCF record around `Site`; distinct TypeScript export names per schema version; an opt-in parse result that retains no input. BioData stays one small public Rust library; the clinical platform's tables stay with their consumer.
