@@ -1,0 +1,7 @@
+{
+  "$id": "biodata.oncokb-text/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "All or part of a narrative text field in an OncoKB reply, without trimming or rewriting.",
+  "title": "OncokbText",
+  "type": "string"
+}

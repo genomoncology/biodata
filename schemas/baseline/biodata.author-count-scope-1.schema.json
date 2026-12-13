@@ -1,0 +1,10 @@
+{
+  "$id": "biodata.author-count-scope/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Scope of source-reported bibliographic counts.",
+  "enum": [
+    "provider_record"
+  ],
+  "title": "AuthorCountScope",
+  "type": "string"
+}

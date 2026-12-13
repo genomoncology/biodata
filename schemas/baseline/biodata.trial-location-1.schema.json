@@ -1,0 +1,169 @@
+{
+  "$defs": {
+    "FiniteNumber": {
+      "description": "A finite decimal that JSON can represent without losing its value to null.",
+      "format": "double",
+      "type": "number"
+    },
+    "TrialContact": {
+      "description": "A registry contact with its source role and original contact details.",
+      "properties": {
+        "email": {
+          "description": "Source email address.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "Name of the person or office listed as the study contact.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "phone": {
+          "description": "Source telephone number, without normalization.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "phone_ext": {
+          "description": "Source extension, kept separate from the number.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "role": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TrialContactRole"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source contact role, absent if the registry omitted it."
+        }
+      },
+      "type": "object"
+    },
+    "TrialContactRole": {
+      "description": "Role assigned to the named contact, such as study chair or investigator.",
+      "enum": [
+        "CONTACT",
+        "STUDY_CHAIR",
+        "STUDY_DIRECTOR",
+        "PRINCIPAL_INVESTIGATOR",
+        "SUB_INVESTIGATOR"
+      ],
+      "type": "string"
+    },
+    "TrialCoordinates": {
+      "description": "Checked geographic coordinates in degrees; no genomic coordinate type is involved.",
+      "properties": {
+        "latitude": {
+          "$ref": "#/$defs/FiniteNumber",
+          "description": "Latitude in degrees."
+        },
+        "longitude": {
+          "$ref": "#/$defs/FiniteNumber",
+          "description": "Longitude in degrees."
+        }
+      },
+      "required": [
+        "latitude",
+        "longitude"
+      ],
+      "type": "object"
+    },
+    "TrialSiteStatus": {
+      "description": "Recruitment status of an individual site in the trial.",
+      "enum": [
+        "NOT_YET_RECRUITING",
+        "RECRUITING",
+        "ENROLLING_BY_INVITATION",
+        "ACTIVE_NOT_RECRUITING",
+        "SUSPENDED",
+        "TERMINATED",
+        "COMPLETED",
+        "WITHDRAWN",
+        "AVAILABLE"
+      ],
+      "type": "string"
+    }
+  },
+  "$id": "biodata.trial-location/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One source site, kept whole during pagination.",
+  "properties": {
+    "city": {
+      "description": "City in which the study site is located.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "contacts": {
+      "description": "Contacts belong only to this site, in source order.",
+      "items": {
+        "$ref": "#/$defs/TrialContact"
+      },
+      "type": "array"
+    },
+    "coordinates": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TrialCoordinates"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Registry coordinates without a derived distance."
+    },
+    "country": {
+      "description": "Country in which the study site is located.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "facility": {
+      "description": "Source facility name, absent only when not supplied.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "state": {
+      "description": "Source state or region.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TrialSiteStatus"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Recruitment status reported for the individual site."
+    },
+    "zip": {
+      "description": "Source postal code.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "title": "TrialLocation",
+  "type": "object"
+}

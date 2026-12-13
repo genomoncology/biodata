@@ -1,0 +1,8 @@
+{
+  "$id": "biodata.semantic-scholar-id/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Semantic Scholar's stable 40-character hexadecimal paper identifier.",
+  "pattern": "^[A-Fa-f0-9]{40}$",
+  "title": "SemanticScholarId",
+  "type": "string"
+}

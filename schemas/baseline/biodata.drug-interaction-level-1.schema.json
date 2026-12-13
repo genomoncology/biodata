@@ -1,0 +1,29 @@
+{
+  "$defs": {
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.drug-interaction-level/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A drug interaction level as the source publishes it, without a calculated severity.",
+  "properties": {
+    "level": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Source label for the interaction level, such as Major; absent when the source row gives none."
+    }
+  },
+  "title": "DrugInteractionLevel",
+  "type": "object"
+}

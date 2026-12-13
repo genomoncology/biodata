@@ -1,0 +1,106 @@
+{
+  "$defs": {
+    "GwasCountry": {
+      "description": "Country, area and region wording the Catalog gives for a sample's origin or recruitment.",
+      "properties": {
+        "country": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Country wording, including `NR` for not reported."
+        },
+        "major_area": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Major geographic area the Catalog assigns to the country."
+        },
+        "region": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Geographic region the Catalog assigns to the country."
+        }
+      },
+      "type": "object"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.gwas-ancestry/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One Catalog ancestry row for a study stage; rows are independent and their counts are never summed.",
+  "properties": {
+    "ancestry_groups": {
+      "description": "Catalog ancestry categories for the row, such as `European`.",
+      "items": {
+        "$ref": "#/$defs/Text"
+      },
+      "type": "array"
+    },
+    "country_of_origin": {
+      "description": "Countries the sampled individuals come from.",
+      "items": {
+        "$ref": "#/$defs/GwasCountry"
+      },
+      "type": "array"
+    },
+    "country_of_recruitment": {
+      "description": "Countries where the individuals were recruited.",
+      "items": {
+        "$ref": "#/$defs/GwasCountry"
+      },
+      "type": "array"
+    },
+    "number_of_individuals": {
+      "description": "Number of individuals the row counts; no unique-person total is implied.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "source_url": {
+      "$ref": "#/$defs/Text",
+      "description": "Catalog web address of this ancestry row.",
+      "format": "uri"
+    },
+    "stage": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Study stage the row describes, discovery or replication, in the Catalog's wording."
+    }
+  },
+  "required": [
+    "source_url"
+  ],
+  "title": "GwasAncestry",
+  "type": "object"
+}

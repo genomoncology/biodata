@@ -1,0 +1,8 @@
+{
+  "$id": "biodata.orcid-id/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A checksummed ORCID iD, identifying only the requested ORCID record. The parser additionally validates the ISO 7064 checksum.",
+  "pattern": "^[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X]$",
+  "title": "OrcidId",
+  "type": "string"
+}

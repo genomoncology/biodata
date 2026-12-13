@@ -1,0 +1,796 @@
+{
+  "$defs": {
+    "Alternative": {
+      "description": "An explicitly written alternative breakpoint.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "Either site may apply.",
+          "properties": {
+            "or": {
+              "$ref": "#/$defs/Site",
+              "description": "Either site may apply."
+            }
+          },
+          "required": [
+            "or"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "The site lies within the written endpoints.",
+          "properties": {
+            "range": {
+              "$ref": "#/$defs/Site",
+              "description": "The site lies within the written endpoints."
+            }
+          },
+          "required": [
+            "range"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Arm": {
+      "description": "The short or long chromosome arm.",
+      "enum": [
+        "p",
+        "q"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "p",
+        "q"
+      ]
+    },
+    "Band": {
+      "description": "A numbered chromosome band, with an optional one or two digit sub-band.",
+      "properties": {
+        "band": {
+          "description": "Second digit of the band, from 0 to 9 when known.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "region": {
+          "description": "First digit of the band, from 1 to 9.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "sub": {
+          "description": "Sub-band number, from 1 to 99 when supplied.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "region"
+      ],
+      "type": "object"
+    },
+    "Breakpoint": {
+      "description": "A site with uncertainty and an optional alternative.",
+      "properties": {
+        "alternative": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Alternative"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "An alternative site or a range of sites."
+        },
+        "site": {
+          "$ref": "#/$defs/Site",
+          "description": "The site of the breakpoint."
+        }
+      },
+      "required": [
+        "site"
+      ],
+      "type": "object"
+    },
+    "Cells": {
+      "description": "The observed cell count and composite marker.",
+      "properties": {
+        "composite": {
+          "description": "Whether the cell count is composite, written cp.",
+          "type": "boolean"
+        },
+        "count": {
+          "description": "The number of cells.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "count"
+      ],
+      "type": "object"
+    },
+    "Clone": {
+      "description": "One chromosome constitution and its event list.",
+      "properties": {
+        "base": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CloneBase"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "An unresolved reference to another clone."
+        },
+        "base_times": {
+          "description": "The written multiplier of the referenced clone.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "cells": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Cells"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The cells examined, when written."
+        },
+        "count": {
+          "$ref": "#/$defs/Count",
+          "description": "The written chromosome count."
+        },
+        "events": {
+          "description": "Events in written order.",
+          "items": {
+            "$ref": "#/$defs/Event"
+          },
+          "type": "array"
+        },
+        "ploidy": {
+          "description": "The written ploidy annotation, before n.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "sex": {
+          "description": "The written sex chromosomes; empty with a clone base.",
+          "items": {
+            "$ref": "#/$defs/SexChromosome"
+          },
+          "type": "array"
+        },
+        "sex_constitutional": {
+          "description": "Whether the sex complement has a constitutional qualifier.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "count",
+        "sex",
+        "events"
+      ],
+      "type": "object"
+    },
+    "CloneBase": {
+      "description": "A reference to an earlier clone.",
+      "oneOf": [
+        {
+          "const": "idem",
+          "description": "The preceding clone.",
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "description": "The stemline.",
+          "properties": {
+            "sl": {
+              "description": "The stemline.",
+              "format": "uint8",
+              "maximum": 255,
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "sl"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A sideline, optionally numbered.",
+          "properties": {
+            "sdl": {
+              "description": "A sideline, optionally numbered.",
+              "format": "uint8",
+              "maximum": 255,
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "sdl"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Count": {
+      "description": "An exact, approximate or inclusive chromosome count.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "An exact chromosome count.",
+          "properties": {
+            "exact": {
+              "description": "An exact chromosome count.",
+              "format": "uint8",
+              "maximum": 255,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "exact"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "An inclusive count range.",
+          "properties": {
+            "range": {
+              "description": "An inclusive count range.",
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "format": "uint8",
+                  "maximum": 255,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "format": "uint8",
+                  "maximum": 255,
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            }
+          },
+          "required": [
+            "range"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "An approximate count, written with a leading tilde.",
+          "properties": {
+            "about": {
+              "description": "An approximate count, written with a leading tilde.",
+              "format": "uint8",
+              "maximum": 255,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "about"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Derivative": {
+      "description": "A derivative and the rearrangements written after it.",
+      "properties": {
+        "changes": {
+          "description": "Structural changes, in written order.",
+          "items": {
+            "$ref": "#/$defs/Rearrangement"
+          },
+          "type": "array"
+        },
+        "isoderivative": {
+          "description": "Whether the derivative is an isoderivative, ider.",
+          "type": "boolean"
+        },
+        "parts": {
+          "description": "The chromosomes and optional breakpoints identifying the derivative.",
+          "items": {
+            "$ref": "#/$defs/Part"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "parts",
+        "changes"
+      ],
+      "type": "object"
+    },
+    "Event": {
+      "description": "One chromosome finding with its written modifiers.",
+      "properties": {
+        "constitutional": {
+          "description": "Whether the event has the constitutional c qualifier.",
+          "type": "boolean"
+        },
+        "copies": {
+          "description": "An exact copy multiplier written after x or ×.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 1,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "item": {
+          "$ref": "#/$defs/Item",
+          "description": "The chromosome finding."
+        },
+        "prefix_count": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Count"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "A count written before an unidentified marker, double minute or ring."
+        },
+        "sign": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Sign"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "A gain or loss qualifier on the whole item."
+        },
+        "uncertain": {
+          "description": "Whether the event is uncertain.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "item"
+      ],
+      "type": "object"
+    },
+    "IscnChromosome": {
+      "description": "An autosome, sex chromosome or unknown chromosome.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "An autosome numbered 1 through 22.",
+          "properties": {
+            "autosome": {
+              "description": "An autosome numbered 1 through 22.",
+              "format": "uint8",
+              "maximum": 255,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "autosome"
+          ],
+          "type": "object"
+        },
+        {
+          "const": "x",
+          "description": "The X chromosome.",
+          "type": "string"
+        },
+        {
+          "const": "y",
+          "description": "The Y chromosome.",
+          "type": "string"
+        },
+        {
+          "const": "unknown",
+          "description": "An unknown chromosome, written ?.",
+          "type": "string"
+        }
+      ]
+    },
+    "Item": {
+      "description": "The chromosome finding inside an event.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "A whole chromosome.",
+          "properties": {
+            "whole": {
+              "$ref": "#/$defs/IscnChromosome",
+              "description": "A whole chromosome."
+            }
+          },
+          "required": [
+            "whole"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A structural rearrangement.",
+          "properties": {
+            "rearrangement": {
+              "$ref": "#/$defs/Rearrangement",
+              "description": "A structural rearrangement."
+            }
+          },
+          "required": [
+            "rearrangement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A derivative with its ordered structural changes.",
+          "properties": {
+            "derivative": {
+              "$ref": "#/$defs/Derivative",
+              "description": "A derivative with its ordered structural changes."
+            }
+          },
+          "required": [
+            "derivative"
+          ],
+          "type": "object"
+        },
+        {
+          "const": "marker",
+          "description": "An unidentified marker chromosome.",
+          "type": "string"
+        },
+        {
+          "const": "dmin",
+          "description": "Double minutes.",
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A neocentromere with its written path.",
+          "properties": {
+            "neo": {
+              "$ref": "#/$defs/Neo",
+              "description": "A neocentromere with its written path."
+            }
+          },
+          "required": [
+            "neo"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Mixture": {
+      "description": "The stated relationship between clones.",
+      "enum": [
+        "mosaic",
+        "chimera"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "A mosaic, written mos.",
+        "A chimera, written chi."
+      ]
+    },
+    "Neo": {
+      "description": "A neocentromere and its written path endpoints.",
+      "properties": {
+        "chromosome": {
+          "$ref": "#/$defs/IscnChromosome",
+          "description": "The chromosome bearing the path."
+        },
+        "end": {
+          "$ref": "#/$defs/Site",
+          "description": "The path's end, followed by a colon in this notation."
+        },
+        "start": {
+          "$ref": "#/$defs/Site",
+          "description": "The path's start."
+        }
+      },
+      "required": [
+        "chromosome",
+        "start",
+        "end"
+      ],
+      "type": "object"
+    },
+    "Part": {
+      "description": "One chromosome and its ordered breakpoints.",
+      "properties": {
+        "breakpoints": {
+          "description": "Its breakpoints in written order.",
+          "items": {
+            "$ref": "#/$defs/Breakpoint"
+          },
+          "type": "array"
+        },
+        "chromosome": {
+          "$ref": "#/$defs/IscnChromosome",
+          "description": "The chromosome involved."
+        }
+      },
+      "required": [
+        "chromosome",
+        "breakpoints"
+      ],
+      "type": "object"
+    },
+    "Rearrangement": {
+      "description": "A structural change over ordered chromosome parts.",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/RearrangementKind",
+          "description": "The structural family."
+        },
+        "parts": {
+          "description": "Chromosomes and their corresponding breakpoint groups.",
+          "items": {
+            "$ref": "#/$defs/Part"
+          },
+          "type": "array"
+        },
+        "pseudo": {
+          "description": "The written pseudo qualifier.",
+          "type": "boolean"
+        },
+        "ring": {
+          "description": "A ring qualifier on a dicentric or tricentric structure.",
+          "type": "boolean"
+        },
+        "uncertain": {
+          "description": "Whether this structural change is uncertain.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "parts"
+      ],
+      "type": "object"
+    },
+    "RearrangementKind": {
+      "description": "The structural change named by an ISCN marker.",
+      "enum": [
+        "tricentric",
+        "triplication",
+        "quadruplication",
+        "pulverization",
+        "homogeneously_staining_region",
+        "fragile_site",
+        "fission",
+        "chromatid_break",
+        "chromatid_exchange",
+        "chromatid_gap",
+        "dicentric",
+        "isodicentric",
+        "robertsonian",
+        "ring",
+        "translocation",
+        "deletion",
+        "duplication",
+        "inversion",
+        "insertion",
+        "isochromosome",
+        "additional_material"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "trc",
+        "trp",
+        "qdp",
+        "pvz",
+        "hsr",
+        "fra",
+        "fis",
+        "chtb",
+        "chte",
+        "chtg",
+        "dic",
+        "idic",
+        "rob",
+        "r",
+        "t",
+        "del",
+        "dup",
+        "inv",
+        "ins",
+        "i",
+        "add"
+      ]
+    },
+    "SexChromosome": {
+      "description": "A chromosome in the sex chromosome constitution.",
+      "enum": [
+        "x",
+        "y"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "An X chromosome.",
+        "A Y chromosome."
+      ]
+    },
+    "Sign": {
+      "description": "An explicitly written gain or loss sign.",
+      "enum": [
+        "plus",
+        "minus"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "+",
+        "-"
+      ]
+    },
+    "Site": {
+      "description": "A chromosome site and its stated uncertainty.",
+      "properties": {
+        "location": {
+          "$ref": "#/$defs/SiteKind",
+          "description": "The chromosome location."
+        },
+        "uncertain": {
+          "description": "Whether a question mark qualifies this location.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "location"
+      ],
+      "type": "object"
+    },
+    "SiteKind": {
+      "description": "A chromosome band, arm, terminal, centromere or unknown location.",
+      "oneOf": [
+        {
+          "const": "unknown",
+          "description": "An unknown breakpoint, written ?.",
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A numbered band on an arm.",
+          "properties": {
+            "band": {
+              "description": "A numbered band on an arm.",
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "$ref": "#/$defs/Arm"
+                },
+                {
+                  "$ref": "#/$defs/Band"
+                }
+              ],
+              "type": "array"
+            }
+          },
+          "required": [
+            "band"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "An arm with no known band.",
+          "properties": {
+            "arm": {
+              "$ref": "#/$defs/Arm",
+              "description": "An arm with no known band."
+            }
+          },
+          "required": [
+            "arm"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "The terminal end of an arm.",
+          "properties": {
+            "terminal": {
+              "$ref": "#/$defs/Arm",
+              "description": "The terminal end of an arm."
+            }
+          },
+          "required": [
+            "terminal"
+          ],
+          "type": "object"
+        },
+        {
+          "const": "centromere",
+          "description": "The centromere, written cen.",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "$id": "biodata.iscn-karyotype/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Ordered clones with their mixture and donor separator.",
+  "properties": {
+    "clones": {
+      "description": "The clones in written order.",
+      "items": {
+        "$ref": "#/$defs/Clone"
+      },
+      "type": "array"
+    },
+    "donor_start": {
+      "description": "The index of the first recipient clone at a written donor separator.",
+      "format": "uint8",
+      "maximum": 255,
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "mixture": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Mixture"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The written mixture marker."
+    }
+  },
+  "required": [
+    "clones"
+  ],
+  "title": "Karyotype",
+  "type": "object"
+}

@@ -1,0 +1,18 @@
+{
+  "$id": "biodata.clinvar-review-status/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Checked ClinVar review status codes.",
+  "enum": [
+    "practice_guideline",
+    "expert_panel",
+    "criteria_provided_multiple_submitters_no_conflicts",
+    "criteria_provided_conflicting_classifications",
+    "criteria_provided_multiple_submitters",
+    "criteria_provided_single_submitter",
+    "no_assertion_criteria_provided",
+    "no_classification_provided",
+    "no_classification_for_the_individual_variant"
+  ],
+  "title": "ClinvarReviewStatusCode",
+  "type": "string"
+}

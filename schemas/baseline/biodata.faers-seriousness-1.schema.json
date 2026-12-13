@@ -1,0 +1,109 @@
+{
+  "$defs": {
+    "FaersSeriousnessFlag": {
+      "description": "A FAERS seriousness flag with its original code and meaning.",
+      "properties": {
+        "code": {
+          "description": "Original FAERS flag string, including an empty or unrecognized string.",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/FaersSeriousnessStatus",
+          "description": "Meaning assigned to the code, including an unrecognized status."
+        }
+      },
+      "required": [
+        "status",
+        "code"
+      ],
+      "type": "object"
+    },
+    "FaersSeriousnessStatus": {
+      "description": "Meaning of an individual FAERS seriousness flag.",
+      "enum": [
+        "recorded",
+        "not_recorded",
+        "unrecognized"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Code 1 records the outcome.",
+        " Code 2 leaves the outcome unrecorded.",
+        " Any other code, including an empty string."
+      ]
+    }
+  },
+  "$id": "biodata.faers-seriousness/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Independent overlapping report-level flags; no CTCAE or reaction-outcome conversion.",
+  "properties": {
+    "congenital_anomaly": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FaersSeriousnessFlag"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Flag for a reported congenital anomaly from FDA FAERS's `seriousnesscongenitalanomali`."
+    },
+    "death": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FaersSeriousnessFlag"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Flag for reported death from FDA FAERS's `seriousnessdeath`."
+    },
+    "disability": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FaersSeriousnessFlag"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Flag for reported disability from FDA FAERS's `seriousnessdisabling`."
+    },
+    "hospitalization": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FaersSeriousnessFlag"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Flag for reported hospitalization from FDA FAERS's `seriousnesshospitalization`."
+    },
+    "life_threatening": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FaersSeriousnessFlag"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Flag for a reported life-threatening event from FDA FAERS's `seriousnesslifethreatening`."
+    },
+    "other": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FaersSeriousnessFlag"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Flag for another reported serious outcome from FDA FAERS's `seriousnessother`."
+    }
+  },
+  "title": "FaersSeriousness",
+  "type": "object"
+}

@@ -1,0 +1,21 @@
+{
+  "$id": "biodata.vaers-notice/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One message, footnote or caveat the publisher attached to the table.",
+  "properties": {
+    "kind": {
+      "description": "Where the publisher placed the text, such as `message`, `footnotes` or `caveats`.",
+      "type": "string"
+    },
+    "text": {
+      "description": "Original publisher text, including embedded markup.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "kind",
+    "text"
+  ],
+  "title": "VaersNotice",
+  "type": "object"
+}

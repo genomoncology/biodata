@@ -1,0 +1,11 @@
+{
+  "$id": "biodata.supplement-url/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The address of a supplementary file as an archive's file list gives it, apart from surrounding whitespace.",
+  "format": "uri",
+  "maxLength": 1048576,
+  "minLength": 1,
+  "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+  "title": "SupplementUrl",
+  "type": "string"
+}

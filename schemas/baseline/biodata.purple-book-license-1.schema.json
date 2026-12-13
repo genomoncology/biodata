@@ -1,0 +1,18 @@
+{
+  "$id": "biodata.purple-book-license/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "FDA's published license type for one Purple Book presentation.",
+  "enum": [
+    "351(a)",
+    "351(k) Biosimilar",
+    "351(k) Interchangeable"
+  ],
+  "title": "PurpleBookLicense",
+  "type": "string",
+  "x-enum-descriptions": [
+    " FDA lists the presentation under a standalone license.",
+    " FDA lists the presentation as biosimilar.",
+    " FDA lists the presentation as interchangeable."
+  ],
+  "x-enum-open": true
+}

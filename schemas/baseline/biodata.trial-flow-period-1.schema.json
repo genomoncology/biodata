@@ -1,0 +1,147 @@
+{
+  "$defs": {
+    "TrialFlowAchievement": {
+      "description": "Participants reaching a milestone in one flow group, as reported.",
+      "properties": {
+        "comment": {
+          "description": "Registry note on the count.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "groupId": {
+          "description": "Registry group ID the count belongs to.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "numSubjects": {
+          "description": "Participants reaching the milestone, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "numUnits": {
+          "description": "Units reaching the milestone when units are not participants, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "TrialFlowDrop": {
+      "description": "One reason participants did not complete a flow period.",
+      "properties": {
+        "comment": {
+          "description": "Registry note on the reason.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reasons": {
+          "description": "Participants leaving for this reason in each group.",
+          "items": {
+            "$ref": "#/$defs/TrialFlowReason"
+          },
+          "type": "array"
+        },
+        "type": {
+          "description": "Reason, such as Withdrawal by Subject, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "TrialFlowMilestone": {
+      "description": "One milestone of a flow period, such as STARTED, COMPLETED or NOT COMPLETED.",
+      "properties": {
+        "achievements": {
+          "description": "Participants reaching the milestone in each group.",
+          "items": {
+            "$ref": "#/$defs/TrialFlowAchievement"
+          },
+          "type": "array"
+        },
+        "comment": {
+          "description": "Registry note on the milestone.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "type": {
+          "description": "Milestone name, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "TrialFlowReason": {
+      "description": "Participants leaving for one reason in one flow group, as reported.",
+      "properties": {
+        "comment": {
+          "description": "Registry note on the count.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "groupId": {
+          "description": "Registry group ID the count belongs to.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "numSubjects": {
+          "description": "Participants leaving for the reason, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    }
+  },
+  "$id": "biodata.trial-flow-period/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One participant-flow period; counts are never summed or subtracted.",
+  "properties": {
+    "dropWithdraws": {
+      "description": "Reasons participants did not complete the period.",
+      "items": {
+        "$ref": "#/$defs/TrialFlowDrop"
+      },
+      "type": "array"
+    },
+    "milestones": {
+      "description": "Milestones of the period, such as started and completed.",
+      "items": {
+        "$ref": "#/$defs/TrialFlowMilestone"
+      },
+      "type": "array"
+    },
+    "title": {
+      "description": "Title of the period, such as Overall Study.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "title": "TrialFlowPeriod",
+  "type": "object"
+}

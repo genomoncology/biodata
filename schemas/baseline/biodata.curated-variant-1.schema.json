@@ -1,0 +1,102 @@
+{
+  "$defs": {
+    "GeneSymbol": {
+      "description": "Source spelling of a gene symbol, with ASCII case-insensitive identity.",
+      "pattern": "^[A-Za-z][A-Za-z0-9._/@-]{0,254}$",
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.curated-variant/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A knowledge base's entry for one variant: the gene and alteration it resolved, its data release and its curation flags.",
+  "properties": {
+    "allele_exist": {
+      "description": "Whether the knowledge base curates the alternate allele.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "alteration": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Protein alteration the knowledge base resolved, as it spells it."
+    },
+    "data_version": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Data release the annotation comes from."
+    },
+    "gene_exist": {
+      "description": "Whether the knowledge base curates the gene.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "hotspot": {
+      "description": "Whether the knowledge base marks the variant as a hotspot; no actionability follows from it.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "hugo_symbol": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/GeneSymbol"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Gene the knowledge base resolved, without a genomic or protein conversion."
+    },
+    "last_update": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Release date as the knowledge base spells it."
+    },
+    "variant_exist": {
+      "description": "Whether the knowledge base curates this exact variant; never a clinical conclusion.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "vus": {
+      "description": "Whether the knowledge base lists the variant as investigated with unknown significance.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "title": "CuratedVariant",
+  "type": "object"
+}

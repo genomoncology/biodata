@@ -1,0 +1,74 @@
+{
+  "$defs": {
+    "IdentifierNamespace": {
+      "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "Identifier_int64": {
+      "description": "Identifier paired with its issuing authority. The unknown namespace means no authority was stated.",
+      "properties": {
+        "id": {
+          "description": "Identifier as supplied, preserving its scalar type and precision.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "namespace": {
+          "$ref": "#/$defs/IdentifierNamespace",
+          "description": "Issuing authority as written. The literal unknown represents an unstated authority."
+        }
+      },
+      "required": [
+        "namespace",
+        "id"
+      ],
+      "type": "object",
+      "x-identifier": true
+    }
+  },
+  "$id": "biodata.pgx-annotation-history/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One change recorded in the history of a ClinPGx annotation.",
+  "properties": {
+    "date": {
+      "description": "Date of the history entry as text.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "description": {
+      "description": "Text describing the history entry.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "id": {
+      "$ref": "#/$defs/Identifier_int64",
+      "description": "Published record identifier."
+    },
+    "type": {
+      "description": "Source category as text from ClinPGx's `type`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "version": {
+      "description": "Integer revision number attached to this history entry.",
+      "format": "int64",
+      "type": [
+        "integer",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "id"
+  ],
+  "title": "PgxAnnotationHistory",
+  "type": "object"
+}

@@ -1,0 +1,25 @@
+{
+  "$id": "biodata.faers-age-unit-meaning/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Meaning of FDA FAERS's `patientonsetageunit` code.",
+  "enum": [
+    "decade",
+    "year",
+    "month",
+    "week",
+    "day",
+    "hour",
+    "unrecognized"
+  ],
+  "title": "FaersAgeUnitMeaning",
+  "type": "string",
+  "x-enum-descriptions": [
+    " Code 800: Decade.",
+    " Code 801: Year.",
+    " Code 802: Month.",
+    " Code 803: Week.",
+    " Code 804: Day.",
+    " Code 805: Hour.",
+    " Any other code, including an empty string."
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "$defs": {
+    "GwasCatalogAlleleKind": {
+      "description": "Syntax of a Catalog allele identifier outside dbSNP.",
+      "enum": [
+        "position",
+        "hla_allele"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "Catalog chromosome and position with no inferred assembly.",
+        "Named HLA allele."
+      ]
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.gwas-catalog-allele/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Effect allele paired with a Catalog identifier outside dbSNP.",
+  "properties": {
+    "allele": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Effect allele bases or wording; absent when the Catalog names none."
+    },
+    "identifier": {
+      "$ref": "#/$defs/Text",
+      "description": "Chromosome position or HLA allele name exactly as the Catalog writes it."
+    },
+    "kind": {
+      "$ref": "#/$defs/GwasCatalogAlleleKind",
+      "description": "Whether the identifier is a position or an HLA allele name."
+    }
+  },
+  "required": [
+    "identifier",
+    "kind"
+  ],
+  "title": "GwasCatalogAllele",
+  "type": "object"
+}

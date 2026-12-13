@@ -1,0 +1,7 @@
+{
+  "$id": "biodata.civic-feature-type/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Native publisher vocabulary; new values are retained unchanged. Known values: gene; fusion; factor; region; ",
+  "title": "CivicFeatureType",
+  "type": "string"
+}

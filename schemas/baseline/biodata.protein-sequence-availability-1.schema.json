@@ -1,0 +1,12 @@
+{
+  "$id": "biodata.protein-sequence-availability/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Direct sequence availability is a retrieval fact, never constructed from another entry.",
+  "enum": [
+    "available",
+    "not_available",
+    "not_checked"
+  ],
+  "title": "ProteinSequenceAvailability",
+  "type": "string"
+}

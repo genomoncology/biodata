@@ -1,0 +1,45 @@
+{
+  "$defs": {
+    "TrialResultCount": {
+      "description": "One group's reported count, kept as the registry's string.",
+      "properties": {
+        "groupId": {
+          "description": "Registry group ID the count belongs to.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "value": {
+          "description": "Reported count, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    }
+  },
+  "$id": "biodata.trial-result-denominator/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Number analyzed in each group for one unit, as reported.",
+  "properties": {
+    "counts": {
+      "description": "Count for each group.",
+      "items": {
+        "$ref": "#/$defs/TrialResultCount"
+      },
+      "type": "array"
+    },
+    "units": {
+      "description": "Unit that was counted, such as participants.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "title": "TrialResultDenominator",
+  "type": "object"
+}

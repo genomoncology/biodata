@@ -1,0 +1,329 @@
+{
+  "$defs": {
+    "FiniteNumber": {
+      "description": "A finite decimal that JSON can represent without losing its value to null.",
+      "format": "double",
+      "type": "number"
+    },
+    "GwasAssociationId": {
+      "description": "A positive Catalog association ID qualified by resource kind.",
+      "pattern": "^association:(?:18446744073709551615|[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|1844674407370955[0-0][0-9]{3}|18446744073709551[0-5][0-9]{2}|184467440737095516[0-0][0-9]{1}|1844674407370955161[0-4][0-9]{0})$",
+      "type": "string"
+    },
+    "GwasCatalogAllele": {
+      "description": "Effect allele paired with a Catalog identifier outside dbSNP.",
+      "properties": {
+        "allele": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Effect allele bases or wording; absent when the Catalog names none."
+        },
+        "identifier": {
+          "$ref": "#/$defs/Text",
+          "description": "Chromosome position or HLA allele name exactly as the Catalog writes it."
+        },
+        "kind": {
+          "$ref": "#/$defs/GwasCatalogAlleleKind",
+          "description": "Whether the identifier is a position or an HLA allele name."
+        }
+      },
+      "required": [
+        "identifier",
+        "kind"
+      ],
+      "type": "object"
+    },
+    "GwasCatalogAlleleKind": {
+      "description": "Syntax of a Catalog allele identifier outside dbSNP.",
+      "enum": [
+        "position",
+        "hla_allele"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "Catalog chromosome and position with no inferred assembly.",
+        "Named HLA allele."
+      ]
+    },
+    "GwasEffectAllele": {
+      "description": "Catalog effect allele paired with the dbSNP rsID it belongs to.",
+      "properties": {
+        "allele": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Effect allele bases or wording; absent when the Catalog names none."
+        },
+        "rs_id": {
+          "$ref": "#/$defs/Text",
+          "description": "dbSNP reference SNP that carries the allele, such as `rs7329174`."
+        }
+      },
+      "required": [
+        "rs_id"
+      ],
+      "type": "object"
+    },
+    "GwasTrait": {
+      "description": "Ontology term the Catalog mapped a trait to.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Text",
+          "description": "Ontology term spelled as the Catalog writes it, such as `EFO_0000305`."
+        },
+        "label": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Whole trait wording the ontology gives the term."
+        },
+        "namespace": {
+          "$ref": "#/$defs/IdentifierNamespace",
+          "description": "Ontology that issued the term, such as `EFO`; `unknown` when the term's spelling states none."
+        }
+      },
+      "required": [
+        "namespace",
+        "id"
+      ],
+      "type": "object",
+      "x-identifier": true
+    },
+    "IdentifierNamespace": {
+      "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "ScientificPValue": {
+      "description": "Exact normalized scientific p value; no floating-point conversion is used.",
+      "properties": {
+        "exponent": {
+          "description": "Source base-ten exponent; values below the double range remain exact.",
+          "format": "int64",
+          "maximum": 0,
+          "type": "integer"
+        },
+        "mantissa": {
+          "description": "Source mantissa spelling, including significant trailing zeros.",
+          "pattern": "^[1-9](\\.[0-9]+)?$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "mantissa",
+        "exponent"
+      ],
+      "type": "object"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.gwas-association/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One Catalog association with its traits, effect alleles, p-value and effect sizes, without clinical inference.",
+  "properties": {
+    "alleles": {
+      "description": "Every effect allele the Catalog lists, each paired with its dbSNP rsID.",
+      "items": {
+        "$ref": "#/$defs/GwasEffectAllele"
+      },
+      "type": "array"
+    },
+    "author": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "First author of the reporting publication, as the Catalog credits it."
+    },
+    "beta": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Beta coefficient wording, including its units and direction."
+    },
+    "catalog_alleles": {
+      "description": "Effect alleles the Catalog identifies by a chromosome position or an HLA allele name instead of an rsID.",
+      "items": {
+        "$ref": "#/$defs/GwasCatalogAllele"
+      },
+      "type": "array"
+    },
+    "ci_lower": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FiniteNumber"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Lower bound of the reported confidence interval for the effect size."
+    },
+    "ci_upper": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FiniteNumber"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Upper bound of the reported confidence interval for the effect size."
+    },
+    "exact_p_value": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ScientificPValue"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Reported p-value as exact mantissa and exponent, including values below the floating-point range."
+    },
+    "id": {
+      "$ref": "#/$defs/GwasAssociationId",
+      "description": "Catalog association number, written `association:N`."
+    },
+    "interval": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Confidence interval wording the Catalog gives for the effect size."
+    },
+    "locations": {
+      "description": "Catalog mapping locations, with no assumed assembly or coordinate conversion.",
+      "items": {
+        "$ref": "#/$defs/Text"
+      },
+      "type": "array"
+    },
+    "mapped_genes": {
+      "description": "Genes the Catalog mapped near the association; author-reported genes are in the loci.",
+      "items": {
+        "$ref": "#/$defs/Text"
+      },
+      "type": "array"
+    },
+    "multi_snp_haplotype": {
+      "description": "True when the Catalog reports the statistics for a multi-SNP haplotype as a whole.",
+      "type": "boolean"
+    },
+    "odds_ratio": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FiniteNumber"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Odds ratio per copy of the effect allele."
+    },
+    "ontology_traits": {
+      "description": "Ontology terms the Catalog mapped the reported traits to, with whole labels.",
+      "items": {
+        "$ref": "#/$defs/GwasTrait"
+      },
+      "type": "array"
+    },
+    "p_value": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FiniteNumber"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Reported p-value as a floating-point number; absent when it underflows and only the exact value survives."
+    },
+    "publication": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "PubMed ID of the reporting publication."
+    },
+    "risk_frequency": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Risk allele frequency wording, unchanged, so `NR` stays not reported."
+    },
+    "snp_interaction": {
+      "description": "True when the Catalog reports the statistics for an interaction between SNPs.",
+      "type": "boolean"
+    },
+    "study": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Accession of the Catalog study that reported the association."
+    },
+    "traits": {
+      "description": "Trait wording the study authors reported, unchanged.",
+      "items": {
+        "$ref": "#/$defs/Text"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "id"
+  ],
+  "title": "GwasAssociation",
+  "type": "object"
+}

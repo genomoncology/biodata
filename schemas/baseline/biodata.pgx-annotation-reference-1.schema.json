@@ -1,0 +1,46 @@
+{
+  "$defs": {
+    "ClinPgxAccession": {
+      "description": "A ClinPGx object accession, distinct from the protein allele namespace PaId.",
+      "pattern": "^PA[1-9][0-9]*$",
+      "type": "string"
+    },
+    "PgxUnobserved": {
+      "description": "No element shape was captured for these empty arrays. Populated values require new source proof.",
+      "not": {}
+    }
+  },
+  "$id": "biodata.pgx-annotation-reference/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Reference to a ClinPGx annotation without its full evidence and location details.",
+  "properties": {
+    "crossReferences": {
+      "description": "List of raw cross-reference values from ClinPGx's `crossReferences`.",
+      "items": {
+        "$ref": "#/$defs/PgxUnobserved"
+      },
+      "type": "array"
+    },
+    "id": {
+      "$ref": "#/$defs/ClinPgxAccession",
+      "description": "Published record identifier."
+    },
+    "name": {
+      "description": "Title of the annotation being referenced.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "objCls": {
+      "description": "Source object class label from ClinPGx's `objCls`.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "objCls",
+    "id"
+  ],
+  "title": "PgxAnnotationReference",
+  "type": "object"
+}

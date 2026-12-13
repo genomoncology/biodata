@@ -1,0 +1,147 @@
+{
+  "$defs": {
+    "AminoAcids": {
+      "description": "Nonempty uppercase standard residues plus U, O and X.",
+      "pattern": "^[ACDEFGHIKLMNPQRSTVWYUOX]+$",
+      "type": "string"
+    },
+    "PartialDate": {
+      "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
+      "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
+      "type": "string"
+    },
+    "ProteinAudit": {
+      "description": "Entry and sequence revision details supplied by the protein database, independent of retrieval time.",
+      "properties": {
+        "entry_version": {
+          "description": "Version number of the published entry as a whole.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "first_public": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PartialDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Date the protein entry was first made public, at the supplied precision."
+        },
+        "last_annotation_update": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PartialDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Date the entry's annotations were last updated, at the supplied precision."
+        },
+        "last_sequence_update": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PartialDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Date the amino acid sequence was last updated, at the supplied precision."
+        },
+        "release": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Release identifier supplied by the protein database."
+        },
+        "sequence_version": {
+          "description": "Version number of the entry's amino acid sequence.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "UniProtIsoform": {
+      "description": "A stated UniProt accession with an optional positive isoform number; never imputes -1.",
+      "pattern": "^([OPQ][0-9][A-Z0-9]{3}[0-9]|[A-NR-Z][0-9]([A-Z][A-Z0-9]{2}[0-9]){1,2})(-[1-9][0-9]*)?$",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.protein-sequence/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A directly returned sequence with exact returned identity and audit facts.",
+  "properties": {
+    "accession": {
+      "$ref": "#/$defs/UniProtIsoform",
+      "description": "Exact returned accession; never replaced by the requested base entry."
+    },
+    "audit": {
+      "$ref": "#/$defs/ProteinAudit",
+      "description": "Entry and sequence release dates and version numbers for this record."
+    },
+    "crc64": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "CRC-64 checksum of the sequence, with its original spelling."
+    },
+    "length": {
+      "description": "Total number of amino acid residues in the sequence.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "md5": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "MD5 digest of the sequence, with its original spelling."
+    },
+    "sequence": {
+      "$ref": "#/$defs/AminoAcids",
+      "description": "Source residues, never constructed from another entry."
+    }
+  },
+  "required": [
+    "accession",
+    "sequence",
+    "length",
+    "audit"
+  ],
+  "title": "ProteinSequence",
+  "type": "object"
+}

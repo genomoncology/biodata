@@ -1,0 +1,20 @@
+{
+  "$id": "biodata.publication-relation-kind/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Source correction relationship kind.",
+  "enum": [
+    "retraction",
+    "erratum",
+    "expression-of-concern",
+    "unknown"
+  ],
+  "title": "PublicationRelationKind",
+  "type": "string",
+  "x-enum-descriptions": [
+    " Retraction relationship.",
+    " Erratum relationship.",
+    " Expression of concern relationship.",
+    " Publisher relation without a mapped correction kind."
+  ],
+  "x-enum-open": true
+}

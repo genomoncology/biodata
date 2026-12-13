@@ -1,0 +1,19 @@
+{
+  "$id": "biodata.alteration-karyotype-class/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A stated karyotype class.",
+  "enum": [
+    "very_complex",
+    "complex",
+    "monosomal",
+    "normal"
+  ],
+  "title": "KaryotypeClass",
+  "type": "string",
+  "x-enum-descriptions": [
+    "Very Complex karyotype",
+    "Complex karyotype",
+    "Monosomal karyotype",
+    "Normal karyotype"
+  ]
+}

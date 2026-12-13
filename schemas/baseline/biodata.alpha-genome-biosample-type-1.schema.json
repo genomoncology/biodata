@@ -1,0 +1,16 @@
+{
+  "$id": "biodata.alpha-genome-biosample-type/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "AlphaGenome's biosample category vocabulary.",
+  "enum": [
+    "BIOSAMPLE_TYPE_UNSPECIFIED",
+    "BIOSAMPLE_TYPE_PRIMARY_CELL",
+    "BIOSAMPLE_TYPE_IN_VITRO_DIFFERENTIATED_CELLS",
+    "BIOSAMPLE_TYPE_CELL_LINE",
+    "BIOSAMPLE_TYPE_TISSUE",
+    "BIOSAMPLE_TYPE_TECHNICAL_SAMPLE",
+    "BIOSAMPLE_TYPE_ORGANOID"
+  ],
+  "title": "AlphaGenomeBiosampleType",
+  "type": "string"
+}

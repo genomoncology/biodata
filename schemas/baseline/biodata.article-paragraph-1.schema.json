@@ -1,0 +1,36 @@
+{
+  "$defs": {
+    "SourceText": {
+      "description": "Unchanged free source text, including empty values and surrounding whitespace.",
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.article-paragraph/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One paragraph of an article's body, with the reference list entries it cites.",
+  "properties": {
+    "markdown": {
+      "$ref": "#/$defs/SourceText",
+      "description": "The paragraph's words with their inline markup written as Markdown; empty when the\nparagraph holds no text."
+    },
+    "references": {
+      "description": "Labels of the reference list entries the paragraph cites, in the order it first cites\nthem.",
+      "items": {
+        "$ref": "#/$defs/Text"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "markdown"
+  ],
+  "title": "ArticleParagraph",
+  "type": "object"
+}

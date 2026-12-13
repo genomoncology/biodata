@@ -1,0 +1,53 @@
+{
+  "$defs": {
+    "Curie": {
+      "description": "Checked prefix:local ontology identifier.",
+      "pattern": "^[A-Za-z0-9_.-]+:[^:/\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\x00-\\x1f\\x7f-\\x9f][^:\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\x00-\\x1f\\x7f-\\x9f]*$",
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.disease-association-reference/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Supporting evidence or publication with separately supplied label and link.",
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/Curie",
+      "description": "Namespaced identifier of the supporting evidence or publication."
+    },
+    "label": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Display label for the evidence or publication, when supplied."
+    },
+    "url": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Link provided for the evidence or publication, when supplied.",
+      "format": "uri"
+    }
+  },
+  "required": [
+    "id"
+  ],
+  "title": "DiseaseAssociationReference",
+  "type": "object"
+}

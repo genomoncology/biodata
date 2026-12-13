@@ -1,0 +1,59 @@
+{
+  "$defs": {
+    "Bound": {
+      "anyOf": [
+        {
+          "required": [
+            "min"
+          ]
+        },
+        {
+          "required": [
+            "max"
+          ]
+        }
+      ],
+      "description": "A bounded source range; equal min and max denote an exact boundary.",
+      "properties": {
+        "max": {
+          "description": "Highest possible coordinate for the boundary, when known.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "min": {
+          "description": "Lowest possible coordinate for the boundary, when known.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    }
+  },
+  "$id": "biodata.uncertain-span0/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Zero-based interbase span retaining uncertain boundary ranges.",
+  "properties": {
+    "end": {
+      "$ref": "#/$defs/Bound",
+      "description": "Range for the excluded end boundary in zero-based interbase coordinates."
+    },
+    "start": {
+      "$ref": "#/$defs/Bound",
+      "description": "Range for the included start boundary in zero-based interbase coordinates."
+    }
+  },
+  "required": [
+    "start",
+    "end"
+  ],
+  "title": "UncertainSpan0",
+  "type": "object"
+}

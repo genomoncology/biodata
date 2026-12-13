@@ -1,0 +1,13 @@
+{
+  "$id": "biodata.direction/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Assessment direction stated by the source.",
+  "enum": [
+    "supports",
+    "disputes",
+    "neutral"
+  ],
+  "title": "Direction",
+  "type": "string",
+  "x-enum-open": true
+}

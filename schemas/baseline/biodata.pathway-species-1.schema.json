@@ -1,0 +1,10 @@
+{
+  "$id": "biodata.pathway-species/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Source-stated human species; no species inference from a title.",
+  "enum": [
+    "Homo sapiens"
+  ],
+  "title": "PathwaySpecies",
+  "type": "string"
+}

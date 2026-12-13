@@ -1,0 +1,144 @@
+{
+  "$defs": {
+    "IdentifierNamespace": {
+      "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "Identifier_NonZeroU64": {
+      "description": "Identifier paired with its issuing authority. The unknown namespace means no authority was stated.",
+      "properties": {
+        "id": {
+          "description": "Identifier as supplied, preserving its scalar type and precision.",
+          "format": "uint64",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "namespace": {
+          "$ref": "#/$defs/IdentifierNamespace",
+          "description": "Issuing authority as written. The literal unknown represents an unstated authority."
+        }
+      },
+      "required": [
+        "namespace",
+        "id"
+      ],
+      "type": "object",
+      "x-identifier": true
+    },
+    "ReactomeId": {
+      "description": "A checked human Reactome stable pathway identifier.",
+      "pattern": "^R-HSA-[1-9][0-9]*$",
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.pathway-event-ref/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "An event object or unresolved integer reference; never the parent's inferred ID.",
+  "oneOf": [
+    {
+      "description": "Reactome event named only by its numeric database identifier.",
+      "properties": {
+        "db_id": {
+          "$ref": "#/$defs/Identifier_NonZeroU64",
+          "description": "Positive integer identifier assigned to the event by Reactome."
+        },
+        "kind": {
+          "const": "database",
+          "description": "Selects whether the Reactome event is an identifier or an expanded record. This branch uses `database`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "db_id"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Expanded Reactome event record, with stable identity and other metadata when supplied.",
+      "properties": {
+        "db_id": {
+          "$ref": "#/$defs/Identifier_NonZeroU64",
+          "description": "Positive integer identifying this event within Reactome."
+        },
+        "id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ReactomeId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Reactome stable identifier for the event, when supplied."
+        },
+        "kind": {
+          "const": "object",
+          "description": "Selects whether the Reactome event is an identifier or an expanded record. This branch uses `object`.",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Name used to display this event in Reactome."
+        },
+        "schema_class": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Reactome class of the event, which can distinguish a reaction from a pathway."
+        },
+        "source_url": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Publisher record URL for the event's own stable identity, never the parent pathway.",
+          "format": "uri"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Complete versioned event identifier from Reactome's `stIdVersion`."
+        }
+      },
+      "required": [
+        "kind",
+        "db_id"
+      ],
+      "type": "object"
+    }
+  ],
+  "title": "PathwayEventRef"
+}

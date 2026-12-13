@@ -1,0 +1,9 @@
+{
+  "$id": "biodata.rna-abundance/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A finite nonnegative RNA abundance expressed in the field's stated unit.",
+  "format": "double",
+  "minimum": 0,
+  "title": "RnaAbundance",
+  "type": "number"
+}

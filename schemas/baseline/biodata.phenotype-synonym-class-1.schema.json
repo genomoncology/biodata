@@ -1,0 +1,19 @@
+{
+  "$id": "biodata.phenotype-synonym-class/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Publisher synonym relationship class.",
+  "enum": [
+    "exact",
+    "broad",
+    "narrow",
+    "related"
+  ],
+  "title": "PhenotypeSynonymClass",
+  "type": "string",
+  "x-enum-descriptions": [
+    " The synonym denotes the same concept as the primary term.",
+    " The synonym describes a broader concept than the primary term.",
+    " The synonym describes a narrower concept than the primary term.",
+    " The synonym describes a related concept without an exact, broader or narrower classification."
+  ]
+}

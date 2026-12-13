@@ -1,0 +1,137 @@
+{
+  "$defs": {
+    "Arm": {
+      "description": "The short or long chromosome arm.",
+      "enum": [
+        "p",
+        "q"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "p",
+        "q"
+      ]
+    },
+    "Band": {
+      "description": "A numbered chromosome band, with an optional one or two digit sub-band.",
+      "properties": {
+        "band": {
+          "description": "Second digit of the band, from 0 to 9 when known.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "region": {
+          "description": "First digit of the band, from 1 to 9.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "sub": {
+          "description": "Sub-band number, from 1 to 99 when supplied.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "region"
+      ],
+      "type": "object"
+    },
+    "SiteKind": {
+      "description": "A chromosome band, arm, terminal, centromere or unknown location.",
+      "oneOf": [
+        {
+          "const": "unknown",
+          "description": "An unknown breakpoint, written ?.",
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A numbered band on an arm.",
+          "properties": {
+            "band": {
+              "description": "A numbered band on an arm.",
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "$ref": "#/$defs/Arm"
+                },
+                {
+                  "$ref": "#/$defs/Band"
+                }
+              ],
+              "type": "array"
+            }
+          },
+          "required": [
+            "band"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "An arm with no known band.",
+          "properties": {
+            "arm": {
+              "$ref": "#/$defs/Arm",
+              "description": "An arm with no known band."
+            }
+          },
+          "required": [
+            "arm"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "The terminal end of an arm.",
+          "properties": {
+            "terminal": {
+              "$ref": "#/$defs/Arm",
+              "description": "The terminal end of an arm."
+            }
+          },
+          "required": [
+            "terminal"
+          ],
+          "type": "object"
+        },
+        {
+          "const": "centromere",
+          "description": "The centromere, written cen.",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "$id": "biodata.iscn-site/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A chromosome site and its stated uncertainty.",
+  "properties": {
+    "location": {
+      "$ref": "#/$defs/SiteKind",
+      "description": "The chromosome location."
+    },
+    "uncertain": {
+      "description": "Whether a question mark qualifies this location.",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "location"
+  ],
+  "title": "Site",
+  "type": "object"
+}

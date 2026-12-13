@@ -1,0 +1,148 @@
+{
+  "$defs": {
+    "CellosaurusAccession": {
+      "description": "A checked Cellosaurus accession; primary identity is verified by the adapter.",
+      "pattern": "^CVCL_[A-Z0-9]{4}$",
+      "type": "string"
+    },
+    "ChemblCellId": {
+      "description": "A ChEMBL source-local cell ID, never a compound or target identity.",
+      "pattern": "^CHEMBL[0-9]+$",
+      "type": "string"
+    },
+    "IdentifierNamespace": {
+      "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "Identifier_uint64": {
+      "description": "Identifier paired with its issuing authority. The unknown namespace means no authority was stated.",
+      "properties": {
+        "id": {
+          "description": "Identifier as supplied, preserving its scalar type and precision.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "namespace": {
+          "$ref": "#/$defs/IdentifierNamespace",
+          "description": "Issuing authority as written. The literal unknown represents an unstated authority."
+        }
+      },
+      "required": [
+        "namespace",
+        "id"
+      ],
+      "type": "object",
+      "x-identifier": true
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.cell-line-chembl-record/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One ChEMBL cell record joined to a Cellosaurus accession; it implies no assay.",
+  "properties": {
+    "cell_id": {
+      "$ref": "#/$defs/Identifier_uint64",
+      "description": "ChEMBL's separate integer cell record number."
+    },
+    "cellosaurus_id": {
+      "$ref": "#/$defs/CellosaurusAccession",
+      "description": "Cellosaurus accession that ChEMBL states for this cell."
+    },
+    "clo": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Cell Line Ontology term that ChEMBL links; absence means ChEMBL states none."
+    },
+    "description": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "ChEMBL's free-text summary of the cell."
+    },
+    "efo": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Experimental Factor Ontology term that ChEMBL links; absence means ChEMBL states none."
+    },
+    "id": {
+      "$ref": "#/$defs/ChemblCellId",
+      "description": "ChEMBL cell ID, never a compound or target."
+    },
+    "name": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "ChEMBL display name, never used to join records."
+    },
+    "organism": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Species the cell came from, as ChEMBL names it."
+    },
+    "taxon": {
+      "description": "NCBI Taxonomy number of the source organism.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "tissue": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Tissue the cell came from, as ChEMBL names it."
+    }
+  },
+  "required": [
+    "id",
+    "cell_id",
+    "cellosaurus_id"
+  ],
+  "title": "CellLineChemblRecord",
+  "type": "object"
+}

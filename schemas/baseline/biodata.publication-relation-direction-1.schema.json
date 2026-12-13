@@ -1,0 +1,18 @@
+{
+  "$id": "biodata.publication-relation-direction/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Direction of a source correction relationship.",
+  "enum": [
+    "notice",
+    "original",
+    "unknown"
+  ],
+  "title": "PublicationRelationDirection",
+  "type": "string",
+  "x-enum-descriptions": [
+    " The related record is the notice.",
+    " The related record is the original.",
+    " Publisher relation without a mapped direction."
+  ],
+  "x-enum-open": true
+}

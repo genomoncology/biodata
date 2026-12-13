@@ -1,0 +1,12 @@
+{
+  "$id": "biodata.alpha-genome-nonfinite-kind/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The kind of a nonfinite scalar, with no missing-value meaning given to it.",
+  "enum": [
+    "nan",
+    "positive-infinity",
+    "negative-infinity"
+  ],
+  "title": "AlphaGenomeNonfiniteKind",
+  "type": "string"
+}

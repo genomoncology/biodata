@@ -1,0 +1,16 @@
+{
+  "$id": "biodata.trial-document-cover/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What a posted trial document prints on its cover, read from the document itself rather\nthan the registry's manifest; it sits beside the `TrialDocument` it was read from.",
+  "properties": {
+    "version": {
+      "description": "Protocol or plan version printed on the PDF cover, as printed; absent when the cover\nstates none.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "title": "TrialDocumentCover",
+  "type": "object"
+}

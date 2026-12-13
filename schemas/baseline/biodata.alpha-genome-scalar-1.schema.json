@@ -1,0 +1,41 @@
+{
+  "$defs": {
+    "AlphaGenomeNonfiniteKind": {
+      "description": "The kind of a nonfinite scalar, with no missing-value meaning given to it.",
+      "enum": [
+        "nan",
+        "positive-infinity",
+        "negative-infinity"
+      ],
+      "type": "string"
+    },
+    "FiniteNumber": {
+      "description": "A finite decimal that JSON can represent without losing its value to null.",
+      "format": "double",
+      "type": "number"
+    }
+  },
+  "$id": "biodata.alpha-genome-scalar/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "$ref": "#/$defs/FiniteNumber",
+      "description": "A finite number."
+    },
+    {
+      "description": "A nonfinite value, with no unit, payload or missing-value meaning given to it.",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/AlphaGenomeNonfiniteKind",
+          "description": "Which nonfinite value AlphaGenome sent."
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    }
+  ],
+  "description": "One AlphaGenome scalar: a finite JSON number, or the named kind of a nonfinite value.",
+  "title": "AlphaGenomeScalar"
+}

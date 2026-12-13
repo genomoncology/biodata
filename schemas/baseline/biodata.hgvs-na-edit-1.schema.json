@@ -1,0 +1,151 @@
+{
+  "$defs": {
+    "Nucleotide": {
+      "description": "A nucleotide in an HGVS DNA or RNA expression.",
+      "type": "string"
+    },
+    "Nucleotides": {
+      "description": "A nonempty sequence of HGVS nucleotides.",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.hgvs-na-edit/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A nucleotide edit.",
+  "oneOf": [
+    {
+      "additionalProperties": false,
+      "description": "One base replaced by another.",
+      "properties": {
+        "substitution": {
+          "description": "One base replaced by another.",
+          "properties": {
+            "from": {
+              "$ref": "#/$defs/Nucleotide",
+              "description": "Reference base."
+            },
+            "to": {
+              "$ref": "#/$defs/Nucleotide",
+              "description": "Replacement base."
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "substitution"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "Deleted bases, if stated.",
+      "properties": {
+        "deletion": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Nucleotides"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Deleted bases, if stated."
+        }
+      },
+      "required": [
+        "deletion"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "Duplicated bases, if stated.",
+      "properties": {
+        "duplication": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Nucleotides"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Duplicated bases, if stated."
+        }
+      },
+      "required": [
+        "duplication"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "Inserted bases.",
+      "properties": {
+        "insertion": {
+          "$ref": "#/$defs/Nucleotides",
+          "description": "Inserted bases."
+        }
+      },
+      "required": [
+        "insertion"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "Replacement bases.",
+      "properties": {
+        "delins": {
+          "description": "Replacement bases.",
+          "properties": {
+            "deleted": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Nucleotides"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Deleted bases, when stated."
+            },
+            "inserted": {
+              "$ref": "#/$defs/Nucleotides",
+              "description": "Inserted replacement bases."
+            }
+          },
+          "required": [
+            "inserted"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "delins"
+      ],
+      "type": "object"
+    },
+    {
+      "const": "inversion",
+      "description": "Inverted sequence.",
+      "type": "string"
+    },
+    {
+      "const": "same",
+      "description": "Unchanged sequence.",
+      "type": "string"
+    },
+    {
+      "const": "unknown",
+      "description": "Unknown change.",
+      "type": "string"
+    }
+  ],
+  "title": "NaEdit"
+}

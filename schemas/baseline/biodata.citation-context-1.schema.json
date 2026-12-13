@@ -1,0 +1,7 @@
+{
+  "$id": "biodata.citation-context/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A passage of a citing paper that carries a citation, unchanged as a citation index supplies it.",
+  "title": "CitationContext",
+  "type": "string"
+}

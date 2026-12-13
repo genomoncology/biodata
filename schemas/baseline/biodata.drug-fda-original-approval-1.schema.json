@@ -1,0 +1,35 @@
+{
+  "$defs": {
+    "PartialDate": {
+      "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
+      "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.drug-fda-original-approval/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "An application's original approval as Drugs@FDA states it.",
+  "properties": {
+    "date": {
+      "$ref": "#/$defs/PartialDate",
+      "description": "Submission status date of the original submission."
+    },
+    "submission_number": {
+      "$ref": "#/$defs/Text",
+      "description": "Drugs@FDA's sequence number for the original submission within its application."
+    }
+  },
+  "required": [
+    "date",
+    "submission_number"
+  ],
+  "title": "DrugFdaOriginalApproval",
+  "type": "object"
+}

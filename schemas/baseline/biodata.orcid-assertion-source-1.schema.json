@@ -1,0 +1,94 @@
+{
+  "$defs": {
+    "OrcidClientId": {
+      "description": "A checked native ORCID client application identifier. The parser additionally validates ORCID checksums for legacy numeric identifiers.",
+      "pattern": "^(APP-[A-Z0-9]{16}|[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X])$",
+      "type": "string"
+    },
+    "OrcidId": {
+      "description": "A checksummed ORCID iD, identifying only the requested ORCID record. The parser additionally validates the ISO 7064 checksum.",
+      "pattern": "^[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X]$",
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.orcid-assertion-source/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Source and assertion origin remain distinct provider claims.",
+  "properties": {
+    "assertion_origin_client_id": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/OrcidClientId"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Identifier of the client application identified as the assertion's origin."
+    },
+    "assertion_origin_name": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Name displayed for the origin of the work assertion."
+    },
+    "assertion_origin_orcid": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/OrcidId"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "ORCID iD of the person identified as the origin of the assertion."
+    },
+    "source_client_id": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/OrcidClientId"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Identifier of the ORCID client application that supplied the assertion."
+    },
+    "source_name": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Name displayed for the person or application supplying the assertion."
+    },
+    "source_orcid": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/OrcidId"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "ORCID iD of the person who supplied the work assertion."
+    }
+  },
+  "title": "OrcidAssertionSource",
+  "type": "object"
+}

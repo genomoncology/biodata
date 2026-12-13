@@ -1,0 +1,21 @@
+{
+  "$id": "biodata.proposition/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Domain of a source claim.",
+  "enum": [
+    "pathogenicity",
+    "oncogenicity",
+    "clinical_significance",
+    "therapeutic_response",
+    "diagnostic",
+    "prognostic",
+    "functional_impact",
+    "gene_disease_validity",
+    "haploinsufficiency",
+    "triplosensitivity",
+    "gene_role"
+  ],
+  "title": "Proposition",
+  "type": "string",
+  "x-enum-open": true
+}

@@ -1,0 +1,96 @@
+{
+  "$defs": {
+    "OncokbGeneType": {
+      "description": "OncoKB's stated gene classification.",
+      "enum": [
+        "ONCOGENE_AND_TSG",
+        "ONCOGENE",
+        "TSG",
+        "INSUFFICIENT_EVIDENCE",
+        "NEITHER"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " OncoKB states both roles.",
+        " OncoKB states an oncogene.",
+        " OncoKB states a tumor suppressor.",
+        " OncoKB states insufficient evidence.",
+        " OncoKB states neither role."
+      ],
+      "x-enum-open": true
+    },
+    "SourceText": {
+      "description": "Unchanged free source text, including empty values and surrounding whitespace.",
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.oncokb-card/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "OncoKB's short gene annotation: its gene type and highest levels.",
+  "properties": {
+    "gene_type": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SourceText"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "OncoKB's gene classification in its own spelling, including one it adds later."
+    },
+    "gene_type_code": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/OncokbGeneType"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Coded classification, given only for the five spellings OncoKB publishes today."
+    },
+    "highest_resistance_level": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Highest resistance level OncoKB states for the gene, such as LEVEL_R1."
+    },
+    "highest_sensitive_level": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Highest therapeutic sensitivity level OncoKB states for the gene, such as LEVEL_1."
+    },
+    "version": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "OncoKB data release the annotation comes from, when the release was confirmed."
+    }
+  },
+  "title": "OncokbCard",
+  "type": "object"
+}

@@ -1,0 +1,46 @@
+{
+  "$defs": {
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.drug-safety-signal/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One row of FDA's quarterly potential signals of serious risks or new safety information.",
+  "properties": {
+    "additional_information": {
+      "description": "FDA's additional information and follow-up.",
+      "type": "string"
+    },
+    "product": {
+      "$ref": "#/$defs/Text",
+      "description": "Product or product class as FDA names it."
+    },
+    "quarter": {
+      "$ref": "#/$defs/Text",
+      "description": "Quarter as labeled by FDA."
+    },
+    "signal": {
+      "$ref": "#/$defs/Text",
+      "description": "FDA's potential signal or new safety information."
+    },
+    "url": {
+      "$ref": "#/$defs/Text",
+      "description": "FDA's quarterly report address.",
+      "format": "uri"
+    }
+  },
+  "required": [
+    "product",
+    "signal",
+    "additional_information",
+    "quarter",
+    "url"
+  ],
+  "title": "DrugSafetySignal",
+  "type": "object"
+}

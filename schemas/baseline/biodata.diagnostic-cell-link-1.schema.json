@@ -1,0 +1,24 @@
+{
+  "$id": "biodata.diagnostic-cell-link/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Source link without a name-based identity inference.",
+  "properties": {
+    "href": {
+      "description": "Original source URL.",
+      "format": "uri-reference",
+      "type": "string"
+    },
+    "label": {
+      "description": "Text displayed for the link in the table cell, when supplied.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "href"
+  ],
+  "title": "DiagnosticCellLink",
+  "type": "object"
+}

@@ -1,0 +1,42 @@
+{
+  "$defs": {
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.protein-member-signature/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A member database signature, not an integrated IPR entry.",
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/Text",
+      "description": "Accession assigned to the signature by the member database."
+    },
+    "name": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Name assigned to the signature by the member database."
+    },
+    "namespace": {
+      "$ref": "#/$defs/Text",
+      "description": "Name of the InterPro member database that owns this signature."
+    }
+  },
+  "required": [
+    "namespace",
+    "id"
+  ],
+  "title": "ProteinMemberSignature",
+  "type": "object",
+  "x-identifier": true
+}

@@ -1,0 +1,85 @@
+{
+  "$defs": {
+    "HgvsProteinSite": {
+      "description": "A numbered reference residue.",
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/Position1",
+          "description": "The position counted from one."
+        },
+        "residue": {
+          "$ref": "#/$defs/Residue",
+          "description": "The reference residue."
+        }
+      },
+      "required": [
+        "residue",
+        "position"
+      ],
+      "type": "object"
+    },
+    "Position1": {
+      "description": "A positive one-based position, without an assembly or biological meaning.",
+      "format": "uint32",
+      "maximum": 4294967295,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "Residue": {
+      "enum": [
+        "Ala",
+        "Arg",
+        "Asn",
+        "Asp",
+        "Cys",
+        "Gln",
+        "Glu",
+        "Gly",
+        "His",
+        "Ile",
+        "Leu",
+        "Lys",
+        "Met",
+        "Phe",
+        "Pro",
+        "Ser",
+        "Thr",
+        "Trp",
+        "Tyr",
+        "Val",
+        "Sec",
+        "Pyl",
+        "Ter",
+        "Asx",
+        "Glx",
+        "Xaa"
+      ],
+      "type": "string"
+    }
+  },
+  "$id": "biodata.hgvs-protein-range/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One site or an inclusive range.\n\nA written last site lies after the first. [`ProteinRange::new`] checks\nthat order, and the parser refuses text that breaks it.",
+  "properties": {
+    "end": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/HgvsProteinSite"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The last site, when written."
+    },
+    "start": {
+      "$ref": "#/$defs/HgvsProteinSite",
+      "description": "The first site."
+    }
+  },
+  "required": [
+    "start"
+  ],
+  "title": "ProteinRange",
+  "type": "object"
+}

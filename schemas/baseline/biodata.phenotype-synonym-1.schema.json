@@ -1,0 +1,164 @@
+{
+  "$defs": {
+    "Attribution": {
+      "description": "Provenance for one source record.",
+      "properties": {
+        "approved": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PartialDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Date the publisher approved the record, with its supplied calendar precision."
+        },
+        "evaluated": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PartialDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Date the claim was evaluated by the source, with its supplied calendar precision."
+        },
+        "published": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PartialDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Date the record was made public, with its supplied calendar precision."
+        },
+        "record": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Identifier of the record in which the publisher made the assertion."
+        },
+        "release": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Release of the publisher's dataset that contained this record."
+        },
+        "source": {
+          "$ref": "#/$defs/Text",
+          "description": "Source responsible for the claim."
+        },
+        "submitter": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source submitter or panel."
+        },
+        "url": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "URL for the published record that supports this attribution.",
+          "format": "uri"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Version identifier assigned to the particular source record."
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "type": "object"
+    },
+    "PartialDate": {
+      "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
+      "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
+      "type": "string"
+    },
+    "PhenotypeSynonymClass": {
+      "description": "Publisher synonym relationship class.",
+      "enum": [
+        "exact",
+        "broad",
+        "narrow",
+        "related"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " The synonym denotes the same concept as the primary term.",
+        " The synonym describes a broader concept than the primary term.",
+        " The synonym describes a narrower concept than the primary term.",
+        " The synonym describes a related concept without an exact, broader or narrower classification."
+      ]
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.phenotype-synonym/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One alternative label for a phenotype term. HPO labels need not have a relationship class.",
+  "properties": {
+    "attribution": {
+      "$ref": "#/$defs/Attribution",
+      "description": "Publisher provenance."
+    },
+    "relationship": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PhenotypeSynonymClass"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Relationship of the synonym to the primary term as assigned by Monarch."
+    },
+    "value": {
+      "description": "Whole source text.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "value",
+    "attribution"
+  ],
+  "title": "PhenotypeSynonym",
+  "type": "object"
+}

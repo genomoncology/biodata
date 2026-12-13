@@ -1,0 +1,49 @@
+{
+  "$defs": {
+    "SourceText": {
+      "description": "Unchanged free source text, including empty values and surrounding whitespace.",
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.supplement-sheet-row/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One row of a supplementary spreadsheet, its cells in column order.",
+  "properties": {
+    "cells": {
+      "description": "The row's cells as the file holds them, empty cells before filled columns included;\na reader that shows the row in pieces may leave them out.",
+      "items": {
+        "$ref": "#/$defs/SourceText"
+      },
+      "type": "array"
+    },
+    "row": {
+      "description": "The row's one-based number in its sheet.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "sheet": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Name of the sheet holding the row, when the row is given apart from its sheet."
+    }
+  },
+  "required": [
+    "row"
+  ],
+  "title": "SupplementSheetRow",
+  "type": "object"
+}

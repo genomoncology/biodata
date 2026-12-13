@@ -1,0 +1,79 @@
+{
+  "$id": "biodata.faers-identifiers/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Only the seven reviewed harmonized identifier collections; no administered-product inference.",
+  "properties": {
+    "application_number": {
+      "description": "FDA application numbers in source order. An absent list differs from an empty one.",
+      "items": {
+        "type": "string"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "package_ndc": {
+      "description": "Package National Drug Codes in source order. An absent list differs from an empty one.",
+      "items": {
+        "type": "string"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "product_ndc": {
+      "description": "Product National Drug Codes in source order. An absent list differs from an empty one.",
+      "items": {
+        "type": "string"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "rxcui": {
+      "description": "RxNorm concept identifiers in source order. An absent list differs from an empty one.",
+      "items": {
+        "type": "string"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "spl_id": {
+      "description": "Structured Product Labeling document identifiers in source order. An absent list differs from an empty one.",
+      "items": {
+        "type": "string"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "spl_set_id": {
+      "description": "Structured Product Labeling set identifiers in source order. An absent list differs from an empty one.",
+      "items": {
+        "type": "string"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "unii": {
+      "description": "Unique Ingredient Identifiers in source order. An absent list differs from an empty one.",
+      "items": {
+        "type": "string"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    }
+  },
+  "title": "FaersIdentifiers",
+  "type": "object"
+}

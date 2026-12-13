@@ -1,0 +1,7 @@
+{
+  "$id": "biodata.cell-line-sex/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Native publisher vocabulary; new values are retained unchanged. Known values: Female; Male; Mixed sex; Sex ambiguous; Sex unspecified; ",
+  "title": "CellLineSex",
+  "type": "string"
+}

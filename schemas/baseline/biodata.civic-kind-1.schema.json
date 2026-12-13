@@ -1,0 +1,7 @@
+{
+  "$id": "biodata.civic-kind/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Native publisher vocabulary; new values are retained unchanged. Known values: DIAGNOSTIC; PROGNOSTIC; PREDICTIVE; PREDISPOSING; FUNCTIONAL; ONCOGENIC; ",
+  "title": "CivicKind",
+  "type": "string"
+}

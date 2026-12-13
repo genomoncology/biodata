@@ -1,0 +1,104 @@
+{
+  "$defs": {
+    "AuthorizationDate": {
+      "description": "A date from a regulatory record together with the event or milestone it describes.",
+      "properties": {
+        "date": {
+          "$ref": "#/$defs/PartialDate",
+          "description": "Source date at its stated precision."
+        },
+        "role": {
+          "$ref": "#/$defs/Text",
+          "description": "Label identifying the event or milestone that this date describes."
+        }
+      },
+      "required": [
+        "role",
+        "date"
+      ],
+      "type": "object"
+    },
+    "PartialDate": {
+      "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
+      "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.drug-market-authorization/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One market's own record of a drug's authorization, as that market's regulator lists it; dates and statuses stay in that market's words.",
+  "properties": {
+    "first_approval": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AuthorizationDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The record's first approval, with the date role the regulator gives it."
+    },
+    "holder": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Sponsor, marketing authorisation holder or applicant the record names."
+    },
+    "name": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Name the record gives the product, such as a brand, a medicine name or an INN with dosage form and strength."
+    },
+    "record": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Regulator's number for the record, such as an FDA application number, an EMA product number or a WHO reference number."
+    },
+    "status": {
+      "description": "Each distinct status the regulator states for the record, in its own words.",
+      "items": {
+        "$ref": "#/$defs/Text"
+      },
+      "type": "array"
+    },
+    "url": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Public page for the record at the regulator.",
+      "format": "uri"
+    }
+  },
+  "title": "DrugMarketAuthorization",
+  "type": "object"
+}

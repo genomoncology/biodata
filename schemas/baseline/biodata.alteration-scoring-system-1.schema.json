@@ -1,0 +1,27 @@
+{
+  "$id": "biodata.alteration-scoring-system/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The written expression scoring system.",
+  "enum": [
+    "tps",
+    "cps",
+    "ic",
+    "tc",
+    "expression",
+    "tap",
+    "tips2_plus",
+    "ihc"
+  ],
+  "title": "ScoringSystem",
+  "type": "string",
+  "x-enum-descriptions": [
+    "TPS",
+    "CPS",
+    "IC",
+    "TC",
+    "Expression",
+    "TAP",
+    "TIPS2+",
+    "IHC"
+  ]
+}

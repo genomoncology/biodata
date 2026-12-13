@@ -1,0 +1,7 @@
+{
+  "$id": "biodata.pgx-unobserved/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "No element shape was captured for these empty arrays. Populated values require new source proof.",
+  "not": {},
+  "title": "PgxUnobserved"
+}

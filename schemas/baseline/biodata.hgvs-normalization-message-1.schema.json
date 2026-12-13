@@ -1,0 +1,7 @@
+{
+  "$id": "biodata.hgvs-normalization-message/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The body of one message a normalization service returns about an HGVS description, unchanged with its whitespace.",
+  "title": "HgvsNormalizationMessage",
+  "type": "string"
+}

@@ -1,0 +1,19 @@
+{
+  "$id": "biodata.hgvs-whole/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A whole sequence outcome.",
+  "enum": [
+    "unknown",
+    "same",
+    "no_product",
+    "splice"
+  ],
+  "title": "Whole",
+  "type": "string",
+  "x-enum-descriptions": [
+    "?",
+    "=",
+    "0",
+    "spl"
+  ]
+}

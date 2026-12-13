@@ -1,0 +1,51 @@
+{
+  "$defs": {
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.clin-gen-dosage/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A gene's row in ClinGen's gene dosage summary: both assessments and their date.",
+  "properties": {
+    "dosage_date": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Date ClinGen gives for the dosage assessment, spelled as ClinGen spells it."
+    },
+    "haploinsufficiency": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Haploinsufficiency (copy loss) assessment in ClinGen's words, when a dosage row exists."
+    },
+    "triplosensitivity": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Triplosensitivity (copy gain) assessment in ClinGen's words, when a dosage row exists."
+    }
+  },
+  "title": "ClinGenDosage",
+  "type": "object"
+}

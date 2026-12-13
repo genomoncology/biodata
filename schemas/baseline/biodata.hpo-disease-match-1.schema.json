@@ -1,0 +1,108 @@
+{
+  "$defs": {
+    "Curie": {
+      "description": "Checked prefix:local ontology identifier.",
+      "pattern": "^[A-Za-z0-9_.-]+:[^:/\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\x00-\\x1f\\x7f-\\x9f][^:\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\x00-\\x1f\\x7f-\\x9f]*$",
+      "type": "string"
+    },
+    "HpId": {
+      "description": "Exact Human Phenotype Ontology identifier with seven decimal digits.",
+      "pattern": "^HP:[0-9]{7}$",
+      "type": "string"
+    },
+    "HpoGeneLink": {
+      "description": "A gene link an HPO release supplies for the original disease ID.",
+      "properties": {
+        "association_type": {
+          "$ref": "#/$defs/Text",
+          "description": "Kind of gene-to-disease link the release states, such as `MENDELIAN`."
+        },
+        "id": {
+          "$ref": "#/$defs/Curie",
+          "description": "Original NCBI Gene identifier."
+        },
+        "source": {
+          "$ref": "#/$defs/Text",
+          "description": "The source named by the release."
+        },
+        "symbol": {
+          "$ref": "#/$defs/Text",
+          "description": "Gene symbol from the release."
+        }
+      },
+      "required": [
+        "id",
+        "symbol",
+        "association_type",
+        "source"
+      ],
+      "type": "object"
+    },
+    "HpoTermMatch": {
+      "description": "One requested term and an HPO release's annotations that satisfy it.",
+      "properties": {
+        "annotated": {
+          "description": "Positive annotation IDs, including exact terms and descendants.",
+          "items": {
+            "$ref": "#/$defs/HpId"
+          },
+          "type": "array"
+        },
+        "requested": {
+          "$ref": "#/$defs/HpId",
+          "description": "Caller-supplied HPO ID."
+        }
+      },
+      "required": [
+        "requested",
+        "annotated"
+      ],
+      "type": "object"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.hpo-disease-match/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One disease with positive support in an HPO release for all requested terms.",
+  "properties": {
+    "gene_links": {
+      "description": "Gene links supplied for this original ID.",
+      "items": {
+        "$ref": "#/$defs/HpoGeneLink"
+      },
+      "type": "array"
+    },
+    "gene_links_missing": {
+      "description": "The release supplies no gene links for this ID.",
+      "type": "boolean"
+    },
+    "id": {
+      "$ref": "#/$defs/Curie",
+      "description": "Disease identifier exactly as supplied, including its namespace."
+    },
+    "label": {
+      "$ref": "#/$defs/Text",
+      "description": "Disease name from the annotation file."
+    },
+    "matches": {
+      "description": "Positive evidence for each requested term.",
+      "items": {
+        "$ref": "#/$defs/HpoTermMatch"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "label",
+    "matches"
+  ],
+  "title": "HpoDiseaseMatch",
+  "type": "object"
+}

@@ -1,0 +1,95 @@
+{
+  "$defs": {
+    "NcitId": {
+      "description": "A native NCI Thesaurus concept code.",
+      "pattern": "^C[0-9]+$",
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.trial-intervention-concept/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "An intervention concept attached to one trial arm, with its NCI Thesaurus identity.",
+  "properties": {
+    "category": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Registry grouping of the concept, such as agent or agent category."
+    },
+    "description": {
+      "description": "Registry explanation of what the intervention involves.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "inclusion": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Registry coding marker for this concept, such as TRIAL or TREE, kept without\ninterpretation."
+    },
+    "name": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Intervention name as the registry lists it."
+    },
+    "ncit_id": {
+      "$ref": "#/$defs/NcitId",
+      "description": "NCI Thesaurus concept that identifies the intervention."
+    },
+    "parents": {
+      "description": "Immediate parent concepts in the registry's intervention hierarchy.",
+      "items": {
+        "$ref": "#/$defs/Text"
+      },
+      "type": "array"
+    },
+    "synonyms": {
+      "description": "Alternative intervention names the registry lists.",
+      "items": {
+        "$ref": "#/$defs/Text"
+      },
+      "type": "array"
+    },
+    "type": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Registry category of the intervention, such as Drug or Procedure/Surgery."
+    }
+  },
+  "required": [
+    "ncit_id"
+  ],
+  "title": "TrialInterventionConcept",
+  "type": "object"
+}

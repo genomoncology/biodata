@@ -1,0 +1,22 @@
+{
+  "$id": "biodata.iscn-cells/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The observed cell count and composite marker.",
+  "properties": {
+    "composite": {
+      "description": "Whether the cell count is composite, written cp.",
+      "type": "boolean"
+    },
+    "count": {
+      "description": "The number of cells.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "count"
+  ],
+  "title": "Cells",
+  "type": "object"
+}

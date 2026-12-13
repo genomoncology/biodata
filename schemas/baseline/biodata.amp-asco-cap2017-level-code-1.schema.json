@@ -1,0 +1,19 @@
+{
+  "$id": "biodata.amp-asco-cap2017-level-code/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Evidence level code from the 2017 AMP/ASCO/CAP guidelines.",
+  "enum": [
+    "level_a",
+    "level_b",
+    "level_c",
+    "level_d"
+  ],
+  "title": "AmpAscoCap2017LevelCode",
+  "type": "string",
+  "x-enum-descriptions": [
+    "Supported by an FDA approval or included in professional practice guidelines.",
+    "Supported by adequately powered studies and agreement among experts.",
+    "Supported by investigational use, approval in another tumor type, or several small studies with some consensus.",
+    "Supported by preclinical research or a few case reports without expert consensus."
+  ]
+}

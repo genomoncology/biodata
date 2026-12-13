@@ -1,0 +1,30 @@
+{
+  "$id": "biodata.trial-participant-flow/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Participant-flow notes; the flow's groups and periods are records of their own.",
+  "properties": {
+    "preAssignmentDetails": {
+      "description": "What happened between enrollment and assignment to a group, in the registry's words.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "recruitmentDetails": {
+      "description": "Where and when participants were recruited, in the registry's words.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "typeUnitsAnalyzed": {
+      "description": "Units counted when they are not participants, such as eyes or lesions.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "title": "TrialParticipantFlow",
+  "type": "object"
+}

@@ -1,0 +1,23 @@
+{
+  "$id": "biodata.oncokb-oncogenicity-code/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Oncogenicity code used by OncoKB.",
+  "enum": [
+    "oncogenic",
+    "likely_oncogenic",
+    "likely_neutral",
+    "inconclusive",
+    "resistance",
+    "unknown"
+  ],
+  "title": "OncokbOncogenicityCode",
+  "type": "string",
+  "x-enum-descriptions": [
+    "OncoKB classifies the alteration as having a cancer-promoting effect.",
+    "OncoKB considers a cancer-promoting effect likely given the available evidence.",
+    "OncoKB considers the alteration likely to lack an oncogenic effect.",
+    "Available evidence does not establish an oncogenic or neutral effect.",
+    "OncoKB records an association with resistance to therapy.",
+    "OncoKB has not assigned an oncogenic effect."
+  ]
+}

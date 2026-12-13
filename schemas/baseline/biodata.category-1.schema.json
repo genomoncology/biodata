@@ -1,0 +1,23 @@
+{
+  "$id": "biodata.category/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A source gene-level category.",
+  "enum": [
+    "amplification",
+    "deletion",
+    "fusion",
+    "exon_mutation",
+    "oncogenic_mutation",
+    "residue"
+  ],
+  "title": "Category",
+  "type": "string",
+  "x-enum-descriptions": [
+    "A stated gene amplification.",
+    "A stated gene deletion.",
+    "A stated gene fusion.",
+    "An exon-scoped molecular change.",
+    "A source category of oncogenic mutations, without classifying a member.",
+    "Every variant at a stated protein site."
+  ]
+}

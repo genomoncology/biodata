@@ -1,0 +1,8 @@
+{
+  "$id": "biodata.pgx-diplotype-expression/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Unchanged declared source diplotype expression; no allele sorting, phase or score calculation.",
+  "pattern": "[^\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]",
+  "title": "PgxDiplotypeExpression",
+  "type": "string"
+}

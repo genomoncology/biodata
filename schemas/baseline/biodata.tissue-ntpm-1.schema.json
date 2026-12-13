@@ -1,0 +1,68 @@
+{
+  "$defs": {
+    "RnaAbundance": {
+      "description": "A finite nonnegative RNA abundance expressed in the field's stated unit.",
+      "format": "double",
+      "minimum": 0,
+      "type": "number"
+    },
+    "RnaUnit": {
+      "description": "RNA abundance units the Human Protein Atlas publishes.",
+      "enum": [
+        "nTPM",
+        "pTPM"
+      ],
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "WithUnit_RnaAbundance_RnaUnit": {
+      "description": "A source number with its explicitly stated unit; missing units stay absent.",
+      "properties": {
+        "unit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RnaUnit"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Publisher unit or code, without conversion or inference."
+        },
+        "value": {
+          "$ref": "#/$defs/RnaAbundance",
+          "description": "Unchanged numeric source value."
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "biodata.tissue-ntpm/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One tissue's RNA abundance from the Human Protein Atlas, in normalized transcripts per million.",
+  "properties": {
+    "ntpm": {
+      "$ref": "#/$defs/WithUnit_RnaAbundance_RnaUnit",
+      "description": "Finite nonnegative abundance in nTPM."
+    },
+    "tissue": {
+      "$ref": "#/$defs/Text",
+      "description": "Tissue name exactly as the atlas gives it."
+    }
+  },
+  "required": [
+    "tissue",
+    "ntpm"
+  ],
+  "title": "TissueNtpm",
+  "type": "object"
+}

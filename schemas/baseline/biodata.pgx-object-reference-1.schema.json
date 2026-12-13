@@ -1,0 +1,44 @@
+{
+  "$defs": {
+    "ClinPgxAccession": {
+      "description": "A ClinPGx object accession, distinct from the protein allele namespace PaId.",
+      "pattern": "^PA[1-9][0-9]*$",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.pgx-object-reference/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "ClinPGx reference to a related record, identified by its accession and optional object class, name or symbol.",
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/ClinPgxAccession",
+      "description": "Published record identifier."
+    },
+    "name": {
+      "description": "Name of the related ClinPGx record.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "objCls": {
+      "description": "Source object class label from ClinPGx's `objCls`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "symbol": {
+      "description": "Gene symbol supplied by the source.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "id"
+  ],
+  "title": "PgxObjectReference",
+  "type": "object"
+}

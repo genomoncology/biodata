@@ -1,0 +1,12 @@
+{
+  "$id": "biodata.ctgov-study-type/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "ClinicalTrials.gov wire vocabulary.",
+  "enum": [
+    "INTERVENTIONAL",
+    "OBSERVATIONAL",
+    "EXPANDED_ACCESS"
+  ],
+  "title": "CtgovStudyType",
+  "type": "string"
+}

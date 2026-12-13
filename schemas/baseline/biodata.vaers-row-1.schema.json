@@ -1,0 +1,35 @@
+{
+  "$id": "biodata.vaers-row/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One whole table row: its label cell, its Events Reported cell and its Percent cell.",
+  "properties": {
+    "label": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Label cell naming the row's group, such as a symptom or an age band; no code is invented when absent.",
+      "type": "object"
+    },
+    "percent": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Percent cell: percent of the table's report total as the publisher gives it; a footer may exceed one hundred.",
+      "type": "object"
+    },
+    "reports": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Events Reported cell; in the footer it counts occurrences, separate from the report total, and suppressed or displayed-total text stays unchanged.",
+      "type": "object"
+    }
+  },
+  "required": [
+    "label",
+    "reports",
+    "percent"
+  ],
+  "title": "VaersRow",
+  "type": "object"
+}

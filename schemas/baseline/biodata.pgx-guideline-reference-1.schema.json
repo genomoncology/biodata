@@ -1,0 +1,66 @@
+{
+  "$defs": {
+    "GeneSymbol": {
+      "description": "Source spelling of a gene symbol, with ASCII case-insensitive identity.",
+      "pattern": "^[A-Za-z][A-Za-z0-9._/@-]{0,254}$",
+      "type": "string"
+    },
+    "PgxGuidelineGene": {
+      "description": "Gene listed for a CPIC guideline, with a link when supplied.",
+      "properties": {
+        "symbol": {
+          "$ref": "#/$defs/GeneSymbol",
+          "description": "Gene symbol supplied by CPIC."
+        },
+        "url": {
+          "description": "URL for the gene's guideline entry.",
+          "format": "uri",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "symbol"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "biodata.pgx-guideline-reference/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "CPIC guideline name, URL and the drugs and genes it covers.",
+  "properties": {
+    "drugs": {
+      "description": "Drug names listed for the guideline.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "genes": {
+      "description": "Gene entries listed for the guideline.",
+      "items": {
+        "$ref": "#/$defs/PgxGuidelineGene"
+      },
+      "type": "array"
+    },
+    "guideline_name": {
+      "description": "Title of the CPIC prescribing guideline covering the record.",
+      "type": "string"
+    },
+    "guideline_url": {
+      "description": "Web address of the published CPIC prescribing guideline.",
+      "format": "uri",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "guideline_name"
+  ],
+  "title": "PgxGuidelineReference",
+  "type": "object"
+}

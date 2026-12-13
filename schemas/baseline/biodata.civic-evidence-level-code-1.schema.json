@@ -1,0 +1,21 @@
+{
+  "$id": "biodata.civic-evidence-level-code/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Evidence level code used by CIViC.",
+  "enum": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e"
+  ],
+  "title": "CivicEvidenceLevelCode",
+  "type": "string",
+  "x-enum-descriptions": [
+    "A clinically validated association, such as one supporting regulatory approval or a practice guideline.",
+    "An association supported by a clinical study more informative than a series of individual cases.",
+    "An association documented in one or more individual patient case reports.",
+    "A direct association observed in preclinical work, such as an experiment in a model system.",
+    "An association inferred indirectly from results that did not directly test the claim."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "$id": "biodata.faers-action-taken-meaning/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Meaning of FDA FAERS's `actiondrug` code.",
+  "enum": [
+    "drug_withdrawn",
+    "dose_reduced",
+    "dose_increased",
+    "dose_not_changed",
+    "unknown",
+    "not_applicable",
+    "unrecognized"
+  ],
+  "title": "FaersActionTakenMeaning",
+  "type": "string",
+  "x-enum-descriptions": [
+    " Code 1: Drug withdrawn.",
+    " Code 2: Dose reduced.",
+    " Code 3: Dose increased.",
+    " Code 4: Dose not changed.",
+    " Code 5: Unknown.",
+    " Code 6: Not applicable.",
+    " Any other code, including an empty string."
+  ]
+}

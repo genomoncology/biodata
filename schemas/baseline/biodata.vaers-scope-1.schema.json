@@ -1,0 +1,27 @@
+{
+  "$id": "biodata.vaers-scope/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The fixed geographic selection a table covers.",
+  "properties": {
+    "value": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Attributes of the selected geographic value, including its own catalog label.",
+      "type": "object"
+    },
+    "variable": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Attributes of the geographic variable, including its publisher name and code.",
+      "type": "object"
+    }
+  },
+  "required": [
+    "variable",
+    "value"
+  ],
+  "title": "VaersScope",
+  "type": "object"
+}

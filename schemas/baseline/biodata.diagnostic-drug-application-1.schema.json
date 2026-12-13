@@ -1,0 +1,29 @@
+{
+  "$defs": {
+    "FdaDrugApplication": {
+      "description": "Cell-owned drug application preserving native NDA/BLA prefix and leading zeros.",
+      "pattern": "^(NDA|BLA)[0-9]{6}$",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.diagnostic-drug-application/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A typed drug application established by its own complete source cell and link.",
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/FdaDrugApplication",
+      "description": "Published NDA/BLA prefix and six digits."
+    },
+    "url": {
+      "description": "The same cell’s owned source URL.",
+      "format": "uri",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "url"
+  ],
+  "title": "DiagnosticDrugApplication",
+  "type": "object"
+}

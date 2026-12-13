@@ -1,0 +1,8 @@
+{
+  "$id": "biodata.pgx-gene-key/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Exact JSON gene key; ordering preserves spelling and never merges differently cased source keys.",
+  "pattern": "^[A-Za-z][A-Za-z0-9._/@-]{0,254}$",
+  "title": "PgxGeneKey",
+  "type": "string"
+}

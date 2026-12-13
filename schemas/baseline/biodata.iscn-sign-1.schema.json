@@ -1,0 +1,15 @@
+{
+  "$id": "biodata.iscn-sign/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "An explicitly written gain or loss sign.",
+  "enum": [
+    "plus",
+    "minus"
+  ],
+  "title": "Sign",
+  "type": "string",
+  "x-enum-descriptions": [
+    "+",
+    "-"
+  ]
+}

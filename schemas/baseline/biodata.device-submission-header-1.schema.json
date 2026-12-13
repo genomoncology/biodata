@@ -1,0 +1,67 @@
+{
+  "$defs": {
+    "PmaNumber": {
+      "description": "Native FDA PMA base application number.",
+      "pattern": "^P[0-9]{6}$",
+      "type": "string"
+    },
+    "PmaSupplementCell": {
+      "description": "Native PMA supplement cell; empty denotes base and never becomes S000.",
+      "pattern": "^($|S(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2}))$",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.device-submission-header/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The identity and decision of an FDA premarket approval submission: the part of a `DeviceSubmission` that names it.",
+  "properties": {
+    "applicant": {
+      "description": "Company that submitted the premarket approval application. An empty string differs from an absent value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "decision_code": {
+      "description": "FDA code for the outcome of the submission, such as approval or withdrawal. An empty string differs from an absent value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "decision_date": {
+      "description": "Date of the FDA's decision, in YYYY-MM-DD in openFDA. An empty string differs from an absent value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pma_number": {
+      "$ref": "#/$defs/PmaNumber",
+      "description": "FDA identifier for the premarket approval application."
+    },
+    "supplement_number": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PmaSupplementCell"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Supplement number reported by FDA. A blank value identifies the base application and an absent value means the field was omitted."
+    },
+    "trade_name": {
+      "description": "Proprietary or brand name under which the device is marketed. An empty string differs from an absent value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "pma_number"
+  ],
+  "title": "DeviceSubmissionHeader",
+  "type": "object"
+}

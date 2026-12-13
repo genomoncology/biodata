@@ -1,0 +1,23 @@
+{
+  "$id": "biodata.trial-result-count/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One group's reported count, kept as the registry's string.",
+  "properties": {
+    "groupId": {
+      "description": "Registry group ID the count belongs to.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "value": {
+      "description": "Reported count, as written.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "title": "TrialResultCount",
+  "type": "object"
+}

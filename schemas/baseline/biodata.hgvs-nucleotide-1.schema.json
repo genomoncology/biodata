@@ -1,0 +1,7 @@
+{
+  "$id": "biodata.hgvs-nucleotide/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A nucleotide in an HGVS DNA or RNA expression.",
+  "title": "Nucleotide",
+  "type": "string"
+}

@@ -1,0 +1,17 @@
+{
+  "$id": "biodata.ensembl-feature/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What an Ensembl accession names.",
+  "enum": [
+    "gene",
+    "transcript",
+    "protein"
+  ],
+  "title": "EnsemblFeature",
+  "type": "string",
+  "x-enum-descriptions": [
+    "ENSG",
+    "ENST",
+    "ENSP"
+  ]
+}

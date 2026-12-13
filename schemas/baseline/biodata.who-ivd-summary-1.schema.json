@@ -1,0 +1,43 @@
+{
+  "$defs": {
+    "WhoProductId": {
+      "description": "WHO product listing identity, independent of product codes.",
+      "pattern": "^[0-9]{4,5}-([0-9]{3}|[0-9]{5})-[0-9]{2}$",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.who-ivd-summary/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A WHO product with the name, manufacturer, marker and prequalification year from its first matching row: the short form of a `WhoIvdProduct`.",
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/WhoProductId",
+      "description": "Identifier for the WHO product listing."
+    },
+    "manufacturer": {
+      "description": "Manufacturer named in the row, unmodified.",
+      "type": "string"
+    },
+    "marker": {
+      "description": "Marker text as recorded on the row, unmodified.",
+      "type": "string"
+    },
+    "prequalification_year": {
+      "description": "Year of prequalification written in the same row's cell, unmodified.",
+      "type": "string"
+    },
+    "product_name": {
+      "description": "Full name under which the product is listed by WHO, unmodified.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "product_name",
+    "manufacturer",
+    "marker",
+    "prequalification_year"
+  ],
+  "title": "WhoIvdSummary",
+  "type": "object"
+}

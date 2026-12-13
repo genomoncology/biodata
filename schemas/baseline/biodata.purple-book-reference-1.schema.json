@@ -1,0 +1,46 @@
+{
+  "$defs": {
+    "DrugId": {
+      "description": "A published native drug record identifier, without a consumer source prefix.",
+      "pattern": "^(?:[A-Z][A-Z0-9_.-]*:)?[A-Za-z0-9][A-Za-z0-9_.-]*(/[A-Za-z0-9_.-]+)*$",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.purple-book-reference/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One reference product FDA names for a set of presentations, with the applications its names match.",
+  "properties": {
+    "bla": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DrugId"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "BLA when the name pair identifies a single reference application."
+    },
+    "bla_candidates": {
+      "description": "Candidate BLAs when several applications share the published names.",
+      "items": {
+        "$ref": "#/$defs/DrugId"
+      },
+      "type": "array"
+    },
+    "name": {
+      "description": "FDA proprietary name of the reference product.",
+      "type": "string"
+    },
+    "proper_name": {
+      "description": "FDA proper name of the reference product.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "proper_name"
+  ],
+  "title": "PurpleBookReference",
+  "type": "object"
+}

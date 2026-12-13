@@ -1,0 +1,1113 @@
+{
+  "$defs": {
+    "TrialAdverseEvents": {
+      "description": "How the trial collected adverse events, stated once for all event records.",
+      "properties": {
+        "description": {
+          "description": "Registry description of how adverse events were defined or collected.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "frequencyThreshold": {
+          "description": "Frequency in percent above which other adverse events were reported, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "timeFrame": {
+          "description": "Period over which adverse events were collected, in the registry's words.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "TrialBaseline": {
+      "description": "Baseline analysis population; its groups and measures are records of their own.",
+      "properties": {
+        "denoms": {
+          "description": "Number analyzed at baseline in each group, by unit.",
+          "items": {
+            "$ref": "#/$defs/TrialResultDenominator"
+          },
+          "type": "array"
+        },
+        "populationDescription": {
+          "description": "Who was analyzed at baseline, in the registry's words.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "typeUnitsAnalyzed": {
+          "description": "Units analyzed when they are not participants, such as eyes or lesions.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "TrialBaselineMeasure": {
+      "description": "One baseline characteristic, such as age or sex, with its values by group; values are\nnever recomputed.",
+      "properties": {
+        "calculatePct": {
+          "description": "Whether the registry asks for percentages to be shown beside counts.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "classes": {
+          "description": "Rows of reported values, each with its own categories.",
+          "items": {
+            "$ref": "#/$defs/TrialResultClass"
+          },
+          "type": "array"
+        },
+        "denomUnitsSelected": {
+          "description": "Unit the registry selected for this characteristic's denominators.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "denoms": {
+          "description": "Number analyzed in each group for this characteristic, by unit.",
+          "items": {
+            "$ref": "#/$defs/TrialResultDenominator"
+          },
+          "type": "array"
+        },
+        "description": {
+          "description": "Registry description of the characteristic.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "dispersionType": {
+          "description": "Kind of spread reported with the values, such as a standard deviation.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "paramType": {
+          "description": "Kind of value reported, such as a count, a mean or a median.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "populationDescription": {
+          "description": "Who was analyzed for this characteristic, when it differs from the baseline\npopulation.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "description": "Title of the characteristic.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unitOfMeasure": {
+          "description": "Unit of the reported values.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "TrialEvent": {
+      "description": "One adverse-event term with its statistics by group.",
+      "properties": {
+        "assessmentType": {
+          "description": "Whether the events were collected systematically or not.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "notes": {
+          "description": "Registry note on the term.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "organSystem": {
+          "description": "Organ system the registry files the term under.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sourceVocabulary": {
+          "description": "Vocabulary the term comes from, such as a MedDRA version.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "stats": {
+          "description": "Statistics for each group.",
+          "items": {
+            "$ref": "#/$defs/TrialEventStats"
+          },
+          "type": "array"
+        },
+        "term": {
+          "description": "Adverse-event term, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "TrialEventGroup": {
+      "description": "One adverse-event group with the counts the registry reports for it; no rates are\nderived.",
+      "properties": {
+        "deathsNumAffected": {
+          "description": "Participants in the group who died, as reported.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "deathsNumAtRisk": {
+          "description": "Participants in the group at risk of death, as reported.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "description": {
+          "description": "Registry description of the group.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "description": "Registry group ID, such as EG000, that event statistics refer to.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "otherNumAffected": {
+          "description": "Participants in the group with another adverse event, as reported.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "otherNumAtRisk": {
+          "description": "Participants in the group at risk of another adverse event, as reported.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "seriousNumAffected": {
+          "description": "Participants in the group with a serious adverse event, as reported.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "seriousNumAtRisk": {
+          "description": "Participants in the group at risk of a serious adverse event, as reported.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "title": {
+          "description": "Title of the group.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "TrialEventStats": {
+      "description": "One group's counts for an adverse-event term, as reported.",
+      "properties": {
+        "groupId": {
+          "description": "Registry group ID the counts belong to.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "numAffected": {
+          "description": "Participants in the group with the event.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "numAtRisk": {
+          "description": "Participants in the group at risk of the event.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "numEvents": {
+          "description": "Number of events in the group.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "TrialFlowAchievement": {
+      "description": "Participants reaching a milestone in one flow group, as reported.",
+      "properties": {
+        "comment": {
+          "description": "Registry note on the count.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "groupId": {
+          "description": "Registry group ID the count belongs to.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "numSubjects": {
+          "description": "Participants reaching the milestone, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "numUnits": {
+          "description": "Units reaching the milestone when units are not participants, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "TrialFlowDrop": {
+      "description": "One reason participants did not complete a flow period.",
+      "properties": {
+        "comment": {
+          "description": "Registry note on the reason.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reasons": {
+          "description": "Participants leaving for this reason in each group.",
+          "items": {
+            "$ref": "#/$defs/TrialFlowReason"
+          },
+          "type": "array"
+        },
+        "type": {
+          "description": "Reason, such as Withdrawal by Subject, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "TrialFlowMilestone": {
+      "description": "One milestone of a flow period, such as STARTED, COMPLETED or NOT COMPLETED.",
+      "properties": {
+        "achievements": {
+          "description": "Participants reaching the milestone in each group.",
+          "items": {
+            "$ref": "#/$defs/TrialFlowAchievement"
+          },
+          "type": "array"
+        },
+        "comment": {
+          "description": "Registry note on the milestone.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "type": {
+          "description": "Milestone name, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "TrialFlowPeriod": {
+      "description": "One participant-flow period; counts are never summed or subtracted.",
+      "properties": {
+        "dropWithdraws": {
+          "description": "Reasons participants did not complete the period.",
+          "items": {
+            "$ref": "#/$defs/TrialFlowDrop"
+          },
+          "type": "array"
+        },
+        "milestones": {
+          "description": "Milestones of the period, such as started and completed.",
+          "items": {
+            "$ref": "#/$defs/TrialFlowMilestone"
+          },
+          "type": "array"
+        },
+        "title": {
+          "description": "Title of the period, such as Overall Study.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "TrialFlowReason": {
+      "description": "Participants leaving for one reason in one flow group, as reported.",
+      "properties": {
+        "comment": {
+          "description": "Registry note on the count.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "groupId": {
+          "description": "Registry group ID the count belongs to.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "numSubjects": {
+          "description": "Participants leaving for the reason, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "TrialParticipantFlow": {
+      "description": "Participant-flow notes; the flow's groups and periods are records of their own.",
+      "properties": {
+        "preAssignmentDetails": {
+          "description": "What happened between enrollment and assignment to a group, in the registry's words.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "recruitmentDetails": {
+          "description": "Where and when participants were recruited, in the registry's words.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "typeUnitsAnalyzed": {
+          "description": "Units counted when they are not participants, such as eyes or lesions.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "TrialPostedOutcome": {
+      "description": "One posted outcome measure with its groups, denominators, values and analyses.",
+      "properties": {
+        "analyses": {
+          "description": "Statistical analyses posted for this measure.",
+          "items": {
+            "$ref": "#/$defs/TrialResultAnalysis"
+          },
+          "type": "array"
+        },
+        "calculatePct": {
+          "description": "Whether the registry asks for percentages to be shown beside counts.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "classes": {
+          "description": "Rows of reported values, each with its own categories.",
+          "items": {
+            "$ref": "#/$defs/TrialResultClass"
+          },
+          "type": "array"
+        },
+        "denomUnits": {
+          "description": "Unit of the denominators, such as participants.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "denoms": {
+          "description": "Number analyzed in each group, by unit.",
+          "items": {
+            "$ref": "#/$defs/TrialResultDenominator"
+          },
+          "type": "array"
+        },
+        "description": {
+          "description": "Registry description of what the measure is and how it was assessed.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "dispersionType": {
+          "description": "Kind of spread reported with the values, such as a standard deviation or a confidence\ninterval.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "groups": {
+          "description": "Groups compared in this measure.",
+          "items": {
+            "$ref": "#/$defs/TrialResultGroup"
+          },
+          "type": "array"
+        },
+        "paramType": {
+          "description": "Kind of value reported, such as a count, a mean or a median.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "populationDescription": {
+          "description": "Who was analyzed for this measure, in the registry's words.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reportingStatus": {
+          "description": "Whether data for the measure were posted or not posted.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "timeFrame": {
+          "description": "When the measure was assessed, in the registry's words.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "description": "Title of the outcome measure.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "type": {
+          "description": "Registry collection of the measure, such as PRIMARY or SECONDARY.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "typeUnits": {
+          "description": "Units analyzed when they are not participants, such as eyes or lesions.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unitOfMeasure": {
+          "description": "Unit of the reported values.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "TrialResultAnalysis": {
+      "description": "One posted statistical analysis and the groups it compares, as reported.",
+      "properties": {
+        "ciLowerLimit": {
+          "description": "Reported lower limit of the confidence interval, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ciLowerLimitComment": {
+          "description": "Registry note on the lower limit, such as why it was not estimable.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ciNumSides": {
+          "description": "Whether the interval is one-sided or two-sided.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ciPctValue": {
+          "description": "Confidence level of the interval, in percent, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ciUpperLimit": {
+          "description": "Reported upper limit of the confidence interval, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ciUpperLimitComment": {
+          "description": "Registry note on the upper limit, such as why it was not estimable.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "dispersionType": {
+          "description": "Kind of spread reported with the estimate.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "dispersionValue": {
+          "description": "Reported spread of the estimate, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "estimateComment": {
+          "description": "Registry note on the estimate.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "groupDescription": {
+          "description": "Registry description of the comparison groups.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "groupIds": {
+          "description": "Registry group IDs the analysis compares.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "nonInferiorityComment": {
+          "description": "Registry note on the non-inferiority or equivalence margin.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nonInferiorityType": {
+          "description": "Kind of hypothesis, such as superiority or non-inferiority.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "otherAnalysisDescription": {
+          "description": "Registry description of an analysis that fits none of the structured fields.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pValue": {
+          "description": "Reported p-value, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pValueComment": {
+          "description": "Registry note on the p-value, such as an adjustment.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "paramType": {
+          "description": "Kind of estimate, such as a hazard ratio or an odds ratio.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "paramValue": {
+          "description": "Reported estimate, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "statisticalComment": {
+          "description": "Registry note on the statistical method.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "statisticalMethod": {
+          "description": "Statistical test or method, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "TrialResultCategory": {
+      "description": "One category of a row, such as a response level, with its values by group.",
+      "properties": {
+        "measurements": {
+          "description": "Values reported for each group.",
+          "items": {
+            "$ref": "#/$defs/TrialResultMeasurement"
+          },
+          "type": "array"
+        },
+        "title": {
+          "description": "Title of the category, absent when the row has a single category.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "TrialResultClass": {
+      "description": "One row of reported values, such as a subgroup or a time point; never regrouped.",
+      "properties": {
+        "categories": {
+          "description": "Categories of the row, each holding its values by group.",
+          "items": {
+            "$ref": "#/$defs/TrialResultCategory"
+          },
+          "type": "array"
+        },
+        "denoms": {
+          "description": "Number analyzed in each group for this row, when it differs from the measure's.",
+          "items": {
+            "$ref": "#/$defs/TrialResultDenominator"
+          },
+          "type": "array"
+        },
+        "title": {
+          "description": "Title of the row, absent when the measure has a single row.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "TrialResultCount": {
+      "description": "One group's reported count, kept as the registry's string.",
+      "properties": {
+        "groupId": {
+          "description": "Registry group ID the count belongs to.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "value": {
+          "description": "Reported count, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "TrialResultDenominator": {
+      "description": "Number analyzed in each group for one unit, as reported.",
+      "properties": {
+        "counts": {
+          "description": "Count for each group.",
+          "items": {
+            "$ref": "#/$defs/TrialResultCount"
+          },
+          "type": "array"
+        },
+        "units": {
+          "description": "Unit that was counted, such as participants.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "TrialResultGroup": {
+      "description": "One arm or comparison group of the posted results, named by its group ID.",
+      "properties": {
+        "description": {
+          "description": "Registry description of the group.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "description": "Registry group ID, such as OG000, that values and counts refer to.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "description": "Title of the group.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "TrialResultMeasurement": {
+      "description": "One group's reported value with its spread or limits; the strings are never recomputed.",
+      "properties": {
+        "comment": {
+          "description": "Registry note on the value, such as why it was not estimable.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "groupId": {
+          "description": "Registry group ID the value belongs to.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lowerLimit": {
+          "description": "Reported lower limit of a range or interval, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "spread": {
+          "description": "Reported spread, such as a standard deviation, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "upperLimit": {
+          "description": "Reported upper limit of a range or interval, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "value": {
+          "description": "Reported value, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    }
+  },
+  "$id": "biodata.trial-result-record/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One whole record of a trial's posted results: outcomes first, then participant flow,\nbaseline, and adverse-event scope, groups, serious and other terms.",
+  "oneOf": [
+    {
+      "description": "Posted outcome measure, including group denominators, values and analyses.",
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/TrialPostedOutcome",
+          "description": "Posted outcome measure, including group denominators, values and analyses."
+        },
+        "record": {
+          "const": "outcome",
+          "description": "Selects which kind of posted trial-results record this object holds. This branch uses `outcome`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record",
+        "data"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Recruitment and pre-assignment notes for the participant flow.",
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/TrialParticipantFlow",
+          "description": "Recruitment and pre-assignment notes for the participant flow."
+        },
+        "record": {
+          "const": "participant-flow",
+          "description": "Selects which kind of posted trial-results record this object holds. This branch uses `participant-flow`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record",
+        "data"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "One participant-flow arm, named by the group IDs in the flow periods.",
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/TrialResultGroup",
+          "description": "One participant-flow arm, named by the group IDs in the flow periods."
+        },
+        "record": {
+          "const": "flow-group",
+          "description": "Selects which kind of posted trial-results record this object holds. This branch uses `flow-group`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record",
+        "data"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "One flow period: started, completed and not completed by arm, with reasons.",
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/TrialFlowPeriod",
+          "description": "One flow period: started, completed and not completed by arm, with reasons."
+        },
+        "record": {
+          "const": "flow-period",
+          "description": "Selects which kind of posted trial-results record this object holds. This branch uses `flow-period`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record",
+        "data"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Baseline analysis population and its participant counts by group.",
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/TrialBaseline",
+          "description": "Baseline analysis population and its participant counts by group."
+        },
+        "record": {
+          "const": "baseline",
+          "description": "Selects which kind of posted trial-results record this object holds. This branch uses `baseline`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record",
+        "data"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "One baseline group, named by the group IDs in the baseline measures.",
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/TrialResultGroup",
+          "description": "One baseline group, named by the group IDs in the baseline measures."
+        },
+        "record": {
+          "const": "baseline-group",
+          "description": "Selects which kind of posted trial-results record this object holds. This branch uses `baseline-group`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record",
+        "data"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "One baseline characteristic with its values by group.",
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/TrialBaselineMeasure",
+          "description": "One baseline characteristic with its values by group."
+        },
+        "record": {
+          "const": "baseline-measure",
+          "description": "Selects which kind of posted trial-results record this object holds. This branch uses `baseline-measure`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record",
+        "data"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Adverse-event collection scope.",
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/TrialAdverseEvents",
+          "description": "Adverse-event collection scope."
+        },
+        "record": {
+          "const": "adverse-events",
+          "description": "Selects which kind of posted trial-results record this object holds. This branch uses `adverse-events`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record",
+        "data"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "One adverse-event group with its reported counts.",
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/TrialEventGroup",
+          "description": "One adverse-event group with its reported counts."
+        },
+        "record": {
+          "const": "adverse-event-group",
+          "description": "Selects which kind of posted trial-results record this object holds. This branch uses `adverse-event-group`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record",
+        "data"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "One serious adverse-event term with its group statistics.",
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/TrialEvent",
+          "description": "One serious adverse-event term with its group statistics."
+        },
+        "record": {
+          "const": "serious-event",
+          "description": "Selects which kind of posted trial-results record this object holds. This branch uses `serious-event`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record",
+        "data"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "One other (not serious) adverse-event term with its group statistics.",
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/TrialEvent",
+          "description": "One other (not serious) adverse-event term with its group statistics."
+        },
+        "record": {
+          "const": "other-event",
+          "description": "Selects which kind of posted trial-results record this object holds. This branch uses `other-event`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record",
+        "data"
+      ],
+      "type": "object"
+    }
+  ],
+  "title": "TrialResultRecord"
+}

@@ -1,0 +1,18 @@
+{
+  "$id": "biodata.drug-recall-classification/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "FDA's recall classification as published, with no local ranking.",
+  "enum": [
+    "Class I",
+    "Class II",
+    "Class III"
+  ],
+  "title": "DrugRecallClassification",
+  "type": "string",
+  "x-enum-descriptions": [
+    " FDA's Class I.",
+    " FDA's Class II.",
+    " FDA's Class III."
+  ],
+  "x-enum-open": true
+}

@@ -1,0 +1,61 @@
+{
+  "$defs": {
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.protein-chembl-target/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One ChEMBL single-protein target; its totals are ChEMBL's own counts, not rows a consumer read.",
+  "properties": {
+    "activity_count": {
+      "description": "Activity records ChEMBL lists for this target.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "assay_count": {
+      "description": "Assays ChEMBL lists for this target.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "id": {
+      "$ref": "#/$defs/Text",
+      "description": "ChEMBL target ID, such as CHEMBL3105."
+    },
+    "name": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "ChEMBL preferred target name."
+    },
+    "organism": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Species of the target as ChEMBL names it, such as Homo sapiens."
+    }
+  },
+  "required": [
+    "id",
+    "assay_count",
+    "activity_count"
+  ],
+  "title": "ProteinChemblTarget",
+  "type": "object"
+}

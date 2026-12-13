@@ -1,0 +1,55 @@
+{
+  "$defs": {
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.clin-gen-actionability-pair/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A published outcome-intervention pair and its working group scores.",
+  "properties": {
+    "effectiveness": {
+      "$ref": "#/$defs/Text",
+      "description": "Effectiveness score and evidence grade as published."
+    },
+    "intervention": {
+      "$ref": "#/$defs/Text",
+      "description": "Intervention the working group scored for that outcome."
+    },
+    "likelihood": {
+      "$ref": "#/$defs/Text",
+      "description": "Likelihood score and evidence grade as published."
+    },
+    "nature_of_intervention": {
+      "$ref": "#/$defs/Text",
+      "description": "Score for how burdensome or risky the intervention is, as published."
+    },
+    "outcome": {
+      "$ref": "#/$defs/Text",
+      "description": "Health outcome the working group scored."
+    },
+    "overall": {
+      "$ref": "#/$defs/Text",
+      "description": "Total score and evidence grades as published."
+    },
+    "severity": {
+      "$ref": "#/$defs/Text",
+      "description": "Severity score as published."
+    }
+  },
+  "required": [
+    "outcome",
+    "intervention",
+    "severity",
+    "likelihood",
+    "nature_of_intervention",
+    "effectiveness",
+    "overall"
+  ],
+  "title": "ClinGenActionabilityPair",
+  "type": "object"
+}

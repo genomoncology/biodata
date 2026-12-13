@@ -1,0 +1,43 @@
+{
+  "$defs": {
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.protein-function/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One whole source function paragraph and its own evidence.",
+  "properties": {
+    "evidence": {
+      "description": "All evidence references supplied for this text.",
+      "items": {
+        "$ref": "#/$defs/Text"
+      },
+      "type": "array"
+    },
+    "molecule": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Molecule label specifying which protein or isoform this comment applies to."
+    },
+    "text": {
+      "$ref": "#/$defs/Text",
+      "description": "Complete text of the comment from the protein database."
+    }
+  },
+  "required": [
+    "text"
+  ],
+  "title": "ProteinFunction",
+  "type": "object"
+}

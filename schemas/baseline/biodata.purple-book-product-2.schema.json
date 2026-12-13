@@ -1,0 +1,229 @@
+{
+  "$defs": {
+    "DrugId": {
+      "description": "A published native drug record identifier, without a consumer source prefix.",
+      "pattern": "^(?:[A-Z][A-Z0-9_.-]*:)?[A-Za-z0-9][A-Za-z0-9_.-]*(/[A-Za-z0-9_.-]+)*$",
+      "type": "string"
+    },
+    "PurpleBookDesignationCount": {
+      "description": "How many of an application's matching presentations carry one FDA designation; a designation outside the\nlisted license types is kept as published.",
+      "properties": {
+        "count": {
+          "description": "Presentations carrying this designation.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "license_type": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PurpleBookLicense"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Published FDA designation, when it is one of the listed license types."
+        },
+        "unlisted_license_type": {
+          "description": "A designation FDA prints that is not one of the listed license types, kept as published while license_type stays empty.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "count"
+      ],
+      "type": "object"
+    },
+    "PurpleBookLicense": {
+      "description": "FDA's published license type for one Purple Book presentation.",
+      "enum": [
+        "351(a)",
+        "351(k) Biosimilar",
+        "351(k) Interchangeable"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " FDA lists the presentation under a standalone license.",
+        " FDA lists the presentation as biosimilar.",
+        " FDA lists the presentation as interchangeable."
+      ],
+      "x-enum-open": true
+    },
+    "PurpleBookReference": {
+      "description": "One reference product FDA names for a set of presentations, with the applications its names match.",
+      "properties": {
+        "bla": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DrugId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "BLA when the name pair identifies a single reference application."
+        },
+        "bla_candidates": {
+          "description": "Candidate BLAs when several applications share the published names.",
+          "items": {
+            "$ref": "#/$defs/DrugId"
+          },
+          "type": "array"
+        },
+        "name": {
+          "description": "FDA proprietary name of the reference product.",
+          "type": "string"
+        },
+        "proper_name": {
+          "description": "FDA proper name of the reference product.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "proper_name"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "biodata.purple-book-product/2",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One licensed application in a Purple Book release, summarizing its matching presentations' names, designations and dates.",
+  "properties": {
+    "applicant": {
+      "description": "FDA applicant, when the release records one.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "approval_date_unreported": {
+      "description": "Presentations with no approval date, when other presentations have one.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "approval_dates": {
+      "description": "Distinct approval date cells when presentations differ or a cell cannot be ordered.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "bla": {
+      "$ref": "#/$defs/DrugId",
+      "description": "FDA application number."
+    },
+    "designations": {
+      "description": "Count of presentations under each FDA designation.",
+      "items": {
+        "$ref": "#/$defs/PurpleBookDesignationCount"
+      },
+      "type": "array"
+    },
+    "earliest_approval_date": {
+      "description": "Earliest approval date FDA prints among the matching presentations.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "earliest_interchangeability_date": {
+      "description": "Earliest interchangeability approval date FDA prints among the matching presentations.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "first_interchangeable_exclusivity_expiration_unreported": {
+      "description": "Presentations without an exclusivity expiration date, when other presentations have one.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "first_interchangeable_exclusivity_expirations": {
+      "description": "Distinct first interchangeable exclusivity expiration dates FDA prints.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "interchangeability_date_unreported": {
+      "description": "Presentations with no interchangeability date, when other presentations have one.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "interchangeability_dates": {
+      "description": "Distinct interchangeability date cells when presentations differ or a cell cannot be ordered.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "name": {
+      "description": "Proprietary name on the first matching FDA product number.",
+      "type": "string"
+    },
+    "other_applicants": {
+      "description": "Other applicants FDA lists on matching presentations.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "other_names": {
+      "description": "Other proprietary names FDA lists under this application.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "other_proper_names": {
+      "description": "Other proper names FDA lists under this application.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "presentation_count": {
+      "description": "Number of matching presentations.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "proper_name": {
+      "description": "Proper name on the first matching FDA product number.",
+      "type": "string"
+    },
+    "references": {
+      "description": "The reference products for this application when its presentations name several.",
+      "items": {
+        "$ref": "#/$defs/PurpleBookReference"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "bla",
+    "name",
+    "proper_name",
+    "presentation_count",
+    "designations"
+  ],
+  "title": "PurpleBookProduct",
+  "type": "object"
+}

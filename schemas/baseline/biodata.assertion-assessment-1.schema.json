@@ -1,0 +1,117 @@
+{
+  "$defs": {
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.assertion-assessment/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One criterion assessment in an evidence-repository document; its labels and identifiers stay independent.",
+  "properties": {
+    "criterion": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Criterion code, such as an ACMG/AMP criterion, as the document writes it."
+    },
+    "criterion_id": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Identifier the document gives for the criterion."
+    },
+    "criterion_iri": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "IRI the document gives for the criterion."
+    },
+    "default_strength": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The criterion's default strength, distinct from any applied evidence strength."
+    },
+    "default_strength_id": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Identifier of the criterion's default strength; not an applied evidence strength."
+    },
+    "default_strength_iri": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "IRI of the criterion's default strength."
+    },
+    "outcome": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Assessment outcome wording, such as met or not met."
+    },
+    "outcome_id": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Outcome identifier the document gives, kept even when it conflicts with the wording."
+    },
+    "outcome_iri": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Outcome IRI the document gives."
+    }
+  },
+  "title": "AssertionAssessment",
+  "type": "object"
+}

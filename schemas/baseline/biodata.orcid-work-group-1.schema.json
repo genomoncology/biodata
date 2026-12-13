@@ -1,0 +1,289 @@
+{
+  "$defs": {
+    "IdentifierNamespace": {
+      "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "OrcidAssertionSource": {
+      "description": "Source and assertion origin remain distinct provider claims.",
+      "properties": {
+        "assertion_origin_client_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OrcidClientId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Identifier of the client application identified as the assertion's origin."
+        },
+        "assertion_origin_name": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Name displayed for the origin of the work assertion."
+        },
+        "assertion_origin_orcid": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OrcidId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "ORCID iD of the person identified as the origin of the assertion."
+        },
+        "source_client_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OrcidClientId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Identifier of the ORCID client application that supplied the assertion."
+        },
+        "source_name": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Name displayed for the person or application supplying the assertion."
+        },
+        "source_orcid": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OrcidId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "ORCID iD of the person who supplied the work assertion."
+        }
+      },
+      "type": "object"
+    },
+    "OrcidClientId": {
+      "description": "A checked native ORCID client application identifier. The parser additionally validates ORCID checksums for legacy numeric identifiers.",
+      "pattern": "^(APP-[A-Z0-9]{16}|[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X])$",
+      "type": "string"
+    },
+    "OrcidExternalId": {
+      "description": "Identifier for a work in a database outside ORCID, with its relationship to the work.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Text",
+          "description": "Identifier as written in the external database's scheme."
+        },
+        "namespace": {
+          "$ref": "#/$defs/IdentifierNamespace",
+          "description": "Identifier scheme assigned in ORCID's `external-id-type`, such as DOI."
+        },
+        "relationship": {
+          "$ref": "#/$defs/Text",
+          "description": "How the identifier relates to the work, such as identifying the work itself or a containing work."
+        },
+        "url": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Link to the record named by the external identifier.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "namespace",
+        "id"
+      ],
+      "type": "object",
+      "x-identifier": true
+    },
+    "OrcidId": {
+      "description": "A checksummed ORCID iD, identifying only the requested ORCID record. The parser additionally validates the ISO 7064 checksum.",
+      "pattern": "^[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X]$",
+      "type": "string"
+    },
+    "OrcidPublicVisibility": {
+      "description": "Only public source visibility is admitted; legacy uppercase is an alias.",
+      "enum": [
+        "public",
+        "PUBLIC"
+      ],
+      "type": "string"
+    },
+    "OrcidWorkAssertion": {
+      "description": "One public work summary within an ORCID work group. Each summary remains a separate assertion.",
+      "properties": {
+        "display_index": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Display order value stored as text in the assertion."
+        },
+        "external_ids": {
+          "description": "External work identifiers attached to this assertion, in source order.",
+          "items": {
+            "$ref": "#/$defs/OrcidExternalId"
+          },
+          "type": "array"
+        },
+        "journal_title": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Name of the journal that published this work."
+        },
+        "publication_date": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PartialDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Publication date with the stated year, month or day precision."
+        },
+        "put_code": {
+          "description": "Source assertion identifier scoped to this ORCID record.",
+          "format": "uint64",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OrcidAssertionSource"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Attribution for the submitter and origin of the assertion."
+        },
+        "subtitle": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Subtitle of the work in this ORCID summary."
+        },
+        "title": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Title given to the work in this ORCID summary."
+        },
+        "translated_title": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Translated title supplied for this work."
+        },
+        "url": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Web address given for the work in the summary.",
+          "format": "uri"
+        },
+        "visibility": {
+          "$ref": "#/$defs/OrcidPublicVisibility",
+          "description": "Only public assertions belong to this product."
+        },
+        "work_type": {
+          "$ref": "#/$defs/Text",
+          "description": "ORCID's classification of the work, such as journal article or dataset."
+        }
+      },
+      "required": [
+        "put_code",
+        "visibility"
+      ],
+      "type": "object"
+    },
+    "PartialDate": {
+      "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
+      "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.orcid-work-group/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "An ORCID work group containing one or more assertions about a work.",
+  "properties": {
+    "assertions": {
+      "description": "Public summaries in the order listed by ORCID within the group.",
+      "items": {
+        "$ref": "#/$defs/OrcidWorkAssertion"
+      },
+      "type": "array"
+    },
+    "external_ids": {
+      "description": "External identifiers attached to the group itself, in source order.",
+      "items": {
+        "$ref": "#/$defs/OrcidExternalId"
+      },
+      "type": "array"
+    }
+  },
+  "title": "OrcidWorkGroup",
+  "type": "object"
+}

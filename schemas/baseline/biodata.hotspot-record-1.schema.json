@@ -1,0 +1,84 @@
+{
+  "$defs": {
+    "GeneSymbol": {
+      "description": "Source spelling of a gene symbol, with ASCII case-insensitive identity.",
+      "pattern": "^[A-Za-z][A-Za-z0-9._/@-]{0,254}$",
+      "type": "string"
+    },
+    "HotspotAlternate": {
+      "description": "One alternate amino acid and the count Cancer Hotspots reports for it.",
+      "properties": {
+        "amino_acid": {
+          "$ref": "#/$defs/Text",
+          "description": "Alternate amino acid as Cancer Hotspots spells it."
+        },
+        "count": {
+          "description": "Count Cancer Hotspots reports, with no frequency derived from it.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "amino_acid"
+      ],
+      "type": "object"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.hotspot-record/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Tumor counts Cancer Hotspots reports for one gene, transcript and residue.",
+  "properties": {
+    "alternates": {
+      "description": "Alternate amino acids Cancer Hotspots reports at this residue, with their counts.",
+      "items": {
+        "$ref": "#/$defs/HotspotAlternate"
+      },
+      "type": "array"
+    },
+    "gene": {
+      "$ref": "#/$defs/GeneSymbol",
+      "description": "Gene as Cancer Hotspots states it."
+    },
+    "residue": {
+      "$ref": "#/$defs/Text",
+      "description": "Residue label as Cancer Hotspots spells it; no genomic allele is inferred from it."
+    },
+    "transcript": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Transcript as Cancer Hotspots spells it, with no accession version inferred."
+    },
+    "tumor_count": {
+      "description": "Number of tumors Cancer Hotspots reports with a change at this residue.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "gene",
+    "residue"
+  ],
+  "title": "HotspotRecord",
+  "type": "object"
+}

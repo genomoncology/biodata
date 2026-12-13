@@ -1,0 +1,10 @@
+{
+  "$id": "biodata.alpha-genome-data-type/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "How AlphaGenome stores the scalars of a score tensor.",
+  "enum": [
+    "DATA_TYPE_FLOAT32"
+  ],
+  "title": "AlphaGenomeDataType",
+  "type": "string"
+}

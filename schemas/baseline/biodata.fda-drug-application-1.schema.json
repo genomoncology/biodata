@@ -1,0 +1,8 @@
+{
+  "$id": "biodata.fda-drug-application/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Cell-owned drug application preserving native NDA/BLA prefix and leading zeros.",
+  "pattern": "^(NDA|BLA)[0-9]{6}$",
+  "title": "FdaDrugApplication",
+  "type": "string"
+}

@@ -1,0 +1,28 @@
+{
+  "$defs": {
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.author-list/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The author names one paper's citation record states, in its order; equal names are not\ntaken to be one person. `Article` holds the same list with the rest of the paper.",
+  "properties": {
+    "authors": {
+      "description": "Author names as the citation source writes them, in source order; a consumer may show\nonly the first ones of a long list.",
+      "items": {
+        "$ref": "#/$defs/Text"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "authors"
+  ],
+  "title": "AuthorList",
+  "type": "object"
+}

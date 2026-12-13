@@ -1,0 +1,8 @@
+{
+  "$id": "biodata.gwas-trait-id/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Native ontology identifier; namespaces are preserved without an EFO restriction.",
+  "pattern": "^[A-Za-z0-9]+[_:][A-Za-z0-9_-]+$",
+  "title": "GwasTraitId",
+  "type": "string"
+}

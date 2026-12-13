@@ -1,0 +1,7 @@
+{
+  "$id": "biodata.clinvar-classification-type/2",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Native publisher vocabulary; new values are retained unchanged. Known values: germline; somatic_clinical_impact; oncogenicity; unclassified; ",
+  "title": "ClassificationType",
+  "type": "string"
+}

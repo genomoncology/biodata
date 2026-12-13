@@ -1,0 +1,12 @@
+{
+  "$id": "biodata.population-data-type/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Dataset sequencing sample set.",
+  "enum": [
+    "exomes",
+    "genomes",
+    "joint"
+  ],
+  "title": "PopulationDataType",
+  "type": "string"
+}

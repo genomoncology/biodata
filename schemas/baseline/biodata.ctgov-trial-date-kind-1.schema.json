@@ -1,0 +1,11 @@
+{
+  "$id": "biodata.ctgov-trial-date-kind/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Registry date qualifier, without local interpretation.",
+  "enum": [
+    "ACTUAL",
+    "ESTIMATED"
+  ],
+  "title": "TrialDateKind",
+  "type": "string"
+}

@@ -1,0 +1,29 @@
+{
+  "$id": "biodata.hgvs-distance/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A positive distance or an unknown distance.",
+  "oneOf": [
+    {
+      "additionalProperties": false,
+      "description": "The stated distance.",
+      "properties": {
+        "known": {
+          "description": "The stated distance.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "known"
+      ],
+      "type": "object"
+    },
+    {
+      "const": "unknown",
+      "description": "`?`.",
+      "type": "string"
+    }
+  ],
+  "title": "Distance"
+}

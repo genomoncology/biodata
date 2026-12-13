@@ -1,0 +1,55 @@
+{
+  "$defs": {
+    "MeshQualifier": {
+      "description": "A qualifier attached to a MeSH descriptor.",
+      "properties": {
+        "major": {
+          "description": "Qualifier major-topic flag.",
+          "type": "boolean"
+        },
+        "name": {
+          "$ref": "#/$defs/Text",
+          "description": "Source qualifier."
+        }
+      },
+      "required": [
+        "name",
+        "major"
+      ],
+      "type": "object"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.mesh-heading/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A MeSH descriptor and its qualifiers retain their independent major-topic flags.",
+  "properties": {
+    "descriptor": {
+      "$ref": "#/$defs/Text",
+      "description": "Medical Subject Headings term assigned to the article."
+    },
+    "major": {
+      "description": "Descriptor major-topic flag.",
+      "type": "boolean"
+    },
+    "qualifiers": {
+      "description": "Subheadings that narrow the meaning of the assigned MeSH term.",
+      "items": {
+        "$ref": "#/$defs/MeshQualifier"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "descriptor",
+    "major"
+  ],
+  "title": "MeshHeading",
+  "type": "object"
+}

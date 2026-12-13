@@ -1,0 +1,15 @@
+{
+  "$id": "biodata.alteration-mmr/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A stated DNA mismatch repair finding.",
+  "enum": [
+    "deficient",
+    "proficient"
+  ],
+  "title": "Mmr",
+  "type": "string",
+  "x-enum-descriptions": [
+    "Deficient DNA Mismatch Repair (dMMR)",
+    "Proficient DNA Mismatch Repair (pMMR)"
+  ]
+}

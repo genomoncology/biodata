@@ -1,0 +1,15 @@
+{
+  "$id": "biodata.alteration-effect/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A stated effect without inferring it from sequence.",
+  "enum": [
+    "activating",
+    "inactivating"
+  ],
+  "title": "Effect",
+  "type": "string",
+  "x-enum-descriptions": [
+    "Activating",
+    "Inactivating"
+  ]
+}

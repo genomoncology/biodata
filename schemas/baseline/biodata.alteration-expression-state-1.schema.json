@@ -1,0 +1,29 @@
+{
+  "$id": "biodata.alteration-expression-state/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The stated expression result.",
+  "enum": [
+    "high",
+    "low",
+    "absent",
+    "over",
+    "deficient",
+    "positive",
+    "negative",
+    "equivocal",
+    "expression"
+  ],
+  "title": "ExpressionState",
+  "type": "string",
+  "x-enum-descriptions": [
+    "High Expression",
+    "Low Expression",
+    "No Expression",
+    "Overexpression",
+    "Deficient Expression",
+    "Positive",
+    "Negative",
+    "Equivocal",
+    "Expression"
+  ]
+}

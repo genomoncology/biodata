@@ -1,0 +1,243 @@
+{
+  "$defs": {
+    "DrugFdaIngredient": {
+      "description": "One active ingredient and its strength as Drugs@FDA lists them, without normalization.",
+      "properties": {
+        "name": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Ingredient name as listed."
+        },
+        "strength": {
+          "$ref": "#/$defs/Text",
+          "description": "Strength wording as listed."
+        }
+      },
+      "type": "object"
+    },
+    "DrugFdaLatestSubmission": {
+      "description": "An application's most recent dated submission as Drugs@FDA states it; often a labeling or efficacy supplement.",
+      "properties": {
+        "date": {
+          "$ref": "#/$defs/PartialDate",
+          "description": "Submission status date."
+        },
+        "status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Submission status, such as AP."
+        },
+        "submission_class_code": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Submission class code, such as EFFICACY or LABELING."
+        },
+        "submission_number": {
+          "$ref": "#/$defs/Text",
+          "description": "Submission number, scoped by application and type."
+        },
+        "submission_type": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Submission type, such as ORIG or SUPPL."
+        }
+      },
+      "required": [
+        "date",
+        "submission_number"
+      ],
+      "type": "object"
+    },
+    "DrugFdaOriginalApproval": {
+      "description": "An application's original approval as Drugs@FDA states it.",
+      "properties": {
+        "date": {
+          "$ref": "#/$defs/PartialDate",
+          "description": "Submission status date of the original submission."
+        },
+        "submission_number": {
+          "$ref": "#/$defs/Text",
+          "description": "Drugs@FDA's sequence number for the original submission within its application."
+        }
+      },
+      "required": [
+        "date",
+        "submission_number"
+      ],
+      "type": "object"
+    },
+    "DrugFdaProduct": {
+      "description": "One product listed within a Drugs@FDA application, as Drugs@FDA states it.",
+      "properties": {
+        "active_ingredients": {
+          "description": "Every listed active ingredient with its strength.",
+          "items": {
+            "$ref": "#/$defs/DrugFdaIngredient"
+          },
+          "type": "array"
+        },
+        "brand_name": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Brand name as Drugs@FDA words it, without inferred ingredient equivalence."
+        },
+        "dosage_form": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Dosage form as listed."
+        },
+        "marketing_status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Product marketing status, independent of submission history."
+        },
+        "product_number": {
+          "$ref": "#/$defs/Text",
+          "description": "Product number, scoped by its application."
+        },
+        "reference_drug": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Reference listed drug designation as published."
+        },
+        "reference_standard": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Reference standard designation as published, when supplied."
+        },
+        "route": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Route of administration as listed."
+        },
+        "te_code": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Therapeutic equivalence code, when supplied."
+        }
+      },
+      "required": [
+        "product_number"
+      ],
+      "type": "object"
+    },
+    "PartialDate": {
+      "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
+      "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.drug-fda-application/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One Drugs@FDA application as a search row summarizes it: the brand its products share,\nits products, and its latest and original submissions.",
+  "properties": {
+    "latest_submission": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DrugFdaLatestSubmission"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The submission with the latest status date; omitted when no submission is dated."
+    },
+    "name": {
+      "$ref": "#/$defs/Text",
+      "description": "Exact brand wording shared by every product; omitted for zero or differing brands."
+    },
+    "original_approval": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DrugFdaOriginalApproval"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The earliest approved original (ORIG, status AP) submission; omitted when there is none."
+    },
+    "products": {
+      "description": "Every product the application lists, in Drugs@FDA's order.",
+      "items": {
+        "$ref": "#/$defs/DrugFdaProduct"
+      },
+      "type": "array"
+    }
+  },
+  "title": "DrugFdaApplication",
+  "type": "object"
+}

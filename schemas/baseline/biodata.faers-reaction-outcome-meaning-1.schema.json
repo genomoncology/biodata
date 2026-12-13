@@ -1,0 +1,25 @@
+{
+  "$id": "biodata.faers-reaction-outcome-meaning/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Meaning of FDA FAERS's `reactionoutcome` code.",
+  "enum": [
+    "recovered",
+    "recovering",
+    "not_recovered",
+    "recovered_with_sequelae",
+    "fatal",
+    "unknown",
+    "unrecognized"
+  ],
+  "title": "FaersReactionOutcomeMeaning",
+  "type": "string",
+  "x-enum-descriptions": [
+    " Code 1: Recovered/resolved.",
+    " Code 2: Recovering/resolving.",
+    " Code 3: Not recovered/not resolved.",
+    " Code 4: Recovered/resolved with sequelae (consequent health issues).",
+    " Code 5: Fatal.",
+    " Code 6: Unknown.",
+    " Any other code, including an empty string."
+  ]
+}

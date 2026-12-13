@@ -1,0 +1,21 @@
+{
+  "$id": "biodata.alteration-comparison/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "An exact score comparison.",
+  "enum": [
+    "less_or_equal",
+    "greater_or_equal",
+    "equal",
+    "less",
+    "greater"
+  ],
+  "title": "Comparison",
+  "type": "string",
+  "x-enum-descriptions": [
+    "<=",
+    ">=",
+    "=",
+    "<",
+    ">"
+  ]
+}

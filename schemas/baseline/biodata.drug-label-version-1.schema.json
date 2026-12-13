@@ -1,0 +1,65 @@
+{
+  "$defs": {
+    "PartialDate": {
+      "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
+      "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.drug-label-version/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One label version a regulator archives for an application: the supplement whose approval it came with, and its documents.",
+  "properties": {
+    "approved": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PartialDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Status date the regulator gives the supplement's approval."
+    },
+    "label": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Web address of the label document archived for the supplement.",
+      "format": "uri"
+    },
+    "letter": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Web address of the approval letter archived for the supplement.",
+      "format": "uri"
+    },
+    "submission": {
+      "$ref": "#/$defs/Text",
+      "description": "Submission type and number, such as `SUPPL 4`."
+    }
+  },
+  "required": [
+    "submission"
+  ],
+  "title": "DrugLabelVersion",
+  "type": "object"
+}

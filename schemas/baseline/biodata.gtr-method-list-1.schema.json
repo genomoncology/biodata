@@ -1,0 +1,12 @@
+{
+  "$id": "biodata.gtr-method-list/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The three separately supplied lists of test method categories, methods and platforms.",
+  "enum": [
+    "method_categories",
+    "methods",
+    "platforms"
+  ],
+  "title": "GtrMethodList",
+  "type": "string"
+}

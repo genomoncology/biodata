@@ -1,0 +1,169 @@
+{
+  "$defs": {
+    "AssertionAssessment": {
+      "description": "One criterion assessment in an evidence-repository document; its labels and identifiers stay independent.",
+      "properties": {
+        "criterion": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Criterion code, such as an ACMG/AMP criterion, as the document writes it."
+        },
+        "criterion_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Identifier the document gives for the criterion."
+        },
+        "criterion_iri": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "IRI the document gives for the criterion."
+        },
+        "default_strength": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The criterion's default strength, distinct from any applied evidence strength."
+        },
+        "default_strength_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Identifier of the criterion's default strength; not an applied evidence strength."
+        },
+        "default_strength_iri": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "IRI of the criterion's default strength."
+        },
+        "outcome": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Assessment outcome wording, such as met or not met."
+        },
+        "outcome_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Outcome identifier the document gives, kept even when it conflicts with the wording."
+        },
+        "outcome_iri": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Outcome IRI the document gives."
+        }
+      },
+      "type": "object"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.assertion-document/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Facts of a ClinGen Evidence Repository (SEPIO) interpretation document, kept apart from the shared statement.",
+  "properties": {
+    "assessments": {
+      "description": "Criterion assessments that directly support the interpretation, in document order.",
+      "items": {
+        "$ref": "#/$defs/AssertionAssessment"
+      },
+      "type": "array"
+    },
+    "document_type": {
+      "$ref": "#/$defs/Text",
+      "description": "Interpretation type the document states."
+    },
+    "native_id": {
+      "$ref": "#/$defs/Text",
+      "description": "The document's own interpretation identifier, separate from the summary's PCER identifier."
+    },
+    "outcome_id": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Outcome identifier, without assigning a shared coding system."
+    },
+    "outcome_iri": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Outcome IRI the document gives."
+    },
+    "uuid": {
+      "$ref": "#/$defs/Text",
+      "description": "Document UUID, checked against the selected summary link."
+    }
+  },
+  "required": [
+    "uuid",
+    "native_id",
+    "document_type"
+  ],
+  "title": "AssertionDocument",
+  "type": "object"
+}

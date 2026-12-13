@@ -1,0 +1,31 @@
+{
+  "$id": "biodata.refseq-prefix/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The RefSeq prefixes a variant description uses.",
+  "enum": [
+    "nc",
+    "ng",
+    "nm",
+    "np",
+    "nr",
+    "nt",
+    "nw",
+    "xm",
+    "xp",
+    "xr"
+  ],
+  "title": "RefSeqPrefix",
+  "type": "string",
+  "x-enum-descriptions": [
+    "NC_",
+    "NG_",
+    "NM_",
+    "NP_",
+    "NR_",
+    "NT_",
+    "NW_",
+    "XM_",
+    "XP_",
+    "XR_"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "$id": "biodata.trial-result-measurement/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One group's reported value with its spread or limits; the strings are never recomputed.",
+  "properties": {
+    "comment": {
+      "description": "Registry note on the value, such as why it was not estimable.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "groupId": {
+      "description": "Registry group ID the value belongs to.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "lowerLimit": {
+      "description": "Reported lower limit of a range or interval, as written.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "spread": {
+      "description": "Reported spread, such as a standard deviation, as written.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "upperLimit": {
+      "description": "Reported upper limit of a range or interval, as written.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "value": {
+      "description": "Reported value, as written.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "title": "TrialResultMeasurement",
+  "type": "object"
+}

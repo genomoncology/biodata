@@ -1,0 +1,23 @@
+{
+  "$id": "biodata.companion-biomarker-text/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The two biomarker cells only FDA's individual companion diagnostic table carries.",
+  "properties": {
+    "biomarker": {
+      "description": "FDA's \"Biomarker(s)\" cell text.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "biomarker_details": {
+      "description": "FDA's \"Biomarker(s) (Details)\" cell text.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "title": "CompanionBiomarkerText",
+  "type": "object"
+}

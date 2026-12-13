@@ -1,0 +1,15 @@
+{
+  "$id": "biodata.alteration-finding/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A stated positive or negative finding.",
+  "enum": [
+    "positive",
+    "negative"
+  ],
+  "title": "Finding",
+  "type": "string",
+  "x-enum-descriptions": [
+    "Positive",
+    "Negative"
+  ]
+}

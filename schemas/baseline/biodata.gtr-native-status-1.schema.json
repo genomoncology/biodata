@@ -1,0 +1,36 @@
+{
+  "$id": "biodata.gtr-native-status/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "GTR's five status flags for a test version, each keeping its distinct meaning and exact source code.",
+  "properties": {
+    "lab_currStat": {
+      "description": "Whether the laboratory is marked current, as text from GTR's `lab_currStat`.",
+      "type": "string"
+    },
+    "lab_pubStat": {
+      "description": "Whether the laboratory is marked public, as text from GTR's `lab_pubStat`.",
+      "type": "string"
+    },
+    "now_current": {
+      "description": "GTR flag for whether this row is the current version of the test; 1 marks the current version. It is not clinical availability.",
+      "type": "string"
+    },
+    "test_currStat": {
+      "description": "Whether the test is marked current, as text from GTR's `test_currStat`.",
+      "type": "string"
+    },
+    "test_pubStat": {
+      "description": "Whether the test is marked public, as text from GTR's `test_pubStat`.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "now_current",
+    "test_currStat",
+    "test_pubStat",
+    "lab_currStat",
+    "lab_pubStat"
+  ],
+  "title": "GtrNativeStatus",
+  "type": "object"
+}

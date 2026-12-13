@@ -1,0 +1,24 @@
+{
+  "$id": "biodata.supplement-file-kind/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Format of a supplementary file, from its declared media type or else its file suffix.",
+  "enum": [
+    "xlsx",
+    "csv",
+    "tsv",
+    "txt",
+    "pdf",
+    "other"
+  ],
+  "title": "SupplementFileKind",
+  "type": "string",
+  "x-enum-descriptions": [
+    " Excel workbook.",
+    " Comma-separated text.",
+    " Tab-separated text.",
+    " Plain text lines.",
+    " PDF document.",
+    " Any other format."
+  ],
+  "x-enum-open": true
+}

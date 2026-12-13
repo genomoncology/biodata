@@ -1,0 +1,247 @@
+{
+  "$defs": {
+    "GrantInstitute": {
+      "description": "An NIH institute or center.",
+      "properties": {
+        "abbreviation": {
+          "$ref": "#/$defs/Text",
+          "description": "Abbreviation, such as NCI."
+        },
+        "name": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Full name of the institute or center."
+        }
+      },
+      "required": [
+        "abbreviation"
+      ],
+      "type": "object"
+    },
+    "GrantInvestigator": {
+      "description": "A principal investigator on an award row.",
+      "properties": {
+        "contact": {
+          "description": "Whether this is the contact principal investigator.",
+          "type": "boolean"
+        },
+        "name": {
+          "$ref": "#/$defs/Text",
+          "description": "Name as RePORTER gives it."
+        },
+        "profile_id": {
+          "description": "RePORTER person profile ID.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "GrantOrganization": {
+      "description": "A funded organization as RePORTER spells it.",
+      "properties": {
+        "city": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "City where the organization is located."
+        },
+        "country": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Country where the organization is located."
+        },
+        "name": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Organization name."
+        },
+        "state": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "State or province where the organization is located."
+        }
+      },
+      "type": "object"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.grant/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One NIH award, or one component of a multi-part award, for one fiscal year.",
+  "properties": {
+    "activity": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "NIH activity code, such as R01, R35 or P50."
+    },
+    "award_amount": {
+      "description": "This fiscal year's total cost in US dollars, direct plus indirect, as RePORTER states it.\nA parent row's amount already includes its components' amounts.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "core_project": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Core project number shared by every year of the project, such as P50CA265826."
+    },
+    "end": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Project end date, such as 2026-08-31."
+    },
+    "fiscal_year": {
+      "description": "NIH fiscal year of this award.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "institute": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/GrantInstitute"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Administering NIH institute or center."
+    },
+    "investigators": {
+      "description": "Principal investigators as RePORTER names them.",
+      "items": {
+        "$ref": "#/$defs/GrantInvestigator"
+      },
+      "type": "array"
+    },
+    "organization": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/GrantOrganization"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Funded organization."
+    },
+    "project": {
+      "$ref": "#/$defs/Text",
+      "description": "Full NIH project number for this year, such as 5P50CA265826-04; a parent and its\ncomponents share it."
+    },
+    "start": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Project start date, such as 2021-09-01."
+    },
+    "subproject": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Component ID within a multi-part award; absent on the parent and on single awards."
+    },
+    "title": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Title of the funded project."
+    },
+    "url": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "RePORTER project details page."
+    }
+  },
+  "required": [
+    "project",
+    "fiscal_year"
+  ],
+  "title": "Grant",
+  "type": "object"
+}

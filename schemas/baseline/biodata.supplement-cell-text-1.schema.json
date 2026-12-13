@@ -1,0 +1,7 @@
+{
+  "$id": "biodata.supplement-cell-text/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "All or part of one cell's text in a supplementary file, as the file holds it.",
+  "title": "SupplementCellText",
+  "type": "string"
+}

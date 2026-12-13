@@ -1,0 +1,31 @@
+{
+  "$defs": {
+    "HpId": {
+      "description": "Exact Human Phenotype Ontology identifier with seven decimal digits.",
+      "pattern": "^HP:[0-9]{7}$",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.hpo-term-match/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One requested term and an HPO release's annotations that satisfy it.",
+  "properties": {
+    "annotated": {
+      "description": "Positive annotation IDs, including exact terms and descendants.",
+      "items": {
+        "$ref": "#/$defs/HpId"
+      },
+      "type": "array"
+    },
+    "requested": {
+      "$ref": "#/$defs/HpId",
+      "description": "Caller-supplied HPO ID."
+    }
+  },
+  "required": [
+    "requested",
+    "annotated"
+  ],
+  "title": "HpoTermMatch",
+  "type": "object"
+}

@@ -1,0 +1,30 @@
+{
+  "$id": "biodata.trial-flow-reason/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Participants leaving for one reason in one flow group, as reported.",
+  "properties": {
+    "comment": {
+      "description": "Registry note on the count.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "groupId": {
+      "description": "Registry group ID the count belongs to.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "numSubjects": {
+      "description": "Participants leaving for the reason, as written.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "title": "TrialFlowReason",
+  "type": "object"
+}

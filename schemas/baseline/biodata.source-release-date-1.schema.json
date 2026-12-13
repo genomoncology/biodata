@@ -1,0 +1,7 @@
+{
+  "$id": "biodata.source-release-date/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A release date or month exactly as the publisher writes it; an unfamiliar form is kept as text.",
+  "title": "SourceReleaseDate",
+  "type": "string"
+}

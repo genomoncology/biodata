@@ -1,0 +1,140 @@
+{
+  "$defs": {
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.gencc-submission/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One GenCC submission from one submitter; no clinical validity is inferred.",
+  "properties": {
+    "classification": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Classification title GenCC gives, such as Strong, with nothing inferred."
+    },
+    "classification_id": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "GenCC's identifier for the classification."
+    },
+    "disease": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Disease title GenCC gives."
+    },
+    "disease_id": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Identifier of the disease, usually MONDO, as GenCC gives it."
+    },
+    "evaluated_date": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Evaluation date from GenCC's `submitted_as_date`, spelled as GenCC spells it."
+    },
+    "id": {
+      "$ref": "#/$defs/Text",
+      "description": "GenCC's identifier for the submission."
+    },
+    "mode_of_inheritance": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Inheritance pattern title GenCC gives."
+    },
+    "mode_of_inheritance_id": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "GenCC's identifier for the inheritance pattern."
+    },
+    "submitted_date": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Submission date from GenCC's `submitted_run_date`, spelled as GenCC spells it."
+    },
+    "submitter": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Submitter title GenCC gives, such as the submitting laboratory or panel."
+    },
+    "submitter_id": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "GenCC's identifier for the submitter."
+    },
+    "version": {
+      "$ref": "#/$defs/Text",
+      "description": "GenCC's version of the submission."
+    }
+  },
+  "required": [
+    "id",
+    "version"
+  ],
+  "title": "GenccSubmission",
+  "type": "object"
+}

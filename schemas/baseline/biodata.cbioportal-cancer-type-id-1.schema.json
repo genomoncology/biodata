@@ -1,0 +1,8 @@
+{
+  "$id": "biodata.cbioportal-cancer-type-id/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Native cBioPortal cancer-type code, with no OncoTree equivalence.",
+  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+  "title": "CbioportalCancerTypeId",
+  "type": "string"
+}

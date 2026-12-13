@@ -1,0 +1,149 @@
+{
+  "$id": "biodata.trial-result-analysis/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One posted statistical analysis and the groups it compares, as reported.",
+  "properties": {
+    "ciLowerLimit": {
+      "description": "Reported lower limit of the confidence interval, as written.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "ciLowerLimitComment": {
+      "description": "Registry note on the lower limit, such as why it was not estimable.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "ciNumSides": {
+      "description": "Whether the interval is one-sided or two-sided.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "ciPctValue": {
+      "description": "Confidence level of the interval, in percent, as written.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "ciUpperLimit": {
+      "description": "Reported upper limit of the confidence interval, as written.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "ciUpperLimitComment": {
+      "description": "Registry note on the upper limit, such as why it was not estimable.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "dispersionType": {
+      "description": "Kind of spread reported with the estimate.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "dispersionValue": {
+      "description": "Reported spread of the estimate, as written.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "estimateComment": {
+      "description": "Registry note on the estimate.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "groupDescription": {
+      "description": "Registry description of the comparison groups.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "groupIds": {
+      "description": "Registry group IDs the analysis compares.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "nonInferiorityComment": {
+      "description": "Registry note on the non-inferiority or equivalence margin.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "nonInferiorityType": {
+      "description": "Kind of hypothesis, such as superiority or non-inferiority.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "otherAnalysisDescription": {
+      "description": "Registry description of an analysis that fits none of the structured fields.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pValue": {
+      "description": "Reported p-value, as written.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pValueComment": {
+      "description": "Registry note on the p-value, such as an adjustment.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "paramType": {
+      "description": "Kind of estimate, such as a hazard ratio or an odds ratio.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "paramValue": {
+      "description": "Reported estimate, as written.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "statisticalComment": {
+      "description": "Registry note on the statistical method.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "statisticalMethod": {
+      "description": "Statistical test or method, as written.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "title": "TrialResultAnalysis",
+  "type": "object"
+}

@@ -1,0 +1,7 @@
+{
+  "$id": "biodata.pma-approval-order-text/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "All or part of the approval order statement in an FDA premarket approval record, unmodified.",
+  "title": "PmaApprovalOrderText",
+  "type": "string"
+}

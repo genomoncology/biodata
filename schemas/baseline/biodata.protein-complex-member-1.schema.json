@@ -1,0 +1,100 @@
+{
+  "$defs": {
+    "Curie": {
+      "description": "Checked prefix:local ontology identifier.",
+      "pattern": "^[A-Za-z0-9_.-]+:[^:/\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\x00-\\x1f\\x7f-\\x9f][^:\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\x00-\\x1f\\x7f-\\x9f]*$",
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "UniProtIsoform": {
+      "description": "A stated UniProt accession with an optional positive isoform number; never imputes -1.",
+      "pattern": "^([OPQ][0-9][A-Z0-9]{3}[0-9]|[A-NR-Z][0-9]([A-Z][A-Z0-9]{2}[0-9]){1,2})(-[1-9][0-9]*)?$",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.protein-complex-member/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Member listed in the complex, with the identifier and type supplied by Complex Portal.",
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/Text",
+      "description": "Identifier of the participating entity, which can name a protein or another kind of member."
+    },
+    "name": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Label displayed for the participant in the complex."
+    },
+    "organism": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Literal supplied organism text, including non-taxonomic source sentinels."
+    },
+    "participant_type": {
+      "$ref": "#/$defs/Text",
+      "description": "Class of participating entity, such as a protein or small molecule."
+    },
+    "protein": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/UniProtIsoform"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Only an exact source-supplied protein identifier; never inferred from a name."
+    },
+    "stoichiometry": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Stoichiometry as written, such as the number of copies of the member in the complex."
+    },
+    "taxon": {
+      "description": "NCBI taxonomy number reported for the participant.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "xrefs": {
+      "description": "Source-supplied cross-references only.",
+      "items": {
+        "$ref": "#/$defs/Curie"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "participant_type"
+  ],
+  "title": "ProteinComplexMember",
+  "type": "object"
+}

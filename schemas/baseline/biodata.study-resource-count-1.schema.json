@@ -1,0 +1,99 @@
+{
+  "$defs": {
+    "StudyId": {
+      "description": "Opaque case-sensitive cBioPortal study identity, without repair.",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+      "type": "string"
+    },
+    "StudyResourceId": {
+      "description": "Exact cBioPortal resource identity scoped to one study.",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.study-resource-count/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Counts and display metadata attached to one resource within a study.",
+  "properties": {
+    "cancerStudyIdentifier": {
+      "$ref": "#/$defs/StudyId",
+      "description": "Exact resource study scope."
+    },
+    "description": {
+      "description": "Text explaining what the study resource contains.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "displayName": {
+      "description": "Label used to display the resource in cBioPortal.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "openByDefault": {
+      "description": "Whether cBioPortal opens this resource by default.",
+      "type": "boolean"
+    },
+    "patientCount": {
+      "description": "Number of patients counted within this resource alone.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "priority": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Source priority setting as text, with its original spelling."
+    },
+    "resourceId": {
+      "$ref": "#/$defs/StudyResourceId",
+      "description": "cBioPortal identifier for the resource within the study."
+    },
+    "resourceType": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Category assigned to the resource by cBioPortal, independent of the units of its counts."
+    },
+    "sampleCount": {
+      "description": "Number of samples counted within this resource alone.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "resourceId",
+    "openByDefault",
+    "cancerStudyIdentifier"
+  ],
+  "title": "StudyResourceCount",
+  "type": "object"
+}

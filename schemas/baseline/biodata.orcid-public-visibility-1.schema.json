@@ -1,0 +1,11 @@
+{
+  "$id": "biodata.orcid-public-visibility/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Only public source visibility is admitted; legacy uppercase is an alias.",
+  "enum": [
+    "public",
+    "PUBLIC"
+  ],
+  "title": "OrcidPublicVisibility",
+  "type": "string"
+}

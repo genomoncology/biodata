@@ -1,0 +1,27 @@
+{
+  "$id": "biodata.copy-change/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Relative copy change, using the VRS CopyChange EFO terms.",
+  "enum": [
+    "complete_genomic_loss",
+    "high_level_loss",
+    "low_level_loss",
+    "loss",
+    "regional_base_ploidy",
+    "gain",
+    "low_level_gain",
+    "high_level_gain"
+  ],
+  "title": "CopyChange",
+  "type": "string",
+  "x-enum-descriptions": [
+    "Entire genome is absent.",
+    "Source calls a high-level loss.",
+    "Source calls a low-level loss.",
+    "Source calls a loss without a level.",
+    "Source states the region's base ploidy.",
+    "Source calls a gain without a level.",
+    "Source calls a low-level gain.",
+    "Source calls a high-level gain."
+  ]
+}

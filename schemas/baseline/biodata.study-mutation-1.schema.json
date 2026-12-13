@@ -1,0 +1,47 @@
+{
+  "$defs": {
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.study-mutation/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A mutation observed in one sample, without clinical interpretation.",
+  "properties": {
+    "mutation_type": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "cBioPortal's mutation class, such as Missense_Mutation."
+    },
+    "protein_change": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Amino-acid change as cBioPortal writes it, such as V600E, without normalization."
+    },
+    "sample_id": {
+      "$ref": "#/$defs/Text",
+      "description": "cBioPortal sample ID within its study."
+    }
+  },
+  "required": [
+    "sample_id"
+  ],
+  "title": "StudyMutation",
+  "type": "object"
+}

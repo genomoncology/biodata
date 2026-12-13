@@ -15,6 +15,7 @@ CARGO_SHEAR_ROOT := target/tools/cargo-shear
 gate:
 	$(PYTHON) scripts/check-reconciliation.py --merged
 	$(PYTHON) scripts/check-fixture-provenance.py
+	$(MAKE) check-schema-majors
 	$(PYTHON) -m unittest discover -s scripts -p 'test_*.py'
 	cargo fmt --all --check
 	cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
@@ -52,7 +53,10 @@ check-subject-schema:
 	$(PYTHON) -m unittest discover -s scripts -p 'test_schema_choices.py'
 	cargo test -p biodata --features schema --locked --test subject_schema --test source_shapes
 
-.PHONY: check-public-schemas update-schemas export-schema-bundle
+.PHONY: check-schema-majors check-public-schemas update-schemas export-schema-bundle
+check-schema-majors:
+	$(PYTHON) scripts/check-schema-majors.py
+
 check-public-schemas:
 	$(PYTHON) scripts/check-schema-compatibility.py --choices-only --output $(SCHEMA_EXPORT) --checked-in check
 

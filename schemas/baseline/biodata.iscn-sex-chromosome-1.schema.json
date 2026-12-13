@@ -1,0 +1,15 @@
+{
+  "$id": "biodata.iscn-sex-chromosome/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A chromosome in the sex chromosome constitution.",
+  "enum": [
+    "x",
+    "y"
+  ],
+  "title": "SexChromosome",
+  "type": "string",
+  "x-enum-descriptions": [
+    "An X chromosome.",
+    "A Y chromosome."
+  ]
+}

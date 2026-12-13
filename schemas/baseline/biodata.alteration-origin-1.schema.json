@@ -1,0 +1,15 @@
+{
+  "$id": "biodata.alteration-origin/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The stated source of an alteration.",
+  "enum": [
+    "germline",
+    "somatic"
+  ],
+  "title": "Origin",
+  "type": "string",
+  "x-enum-descriptions": [
+    "germline",
+    "somatic"
+  ]
+}

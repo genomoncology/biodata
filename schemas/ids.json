@@ -35,7 +35,7 @@
     "schema_name": "AlphaGenomeBiosampleType",
     "type": "AlphaGenomeBiosampleType"
   },
-  "biodata.alpha-genome-biosample/1": {
+  "biodata.alpha-genome-biosample/2": {
     "schema_name": "AlphaGenomeBiosample",
     "type": "AlphaGenomeBiosample"
   },
@@ -47,7 +47,7 @@
     "schema_name": "AlphaGenomeEndedness",
     "type": "AlphaGenomeEndedness"
   },
-  "biodata.alpha-genome-gene/1": {
+  "biodata.alpha-genome-gene/2": {
     "schema_name": "AlphaGenomeGene",
     "type": "AlphaGenomeGene"
   },
@@ -59,7 +59,7 @@
     "schema_name": "AlphaGenomeOntologyType",
     "type": "AlphaGenomeOntologyType"
   },
-  "biodata.alpha-genome-ontology/1": {
+  "biodata.alpha-genome-ontology/2": {
     "schema_name": "AlphaGenomeOntology",
     "type": "AlphaGenomeOntology"
   },
@@ -71,11 +71,11 @@
     "schema_name": "AlphaGenomeStrand",
     "type": "AlphaGenomeStrand"
   },
-  "biodata.alpha-genome-track/1": {
+  "biodata.alpha-genome-track/2": {
     "schema_name": "AlphaGenomeTrack",
     "type": "AlphaGenomeTrack"
   },
-  "biodata.alpha-genome-value/1": {
+  "biodata.alpha-genome-value/2": {
     "schema_name": "AlphaGenomeValue",
     "type": "AlphaGenomeValue"
   },
@@ -83,7 +83,7 @@
     "schema_name": "Category",
     "type": "alteration::Category"
   },
-  "biodata.alteration-change/1": {
+  "biodata.alteration-change/2": {
     "schema_name": "Change",
     "type": "alteration::Change"
   },
@@ -103,7 +103,7 @@
     "schema_name": "Cytogenetic",
     "type": "alteration::Cytogenetic"
   },
-  "biodata.alteration-decimal/1": {
+  "biodata.alteration-decimal/2": {
     "schema_name": "Decimal",
     "type": "alteration::Decimal"
   },
@@ -131,7 +131,7 @@
     "schema_name": "KaryotypeClass",
     "type": "alteration::KaryotypeClass"
   },
-  "biodata.alteration-kind/1": {
+  "biodata.alteration-kind/2": {
     "schema_name": "Kind",
     "type": "alteration::Kind"
   },
@@ -159,11 +159,11 @@
     "schema_name": "Scope",
     "type": "alteration::Scope"
   },
-  "biodata.alteration-score-bound/1": {
+  "biodata.alteration-score-bound/2": {
     "schema_name": "ScoreBound",
     "type": "alteration::ScoreBound"
   },
-  "biodata.alteration-score/1": {
+  "biodata.alteration-score/2": {
     "schema_name": "Score",
     "type": "alteration::Score"
   },
@@ -187,7 +187,7 @@
     "schema_name": "Star",
     "type": "alteration::Star"
   },
-  "biodata.alteration/1": {
+  "biodata.alteration/2": {
     "schema_name": "Alteration",
     "type": "alteration::Alteration"
   },
@@ -203,7 +203,7 @@
     "schema_name": "AmpAscoCap2017TierCode",
     "type": "AmpAscoCap2017TierCode"
   },
-  "biodata.annotated-entity/1": {
+  "biodata.annotated-entity/2": {
     "schema_name": "AnnotatedEntity",
     "type": "AnnotatedEntity"
   },
@@ -235,11 +235,11 @@
     "schema_name": "ArticleBodyPart",
     "type": "ArticleBodyPart"
   },
-  "biodata.article-citation-counts/1": {
+  "biodata.article-citation-counts/2": {
     "schema_name": "ArticleCitationCounts",
     "type": "ArticleCitationCounts"
   },
-  "biodata.article-citation/1": {
+  "biodata.article-citation/2": {
     "schema_name": "ArticleCitation",
     "type": "ArticleCitation"
   },
@@ -267,11 +267,11 @@
     "schema_name": "ArticleSentence",
     "type": "ArticleSentence"
   },
-  "biodata.article-tldr/1": {
+  "biodata.article-tldr/2": {
     "schema_name": "ArticleTldr",
     "type": "ArticleTldr"
   },
-  "biodata.article/2": {
+  "biodata.article/3": {
     "schema_name": "Article",
     "type": "Article<Box<[biodata::Text]>>"
   },
@@ -287,7 +287,7 @@
     "schema_name": "AssertionCondition",
     "type": "AssertionCondition"
   },
-  "biodata.assertion-detail/1": {
+  "biodata.assertion-detail/2": {
     "schema_name": "AssertionDetail",
     "type": "AssertionDetail"
   },
@@ -303,7 +303,7 @@
     "schema_name": "AssertionObservation",
     "type": "AssertionObservation"
   },
-  "biodata.attribution/1": {
+  "biodata.attribution/2": {
     "schema_name": "Attribution",
     "type": "Attribution"
   },
@@ -311,7 +311,7 @@
     "schema_name": "AuthorByline",
     "type": "AuthorByline"
   },
-  "biodata.author-card/1": {
+  "biodata.author-card/2": {
     "schema_name": "AuthorCard",
     "type": "AuthorCard"
   },
@@ -319,11 +319,11 @@
     "schema_name": "AuthorCountScope",
     "type": "AuthorCountScope"
   },
-  "biodata.author-counts/1": {
+  "biodata.author-counts/2": {
     "schema_name": "AuthorCounts",
     "type": "AuthorCounts"
   },
-  "biodata.author-header/1": {
+  "biodata.author-header/2": {
     "schema_name": "AuthorHeader",
     "type": "AuthorHeader"
   },
@@ -339,7 +339,7 @@
     "schema_name": "AuthorPaperAccess",
     "type": "AuthorPaperAccess"
   },
-  "biodata.author-paper-detail/1": {
+  "biodata.author-paper-detail/2": {
     "schema_name": "AuthorPaperDetail",
     "type": "AuthorPaperDetail"
   },
@@ -355,11 +355,11 @@
     "schema_name": "AuthorizationDateRole",
     "type": "AuthorizationDateRole"
   },
-  "biodata.authorization-date/3": {
+  "biodata.authorization-date/4": {
     "schema_name": "AuthorizationDate",
     "type": "AuthorizationDate"
   },
-  "biodata.authorization-event/4": {
+  "biodata.authorization-event/5": {
     "schema_name": "AuthorizationEvent",
     "type": "AuthorizationEvent"
   },
@@ -367,11 +367,11 @@
     "schema_name": "Base",
     "type": "Base"
   },
-  "biodata.biomarker-concept-detail/1": {
+  "biodata.biomarker-concept-detail/2": {
     "schema_name": "BiomarkerConceptDetail",
     "type": "BiomarkerConceptDetail"
   },
-  "biodata.biomarker-concept/1": {
+  "biodata.biomarker-concept/2": {
     "schema_name": "BiomarkerConcept",
     "type": "BiomarkerConcept"
   },
@@ -399,11 +399,11 @@
     "schema_name": "CbioportalCancerTypeId",
     "type": "CbioportalCancerTypeId"
   },
-  "biodata.cell-line-chembl-record/1": {
+  "biodata.cell-line-chembl-record/2": {
     "schema_name": "CellLineChemblRecord",
     "type": "CellLineChemblRecord"
   },
-  "biodata.cell-line-entry-dates/1": {
+  "biodata.cell-line-entry-dates/2": {
     "schema_name": "CellLineEntryDates",
     "type": "CellLineEntryDates"
   },
@@ -475,7 +475,7 @@
     "schema_name": "CitationIntent",
     "type": "CitationIntent"
   },
-  "biodata.civic-common-statement/1": {
+  "biodata.civic-common-statement/2": {
     "schema_name": "CivicCommonStatement",
     "type": "CivicCommonStatement"
   },
@@ -487,7 +487,7 @@
     "schema_name": "CivicFeatureType",
     "type": "CivicFeatureType"
   },
-  "biodata.civic-gene/1": {
+  "biodata.civic-gene/2": {
     "schema_name": "CivicGene",
     "type": "CivicGene"
   },
@@ -495,11 +495,11 @@
     "schema_name": "CivicKind",
     "type": "CivicKind"
   },
-  "biodata.civic-member/1": {
+  "biodata.civic-member/2": {
     "schema_name": "CivicMember",
     "type": "CivicMember"
   },
-  "biodata.civic-native-claim/1": {
+  "biodata.civic-native-claim/2": {
     "schema_name": "CivicNativeClaim",
     "type": "CivicNativeClaim"
   },
@@ -507,7 +507,7 @@
     "schema_name": "CivicProfileName",
     "type": "CivicProfileName"
   },
-  "biodata.civic-profile/1": {
+  "biodata.civic-profile/2": {
     "schema_name": "CivicProfile",
     "type": "CivicProfile"
   },
@@ -515,7 +515,7 @@
     "schema_name": "CivicSignificance",
     "type": "CivicSignificance"
   },
-  "biodata.civic-statement/1": {
+  "biodata.civic-statement/2": {
     "schema_name": "CivicStatement",
     "type": "CivicStatement"
   },
@@ -523,7 +523,7 @@
     "schema_name": "CivicStatus",
     "type": "CivicStatus"
   },
-  "biodata.civic-therapy/1": {
+  "biodata.civic-therapy/2": {
     "schema_name": "CivicTherapy",
     "type": "CivicTherapy"
   },
@@ -623,7 +623,7 @@
     "schema_name": "Coding",
     "type": "Coding"
   },
-  "biodata.cohort-observation/1": {
+  "biodata.cohort-observation/2": {
     "schema_name": "CohortObservation",
     "type": "CohortObservation"
   },
@@ -651,7 +651,7 @@
     "schema_name": "CompanionRowLinks",
     "type": "CompanionRowLinks"
   },
-  "biodata.companion-row-text/1": {
+  "biodata.companion-row-text/2": {
     "schema_name": "CompanionRowText",
     "type": "CompanionRowText"
   },
@@ -663,7 +663,7 @@
     "schema_name": "Concept",
     "type": "Concept"
   },
-  "biodata.condition-count/1": {
+  "biodata.condition-count/2": {
     "schema_name": "ConditionCount",
     "type": "ConditionCount"
   },
@@ -747,7 +747,7 @@
     "schema_name": "TrialUploadTime",
     "type": "TrialUploadTime"
   },
-  "biodata.curated-implication/1": {
+  "biodata.curated-implication/2": {
     "schema_name": "CuratedImplication",
     "type": "CuratedImplication"
   },
@@ -767,11 +767,11 @@
     "schema_name": "DeviceClearance",
     "type": "DeviceClearance"
   },
-  "biodata.device-product-code-count/1": {
+  "biodata.device-product-code-count/2": {
     "schema_name": "DeviceProductCodeCount",
     "type": "DeviceProductCodeCount"
   },
-  "biodata.device-recall-header/1": {
+  "biodata.device-recall-header/2": {
     "schema_name": "DeviceRecallHeader",
     "type": "DeviceRecallHeader"
   },
@@ -779,11 +779,11 @@
     "schema_name": "DeviceRecallNumber",
     "type": "DeviceRecallNumber"
   },
-  "biodata.device-recall-summary/1": {
+  "biodata.device-recall-summary/2": {
     "schema_name": "DeviceRecallSummary",
     "type": "DeviceRecallSummary"
   },
-  "biodata.device-recall/1": {
+  "biodata.device-recall/2": {
     "schema_name": "DeviceRecall",
     "type": "DeviceRecall"
   },
@@ -831,7 +831,7 @@
     "schema_name": "DiseaseAssociationReference",
     "type": "DiseaseAssociationReference"
   },
-  "biodata.disease-association/7": {
+  "biodata.disease-association/8": {
     "schema_name": "DiseaseAssociation",
     "type": "DiseaseAssociation"
   },
@@ -843,7 +843,7 @@
     "schema_name": "DiseaseEndpoint",
     "type": "DiseaseEndpoint"
   },
-  "biodata.disease-relation/4": {
+  "biodata.disease-relation/5": {
     "schema_name": "DiseaseRelation",
     "type": "DiseaseRelation"
   },
@@ -851,19 +851,19 @@
     "schema_name": "DiseaseSite",
     "type": "DiseaseSite"
   },
-  "biodata.disease-statistic/4": {
+  "biodata.disease-statistic/5": {
     "schema_name": "DiseaseStatistic",
     "type": "DiseaseStatistic"
   },
-  "biodata.disease-synonym/3": {
+  "biodata.disease-synonym/4": {
     "schema_name": "DiseaseSynonym",
     "type": "DiseaseSynonym"
   },
-  "biodata.disease-xref/1": {
+  "biodata.disease-xref/2": {
     "schema_name": "DiseaseXref",
     "type": "DiseaseXref"
   },
-  "biodata.disease/1": {
+  "biodata.disease/2": {
     "schema_name": "Disease",
     "type": "Disease"
   },
@@ -883,19 +883,19 @@
     "schema_name": "DrugDiseaseReference",
     "type": "DrugDiseaseReference"
   },
-  "biodata.drug-essential-medicine-decision/1": {
+  "biodata.drug-essential-medicine-decision/2": {
     "schema_name": "DrugEssentialMedicineDecision",
     "type": "DrugEssentialMedicineDecision"
   },
-  "biodata.drug-essential-medicine-listing/1": {
+  "biodata.drug-essential-medicine-listing/2": {
     "schema_name": "DrugEssentialMedicineListing",
     "type": "DrugEssentialMedicineListing"
   },
-  "biodata.drug-fda-application/1": {
+  "biodata.drug-fda-application/2": {
     "schema_name": "DrugFdaApplication",
     "type": "DrugFdaApplication"
   },
-  "biodata.drug-fda-document/1": {
+  "biodata.drug-fda-document/2": {
     "schema_name": "DrugFdaDocument",
     "type": "DrugFdaDocument"
   },
@@ -903,7 +903,7 @@
     "schema_name": "DrugFdaIngredient",
     "type": "DrugFdaIngredient"
   },
-  "biodata.drug-fda-latest-submission/1": {
+  "biodata.drug-fda-latest-submission/2": {
     "schema_name": "DrugFdaLatestSubmission",
     "type": "DrugFdaLatestSubmission"
   },
@@ -915,7 +915,7 @@
     "schema_name": "DrugFdaLetterReference",
     "type": "DrugFdaLetterReference"
   },
-  "biodata.drug-fda-original-approval/1": {
+  "biodata.drug-fda-original-approval/2": {
     "schema_name": "DrugFdaOriginalApproval",
     "type": "DrugFdaOriginalApproval"
   },
@@ -927,7 +927,7 @@
     "schema_name": "DrugFdaProperty",
     "type": "DrugFdaProperty"
   },
-  "biodata.drug-fda-submission/1": {
+  "biodata.drug-fda-submission/2": {
     "schema_name": "DrugFdaSubmission",
     "type": "DrugFdaSubmission"
   },
@@ -939,23 +939,23 @@
     "schema_name": "DrugIdentityLevel",
     "type": "DrugIdentityLevel"
   },
-  "biodata.drug-identity-relation/6": {
+  "biodata.drug-identity-relation/7": {
     "schema_name": "DrugIdentityRelation",
     "type": "DrugIdentityRelation"
   },
-  "biodata.drug-identity/5": {
+  "biodata.drug-identity/6": {
     "schema_name": "DrugIdentity",
     "type": "DrugIdentity"
   },
-  "biodata.drug-indication-claim/8": {
+  "biodata.drug-indication-claim/9": {
     "schema_name": "DrugIndicationClaim",
     "type": "DrugIndicationClaim"
   },
-  "biodata.drug-indication/1": {
+  "biodata.drug-indication/2": {
     "schema_name": "DrugIndication",
     "type": "DrugIndication"
   },
-  "biodata.drug-interaction-claim/8": {
+  "biodata.drug-interaction-claim/9": {
     "schema_name": "DrugInteractionClaim",
     "type": "DrugInteractionClaim"
   },
@@ -975,11 +975,11 @@
     "schema_name": "DrugLabelPassage",
     "type": "DrugLabelPassage"
   },
-  "biodata.drug-label-reference/4": {
+  "biodata.drug-label-reference/5": {
     "schema_name": "DrugLabelReference",
     "type": "DrugLabelReference"
   },
-  "biodata.drug-label-section/4": {
+  "biodata.drug-label-section/5": {
     "schema_name": "DrugLabelSection",
     "type": "DrugLabelSection"
   },
@@ -987,7 +987,7 @@
     "schema_name": "DrugLabelTableContext",
     "type": "DrugLabelTableContext"
   },
-  "biodata.drug-label-version/1": {
+  "biodata.drug-label-version/2": {
     "schema_name": "DrugLabelVersion",
     "type": "DrugLabelVersion"
   },
@@ -995,7 +995,7 @@
     "schema_name": "DrugLabelWording",
     "type": "DrugLabelWording"
   },
-  "biodata.drug-market-authorization/1": {
+  "biodata.drug-market-authorization/2": {
     "schema_name": "DrugMarketAuthorization",
     "type": "DrugMarketAuthorization"
   },
@@ -1007,7 +1007,7 @@
     "schema_name": "DrugNativeTarget",
     "type": "DrugNativeTarget"
   },
-  "biodata.drug-product/6": {
+  "biodata.drug-product/7": {
     "schema_name": "DrugProduct",
     "type": "DrugProduct"
   },
@@ -1015,7 +1015,7 @@
     "schema_name": "DrugRecallClassification",
     "type": "DrugRecallClassification"
   },
-  "biodata.drug-recall-header/3": {
+  "biodata.drug-recall-header/4": {
     "schema_name": "DrugRecallHeader",
     "type": "DrugRecallHeader"
   },
@@ -1023,15 +1023,15 @@
     "schema_name": "DrugRecallNumber",
     "type": "DrugRecallNumber"
   },
-  "biodata.drug-recall/1": {
+  "biodata.drug-recall/2": {
     "schema_name": "DrugRecall",
     "type": "DrugRecall"
   },
-  "biodata.drug-record-details/2": {
+  "biodata.drug-record-details/3": {
     "schema_name": "DrugRecordDetails",
     "type": "DrugRecordDetails"
   },
-  "biodata.drug-record/1": {
+  "biodata.drug-record/2": {
     "schema_name": "DrugRecord",
     "type": "DrugRecord"
   },
@@ -1039,7 +1039,7 @@
     "schema_name": "DrugSafetyCommunicationText",
     "type": "DrugSafetyCommunicationText"
   },
-  "biodata.drug-safety-communication/1": {
+  "biodata.drug-safety-communication/2": {
     "schema_name": "DrugSafetyCommunication",
     "type": "DrugSafetyCommunication"
   },
@@ -1055,11 +1055,11 @@
     "schema_name": "DrugStage",
     "type": "DrugStage"
   },
-  "biodata.drug-target-relation/8": {
+  "biodata.drug-target-relation/9": {
     "schema_name": "DrugTargetRelation",
     "type": "DrugTargetRelation"
   },
-  "biodata.drug-who-row/3": {
+  "biodata.drug-who-row/4": {
     "schema_name": "DrugWhoRow",
     "type": "DrugWhoRow"
   },
@@ -1083,11 +1083,11 @@
     "schema_name": "EuropePmcId",
     "type": "EuropePmcId"
   },
-  "biodata.expression-syntax/1": {
+  "biodata.expression-syntax/2": {
     "schema_name": "ExpressionSyntax",
     "type": "ExpressionSyntax"
   },
-  "biodata.expression/3": {
+  "biodata.expression/4": {
     "schema_name": "Expression",
     "type": "Expression"
   },
@@ -1115,7 +1115,7 @@
     "schema_name": "FaersDrugRole",
     "type": "FaersDrugRole"
   },
-  "biodata.faers-drug/2": {
+  "biodata.faers-drug/3": {
     "schema_name": "FaersDrug",
     "type": "FaersDrug"
   },
@@ -1135,7 +1135,7 @@
     "schema_name": "FaersQualification",
     "type": "FaersQualification"
   },
-  "biodata.faers-reaction-count/1": {
+  "biodata.faers-reaction-count/2": {
     "schema_name": "FaersReactionCount",
     "type": "FaersReactionCount"
   },
@@ -1151,11 +1151,11 @@
     "schema_name": "FaersReaction",
     "type": "FaersReaction"
   },
-  "biodata.faers-report-head/1": {
+  "biodata.faers-report-head/2": {
     "schema_name": "FaersReportHead",
     "type": "FaersReportHead"
   },
-  "biodata.faers-report/2": {
+  "biodata.faers-report/3": {
     "schema_name": "FaersReport",
     "type": "FaersReport"
   },
@@ -1239,7 +1239,7 @@
     "schema_name": "GeneStatus",
     "type": "GeneStatus"
   },
-  "biodata.gene-summary/3": {
+  "biodata.gene-summary/4": {
     "schema_name": "Summary",
     "type": "Summary"
   },
@@ -1247,7 +1247,7 @@
     "schema_name": "GeneSymbol",
     "type": "GeneSymbol"
   },
-  "biodata.gene/8": {
+  "biodata.gene/9": {
     "schema_name": "Gene",
     "type": "Gene"
   },
@@ -1263,11 +1263,11 @@
     "schema_name": "StudyFileKind",
     "type": "StudyFileKind"
   },
-  "biodata.gnomad-counts/1": {
+  "biodata.gnomad-counts/2": {
     "schema_name": "GnomadCounts",
     "type": "GnomadCounts"
   },
-  "biodata.gnomad-population/1": {
+  "biodata.gnomad-population/2": {
     "schema_name": "GnomadPopulation",
     "type": "GnomadPopulation"
   },
@@ -1275,7 +1275,7 @@
     "schema_name": "GrantInstitute",
     "type": "GrantInstitute"
   },
-  "biodata.grant-investigator/1": {
+  "biodata.grant-investigator/2": {
     "schema_name": "GrantInvestigator",
     "type": "GrantInvestigator"
   },
@@ -1283,7 +1283,7 @@
     "schema_name": "GrantOrganization",
     "type": "GrantOrganization"
   },
-  "biodata.grant/1": {
+  "biodata.grant/2": {
     "schema_name": "Grant",
     "type": "Grant"
   },
@@ -1363,7 +1363,7 @@
     "schema_name": "GtrTestVersion",
     "type": "GtrTestVersion"
   },
-  "biodata.gwas-ancestry/1": {
+  "biodata.gwas-ancestry/2": {
     "schema_name": "GwasAncestry",
     "type": "GwasAncestry"
   },
@@ -1371,7 +1371,7 @@
     "schema_name": "GwasAssociationId",
     "type": "GwasAssociationId"
   },
-  "biodata.gwas-association/1": {
+  "biodata.gwas-association/2": {
     "schema_name": "GwasAssociation",
     "type": "GwasAssociation"
   },
@@ -1403,11 +1403,11 @@
     "schema_name": "GwasStudyId",
     "type": "GwasStudyId"
   },
-  "biodata.gwas-study-sample/1": {
+  "biodata.gwas-study-sample/2": {
     "schema_name": "GwasStudySample",
     "type": "GwasStudySample"
   },
-  "biodata.gwas-study/1": {
+  "biodata.gwas-study/2": {
     "schema_name": "GwasStudy",
     "type": "GwasStudy"
   },
@@ -1531,11 +1531,11 @@
     "schema_name": "Hgvs",
     "type": "hgvs::Hgvs"
   },
-  "biodata.hotspot-alternate/1": {
+  "biodata.hotspot-alternate/2": {
     "schema_name": "HotspotAlternate",
     "type": "HotspotAlternate"
   },
-  "biodata.hotspot-record/1": {
+  "biodata.hotspot-record/2": {
     "schema_name": "HotspotRecord",
     "type": "HotspotRecord"
   },
@@ -1559,7 +1559,7 @@
     "schema_name": "HpoTermMatch",
     "type": "HpoTermMatch"
   },
-  "biodata.identifier-int64/1": {
+  "biodata.identifier-int64/2": {
     "schema_name": "Identifier_int64",
     "type": "Identifier<i64>"
   },
@@ -1567,7 +1567,7 @@
     "schema_name": "IdentifierNamespace",
     "type": "IdentifierNamespace"
   },
-  "biodata.identifier-nonzero-uint64/1": {
+  "biodata.identifier-nonzero-uint64/2": {
     "schema_name": "Identifier_NonZeroU64",
     "type": "Identifier<std::num::NonZeroU64>"
   },
@@ -1583,7 +1583,7 @@
     "schema_name": "ProteinDomainLocation",
     "type": "ProteinDomainLocation"
   },
-  "biodata.interpro-domain-match/1": {
+  "biodata.interpro-domain-match/2": {
     "schema_name": "ProteinDomainMatch",
     "type": "ProteinDomainMatch"
   },
@@ -1687,7 +1687,7 @@
     "schema_name": "LitVarId",
     "type": "LitVarId"
   },
-  "biodata.litvar-candidate/1": {
+  "biodata.litvar-candidate/2": {
     "schema_name": "LitVarCandidate",
     "type": "LitVarCandidate"
   },
@@ -1715,7 +1715,7 @@
     "schema_name": "MatchKind",
     "type": "MatchKind"
   },
-  "biodata.maude-device/1": {
+  "biodata.maude-device/2": {
     "schema_name": "MaudeDevice",
     "type": "MaudeDevice"
   },
@@ -1723,11 +1723,11 @@
     "schema_name": "MaudeNarrative",
     "type": "MaudeNarrative"
   },
-  "biodata.maude-report-head/1": {
+  "biodata.maude-report-head/2": {
     "schema_name": "MaudeReportHead",
     "type": "MaudeReportHead"
   },
-  "biodata.maude-report/1": {
+  "biodata.maude-report/2": {
     "schema_name": "MaudeReport",
     "type": "MaudeReport"
   },
@@ -1827,15 +1827,15 @@
     "schema_name": "OrcidPublicVisibility",
     "type": "OrcidPublicVisibility"
   },
-  "biodata.orcid-work-assertion/1": {
+  "biodata.orcid-work-assertion/2": {
     "schema_name": "OrcidWorkAssertion",
     "type": "OrcidWorkAssertion"
   },
-  "biodata.orcid-work-group/1": {
+  "biodata.orcid-work-group/2": {
     "schema_name": "OrcidWorkGroup",
     "type": "OrcidWorkGroup"
   },
-  "biodata.orphanet-epidemiology/1": {
+  "biodata.orphanet-epidemiology/2": {
     "schema_name": "OrphanetEpidemiology",
     "type": "OrphanetEpidemiology"
   },
@@ -1851,7 +1851,7 @@
     "schema_name": "PartialDate",
     "type": "PartialDate"
   },
-  "biodata.pathway-event-ref/1": {
+  "biodata.pathway-event-ref/2": {
     "schema_name": "PathwayEventRef",
     "type": "PathwayEventRef"
   },
@@ -1859,15 +1859,15 @@
     "schema_name": "PathwayId",
     "type": "PathwayId"
   },
-  "biodata.pathway-literature-ref/1": {
+  "biodata.pathway-literature-ref/2": {
     "schema_name": "PathwayLiteratureRef",
     "type": "PathwayLiteratureRef"
   },
-  "biodata.pathway-member/1": {
+  "biodata.pathway-member/2": {
     "schema_name": "PathwayMember",
     "type": "PathwayMember"
   },
-  "biodata.pathway-participant/1": {
+  "biodata.pathway-participant/2": {
     "schema_name": "PathwayParticipant",
     "type": "PathwayParticipant"
   },
@@ -1883,27 +1883,27 @@
     "schema_name": "PathwaySpecies",
     "type": "PathwaySpecies"
   },
-  "biodata.pathway-summation/1": {
+  "biodata.pathway-summation/2": {
     "schema_name": "PathwaySummation",
     "type": "PathwaySummation"
   },
-  "biodata.pathway/1": {
+  "biodata.pathway/2": {
     "schema_name": "Pathway",
     "type": "Pathway"
   },
-  "biodata.pgx-allele-phenotype/1": {
+  "biodata.pgx-allele-phenotype/2": {
     "schema_name": "PgxAllelePhenotype",
     "type": "PgxAllelePhenotype"
   },
-  "biodata.pgx-annotation-detail/1": {
+  "biodata.pgx-annotation-detail/2": {
     "schema_name": "PgxAnnotationDetail",
     "type": "PgxAnnotationDetail"
   },
-  "biodata.pgx-annotation-header/1": {
+  "biodata.pgx-annotation-header/2": {
     "schema_name": "PgxAnnotationHeader",
     "type": "PgxAnnotationHeader"
   },
-  "biodata.pgx-annotation-history/1": {
+  "biodata.pgx-annotation-history/2": {
     "schema_name": "PgxAnnotationHistory",
     "type": "PgxAnnotationHistory"
   },
@@ -1911,7 +1911,7 @@
     "schema_name": "PgxAnnotationReference",
     "type": "PgxAnnotationReference"
   },
-  "biodata.pgx-cross-reference/1": {
+  "biodata.pgx-cross-reference/2": {
     "schema_name": "PgxCrossReference",
     "type": "PgxCrossReference"
   },
@@ -1919,7 +1919,7 @@
     "schema_name": "PgxDiplotypeExpression",
     "type": "PgxDiplotypeExpression"
   },
-  "biodata.pgx-diplotype-reference/1": {
+  "biodata.pgx-diplotype-reference/2": {
     "schema_name": "PgxDiplotypeReference",
     "type": "PgxDiplotypeReference"
   },
@@ -1931,15 +1931,15 @@
     "schema_name": "PgxDrugIdentity",
     "type": "PgxDrugIdentity"
   },
-  "biodata.pgx-drug-recommendation/1": {
+  "biodata.pgx-drug-recommendation/2": {
     "schema_name": "PgxDrugRecommendation",
     "type": "PgxDrugRecommendation"
   },
-  "biodata.pgx-evidence-term/1": {
+  "biodata.pgx-evidence-term/2": {
     "schema_name": "PgxEvidenceTerm",
     "type": "PgxEvidenceTerm"
   },
-  "biodata.pgx-gene-identity/1": {
+  "biodata.pgx-gene-identity/2": {
     "schema_name": "PgxGeneIdentity",
     "type": "PgxGeneIdentity"
   },
@@ -1955,7 +1955,7 @@
     "schema_name": "PgxGuidelineReference",
     "type": "PgxGuidelineReference"
   },
-  "biodata.pgx-location/1": {
+  "biodata.pgx-location/2": {
     "schema_name": "PgxLocation",
     "type": "PgxLocation"
   },
@@ -1963,7 +1963,7 @@
     "schema_name": "PgxObjectReference",
     "type": "PgxObjectReference"
   },
-  "biodata.pgx-pair/1": {
+  "biodata.pgx-pair/2": {
     "schema_name": "PgxPair",
     "type": "PgxPair"
   },
@@ -1971,7 +1971,7 @@
     "schema_name": "PgxPhenotype",
     "type": "PgxPhenotype"
   },
-  "biodata.pgx-recommendation/1": {
+  "biodata.pgx-recommendation/2": {
     "schema_name": "PgxRecommendation",
     "type": "PgxRecommendation"
   },
@@ -1983,7 +1983,7 @@
     "schema_name": "PhenotypeAncestor",
     "type": "PhenotypeAncestor"
   },
-  "biodata.phenotype-association-count/1": {
+  "biodata.phenotype-association-count/2": {
     "schema_name": "PhenotypeAssociationCount",
     "type": "PhenotypeAssociationCount"
   },
@@ -1991,15 +1991,15 @@
     "schema_name": "PhenotypeBestMatch",
     "type": "PhenotypeBestMatch"
   },
-  "biodata.phenotype-card/1": {
+  "biodata.phenotype-card/2": {
     "schema_name": "PhenotypeCard",
     "type": "PhenotypeCard"
   },
-  "biodata.phenotype-header/1": {
+  "biodata.phenotype-header/2": {
     "schema_name": "PhenotypeHeader",
     "type": "PhenotypeHeader"
   },
-  "biodata.phenotype-hierarchy-link/1": {
+  "biodata.phenotype-hierarchy-link/2": {
     "schema_name": "PhenotypeHierarchyLink",
     "type": "PhenotypeHierarchyLink"
   },
@@ -2023,7 +2023,7 @@
     "schema_name": "PhenotypeSynonymClass",
     "type": "PhenotypeSynonymClass"
   },
-  "biodata.phenotype-synonym/1": {
+  "biodata.phenotype-synonym/2": {
     "schema_name": "PhenotypeSynonym",
     "type": "PhenotypeSynonym"
   },
@@ -2031,7 +2031,7 @@
     "schema_name": "PhenotypeTermStatus",
     "type": "PhenotypeTermStatus"
   },
-  "biodata.phenotype-xref/1": {
+  "biodata.phenotype-xref/2": {
     "schema_name": "PhenotypeXref",
     "type": "PhenotypeXref"
   },
@@ -2067,7 +2067,7 @@
     "schema_name": "PopulationDataType",
     "type": "PopulationDataType"
   },
-  "biodata.population-frequency/8": {
+  "biodata.population-frequency/9": {
     "schema_name": "PopulationFrequency",
     "type": "PopulationFrequency"
   },
@@ -2087,7 +2087,7 @@
     "schema_name": "PredictorContext",
     "type": "PredictorContext"
   },
-  "biodata.predictor-score/1": {
+  "biodata.predictor-score/2": {
     "schema_name": "PredictorScore",
     "type": "PredictorScore"
   },
@@ -2103,15 +2103,15 @@
     "schema_name": "Proposition",
     "type": "Proposition"
   },
-  "biodata.protein-audit/1": {
+  "biodata.protein-audit/2": {
     "schema_name": "ProteinAudit",
     "type": "ProteinAudit"
   },
-  "biodata.protein-chembl-target/1": {
+  "biodata.protein-chembl-target/2": {
     "schema_name": "ProteinChemblTarget",
     "type": "ProteinChemblTarget"
   },
-  "biodata.protein-complex-header/1": {
+  "biodata.protein-complex-header/2": {
     "schema_name": "ProteinComplexHeader",
     "type": "ProteinComplexHeader"
   },
@@ -2127,7 +2127,7 @@
     "schema_name": "ProteinDomainFragment",
     "type": "ProteinDomainFragment"
   },
-  "biodata.protein-feature/1": {
+  "biodata.protein-feature/2": {
     "schema_name": "ProteinFeature",
     "type": "ProteinFeature"
   },
@@ -2155,11 +2155,11 @@
     "schema_name": "ProteinSequenceAvailability",
     "type": "ProteinSequenceAvailability"
   },
-  "biodata.protein-sequence/1": {
+  "biodata.protein-sequence/2": {
     "schema_name": "ProteinSequence",
     "type": "ProteinSequence"
   },
-  "biodata.protein-site/1": {
+  "biodata.protein-site/2": {
     "schema_name": "ProteinSite",
     "type": "ProteinSite"
   },
@@ -2194,10 +2194,6 @@
   "biodata.publication-type/1": {
     "schema_name": "PublicationType",
     "type": "PublicationType"
-  },
-  "biodata.publisher-date/1": {
-    "schema_name": "PublisherDate",
-    "type": "PublisherDate"
   },
   "biodata.publisher-record/1": {
     "schema_name": "PublisherRecord",
@@ -2247,15 +2243,19 @@
     "schema_name": "RegionKind",
     "type": "RegionKind"
   },
-  "biodata.region/1": {
+  "biodata.region/2": {
     "schema_name": "Region",
     "type": "Region"
+  },
+  "biodata.report-date/2": {
+    "schema_name": "PublisherDate",
+    "type": "PublisherDate"
   },
   "biodata.report-id/1": {
     "schema_name": "ReportId",
     "type": "ReportId"
   },
-  "biodata.representation/5": {
+  "biodata.representation/6": {
     "schema_name": "Representation",
     "type": "Representation"
   },
@@ -2275,7 +2275,7 @@
     "schema_name": "RsId",
     "type": "RsId"
   },
-  "biodata.scientific-p-value/1": {
+  "biodata.scientific-p-value/2": {
     "schema_name": "ScientificPValue",
     "type": "ScientificPValue"
   },
@@ -2327,7 +2327,7 @@
     "schema_name": "SourceReleaseVersion",
     "type": "SourceReleaseVersion"
   },
-  "biodata.source-release/1": {
+  "biodata.source-release/2": {
     "schema_name": "SourceRelease",
     "type": "SourceRelease"
   },
@@ -2343,11 +2343,11 @@
     "schema_name": "Span0",
     "type": "Span0"
   },
-  "biodata.statement/7": {
+  "biodata.statement/8": {
     "schema_name": "Statement",
     "type": "Statement"
   },
-  "biodata.statistic-estimate/1": {
+  "biodata.statistic-estimate/2": {
     "schema_name": "StatisticEstimate",
     "type": "StatisticEstimate"
   },
@@ -2367,11 +2367,11 @@
     "schema_name": "StudyCopyNumberCounts",
     "type": "StudyCopyNumberCounts"
   },
-  "biodata.study-file/1": {
+  "biodata.study-file/2": {
     "schema_name": "StudyFile",
     "type": "StudyFile"
   },
-  "biodata.study-header/1": {
+  "biodata.study-header/2": {
     "schema_name": "StudyHeader",
     "type": "StudyHeader"
   },
@@ -2383,7 +2383,7 @@
     "schema_name": "StudyImportTime",
     "type": "StudyImportTime"
   },
-  "biodata.study-mutation-allele/1": {
+  "biodata.study-mutation-allele/2": {
     "schema_name": "StudyMutationAllele",
     "type": "StudyMutationAllele"
   },
@@ -2399,7 +2399,7 @@
     "schema_name": "StudyProfile",
     "type": "StudyProfile"
   },
-  "biodata.study-resource-count/1": {
+  "biodata.study-resource-count/2": {
     "schema_name": "StudyResourceCount",
     "type": "StudyResourceCount"
   },
@@ -2411,7 +2411,7 @@
     "schema_name": "StudySampleListId",
     "type": "StudySampleListId"
   },
-  "biodata.study-sample-list/1": {
+  "biodata.study-sample-list/2": {
     "schema_name": "StudySampleList",
     "type": "StudySampleList"
   },
@@ -2423,11 +2423,11 @@
     "schema_name": "StudyStructuralVariant",
     "type": "StudyStructuralVariant"
   },
-  "biodata.study/1": {
+  "biodata.study/2": {
     "schema_name": "Study",
     "type": "Study"
   },
-  "biodata.subject/1": {
+  "biodata.subject/2": {
     "schema_name": "Subject",
     "type": "Subject"
   },
@@ -2459,7 +2459,7 @@
     "schema_name": "SupplementUrl",
     "type": "SupplementUrl"
   },
-  "biodata.symbol-gene-ref/1": {
+  "biodata.symbol-gene-ref/2": {
     "schema_name": "SymbolGeneRef",
     "type": "GeneRef"
   },
@@ -2479,15 +2479,15 @@
     "schema_name": "TissueNtpm",
     "type": "TissueNtpm"
   },
-  "biodata.transcript-consequence/1": {
+  "biodata.transcript-consequence/2": {
     "schema_name": "TranscriptConsequence",
     "type": "TranscriptConsequence"
   },
-  "biodata.transcript-id/1": {
+  "biodata.transcript-id/2": {
     "schema_name": "TranscriptId",
     "type": "TranscriptId"
   },
-  "biodata.transcript-reference/1": {
+  "biodata.transcript-reference/2": {
     "schema_name": "TranscriptReference",
     "type": "TranscriptReference"
   },
@@ -2535,7 +2535,7 @@
     "schema_name": "TrialCriterion",
     "type": "TrialCriterion"
   },
-  "biodata.trial-date/2": {
+  "biodata.trial-date/3": {
     "schema_name": "TrialDate",
     "type": "TrialDate"
   },
@@ -2551,7 +2551,7 @@
     "schema_name": "TrialDocumentCover",
     "type": "TrialDocumentCover"
   },
-  "biodata.trial-document/1": {
+  "biodata.trial-document/2": {
     "schema_name": "TrialDocument",
     "type": "TrialDocument"
   },
@@ -2559,19 +2559,19 @@
     "schema_name": "TrialEligibility",
     "type": "TrialEligibility"
   },
-  "biodata.trial-enrollment/1": {
+  "biodata.trial-enrollment/2": {
     "schema_name": "TrialEnrollment",
     "type": "TrialEnrollment"
   },
-  "biodata.trial-event-group/1": {
+  "biodata.trial-event-group/2": {
     "schema_name": "TrialEventGroup",
     "type": "TrialEventGroup"
   },
-  "biodata.trial-event-stats/1": {
+  "biodata.trial-event-stats/2": {
     "schema_name": "TrialEventStats",
     "type": "TrialEventStats"
   },
-  "biodata.trial-event/1": {
+  "biodata.trial-event/2": {
     "schema_name": "TrialEvent",
     "type": "TrialEvent"
   },
@@ -2615,7 +2615,7 @@
     "schema_name": "TrialOfficial",
     "type": "TrialOfficial"
   },
-  "biodata.trial-organization/1": {
+  "biodata.trial-organization/2": {
     "schema_name": "TrialOrganization",
     "type": "TrialOrganization"
   },
@@ -2631,11 +2631,11 @@
     "schema_name": "TrialPostedOutcome",
     "type": "TrialPostedOutcome"
   },
-  "biodata.trial-protocol-summary/1": {
+  "biodata.trial-protocol-summary/2": {
     "schema_name": "TrialProtocolSummary",
     "type": "TrialProtocolSummary"
   },
-  "biodata.trial-protocol/2": {
+  "biodata.trial-protocol/3": {
     "schema_name": "TrialProtocol",
     "type": "TrialProtocol"
   },
@@ -2671,7 +2671,7 @@
     "schema_name": "TrialResultMeasurement",
     "type": "TrialResultMeasurement"
   },
-  "biodata.trial-result-record/1": {
+  "biodata.trial-result-record/2": {
     "schema_name": "TrialResultRecord",
     "type": "TrialResultRecord"
   },
@@ -2715,7 +2715,7 @@
     "schema_name": "UniProtIsoform",
     "type": "UniProtIsoform"
   },
-  "biodata.unmapped-assertion/1": {
+  "biodata.unmapped-assertion/2": {
     "schema_name": "UnmappedAssertion",
     "type": "UnmappedAssertion"
   },
@@ -2735,7 +2735,7 @@
     "schema_name": "VaersTable",
     "type": "VaersTable"
   },
-  "biodata.variant-assertion/1": {
+  "biodata.variant-assertion/2": {
     "schema_name": "VariantAssertion",
     "type": "VariantAssertion"
   },
@@ -2747,7 +2747,7 @@
     "schema_name": "VariantId",
     "type": "VariantId"
   },
-  "biodata.variant-ref/1": {
+  "biodata.variant-ref/2": {
     "schema_name": "VariantRef",
     "type": "VariantRef"
   },
@@ -2755,7 +2755,7 @@
     "schema_name": "VariantTranscript",
     "type": "VariantTranscript"
   },
-  "biodata.variant/7": {
+  "biodata.variant/8": {
     "schema_name": "Variant",
     "type": "Variant"
   },
@@ -2763,7 +2763,7 @@
     "schema_name": "VcfAlternate",
     "type": "vcf::Alternate"
   },
-  "biodata.vcf-site/1": {
+  "biodata.vcf-site/2": {
     "schema_name": "VcfSite",
     "type": "vcf::Site"
   },

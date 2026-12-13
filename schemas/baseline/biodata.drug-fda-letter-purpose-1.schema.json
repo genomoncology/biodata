@@ -1,0 +1,36 @@
+{
+  "$defs": {
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.drug-fda-letter-purpose/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The purpose an FDA letter states for an efficacy supplement, independent of the current label.",
+  "properties": {
+    "document_id": {
+      "$ref": "#/$defs/Text",
+      "description": "Identifier of the letter among the submission's documents."
+    },
+    "text": {
+      "$ref": "#/$defs/Text",
+      "description": "Purpose wording from the letter, with its line wrapping joined by spaces."
+    },
+    "url": {
+      "$ref": "#/$defs/Text",
+      "description": "Web address of the letter.",
+      "format": "uri"
+    }
+  },
+  "required": [
+    "text",
+    "document_id",
+    "url"
+  ],
+  "title": "DrugFdaLetterPurpose",
+  "type": "object"
+}

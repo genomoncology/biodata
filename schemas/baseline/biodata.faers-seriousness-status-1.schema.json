@@ -1,0 +1,17 @@
+{
+  "$id": "biodata.faers-seriousness-status/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Meaning of an individual FAERS seriousness flag.",
+  "enum": [
+    "recorded",
+    "not_recorded",
+    "unrecognized"
+  ],
+  "title": "FaersSeriousnessStatus",
+  "type": "string",
+  "x-enum-descriptions": [
+    " Code 1 records the outcome.",
+    " Code 2 leaves the outcome unrecorded.",
+    " Any other code, including an empty string."
+  ]
+}

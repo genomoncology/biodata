@@ -1,0 +1,161 @@
+{
+  "$defs": {
+    "VaersNotice": {
+      "description": "One message, footnote or caveat the publisher attached to the table.",
+      "properties": {
+        "kind": {
+          "description": "Where the publisher placed the text, such as `message`, `footnotes` or `caveats`.",
+          "type": "string"
+        },
+        "text": {
+          "description": "Original publisher text, including embedded markup.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "text"
+      ],
+      "type": "object"
+    },
+    "VaersRow": {
+      "description": "One whole table row: its label cell, its Events Reported cell and its Percent cell.",
+      "properties": {
+        "label": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Label cell naming the row's group, such as a symptom or an age band; no code is invented when absent.",
+          "type": "object"
+        },
+        "percent": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Percent cell: percent of the table's report total as the publisher gives it; a footer may exceed one hundred.",
+          "type": "object"
+        },
+        "reports": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Events Reported cell; in the footer it counts occurrences, separate from the report total, and suppressed or displayed-total text stays unchanged.",
+          "type": "object"
+        }
+      },
+      "required": [
+        "label",
+        "reports",
+        "percent"
+      ],
+      "type": "object"
+    },
+    "VaersScope": {
+      "description": "The fixed geographic selection a table covers.",
+      "properties": {
+        "value": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Attributes of the selected geographic value, including its own catalog label.",
+          "type": "object"
+        },
+        "variable": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Attributes of the geographic variable, including its publisher name and code.",
+          "type": "object"
+        }
+      },
+      "required": [
+        "variable",
+        "value"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "biodata.vaers-table/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One CDC WONDER VAERS summary table for one vaccine and one grouping, with its notices.",
+  "properties": {
+    "dataset": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Attributes of the dataset, including the date its data are processed through.",
+      "type": "object"
+    },
+    "footer": {
+      "$ref": "#/$defs/VaersRow",
+      "description": "Whole footer row as the publisher gives it, never a sum computed by a consumer."
+    },
+    "grouping": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Attributes of the variable the rows are grouped by.",
+      "type": "object"
+    },
+    "measure_metadata": {
+      "description": "Attributes of the measures selected for this table, without any denominator.",
+      "items": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "measures": {
+      "description": "Definitions of the table's measures, including their publisher names and codes.",
+      "items": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "notices": {
+      "description": "Messages, footnotes and caveats the publisher attached, in order.",
+      "items": {
+        "$ref": "#/$defs/VaersNotice"
+      },
+      "type": "array"
+    },
+    "report_total": {
+      "description": "Number of reports the table covers, as the publisher's message states it.",
+      "type": "string"
+    },
+    "rows": {
+      "default": [],
+      "description": "Table rows in the publisher's order.",
+      "items": {
+        "$ref": "#/$defs/VaersRow"
+      },
+      "type": "array"
+    },
+    "scope": {
+      "$ref": "#/$defs/VaersScope",
+      "description": "The fixed State / Territory selection the table covers."
+    },
+    "vaccine": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Attributes of the selected vaccine, including its publisher code and label.",
+      "type": "object"
+    }
+  },
+  "required": [
+    "vaccine",
+    "scope",
+    "grouping",
+    "dataset",
+    "report_total",
+    "footer"
+  ],
+  "title": "VaersTable",
+  "type": "object"
+}

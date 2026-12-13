@@ -1,0 +1,49 @@
+{
+  "$defs": {
+    "ArticleBodyPartKind": {
+      "description": "Whether a part of an article's body is one of its sections or one of its tables.",
+      "enum": [
+        "section",
+        "table"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " A section of the body.",
+        " A table with its caption and rows."
+      ],
+      "x-enum-open": true
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.article-body-part/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A section or table of an article's body as an outline lists it.",
+  "properties": {
+    "kind": {
+      "$ref": "#/$defs/ArticleBodyPartKind",
+      "description": "Whether the part is a section or a table."
+    },
+    "title": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The section's title or the table's label, as the article writes it."
+    }
+  },
+  "required": [
+    "kind"
+  ],
+  "title": "ArticleBodyPart",
+  "type": "object"
+}
