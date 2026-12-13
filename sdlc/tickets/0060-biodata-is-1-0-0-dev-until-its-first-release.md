@@ -1,6 +1,7 @@
 # 0060 — BioData is 1.0.0-dev until its first release
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 7ce9bce458bc3956f4c9b1b6905202f3e07054a4
 
 ## Outcome
 
