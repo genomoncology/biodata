@@ -261,7 +261,6 @@ type Def_Curie = string;
 type Def_Direction = "supports" | "disputes" | "neutral";
 /**  A human Ensembl gene stable identifier with a separately retained version. */
 type Def_EnsemblGeneId = string;
-type Def_GeneLevel = "gene";
 /** A source-stated gene reference; its label never implies an identifier. */
 type Def_GeneRef = {
   /** Ensembl gene identifier with an `ENSG` prefix. */
@@ -270,18 +269,6 @@ type Def_GeneRef = {
   "hgnc_id"?: Def_HgncId | null;
   /** Gene label supplied by the source. */
   "label": Def_Text;
-  /** Positive numeric NCBI Gene identifier. */
-  "ncbi_gene_id"?: Def_NcbiGeneId | null;
-};
-type Def_GeneSubjectWire = {
-  /** Unversioned Ensembl gene accession in `ENSG` followed by eleven digits. */
-  "ensembl_gene_id"?: string | null;
-  /** HGNC identifier in `HGNC:<number>` form. */
-  "hgnc_id"?: Def_HgncId | null;
-  /** Gene symbol supplied by the source. */
-  "label": Def_GeneSymbol;
-  /** Tag identifying this subject as a gene. */
-  "level": Def_GeneLevel;
   /** Positive numeric NCBI Gene identifier. */
   "ncbi_gene_id"?: Def_NcbiGeneId | null;
 };
@@ -438,17 +425,6 @@ type Def_RegionKind = (
   /** Intron in transcript order. */
   | "intron"
 );
-type Def_RegionLevel = "region";
-type Def_RegionSubjectWire = {
-  /** Stated genomic interval on an explicit reference build. */
-  "interval": Def_GenomicInterval;
-  /** Source label for the region. */
-  "label": Def_Text;
-  /** Tag identifying this subject as a region. */
-  "level": Def_RegionLevel;
-  /** Source identifier for the region. */
-  "record"?: Def_Text | null;
-};
 type Def_SoCode = "SO:0001819" | "SO:0001624" | "SO:0001574" | "SO:0001575" | "SO:0001630" | "SO:0001627" | "SO:0001623" | "SO:0001587" | "SO:0001583" | "SO:0001822" | "SO:0001821" | "SO:0001589" | "SO:0001578" | "SO:0001619" | "SO:1000002" | "SO:0000159" | "SO:0000667" | "SO:1000035" | "SO:1000036" | "SO:1000032" | "SO:0002073";
 /** A zero-based half-open span with ordered bounds; empty spans are valid. */
 type Def_Span0 = {
@@ -638,137 +614,6 @@ type Def_Text = string;
 type Def_TranscriptReference = string;
 /** Published variant-level identifiers, with each identifier's level retained. */
 type Def_VariantId = string;
-/** Checked source subject reference; at least one source identity or label is required. */
-type Def_VariantRef = {
-  /** Kind of gene-level change named by the source. */
-  "category": Def_Category;
-  /** Sequence Ontology code for the stated exon edit. */
-  "edit"?: Def_Coding | null;
-  /** Gene named by the source. */
-  "gene": Def_GeneRef;
-  /** Original label for the gene-level change. */
-  "label": Def_Text;
-  /** Selects which kind of variant or genomic subject this object describes. This branch uses `categorical`. */
-  "level": "categorical";
-  /** Other gene in a stated fusion. */
-  "partner"?: Def_GeneRef | null;
-  /** Numbered exon or intron named by the source. */
-  "region"?: Def_Region | null;
-  /** Protein site named by the source. */
-  "site"?: Def_ProteinSite | null;
-} | {
-  /** HGVS expression identifying the allele with its stated reference sequence. */
-  "hgvs"?: Def_HgvsText | null;
-  /** Identifier assigned to this allele by its publisher. */
-  "id"?: Def_VariantId | null;
-  /** Selects which kind of variant or genomic subject this object describes. This branch uses `allele`. */
-  "level": "allele";
-} | {
-  /** Gene named in the protein-level assertion. */
-  "gene": Def_GeneRef;
-  /** HGVS expression for the change at the protein level. */
-  "hgvs"?: Def_HgvsText | null;
-  /** Label supplied for the protein change when giving the assertion. */
-  "label"?: Def_Text | null;
-  /** Selects which kind of variant or genomic subject this object describes. This branch uses `protein`. */
-  "level": "protein";
-} | {
-  /** ClinVar variation accession beginning with VCV, without the version suffix. */
-  "accession": Def_VcvId;
-  /** ClinVar Variation ID for the haplotype record, in decimal digits. */
-  "id": Def_ClinVarVariationId;
-  /** Record kind identifying a ClinVar haplotype. */
-  "kind": Def_ClinvarHaplotypeKind;
-  /** Selects which kind of variant or genomic subject this object describes. This branch uses `haplotype`. */
-  "level": "haplotype";
-  /** All listed haplotype members in the order supplied by ClinVar. */
-  "members": Array<Def_ClinvarHaplotypeMember>;
-  /** Reported chromosome count as text from ClinVar's `NumberOfChromosomes`. */
-  "number_of_chromosomes": Def_Text;
-  /** Version suffix published for the ClinVar accession. */
-  "version": Def_Text;
-} | {
-  /** Source label for the variant feature. */
-  "feature": Def_Text;
-  /** Source feature identifier in prefix:local form, when given separately. */
-  "feature_record"?: Def_Curie | null;
-  /** Allele or protein forms stated by the source. */
-  "forms"?: Array<{
-    /** HGVS expression identifying the allele with its stated reference sequence. */
-    "hgvs"?: Def_HgvsText | null;
-    /** Identifier assigned to this allele by its publisher. */
-    "id"?: Def_VariantId | null;
-    /** Selects which kind of variant or genomic subject this object describes. This branch uses `allele`. */
-    "level": "allele";
-  } | {
-    /** Gene named in the protein-level assertion. */
-    "gene": Def_GeneRef;
-    /** HGVS expression for the change at the protein level. */
-    "hgvs"?: Def_HgvsText | null;
-    /** Label supplied for the protein change when giving the assertion. */
-    "label"?: Def_Text | null;
-    /** Selects which kind of variant or genomic subject this object describes. This branch uses `protein`. */
-    "level": "protein";
-  }>;
-  /** Selects which kind of variant or genomic subject this object describes. This branch uses `source`. */
-  "level": "source";
-  /** Source variant identifier in prefix:local form. */
-  "record": Def_Curie;
-} | {
-  /** Exact source expression and checked member relations. */
-  "expression"?: Def_ProfileExpression | null;
-  /** Exact display label that the publisher gives the compound profile. */
-  "label": Def_Text;
-  /** Selects which kind of variant or genomic subject this object describes. This branch uses `profile`. */
-  "level": "profile";
-  /** Variants listed as members, in the publisher's order. */
-  "members"?: Array<{
-    /** HGVS expression identifying the allele with its stated reference sequence. */
-    "hgvs"?: Def_HgvsText | null;
-    /** Identifier assigned to this allele by its publisher. */
-    "id"?: Def_VariantId | null;
-    /** Selects which kind of variant or genomic subject this object describes. This branch uses `allele`. */
-    "level": "allele";
-  } | {
-    /** Gene named in the protein-level assertion. */
-    "gene": Def_GeneRef;
-    /** HGVS expression for the change at the protein level. */
-    "hgvs"?: Def_HgvsText | null;
-    /** Label supplied for the protein change when giving the assertion. */
-    "label"?: Def_Text | null;
-    /** Selects which kind of variant or genomic subject this object describes. This branch uses `protein`. */
-    "level": "protein";
-  } | {
-    /** Source label for the variant feature. */
-    "feature": Def_Text;
-    /** Source feature identifier in prefix:local form, when given separately. */
-    "feature_record"?: Def_Curie | null;
-    /** Allele or protein forms stated by the source. */
-    "forms"?: Array<{
-      /** HGVS expression identifying the allele with its stated reference sequence. */
-      "hgvs"?: Def_HgvsText | null;
-      /** Identifier assigned to this allele by its publisher. */
-      "id"?: Def_VariantId | null;
-      /** Selects which kind of variant or genomic subject this object describes. This branch uses `allele`. */
-      "level": "allele";
-    } | {
-      /** Gene named in the protein-level assertion. */
-      "gene": Def_GeneRef;
-      /** HGVS expression for the change at the protein level. */
-      "hgvs"?: Def_HgvsText | null;
-      /** Label supplied for the protein change when giving the assertion. */
-      "label"?: Def_Text | null;
-      /** Selects which kind of variant or genomic subject this object describes. This branch uses `protein`. */
-      "level": "protein";
-    }>;
-    /** Selects which kind of variant or genomic subject this object describes. This branch uses `source`. */
-    "level": "source";
-    /** Source variant identifier in prefix:local form. */
-    "record": Def_Curie;
-  }>;
-  /** Identifier of the compound variant profile assigned by its source. */
-  "record": Def_Text;
-};
 /**  A ClinVar variation accession, possibly a haplotype or compound. */
 type Def_VcvId = string;
 /** One source claim, kept in its own framework and context. */

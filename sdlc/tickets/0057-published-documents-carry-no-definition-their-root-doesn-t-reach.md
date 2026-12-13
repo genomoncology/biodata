@@ -1,6 +1,7 @@
 # 0057 — Published documents carry no definition their root doesn't reach
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 1027193f21ee7b311fcfa63c9cfc15e173ffa0e6
 
 ## Outcome
 
@@ -21,3 +22,10 @@ Every reachable definition and every `$id`. A document whose only change is drop
 ## Proof
 
 The new test fails before the change on the six documents and passes after; the gate.
+
+## Report
+
+- The generator (`scripts/checked_in_schemas.py`, `drop_unreached_definitions`) now drops every `$defs` entry that no `$ref` reaches from the document root, following references inside reached definitions and inside any keyword (`allOf`, `oneOf`, `anyOf`, `items`, properties). A document left with no definitions loses its empty `$defs`. `scripts/test_checked_in_schemas.py` covers it through `schema_files`.
+- `crates/biodata/tests/published_schemas.rs` checks every document `schema::published()` returns with its own reach function, written independently of the generator's, and fails naming each document and its unreached definitions.
+- Regenerated: the six named documents, in both `schemas/` and the crate's copy, lose exactly `GeneLevel`, `GeneSubjectWire`, `RegionLevel`, `RegionSubjectWire` and `VariantRef`; nothing else in them changes, and every `$id` and version stays. Their TypeScript declarations lose the five matching private `Def_` aliases. No other document changes.
+- The workspace version is 1.1.1 in `Cargo.toml` and `Cargo.lock`. The lander tags `v1.1.1`.

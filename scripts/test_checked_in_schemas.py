@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 
-from checked_in_schemas import check_property_descriptions, default_id
+from checked_in_schemas import check_property_descriptions, default_id, schema_files
 
 
 class CheckedInSchemas(unittest.TestCase):
@@ -55,6 +55,30 @@ class CheckedInSchemas(unittest.TestCase):
         ]:
             with self.subTest(rust_type=rust_type):
                 self.assertEqual(default_id(rust_type, title), f"biodata.{stem}/1")
+
+    def test_documents_keep_only_definitions_their_root_reaches(self):
+        record = {"title": "ExampleRecord", "type": "object", "properties": {
+            "listed": {"type": "array", "items": {"$ref": "#/$defs/Item"}},
+            "either": {"oneOf": [{"$ref": "#/$defs/One"}, {"anyOf": [{"$ref": "#/$defs/Any"}]}]},
+            "both": {"allOf": [{"$ref": "#/$defs/All/properties/inner"}]},
+            "self": {"$ref": "#"},
+        }, "$defs": {
+            "Item": {"$ref": "#/$defs/ThroughItem"},
+            "ThroughItem": {"anyOf": [{"$ref": "#/$defs/Item"}, {"type": "null"}]},
+            "One": {"type": "string"}, "Any": {"type": "string"},
+            "All": {"properties": {"inner": {"type": "string"}}},
+            "Orphan": {"$ref": "#/$defs/OrphanChild"}, "OrphanChild": {"type": "string"},
+        }}
+        lonely = {"title": "LonelyRecord", "type": "string", "$defs": {"Orphan": {"type": "string"}}}
+        with tempfile.TemporaryDirectory() as folder:
+            Path(folder, "ids.json").write_text("{}")
+            files = schema_files(Path(folder), {"ExampleRecord": {"schema": record},
+                                                "LonelyRecord": {"schema": lonely}})
+        example = json.loads(files["biodata.example-record-1.schema.json"])
+        self.assertEqual(sorted(example["$defs"]), ["All", "Any", "Item", "One", "ThroughItem"])
+        self.assertEqual(example["$id"], "biodata.example-record/1")
+        self.assertNotIn("$defs", json.loads(files["biodata.lonely-record-1.schema.json"]))
+        self.assertIn("Orphan", record["$defs"], "the exported schema is left unchanged")
 
     def test_record_field_change_requires_regeneration(self):
         with tempfile.TemporaryDirectory() as folder:

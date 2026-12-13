@@ -161,6 +161,40 @@ def describe_enum_properties(schema):
                         properties[payload].setdefault("description", description)
 
 
+def definition_references(node, found):
+    """Collect the definition names that `$ref`s anywhere inside `node` point to."""
+    if isinstance(node, dict):
+        reference = node.get("$ref")
+        if isinstance(reference, str) and reference.startswith("#/$defs/"):
+            name = reference.removeprefix("#/$defs/").split("/")[0]
+            found.append(name.replace("~1", "/").replace("~0", "~"))
+        for child in node.values():
+            definition_references(child, found)
+    elif isinstance(node, list):
+        for child in node:
+            definition_references(child, found)
+
+
+def drop_unreached_definitions(schema):
+    """Drop every definition no `$ref` reaches from the root, directly or through kept ones."""
+    definitions = schema.get("$defs")
+    if not definitions:
+        return
+    pending = []
+    for key, child in schema.items():
+        if key != "$defs":
+            definition_references(child, pending)
+    kept = set()
+    while pending:
+        name = pending.pop()
+        if name in definitions and name not in kept:
+            kept.add(name)
+            definition_references(definitions[name], pending)
+    schema["$defs"] = {name: body for name, body in definitions.items() if name in kept}
+    if not schema["$defs"]:
+        del schema["$defs"]
+
+
 # These words do not add meaning to the property name by themselves.
 DESCRIPTION_FILLER = set("""
     a an the as text string value native source reported original publisher published
@@ -230,6 +264,7 @@ def schema_files(directory, exported):
             raise SystemExit(f"Duplicate BioData schema ID {schema_id}: {name}")
         schema = copy.deepcopy(value["schema"])
         describe_enum_properties(schema)
+        drop_unreached_definitions(schema)
         schema["$id"] = schema_id
         ids.append(schema_id)
         files[schema_file(schema_id)] = json_text(schema)
