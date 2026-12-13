@@ -728,6 +728,7 @@
         "ac": {
           "description": "Number of observed copies of the allele, including a reported zero.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -737,6 +738,7 @@
         "an": {
           "description": "Total number of allele copies examined at this site.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -793,6 +795,7 @@
         "homozygote_count": {
           "description": "Total homozygotes gnomAD published, never calculated from other counts.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -923,6 +926,7 @@
         "allele_count": {
           "description": "Number of observed copies of the allele.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -943,6 +947,7 @@
         "allele_number": {
           "description": "Total number of allele copies examined at this site.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -1030,6 +1035,7 @@
         "hemizygote_count": {
           "description": "Number of reported hemizygotes for the allele.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -1039,6 +1045,7 @@
         "heteroplasmic_count": {
           "description": "Number of reported heteroplasmic observations of the mitochondrial allele.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -1059,6 +1066,7 @@
         "heterozygote_count": {
           "description": "Number of reported heterozygotes for the allele.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -1068,6 +1076,7 @@
         "homoplasmic_count": {
           "description": "Number of reported homoplasmic observations of the mitochondrial allele.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -1088,6 +1097,7 @@
         "homozygote_count": {
           "description": "Number of reported homozygotes for the allele.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",

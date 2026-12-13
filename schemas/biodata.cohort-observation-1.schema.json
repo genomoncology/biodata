@@ -685,12 +685,14 @@
         "count": {
           "description": "Count of the source's selected units.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": "integer"
         },
         "profiled_sample_count": {
           "description": "Source-stated count of units profiled at the locus.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -1766,6 +1768,7 @@
     "cohort_sample_count": {
       "description": "Source-stated cohort size, never used as a denominator here.",
       "format": "uint64",
+      "maximum": 9007199254740991,
       "minimum": 0,
       "type": [
         "integer",
@@ -1790,6 +1793,7 @@
     "profiled_sample_count": {
       "description": "Source-stated units whose assay covered the locus.",
       "format": "uint64",
+      "maximum": 9007199254740991,
       "minimum": 0,
       "type": [
         "integer",
@@ -1799,6 +1803,7 @@
     "sample_count": {
       "description": "Count of units with the subject.",
       "format": "uint64",
+      "maximum": 9007199254740991,
       "minimum": 0,
       "type": "integer"
     },

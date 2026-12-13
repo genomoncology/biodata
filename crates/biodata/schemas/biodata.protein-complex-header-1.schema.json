@@ -39,6 +39,7 @@
     "participant_total": {
       "description": "Actual participants in this exact complex, never a complex search total.",
       "format": "uint64",
+      "maximum": 9007199254740991,
       "minimum": 0,
       "type": "integer"
     },

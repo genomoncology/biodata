@@ -119,6 +119,7 @@
           "description": "Source base-ten exponent; values below the double range remain exact.",
           "format": "int64",
           "maximum": 0,
+          "minimum": -9007199254740991,
           "type": "integer"
         },
         "mantissa": {

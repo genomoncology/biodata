@@ -47,6 +47,7 @@
     "patientCount": {
       "description": "Number of patients counted within this resource alone.",
       "format": "uint64",
+      "maximum": 9007199254740991,
       "minimum": 0,
       "type": [
         "integer",
@@ -82,6 +83,7 @@
     "sampleCount": {
       "description": "Number of samples counted within this resource alone.",
       "format": "uint64",
+      "maximum": 9007199254740991,
       "minimum": 0,
       "type": [
         "integer",

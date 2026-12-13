@@ -28,6 +28,8 @@
         "unlisted_type": {
           "description": "AlphaGenome's biosample category number when it is outside the published list.",
           "format": "int64",
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
           "type": [
             "integer",
             "null"
@@ -67,6 +69,8 @@
         "id": {
           "description": "AlphaGenome's numeric identifier within the vocabulary.",
           "format": "int64",
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
           "type": "integer"
         },
         "namespace": {
@@ -217,6 +221,8 @@
     "unlisted_endedness": {
       "description": "AlphaGenome's endedness number when it is outside the published list.",
       "format": "int64",
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
       "type": [
         "integer",
         "null"
@@ -225,6 +231,8 @@
     "unlisted_ontology_id": {
       "description": "AlphaGenome's numeric term identifier when its vocabulary number is outside the list.",
       "format": "int64",
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
       "type": [
         "integer",
         "null"
@@ -233,6 +241,8 @@
     "unlisted_ontology_namespace": {
       "description": "AlphaGenome's ontology vocabulary number when it is outside the published list;\n`ontology_term` is then empty and `unlisted_ontology_id` holds the term's identifier.",
       "format": "int64",
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
       "type": [
         "integer",
         "null"
@@ -241,6 +251,8 @@
     "unlisted_strand": {
       "description": "AlphaGenome's track strand number when it is outside the published list.",
       "format": "int64",
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
       "type": [
         "integer",
         "null"

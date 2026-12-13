@@ -19,6 +19,10 @@ struct Parts {
     mantissa: Text,
     /// Source base-ten exponent; values below the double range remain exact.
     #[cfg_attr(feature = "schema", schemars(range(max = 0)))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(deserialize_with = "crate::safe_integer::deserialize")
+    )]
     exponent: i64,
 }
 impl TryFrom<Parts> for ScientificPValue {

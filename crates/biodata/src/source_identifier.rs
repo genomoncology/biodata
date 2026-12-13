@@ -8,10 +8,16 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     #[cfg_attr(feature = "schema", schemars(rename = "Identifier_{T}", extend("x-identifier" = true)))]
-    pub struct Identifier<T> {
+    #[cfg_attr(
+        feature = "serde",
+        serde(bound(deserialize = "T: serde::Deserialize<'de> + crate::safe_integer::SafeInteger"))
+    )]
+    pub struct Identifier<T: crate::safe_integer::SafeInteger> {
         /// Issuing authority as written. The literal unknown represents an unstated authority.
         pub namespace: IdentifierNamespace,
-        /// Identifier as supplied, preserving its scalar type and precision.
+        /// Identifier as supplied, preserving its scalar type and precision; a numeric
+        /// identifier stays within the safe integer range.
+        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize"))]
         pub id: T,
     }
 }

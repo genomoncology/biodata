@@ -1,6 +1,7 @@
 # 0065 — Exact decimals and wide integers cross JSON without loss
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 80ad4b68e205e680c37ebd34e57e4a78b7a6cf7c
 
 ## Outcome
 

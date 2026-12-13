@@ -52,11 +52,19 @@ struct Fields {
         feature = "serde",
         serde(default, skip_serializing_if = "Option::is_none")
     )]
+    #[cfg_attr(
+        feature = "serde",
+        serde(deserialize_with = "crate::safe_integer::deserialize")
+    )]
     allele_count: Option<u64>,
     /// Total number of allele copies examined at this site.
     #[cfg_attr(
         feature = "serde",
         serde(default, skip_serializing_if = "Option::is_none")
+    )]
+    #[cfg_attr(
+        feature = "serde",
+        serde(deserialize_with = "crate::safe_integer::deserialize")
     )]
     allele_number: Option<u64>,
     /// Reported allele frequency as a fraction from 0 to 1.
@@ -70,11 +78,19 @@ struct Fields {
         feature = "serde",
         serde(default, skip_serializing_if = "Option::is_none")
     )]
+    #[cfg_attr(
+        feature = "serde",
+        serde(deserialize_with = "crate::safe_integer::deserialize")
+    )]
     homozygote_count: Option<u64>,
     /// Number of reported hemizygotes for the allele.
     #[cfg_attr(
         feature = "serde",
         serde(default, skip_serializing_if = "Option::is_none")
+    )]
+    #[cfg_attr(
+        feature = "serde",
+        serde(deserialize_with = "crate::safe_integer::deserialize")
     )]
     hemizygote_count: Option<u64>,
     /// Reported filtering allele frequency at the 95% confidence level, as a fraction from 0 to 1.
@@ -106,17 +122,29 @@ struct Fields {
         feature = "serde",
         serde(default, skip_serializing_if = "Option::is_none")
     )]
+    #[cfg_attr(
+        feature = "serde",
+        serde(deserialize_with = "crate::safe_integer::deserialize")
+    )]
     heterozygote_count: Option<u64>,
     /// Number of reported homoplasmic observations of the mitochondrial allele.
     #[cfg_attr(
         feature = "serde",
         serde(default, skip_serializing_if = "Option::is_none")
     )]
+    #[cfg_attr(
+        feature = "serde",
+        serde(deserialize_with = "crate::safe_integer::deserialize")
+    )]
     homoplasmic_count: Option<u64>,
     /// Number of reported heteroplasmic observations of the mitochondrial allele.
     #[cfg_attr(
         feature = "serde",
         serde(default, skip_serializing_if = "Option::is_none")
+    )]
+    #[cfg_attr(
+        feature = "serde",
+        serde(deserialize_with = "crate::safe_integer::deserialize")
     )]
     heteroplasmic_count: Option<u64>,
     /// Reported homoplasmic frequency as a fraction from 0 to 1.

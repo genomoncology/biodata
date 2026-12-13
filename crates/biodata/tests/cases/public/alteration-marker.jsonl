@@ -4,14 +4,14 @@
 {"input": "HER2 Negative", "outcome": "parsed"}
 {"input": "HER2 Equivocal", "outcome": "parsed"}
 {"input": "HER2 Expression (IHC = 3+)", "outcome": "parsed"}
-{"input":"HER2 Expression (IHC >= 2+)","outcome":"parsed","value":{"kind":{"gene":{"subject":"HER2","change":{"expression":{"state":"expression","score":{"system":"ihc","bound":{"ihc_grade":["greater_or_equal",{"digits":2,"scale":0}]}}}}}}}}
+{"input":"HER2 Expression (IHC >= 2+)","outcome":"parsed","value":{"kind":{"gene":{"subject":"HER2","change":{"expression":{"state":"expression","score":{"system":"ihc","bound":{"ihc_grade":["greater_or_equal",{"digits":"2","scale":0}]}}}}}}}}
 {"input": "HER2 Expression (IHC 1+)", "outcome": "parsed"}
 {"input": "HER2 Expression (IHC = 0.5+)", "outcome": "parsed"}
 {"input": "AR V21 Splice Variant", "outcome": "parsed"}
 {"input": "AR V255 Splice Variant", "outcome": "parsed"}
 {"input": "PD-L1 Expression (TPS <= 50%)", "outcome": "parsed"}
 {"input": "PD-L1 Expression (TPS > 1%)", "outcome": "parsed"}
-{"input":"PD-L1 Expression (TPS = 1-49.999%)","outcome":"parsed","value":{"kind":{"gene":{"subject":"PD-L1","change":{"expression":{"state":"expression","score":{"system":"tps","bound":{"between":[{"digits":1,"scale":0},{"digits":49999,"scale":3}]},"percent":true}}}}}}}
+{"input":"PD-L1 Expression (TPS = 1-49.999%)","outcome":"parsed","value":{"kind":{"gene":{"subject":"PD-L1","change":{"expression":{"state":"expression","score":{"system":"tps","bound":{"between":[{"digits":"1","scale":0},{"digits":"49999","scale":3}]},"percent":true}}}}}}}
 {"input": "PD-L1 Expression (CPS >= 0.00000000000000000001)", "outcome": "parsed"}
 {"input": "PD-L1 Expression (CPS = 18446744073709551615)", "outcome": "parsed"}
 {"input":"PD-L1 Expression (CPS = 0.00000000000000000001-1)","outcome":"parsed"}

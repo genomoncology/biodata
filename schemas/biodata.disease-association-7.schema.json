@@ -295,6 +295,7 @@
     "evidence_count": {
       "description": "Number of supporting evidence items as reported, separate from the returned references.",
       "format": "uint64",
+      "maximum": 9007199254740991,
       "minimum": 0,
       "type": [
         "integer",
@@ -304,6 +305,7 @@
     "has_count": {
       "description": "Count reported for the annotation, without deriving a denominator.",
       "format": "uint64",
+      "maximum": 9007199254740991,
       "minimum": 0,
       "type": [
         "integer",
@@ -335,6 +337,7 @@
     "has_total": {
       "description": "Total reported for the annotation, which need not describe an assayed population.",
       "format": "uint64",
+      "maximum": 9007199254740991,
       "minimum": 0,
       "type": [
         "integer",

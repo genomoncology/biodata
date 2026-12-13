@@ -75,6 +75,7 @@
     "number_of_individuals": {
       "description": "Number of individuals the row counts; no unique-person total is implied.",
       "format": "uint64",
+      "maximum": 9007199254740991,
       "minimum": 0,
       "type": [
         "integer",

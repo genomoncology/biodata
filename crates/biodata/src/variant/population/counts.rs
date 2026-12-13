@@ -26,12 +26,15 @@ crate::serde_object::object_record! {
         pub sex: Option<PopulationSex>,
         /// Number of observed copies of the allele, including a reported zero.
         #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Option::is_none"))]
+        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize"))]
         pub ac: Option<u64>,
         /// Total number of allele copies examined at this site.
         #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Option::is_none"))]
+        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize"))]
         pub an: Option<u64>,
         /// Total homozygotes gnomAD published, never calculated from other counts.
         #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Option::is_none"))]
+        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize"))]
         pub homozygote_count: Option<u64>,
         /// Quality filter labels gnomAD applied, never turned into a classification; an empty list was supplied empty.
         #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Option::is_none"))]

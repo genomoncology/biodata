@@ -29,6 +29,8 @@
     "junction_end": {
       "description": "AlphaGenome's splice junction end, when it gives one.",
       "format": "int64",
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
       "type": [
         "integer",
         "null"
@@ -37,6 +39,8 @@
     "junction_start": {
       "description": "AlphaGenome's splice junction start, when it gives one.",
       "format": "int64",
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
       "type": [
         "integer",
         "null"
@@ -70,6 +74,8 @@
     "unlisted_strand": {
       "description": "AlphaGenome's gene strand number when it is outside the published list.",
       "format": "int64",
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
       "type": [
         "integer",
         "null"

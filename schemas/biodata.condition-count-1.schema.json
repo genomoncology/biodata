@@ -49,12 +49,14 @@
     "count": {
       "description": "Count of the source's selected units.",
       "format": "uint64",
+      "maximum": 9007199254740991,
       "minimum": 0,
       "type": "integer"
     },
     "profiled_sample_count": {
       "description": "Source-stated count of units profiled at the locus.",
       "format": "uint64",
+      "maximum": 9007199254740991,
       "minimum": 0,
       "type": [
         "integer",

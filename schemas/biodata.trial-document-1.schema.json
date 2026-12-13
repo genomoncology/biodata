@@ -136,6 +136,7 @@
     "size": {
       "description": "Source byte count, when supplied.",
       "format": "uint64",
+      "maximum": 9007199254740991,
       "minimum": 0,
       "type": [
         "integer",

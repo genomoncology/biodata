@@ -50,6 +50,7 @@
     "sampleCount": {
       "description": "Number of samples reported for the list from cBioPortal's `sampleCount`.",
       "format": "uint64",
+      "maximum": 9007199254740991,
       "minimum": 0,
       "type": [
         "integer",

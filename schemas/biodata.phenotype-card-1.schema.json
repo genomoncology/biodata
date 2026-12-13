@@ -127,6 +127,7 @@
         "count": {
           "description": "Number of associations after applying the source's ontology closure.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -136,6 +137,7 @@
         "count_direct": {
           "description": "Number of directly linked associations in the collection.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -145,6 +147,7 @@
         "count_with_orthologs": {
           "description": "Number of associations after the source includes orthologs.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -233,6 +236,7 @@
         "hpo_descendant_count": {
           "description": "Number of descendant terms reported by HPO.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -319,6 +323,7 @@
         "monarch_descendant_count": {
           "description": "Number of descendant terms reported independently by Monarch.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",

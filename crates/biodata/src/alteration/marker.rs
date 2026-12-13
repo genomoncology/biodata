@@ -33,11 +33,30 @@ text_table!(Level, "A stated burden or risk level.", Caseless, {High => "High", 
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct Decimal {
-    /// All significant decimal digits as an integer.
+    /// All significant decimal digits as an integer, written as canonical decimal text so
+    /// every JSON reader keeps each digit.
+    #[cfg_attr(feature = "serde", serde(serialize_with = "digits_text"))]
+    #[cfg_attr(feature = "schema", schemars(schema_with = "digits_schema"))]
     pub digits: u64,
     /// The number of fractional places.
     pub scale: u8,
 }
+#[cfg(feature = "serde")]
+fn digits_text<S: serde::Serializer>(
+    digits: &u64,
+    serializer: S,
+) -> std::result::Result<S::Ok, S::Error> {
+    serializer.collect_str(digits)
+}
+
+#[cfg(feature = "schema")]
+fn digits_schema(_: &mut schemars::SchemaGenerator) -> schemars::Schema {
+    schemars::json_schema!({
+        "type": "string",
+        "pattern": format!("^(?:0|{})$", crate::schema_pattern::decimal(u64::MAX))
+    })
+}
+
 /// A comparison, inclusive range, or IHC grade.
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]

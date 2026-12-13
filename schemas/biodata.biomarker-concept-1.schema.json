@@ -27,6 +27,7 @@
     "count": {
       "description": "Number of trials that list the concept, across every trial status.",
       "format": "uint64",
+      "maximum": 9007199254740991,
       "minimum": 0,
       "type": [
         "integer",

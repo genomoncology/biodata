@@ -15,6 +15,7 @@
     "count": {
       "description": "Number of matching reports that contain this term, from the count reply's `count`; not exposed people.",
       "format": "uint64",
+      "maximum": 9007199254740991,
       "minimum": 0,
       "type": "integer"
     },

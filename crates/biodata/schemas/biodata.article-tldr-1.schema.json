@@ -15,6 +15,7 @@
     "cited_by": {
       "description": "Papers the provider counts as citing this one.",
       "format": "uint64",
+      "maximum": 9007199254740991,
       "minimum": 0,
       "type": [
         "integer",
@@ -24,6 +25,7 @@
     "influential_cited_by": {
       "description": "Citing papers the provider marks as influential.",
       "format": "uint64",
+      "maximum": 9007199254740991,
       "minimum": 0,
       "type": [
         "integer",

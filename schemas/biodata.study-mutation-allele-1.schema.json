@@ -29,8 +29,10 @@
       "description": "Primary chromosome read from cBioPortal's chromosome spelling."
     },
     "end_position": {
+      "default": null,
       "description": "Last affected position, one-based and inclusive.",
       "format": "uint64",
+      "maximum": 9007199254740991,
       "minimum": 0,
       "type": [
         "integer",
@@ -64,8 +66,10 @@
       "description": "cBioPortal sample ID within its study."
     },
     "start_position": {
+      "default": null,
       "description": "First affected position, one-based and inclusive.",
       "format": "uint64",
+      "maximum": 9007199254740991,
       "minimum": 0,
       "type": [
         "integer",

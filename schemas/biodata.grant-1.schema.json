@@ -38,6 +38,7 @@
         "profile_id": {
           "description": "RePORTER person profile ID.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -126,6 +127,7 @@
     "award_amount": {
       "description": "This fiscal year's total cost in US dollars, direct plus indirect, as RePORTER states it.\nA parent row's amount already includes its components' amounts.",
       "format": "uint64",
+      "maximum": 9007199254740991,
       "minimum": 0,
       "type": [
         "integer",

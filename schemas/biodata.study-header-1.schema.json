@@ -30,6 +30,7 @@
     "allSampleCount": {
       "description": "Total number of samples from cBioPortal's `allSampleCount`.",
       "format": "uint64",
+      "maximum": 9007199254740991,
       "minimum": 0,
       "type": [
         "integer",

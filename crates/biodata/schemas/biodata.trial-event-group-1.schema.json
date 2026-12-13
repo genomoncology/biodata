@@ -6,6 +6,7 @@
     "deathsNumAffected": {
       "description": "Participants in the group who died, as reported.",
       "format": "uint64",
+      "maximum": 9007199254740991,
       "minimum": 0,
       "type": [
         "integer",
@@ -15,6 +16,7 @@
     "deathsNumAtRisk": {
       "description": "Participants in the group at risk of death, as reported.",
       "format": "uint64",
+      "maximum": 9007199254740991,
       "minimum": 0,
       "type": [
         "integer",
@@ -38,6 +40,7 @@
     "otherNumAffected": {
       "description": "Participants in the group with another adverse event, as reported.",
       "format": "uint64",
+      "maximum": 9007199254740991,
       "minimum": 0,
       "type": [
         "integer",
@@ -47,6 +50,7 @@
     "otherNumAtRisk": {
       "description": "Participants in the group at risk of another adverse event, as reported.",
       "format": "uint64",
+      "maximum": 9007199254740991,
       "minimum": 0,
       "type": [
         "integer",
@@ -56,6 +60,7 @@
     "seriousNumAffected": {
       "description": "Participants in the group with a serious adverse event, as reported.",
       "format": "uint64",
+      "maximum": 9007199254740991,
       "minimum": 0,
       "type": [
         "integer",
@@ -65,6 +70,7 @@
     "seriousNumAtRisk": {
       "description": "Participants in the group at risk of a serious adverse event, as reported.",
       "format": "uint64",
+      "maximum": 9007199254740991,
       "minimum": 0,
       "type": [
         "integer",

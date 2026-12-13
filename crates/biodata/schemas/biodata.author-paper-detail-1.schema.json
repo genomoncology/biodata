@@ -281,6 +281,7 @@
     "citation_count": {
       "description": "Number of citations to this paper counted by Semantic Scholar.",
       "format": "uint64",
+      "maximum": 9007199254740991,
       "minimum": 0,
       "type": [
         "integer",
@@ -304,6 +305,7 @@
     "influential_citation_count": {
       "description": "Number of citations to this paper classified as influential by Semantic Scholar.",
       "format": "uint64",
+      "maximum": 9007199254740991,
       "minimum": 0,
       "type": [
         "integer",
@@ -352,6 +354,7 @@
     "reference_count": {
       "description": "Number of references cited by this paper that Semantic Scholar counts.",
       "format": "uint64",
+      "maximum": 9007199254740991,
       "minimum": 0,
       "type": [
         "integer",

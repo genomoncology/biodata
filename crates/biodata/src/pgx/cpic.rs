@@ -27,6 +27,7 @@ crate::serde_object::object_record! {
         pub lookupmethod: Option<Box<str>>,
         /// Integer revision of this CPIC record.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+        #[cfg_attr(feature = "serde", serde(default, deserialize_with = "crate::safe_integer::deserialize"))]
         pub version: Option<i64>,
     }
 }
@@ -160,6 +161,7 @@ crate::serde_object::object_record! {
         pub comments: Option<Box<str>>,
         /// Integer revision of this CPIC record.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+        #[cfg_attr(feature = "serde", serde(default, deserialize_with = "crate::safe_integer::deserialize"))]
         pub version: Option<i64>,
         /// Flag indicating whether dosing information is available.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]

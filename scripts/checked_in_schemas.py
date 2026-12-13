@@ -161,6 +161,25 @@ def describe_enum_properties(schema):
                         properties[payload].setdefault("description", description)
 
 
+# JavaScript's largest exact integer. Every published 64-bit integer states it, and the Rust
+# readers refuse a larger value (crates/biodata/src/safe_integer.rs).
+SAFE_INTEGER = 9007199254740991
+
+
+def bound_wide_integers(node):
+    """Bound every 64-bit integer schema to the safe range, keeping any tighter bound."""
+    if isinstance(node, dict):
+        if node.get("format") in ("uint64", "int64"):
+            node["maximum"] = min(node.get("maximum", SAFE_INTEGER), SAFE_INTEGER)
+            if node["format"] == "int64":
+                node["minimum"] = max(node.get("minimum", -SAFE_INTEGER), -SAFE_INTEGER)
+        for child in node.values():
+            bound_wide_integers(child)
+    elif isinstance(node, list):
+        for child in node:
+            bound_wide_integers(child)
+
+
 def definition_references(node, found):
     """Collect the definition names that `$ref`s anywhere inside `node` point to."""
     if isinstance(node, dict):
@@ -264,6 +283,7 @@ def schema_files(directory, exported):
             raise SystemExit(f"Duplicate BioData schema ID {schema_id}: {name}")
         schema = copy.deepcopy(value["schema"])
         describe_enum_properties(schema)
+        bound_wide_integers(schema)
         drop_unreached_definitions(schema)
         schema["$id"] = schema_id
         ids.append(schema_id)

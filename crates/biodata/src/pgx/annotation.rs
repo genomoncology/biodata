@@ -119,6 +119,7 @@ crate::serde_object::object_record! {
         /// Genomic position of the location on the chromosome in `chromosomeName`, for the assembly in `buildVersion` (GRCh38 in current records), from ClinPGx's `gpPosition`. ClinPGx does not state the base; in a sampled record it matched the one-based HGVS position.
         #[cfg_attr(feature = "serde", serde(rename = "gpPosition"))]
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+        #[cfg_attr(feature = "serde", serde(default, deserialize_with = "crate::safe_integer::deserialize"))]
         pub gp_position: Option<i64>,
         /// Haplotype references for this location.
         #[cfg_attr(
@@ -143,6 +144,7 @@ crate::serde_object::object_record! {
         /// Position of the location on the RefSeq chromosome sequence in `refSeqCrossReference`, such as NC_000007.14 for GRCh38 chromosome 7, from ClinPGx's `refSeqPosition`. ClinPGx does not state the base; in a sampled record it equalled `gpPosition` and matched the one-based HGVS position.
         #[cfg_attr(feature = "serde", serde(rename = "refSeqPosition"))]
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+        #[cfg_attr(feature = "serde", serde(default, deserialize_with = "crate::safe_integer::deserialize"))]
         pub ref_seq_position: Option<i64>,
         /// dbSNP identifier as reported.
         #[cfg_attr(

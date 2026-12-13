@@ -1066,6 +1066,10 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `SourceReferenceRole` in `src/variant/statement/assertion_detail.rs` | Ticket 0061: classification support or method; a method reference is never support. |
 | `SourceReferenceSystem` in `src/variant/statement/assertion_detail.rs` | Ticket 0061: PubMed, DOI, Bookshelf or other. |
 | `TranscriptReferenceError` in `src/protein_site.rs` | Ticket 0064: a transcript spelling named no transcript accession (`transcript.reference.invalid`). |
+| `safe_integer` in `src/safe_integer.rs` | Ticket 0065: one rule for every published integer: within JavaScript's safe range, stated by every schema and enforced by every reader. |
+| `MAX` in `src/safe_integer.rs` | Ticket 0065: the safe bound, 2^53 - 1 (9007199254740991). |
+| `REFUSAL` in `src/safe_integer.rs` | Ticket 0065: the refusal code `integer.safe_range.exceeded`. |
+| `SafeInteger` in `src/safe_integer.rs` | Ticket 0065: a value whose integers lie within the safe range; `Identifier<T>` requires it, and every 64-bit record field reads through it. `Decimal.digits` is published as canonical decimal text. |
 | `UncheckedNotation` in `src/variant/model.rs` | Ticket 0058: a published sequence notation kept exactly as written that did not pass the `Expression` check; it is never an `Expression`. |
 | `PublisherDate` in `src/publisher_date.rs` | Ticket 0059: a publisher's date, the checked `PartialDate` when its text reads as one, otherwise the text kept unchanged as `{"kind":"source_text","value":...}`. Every record field that held a `PartialDate` publisher date holds it; a readable date keeps its JSON. `ReportDate` is now an alias of it, so adverse-event readable dates serialise as plain date strings. |
 | `UncheckedRepresentation` in `src/variant/model.rs` | Ticket 0058: one source's unchecked notation and stated assembly; `Variant` gains them as `unchecked_representations`. |

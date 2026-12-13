@@ -21,7 +21,7 @@
   "properties": {
     "id": {
       "$ref": "#/$defs/Text",
-      "description": "Identifier as supplied, preserving its scalar type and precision."
+      "description": "Identifier as supplied, preserving its scalar type and precision; a numeric\nidentifier stays within the safe integer range."
     },
     "namespace": {
       "$ref": "#/$defs/IdentifierNamespace",

@@ -15,6 +15,7 @@
     "count": {
       "description": "Number of publications the service links to the variant.",
       "format": "uint64",
+      "maximum": 9007199254740991,
       "minimum": 0,
       "type": [
         "integer",

@@ -69,6 +69,7 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct OrcidWorkAssertion {
         /// Source assertion identifier scoped to this ORCID record.
+        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize"))]
         pub put_code: std::num::NonZeroU64,
         /// Title given to the work in this ORCID summary.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]

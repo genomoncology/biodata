@@ -13,6 +13,7 @@
         "numAffected": {
           "description": "Participants in the group with the event.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -22,6 +23,7 @@
         "numAtRisk": {
           "description": "Participants in the group at risk of the event.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",
@@ -31,6 +33,7 @@
         "numEvents": {
           "description": "Number of events in the group.",
           "format": "uint64",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": [
             "integer",

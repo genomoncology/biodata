@@ -382,7 +382,10 @@ type Def_HpoInheritanceCode = (
 type Def_IdentifierNamespace = string;
 /** Identifier paired with its issuing authority. The unknown namespace means no authority was stated. */
 type Def_Identifier_uint64 = {
-  /** Identifier as supplied, preserving its scalar type and precision. */
+  /**
+   * Identifier as supplied, preserving its scalar type and precision; a numeric
+   * identifier stays within the safe integer range.
+   */
   "id": number;
   /** Issuing authority as written. The literal unknown represents an unstated authority. */
   "namespace": Def_IdentifierNamespace;

@@ -15,6 +15,7 @@
     "count": {
       "description": "Matching 510(k) records with this product code, from the count reply's `count`.",
       "format": "uint64",
+      "maximum": 9007199254740991,
       "minimum": 0,
       "type": "integer"
     },

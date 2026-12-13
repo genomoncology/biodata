@@ -2,6 +2,7 @@
 #![deny(missing_docs)]
 
 mod frozen_api;
+pub mod safe_integer;
 mod serde_object;
 
 pub use id::{Doi, EuropePmcId, Pmcid, Pmid, SemanticScholarId};

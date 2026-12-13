@@ -220,6 +220,7 @@
     "put_code": {
       "description": "Source assertion identifier scoped to this ORCID record.",
       "format": "uint64",
+      "maximum": 9007199254740991,
       "minimum": 1,
       "type": "integer"
     },

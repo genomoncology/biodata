@@ -3,8 +3,11 @@
 
 /** An exact nonnegative decimal, normalized by the parser without trailing fractional zeros. */
 export type Decimal = {
-  /** All significant decimal digits as an integer. */
-  "digits": number;
+  /**
+   * All significant decimal digits as an integer, written as canonical decimal text so
+   * every JSON reader keeps each digit.
+   */
+  "digits": string;
   /** The number of fractional places. */
   "scale": number;
 };

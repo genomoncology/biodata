@@ -44,6 +44,7 @@
     "count": {
       "description": "Number reported in the row's count column. Its denominator is not derived here.",
       "format": "uint64",
+      "maximum": 9007199254740991,
       "minimum": 0,
       "type": [
         "integer",

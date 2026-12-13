@@ -7,7 +7,10 @@ type Def_IdentifierNamespace = string;
 type Def_Text = string;
 /** Identifier paired with its issuing authority. The unknown namespace means no authority was stated. */
 export type Identifier_Text = {
-  /** Identifier as supplied, preserving its scalar type and precision. */
+  /**
+   * Identifier as supplied, preserving its scalar type and precision; a numeric
+   * identifier stays within the safe integer range.
+   */
   "id": Def_Text;
   /** Issuing authority as written. The literal unknown represents an unstated authority. */
   "namespace": Def_IdentifierNamespace;

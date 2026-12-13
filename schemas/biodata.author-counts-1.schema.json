@@ -15,6 +15,7 @@
     "citation_count": {
       "description": "Number of citations Semantic Scholar counts for the author's indexed papers.",
       "format": "uint64",
+      "maximum": 9007199254740991,
       "minimum": 0,
       "type": [
         "integer",
@@ -33,6 +34,7 @@
     "paper_count": {
       "description": "Number of papers indexed by Semantic Scholar for this author.",
       "format": "uint64",
+      "maximum": 9007199254740991,
       "minimum": 0,
       "type": [
         "integer",

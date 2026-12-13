@@ -70,14 +70,14 @@ pub(crate) use object_enum;
 // attributes apply to both, and non-human-readable readers retain their layout.
 macro_rules! object_record {
     ($(#[$meta:meta])* $visibility:vis struct $name:ident
-     $(<$($generic:ident $(= $default:ty)?),*>)? {
+     $(<$($generic:ident $(: $bound:path)? $(= $default:ty)?),*>)? {
         $($(#[$field_meta:meta])* $field_visibility:vis $field:ident: $ty:ty),* $(,)?
     }) => {
         $(#[$meta])* $visibility struct $name $(<$($generic $(= $default)?),*>)? {
             $($(#[$field_meta])* $field_visibility $field: $ty),*
         }
         #[cfg(feature = "serde")]
-        impl<'de $(, $($generic: serde::Deserialize<'de>),*)?> serde::Deserialize<'de>
+        impl<'de $(, $($generic: serde::Deserialize<'de> $(+ $bound)?),*)?> serde::Deserialize<'de>
             for $name $(<$($generic),*>)? {
             fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
                 $(#[$meta])*

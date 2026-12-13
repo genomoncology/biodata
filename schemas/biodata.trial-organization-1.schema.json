@@ -115,6 +115,7 @@
     "count": {
       "description": "Number of trials the registry lists at this organization, across every trial status,\nclosed trials included.",
       "format": "uint64",
+      "maximum": 9007199254740991,
       "minimum": 0,
       "type": [
         "integer",

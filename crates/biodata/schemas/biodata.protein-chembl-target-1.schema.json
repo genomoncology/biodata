@@ -15,12 +15,14 @@
     "activity_count": {
       "description": "Activity records ChEMBL lists for this target.",
       "format": "uint64",
+      "maximum": 9007199254740991,
       "minimum": 0,
       "type": "integer"
     },
     "assay_count": {
       "description": "Assays ChEMBL lists for this target.",
       "format": "uint64",
+      "maximum": 9007199254740991,
       "minimum": 0,
       "type": "integer"
     },

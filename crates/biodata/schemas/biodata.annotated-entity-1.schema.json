@@ -41,6 +41,7 @@
     "count": {
       "description": "Number of mentions of the concept in the article.",
       "format": "uint64",
+      "maximum": 9007199254740991,
       "minimum": 0,
       "type": "integer"
     },
