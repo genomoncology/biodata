@@ -14,6 +14,8 @@ The BioData 1.0 cross-project review (2026-12-13, rank 5, High): `crates/biodata
 
 - PM decision 2026-12-13: keep compact Rust storage; encode digits as bounded decimal text on the wire; regenerate the affected schemas and declarations. For the other wide integers, prove a safe bound in the schema or switch to text; list each in the handoff.
 
+- PM decision 2026-12-13 (after the developer counted 95 distinct 64-bit integer fields): one rule for all of them, not a per-field design. Every published integer is bounded to JavaScript's safe range (at most 9007199254740991): the schema states the bound and the Rust reader refuses a larger value with a typed refusal. Counts, totals and numeric publisher IDs all fit in practice. Only the marker's exact significant digits become decimal text. Enforce the bound in one shared place (a generator rule plus one checked integer type or a shared deserialiser), not field by field.
+
 ## Proof
 
 Adjacent values, the maximum, over-limit, zero and fractional examples across Rust, Node and Python. `make gate` through `relay ticket check`.
