@@ -527,6 +527,40 @@ type Def_RegionKind = (
   | "intron"
 );
 type Def_SoCode = "SO:0001819" | "SO:0001624" | "SO:0001574" | "SO:0001575" | "SO:0001630" | "SO:0001627" | "SO:0001623" | "SO:0001587" | "SO:0001583" | "SO:0001822" | "SO:0001821" | "SO:0001589" | "SO:0001578" | "SO:0001619" | "SO:1000002" | "SO:0000159" | "SO:0000667" | "SO:1000035" | "SO:1000036" | "SO:1000032" | "SO:0002073";
+/**
+ * One reference a publisher gives for an assertion, with the role the publisher gives it and
+ * its original identifier.
+ */
+type Def_SourceReference = {
+  /** Reference identifier exactly as the publisher wrote it. */
+  "id": Def_Text;
+  /** Assessment method label the reference documents, when the publisher groups it under one. */
+  "method"?: Def_Text | null;
+  /** Whether the reference supports the classification or documents the assessment method. */
+  "role": Def_SourceReferenceRole;
+  /** Identifier system of the reference: PubMed, DOI, Bookshelf or other. */
+  "system": Def_SourceReferenceSystem;
+  /** Publisher's own name for an identifier system outside the listed ones, such as ASCO. */
+  "system_name"?: Def_Text | null;
+};
+/** Role a publisher gives a reference: support for the classification or documentation of the method. */
+type Def_SourceReferenceRole = (
+  /**  Cited in support of the classification. */
+  | "classification_support"
+  /**  Cited for the assessment method, never as support. */
+  | "method"
+);
+/** Identifier system of a publisher reference. */
+type Def_SourceReferenceSystem = (
+  /**  PubMed identifier. */
+  | "pubmed"
+  /**  Digital Object Identifier. */
+  | "doi"
+  /**  NCBI Bookshelf accession, such as NBK1116. */
+  | "bookshelf"
+  /**  Another system, named by the reference's system_name. */
+  | "other"
+);
 /** A zero-based half-open span with ordered bounds; empty spans are valid. */
 type Def_Span0 = {
   /** Zero-based interbase end offset, excluded from the span. */
@@ -711,7 +745,7 @@ type Def_Term = {
 };
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
-/** A transcript reference in versioned Accession or unversioned AccessionBase form. */
+/** A RefSeq (NM_, NR_, XM_, XR_) or Ensembl (ENST) transcript with or without its version, or an LRG transcript, which has no version. */
 type Def_TranscriptReference = string;
 /** Published variant-level identifiers, with each identifier's level retained. */
 type Def_VariantId = string;
@@ -729,6 +763,11 @@ export type CivicStatement = {
   "native"?: Def_CivicNativeClaim | null;
   /** CIViC's evidence or assertion identifier and link. */
   "record": Def_PublisherRecord;
+  /**
+   * Every source CIViC cites for the claim, with its system and original ID, including
+   * sources outside PubMed such as conference abstracts.
+   */
+  "references"?: Array<Def_SourceReference>;
   /** CIViC's significance. */
   "significance"?: Def_CivicSignificance | null;
   /** The claim as a common statement, when it fits one. */

@@ -47,8 +47,8 @@ fn a_variant_keeps_stated_assemblies_and_unchecked_notations() {
     let [stated] = &*variant.representations else {
         panic!("one representation")
     };
-    assert_eq!(stated.build, None);
-    assert_eq!(stated.assembly, Some(ReferenceAssembly::Ncbi36));
+    assert_eq!(stated.build(), None);
+    assert_eq!(stated.assembly(), Some(&ReferenceAssembly::Ncbi36));
     let [first, second] = &*variant.unchecked_representations else {
         panic!("two unchecked notations")
     };

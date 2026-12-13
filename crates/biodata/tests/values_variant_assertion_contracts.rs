@@ -56,7 +56,10 @@ fn detail() -> Value {
         "conditions_missing":true,
         "condition_relationships":[{"relationship_type":"synthetic relation",
             "source_conditions":[condition()],"related_conditions":[unknown_condition()]}],
-        "origins":["germline","somatic"],"citations":["1","2"],"summary":"synthetic summary",
+        "observations":[{"origin":"germline"},{"origin":"somatic"}],
+        "references":[{"role":"classification_support","system":"pubmed","id":"1"},
+            {"role":"method","method":"clinical testing","system":"pubmed","id":"2"}],
+        "summary":"synthetic summary",
         "unmet_criteria":["BA1"],"met_criteria":["PM2"],"gene_context":{"label":"SYNTH1"},
         "published":"2026-01","approved":"2026","document":document(),"versions":["1","2"]})
 }

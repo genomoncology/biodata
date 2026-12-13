@@ -2,7 +2,7 @@
 //!
 //! Field meanings follow CIViC's GraphQL schema:
 //! https://github.com/griffithlab/civic-v2/tree/main/server/app/graphql/types
-use super::{Attribution, Curie, PublisherRecord, Statement, Term, VariantRef};
+use super::{Attribution, Curie, PublisherRecord, SourceReference, Statement, Term, VariantRef};
 use crate::{DiseaseConcept, Identifier, Pmid, Text};
 #[cfg(feature = "serde")]
 use serde::Serialize;
@@ -162,6 +162,13 @@ crate::serde_object::object_record! {
         pub native: Option<CivicNativeClaim>,
         /// CIViC's evidence or assertion identifier and link.
         pub record: PublisherRecord,
+        /// Every source CIViC cites for the claim, with its system and original ID, including
+        /// sources outside PubMed such as conference abstracts.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "<[ _ ]>::is_empty")
+        )]
+        pub references: Box<[SourceReference]>,
         /// Evidence or assertion type CIViC states.
         #[cfg_attr(
             feature = "serde",

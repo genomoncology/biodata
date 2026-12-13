@@ -18,7 +18,8 @@ pub use assertion::{
 mod assertion_detail;
 pub use assertion_detail::{
     AssertionAssessment, AssertionCondition, AssertionConditionRelationship, AssertionDetail,
-    AssertionDocument,
+    AssertionDocument, AssertionObservation, SourceReference, SourceReferenceRole,
+    SourceReferenceSystem,
 };
 mod record;
 pub use record::PublisherRecord;

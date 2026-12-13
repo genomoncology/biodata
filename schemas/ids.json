@@ -299,6 +299,10 @@
     "schema_name": "AssertionKind",
     "type": "AssertionKind"
   },
+  "biodata.assertion-observation/1": {
+    "schema_name": "AssertionObservation",
+    "type": "AssertionObservation"
+  },
   "biodata.attribution/1": {
     "schema_name": "Attribution",
     "type": "Attribution"
@@ -2302,6 +2306,18 @@
   "biodata.source-local-timestamp-value/1": {
     "schema_name": "SourceLocalTimestampValue",
     "type": "SourceLocalTimestampValue"
+  },
+  "biodata.source-reference-role/1": {
+    "schema_name": "SourceReferenceRole",
+    "type": "SourceReferenceRole"
+  },
+  "biodata.source-reference-system/1": {
+    "schema_name": "SourceReferenceSystem",
+    "type": "SourceReferenceSystem"
+  },
+  "biodata.source-reference/1": {
+    "schema_name": "SourceReference",
+    "type": "SourceReference"
   },
   "biodata.source-release-date/1": {
     "schema_name": "SourceReleaseDate",

@@ -53,5 +53,5 @@ canonical_value!(crate::ManeStatus, ManeStatusUnknown { Select => "select", Plus
 canonical_value!(crate::ExpressionSyntax, ExpressionSyntaxUnknown {
     HgvsG => "hgvs.g", HgvsC => "hgvs.c", HgvsN => "hgvs.n", HgvsR => "hgvs.r",
     HgvsP => "hgvs.p", HgvsM => "hgvs.m", HgvsO => "hgvs.o", Spdi => "spdi",
-    Gnomad => "gnomad", Vcf => "vcf", Iscn => "iscn",
+    Gnomad => "gnomad", Vcf => "vcf",
 });

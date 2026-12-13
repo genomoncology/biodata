@@ -10,7 +10,7 @@ use std::{fmt, str::FromStr};
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(try_from = "GeneRefFields"))]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
-#[cfg_attr(feature = "schema", schemars(rename = "SymbolGeneRef", !try_from))]
+#[cfg_attr(feature = "schema", schemars(rename = "SymbolGeneRef", !try_from, deny_unknown_fields))]
 pub struct GeneRef {
     /// HGNC gene identifier in `HGNC:<number>` form.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]

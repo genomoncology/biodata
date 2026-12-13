@@ -1,6 +1,7 @@
 # 0064 — A transcript reference reads back as the same value
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 8affb5340a76b93b459f289f38c4e85df77982ed
 
 ## Outcome
 

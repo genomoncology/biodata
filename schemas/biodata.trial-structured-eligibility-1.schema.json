@@ -192,7 +192,7 @@
       "description": "Registry sex restriction."
     },
     "unlisted_sex": {
-      "description": "Registry sex value that is not ALL, FEMALE or MALE, kept as published while sex stays\nempty.",
+      "description": "Registry sex restriction outside ALL, FEMALE and MALE, kept as published while sex\nstays empty.",
       "type": [
         "string",
         "null"

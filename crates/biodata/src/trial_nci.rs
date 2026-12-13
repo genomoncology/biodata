@@ -164,7 +164,8 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct TrialStructuredEligibility {
-        /// Age bounds, sex and healthy volunteer rule in the shared trial fields.
+        /// Age bounds, sex and healthy volunteer rule in the shared trial fields; a registry sex
+        /// value outside ALL, FEMALE and MALE is the shared `unlisted_sex`.
         #[cfg_attr(feature = "serde", serde(flatten))]
         pub eligibility: TrialEligibility,
         /// Minimum age as a number with the registry's unit.
@@ -179,10 +180,6 @@ crate::serde_object::object_record! {
         /// Maximum age the registry converted to years.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub maximum_age_in_years: Option<WithUnit<FiniteNumber>>,
-        /// Registry sex value that is not ALL, FEMALE or MALE, kept as published while sex stays
-        /// empty.
-        #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
-        pub unlisted_sex: Option<Box<str>>,
     }
 }
 

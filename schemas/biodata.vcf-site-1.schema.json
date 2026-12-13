@@ -25,6 +25,7 @@
   },
   "$id": "biodata.vcf-site/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
   "description": "A VCF site's chromosome, one-based position, optional ID, padded reference and ordered alternates.",
   "properties": {
     "alternates": {

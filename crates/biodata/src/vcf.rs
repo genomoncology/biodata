@@ -225,6 +225,7 @@ impl schemars::JsonSchema for Site {
         let _ = generator.subschema_for::<Alternate>();
         schemars::json_schema!({
           "description": "A VCF site's chromosome, one-based position, optional ID, padded reference and ordered alternates.",
+          "additionalProperties": false,
           "properties": {
             "alternates": {
               "description": "ALT values in VCF order.",

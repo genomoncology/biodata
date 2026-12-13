@@ -126,7 +126,7 @@ impl Consequence {
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(try_from = "TranscriptConsequenceFields"))]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
-#[cfg_attr(feature = "schema", schemars(!try_from))]
+#[cfg_attr(feature = "schema", schemars(!try_from, deny_unknown_fields))]
 pub struct TranscriptConsequence {
     /// Transcript accession, with its version when supplied.
     transcript: Accession,

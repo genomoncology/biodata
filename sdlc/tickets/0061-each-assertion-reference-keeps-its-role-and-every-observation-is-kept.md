@@ -1,6 +1,7 @@
 # 0061 — Each assertion reference keeps its role and every observation is kept
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 09a69db3975fc7135211f73fbb217bd605840f0b
 
 ## Outcome
 

@@ -1,6 +1,7 @@
 # 0062 — Small contract corrections before 1.0
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 0ad1ca9a128048c20afa1e871ab6ccc1655a9585
 
 ## Outcome
 

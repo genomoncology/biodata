@@ -297,9 +297,9 @@ This waits for the SDK milestone, as the plan says. No proposal yet.
 | `PopulationSex` in `src/variant/population.rs` | `PopulationSex` in `src/population_frequency.rs` | ONE | Same spellings. | `PopulationSex` in `src/variant/population.rs` |
 | `GenotypeFilter` in `src/variant/population.rs` | `GenotypeFilter` in `src/population_frequency.rs` | ONE | Same single value `raw`. | `GenotypeFilter` in `src/variant/population.rs` |
 | `Variant` in `src/variant/model.rs` | `Variant` in `src/variant/model.rs` | ONE-W | Both write published-text IDs. Preserve BioMCP genes as SourceGeneRef with source labels and optional versioned Ensembl IDs. The second consumer adapts its narrower gene references. No schema addition. | `Variant` in `src/variant/model.rs` |
-| `Representation` in `src/variant/model.rs` | `Representation` in `src/variant/model.rs` | ONE | Same fields. | `Representation` in `src/variant/model.rs` |
+| `Representation` in `src/variant/model.rs` | `Representation` in `src/variant/model.rs` | ONE | Same fields; ticket 0062 makes `build` and `assembly` private behind `new`, which refuses a build that disagrees with a known stated assembly. | `Representation` in `src/variant/model.rs` |
 | `Expression` in `src/variant/notation.rs` | `Expression` in `src/variant/notation.rs` | ONE | Same fields. Adopt frozen BioMCP body validation also for chromosome expressions. | `Expression` in `src/variant/notation.rs` |
-| `ExpressionSyntax` in `src/variant/notation.rs` | `ExpressionSyntax` in `src/variant/notation.rs` | ONE | Same spellings. | `ExpressionSyntax` in `src/variant/notation.rs` |
+| `ExpressionSyntax` in `src/variant/notation.rs` | `ExpressionSyntax` in `src/variant/notation.rs` | ONE | Same spellings; ticket 0062 removes `iscn`, whose text stays unchecked notation. | `ExpressionSyntax` in `src/variant/notation.rs` |
 | `RsId` in `src/variant/id.rs` | `RsId` in `src/identifier.rs` | ONE | Same grammar and text. Errors move to `IdError`, which gains `code()`. | `RsId` in `src/identifier.rs` |
 | `PaId` in `src/variant/id.rs` | `PaId` in `src/identifier.rs` | ONE | Same grammar and text. Errors move to `IdError`, which gains `code()`. | `PaId` in `src/identifier.rs` |
 | `ClinVarVariationId` in `src/variant/id.rs` | `ClinVarVariationId` in `src/identifier.rs` | ONE | Same grammar and text. BioMCP stores `NonZeroU64` and the second consumer `NonZeroU32`, so BioMCP's `new` and `get` change to `u32`. A property test against a current ClinVar release checks that range. Errors move to `IdError`, which gains `code()`. | `ClinVarVariationId` in `src/identifier.rs` |
@@ -830,7 +830,7 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `TrialBiomarker` in `src/trial_nci.rs` | Ticket 0037: a biomarker NCI lists in a trial's eligibility, with its published use. |
 | `TrialInterventionConcept` in `src/trial_nci.rs` | Ticket 0037: an NCIt-coded intervention attached to a trial arm. |
 | `TrialCriterion` in `src/trial_nci.rs` | Ticket 0037: one whole eligibility criterion with its inclusion marker and display order. |
-| `TrialStructuredEligibility` in `src/trial_nci.rs` | Ticket 0037: `TrialEligibility` plus NCI's numeric age limits and any sex value outside `TrialSex`, kept as published. |
+| `TrialStructuredEligibility` in `src/trial_nci.rs` | Ticket 0037: `TrialEligibility` plus NCI's numeric age limits; ticket 0062 keeps a sex value outside `TrialSex` only in the shared eligibility's `unlisted_sex`. |
 | `TrialCodedOutcome` in `src/trial_nci.rs` | Ticket 0037: a registered outcome whose collection may be missing or new, with the registry's own collection code and plain-text description. |
 | `TrialCodedArm` in `src/trial_nci.rs` | Ticket 0037: a registry arm with its plain-text description and any arm type outside `TrialArmKind`, kept as published. |
 | `TrialSiteSummary` in `src/trial_nci.rs` | Ticket 0037: a trial site's published name, place and recruitment status. |
@@ -994,7 +994,7 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `CivicProfile` in `src/variant/statement/civic.rs` | Ticket 0041: a CIViC molecular profile with its name, raw expression, subject, complex flag and every member variant, without its claims. |
 | `CivicProfileName` in `src/variant/statement/civic.rs` | Ticket 0041: a CIViC profile named by its identifier, name and complex flag only. |
 | `CivicMember` in `src/variant/statement/civic.rs` | Ticket 0041: one CIViC variant in a profile, with its feature, feature type, HGVS descriptions, subject and stated reference build. |
-| `CivicStatement` in `src/variant/statement/civic.rs` | Ticket 0041: one CIViC evidence item or assertion: its common statement or CIViC facts, identifier, type, status, direction, significance, AMP level and therapy relationship. |
+| `CivicStatement` in `src/variant/statement/civic.rs` | Ticket 0041: one CIViC evidence item or assertion: its common statement or CIViC facts, identifier, type, status, direction, significance, AMP level and therapy relationship. Ticket 0061 adds `references`, every source CIViC cites with its system and original ID. |
 | `CivicCommonStatement` in `src/variant/statement/civic.rs` | Ticket 0041: a CIViC claim as a `Statement`, flattened, with CIViC's therapy relationship. |
 | `CivicNativeClaim` in `src/variant/statement/civic.rs` | Ticket 0041: a CIViC claim's facts when no common statement holds them; its disease is a `DiseaseConcept`. |
 | `CivicTherapy` in `src/variant/statement/civic.rs` | Ticket 0041: one therapy a CIViC claim names, with an optional numeric CIViC identifier. |
@@ -1028,7 +1028,7 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `ClinvarIncluded` in `src/variant/statement/assertion.rs` | Ticket 0040: A ClinVar record with no direct submissions and the VCV records that include it. |
 | `ClinvarVariationTitle` in `src/variant/statement/assertion.rs` | Ticket 0049: ClinVar's own title for a variation record. |
 | `AssertionKind` in `src/variant/statement/assertion.rs` | Ticket 0040: The record scope of an assertion row: VCV, RCV, SCV or evidence-repository document. |
-| `AssertionDetail` in `src/variant/statement/assertion_detail.rs` | Ticket 0040: Publisher detail of an assertion that the statement cannot hold. |
+| `AssertionDetail` in `src/variant/statement/assertion_detail.rs` | Ticket 0040: Publisher detail of an assertion that the statement cannot hold. Ticket 0061 replaces `origins` with `observations` (repeats kept) and `citations` with `references` (role, system, original ID); `supporting_pmids` projects the statement's PubMed list. |
 | `AssertionCondition` in `src/variant/statement/assertion_detail.rs` | Ticket 0040: A named condition with optional database, accession, identifier and label. |
 | `AssertionConditionRelationship` in `src/variant/statement/assertion_detail.rs` | Ticket 0040: A trait relationship the publisher states, with the conditions on each side. |
 | `AssertionDocument` in `src/variant/statement/assertion_detail.rs` | Ticket 0040: Facts of a ClinGen Evidence Repository interpretation document. |
@@ -1060,6 +1060,12 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `GeneMatch` in `src/gene/model.rs` | Ticket 0056: how a gene input matched a source's record (`MatchKind`) and the record's text that matched. |
 | `VariantComponentNote` in `src/variant/predictor.rs` | Ticket 0056: an aggregator's caveat about one component's snapshot, as checked text. |
 | `ReferenceAssembly` in `src/reference.rs` | Ticket 0058: a reference assembly as a publisher names it (GRCh38, GRCh37, NCBI36 known); any other name is kept unchanged. `Representation` gains it as an optional `assembly`; `Build` does not change. |
+| `RepresentationError` in `src/variant/model.rs` | Ticket 0062: `Representation::new` refused a build that disagrees with a GRCh37, GRCh38 or NCBI36 stated assembly (`representation.build.mismatch`). |
+| `AssertionObservation` in `src/variant/statement/assertion_detail.rs` | Ticket 0061: one observation a publisher lists for an assertion: origin, species, affected status and collection method, each as written. |
+| `SourceReference` in `src/variant/statement/assertion_detail.rs` | Ticket 0061: one reference a publisher gives for an assertion: role, method label when grouped, identifier system, the publisher's name for another system, and the original ID. |
+| `SourceReferenceRole` in `src/variant/statement/assertion_detail.rs` | Ticket 0061: classification support or method; a method reference is never support. |
+| `SourceReferenceSystem` in `src/variant/statement/assertion_detail.rs` | Ticket 0061: PubMed, DOI, Bookshelf or other. |
+| `TranscriptReferenceError` in `src/protein_site.rs` | Ticket 0064: a transcript spelling named no transcript accession (`transcript.reference.invalid`). |
 | `UncheckedNotation` in `src/variant/model.rs` | Ticket 0058: a published sequence notation kept exactly as written that did not pass the `Expression` check; it is never an `Expression`. |
 | `PublisherDate` in `src/publisher_date.rs` | Ticket 0059: a publisher's date, the checked `PartialDate` when its text reads as one, otherwise the text kept unchanged as `{"kind":"source_text","value":...}`. Every record field that held a `PartialDate` publisher date holds it; a readable date keeps its JSON. `ReportDate` is now an alias of it, so adverse-event readable dates serialise as plain date strings. |
 | `UncheckedRepresentation` in `src/variant/model.rs` | Ticket 0058: one source's unchecked notation and stated assembly; `Variant` gains them as `unchecked_representations`. |
@@ -1110,7 +1116,7 @@ The adjacently tagged enums `Coding`, `PathwayId`, `GtrTestRelation` and `Diagno
 
 ### Transcript string schema unions
 
-`TranscriptReference` and `TranscriptId` serialize one JSON string. Their schemas use one string pattern alternating the exact `Accession` and `AccessionBase` patterns, in that order. The description names both forms. Schema identities, parsing and serialized values stay unchanged. The old `anyOf` branches and component definitions that become unreferenced disappear. Other component definitions remain unchanged.
+`TranscriptReference` and `TranscriptId` serialize one JSON string. Their schemas use one string pattern alternating the exact `Accession` and `AccessionBase` patterns, in that order. The description names both forms. Schema identities, parsing and serialized values stay unchanged. The old `anyOf` branches and component definitions that become unreferenced disappear. Other component definitions remain unchanged. Ticket 0064 makes both opaque values over one checked form: a spelling has one state, an LRG transcript is always a base, and a chromosome, genomic, gene or protein accession is refused (`TranscriptReferenceError`, `transcript.reference.invalid`); the shared pattern names only the transcript forms the reader accepts.
 
 The affected roots are `TranscriptReference` and `TranscriptId` at `/schema`; `ProteinSite`, `PopulationFrequency`, `Statement`, `Subject` and `VariantRef` at `/schema/$defs/TranscriptReference`; and `PredictorScore` at both `/schema/$defs/TranscriptReference` and `/schema/$defs/TranscriptId`. The comparator constructs exactly these rewrites from the frozen component patterns and permits only their exact field deltas and newly unreferenced `Accession`/`AccessionBase` definition removals. The exported-root guard rejects every `anyOf` or `oneOf` whose branches resolve to strings, including local references and nested string unions. Nullable or mixed-type unions remain valid.
 

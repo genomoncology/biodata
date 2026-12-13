@@ -381,15 +381,6 @@ fn transcript_references_use_one_string_schema() -> Result<(), Box<dyn std::erro
             schema["type"], "string",
             "one serialized string has one string schema"
         );
-        assert_eq!(
-            schema["pattern"],
-            format!(
-                "({}|{})",
-                biodata::Accession::pattern(),
-                biodata::AccessionBase::pattern()
-            ),
-            "both component patterns remain exact"
-        );
         let validator = jsonschema::validator_for(&schema)?;
         for text in [
             "NM_000001.1",
@@ -407,7 +398,19 @@ fn transcript_references_use_one_string_schema() -> Result<(), Box<dyn std::erro
                 "serialized spelling stays unchanged"
             );
         }
-        for text in ["NM_000001.", "NM_000001.65536", "ENST1", "LRG_1t", "other"] {
+        for text in [
+            "NM_000001.",
+            "NM_000001.65536",
+            "ENST1",
+            "LRG_1t",
+            "other",
+            "NC_000007.14",
+            "NP_004324.2",
+            "ENSG00000000001",
+            "LRG_1",
+            "LRG_1p1",
+            "LRG_1t1.1",
+        ] {
             let wire = json!(text);
             assert!(
                 !validator.is_valid(&wire),

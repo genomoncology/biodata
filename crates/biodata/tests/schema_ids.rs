@@ -516,9 +516,13 @@ fn schema_group_variant_assertions() -> BTreeMap<&'static str, serde_json::Value
         AssertionDetail,
         AssertionDocument,
         AssertionKind,
+        AssertionObservation,
         ClassificationType,
         ClinvarIncluded,
         ClinvarVariationTitle,
+        SourceReference,
+        SourceReferenceRole,
+        SourceReferenceSystem,
         UnmappedAssertion,
         VariantAssertion,
     )

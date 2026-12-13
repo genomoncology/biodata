@@ -617,7 +617,7 @@ type Def_Term = {
 };
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
-/** A transcript reference in versioned Accession or unversioned AccessionBase form. */
+/** A RefSeq (NM_, NR_, XM_, XR_) or Ensembl (ENST) transcript with or without its version, or an LRG transcript, which has no version. */
 type Def_TranscriptReference = string;
 /** Published variant-level identifiers, with each identifier's level retained. */
 type Def_VariantId = string;

@@ -16,4 +16,4 @@ This repository becomes public. Public text, tests, commit messages and diagnost
 
 ## Value contracts
 
-Values parse without interpretation. Parsers return typed refusals with stable codes and retain no rejected input. Fields stay private behind validating constructors unless a plain record carries no invariant.
+Values parse without interpretation. Parsers return typed refusals with stable codes. A refusal carries no source text, but the `Parsed` around it keeps the text as given, so a serialized `Parsed` includes rejected input as its `source`. Fields stay private behind validating constructors unless a plain record carries no invariant.

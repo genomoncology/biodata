@@ -55,18 +55,18 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
         pub condition_relationships: Box<[AssertionConditionRelationship]>,
-        /// Allele origin labels, one per observation, without reducing several to one.
+        /// Every observation the publisher lists, in its order; identical observations repeat.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
-        pub origins: Box<[Text]>,
-        /// PubMed citations the publisher gives, including those for the assertion method.
+        pub observations: Box<[AssertionObservation]>,
+        /// Every reference the publisher gives, with its role, identifier system and original ID.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
-        pub citations: Box<[Pmid]>,
+        pub references: Box<[SourceReference]>,
         /// Publisher prose for the assertion, kept apart from structured criteria.
         #[cfg_attr(
             feature = "serde",
@@ -115,6 +115,131 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
         pub versions: Box<[Text]>,
+    }
+}
+
+impl AssertionDetail {
+    /// PubMed IDs of the references whose role is classification support, in publisher
+    /// order; method references are never support.
+    pub fn supporting_pmids(&self) -> Box<[Pmid]> {
+        self.references
+            .iter()
+            .filter(|reference| reference.role == SourceReferenceRole::ClassificationSupport)
+            .filter_map(SourceReference::pmid)
+            .collect()
+    }
+
+    /// Distinct observation origins in first-seen order, a summary of `observations`.
+    pub fn distinct_origins(&self) -> Vec<&Text> {
+        let mut origins = Vec::new();
+        for origin in self
+            .observations
+            .iter()
+            .filter_map(|observation| observation.origin.as_ref())
+        {
+            if !origins.contains(&origin) {
+                origins.push(origin);
+            }
+        }
+        origins
+    }
+}
+
+crate::serde_object::object_record! {
+    /// One observation a publisher lists for an assertion, such as one sample group.
+    #[derive(Clone, Debug, PartialEq, Eq)]
+    #[cfg_attr(feature = "serde", derive(Serialize))]
+    #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+    pub struct AssertionObservation {
+        /// Allele origin of the observed sample as the publisher wrote it, such as germline.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub origin: Option<Text>,
+        /// Species of the observed sample as the publisher wrote it.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub species: Option<Text>,
+        /// Whether the observed individuals were affected, in the publisher's wording.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub affected_status: Option<Text>,
+        /// Collection method of the observation as the publisher wrote it, such as clinical testing.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub method: Option<Text>,
+    }
+}
+
+crate::serde_object::object_record! {
+    /// One reference a publisher gives for an assertion, with the role the publisher gives it and
+    /// its original identifier.
+    #[derive(Clone, Debug, PartialEq, Eq)]
+    #[cfg_attr(feature = "serde", derive(Serialize))]
+    #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+    pub struct SourceReference {
+        /// Whether the reference supports the classification or documents the assessment method.
+        pub role: SourceReferenceRole,
+        /// Assessment method label the reference documents, when the publisher groups it under one.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub method: Option<Text>,
+        /// Identifier system of the reference: PubMed, DOI, Bookshelf or other.
+        pub system: SourceReferenceSystem,
+        /// Publisher's own name for an identifier system outside the listed ones, such as ASCO.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub system_name: Option<Text>,
+        /// Reference identifier exactly as the publisher wrote it.
+        pub id: Text,
+    }
+}
+
+impl SourceReference {
+    /// The PubMed ID, when the system is PubMed and the identifier reads as one.
+    pub fn pmid(&self) -> Option<Pmid> {
+        if self.system == SourceReferenceSystem::Pubmed {
+            self.id.as_str().parse().ok()
+        } else {
+            None
+        }
+    }
+}
+
+crate::wire_enum! {
+    described
+    /// Role a publisher gives a reference: support for the classification or documentation of the method.
+    SourceReferenceRole {
+        /// Cited in support of the classification.
+        ClassificationSupport => "classification_support",
+        /// Cited for the assessment method, never as support.
+        Method => "method",
+    }
+}
+
+crate::wire_enum! {
+    described
+    /// Identifier system of a publisher reference.
+    SourceReferenceSystem {
+        /// PubMed identifier.
+        Pubmed => "pubmed",
+        /// Digital Object Identifier.
+        Doi => "doi",
+        /// NCBI Bookshelf accession, such as NBK1116.
+        Bookshelf => "bookshelf",
+        /// Another system, named by the reference's system_name.
+        Other => "other",
     }
 }
 

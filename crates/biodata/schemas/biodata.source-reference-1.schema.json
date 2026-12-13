@@ -1,0 +1,85 @@
+{
+  "$defs": {
+    "SourceReferenceRole": {
+      "description": "Role a publisher gives a reference: support for the classification or documentation of the method.",
+      "enum": [
+        "classification_support",
+        "method"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Cited in support of the classification.",
+        " Cited for the assessment method, never as support."
+      ]
+    },
+    "SourceReferenceSystem": {
+      "description": "Identifier system of a publisher reference.",
+      "enum": [
+        "pubmed",
+        "doi",
+        "bookshelf",
+        "other"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " PubMed identifier.",
+        " Digital Object Identifier.",
+        " NCBI Bookshelf accession, such as NBK1116.",
+        " Another system, named by the reference's system_name."
+      ]
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.source-reference/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One reference a publisher gives for an assertion, with the role the publisher gives it and\nits original identifier.",
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/Text",
+      "description": "Reference identifier exactly as the publisher wrote it."
+    },
+    "method": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Assessment method label the reference documents, when the publisher groups it under one."
+    },
+    "role": {
+      "$ref": "#/$defs/SourceReferenceRole",
+      "description": "Whether the reference supports the classification or documents the assessment method."
+    },
+    "system": {
+      "$ref": "#/$defs/SourceReferenceSystem",
+      "description": "Identifier system of the reference: PubMed, DOI, Bookshelf or other."
+    },
+    "system_name": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Publisher's own name for an identifier system outside the listed ones, such as ASCO."
+    }
+  },
+  "required": [
+    "role",
+    "system",
+    "id"
+  ],
+  "title": "SourceReference",
+  "type": "object"
+}

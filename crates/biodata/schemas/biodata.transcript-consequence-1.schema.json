@@ -715,6 +715,7 @@
       "description": "A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read."
     },
     "Region": {
+      "additionalProperties": false,
       "description": "A numbered exon or intron with its stated total.",
       "properties": {
         "kind": {
@@ -776,6 +777,7 @@
       "type": "string"
     },
     "SymbolGeneRef": {
+      "additionalProperties": false,
       "description": "One gene label and the publisher identifiers known for it.",
       "properties": {
         "ensembl_gene_id": {
@@ -832,6 +834,7 @@
   },
   "$id": "biodata.transcript-consequence/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
   "description": "Source-stated SO consequences for one transcript.",
   "properties": {
     "attribution": {

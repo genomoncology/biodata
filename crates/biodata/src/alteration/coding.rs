@@ -5,15 +5,28 @@ use crate::hgvs::NaChange;
 use crate::parse::{Expect, Input, Result, decimal, refuse, step};
 use winnow::Parser;
 use winnow::combinator::{alt, cut_err, not, opt, peek};
+use winnow::stream::Stream;
 
 const CODING: Expect = Expect {
     code: Code::Alteration(AlterationCode::EventInvalid),
     label: "coding interval or molecular detail",
 };
 
+// A predicted change such as `c.(42A>G)` is refused: the alteration has no place for the mark,
+// and dropping it would read as the unqualified change.
 fn nucleotide(input: &mut Input<'_>) -> Result<NaChange> {
     peek(alt(("c.", "n."))).parse_next(input)?;
-    crate::hgvs::nucleotide::change(input).map(|(change, _)| change)
+    let start = input.checkpoint();
+    let (change, predicted) = crate::hgvs::nucleotide::change(input)?;
+    if !predicted {
+        return Ok(change);
+    }
+    input.reset(&start);
+    refuse(
+        Code::Alteration(AlterationCode::PredictedUnsupported),
+        crate::hgvs::nucleotide::change,
+    )
+    .parse_next(input)
 }
 
 pub(super) fn change(input: &mut Input<'_>) -> Result<Change> {

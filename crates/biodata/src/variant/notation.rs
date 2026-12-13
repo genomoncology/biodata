@@ -1,7 +1,8 @@
 //! Source-preserved variant expressions with their declared syntax.
 use crate::{Accession, Contig, HgvsText, Position1, Sequence, Text};
 
-/// Published syntax label for a source-preserved expression.
+/// Published syntax label for a source-preserved expression. Cytogenetic (ISCN) text has no
+/// checked form here; a variant keeps it as an `UncheckedNotation`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum ExpressionSyntax {
@@ -35,9 +36,6 @@ pub enum ExpressionSyntax {
     /// Padded VCF chromosome-position-reference-alternate text.
     #[cfg_attr(feature = "serde", serde(rename = "vcf"))]
     Vcf,
-    /// Source-preserved cytogenetic notation.
-    #[cfg_attr(feature = "serde", serde(rename = "iscn"))]
-    Iscn,
 }
 
 /// A source expression does not match its declared syntax.

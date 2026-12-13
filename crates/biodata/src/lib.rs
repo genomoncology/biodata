@@ -48,7 +48,9 @@ mod markdown;
 pub use markdown::Markdown;
 
 mod variant;
-pub use variant::{Representation, UncheckedNotation, UncheckedRepresentation, Variant};
+pub use variant::{
+    Representation, RepresentationError, UncheckedNotation, UncheckedRepresentation, Variant,
+};
 
 pub use variant::CodingChange;
 
@@ -110,7 +112,8 @@ pub use variant::{
 
 pub use variant::{
     AssertionAssessment, AssertionCondition, AssertionConditionRelationship, AssertionDetail,
-    AssertionDocument, AssertionKind, ClinvarIncluded, ClinvarVariationTitle, UnmappedAssertion,
+    AssertionDocument, AssertionKind, AssertionObservation, ClinvarIncluded, ClinvarVariationTitle,
+    SourceReference, SourceReferenceRole, SourceReferenceSystem, UnmappedAssertion,
     VariantAssertion,
 };
 
@@ -310,7 +313,9 @@ pub use copy_number::{CopyChange, CopyNumberChange, CopyNumberCount};
 
 mod protein_site;
 
-pub use protein_site::{ProteinSite, ProteinSiteError, TranscriptReference};
+pub use protein_site::{
+    ProteinSite, ProteinSiteError, TranscriptReference, TranscriptReferenceError,
+};
 
 mod sequence;
 

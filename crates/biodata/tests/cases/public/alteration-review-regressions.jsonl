@@ -16,9 +16,9 @@
 {"input":"BRAF ITD (c.(90_100)_(99_110)del)","outcome":"parsed"}
 {"input":"BRAF ITD (c.(90_100)_110del)","outcome":"parsed"}
 {"input":"BRAF ITD (c.(90_100)_(99_110)del) (somatic)","outcome":"parsed"}
-{"input":"BRAF ITD (c.(90_100del))","outcome":"parsed","render":"BRAF ITD (c.90_100del)"}
-{"input":"BRAF ITD (c.((90_100)_(99_110)del))","outcome":"parsed","render":"BRAF ITD (c.(90_100)_(99_110)del)"}
-{"input":"BRAF c.(90_100del) A1V","outcome":"parsed","render":"BRAF A1V c.90_100del"}
-{"input":"BRAF A1V c.(90_100del)","outcome":"parsed","render":"BRAF A1V c.90_100del"}
+{"input":"BRAF ITD (c.(90_100del))","outcome":"unsupported","code":"alteration.predicted.unsupported","span":[10,23]}
+{"input":"BRAF ITD (c.((90_100)_(99_110)del))","outcome":"unsupported","code":"alteration.predicted.unsupported","span":[10,34]}
+{"input":"BRAF c.(90_100del) A1V","outcome":"unsupported","code":"alteration.predicted.unsupported","span":[5,18]}
+{"input":"BRAF A1V c.(90_100del)","outcome":"unsupported","code":"alteration.predicted.unsupported","span":[9,22]}
 {"input":"BRAF ITD (c.(100_101)_(90_99)del)","outcome":"invalid","code":"hgvs.position.invalid","span":[29,30]}
 {"input":"BRAF ITD (c.((100_101)_(90_99)del))","outcome":"invalid","code":"hgvs.position.invalid","span":[30,31]}

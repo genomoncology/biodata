@@ -50,8 +50,8 @@ export type TrialStructuredEligibility = {
   /** Registry sex restriction. */
   "sex"?: Def_TrialSex | null;
   /**
-   * Registry sex value that is not ALL, FEMALE or MALE, kept as published while sex stays
-   * empty.
+   * Registry sex restriction outside ALL, FEMALE and MALE, kept as published while sex
+   * stays empty.
    */
   "unlisted_sex"?: string | null;
 };

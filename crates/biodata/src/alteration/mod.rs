@@ -166,6 +166,8 @@ pub enum AlterationCode {
     MultiplicityUnsupported => "alteration.multiplicity.unsupported",
     /// A formal accession-qualified description.
     HgvsUnsupported => "alteration.hgvs.unsupported",
+    /// A coding change marked as predicted, which would otherwise read as the unqualified one.
+    PredictedUnsupported => "alteration.predicted.unsupported",
 }
 }
 

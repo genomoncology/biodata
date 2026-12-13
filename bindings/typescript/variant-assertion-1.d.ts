@@ -83,8 +83,6 @@ type Def_AssertionConditionRelationship = {
 type Def_AssertionDetail = {
   /** Date the publisher approved the record, distinct from evaluation and publication. */
   "approved"?: Def_PublisherDate | null;
-  /** PubMed citations the publisher gives, including those for the assertion method. */
-  "citations"?: Array<Def_Pmid>;
   /** Classification comments in publisher order, without extracting clinical claims. */
   "comments"?: Array<Def_Text>;
   /** Relationships between traits that the publisher states, kept apart from the assertion's conditions. */
@@ -107,10 +105,12 @@ type Def_AssertionDetail = {
   "met_criteria"?: Array<Def_Text>;
   /** Assertion method labels the publisher states, not inferred from clinical testing. */
   "methods"?: Array<Def_Text>;
-  /** Allele origin labels, one per observation, without reducing several to one. */
-  "origins"?: Array<Def_Text>;
+  /** Every observation the publisher lists, in its order; identical observations repeat. */
+  "observations"?: Array<Def_AssertionObservation>;
   /** Date the publisher made the record public; never an inferred evaluation date. */
   "published"?: Def_PublisherDate | null;
+  /** Every reference the publisher gives, with its role, identifier system and original ID. */
+  "references"?: Array<Def_SourceReference>;
   /** Publisher prose for the assertion, kept apart from structured criteria. */
   "summary"?: Def_Text | null;
   /** Criteria the publisher explicitly marks as not met. */
@@ -135,6 +135,17 @@ type Def_AssertionDocument = {
 };
 /** Scope of the publisher record an assertion row comes from. The row's place in the record decides it, not a publisher spelling. */
 type Def_AssertionKind = "vcv" | "rcv" | "scv" | "erepo";
+/** One observation a publisher lists for an assertion, such as one sample group. */
+type Def_AssertionObservation = {
+  /** Whether the observed individuals were affected, in the publisher's wording. */
+  "affected_status"?: Def_Text | null;
+  /** Collection method of the observation as the publisher wrote it, such as clinical testing. */
+  "method"?: Def_Text | null;
+  /** Allele origin of the observed sample as the publisher wrote it, such as germline. */
+  "origin"?: Def_Text | null;
+  /** Species of the observed sample as the publisher wrote it. */
+  "species"?: Def_Text | null;
+};
 /** Provenance for one source record. */
 type Def_Attribution = {
   /** Date the publisher approved the record, with its supplied calendar precision. */
@@ -532,6 +543,40 @@ type Def_RegionKind = (
   | "intron"
 );
 type Def_SoCode = "SO:0001819" | "SO:0001624" | "SO:0001574" | "SO:0001575" | "SO:0001630" | "SO:0001627" | "SO:0001623" | "SO:0001587" | "SO:0001583" | "SO:0001822" | "SO:0001821" | "SO:0001589" | "SO:0001578" | "SO:0001619" | "SO:1000002" | "SO:0000159" | "SO:0000667" | "SO:1000035" | "SO:1000036" | "SO:1000032" | "SO:0002073";
+/**
+ * One reference a publisher gives for an assertion, with the role the publisher gives it and
+ * its original identifier.
+ */
+type Def_SourceReference = {
+  /** Reference identifier exactly as the publisher wrote it. */
+  "id": Def_Text;
+  /** Assessment method label the reference documents, when the publisher groups it under one. */
+  "method"?: Def_Text | null;
+  /** Whether the reference supports the classification or documents the assessment method. */
+  "role": Def_SourceReferenceRole;
+  /** Identifier system of the reference: PubMed, DOI, Bookshelf or other. */
+  "system": Def_SourceReferenceSystem;
+  /** Publisher's own name for an identifier system outside the listed ones, such as ASCO. */
+  "system_name"?: Def_Text | null;
+};
+/** Role a publisher gives a reference: support for the classification or documentation of the method. */
+type Def_SourceReferenceRole = (
+  /**  Cited in support of the classification. */
+  | "classification_support"
+  /**  Cited for the assessment method, never as support. */
+  | "method"
+);
+/** Identifier system of a publisher reference. */
+type Def_SourceReferenceSystem = (
+  /**  PubMed identifier. */
+  | "pubmed"
+  /**  Digital Object Identifier. */
+  | "doi"
+  /**  NCBI Bookshelf accession, such as NBK1116. */
+  | "bookshelf"
+  /**  Another system, named by the reference's system_name. */
+  | "other"
+);
 /** A zero-based half-open span with ordered bounds; empty spans are valid. */
 type Def_Span0 = {
   /** Zero-based interbase end offset, excluded from the span. */
@@ -753,7 +798,7 @@ type Def_Term = {
 };
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
-/** A transcript reference in versioned Accession or unversioned AccessionBase form. */
+/** A RefSeq (NM_, NR_, XM_, XR_) or Ensembl (ENST) transcript with or without its version, or an LRG transcript, which has no version. */
 type Def_TranscriptReference = string;
 /** A publisher conclusion and its provenance kept without a shared statement. */
 type Def_UnmappedAssertion = {

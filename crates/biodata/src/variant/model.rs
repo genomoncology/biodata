@@ -1,29 +1,128 @@
 //! Source-qualified variant identity without disclosure policy.
 use crate::{Allele, Build, Expression, ReferenceAssembly, SourceGeneRef, Text, VariantId};
 
-crate::serde_object::object_record! {
-    /// One source's own expression, assembly and optional source-stated allele.
-    #[derive(Clone, Debug, PartialEq, Eq)]
-    #[cfg_attr(feature = "serde", derive(serde::Serialize))]
-    pub struct Representation {
-        /// Source asserting this form.
-        pub source: Text,
-        /// Published notation kept unchanged.
-        pub expression: Expression,
-        /// Assembly stated by the source.
-        #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
-        pub build: Option<Build>,
-        /// Assembly as the source names it, kept even when it is not a `Build`.
-        #[cfg_attr(
-            feature = "serde",
-            serde(default, skip_serializing_if = "Option::is_none")
-        )]
-        pub assembly: Option<ReferenceAssembly>,
-        /// Source-supplied allele, without local equivalence inference.
-        #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
-        pub allele: Option<Allele>,
+/// One source's own expression, assembly and optional source-stated allele. A build never
+/// disagrees with a GRCh37, GRCh38 or NCBI36 assembly the source states.
+#[derive(Clone, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize))]
+pub struct Representation {
+    /// Source asserting this form.
+    pub source: Text,
+    /// Published notation kept unchanged.
+    pub expression: Expression,
+    /// Build the caller placed this form on; it matches a GRCh37 or GRCh38 stated assembly.
+    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+    build: Option<Build>,
+    /// Assembly as the source names it, kept even when it is not a `Build`.
+    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+    assembly: Option<ReferenceAssembly>,
+    /// Source-supplied allele, without local equivalence inference.
+    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+    pub allele: Option<Allele>,
+}
+
+impl Representation {
+    /// Refuse a build that disagrees with a known assembly the source states. An unknown
+    /// stated assembly allows any build and never implies one.
+    pub fn new(
+        source: Text,
+        expression: Expression,
+        build: Option<Build>,
+        assembly: Option<ReferenceAssembly>,
+        allele: Option<Allele>,
+    ) -> Result<Self, RepresentationError> {
+        Self::agree(build, assembly.as_ref())?;
+        Ok(Self {
+            source,
+            expression,
+            build,
+            assembly,
+            allele,
+        })
+    }
+
+    /// Build the caller placed this form on.
+    pub fn build(&self) -> Option<Build> {
+        self.build
+    }
+
+    /// Assembly as the source names it.
+    pub fn assembly(&self) -> Option<&ReferenceAssembly> {
+        self.assembly.as_ref()
+    }
+
+    /// Change the build and stated assembly together if they agree.
+    pub fn set_placement(
+        &mut self,
+        build: Option<Build>,
+        assembly: Option<ReferenceAssembly>,
+    ) -> Result<(), RepresentationError> {
+        Self::agree(build, assembly.as_ref())?;
+        self.build = build;
+        self.assembly = assembly;
+        Ok(())
+    }
+
+    fn agree(
+        build: Option<Build>,
+        assembly: Option<&ReferenceAssembly>,
+    ) -> Result<(), RepresentationError> {
+        let stated = match assembly {
+            Some(ReferenceAssembly::GRCh37) => Some(Build::GRCh37),
+            Some(ReferenceAssembly::GRCh38) => Some(Build::GRCh38),
+            Some(ReferenceAssembly::Ncbi36) => None,
+            Some(ReferenceAssembly::Unknown(_)) | None => return Ok(()),
+        };
+        match build {
+            Some(build) if Some(build) != stated => Err(RepresentationError),
+            _ => Ok(()),
+        }
     }
 }
+
+/// A representation's build disagreed with the assembly its source states.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct RepresentationError;
+impl RepresentationError {
+    /// Stable refusal code.
+    pub const fn code(self) -> &'static str {
+        "representation.build.mismatch"
+    }
+}
+impl std::fmt::Display for RepresentationError {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        formatter.write_str(self.code())
+    }
+}
+impl std::error::Error for RepresentationError {}
+
+#[cfg(feature = "serde")]
+#[derive(serde::Deserialize)]
+struct RepresentationFields {
+    source: Text,
+    expression: Expression,
+    build: Option<Build>,
+    #[serde(default)]
+    assembly: Option<ReferenceAssembly>,
+    allele: Option<Allele>,
+}
+
+#[cfg(feature = "serde")]
+impl TryFrom<RepresentationFields> for Representation {
+    type Error = RepresentationError;
+    fn try_from(fields: RepresentationFields) -> Result<Self, Self::Error> {
+        Self::new(
+            fields.source,
+            fields.expression,
+            fields.build,
+            fields.assembly,
+            fields.allele,
+        )
+    }
+}
+
+#[cfg(feature = "serde")]
+crate::serde_object::object_deserialize!(Representation, RepresentationFields);
 
 crate::serde_object::object_record! {
     /// Variant entity with source-stated identities, forms and genes.

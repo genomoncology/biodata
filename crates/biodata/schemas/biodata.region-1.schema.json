@@ -22,6 +22,7 @@
   },
   "$id": "biodata.region/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
   "description": "A numbered exon or intron with its stated total.",
   "properties": {
     "kind": {

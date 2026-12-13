@@ -15,8 +15,8 @@ impl JsonSchema for crate::Representation {
         let _ = generator.subschema_for::<crate::SequenceLocation>();
         let _ = generator.subschema_for::<crate::Span0>();
         let _ = generator.subschema_for::<crate::Text>();
-        schemars::json_schema!({
-          "description": "One source's own expression, assembly and optional source-stated interbase allele.",
+        let mut schema = schemars::json_schema!({
+          "description": "One source's own expression, assembly and optional source-stated interbase allele; a build never disagrees with a GRCh37, GRCh38 or NCBI36 stated assembly.",
           "properties": {
             "allele": {
               "anyOf": [
@@ -49,7 +49,7 @@ impl JsonSchema for crate::Representation {
                   "type": "null"
                 }
               ],
-              "description": "Assembly stated by the source, omitted when absent."
+              "description": "Build the caller placed this form on, omitted when absent; it matches a GRCh37 or GRCh38 stated assembly and is absent beside NCBI36."
             },
             "expression": {
               "$ref": "#/$defs/Expression",
@@ -65,6 +65,43 @@ impl JsonSchema for crate::Representation {
             "expression"
           ],
           "type": "object"
-        })
+        });
+        schema.insert("not".into(), placement_conflict().to_value());
+        schema
     }
+}
+
+/// A build that disagrees with a GRCh37, GRCh38 or NCBI36 assembly the source states.
+fn placement_conflict() -> Schema {
+    schemars::json_schema!({
+      "description": "A build that disagrees with the known assembly the source states.",
+      "anyOf": [
+        {
+          "properties": {
+            "assembly": {
+              "description": "Stated assembly other than GRCh37.",
+              "enum": ["GRCh38", "NCBI36"]
+            },
+            "build": {
+              "description": "Caller build GRCh37.",
+              "const": "GRCh37"
+            }
+          },
+          "required": ["build", "assembly"]
+        },
+        {
+          "properties": {
+            "assembly": {
+              "description": "Stated assembly other than GRCh38.",
+              "enum": ["GRCh37", "NCBI36"]
+            },
+            "build": {
+              "description": "Caller build GRCh38.",
+              "const": "GRCh38"
+            }
+          },
+          "required": ["build", "assembly"]
+        }
+      ]
+    })
 }

@@ -562,6 +562,18 @@ impl Accession {
         AccessionBase(self)
     }
 }
+impl Accession {
+    /// Whether this is an LRG accession, which never carries a version.
+    pub(crate) fn is_lrg(self) -> bool {
+        matches!(self.0, AccessionKind::Lrg { .. })
+    }
+}
+impl AccessionBase {
+    /// Whether this base names a transcript rather than a gene, genomic record or protein.
+    pub(crate) fn is_transcript(self) -> bool {
+        self.0.is_transcript()
+    }
+}
 impl std::hash::Hash for AccessionBase {
     fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
         std::hash::Hash::hash(&accession_key(self.0, false), state);

@@ -74,6 +74,7 @@ export type { AssertionConditionRelationship } from "./assertion-condition-relat
 export type { AssertionDetail } from "./assertion-detail-1";
 export type { AssertionDocument } from "./assertion-document-1";
 export type { AssertionKind } from "./assertion-kind-1";
+export type { AssertionObservation } from "./assertion-observation-1";
 export type { Attribution } from "./attribution-1";
 export type { AuthorByline } from "./author-byline-1";
 export type { AuthorCard } from "./author-card-1";
@@ -575,6 +576,9 @@ export type { Sequence } from "./sequence-1";
 export type { SequenceLocation } from "./sequence-location-3";
 export type { SoCode } from "./so-code-1";
 export type { SourceLocalTimestampValue } from "./source-local-timestamp-value-1";
+export type { SourceReference } from "./source-reference-1";
+export type { SourceReferenceRole } from "./source-reference-role-1";
+export type { SourceReferenceSystem } from "./source-reference-system-1";
 export type { SourceRelease } from "./source-release-1";
 export type { SourceReleaseDate } from "./source-release-date-1";
 export type { SourceReleaseVersion } from "./source-release-version-1";

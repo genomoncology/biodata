@@ -1,0 +1,19 @@
+{
+  "$id": "biodata.source-reference-system/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Identifier system of a publisher reference.",
+  "enum": [
+    "pubmed",
+    "doi",
+    "bookshelf",
+    "other"
+  ],
+  "title": "SourceReferenceSystem",
+  "type": "string",
+  "x-enum-descriptions": [
+    " PubMed identifier.",
+    " Digital Object Identifier.",
+    " NCBI Bookshelf accession, such as NBK1116.",
+    " Another system, named by the reference's system_name."
+  ]
+}

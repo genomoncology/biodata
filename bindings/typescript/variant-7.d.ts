@@ -30,7 +30,7 @@ type Def_Expression = {
   /** Original expression text. */
   "value": Def_Text;
 };
-/** Published syntax label for a source-preserved expression. */
+/** Published syntax label for a source-preserved expression; cytogenetic text has no checked form and stays unchecked notation. */
 type Def_ExpressionSyntax = (
   /**  HGVS genomic description. */
   | "hgvs.g"
@@ -52,8 +52,6 @@ type Def_ExpressionSyntax = (
   | "gnomad"
   /**  Padded VCF chromosome-position-reference-alternate text. */
   | "vcf"
-  /**  Source-preserved cytogenetic notation. */
-  | "iscn"
 );
 /** A source-stated gene reference; its label never implies an identifier. */
 type Def_GeneRef = {
@@ -72,13 +70,13 @@ type Def_HgncId = string;
 type Def_NcbiGeneId = string;
 /** Native publisher vocabulary; new values are retained unchanged. Known values: GRCh38; GRCh37; NCBI36; */
 type Def_ReferenceAssembly = string;
-/** One source's own expression, assembly and optional source-stated interbase allele. */
+/** One source's own expression, assembly and optional source-stated interbase allele; a build never disagrees with a GRCh37, GRCh38 or NCBI36 stated assembly. */
 type Def_Representation = {
   /** Source-supplied allele, without local normalization or equivalence inference. */
   "allele"?: Def_Allele | null;
   /** Assembly as the source names it, kept even when it is not a Build. */
   "assembly"?: Def_ReferenceAssembly | null;
-  /** Assembly stated by the source, omitted when absent. */
+  /** Build the caller placed this form on, omitted when absent; it matches a GRCh37 or GRCh38 stated assembly and is absent beside NCBI36. */
   "build"?: Def_Build | null;
   /** Published notation kept unchanged. */
   "expression": Def_Expression;

@@ -27,7 +27,7 @@ sha256 = "ed62e66aea0e371d0a3d96f3be3447ce97fc11541d18e624a07354b01391701b"
 
 [[file]]
 path = "alteration-review-regressions.jsonl"
-sha256 = "e30476f9d5be5027083115dd0b35732ef25485ead05907e7e2ac917587a3d4db"
+sha256 = "5da4c41809dc53ae36db7244ceb540cf9b5d00a8a2003f573f83acb64fd45705"
 
 [[file]]
 path = "hgvs-nucleotide.jsonl"

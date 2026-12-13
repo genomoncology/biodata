@@ -1,7 +1,5 @@
 //! Source assertions and measurements without clinical interpretation.
-use crate::{
-    Accession, AccessionBase, Attribution, Concept, GeneRef, GenomicInterval, Text, VariantRef,
-};
+use crate::{AccessionBase, Attribution, Concept, GeneRef, GenomicInterval, Text, VariantRef};
 #[cfg(feature = "serde")]
 use crate::{GeneSymbol, HgncId, NcbiGeneId};
 use std::fmt;
@@ -196,15 +194,10 @@ crate::serde_object::object_record! {
     }
 }
 
-/// A versioned or unversioned source transcript reference.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
-#[cfg_attr(feature = "serde", serde(untagged))]
-pub enum TranscriptId {
-    /// Versioned accession.
-    Versioned(Accession),
-    /// Unversioned accession base.
-    Base(AccessionBase),
+crate::protein_site::transcript_value! {
+    /// A versioned or unversioned source transcript reference, checked like
+    /// `TranscriptReference`. An LRG transcript is always a base.
+    TranscriptId
 }
 
 /// A finite source score without interpretation.

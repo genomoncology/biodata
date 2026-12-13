@@ -119,7 +119,7 @@ fn score_and_population_keep_source_qualifiers() {
         score: FiniteNumber::new(0.72).unwrap(),
         label: None,
         gene: Some(source_gene()),
-        transcript: Some(TranscriptId::Base("NM_004333".parse().unwrap())),
+        transcript: Some("NM_004333".parse::<TranscriptId>().unwrap()),
         attribution: serde_json::from_value::<Attribution>(serde_json::json!({"source":"REVEL"}))
             .unwrap(),
     };

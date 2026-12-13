@@ -1,0 +1,15 @@
+{
+  "$id": "biodata.source-reference-role/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Role a publisher gives a reference: support for the classification or documentation of the method.",
+  "enum": [
+    "classification_support",
+    "method"
+  ],
+  "title": "SourceReferenceRole",
+  "type": "string",
+  "x-enum-descriptions": [
+    " Cited in support of the classification.",
+    " Cited for the assessment method, never as support."
+  ]
+}

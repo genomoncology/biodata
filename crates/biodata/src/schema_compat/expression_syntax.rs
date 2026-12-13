@@ -7,7 +7,7 @@ impl JsonSchema for crate::ExpressionSyntax {
     fn json_schema(generator: &mut SchemaGenerator) -> Schema {
         let _ = generator;
         schemars::json_schema!({
-          "description": "Published syntax label for a source-preserved expression.",
+          "description": "Published syntax label for a source-preserved expression; cytogenetic text has no checked form and stays unchecked notation.",
           "enum": [
             "hgvs.g",
             "hgvs.c",
@@ -18,8 +18,7 @@ impl JsonSchema for crate::ExpressionSyntax {
             "hgvs.o",
             "spdi",
             "gnomad",
-            "vcf",
-            "iscn"
+            "vcf"
           ],
           "type": "string",
           "x-enum-descriptions": [
@@ -32,8 +31,7 @@ impl JsonSchema for crate::ExpressionSyntax {
             " HGVS circular genomic description.",
             " NCBI SPDI interbase description.",
             " gnomAD chromosome-position-reference-alternate identifier.",
-            " Padded VCF chromosome-position-reference-alternate text.",
-            " Source-preserved cytogenetic notation."
+            " Padded VCF chromosome-position-reference-alternate text."
           ],
           "x-enum-open": true
         })
