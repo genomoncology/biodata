@@ -71,6 +71,7 @@ crate::serde_object::object_record! {
 }
 
 crate::serde_object::object_record! {
+    custom
     /// A therapeutic, diagnostic or prognostic implication a knowledge base states for an alteration group in a tumor type.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
@@ -148,7 +149,25 @@ crate::serde_object::object_record! {
     }
 }
 
-#[cfg(feature = "serde")]
+impl Default for CuratedImplication {
+    fn default() -> Self {
+        Self {
+            level: None,
+            tumor_type: None,
+            drugs: Box::default(),
+            alterations: Box::default(),
+            statement: None,
+            statement_unmapped: unmapped(),
+            citations: Box::default(),
+            abstracts: Box::default(),
+            description: None,
+            excluded_tumor_types: Box::default(),
+            approved_indications: Box::default(),
+            fda_level: None,
+        }
+    }
+}
+
 fn unmapped() -> bool {
     true
 }

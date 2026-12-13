@@ -5,6 +5,7 @@ use crate::{
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};
 crate::serde_object::object_record! {
+    custom
     /// A trial cross-reference with its publisher-assigned identifier and issuing authority.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
@@ -21,12 +22,12 @@ crate::serde_object::object_record! {
     }
 }
 impl TrialIdentifier {
-    /// Attach the publisher's type to a namespaced identifier.
-    pub fn new(identifier: Identifier<Text>, id_type: Option<Text>) -> Self {
+    /// Store a namespaced identifier from the publisher.
+    pub fn new(identifier: Identifier<Text>) -> Self {
         Self {
             namespace: identifier.namespace,
             id: identifier.id,
-            id_type,
+            id_type: None,
         }
     }
 }

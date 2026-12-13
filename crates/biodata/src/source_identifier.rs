@@ -3,6 +3,7 @@ use crate::Text;
 use serde::{Deserialize, Serialize};
 
 crate::serde_object::object_record! {
+    custom
     /// Identifier paired with its issuing authority. The unknown namespace means no authority was stated.
     #[derive(Clone, Debug, PartialEq, Eq, Hash)]
     #[cfg_attr(feature = "serde", derive(Serialize))]

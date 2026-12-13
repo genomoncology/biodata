@@ -93,12 +93,10 @@ fn association_records_keep_every_catalog_value() -> Result<(), Box<dyn std::err
 
 #[test]
 fn trait_terms_state_only_the_ontology_their_spelling_names() -> Result<(), biodata::Error> {
-    let checked = biodata::GwasTrait::new(
-        biodata::Text::new("EFO_0000001")?,
-        Some(biodata::Text::new("synthetic trait")?),
-    );
+    let mut checked = biodata::GwasTrait::new(biodata::Text::new("EFO_0000001")?);
+    checked.label = Some(biodata::Text::new("synthetic trait")?);
     assert_eq!(checked.namespace.as_deref(), Some("EFO"));
-    let unchecked = biodata::GwasTrait::new(biodata::Text::new("0000001")?, None);
+    let unchecked = biodata::GwasTrait::new(biodata::Text::new("0000001")?);
     assert_eq!(unchecked.namespace.as_deref(), None);
     assert_eq!(unchecked.id.as_str(), "0000001");
     Ok(())

@@ -102,7 +102,7 @@ crate::serde_object::object_record! {
 crate::serde_object::object_record! {
     /// Citation counts a citation database reports for one PubMed paper; an absent count is
     /// never a confirmed zero.
-    #[derive(Clone, Debug, PartialEq, Eq, Default)]
+    #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct ArticleCitationCounts {

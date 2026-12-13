@@ -36,6 +36,7 @@ impl From<Fraction> for f64 {
 }
 
 crate::serde_object::object_record! {
+    frozen
     /// A source number with its explicitly stated unit; missing units stay absent.
     #[derive(Clone, Copy, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]

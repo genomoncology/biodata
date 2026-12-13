@@ -85,7 +85,8 @@ macro_rules! __biodata_text_schema {
     ($($tokens:tt)*) => {};
 }
 
-/// Define one closed wire vocabulary.
+/// Define one wire vocabulary.
+/// Mark an extensible vocabulary with `#[cfg_attr(feature = "schema", schemars(extend("x-enum-open" = true)))]`.
 #[macro_export]
 macro_rules! wire_enum {
     (described $(#[$($doc:tt)*])* $name:ident { $($(#[doc = $vdoc:literal])* $variant:ident => $literal:literal),+ $(,)? }) => {
@@ -95,6 +96,16 @@ macro_rules! wire_enum {
     };
     ($(#[$($doc:tt)*])* $name:ident { $($(#[$vdoc:meta])* $variant:ident => $literal:literal),+ $(,)? }) => {
         $crate::wire_enum! { @attributes [] [] [] $(#[$($doc)*])* ; $name { $($(#[$vdoc])* $variant => $literal),+ } }
+    };
+    (@attributes [$($schema:meta)*] [$($docs:tt)*] [$($schema_docs:tt)*]
+        #[schemars(extend("x-enum-open" = true))] $($rest:tt)*) => {
+        $crate::wire_enum! { @attributes [$($schema)*] [$($docs)*] [$($schema_docs)*]
+            #[cfg_attr(feature = "schema", schemars(extend("x-enum-open" = true)))] $($rest)* }
+    };
+    (@attributes [$($schema:meta)*] [$($docs:tt)*] [$($schema_docs:tt)*]
+        #[cfg_attr(feature = "schema", schemars(extend("x-enum-open" = true)))] $($rest:tt)*) => {
+        $crate::wire_enum! { @attributes [$($schema)* schemars(extend("x-enum-open" = true))]
+            [$($docs)* #[non_exhaustive]] [$($schema_docs)*] $($rest)* }
     };
     (@attributes [$($schema:meta)*] [$($docs:tt)*] [$($schema_docs:tt)*]
         #[cfg_attr(feature = "schema", schemars($($extension:tt)*))] $($rest:tt)*) => {
@@ -378,6 +389,7 @@ macro_rules! native_enum {
     ($(#[$doc:meta])* $name:ident { $($(#[$vdoc:meta])* $variant:ident => $literal:literal),+ $(,)? }) => {
         $(#[$doc])*
         #[derive(Clone, Debug, PartialEq, Eq)]
+        #[non_exhaustive]
         pub enum $name {
             $($(#[$vdoc])* $variant,)+
             /// A new publisher value, retained without interpretation.

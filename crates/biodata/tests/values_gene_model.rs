@@ -16,27 +16,11 @@ fn round_trip<T: Serialize + DeserializeOwned + PartialEq + Debug>(value: &T) ->
     Ok(())
 }
 fn gene() -> Result<Gene, Box<dyn std::error::Error>> {
-    Ok(Gene {
-        hgnc_id: HgncId::new(1097)?,
-        symbol: GeneSymbol::new("BRAF")?,
-        entrez_id: None,
-        ensembl_id: None,
-        name: Some(Text::new("BRAF name")?),
-        status: Some(GeneStatus::Approved),
-        unlisted_status: None,
-        locus_group: Some(LocusGroup::ProteinCoding),
-        unlisted_locus_group: None,
-        locus_type: None,
-        unlisted_locus_type: None,
-        location: None,
-        previous_symbols: Box::new([]),
-        aliases: Box::new([]),
-        uniprot: Box::new([]),
-        omim: Box::new([]),
-        mane: Box::default(),
-        spans: Box::new([]),
-        summary: None,
-    })
+    let mut gene = Gene::new(HgncId::new(1097)?, GeneSymbol::new("BRAF")?);
+    gene.name = Some(Text::new("BRAF name")?);
+    gene.status = Some(GeneStatus::Approved);
+    gene.locus_group = Some(LocusGroup::ProteinCoding);
+    Ok(gene)
 }
 #[test]
 fn gene_metadata_can_be_absent_without_losing_identity() -> Check {
@@ -122,11 +106,7 @@ fn genomic_intervals_preserve_assembly_strand_and_scaffold_names() -> Check {
     ] {
         assert!(serde_json::from_value::<GenomicInterval>(value).is_err());
     }
-    let summary = Summary {
-        text: Text::new("full")?,
-        source: SummarySource::RefSeq,
-        dated: None,
-    };
+    let summary = Summary::new(Text::new("full")?, SummarySource::RefSeq);
     round_trip(&summary)?;
     assert!(serde_json::to_value(summary)?.get("dated").is_none());
     Ok(())

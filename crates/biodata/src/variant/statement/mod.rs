@@ -31,6 +31,7 @@ pub use civic::{
 mod curated;
 pub use curated::{CuratedImplication, CuratedVariant, DrugConcept, TextCitation};
 crate::serde_object::object_record! {
+    custom
     /// One source claim, kept in its own framework and context.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]

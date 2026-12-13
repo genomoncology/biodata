@@ -101,7 +101,7 @@ crate::serde_object::object_record! {
 }
 crate::serde_object::object_record! {
     /// A funded organization as RePORTER spells it.
-    #[derive(Clone, Debug, Default, PartialEq, Eq)]
+    #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct GrantOrganization {

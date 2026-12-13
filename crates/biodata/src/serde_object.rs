@@ -69,10 +69,88 @@ pub(crate) use object_enum;
 // Declare fields once for the public value and its derived reader. All serde
 // attributes apply to both, and non-human-readable readers retain their layout.
 macro_rules! object_record {
+    (frozen $($record:tt)*) => {
+        crate::serde_object::object_record!(@define [] $($record)*);
+    };
+    (custom $($record:tt)*) => {
+        crate::serde_object::object_record!(@grow [] $($record)*);
+    };
+    (@grow [$($derive:tt)*] $($record:tt)*) => {
+        crate::serde_object::object_record!(@define [#[non_exhaustive] $($derive)*] $($record)*);
+    };
+    (@fields $record:tt $generics:tt $required:tt [$($optional:tt)*];
+        $(#[$attr:meta])* $vis:vis $field:ident: Option<$ty:ty>, $($rest:tt)*
+    ) => {
+        crate::serde_object::object_record!(@fields $record $generics $required
+            [$($optional)* $field: None,]; $($rest)*);
+    };
+    (@fields $record:tt $generics:tt $required:tt $optional:tt;
+        $(#$attr:tt)* $vis:vis $field:ident: $ty:ty, $($rest:tt)*
+    ) => {
+        crate::serde_object::object_record!(@default $record $generics $required $optional;
+            [$field: $ty] [$($attr)*] $($rest)*);
+    };
+    // A defaulted wire field (such as an omitted list) is optional even when
+    // it is represented by a non-Option Rust type.
+    (@default $record:tt $generics:tt $required:tt [$($optional:tt)*];
+        [$field:ident: $ty:ty] [[cfg_attr(feature = "serde", serde(default $(, $arg:meta)*))] $($attrs:tt)*]
+        $($rest:tt)*
+    ) => {
+        crate::serde_object::object_record!(@fields $record $generics $required
+            [$($optional)* $field: Default::default(),]; $($rest)*);
+    };
+    (@default $record:tt $generics:tt $required:tt $optional:tt;
+        $field:tt [$attr:tt $($attrs:tt)*] $($rest:tt)*
+    ) => {
+        crate::serde_object::object_record!(@default $record $generics $required $optional;
+            $field [$($attrs)*] $($rest)*);
+    };
+    (@default $record:tt $generics:tt [$($required:tt)*] $optional:tt;
+        [$field:ident: $ty:ty] [] $($rest:tt)*
+    ) => {
+        crate::serde_object::object_record!(@fields $record $generics
+            [$($required)* $field: $ty,] $optional; $($rest)*);
+    };
+    (@fields [$($record:tt)*] $generics:tt [] $optional:tt;) => {
+        crate::serde_object::object_record!(@grow [#[derive(Default)]] $($record)*);
+    };
+    (@fields [$($record:tt)*] [$name:ident $([$($generic:ident),*])?]
+        [$($field:ident: $ty:ty,)+] [$($optional:tt)*];
+    ) => {
+        crate::serde_object::object_record!(@grow [] $($record)*);
+        impl $(<$($generic),*>)? $name $(<$($generic),*>)? {
+            crate::serde_object::object_record!(@new [$($field: $ty,)+] [$($optional)*]);
+        }
+    };
+    (@new [$a:ident: $at:ty, $b:ident: $bt:ty, $c:ident: $ct:ty, $d:ident: $dt:ty,
+        $e:ident: $et:ty, $f:ident: $ft:ty, $g:ident: $gt:ty, $h:ident: $ht:ty, $($rest:tt)*] $optional:tt
+    ) => {
+        crate::serde_object::object_record!(@new_with
+            [#[expect(clippy::too_many_arguments, reason = "each argument is a required source field")]]
+            [$a: $at, $b: $bt, $c: $ct, $d: $dt, $e: $et, $f: $ft, $g: $gt, $h: $ht, $($rest)*] $optional);
+    };
+    (@new $required:tt $optional:tt) => {
+        crate::serde_object::object_record!(@new_with [] $required $optional);
+    };
+    (@new_with [$($attr:tt)*] [$($field:ident: $ty:ty,)+] [$($optional:tt)*]) => {
+        $($attr)*
+        /// Construct the record with its required fields.
+        pub fn new($($field: $ty),+) -> Self {
+            Self { $($field,)+ $($optional)* }
+        }
+    };
     ($(#[$meta:meta])* $visibility:vis struct $name:ident
+     $(<$($generic:ident $(= $default:ty)?),*>)? { $($fields:tt)* }
+    ) => {
+        crate::serde_object::object_record!(@fields
+            [$(#[$meta])* $visibility struct $name $(<$($generic $(= $default)?),*>)? { $($fields)* }]
+            [$name $([$($generic),*])?] [] []; $($fields)*);
+    };
+    (@define [$($public_attr:tt)*] $(#[$meta:meta])* $visibility:vis struct $name:ident
      $(<$($generic:ident $(: $bound:path)? $(= $default:ty)?),*>)? {
         $($(#[$field_meta:meta])* $field_visibility:vis $field:ident: $ty:ty),* $(,)?
     }) => {
+        $($public_attr)*
         $(#[$meta])* $visibility struct $name $(<$($generic $(= $default)?),*>)? {
             $($(#[$field_meta])* $field_visibility $field: $ty),*
         }

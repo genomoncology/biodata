@@ -49,31 +49,20 @@ fn source_claim_and_counts_keep_stated_qualifiers() {
     let mut statement = Statement::new(
         Subject::gene(gene()),
         Proposition::GeneDiseaseValidity,
-        Term {
-            label: Text::new("Definitive").unwrap(),
-            codings: Box::new([]),
-        },
+        Term::new(Text::new("Definitive").unwrap()),
         attribution,
     );
-    statement.method = Some(Method {
-        label: Text::new("SOP").unwrap(),
-        version: Some(Text::new("11").unwrap()),
-    });
+    let mut method = Method::new(Text::new("SOP").unwrap());
+    method.version = Some(Text::new("11").unwrap());
+    statement.method = Some(method);
     statement.criteria_not_met = Box::new([Text::new("criterion B").unwrap()]);
-    statement.mode_of_inheritance = Some(Term {
-        label: Text::new("autosomal dominant").unwrap(),
-        codings: Box::new([]),
-    });
-    statement.status = Some(Term {
-        label: Text::new("flagged").unwrap(),
-        codings: Box::new([]),
-    });
+    statement.mode_of_inheritance = Some(Term::new(Text::new("autosomal dominant").unwrap()));
+    statement.status = Some(Term::new(Text::new("flagged").unwrap()));
     statement.predicate = Some(Predicate::IsCausalFor);
     statement.citations = Box::new([Pmid::new(123456).unwrap()]);
-    statement.condition = Some(biodata::Concept {
-        id: Some("MONDO:0005105".parse().unwrap()),
-        label: Text::new("condition").unwrap(),
-    });
+    let mut condition = biodata::Concept::new(Text::new("condition").unwrap());
+    condition.id = Some("MONDO:0005105".parse().unwrap());
+    statement.condition = Some(condition);
     let wire = serde_json::to_value(&statement).unwrap();
     assert_eq!(wire["subject"]["level"], "gene");
     assert_eq!(wire["method"]["version"], "11");
@@ -87,18 +76,16 @@ fn source_claim_and_counts_keep_stated_qualifiers() {
         statement
     );
 
-    let cohort = CohortObservation {
-        subject: VariantRef::allele_hgvs("NC_000007.14:g.140753336A>T".parse().unwrap()),
-        dataset: Text::new("genie").unwrap(),
-        dataset_version: Some(Text::new("17").unwrap()),
-        unit: CohortUnit::Samples,
-        sample_count: 7,
-        profiled_sample_count: Some(100),
-        cohort_sample_count: Some(1000),
-        by_condition: Vec::new(),
-        attribution: serde_json::from_value::<Attribution>(serde_json::json!({"source":"GENIE"}))
-            .unwrap(),
-    };
+    let mut cohort = CohortObservation::new(
+        VariantRef::allele_hgvs("NC_000007.14:g.140753336A>T".parse().unwrap()),
+        Text::new("genie").unwrap(),
+        CohortUnit::Samples,
+        7,
+        serde_json::from_value::<Attribution>(serde_json::json!({"source":"GENIE"})).unwrap(),
+    );
+    cohort.dataset_version = Some(Text::new("17").unwrap());
+    cohort.profiled_sample_count = Some(100);
+    cohort.cohort_sample_count = Some(1000);
     let wire = serde_json::to_value(&cohort).unwrap();
     assert_eq!(wire["sample_count"], 7);
     assert_eq!(wire["profiled_sample_count"], 100);
@@ -113,16 +100,14 @@ fn source_claim_and_counts_keep_stated_qualifiers() {
 #[test]
 fn score_and_population_keep_source_qualifiers() {
     let subject = VariantRef::allele_hgvs("NC_000007.14:g.140753336A>T".parse().unwrap());
-    let score = PredictorScore {
-        subject: subject.clone(),
-        method: Text::new("REVEL").unwrap(),
-        score: FiniteNumber::new(0.72).unwrap(),
-        label: None,
-        gene: Some(source_gene()),
-        transcript: Some("NM_004333".parse::<TranscriptId>().unwrap()),
-        attribution: serde_json::from_value::<Attribution>(serde_json::json!({"source":"REVEL"}))
-            .unwrap(),
-    };
+    let mut score = PredictorScore::new(
+        subject.clone(),
+        Text::new("REVEL").unwrap(),
+        FiniteNumber::new(0.72).unwrap(),
+        serde_json::from_value::<Attribution>(serde_json::json!({"source":"REVEL"})).unwrap(),
+    );
+    score.gene = Some(source_gene());
+    score.transcript = Some("NM_004333".parse::<TranscriptId>().unwrap());
     let wire = serde_json::to_value(&score).unwrap();
     assert_eq!(wire["gene"]["label"], "BRAF");
     assert_eq!(wire["transcript"], "NM_004333");

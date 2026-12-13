@@ -8,7 +8,7 @@ use std::fmt;
 
 crate::serde_object::object_record! {
     /// How a citation index classifies one paper citing another.
-    #[derive(Clone, Debug, PartialEq, Eq, Default)]
+    #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct CitationClassification {
@@ -73,7 +73,7 @@ impl schemars::JsonSchema for CitationContext {
 
 crate::serde_object::object_record! {
     /// What an archive states about a paper's access: its open-access flag and the license it names.
-    #[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
+    #[derive(Clone, Copy, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct ArticleAccess {

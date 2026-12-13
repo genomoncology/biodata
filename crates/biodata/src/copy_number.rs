@@ -2,6 +2,7 @@
 use crate::{Bound, UncertainLocation};
 
 crate::serde_object::object_record! {
+    frozen
     /// An absolute copy count for a source-stated sequence location.
     #[derive(Clone, Copy, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(serde::Serialize))]
@@ -57,6 +58,7 @@ impl CopyChange {
 }
 
 crate::serde_object::object_record! {
+    frozen
     /// A copy change relative to baseline ploidy, as the source states it.
     #[derive(Clone, Copy, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(serde::Serialize))]

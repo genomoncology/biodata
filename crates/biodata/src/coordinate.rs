@@ -214,6 +214,7 @@ impl Span0 {
 }
 
 crate::serde_object::object_record! {
+    frozen
     /// A source interval with its stated build and strand, when available.
     #[derive(Clone, Copy, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(serde::Serialize))]
@@ -277,6 +278,7 @@ impl GenomicInterval {
 }
 
 crate::serde_object::object_record! {
+    frozen
     /// A stated allele associated with the caller's selected reference build.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(serde::Serialize))]

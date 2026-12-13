@@ -1,6 +1,7 @@
 # 0066 — BioData records which public types may grow after 1.0
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 1c535eacc2a79e768f3646dc95b0f238b9dc286b
 
 ## Outcome
 

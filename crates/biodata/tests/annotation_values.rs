@@ -231,23 +231,20 @@ fn clinvar_vocabulary_keeps_aggregate_and_submission_review_statuses() {
 #[test]
 fn uniprot_feature_retains_sequence_and_uncertain_bounds() {
     let protein = UniProtIsoform::new("P15056-2").unwrap();
-    let feature = UniProtFeature {
-        protein: protein.clone(),
-        span: UncertainSpan0::new(
+    let mut feature = UniProtFeature::new(
+        protein.clone(),
+        UncertainSpan0::new(
             Bound::new(None, Some(10)).unwrap(),
             Bound::new(Some(10), None).unwrap(),
         )
         .unwrap(),
-        kind: Term {
-            label: Text::new("domain").unwrap(),
-            codings: Box::new([]),
-        },
-        description: Some(Text::new("kinase").unwrap()),
-        id: Some(Text::new("PRO_001").unwrap()),
-        original: Some(AminoAcids::new("V").unwrap()),
-        alternative: vec![AminoAcids::new("E").unwrap()],
-        evidence: vec![Text::new("ECO:0000269").unwrap()],
-    };
+        Term::new(Text::new("domain").unwrap()),
+    );
+    feature.description = Some(Text::new("kinase").unwrap());
+    feature.id = Some(Text::new("PRO_001").unwrap());
+    feature.original = Some(AminoAcids::new("V").unwrap());
+    feature.alternative = vec![AminoAcids::new("E").unwrap()];
+    feature.evidence = vec![Text::new("ECO:0000269").unwrap()];
     assert_eq!(feature.span.start().max(), Some(10));
     assert_eq!(feature.kind.label.as_str(), "domain");
     assert_eq!(feature.evidence[0].as_str(), "ECO:0000269");

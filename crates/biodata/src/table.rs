@@ -59,6 +59,7 @@ macro_rules! codes {
     ($(#[$meta:meta])* pub enum $name:ident { $($(#[$doc:meta])* $variant:ident => $text:literal),* $(,)? }) => {
         $(#[$meta])*
         #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[non_exhaustive]
         pub enum $name { $(#[doc = $text] $(#[$doc])* $variant),* }
         impl $name {
             pub(crate) fn name(self) -> &'static str {

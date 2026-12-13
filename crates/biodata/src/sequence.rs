@@ -201,6 +201,7 @@ impl<'de> serde::Deserialize<'de> for Base {
 }
 
 crate::serde_object::object_record! {
+    frozen
     /// An interbase interval on one versioned sequence accession.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(serde::Serialize))]

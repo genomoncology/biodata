@@ -52,14 +52,12 @@ fn a_variant_keeps_stated_assemblies_and_unchecked_notations() {
     let [first, second] = &*variant.unchecked_representations else {
         panic!("two unchecked notations")
     };
-    assert_eq!(
-        first,
-        &UncheckedRepresentation {
-            source: Text::new("synthetic").unwrap(),
-            notation: UncheckedNotation::from("CM000001.1:g.1000C>T"),
-            assembly: Some(ReferenceAssembly::Ncbi36),
-        }
+    let mut expected = UncheckedRepresentation::new(
+        Text::new("synthetic").unwrap(),
+        UncheckedNotation::from("CM000001.1:g.1000C>T"),
     );
+    expected.assembly = Some(ReferenceAssembly::Ncbi36);
+    assert_eq!(first, &expected);
     assert_eq!(second.assembly, None);
 }
 

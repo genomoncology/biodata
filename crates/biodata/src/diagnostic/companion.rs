@@ -4,7 +4,7 @@ use crate::{DiagnosticCellLink, PublisherDate};
 use serde::Serialize;
 crate::serde_object::object_record! {
     /// The row date and the cells both FDA companion diagnostic tables carry, under one name.
-    #[derive(Clone, Debug, PartialEq, Default)]
+    #[derive(Clone, Debug, PartialEq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct CompanionRowText {
@@ -42,7 +42,7 @@ crate::serde_object::object_record! {
 }
 crate::serde_object::object_record! {
     /// The two biomarker cells only FDA's individual companion diagnostic table carries.
-    #[derive(Clone, Debug, PartialEq, Default)]
+    #[derive(Clone, Debug, PartialEq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct CompanionBiomarkerText {
@@ -62,7 +62,7 @@ crate::serde_object::object_record! {
 }
 crate::serde_object::object_record! {
     /// The links inside each cell of an FDA companion diagnostic row, under the name of the cell that holds them; a cell without links is empty.
-    #[derive(Clone, Debug, PartialEq, Default)]
+    #[derive(Clone, Debug, PartialEq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct CompanionRowLinks {

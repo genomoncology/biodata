@@ -21,7 +21,7 @@ crate::serde_object::object_record! {
 
 crate::serde_object::object_record! {
     /// Whether OLS marks a phenotype term obsolete, and the terms it names to replace it.
-    #[derive(Clone, Debug, Default, PartialEq, Eq)]
+    #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct PhenotypeTermStatus {

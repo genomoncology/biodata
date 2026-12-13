@@ -71,7 +71,7 @@ crate::serde_object::object_enum! {
 
 crate::serde_object::object_record! {
     /// One posted outcome measure with its groups, denominators, values and analyses.
-    #[derive(Clone, Debug, Default, PartialEq, Eq)]
+    #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "serde", serde(rename_all = "camelCase"))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -178,7 +178,7 @@ crate::serde_object::object_record! {
 
 crate::serde_object::object_record! {
     /// One arm or comparison group of the posted results, named by its group ID.
-    #[derive(Clone, Debug, Default, PartialEq, Eq)]
+    #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "serde", serde(rename_all = "camelCase"))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -206,7 +206,7 @@ crate::serde_object::object_record! {
 
 crate::serde_object::object_record! {
     /// Number analyzed in each group for one unit, as reported.
-    #[derive(Clone, Debug, Default, PartialEq, Eq)]
+    #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "serde", serde(rename_all = "camelCase"))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -228,7 +228,7 @@ crate::serde_object::object_record! {
 
 crate::serde_object::object_record! {
     /// One group's reported count, kept as the registry's string.
-    #[derive(Clone, Debug, Default, PartialEq, Eq)]
+    #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "serde", serde(rename_all = "camelCase"))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -250,7 +250,7 @@ crate::serde_object::object_record! {
 
 crate::serde_object::object_record! {
     /// One row of reported values, such as a subgroup or a time point; never regrouped.
-    #[derive(Clone, Debug, Default, PartialEq, Eq)]
+    #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "serde", serde(rename_all = "camelCase"))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -278,7 +278,7 @@ crate::serde_object::object_record! {
 
 crate::serde_object::object_record! {
     /// One category of a row, such as a response level, with its values by group.
-    #[derive(Clone, Debug, Default, PartialEq, Eq)]
+    #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "serde", serde(rename_all = "camelCase"))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -300,7 +300,7 @@ crate::serde_object::object_record! {
 
 crate::serde_object::object_record! {
     /// One group's reported value with its spread or limits; the strings are never recomputed.
-    #[derive(Clone, Debug, Default, PartialEq, Eq)]
+    #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "serde", serde(rename_all = "camelCase"))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -346,7 +346,7 @@ crate::serde_object::object_record! {
 
 crate::serde_object::object_record! {
     /// One posted statistical analysis and the groups it compares, as reported.
-    #[derive(Clone, Debug, Default, PartialEq, Eq)]
+    #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "serde", serde(rename_all = "camelCase"))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -476,7 +476,7 @@ crate::serde_object::object_record! {
 
 crate::serde_object::object_record! {
     /// How the trial collected adverse events, stated once for all event records.
-    #[derive(Clone, Debug, Default, PartialEq, Eq)]
+    #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "serde", serde(rename_all = "camelCase"))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -505,7 +505,7 @@ crate::serde_object::object_record! {
 crate::serde_object::object_record! {
     /// One adverse-event group with the counts the registry reports for it; no rates are
     /// derived.
-    #[derive(Clone, Debug, Default, PartialEq, Eq)]
+    #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "serde", serde(rename_all = "camelCase"))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -575,7 +575,7 @@ crate::serde_object::object_record! {
 
 crate::serde_object::object_record! {
     /// One adverse-event term with its statistics by group.
-    #[derive(Clone, Debug, Default, PartialEq, Eq)]
+    #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "serde", serde(rename_all = "camelCase"))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -621,7 +621,7 @@ crate::serde_object::object_record! {
 
 crate::serde_object::object_record! {
     /// One group's counts for an adverse-event term, as reported.
-    #[derive(Clone, Debug, Default, PartialEq, Eq)]
+    #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "serde", serde(rename_all = "camelCase"))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -658,7 +658,7 @@ crate::serde_object::object_record! {
 
 crate::serde_object::object_record! {
     /// Participant-flow notes; the flow's groups and periods are records of their own.
-    #[derive(Clone, Debug, Default, PartialEq, Eq)]
+    #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "serde", serde(rename_all = "camelCase"))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -686,7 +686,7 @@ crate::serde_object::object_record! {
 
 crate::serde_object::object_record! {
     /// One participant-flow period; counts are never summed or subtracted.
-    #[derive(Clone, Debug, Default, PartialEq, Eq)]
+    #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "serde", serde(rename_all = "camelCase"))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -714,7 +714,7 @@ crate::serde_object::object_record! {
 
 crate::serde_object::object_record! {
     /// One milestone of a flow period, such as STARTED, COMPLETED or NOT COMPLETED.
-    #[derive(Clone, Debug, Default, PartialEq, Eq)]
+    #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "serde", serde(rename_all = "camelCase"))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -742,7 +742,7 @@ crate::serde_object::object_record! {
 
 crate::serde_object::object_record! {
     /// Participants reaching a milestone in one flow group, as reported.
-    #[derive(Clone, Debug, Default, PartialEq, Eq)]
+    #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "serde", serde(rename_all = "camelCase"))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -776,7 +776,7 @@ crate::serde_object::object_record! {
 
 crate::serde_object::object_record! {
     /// One reason participants did not complete a flow period.
-    #[derive(Clone, Debug, Default, PartialEq, Eq)]
+    #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "serde", serde(rename_all = "camelCase"))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -804,7 +804,7 @@ crate::serde_object::object_record! {
 
 crate::serde_object::object_record! {
     /// Participants leaving for one reason in one flow group, as reported.
-    #[derive(Clone, Debug, Default, PartialEq, Eq)]
+    #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "serde", serde(rename_all = "camelCase"))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -832,7 +832,7 @@ crate::serde_object::object_record! {
 
 crate::serde_object::object_record! {
     /// Baseline analysis population; its groups and measures are records of their own.
-    #[derive(Clone, Debug, Default, PartialEq, Eq)]
+    #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "serde", serde(rename_all = "camelCase"))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -861,7 +861,7 @@ crate::serde_object::object_record! {
 crate::serde_object::object_record! {
     /// One baseline characteristic, such as age or sex, with its values by group; values are
     /// never recomputed.
-    #[derive(Clone, Debug, Default, PartialEq, Eq)]
+    #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "serde", serde(rename_all = "camelCase"))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]

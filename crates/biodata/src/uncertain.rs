@@ -85,6 +85,7 @@ impl UncertainSpan0 {
 }
 
 crate::serde_object::object_record! {
+    frozen
     /// A partial span on its source sequence accession.
     #[derive(Clone, Copy, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(serde::Serialize))]

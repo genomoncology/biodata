@@ -6,7 +6,7 @@ use serde::Serialize;
 
 crate::serde_object::object_record! {
     /// Publisher detail of one assertion that does not fit the compact shared statement.
-    #[derive(Clone, Debug, Default, PartialEq, Eq)]
+    #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct AssertionDetail {

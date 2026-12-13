@@ -23,6 +23,7 @@ enum ClinvarHaplotypeKind {
 }
 
 crate::serde_object::object_record! {
+    custom
     /// A group of variants that ClinVar records as a haplotype, with its stated members.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]

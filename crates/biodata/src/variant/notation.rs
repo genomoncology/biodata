@@ -5,6 +5,7 @@ use crate::{Accession, Contig, HgvsText, Position1, Sequence, Text};
 /// checked form here; a variant keeps it as an `UncheckedNotation`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[non_exhaustive]
 pub enum ExpressionSyntax {
     /// HGVS genomic description.
     #[cfg_attr(feature = "serde", serde(rename = "hgvs.g"))]

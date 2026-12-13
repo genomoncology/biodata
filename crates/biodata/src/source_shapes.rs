@@ -9,6 +9,7 @@ use std::fmt;
 pub struct Subject(SubjectFields);
 
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 enum SubjectFields {
     /// One of the four variant reference levels.
     Variant(VariantRef),

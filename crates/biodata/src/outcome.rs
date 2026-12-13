@@ -46,6 +46,7 @@ pub struct Span {
 
 /// A stable refusal code, named `notation.construct.outcome`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum Code {
     /// Raised before or around any grammar.
     Input(InputCode),

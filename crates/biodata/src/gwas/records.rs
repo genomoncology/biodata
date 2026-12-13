@@ -112,6 +112,7 @@ crate::wire_enum! {
 }
 
 crate::serde_object::object_record! {
+    custom
     /// Ontology term the Catalog mapped a trait to.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
@@ -130,7 +131,7 @@ crate::serde_object::object_record! {
 
 impl GwasTrait {
     /// Keep the whole term and state only the ontology its checked spelling names.
-    pub fn new(id: Text, label: Option<Text>) -> Self {
+    pub fn new(id: Text) -> Self {
         let namespace = id
             .as_str()
             .parse::<GwasTraitId>()
@@ -140,7 +141,7 @@ impl GwasTrait {
         Self {
             namespace,
             id,
-            label,
+            label: None,
         }
     }
 }

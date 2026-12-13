@@ -43,6 +43,7 @@ crate::table::text_table!(Origin, "The stated source of an alteration.", Caseles
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[non_exhaustive]
 pub enum Kind {
     /// A stated chromosome finding.
     Cytogenetic(Cytogenetic),
@@ -61,6 +62,7 @@ pub enum Kind {
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[non_exhaustive]
 pub enum Change {
     /// A stated coding or noncoding nucleotide change.
     Coding(NaChange),

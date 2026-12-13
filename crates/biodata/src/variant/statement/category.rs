@@ -7,6 +7,7 @@ use std::fmt;
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[cfg_attr(feature = "schema", schemars(transform = crate::schema_compat::closed_string_enum))]
+#[non_exhaustive]
 pub enum Category {
     /// A stated gene amplification.
     Amplification,

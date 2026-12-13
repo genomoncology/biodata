@@ -8,6 +8,7 @@ CodingFields, "system", "code", "snake_case";
 #[cfg_attr(feature = "serde", derive(Serialize))]
 #[cfg_attr(feature = "serde", serde(tag = "system", content = "code"))]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[non_exhaustive]
 pub enum Coding {
     /// ClinVar publisher review status.
     #[cfg_attr(feature = "serde", serde(rename = "clinvar_review_status"))]
