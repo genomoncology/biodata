@@ -54,7 +54,10 @@ struct Fields {
     )]
     #[cfg_attr(
         feature = "serde",
-        serde(deserialize_with = "crate::safe_integer::deserialize")
+        serde(
+            deserialize_with = "crate::safe_integer::deserialize",
+            serialize_with = "crate::safe_integer::serialize"
+        )
     )]
     allele_count: Option<u64>,
     /// Total number of allele copies examined at this site.
@@ -64,7 +67,10 @@ struct Fields {
     )]
     #[cfg_attr(
         feature = "serde",
-        serde(deserialize_with = "crate::safe_integer::deserialize")
+        serde(
+            deserialize_with = "crate::safe_integer::deserialize",
+            serialize_with = "crate::safe_integer::serialize"
+        )
     )]
     allele_number: Option<u64>,
     /// Reported allele frequency as a fraction from 0 to 1.
@@ -80,7 +86,10 @@ struct Fields {
     )]
     #[cfg_attr(
         feature = "serde",
-        serde(deserialize_with = "crate::safe_integer::deserialize")
+        serde(
+            deserialize_with = "crate::safe_integer::deserialize",
+            serialize_with = "crate::safe_integer::serialize"
+        )
     )]
     homozygote_count: Option<u64>,
     /// Number of reported hemizygotes for the allele.
@@ -90,7 +99,10 @@ struct Fields {
     )]
     #[cfg_attr(
         feature = "serde",
-        serde(deserialize_with = "crate::safe_integer::deserialize")
+        serde(
+            deserialize_with = "crate::safe_integer::deserialize",
+            serialize_with = "crate::safe_integer::serialize"
+        )
     )]
     hemizygote_count: Option<u64>,
     /// Reported filtering allele frequency at the 95% confidence level, as a fraction from 0 to 1.
@@ -124,7 +136,10 @@ struct Fields {
     )]
     #[cfg_attr(
         feature = "serde",
-        serde(deserialize_with = "crate::safe_integer::deserialize")
+        serde(
+            deserialize_with = "crate::safe_integer::deserialize",
+            serialize_with = "crate::safe_integer::serialize"
+        )
     )]
     heterozygote_count: Option<u64>,
     /// Number of reported homoplasmic observations of the mitochondrial allele.
@@ -134,7 +149,10 @@ struct Fields {
     )]
     #[cfg_attr(
         feature = "serde",
-        serde(deserialize_with = "crate::safe_integer::deserialize")
+        serde(
+            deserialize_with = "crate::safe_integer::deserialize",
+            serialize_with = "crate::safe_integer::serialize"
+        )
     )]
     homoplasmic_count: Option<u64>,
     /// Number of reported heteroplasmic observations of the mitochondrial allele.
@@ -144,7 +162,10 @@ struct Fields {
     )]
     #[cfg_attr(
         feature = "serde",
-        serde(deserialize_with = "crate::safe_integer::deserialize")
+        serde(
+            deserialize_with = "crate::safe_integer::deserialize",
+            serialize_with = "crate::safe_integer::serialize"
+        )
     )]
     heteroplasmic_count: Option<u64>,
     /// Reported homoplasmic frequency as a fraction from 0 to 1.

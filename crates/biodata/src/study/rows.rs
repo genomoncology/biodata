@@ -40,10 +40,10 @@ crate::serde_object::object_record! {
         /// Primary chromosome read from cBioPortal's chromosome spelling.
         pub chromosome: Option<Chromosome>,
         /// First affected position, one-based and inclusive.
-        #[cfg_attr(feature = "serde", serde(default, deserialize_with = "crate::safe_integer::deserialize"))]
+        #[cfg_attr(feature = "serde", serde(default, deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
         pub start_position: Option<u64>,
         /// Last affected position, one-based and inclusive.
-        #[cfg_attr(feature = "serde", serde(default, deserialize_with = "crate::safe_integer::deserialize"))]
+        #[cfg_attr(feature = "serde", serde(default, deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
         pub end_position: Option<u64>,
         /// Plus-strand reference bases.
         pub reference_allele: Option<Text>,

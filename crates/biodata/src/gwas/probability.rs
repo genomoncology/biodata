@@ -21,7 +21,10 @@ struct Parts {
     #[cfg_attr(feature = "schema", schemars(range(max = 0)))]
     #[cfg_attr(
         feature = "serde",
-        serde(deserialize_with = "crate::safe_integer::deserialize")
+        serde(
+            deserialize_with = "crate::safe_integer::deserialize",
+            serialize_with = "crate::safe_integer::serialize"
+        )
     )]
     exponent: i64,
 }

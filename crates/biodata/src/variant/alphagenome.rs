@@ -25,7 +25,7 @@ crate::serde_object::object_record! {
         /// AlphaGenome's ontology vocabulary.
         pub namespace: AlphaGenomeOntologyType,
         /// AlphaGenome's numeric identifier within the vocabulary.
-        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize"))]
+        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
         pub id: i64,
     }
 }
@@ -47,7 +47,7 @@ crate::serde_object::object_record! {
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize"))]
+        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
         pub unlisted_type: Option<i64>,
         /// AlphaGenome's biosample name.
         pub name: Box<str>,
@@ -79,7 +79,7 @@ crate::serde_object::object_record! {
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize"))]
+        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
         pub unlisted_strand: Option<i64>,
         /// The ontology term AlphaGenome gives for the track, when it gives one.
         #[cfg_attr(
@@ -93,14 +93,14 @@ crate::serde_object::object_record! {
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize"))]
+        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
         pub unlisted_ontology_namespace: Option<i64>,
         /// AlphaGenome's numeric term identifier when its vocabulary number is outside the list.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize"))]
+        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
         pub unlisted_ontology_id: Option<i64>,
         /// The biosample AlphaGenome gives for the track, when it gives one.
         #[cfg_attr(
@@ -149,7 +149,7 @@ crate::serde_object::object_record! {
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize"))]
+        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
         pub unlisted_endedness: Option<i64>,
         /// Whether AlphaGenome marks the sample as genetically modified.
         #[cfg_attr(
@@ -191,7 +191,7 @@ crate::serde_object::object_record! {
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize"))]
+        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
         pub unlisted_strand: Option<i64>,
         /// AlphaGenome's gene type text.
         #[cfg_attr(
@@ -204,14 +204,14 @@ crate::serde_object::object_record! {
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize"))]
+        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
         pub junction_start: Option<i64>,
         /// AlphaGenome's splice junction end, when it gives one.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize"))]
+        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
         pub junction_end: Option<i64>,
     }
 }

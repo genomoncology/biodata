@@ -1,6 +1,7 @@
 //! Each record writes a field once, a build agrees with the assembly its source states, no
 //! published syntax lacks a checked form, and a schema refuses what its reader refuses.
 #![cfg(feature = "schema")]
+use biodata::{Build, Expression, ReferenceAssembly, Representation, Text};
 use schemars::JsonSchema;
 use serde::de::DeserializeOwned;
 use serde_json::{Value, json};
@@ -86,58 +87,100 @@ fn representation_refuses_a_build_that_disagrees_with_a_known_stated_assembly() 
 }
 
 #[test]
-fn the_constructor_and_setter_refuse_the_same_disagreement() -> Check {
-    use biodata::{Build, Expression, ReferenceAssembly, Representation, Text};
-    let expression = Expression::hgvs(Text::new("NC_000001.10:g.1000C>T")?)?;
+fn the_constructor_and_setter_check_every_known_assembly_spelling() -> Check {
     let source = Text::new("synthetic")?;
-    let refused = Representation::new(
+    let expression = Expression::hgvs(Text::new("NC_000001.10:g.1000C>T")?)?;
+    let initial = Representation::new(
         source.clone(),
         expression.clone(),
-        Some(Build::GRCh37),
-        Some(ReferenceAssembly::GRCh38),
+        Some(Build::GRCh38),
         None,
-    )
-    .err()
-    .map(|error| error.code());
-    assert_eq!(
-        refused,
-        Some("representation.build.mismatch"),
-        "the constructor refuses"
-    );
-    let mut value = Representation::new(
-        source,
-        expression,
-        Some(Build::GRCh37),
-        Some(ReferenceAssembly::GRCh37),
         None,
     )?;
-    assert!(
-        value
-            .set_placement(Some(Build::GRCh37), Some(ReferenceAssembly::Ncbi36))
-            .is_err(),
-        "the setter refuses"
-    );
-    assert_eq!(
-        value.build(),
-        Some(Build::GRCh37),
-        "a refusal changes nothing"
-    );
-    assert_eq!(
-        value.assembly(),
-        Some(&ReferenceAssembly::GRCh37),
-        "a refusal changes nothing"
-    );
+
+    for (name, canonical, matching_build) in [
+        ("GRCh37", ReferenceAssembly::GRCh37, Some(Build::GRCh37)),
+        ("GRCh38", ReferenceAssembly::GRCh38, Some(Build::GRCh38)),
+        ("NCBI36", ReferenceAssembly::Ncbi36, None),
+    ] {
+        for assembly in [canonical.clone(), ReferenceAssembly::Unknown(name.into())] {
+            for build in [None, Some(Build::GRCh37), Some(Build::GRCh38)] {
+                let created = Representation::new(
+                    source.clone(),
+                    expression.clone(),
+                    build,
+                    Some(assembly.clone()),
+                    None,
+                );
+                let mut updated = initial.clone();
+                let update = updated.set_placement(build, Some(assembly.clone()));
+                if build.is_some() && build != matching_build {
+                    let code = Some("representation.build.mismatch");
+                    assert_eq!(
+                        created.err().map(|error| error.code()),
+                        code,
+                        "the constructor refuses {build:?} with {assembly:?}"
+                    );
+                    assert_eq!(
+                        update.err().map(|error| error.code()),
+                        code,
+                        "the setter refuses {build:?} with {assembly:?}"
+                    );
+                    assert_eq!(
+                        updated, initial,
+                        "a refused update leaves the entire record unchanged"
+                    );
+                } else {
+                    let created = created?;
+                    update?;
+                    assert_eq!(created.build(), build, "the caller's build is preserved");
+                    assert_eq!(
+                        created.assembly(),
+                        Some(&canonical),
+                        "{assembly:?} is stored as its known variant"
+                    );
+                    assert_eq!(
+                        updated, created,
+                        "the setter stores the same placement as the constructor"
+                    );
+                    assert_eq!(
+                        serde_json::from_value::<Representation>(serde_json::to_value(&created)?)?,
+                        created,
+                        "readers agree with the stored placement"
+                    );
+                }
+            }
+        }
+    }
     Ok(())
 }
 
 #[test]
-fn a_stated_assembly_never_implies_a_build() -> Check {
-    for assembly in ["GRCh37", "synthetic assembly"] {
-        let value: biodata::Representation =
-            serde_json::from_value(representation(&json!(null), &json!(assembly)))?;
-        let wire = serde_json::to_value(value)?;
-        assert!(wire.get("build").is_none(), "no build is inferred: {wire}");
-    }
+fn an_unknown_assembly_is_preserved_without_inferring_a_build() -> Check {
+    let name = "synthetic assembly";
+    let unknown = ReferenceAssembly::Unknown(name.into());
+    let mut value: Representation =
+        serde_json::from_value(representation(&json!("GRCh37"), &json!(name)))?;
+    let created = Representation::new(
+        value.source.clone(),
+        value.expression.clone(),
+        None,
+        Some(unknown.clone()),
+        None,
+    )?;
+    value.set_placement(None, Some(unknown.clone()))?;
+    assert_eq!(
+        value, created,
+        "both entry points preserve the same unknown assembly"
+    );
+    assert_eq!(
+        created.assembly(),
+        Some(&unknown),
+        "the source spelling is preserved"
+    );
+    assert_eq!(created.build(), None, "no build is inferred");
+    let wire = serde_json::to_value(created)?;
+    assert!(wire.get("build").is_none(), "no build is written: {wire}");
     Ok(())
 }
 

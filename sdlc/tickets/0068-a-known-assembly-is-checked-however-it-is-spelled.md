@@ -1,6 +1,7 @@
 # 0068 — A known assembly is checked however it is spelled
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 82176d4a48bc6d038c44342dfd664a0ffe9df8e5
 
 ## Outcome
 

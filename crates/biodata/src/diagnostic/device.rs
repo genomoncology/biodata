@@ -331,7 +331,7 @@ crate::serde_object::object_record! {
         /// FDA's three-letter device product code exactly as the count reply's `term` gives it.
         pub product_code: Text,
         /// Matching 510(k) records with this product code, from the count reply's `count`.
-        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize"))]
+        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
         pub count: u64,
     }
 }

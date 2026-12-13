@@ -90,11 +90,11 @@ crate::serde_object::object_record! {
         pub machine_written: bool,
         /// Papers the provider counts as citing this one.
         #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Option::is_none"))]
-        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize"))]
+        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
         pub cited_by: Option<u64>,
         /// Citing papers the provider marks as influential.
         #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Option::is_none"))]
-        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize"))]
+        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
         pub influential_cited_by: Option<u64>,
     }
 }
@@ -108,15 +108,15 @@ crate::serde_object::object_record! {
     pub struct ArticleCitationCounts {
         /// Number of citing PubMed papers.
         #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Option::is_none"))]
-        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize"))]
+        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
         pub cited_by: Option<u64>,
         /// Number of distinct clinical papers in the citing list, when the list was supplied.
         #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Option::is_none"))]
-        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize"))]
+        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
         pub cited_by_clinical: Option<u64>,
         /// Number of distinct papers in the reference list, when the list was supplied.
         #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Option::is_none"))]
-        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize"))]
+        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
         pub references: Option<u64>,
         /// Relative citation ratio, only when the database marks it final rather than provisional.
         #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Option::is_none"))]
@@ -154,7 +154,7 @@ crate::serde_object::object_record! {
         #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Option::is_none"))]
         pub name: Option<Text>,
         /// Number of mentions of the concept in the article.
-        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize"))]
+        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
         pub count: u64,
         /// NCBI Gene identity of a gene, or of the gene a variant lies in.
         #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Option::is_none"))]

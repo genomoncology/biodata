@@ -120,7 +120,10 @@ pub enum PhenotypeCard {
         )]
         #[cfg_attr(
             feature = "serde",
-            serde(deserialize_with = "crate::safe_integer::deserialize")
+            serde(
+                deserialize_with = "crate::safe_integer::deserialize",
+                serialize_with = "crate::safe_integer::serialize"
+            )
         )]
         hpo_descendant_count: Option<u64>,
         /// Publisher provenance.
@@ -157,7 +160,10 @@ pub enum PhenotypeCard {
         )]
         #[cfg_attr(
             feature = "serde",
-            serde(deserialize_with = "crate::safe_integer::deserialize")
+            serde(
+                deserialize_with = "crate::safe_integer::deserialize",
+                serialize_with = "crate::safe_integer::serialize"
+            )
         )]
         monarch_descendant_count: Option<u64>,
         /// Association counts separated by the categories and scopes used by Monarch.
@@ -191,21 +197,21 @@ crate::serde_object::object_record! {
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize"))]
+        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
         pub count: Option<u64>,
         /// Number of directly linked associations in the collection.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize"))]
+        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
         pub count_direct: Option<u64>,
         /// Number of associations after the source includes orthologs.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize"))]
+        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
         pub count_with_orthologs: Option<u64>,
     }
 }

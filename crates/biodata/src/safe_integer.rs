@@ -1,6 +1,6 @@
 //! Every integer BioData publishes stays within JavaScript's safe range, so a JSON reader in
-//! any language reads the same number. Schemas state the bound and readers refuse a larger
-//! value; exact decimal digits travel as text instead.
+//! any language reads the same number. Schemas state the bound and serializers and
+//! deserializers enforce it. Exact decimal digits travel as text.
 use std::num::NonZeroU64;
 
 /// The largest integer every JSON reader holds exactly: 2^53 - 1.
@@ -52,6 +52,20 @@ impl<T: SafeInteger> SafeInteger for Option<T> {
 impl<T: SafeInteger> SafeInteger for Box<[T]> {
     fn is_safe(&self) -> bool {
         self.iter().all(T::is_safe)
+    }
+}
+
+/// Write a value and refuse any integer outside the safe range.
+#[cfg(feature = "serde")]
+pub(crate) fn serialize<S, T>(value: &T, serializer: S) -> Result<S::Ok, S::Error>
+where
+    S: serde::Serializer,
+    T: serde::Serialize + SafeInteger,
+{
+    if value.is_safe() {
+        value.serialize(serializer)
+    } else {
+        Err(serde::ser::Error::custom(REFUSAL))
     }
 }
 

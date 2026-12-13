@@ -1,6 +1,7 @@
 # 0067 — BioData never writes an integer it would refuse to read
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 6d074ff18ded6cfd0410797d1096a762c0eab2b9
 
 ## Outcome
 

@@ -88,10 +88,10 @@ crate::serde_object::object_record! {
         )]
         pub organism: Option<Text>,
         /// Assays ChEMBL lists for this target.
-        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize"))]
+        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
         pub assay_count: u64,
         /// Activity records ChEMBL lists for this target.
-        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize"))]
+        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
         pub activity_count: u64,
     }
 }

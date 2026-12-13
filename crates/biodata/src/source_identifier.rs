@@ -11,14 +11,17 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "schema", schemars(rename = "Identifier_{T}", extend("x-identifier" = true)))]
     #[cfg_attr(
         feature = "serde",
-        serde(bound(deserialize = "T: serde::Deserialize<'de> + crate::safe_integer::SafeInteger"))
+        serde(bound(
+            serialize = "T: serde::Serialize + crate::safe_integer::SafeInteger",
+            deserialize = "T: serde::Deserialize<'de> + crate::safe_integer::SafeInteger"
+        ))
     )]
     pub struct Identifier<T: crate::safe_integer::SafeInteger> {
         /// Issuing authority as written. The literal unknown represents an unstated authority.
         pub namespace: IdentifierNamespace,
         /// Identifier as supplied, preserving its scalar type and precision; a numeric
         /// identifier stays within the safe integer range.
-        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize"))]
+        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
         pub id: T,
     }
 }

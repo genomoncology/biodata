@@ -31,7 +31,7 @@ impl Representation {
         assembly: Option<ReferenceAssembly>,
         allele: Option<Allele>,
     ) -> Result<Self, RepresentationError> {
-        Self::agree(build, assembly.as_ref())?;
+        let assembly = Self::checked_assembly(build, assembly)?;
         Ok(Self {
             source,
             expression,
@@ -57,25 +57,29 @@ impl Representation {
         build: Option<Build>,
         assembly: Option<ReferenceAssembly>,
     ) -> Result<(), RepresentationError> {
-        Self::agree(build, assembly.as_ref())?;
+        let assembly = Self::checked_assembly(build, assembly)?;
         self.build = build;
         self.assembly = assembly;
         Ok(())
     }
 
-    fn agree(
+    fn checked_assembly(
         build: Option<Build>,
-        assembly: Option<&ReferenceAssembly>,
-    ) -> Result<(), RepresentationError> {
+        assembly: Option<ReferenceAssembly>,
+    ) -> Result<Option<ReferenceAssembly>, RepresentationError> {
+        let assembly = assembly.map(|assembly| match assembly {
+            ReferenceAssembly::Unknown(text) => ReferenceAssembly::from(text.into_string()),
+            known => known,
+        });
         let stated = match assembly {
             Some(ReferenceAssembly::GRCh37) => Some(Build::GRCh37),
             Some(ReferenceAssembly::GRCh38) => Some(Build::GRCh38),
             Some(ReferenceAssembly::Ncbi36) => None,
-            Some(ReferenceAssembly::Unknown(_)) | None => return Ok(()),
+            Some(ReferenceAssembly::Unknown(_)) | None => return Ok(assembly),
         };
         match build {
             Some(build) if Some(build) != stated => Err(RepresentationError),
-            _ => Ok(()),
+            _ => Ok(assembly),
         }
     }
 }

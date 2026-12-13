@@ -48,7 +48,7 @@ crate::serde_object::object_record! {
         /// Exact MedDRA reaction term from the count reply's `term`, without normalization or inferred drug association.
         pub term: crate::Text,
         /// Number of matching reports that contain this term, from the count reply's `count`; not exposed people.
-        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize"))]
+        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
         pub count: u64,
     }
 }

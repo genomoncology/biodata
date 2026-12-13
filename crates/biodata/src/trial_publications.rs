@@ -51,7 +51,7 @@ crate::serde_object::object_record! {
         pub uploaded: Option<crate::TrialUploadTime>,
         /// Source byte count, when supplied.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
-        #[cfg_attr(feature = "serde", serde(default, deserialize_with = "crate::safe_integer::deserialize"))]
+        #[cfg_attr(feature = "serde", serde(default, deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
         pub size: Option<u64>,
         /// Source says this contains a protocol.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]

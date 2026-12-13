@@ -15,6 +15,10 @@ impl SourceText {
     pub fn as_str(&self) -> &str {
         &self.0
     }
+
+    pub(crate) fn into_string(self) -> String {
+        self.0.into_string()
+    }
 }
 impl From<String> for SourceText {
     fn from(value: String) -> Self {

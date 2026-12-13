@@ -1,13 +1,16 @@
 //! Every published integer crosses JSON without loss: exact decimal digits travel as text,
-//! and every other 64-bit integer stays within JavaScript's safe range in schema and reader.
+//! and every other 64-bit integer stays within JavaScript's safe range in schema and Serde.
 #![cfg(feature = "schema")]
 #![expect(
     clippy::disallowed_methods,
-    reason = "the guard reads the source tree to find 64-bit fields that skip the shared reader"
+    reason = "the guard reads the source tree to find 64-bit fields that skip the shared bound"
 )]
 use biodata::alteration::Decimal;
 use biodata::safe_integer::{MAX, REFUSAL};
+use biodata::{GnomadCounts, Identifier, ScientificPValue, Text};
+use serde::{Serialize, de::DeserializeOwned};
 use serde_json::{Value, json};
+use std::num::NonZeroU64;
 
 type Check = Result<(), Box<dyn std::error::Error>>;
 
@@ -66,38 +69,118 @@ fn decimal_digits_cross_json_as_exact_text() -> Check {
     Ok(())
 }
 
-fn refused<T: serde::de::DeserializeOwned>(wire: Value) {
-    let error = serde_json::from_value::<T>(wire.clone())
+fn assert_refused<T: Serialize + DeserializeOwned>(value: &T, wire: Value) {
+    let read_error = serde_json::from_value::<T>(wire.clone())
         .err()
         .map(|error| error.to_string());
     assert!(
-        error.as_deref().is_some_and(|text| text.contains(REFUSAL)),
-        "{wire} is refused with {REFUSAL}: {error:?}"
+        read_error
+            .as_deref()
+            .is_some_and(|text| text.contains(REFUSAL)),
+        "{wire} is refused with {REFUSAL} on read: {read_error:?}"
     );
+    let write_error = serde_json::to_value(value).map_err(|error| error.to_string());
+    assert_eq!(write_error, Err(REFUSAL.to_owned()), "{wire} on write");
+}
+
+fn assert_round_trip<T: Serialize + DeserializeOwned>(value: &T, wire: Value) -> Check {
+    assert_eq!(
+        serde_json::to_value(value)?,
+        wire,
+        "writing a safe value preserves its wire representation"
+    );
+    assert_eq!(
+        serde_json::to_value(serde_json::from_value::<T>(wire.clone())?)?,
+        wire,
+        "reading and rewriting a safe value preserves its wire representation"
+    );
+    Ok(())
 }
 
 #[test]
-fn readers_refuse_an_integer_beyond_the_safe_range() -> Check {
-    let max = MAX;
-    let over = MAX + 1;
-    let negative_max = -i64::try_from(MAX)?;
-    let negative_over = negative_max - 1;
-    serde_json::from_value::<biodata::GnomadCounts>(
-        json!({"data_type": "exomes", "ac": max, "an": max}),
+fn optional_counts_use_the_same_safe_range_on_read_and_write() -> Check {
+    let empty = json!({"data_type": "exomes"});
+    let mut counts = serde_json::from_value::<GnomadCounts>(empty.clone())?;
+    assert_round_trip(&counts, empty.clone())?;
+
+    for field in ["ac", "an", "homozygote_count"] {
+        let set_count = |counts: &mut GnomadCounts, count| match field {
+            "ac" => counts.ac = count,
+            "an" => counts.an = count,
+            _ => counts.homozygote_count = count,
+        };
+        for count in [0, MAX] {
+            set_count(&mut counts, Some(count));
+            let mut wire = empty.clone();
+            wire[field] = json!(count);
+            assert_round_trip(&counts, wire)?;
+        }
+        set_count(&mut counts, Some(MAX + 1));
+        let mut wire = empty.clone();
+        wire[field] = json!(MAX + 1);
+        assert_refused(&counts, wire);
+        set_count(&mut counts, None);
+    }
+    Ok(())
+}
+
+#[test]
+fn identifiers_use_the_same_safe_range_on_read_and_write() -> Check {
+    let namespace = Text::new("unknown")?;
+    let signed_max = i64::try_from(MAX)?;
+    for id in [-signed_max, signed_max] {
+        assert_round_trip(
+            &Identifier::new(namespace.clone(), id),
+            json!({"namespace": "unknown", "id": id}),
+        )?;
+    }
+    for id in [-signed_max - 1, signed_max + 1] {
+        assert_refused(
+            &Identifier::new(namespace.clone(), id),
+            json!({"namespace": "unknown", "id": id}),
+        );
+    }
+    assert_round_trip(
+        &Identifier::new(namespace.clone(), MAX),
+        json!({"namespace": "unknown", "id": MAX}),
     )?;
-    refused::<biodata::GnomadCounts>(json!({"data_type": "exomes", "ac": over}));
-    serde_json::from_value::<biodata::Identifier<i64>>(
-        json!({"namespace": "unknown", "id": negative_max}),
-    )?;
-    refused::<biodata::Identifier<i64>>(json!({"namespace": "unknown", "id": negative_over}));
-    refused::<biodata::Identifier<u64>>(json!({"namespace": "unknown", "id": over}));
-    refused::<biodata::Identifier<std::num::NonZeroU64>>(
-        json!({"namespace": "unknown", "id": over}),
+    assert_refused(
+        &Identifier::new(namespace.clone(), MAX + 1),
+        json!({"namespace": "unknown", "id": MAX + 1}),
     );
-    serde_json::from_value::<biodata::Identifier<biodata::Text>>(
-        json!({"namespace": "unknown", "id": "text stays text"}),
+
+    assert_round_trip(
+        &Identifier::new(namespace.clone(), NonZeroU64::try_from(MAX)?),
+        json!({"namespace": "unknown", "id": MAX}),
     )?;
-    refused::<biodata::ScientificPValue>(json!({"mantissa": "1", "exponent": negative_over}));
+    assert_refused(
+        &Identifier::new(namespace.clone(), NonZeroU64::try_from(MAX + 1)?),
+        json!({"namespace": "unknown", "id": MAX + 1}),
+    );
+
+    assert_round_trip(
+        &Identifier::new(namespace.clone(), Box::<[u64]>::from([0, MAX])),
+        json!({"namespace": "unknown", "id": [0, MAX]}),
+    )?;
+    assert_refused(
+        &Identifier::new(namespace.clone(), Box::<[u64]>::from([0, MAX + 1])),
+        json!({"namespace": "unknown", "id": [0, MAX + 1]}),
+    );
+
+    assert_round_trip(
+        &Identifier::new(namespace, Text::new("9007199254740993")?),
+        json!({"namespace": "unknown", "id": "9007199254740993"}),
+    )
+}
+
+#[test]
+fn scientific_p_value_exponents_use_the_same_safe_range_on_read_and_write() -> Check {
+    let limit = -i64::try_from(MAX)?;
+    let over = limit - 1;
+    let valid = format!("1e{limit}").parse::<ScientificPValue>()?;
+    assert_round_trip(&valid, json!({"mantissa": "1", "exponent": limit}))?;
+    let invalid = format!("1e{over}").parse::<ScientificPValue>()?;
+    assert_refused(&invalid, json!({"mantissa": "1", "exponent": over}));
     Ok(())
 }
 
@@ -208,17 +291,27 @@ fn unguarded(folder: &std::path::Path, found: &mut Vec<String>) -> std::io::Resu
             if parameters || !wide_field(line) {
                 continue;
             }
-            let guarded = lines
+            let attributes = lines.iter().take(index).rev().take_while(|line| {
+                let line = line.trim();
+                [
+                    "#[",
+                    "///",
+                    "feature",
+                    "serde(",
+                    "schemars(",
+                    "deserialize_with",
+                    "serialize_with",
+                    ")",
+                ]
                 .iter()
-                .take(index)
-                .rev()
-                .take_while(|line| {
-                    let line = line.trim();
-                    ["#[", "///", "feature", "serde(", "schemars(", ")]"]
-                        .iter()
-                        .any(|start| line.starts_with(start))
-                })
-                .any(|line| line.contains("crate::safe_integer::deserialize"));
+                .any(|start| line.starts_with(start))
+            });
+            let guarded = [
+                "crate::safe_integer::deserialize",
+                "crate::safe_integer::serialize",
+            ]
+            .iter()
+            .all(|guard| attributes.clone().any(|line| line.contains(guard)));
             if !guarded {
                 found.push(format!("{}:{}", path.display(), index + 1));
             }
@@ -228,7 +321,7 @@ fn unguarded(folder: &std::path::Path, found: &mut Vec<String>) -> std::io::Resu
 }
 
 #[test]
-fn every_wide_record_field_reads_through_the_shared_bound() -> Check {
+fn every_wide_record_field_uses_the_shared_bound_in_both_directions() -> Check {
     let mut found = Vec::new();
     unguarded(
         &std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src"),
@@ -236,7 +329,7 @@ fn every_wide_record_field_reads_through_the_shared_bound() -> Check {
     )?;
     assert!(
         found.is_empty(),
-        "64-bit fields read without the bound: {found:?}"
+        "64-bit fields missing a read or write bound: {found:?}"
     );
     Ok(())
 }
