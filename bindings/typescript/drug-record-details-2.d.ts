@@ -3,6 +3,13 @@
 
 /** A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years. */
 type Def_PartialDate = string;
+/** A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read. */
+type Def_PublisherDate = Def_PartialDate | {
+  /** Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `source_text`. */
+  "kind": "source_text";
+  /** Unchanged text that does not read as a date, including a present empty value. */
+  "value": string;
+};
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
 /** What a drug record states besides its identity and links: its other names, their kinds, and its revision. */
@@ -16,7 +23,7 @@ export type DrugRecordDetails = {
   /** Names the record types as official, such as INN, USAN, BAN, JAN or FDA names, as published. */
   "official_names"?: Array<Def_Text>;
   /** Date the publisher states the record was last updated. */
-  "updated"?: Def_PartialDate | null;
+  "updated"?: Def_PublisherDate | null;
   /** Revision of the whole record as the publisher numbers it. */
   "version"?: Def_Text | null;
 };

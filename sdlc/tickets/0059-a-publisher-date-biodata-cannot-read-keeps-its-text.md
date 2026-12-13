@@ -1,6 +1,7 @@
 # 0059 — A publisher date BioData cannot read keeps its text
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 35c60e183293853020e0cb4437c0b3d60b2593bb
 
 ## Outcome
 

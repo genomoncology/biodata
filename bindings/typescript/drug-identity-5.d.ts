@@ -34,6 +34,13 @@ type Def_DrugIdentityLevel = (
 );
 /** A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years. */
 type Def_PartialDate = string;
+/** A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read. */
+type Def_PublisherDate = Def_PartialDate | {
+  /** Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `source_text`. */
+  "kind": "source_text";
+  /** Unchanged text that does not read as a date, including a present empty value. */
+  "value": string;
+};
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
 /** One source record identity, without any equivalence or authorization claim. */
@@ -41,7 +48,7 @@ export type DrugIdentity = {
   /** Regulator application numbers the record names, such as NDA216340, as the publisher spells them. */
   "application_numbers"?: Array<Def_Text>;
   /** Date the publisher states the record took effect, such as a label's effective time. */
-  "effective_date"?: Def_PartialDate | null;
+  "effective_date"?: Def_PublisherDate | null;
   /** Identifier of the published drug record. */
   "id": Def_DrugId;
   /** Level established by the endpoint or record type; unknown stays unknown. */

@@ -1,6 +1,6 @@
 use super::{DrugDiseaseReference, DrugNativeReference, DrugStage};
 use super::{DrugId, DrugIdentity};
-use crate::{Attribution, PartialDate, Text};
+use crate::{Attribution, PublisherDate, Text};
 #[cfg(feature = "serde")]
 use serde::Serialize;
 crate::serde_object::object_record! {
@@ -22,7 +22,7 @@ crate::serde_object::object_record! {
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub revised: Option<PartialDate>,
+        pub revised: Option<PublisherDate>,
         /// Web address of the specific drug label.
         #[cfg_attr(
             feature = "serde",

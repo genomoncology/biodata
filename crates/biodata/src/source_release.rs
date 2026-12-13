@@ -1,5 +1,5 @@
 //! A publisher's database release, which any source can state.
-use crate::{PartialDate, Text};
+use crate::{PublisherDate, Text};
 #[cfg(feature = "serde")]
 use serde::Serialize;
 crate::serde_object::object_record! {
@@ -19,7 +19,7 @@ crate::serde_object::object_record! {
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub updated: Option<PartialDate>,
+        pub updated: Option<PublisherDate>,
     }
 }
 

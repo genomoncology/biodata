@@ -1,4 +1,4 @@
-use crate::{AminoAcids, PartialDate, Text, UniProtIsoform};
+use crate::{AminoAcids, PublisherDate, Text, UniProtIsoform};
 #[cfg(feature = "serde")]
 use serde::Serialize;
 crate::serde_object::object_record! {
@@ -24,19 +24,19 @@ crate::serde_object::object_record! {
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub first_public: Option<PartialDate>,
+        pub first_public: Option<PublisherDate>,
         /// Date the entry's annotations were last updated, at the supplied precision.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub last_annotation_update: Option<PartialDate>,
+        pub last_annotation_update: Option<PublisherDate>,
         /// Date the amino acid sequence was last updated, at the supplied precision.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub last_sequence_update: Option<PartialDate>,
+        pub last_sequence_update: Option<PublisherDate>,
         /// Release identifier supplied by the protein database.
         #[cfg_attr(
             feature = "serde",

@@ -5,6 +5,13 @@
 type Def_DrugRecallNumber = string;
 /** A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years. */
 type Def_PartialDate = string;
+/** A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read. */
+type Def_PublisherDate = Def_PartialDate | {
+  /** Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `source_text`. */
+  "kind": "source_text";
+  /** Unchanged text that does not read as a date, including a present empty value. */
+  "value": string;
+};
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
 /** One FDA drug recall record's header, independent of its recall event. */
@@ -14,13 +21,13 @@ export type DrugRecallHeader = {
   /** Recalling firm as published. */
   "firm"?: Def_Text | null;
   /** Day the recall was initiated. */
-  "initiated"?: Def_PartialDate | null;
+  "initiated"?: Def_PublisherDate | null;
   /** Product wording as published; harmonized names never enter this field. */
   "product_description"?: Def_Text | null;
   /** Recall number FDA assigns. */
   "recall_number": Def_DrugRecallNumber;
   /** Day of the enforcement report. */
-  "reported"?: Def_PartialDate | null;
+  "reported"?: Def_PublisherDate | null;
   /** Recall status as published. */
   "status"?: Def_Text | null;
 };

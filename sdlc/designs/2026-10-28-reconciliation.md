@@ -1061,6 +1061,7 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `VariantComponentNote` in `src/variant/predictor.rs` | Ticket 0056: an aggregator's caveat about one component's snapshot, as checked text. |
 | `ReferenceAssembly` in `src/reference.rs` | Ticket 0058: a reference assembly as a publisher names it (GRCh38, GRCh37, NCBI36 known); any other name is kept unchanged. `Representation` gains it as an optional `assembly`; `Build` does not change. |
 | `UncheckedNotation` in `src/variant/model.rs` | Ticket 0058: a published sequence notation kept exactly as written that did not pass the `Expression` check; it is never an `Expression`. |
+| `PublisherDate` in `src/publisher_date.rs` | Ticket 0059: a publisher's date, the checked `PartialDate` when its text reads as one, otherwise the text kept unchanged as `{"kind":"source_text","value":...}`. Every record field that held a `PartialDate` publisher date holds it; a readable date keeps its JSON. `ReportDate` is now an alias of it, so adverse-event readable dates serialise as plain date strings. |
 | `UncheckedRepresentation` in `src/variant/model.rs` | Ticket 0058: one source's unchecked notation and stated assembly; `Variant` gains them as `unchecked_representations`. |
 
 ## Approved author namespace removal

@@ -4,11 +4,11 @@
 /** Provenance for one source record. */
 type Def_Attribution = {
   /** Date the publisher approved the record, with its supplied calendar precision. */
-  "approved"?: Def_PartialDate | null;
+  "approved"?: Def_PublisherDate | null;
   /** Date the claim was evaluated by the source, with its supplied calendar precision. */
-  "evaluated"?: Def_PartialDate | null;
+  "evaluated"?: Def_PublisherDate | null;
   /** Date the record was made public, with its supplied calendar precision. */
-  "published"?: Def_PartialDate | null;
+  "published"?: Def_PublisherDate | null;
   /** Identifier of the record in which the publisher made the assertion. */
   "record"?: Def_Text | null;
   /** Release of the publisher's dataset that contained this record. */
@@ -25,7 +25,7 @@ type Def_Attribution = {
 /** A date from a regulatory record together with the event or milestone it describes. */
 type Def_AuthorizationDate = {
   /** Source date at its stated precision. */
-  "date": Def_PartialDate;
+  "date": Def_PublisherDate;
   /** Label identifying the event or milestone that this date describes. */
   "role": Def_Text;
 };
@@ -33,6 +33,13 @@ type Def_AuthorizationDate = {
 type Def_DrugId = string;
 /** A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years. */
 type Def_PartialDate = string;
+/** A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read. */
+type Def_PublisherDate = Def_PartialDate | {
+  /** Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `source_text`. */
+  "kind": "source_text";
+  /** Unchanged text that does not read as a date, including a present empty value. */
+  "value": string;
+};
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
 /** A source-scoped regulator event; never an identity-card field. */

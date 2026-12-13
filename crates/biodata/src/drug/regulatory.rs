@@ -4,7 +4,7 @@ mod purple_book;
 mod recall;
 mod who;
 use super::DrugId;
-use crate::{Attribution, PartialDate, Text};
+use crate::{Attribution, PublisherDate, Text};
 pub use fda::{DrugFdaApplication, DrugFdaLetterReference};
 pub use fda::{
     DrugFdaDocument, DrugFdaIngredient, DrugFdaLatestSubmission, DrugFdaLetterPurpose,
@@ -32,7 +32,7 @@ crate::serde_object::object_record! {
         /// Label identifying the event or milestone that this date describes.
         pub role: Text,
         /// Source date at its stated precision.
-        pub date: PartialDate,
+        pub date: PublisherDate,
     }
 }
 crate::serde_object::object_record! {

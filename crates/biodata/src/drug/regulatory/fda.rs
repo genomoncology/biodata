@@ -1,6 +1,6 @@
 //! Drugs@FDA applications: products, ingredients, submissions, documents and approval summaries.
 use super::AuthorizationEvent;
-use crate::{PartialDate, Text};
+use crate::{PublisherDate, Text};
 #[cfg(feature = "serde")]
 use serde::Serialize;
 crate::serde_object::object_record! {
@@ -152,7 +152,7 @@ crate::serde_object::object_record! {
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub date: Option<PartialDate>,
+        pub date: Option<PublisherDate>,
         /// Document type as published.
         #[cfg_attr(
             feature = "serde",
@@ -168,7 +168,7 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct DrugFdaOriginalApproval {
         /// Submission status date of the original submission.
-        pub date: PartialDate,
+        pub date: PublisherDate,
         /// Drugs@FDA's sequence number for the original submission within its application.
         pub submission_number: Text,
     }
@@ -180,7 +180,7 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct DrugFdaLatestSubmission {
         /// Submission status date.
-        pub date: PartialDate,
+        pub date: PublisherDate,
         /// Submission type, such as ORIG or SUPPL.
         #[cfg_attr(
             feature = "serde",

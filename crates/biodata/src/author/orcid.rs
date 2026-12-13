@@ -1,5 +1,5 @@
 use super::{OrcidClientId, OrcidId};
-use crate::{PartialDate, Text};
+use crate::{PublisherDate, Text};
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};
 /// Only public source visibility is admitted; legacy uppercase is an alias.
@@ -88,7 +88,7 @@ crate::serde_object::object_record! {
         pub work_type: Option<Text>,
         /// Publication date with the stated year, month or day precision.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
-        pub publication_date: Option<PartialDate>,
+        pub publication_date: Option<PublisherDate>,
         /// Name of the journal that published this work.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub journal_title: Option<Text>,

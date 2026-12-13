@@ -1,5 +1,5 @@
 //! FDA drug enforcement reports: recall headers and full recall records.
-use crate::{DrugRecallNumber, PartialDate, Text};
+use crate::{DrugRecallNumber, PublisherDate, Text};
 #[cfg(feature = "serde")]
 use serde::Serialize;
 crate::canonical_enum! {
@@ -50,13 +50,13 @@ crate::serde_object::object_record! {
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub initiated: Option<PartialDate>,
+        pub initiated: Option<PublisherDate>,
         /// Day of the enforcement report.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub reported: Option<PartialDate>,
+        pub reported: Option<PublisherDate>,
     }
 }
 crate::serde_object::object_record! {

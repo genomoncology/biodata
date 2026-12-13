@@ -1,5 +1,5 @@
 use super::{AuthorId, SemanticScholarAuthorId};
-use crate::{Curie, Doi, PartialDate, Pmcid, Pmid, SemanticScholarId, Text};
+use crate::{Curie, Doi, Pmcid, Pmid, PublisherDate, SemanticScholarId, Text};
 #[cfg(feature = "serde")]
 use serde::Serialize;
 crate::wire_enum! {
@@ -163,7 +163,7 @@ crate::serde_object::object_record! {
         pub abstract_text: Option<Text>,
         /// Publication date with the precision supplied by Semantic Scholar.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
-        pub publication_date: Option<PartialDate>,
+        pub publication_date: Option<PublisherDate>,
         /// Number of references cited by this paper that Semantic Scholar counts.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub reference_count: Option<u64>,

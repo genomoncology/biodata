@@ -1,6 +1,6 @@
 //! Publisher detail of a ClinVar or ClinGen assertion that the shared statement cannot hold.
 use super::{Concept, Curie};
-use crate::{PartialDate, Pmid, SourceGeneRef, Text};
+use crate::{Pmid, PublisherDate, SourceGeneRef, Text};
 #[cfg(feature = "serde")]
 use serde::Serialize;
 
@@ -96,13 +96,13 @@ crate::serde_object::object_record! {
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub published: Option<PartialDate>,
+        pub published: Option<PublisherDate>,
         /// Date the publisher approved the record, distinct from evaluation and publication.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub approved: Option<PartialDate>,
+        pub approved: Option<PublisherDate>,
         /// Evidence-repository document facts for an explicitly selected historical version.
         #[cfg_attr(
             feature = "serde",

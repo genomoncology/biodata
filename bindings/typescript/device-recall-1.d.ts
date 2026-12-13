@@ -8,7 +8,7 @@ type Def_DeviceRecallHeader = {
   /** The firm that recalls the product, from `recalling_firm`. */
   "firm"?: Def_Text | null;
   /** Date the recall began, from `event_date_initiated`, at the day the source gives. */
-  "initiated"?: Def_PartialDate | null;
+  "initiated"?: Def_PublisherDate | null;
   /** FDA's three-letter code for the device category. */
   "product_code"?: Def_Text | null;
   /** FDA's product recall number, from openFDA's `product_res_number`. */
@@ -20,6 +20,13 @@ type Def_DeviceRecallHeader = {
 type Def_DeviceRecallNumber = string;
 /** A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years. */
 type Def_PartialDate = string;
+/** A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read. */
+type Def_PublisherDate = Def_PartialDate | {
+  /** Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `source_text`. */
+  "kind": "source_text";
+  /** Unchanged text that does not read as a date, including a present empty value. */
+  "value": string;
+};
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
 /** One FDA medical device product recall record, with the fields of the enforcement record that shares its recall number. */
@@ -27,7 +34,7 @@ export type DeviceRecall = {
   /** Recall class, such as Class I, from the enforcement record with the same recall number; absent without that record. */
   "classification"?: Def_Text | null;
   /** Date FDA classified the recall, from the enforcement record's `center_classification_date`. */
-  "classified"?: Def_PartialDate | null;
+  "classified"?: Def_PublisherDate | null;
   /** Where the product was distributed, from `distribution_pattern`. */
   "distribution_pattern"?: Def_Text | null;
   /** The recall's number, event, firm, product code, status and start date. */
@@ -45,7 +52,7 @@ export type DeviceRecall = {
   /** FDA's reason for the recall, from `reason_for_recall`. */
   "reason"?: Def_Text | null;
   /** Date FDA published the recall in its enforcement report, from `report_date`. */
-  "reported"?: Def_PartialDate | null;
+  "reported"?: Def_PublisherDate | null;
   /** FDA's description of the root cause, from `root_cause_description`. */
   "root_cause"?: Def_Text | null;
   /** Whether the firm or FDA started the recall, from the enforcement record's `voluntary_mandated`. */

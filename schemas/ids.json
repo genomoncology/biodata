@@ -2191,6 +2191,10 @@
     "schema_name": "PublicationType",
     "type": "PublicationType"
   },
+  "biodata.publisher-date/1": {
+    "schema_name": "PublisherDate",
+    "type": "PublisherDate"
+  },
   "biodata.publisher-record/1": {
     "schema_name": "PublisherRecord",
     "type": "PublisherRecord"
@@ -2242,10 +2246,6 @@
   "biodata.region/1": {
     "schema_name": "Region",
     "type": "Region"
-  },
-  "biodata.report-date/1": {
-    "schema_name": "ReportDate",
-    "type": "ReportDate"
   },
   "biodata.report-id/1": {
     "schema_name": "ReportId",

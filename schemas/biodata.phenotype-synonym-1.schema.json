@@ -6,7 +6,7 @@
         "approved": {
           "anyOf": [
             {
-              "$ref": "#/$defs/PartialDate"
+              "$ref": "#/$defs/PublisherDate"
             },
             {
               "type": "null"
@@ -17,7 +17,7 @@
         "evaluated": {
           "anyOf": [
             {
-              "$ref": "#/$defs/PartialDate"
+              "$ref": "#/$defs/PublisherDate"
             },
             {
               "type": "null"
@@ -28,7 +28,7 @@
         "published": {
           "anyOf": [
             {
-              "$ref": "#/$defs/PartialDate"
+              "$ref": "#/$defs/PublisherDate"
             },
             {
               "type": "null"
@@ -122,6 +122,34 @@
         " The synonym describes a narrower concept than the primary term.",
         " The synonym describes a related concept without an exact, broader or narrower classification."
       ]
+    },
+    "PublisherDate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PartialDate"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Unchanged text that does not read as a date, including a present empty value.",
+          "properties": {
+            "kind": {
+              "const": "source_text",
+              "description": "Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `source_text`.",
+              "type": "string"
+            },
+            "value": {
+              "description": "Unchanged text that does not read as a date, including a present empty value.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read."
     },
     "Text": {
       "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",

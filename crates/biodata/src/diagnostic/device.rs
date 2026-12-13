@@ -1,7 +1,7 @@
 //! FDA device submissions, 510(k) clearances and device recalls as openFDA states them.
 use crate::{
-    DeviceRecallNumber, DeviceSubmission, DiagnosticDeviceId, PartialDate, PmaNumber,
-    PmaSupplementCell, Text,
+    DeviceRecallNumber, DeviceSubmission, DiagnosticDeviceId, PmaNumber, PmaSupplementCell,
+    PublisherDate, Text,
 };
 #[cfg(feature = "serde")]
 use serde::Serialize;
@@ -209,7 +209,7 @@ crate::serde_object::object_record! {
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub initiated: Option<PartialDate>,
+        pub initiated: Option<PublisherDate>,
     }
 }
 crate::serde_object::object_record! {
@@ -273,13 +273,13 @@ crate::serde_object::object_record! {
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub classified: Option<PartialDate>,
+        pub classified: Option<PublisherDate>,
         /// Date FDA published the recall in its enforcement report, from `report_date`.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub reported: Option<PartialDate>,
+        pub reported: Option<PublisherDate>,
         /// 510(k) submission numbers the recall record lists at its top level; openFDA's harmonized fields never enter this list.
         #[cfg_attr(
             feature = "serde",

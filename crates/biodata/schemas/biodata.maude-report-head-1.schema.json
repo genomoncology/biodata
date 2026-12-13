@@ -5,30 +5,14 @@
       "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
       "type": "string"
     },
-    "ReportDate": {
-      "description": "An adverse-event date at its stated precision, or source text that could not be parsed.",
-      "oneOf": [
+    "PublisherDate": {
+      "anyOf": [
         {
-          "description": "Checked calendar date.",
-          "properties": {
-            "kind": {
-              "const": "date",
-              "description": "Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `date`.",
-              "type": "string"
-            },
-            "value": {
-              "$ref": "#/$defs/PartialDate",
-              "description": "Checked calendar date."
-            }
-          },
-          "required": [
-            "kind",
-            "value"
-          ],
-          "type": "object"
+          "$ref": "#/$defs/PartialDate"
         },
         {
-          "description": "Unchanged text, including a present empty value.",
+          "additionalProperties": false,
+          "description": "Unchanged text that does not read as a date, including a present empty value.",
           "properties": {
             "kind": {
               "const": "source_text",
@@ -36,7 +20,7 @@
               "type": "string"
             },
             "value": {
-              "description": "Unchanged text, including a present empty value.",
+              "description": "Unchanged text that does not read as a date, including a present empty value.",
               "type": "string"
             }
           },
@@ -46,7 +30,8 @@
           ],
           "type": "object"
         }
-      ]
+      ],
+      "description": "A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read."
     },
     "ReportId": {
       "description": "Opaque published digits with source carried separately, never a prefixed wrapper.",
@@ -61,7 +46,7 @@
     "event_date": {
       "anyOf": [
         {
-          "$ref": "#/$defs/ReportDate"
+          "$ref": "#/$defs/PublisherDate"
         },
         {
           "type": "null"
@@ -79,7 +64,7 @@
     "received": {
       "anyOf": [
         {
-          "$ref": "#/$defs/ReportDate"
+          "$ref": "#/$defs/PublisherDate"
         },
         {
           "type": "null"
@@ -90,7 +75,7 @@
     "report_date": {
       "anyOf": [
         {
-          "$ref": "#/$defs/ReportDate"
+          "$ref": "#/$defs/PublisherDate"
         },
         {
           "type": "null"
@@ -112,7 +97,7 @@
     "reported": {
       "anyOf": [
         {
-          "$ref": "#/$defs/ReportDate"
+          "$ref": "#/$defs/PublisherDate"
         },
         {
           "type": "null"
@@ -137,7 +122,7 @@
     "reported_to_fda": {
       "anyOf": [
         {
-          "$ref": "#/$defs/ReportDate"
+          "$ref": "#/$defs/PublisherDate"
         },
         {
           "type": "null"

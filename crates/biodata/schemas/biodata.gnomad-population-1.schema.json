@@ -61,7 +61,7 @@
         "approved": {
           "anyOf": [
             {
-              "$ref": "#/$defs/PartialDate"
+              "$ref": "#/$defs/PublisherDate"
             },
             {
               "type": "null"
@@ -72,7 +72,7 @@
         "evaluated": {
           "anyOf": [
             {
-              "$ref": "#/$defs/PartialDate"
+              "$ref": "#/$defs/PublisherDate"
             },
             {
               "type": "null"
@@ -83,7 +83,7 @@
         "published": {
           "anyOf": [
             {
-              "$ref": "#/$defs/PartialDate"
+              "$ref": "#/$defs/PublisherDate"
             },
             {
               "type": "null"
@@ -1311,6 +1311,34 @@
         "position"
       ],
       "type": "object"
+    },
+    "PublisherDate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PartialDate"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Unchanged text that does not read as a date, including a present empty value.",
+          "properties": {
+            "kind": {
+              "const": "source_text",
+              "description": "Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `source_text`.",
+              "type": "string"
+            },
+            "value": {
+              "description": "Unchanged text that does not read as a date, including a present empty value.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read."
     },
     "Region": {
       "description": "A numbered exon or intron with its stated total.",

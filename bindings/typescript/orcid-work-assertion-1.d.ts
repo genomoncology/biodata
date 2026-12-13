@@ -37,6 +37,13 @@ type Def_OrcidId = string;
 type Def_OrcidPublicVisibility = "public" | "PUBLIC";
 /** A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years. */
 type Def_PartialDate = string;
+/** A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read. */
+type Def_PublisherDate = Def_PartialDate | {
+  /** Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `source_text`. */
+  "kind": "source_text";
+  /** Unchanged text that does not read as a date, including a present empty value. */
+  "value": string;
+};
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
 /** One public work summary within an ORCID work group. Each summary remains a separate assertion. */
@@ -48,7 +55,7 @@ export type OrcidWorkAssertion = {
   /** Name of the journal that published this work. */
   "journal_title"?: Def_Text | null;
   /** Publication date with the stated year, month or day precision. */
-  "publication_date"?: Def_PartialDate | null;
+  "publication_date"?: Def_PublisherDate | null;
   /** Source assertion identifier scoped to this ORCID record. */
   "put_code": number;
   /** Attribution for the submitter and origin of the assertion. */

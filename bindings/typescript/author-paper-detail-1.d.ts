@@ -55,6 +55,13 @@ type Def_PartialDate = string;
 type Def_Pmcid = string;
 /** Positive PubMed identifier. */
 type Def_Pmid = string;
+/** A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read. */
+type Def_PublisherDate = Def_PartialDate | {
+  /** Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `source_text`. */
+  "kind": "source_text";
+  /** Unchanged text that does not read as a date, including a present empty value. */
+  "value": string;
+};
 /** A checked source-local Semantic Scholar author identifier, never a person identity. */
 type Def_SemanticScholarAuthorId = string;
 /** Semantic Scholar's stable 40-character hexadecimal paper identifier. */
@@ -80,7 +87,7 @@ export type AuthorPaperDetail = {
   /** Access status, license and URL for the PDF when supplied. */
   "open_access_pdf"?: Def_AuthorPaperAccess | null;
   /** Publication date with the precision supplied by Semantic Scholar. */
-  "publication_date"?: Def_PartialDate | null;
+  "publication_date"?: Def_PublisherDate | null;
   /** Publication categories for the paper, such as journal article or review. */
   "publication_types"?: Array<Def_Text> | null;
   /** Number of references cited by this paper that Semantic Scholar counts. */

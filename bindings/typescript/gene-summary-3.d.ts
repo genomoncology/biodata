@@ -3,6 +3,13 @@
 
 /** A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years. */
 type Def_PartialDate = string;
+/** A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read. */
+type Def_PublisherDate = Def_PartialDate | {
+  /** Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `source_text`. */
+  "kind": "source_text";
+  /** Unchanged text that does not read as a date, including a present empty value. */
+  "value": string;
+};
 /** The attribution on a source-provided summary, independent of fetch providers. */
 type Def_SummarySource = (
   /**  RefSeq attribution. */
@@ -13,7 +20,7 @@ type Def_Text = string;
 /** A whole source-provided summary with attribution and stated date precision. */
 export type Summary = {
   /** Date stated by the source, if any. */
-  "dated"?: Def_PartialDate | null;
+  "dated"?: Def_PublisherDate | null;
   /** The summary's attribution, independent of the fetching provider. */
   "source": Def_SummarySource;
   /** Entire summary text. */

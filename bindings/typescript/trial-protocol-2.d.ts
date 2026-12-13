@@ -14,12 +14,19 @@ type Def_Identifier_Text = {
 type Def_Markdown = string;
 /** A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years. */
 type Def_PartialDate = string;
+/** A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read. */
+type Def_PublisherDate = Def_PartialDate | {
+  /** Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `source_text`. */
+  "kind": "source_text";
+  /** Unchanged text that does not read as a date, including a present empty value. */
+  "value": string;
+};
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
 /** A registry date retains its actual or estimated qualifier. */
 type Def_TrialDate = {
   /** Checked source date at its original precision. */
-  "date": Def_PartialDate;
+  "date": Def_PublisherDate;
   /** Source qualifier, absent if the registry omitted it or gave another one. */
   "kind"?: Def_TrialDateKind | null;
   /**
@@ -84,7 +91,7 @@ export type TrialProtocol = {
   /** Primary purpose of the study as the registry spells it, such as TREATMENT. */
   "primary_purpose"?: string | null;
   /** Date results were first posted publicly, distinct from submission and update dates. */
-  "results_first_posted"?: Def_PartialDate | null;
+  "results_first_posted"?: Def_PublisherDate | null;
   /**
    * Additional identifiers in source order. An empty list records that the source
    * gave none. An absent field means the identifiers were omitted or unavailable.
@@ -101,7 +108,7 @@ export type TrialProtocol = {
   /** Source brief title, absent when missing or rejected. */
   "title"?: string | null;
   /** Last posted registry update, absent when missing or rejected. */
-  "updated"?: Def_PartialDate | null;
+  "updated"?: Def_PublisherDate | null;
   /** Qualifier attached to the posted update date when the registry supplies one. */
   "updated_kind"?: Def_TrialDateKind | null;
   /**

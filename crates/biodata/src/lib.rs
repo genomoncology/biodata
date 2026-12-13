@@ -18,6 +18,8 @@ mod source_text;
 pub use ontology_id::{MondoId, NcitId};
 
 pub use source_text::{HgvsText, PartialDate, SourceTextError, Text, TextError};
+mod publisher_date;
+pub use publisher_date::PublisherDate;
 
 mod error;
 mod id;

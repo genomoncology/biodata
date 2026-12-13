@@ -11,7 +11,7 @@ type Def_DrugFdaIngredient = {
 /** An application's most recent dated submission as Drugs@FDA states it; often a labeling or efficacy supplement. */
 type Def_DrugFdaLatestSubmission = {
   /** Submission status date. */
-  "date": Def_PartialDate;
+  "date": Def_PublisherDate;
   /** Submission status, such as AP. */
   "status"?: Def_Text | null;
   /** Submission class code, such as EFFICACY or LABELING. */
@@ -24,7 +24,7 @@ type Def_DrugFdaLatestSubmission = {
 /** An application's original approval as Drugs@FDA states it. */
 type Def_DrugFdaOriginalApproval = {
   /** Submission status date of the original submission. */
-  "date": Def_PartialDate;
+  "date": Def_PublisherDate;
   /** Drugs@FDA's sequence number for the original submission within its application. */
   "submission_number": Def_Text;
 };
@@ -51,6 +51,13 @@ type Def_DrugFdaProduct = {
 };
 /** A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years. */
 type Def_PartialDate = string;
+/** A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read. */
+type Def_PublisherDate = Def_PartialDate | {
+  /** Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `source_text`. */
+  "kind": "source_text";
+  /** Unchanged text that does not read as a date, including a present empty value. */
+  "value": string;
+};
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
 /**

@@ -25,7 +25,7 @@
       "description": "An application's most recent dated submission as Drugs@FDA states it; often a labeling or efficacy supplement.",
       "properties": {
         "date": {
-          "$ref": "#/$defs/PartialDate",
+          "$ref": "#/$defs/PublisherDate",
           "description": "Submission status date."
         },
         "status": {
@@ -76,7 +76,7 @@
       "description": "An application's original approval as Drugs@FDA states it.",
       "properties": {
         "date": {
-          "$ref": "#/$defs/PartialDate",
+          "$ref": "#/$defs/PublisherDate",
           "description": "Submission status date of the original submission."
         },
         "submission_number": {
@@ -191,6 +191,34 @@
       "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
       "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
       "type": "string"
+    },
+    "PublisherDate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PartialDate"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Unchanged text that does not read as a date, including a present empty value.",
+          "properties": {
+            "kind": {
+              "const": "source_text",
+              "description": "Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `source_text`.",
+              "type": "string"
+            },
+            "value": {
+              "description": "Unchanged text that does not read as a date, including a present empty value.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read."
     },
     "Text": {
       "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",

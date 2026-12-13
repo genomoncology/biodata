@@ -1,5 +1,5 @@
 //! FDA drug safety notices: safety communications, quarterly potential signals and withdrawn accelerated approvals.
-use crate::{PartialDate, Text};
+use crate::{PublisherDate, Text};
 #[cfg(feature = "serde")]
 use serde::Serialize;
 crate::serde_object::object_record! {
@@ -17,19 +17,19 @@ crate::serde_object::object_record! {
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub date: Option<PartialDate>,
+        pub date: Option<PublisherDate>,
         /// The date the communication's page states for itself.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub issued: Option<PartialDate>,
+        pub issued: Option<PublisherDate>,
         /// The page's "Content current as of" date: its last update, not its issue date.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub updated: Option<PartialDate>,
+        pub updated: Option<PublisherDate>,
         /// The communication's page on FDA's website.
         #[cfg_attr(feature = "schema", schemars(extend("format" = "uri")))]
         pub url: Text,

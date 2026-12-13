@@ -3,10 +3,17 @@
 
 /** A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years. */
 type Def_PartialDate = string;
+/** A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read. */
+type Def_PublisherDate = Def_PartialDate | {
+  /** Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `source_text`. */
+  "kind": "source_text";
+  /** Unchanged text that does not read as a date, including a present empty value. */
+  "value": string;
+};
 /** A registry date retains its actual or estimated qualifier. */
 type Def_TrialDate = {
   /** Checked source date at its original precision. */
-  "date": Def_PartialDate;
+  "date": Def_PublisherDate;
   /** Source qualifier, absent if the registry omitted it or gave another one. */
   "kind"?: Def_TrialDateKind | null;
   /**
@@ -47,7 +54,7 @@ export type TrialProtocolSummary = {
   /** Source brief title, absent when missing or rejected. */
   "title"?: string | null;
   /** Last posted registry update, absent when missing or rejected. */
-  "updated"?: Def_PartialDate | null;
+  "updated"?: Def_PublisherDate | null;
   /** Canonical publisher record URL, when available. */
   "url"?: string | null;
   /** The registry's own reason the study stopped early, absent when it gives none. */

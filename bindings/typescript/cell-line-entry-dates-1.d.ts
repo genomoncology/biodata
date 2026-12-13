@@ -3,12 +3,19 @@
 
 /** A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years. */
 type Def_PartialDate = string;
+/** A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read. */
+type Def_PublisherDate = Def_PartialDate | {
+  /** Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `source_text`. */
+  "kind": "source_text";
+  /** Unchanged text that does not read as a date, including a present empty value. */
+  "value": string;
+};
 /** Entry dates and entry version are independent of dataset release and retrieval time. */
 export type CellLineEntryDates = {
   /** Source entry creation date. */
-  "created"?: Def_PartialDate | null;
+  "created"?: Def_PublisherDate | null;
   /** Source entry update date. */
-  "updated"?: Def_PartialDate | null;
+  "updated"?: Def_PublisherDate | null;
   /** Source entry version, never a dataset release. */
   "version"?: number | null;
 };

@@ -1,5 +1,5 @@
 use super::SummarySource;
-use crate::{AccessionBase, FiniteNumber, Identifier, PartialDate, Text};
+use crate::{AccessionBase, FiniteNumber, Identifier, PublisherDate, Text};
 #[cfg(feature = "serde")]
 use serde::Serialize;
 crate::serde_object::object_record! {
@@ -14,7 +14,7 @@ crate::serde_object::object_record! {
         pub source: SummarySource,
         /// Date stated by the source, if any.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
-        pub dated: Option<PartialDate>,
+        pub dated: Option<PublisherDate>,
     }
 }
 crate::serde_object::object_record! {

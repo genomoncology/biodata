@@ -81,7 +81,7 @@ fn faers_codes_pair_each_published_code_with_its_meaning() -> Result<(), serde_j
 #[test]
 fn report_heads_round_trip_and_are_the_reports_without_their_rows() -> Result<(), serde_json::Error>
 {
-    let faers = json!({"report_id":"000123","report_version":"2","received":{"kind":"date","value":"2024-03-01"},
+    let faers = json!({"report_id":"000123","report_version":"2","received":"2024-03-01",
         "serious":{"meaning":"not_serious","code":"2"},"patient":{"sex":{"meaning":"female","code":"2"},"weight":"60"},
         "reporter":{"qualification":{"meaning":"pharmacist","code":"2"},"country":"US"},"case_event_date":"20240215"});
     assert_eq!(roundtrip::<FaersReportHead>(&faers)?, faers);
@@ -95,7 +95,7 @@ fn report_heads_round_trip_and_are_the_reports_without_their_rows() -> Result<()
     assert_eq!(serde_json::to_value(report.head)?, faers);
 
     let maude = json!({"report_id":"000456","report_number":"SYN-1","event_type":"Malfunction",
-        "received":{"kind":"date","value":"2024-02-29"},"reported_device_count":"1"});
+        "received":"2024-02-29","reported_device_count":"1"});
     assert_eq!(roundtrip::<MaudeReportHead>(&maude)?, maude);
     let mut full = maude.clone();
     full["devices"] =

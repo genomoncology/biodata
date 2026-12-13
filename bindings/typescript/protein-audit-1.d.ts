@@ -3,6 +3,13 @@
 
 /** A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years. */
 type Def_PartialDate = string;
+/** A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read. */
+type Def_PublisherDate = Def_PartialDate | {
+  /** Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `source_text`. */
+  "kind": "source_text";
+  /** Unchanged text that does not read as a date, including a present empty value. */
+  "value": string;
+};
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
 /** Entry and sequence revision details supplied by the protein database, independent of retrieval time. */
@@ -10,11 +17,11 @@ export type ProteinAudit = {
   /** Version number of the published entry as a whole. */
   "entry_version"?: number | null;
   /** Date the protein entry was first made public, at the supplied precision. */
-  "first_public"?: Def_PartialDate | null;
+  "first_public"?: Def_PublisherDate | null;
   /** Date the entry's annotations were last updated, at the supplied precision. */
-  "last_annotation_update"?: Def_PartialDate | null;
+  "last_annotation_update"?: Def_PublisherDate | null;
   /** Date the amino acid sequence was last updated, at the supplied precision. */
-  "last_sequence_update"?: Def_PartialDate | null;
+  "last_sequence_update"?: Def_PublisherDate | null;
   /** Release identifier supplied by the protein database. */
   "release"?: Def_Text | null;
   /** Version number of the entry's amino acid sequence. */

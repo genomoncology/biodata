@@ -1,5 +1,5 @@
 //! Rows of FDA's companion diagnostic tables, each cell's text stated once under one name in both tables.
-use crate::{DiagnosticCellLink, PartialDate};
+use crate::{DiagnosticCellLink, PublisherDate};
 #[cfg(feature = "serde")]
 use serde::Serialize;
 crate::serde_object::object_record! {
@@ -13,7 +13,7 @@ crate::serde_object::object_record! {
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub row_date: Option<PartialDate>,
+        pub row_date: Option<PublisherDate>,
         /// FDA's diagnostic name and manufacturer cell text, as one line: line breaks and runs of spaces read as one space, so both tables name a test alike.
         #[cfg_attr(
             feature = "serde",

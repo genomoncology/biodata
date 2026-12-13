@@ -3,6 +3,13 @@
 
 /** A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years. */
 type Def_PartialDate = string;
+/** A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read. */
+type Def_PublisherDate = Def_PartialDate | {
+  /** Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `source_text`. */
+  "kind": "source_text";
+  /** Unchanged text that does not read as a date, including a present empty value. */
+  "value": string;
+};
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
 /** Why a WHO prequalification row carries no prequalification date. */
@@ -20,7 +27,7 @@ export type DrugWhoRow = {
   /** WHO's combined INN, Dosage Form and Strength cell; never split or interpreted. */
   "inn_dosage_form_strength": string;
   /** Date of Prequalification as a calendar date; absent when prequalified_on_status says why. */
-  "prequalified_on"?: Def_PartialDate | null;
+  "prequalified_on"?: Def_PublisherDate | null;
   /** Why prequalified_on is absent: a blank cell, or a cell that is not a WHO date; absent with a date. */
   "prequalified_on_status"?: Def_WhoDateStatus | null;
   /** WHO's Product Type cell, kept even when empty. */

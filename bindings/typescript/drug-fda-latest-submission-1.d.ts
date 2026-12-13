@@ -3,12 +3,19 @@
 
 /** A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years. */
 type Def_PartialDate = string;
+/** A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read. */
+type Def_PublisherDate = Def_PartialDate | {
+  /** Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `source_text`. */
+  "kind": "source_text";
+  /** Unchanged text that does not read as a date, including a present empty value. */
+  "value": string;
+};
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
 /** An application's most recent dated submission as Drugs@FDA states it; often a labeling or efficacy supplement. */
 export type DrugFdaLatestSubmission = {
   /** Submission status date. */
-  "date": Def_PartialDate;
+  "date": Def_PublisherDate;
   /** Submission status, such as AP. */
   "status"?: Def_Text | null;
   /** Submission class code, such as EFFICACY or LABELING. */

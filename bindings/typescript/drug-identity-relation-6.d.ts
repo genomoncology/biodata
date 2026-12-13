@@ -4,11 +4,11 @@
 /** Provenance for one source record. */
 type Def_Attribution = {
   /** Date the publisher approved the record, with its supplied calendar precision. */
-  "approved"?: Def_PartialDate | null;
+  "approved"?: Def_PublisherDate | null;
   /** Date the claim was evaluated by the source, with its supplied calendar precision. */
-  "evaluated"?: Def_PartialDate | null;
+  "evaluated"?: Def_PublisherDate | null;
   /** Date the record was made public, with its supplied calendar precision. */
-  "published"?: Def_PartialDate | null;
+  "published"?: Def_PublisherDate | null;
   /** Identifier of the record in which the publisher made the assertion. */
   "record"?: Def_Text | null;
   /** Release of the publisher's dataset that contained this record. */
@@ -29,7 +29,7 @@ type Def_DrugIdentity = {
   /** Regulator application numbers the record names, such as NDA216340, as the publisher spells them. */
   "application_numbers"?: Array<Def_Text>;
   /** Date the publisher states the record took effect, such as a label's effective time. */
-  "effective_date"?: Def_PartialDate | null;
+  "effective_date"?: Def_PublisherDate | null;
   /** Identifier of the published drug record. */
   "id": Def_DrugId;
   /** Level established by the endpoint or record type; unknown stays unknown. */
@@ -78,6 +78,13 @@ type Def_DrugIdentityLevel = (
 );
 /** A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years. */
 type Def_PartialDate = string;
+/** A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read. */
+type Def_PublisherDate = Def_PartialDate | {
+  /** Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `source_text`. */
+  "kind": "source_text";
+  /** Unchanged text that does not read as a date, including a present empty value. */
+  "value": string;
+};
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
 /** One explicitly source-stated identifier, parent, product or formulation relation. */

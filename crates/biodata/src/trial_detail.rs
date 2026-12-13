@@ -1,6 +1,6 @@
 //! Source-preserving registry protocol records; no clinical interpretation.
 use crate::{
-    Identifier, IdentifierNamespace, Markdown, PartialDate, Text, TrialEnrollment, TrialSex,
+    Identifier, IdentifierNamespace, Markdown, PublisherDate, Text, TrialEnrollment, TrialSex,
 };
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};
@@ -86,7 +86,7 @@ crate::serde_object::object_record! {
         pub primary_completion: Option<TrialDate>,
         /// Last posted registry update, absent when missing or rejected.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
-        pub updated: Option<PartialDate>,
+        pub updated: Option<PublisherDate>,
         /// Whether the registry says results have been posted, absent when the record carries
         /// no flag.
         #[cfg_attr(
@@ -155,7 +155,7 @@ crate::serde_object::object_record! {
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub results_first_posted: Option<PartialDate>,
+        pub results_first_posted: Option<PublisherDate>,
         /// Whole brief summary, preserving whitespace.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub brief_summary: Option<Markdown>,
@@ -318,7 +318,7 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct TrialDate {
         /// Checked source date at its original precision.
-        pub date: PartialDate,
+        pub date: PublisherDate,
         /// Source qualifier, absent if the registry omitted it or gave another one.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub kind: Option<TrialDateKind>,

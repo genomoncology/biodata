@@ -1,5 +1,5 @@
 //! WHO medicines: prequalified finished pharmaceutical products and Model List of Essential Medicines listings.
-use crate::{PartialDate, Text};
+use crate::{PublisherDate, Text};
 #[cfg(feature = "serde")]
 use serde::Serialize;
 crate::wire_enum! {
@@ -38,7 +38,7 @@ crate::serde_object::object_record! {
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub prequalified_on: Option<PartialDate>,
+        pub prequalified_on: Option<PublisherDate>,
         /// Why prequalified_on is absent: a blank cell, or a cell that is not a WHO date; absent with a date.
         #[cfg_attr(
             feature = "serde",
@@ -99,7 +99,7 @@ crate::serde_object::object_record! {
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub added: Option<PartialDate>,
+        pub added: Option<PublisherDate>,
         /// Each distinct Expert Committee decision on this listing, latest first, as the eEML gives them.
         #[cfg_attr(
             feature = "serde",
@@ -151,7 +151,7 @@ crate::serde_object::object_record! {
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub date: Option<PartialDate>,
+        pub date: Option<PublisherDate>,
         /// `core` or `complementary`, as for the listing.
         #[cfg_attr(
             feature = "serde",

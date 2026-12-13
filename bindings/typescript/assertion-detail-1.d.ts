@@ -80,12 +80,19 @@ type Def_NcbiGeneId = string;
 type Def_PartialDate = string;
 /** Positive PubMed identifier. */
 type Def_Pmid = string;
+/** A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read. */
+type Def_PublisherDate = Def_PartialDate | {
+  /** Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `source_text`. */
+  "kind": "source_text";
+  /** Unchanged text that does not read as a date, including a present empty value. */
+  "value": string;
+};
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
 /** Publisher detail of one assertion that does not fit the compact shared statement. */
 export type AssertionDetail = {
   /** Date the publisher approved the record, distinct from evaluation and publication. */
-  "approved"?: Def_PartialDate | null;
+  "approved"?: Def_PublisherDate | null;
   /** PubMed citations the publisher gives, including those for the assertion method. */
   "citations"?: Array<Def_Pmid>;
   /** Classification comments in publisher order, without extracting clinical claims. */
@@ -113,7 +120,7 @@ export type AssertionDetail = {
   /** Allele origin labels, one per observation, without reducing several to one. */
   "origins"?: Array<Def_Text>;
   /** Date the publisher made the record public; never an inferred evaluation date. */
-  "published"?: Def_PartialDate | null;
+  "published"?: Def_PublisherDate | null;
   /** Publisher prose for the assertion, kept apart from structured criteria. */
   "summary"?: Def_Text | null;
   /** Criteria the publisher explicitly marks as not met. */

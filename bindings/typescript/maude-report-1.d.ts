@@ -18,13 +18,13 @@ type Def_MaudeDevice = {
   /** Reporter's code for who operated the device. */
   "device_operator"?: string | null;
   /** Reported device expiration date from FDA MAUDE's `expiration_date_of_device`. If parsing fails, this holds the supplied text. */
-  "expiration_date"?: Def_ReportDate | null;
+  "expiration_date"?: Def_PublisherDate | null;
   /** Common name of the device as recorded by the reporter. */
   "generic_name"?: string | null;
   /** Reported flag for whether the device was implanted. */
   "implant_flag"?: string | null;
   /** Reported implant date or year from FDA MAUDE's `implant_date_year`. If parsing fails, this holds the supplied text. */
-  "implanted"?: Def_ReportDate | null;
+  "implanted"?: Def_PublisherDate | null;
   /** Lot or batch number of the device. */
   "lot_number"?: string | null;
   /** Reported name of the device manufacturer from FDA MAUDE's `manufacturer_d_name`. */
@@ -38,11 +38,11 @@ type Def_MaudeDevice = {
   /** Reported device product code from FDA MAUDE's `device_report_product_code`. */
   "product_code"?: string | null;
   /** Date the device record was received from FDA MAUDE's `date_received`. If parsing fails, this holds the supplied text. */
-  "received"?: Def_ReportDate | null;
+  "received"?: Def_PublisherDate | null;
   /** Flag associated with the reported removal date from FDA MAUDE's `date_removed_flag`. */
   "removal_flag"?: string | null;
   /** Reported removal date or year from FDA MAUDE's `date_removed_year`. If parsing fails, this holds the supplied text. */
-  "removed"?: Def_ReportDate | null;
+  "removed"?: Def_PublisherDate | null;
   /** Device row sequence number as text from FDA MAUDE's `device_sequence_number`. */
   "sequence"?: string | null;
   /** Flag indicating reported service by a third party from FDA MAUDE's `serviced_by_3rd_party_flag`. */
@@ -65,16 +65,11 @@ type Def_MaudeNarrative = {
 };
 /** A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years. */
 type Def_PartialDate = string;
-/** An adverse-event date at its stated precision, or source text that could not be parsed. */
-type Def_ReportDate = {
-  /** Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `date`. */
-  "kind": "date";
-  /** Checked calendar date. */
-  "value": Def_PartialDate;
-} | {
+/** A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read. */
+type Def_PublisherDate = Def_PartialDate | {
   /** Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `source_text`. */
   "kind": "source_text";
-  /** Unchanged text, including a present empty value. */
+  /** Unchanged text that does not read as a date, including a present empty value. */
   "value": string;
 };
 /** Opaque published digits with source carried separately, never a prefixed wrapper. */
@@ -84,25 +79,25 @@ export type MaudeReport = {
   /** Device entries in the order the report supplied them. */
   "devices"?: Array<Def_MaudeDevice>;
   /** Date the event occurred from FDA MAUDE's `date_of_event`. If parsing fails, this holds the supplied text. */
-  "event_date"?: Def_ReportDate | null;
+  "event_date"?: Def_PublisherDate | null;
   /** Reporter's event category, such as injury or malfunction. */
   "event_type"?: string | null;
   /** Narrative entries in the order supplied. The list can be empty. */
   "narrative"?: Array<Def_MaudeNarrative>;
   /** Date the report was received from FDA MAUDE's `date_received`. If parsing fails, this holds the supplied text. */
-  "received"?: Def_ReportDate | null;
+  "received"?: Def_PublisherDate | null;
   /** Source report date, with the original text when the date cannot be checked. */
-  "report_date"?: Def_ReportDate | null;
+  "report_date"?: Def_PublisherDate | null;
   /** Opaque medical device report key from FDA MAUDE's `mdr_report_key`. */
   "report_id": Def_ReportId;
   /** Number assigned to the medical device report by its submitter. */
   "report_number"?: string | null;
   /** Reported date from FDA MAUDE's `date_report`. If parsing fails, this holds the supplied text. */
-  "reported"?: Def_ReportDate | null;
+  "reported"?: Def_PublisherDate | null;
   /** Reported number of devices in the event as text from FDA MAUDE's `number_devices_in_event`. */
   "reported_device_count"?: string | null;
   /** Reported number of patients in the event as text from FDA MAUDE's `number_patients_in_event`. */
   "reported_patient_count"?: string | null;
   /** Date reported to the FDA from FDA MAUDE's `date_report_to_fda`. If parsing fails, this holds the supplied text. */
-  "reported_to_fda"?: Def_ReportDate | null;
+  "reported_to_fda"?: Def_PublisherDate | null;
 };

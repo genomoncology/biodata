@@ -1,5 +1,5 @@
 use super::DrugId;
-use crate::{Attribution, PartialDate, Text};
+use crate::{Attribution, PublisherDate, Text};
 #[cfg(feature = "serde")]
 use serde::Serialize;
 crate::canonical_enum! {
@@ -70,7 +70,7 @@ crate::serde_object::object_record! {
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub effective_date: Option<PartialDate>,
+        pub effective_date: Option<PublisherDate>,
         /// Regulator application numbers the record names, such as NDA216340, as the publisher spells them.
         #[cfg_attr(
             feature = "serde",
@@ -165,7 +165,7 @@ crate::serde_object::object_record! {
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub updated: Option<PartialDate>,
+        pub updated: Option<PublisherDate>,
     }
 }
 impl DrugRecordDetails {

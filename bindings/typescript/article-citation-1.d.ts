@@ -56,6 +56,13 @@ type Def_PublicationType = (
   /**  Erratum. */
   | "erratum"
 );
+/** A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read. */
+type Def_PublisherDate = Def_PartialDate | {
+  /** Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `source_text`. */
+  "kind": "source_text";
+  /** Unchanged text that does not read as a date, including a present empty value. */
+  "value": string;
+};
 /** A checked source-local Semantic Scholar author identifier, never a person identity. */
 type Def_SemanticScholarAuthorId = string;
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
@@ -65,11 +72,11 @@ export type ArticleCitation = {
   /** Whole source author count. */
   "author_count": number;
   /** Publication date at source precision. */
-  "date"?: Def_PartialDate | null;
+  "date"?: Def_PublisherDate | null;
   /** Digital Object Identifier assigned to the cited publication, when available. */
   "doi"?: Def_Doi | null;
   /** Electronic publication date when different from the publication date. */
-  "electronic_date"?: Def_PartialDate | null;
+  "electronic_date"?: Def_PublisherDate | null;
   /** Europe PMC source-local identity. */
   "europepmc_id"?: Def_EuropePmcId | null;
   /** First author in source order. */

@@ -6,7 +6,7 @@ mod identity;
 mod publication;
 mod search;
 mod sections;
-use crate::{Doi, EuropePmcId, PartialDate, Pmcid, Pmid, Text};
+use crate::{Doi, EuropePmcId, Pmcid, Pmid, PublisherDate, Text};
 pub use body::{
     ArticleBodyBlock, ArticleBodyContext, ArticleBodyExcerpt, ArticleBodyPart, ArticleBodyPartKind,
     ArticleFrontMatter, ArticleParagraph, ArticleReference,
@@ -110,13 +110,13 @@ crate::serde_object::object_record! {
         pub journal: Option<Text>,
         /// Publication date at source precision.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
-        pub date: Option<PartialDate>,
+        pub date: Option<PublisherDate>,
         /// Electronic publication date when different from the publication date.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub electronic_date: Option<PartialDate>,
+        pub electronic_date: Option<PublisherDate>,
         /// Clinical publication types.
         #[cfg_attr(
             feature = "serde",
@@ -186,13 +186,13 @@ crate::serde_object::object_record! {
         pub journal: Option<Text>,
         /// Publication date at source precision.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
-        pub date: Option<PartialDate>,
+        pub date: Option<PublisherDate>,
         /// Electronic publication date when different from the publication date.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub electronic_date: Option<PartialDate>,
+        pub electronic_date: Option<PublisherDate>,
         /// Publication categories supplied by the source.
         #[cfg_attr(
             feature = "serde",

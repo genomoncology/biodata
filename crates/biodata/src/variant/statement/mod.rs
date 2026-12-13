@@ -1,5 +1,5 @@
 //! Source assertions without ranking, merging or clinical inference.
-use crate::{PartialDate, Pmid, SourceGeneRef, Text};
+use crate::{Pmid, PublisherDate, SourceGeneRef, Text};
 #[cfg(feature = "serde")]
 use serde::Serialize;
 
@@ -166,13 +166,13 @@ crate::serde_object::object_record! {
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub approved: Option<PartialDate>,
+        pub approved: Option<PublisherDate>,
         /// Date the record was made public, with its supplied calendar precision.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub published: Option<PartialDate>,
+        pub published: Option<PublisherDate>,
         /// Source responsible for the claim.
         pub source: Text,
         /// Identifier of the record in which the publisher made the assertion.
@@ -204,7 +204,7 @@ crate::serde_object::object_record! {
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub evaluated: Option<PartialDate>,
+        pub evaluated: Option<PublisherDate>,
         /// URL for the published record that supports this attribution.
         #[cfg_attr(
             feature = "serde",

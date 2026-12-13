@@ -1,5 +1,5 @@
 use super::CellosaurusAccession;
-use crate::{HgncId, PartialDate, Text};
+use crate::{HgncId, PublisherDate, Text};
 #[cfg(feature = "serde")]
 use serde::Serialize;
 use std::num::NonZeroU32;
@@ -40,10 +40,10 @@ crate::serde_object::object_record! {
     pub struct CellLineEntryDates {
         /// Source entry creation date.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
-        pub created: Option<PartialDate>,
+        pub created: Option<PublisherDate>,
         /// Source entry update date.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
-        pub updated: Option<PartialDate>,
+        pub updated: Option<PublisherDate>,
         /// Source entry version, never a dataset release.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub version: Option<NonZeroU32>,

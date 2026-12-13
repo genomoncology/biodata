@@ -45,7 +45,7 @@ crate::serde_object::object_record! {
         pub label: Option<Box<str>>,
         /// Source document date.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
-        pub date: Option<crate::PartialDate>,
+        pub date: Option<crate::PublisherDate>,
         /// Original upload timestamp, without guessing a timezone.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub uploaded: Option<crate::TrialUploadTime>,

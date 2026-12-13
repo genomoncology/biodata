@@ -1,5 +1,5 @@
 use super::AuthorizationDate;
-use crate::{PartialDate, Text};
+use crate::{PublisherDate, Text};
 #[cfg(feature = "serde")]
 use serde::Serialize;
 crate::serde_object::object_record! {
@@ -80,7 +80,7 @@ crate::serde_object::object_record! {
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub approved: Option<PartialDate>,
+        pub approved: Option<PublisherDate>,
         /// Submission type and number, such as `SUPPL 4`.
         pub submission: Text,
         /// Web address of the label document archived for the supplement.

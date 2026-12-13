@@ -3,12 +3,19 @@
 
 /** A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years. */
 type Def_PartialDate = string;
+/** A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read. */
+type Def_PublisherDate = Def_PartialDate | {
+  /** Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `source_text`. */
+  "kind": "source_text";
+  /** Unchanged text that does not read as a date, including a present empty value. */
+  "value": string;
+};
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
 /** One WHO Expert Committee decision on an essential medicine listing. */
 export type DrugEssentialMedicineDecision = {
   /** The decision's date. */
-  "date"?: Def_PartialDate | null;
+  "date"?: Def_PublisherDate | null;
   /** The decision as the eEML types it, such as `DecisionToAdd`. */
   "decision": Def_Text;
   /** `core` or `complementary`, as for the listing. */

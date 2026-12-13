@@ -132,16 +132,11 @@ type Def_FaersSexMeaning = (
 type Def_FiniteNumber = number;
 /** A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years. */
 type Def_PartialDate = string;
-/** An adverse-event date at its stated precision, or source text that could not be parsed. */
-type Def_ReportDate = {
-  /** Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `date`. */
-  "kind": "date";
-  /** Checked calendar date. */
-  "value": Def_PartialDate;
-} | {
+/** A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read. */
+type Def_PublisherDate = Def_PartialDate | {
   /** Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `source_text`. */
   "kind": "source_text";
-  /** Unchanged text, including a present empty value. */
+  /** Unchanged text that does not read as a date, including a present empty value. */
   "value": string;
 };
 /** Opaque published digits with source carried separately, never a prefixed wrapper. */
@@ -158,13 +153,13 @@ export type FaersReportHead = {
   /** Unchanged text of FDA FAERS's `patient.summary.narrativeincludeclinical`; openFDA fills it with the case event date only, and its public data carries no case narrative. */
   "case_event_date"?: string | null;
   /** Date the latest information was received from FDA FAERS's `receiptdate`. If parsing fails, this holds the supplied text. */
-  "latest_received"?: Def_ReportDate | null;
+  "latest_received"?: Def_PublisherDate | null;
   /** E2B format code for the latest receipt date as text from FDA FAERS's `receiptdateformat`. */
   "latest_received_format"?: string | null;
   /** Patient's age at onset, sex and weight, when supplied. */
   "patient"?: Def_FaersPatient | null;
   /** Date first received, preserving its reported precision from FDA FAERS's `receivedate`. */
-  "received"?: Def_ReportDate | null;
+  "received"?: Def_PublisherDate | null;
   /** E2B format code for the first receipt date as text from FDA FAERS's `receivedateformat`. */
   "received_format"?: string | null;
   /** Opaque report identifier from FDA FAERS's `safetyreportid`. */
@@ -178,7 +173,7 @@ export type FaersReportHead = {
   /** Separate flags for the outcomes used to report seriousness. */
   "seriousness"?: Def_FaersSeriousness | null;
   /** Date the report was transmitted from FDA FAERS's `transmissiondate`. If parsing fails, this holds the supplied text. */
-  "transmitted"?: Def_ReportDate | null;
+  "transmitted"?: Def_PublisherDate | null;
   /** E2B format code for the transmission date as text from FDA FAERS's `transmissiondateformat`. */
   "transmitted_format"?: string | null;
 };
