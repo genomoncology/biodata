@@ -13,4 +13,9 @@ export type TrialReference = {
   "kind"?: Def_TrialReferenceKind | null;
   /** Registry-supplied PubMed identity, when present. */
   "pmid"?: Def_Pmid | null;
+  /**
+   * Reference category outside the listed kinds, kept as the registry wrote it while kind
+   * stays empty.
+   */
+  "unlisted_kind"?: string | null;
 };

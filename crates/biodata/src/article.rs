@@ -123,6 +123,12 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
         pub types: Box<[PublicationType]>,
+        /// Publication categories outside the listed types, kept as the source wrote them.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "<[_]>::is_empty")
+        )]
+        pub unlisted_types: Box<[Text]>,
         /// The provider does not supply checked publication types.
         #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "is_false"))]
         pub types_unknown: bool,
@@ -193,6 +199,12 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
         pub types: Box<[PublicationType]>,
+        /// Publication categories outside the listed types, kept as the source wrote them.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "<[_]>::is_empty")
+        )]
+        pub unlisted_types: Box<[Text]>,
         /// Publisher-stated relationships to other publications.
         #[cfg_attr(
             feature = "serde",
@@ -222,6 +234,7 @@ impl<A> Article<A> {
             date: self.date,
             electronic_date: self.electronic_date,
             types: self.types,
+            unlisted_types: self.unlisted_types,
             corrections: self.corrections,
             authors: map(self.authors),
             abstract_parts: self.abstract_parts,

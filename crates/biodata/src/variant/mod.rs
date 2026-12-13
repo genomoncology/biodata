@@ -1,6 +1,6 @@
 //! Source-qualified variant values.
 mod model;
-pub use model::{Representation, Variant};
+pub use model::{Representation, UncheckedNotation, UncheckedRepresentation, Variant};
 mod notation;
 pub use notation::{Expression, ExpressionError, ExpressionSyntax};
 mod coding_change;

@@ -1,0 +1,7 @@
+{
+  "$id": "biodata.reference-assembly/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Native publisher vocabulary; new values are retained unchanged. Known values: GRCh38; GRCh37; NCBI36; ",
+  "title": "ReferenceAssembly",
+  "type": "string"
+}

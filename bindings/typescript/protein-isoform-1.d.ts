@@ -23,4 +23,9 @@ export type ProteinIsoform = {
   "sequence_status"?: Def_ProteinIsoformStatus | null;
   /** Every source synonym. */
   "synonyms"?: Array<Def_Text>;
+  /**
+   * Sequence status outside the listed statuses, kept as the source wrote it while
+   * sequence_status stays empty.
+   */
+  "unlisted_sequence_status"?: string | null;
 };

@@ -1059,6 +1059,9 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `SupplementCellText` in `src/article/files.rs` | Ticket 0056: all or part of one supplementary file cell's text, as the file holds it. |
 | `GeneMatch` in `src/gene/model.rs` | Ticket 0056: how a gene input matched a source's record (`MatchKind`) and the record's text that matched. |
 | `VariantComponentNote` in `src/variant/predictor.rs` | Ticket 0056: an aggregator's caveat about one component's snapshot, as checked text. |
+| `ReferenceAssembly` in `src/reference.rs` | Ticket 0058: a reference assembly as a publisher names it (GRCh38, GRCh37, NCBI36 known); any other name is kept unchanged. `Representation` gains it as an optional `assembly`; `Build` does not change. |
+| `UncheckedNotation` in `src/variant/model.rs` | Ticket 0058: a published sequence notation kept exactly as written that did not pass the `Expression` check; it is never an `Expression`. |
+| `UncheckedRepresentation` in `src/variant/model.rs` | Ticket 0058: one source's unchecked notation and stated assembly; `Variant` gains them as `unchecked_representations`. |
 
 ## Approved author namespace removal
 

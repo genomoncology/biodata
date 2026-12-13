@@ -70,10 +70,14 @@ type Def_GeneRef = {
 type Def_HgncId = string;
 /** A positive NCBI Gene identifier in canonical decimal text. */
 type Def_NcbiGeneId = string;
+/** Native publisher vocabulary; new values are retained unchanged. Known values: GRCh38; GRCh37; NCBI36; */
+type Def_ReferenceAssembly = string;
 /** One source's own expression, assembly and optional source-stated interbase allele. */
 type Def_Representation = {
   /** Source-supplied allele, without local normalization or equivalence inference. */
   "allele"?: Def_Allele | null;
+  /** Assembly as the source names it, kept even when it is not a Build. */
+  "assembly"?: Def_ReferenceAssembly | null;
   /** Assembly stated by the source, omitted when absent. */
   "build"?: Def_Build | null;
   /** Published notation kept unchanged. */
@@ -99,6 +103,17 @@ type Def_Span0 = {
 };
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
+/** A published sequence notation kept exactly as the source wrote it; it was not checked and is not an Expression. */
+type Def_UncheckedNotation = string;
+/** One source's published notation that did not pass the `Expression` check. */
+type Def_UncheckedRepresentation = {
+  /** Assembly as the source names it. */
+  "assembly"?: Def_ReferenceAssembly | null;
+  /** Published notation kept as written and never checked. */
+  "notation": Def_UncheckedNotation;
+  /** Source asserting this form. */
+  "source": Def_Text;
+};
 /** Published variant-level identifiers, with each identifier's level retained. */
 type Def_VariantId = string;
 /** Variant entity with source-stated identities, forms and genes; no disclosure policy. */
@@ -109,4 +124,6 @@ export type Variant = {
   "ids"?: Array<Def_VariantId>;
   /** Every source-qualified representation. */
   "representations"?: Array<Def_Representation>;
+  /** Published notations that are not a checked Expression, kept as the sources wrote them. */
+  "unchecked_representations"?: Array<Def_UncheckedRepresentation>;
 };

@@ -1,0 +1,7 @@
+{
+  "$id": "biodata.unchecked-notation/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A published sequence notation kept exactly as the source wrote it; it was not checked and is not an Expression.",
+  "title": "UncheckedNotation",
+  "type": "string"
+}

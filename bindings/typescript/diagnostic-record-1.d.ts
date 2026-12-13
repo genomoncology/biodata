@@ -138,6 +138,11 @@ type Def_GtrConditionRelation = {
   "test_id": Def_GtrTestId;
   /** Test category reported on the condition relation row. */
   "test_type"?: Def_GtrTestType | null;
+  /**
+   * Test category outside the listed types, kept as GTR wrote it while test_type stays
+   * empty.
+   */
+  "unlisted_test_type"?: string | null;
 };
 /** Gene identifier and symbol from a GTR test row. At least one usable value is required. */
 type Def_GtrGeneReference = {
@@ -162,6 +167,11 @@ type Def_GtrGeneRelation = {
   "test_id": Def_GtrTestId;
   /** Test category reported on the gene relation row. */
   "test_type"?: Def_GtrTestType | null;
+  /**
+   * Test category outside the listed types, kept as GTR wrote it while test_type stays
+   * empty.
+   */
+  "unlisted_test_type"?: string | null;
 };
 /** A laboratory's mailing address as GTR's XML release publishes it, without validation. */
 type Def_GtrLabAddress = {

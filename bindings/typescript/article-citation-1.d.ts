@@ -88,4 +88,6 @@ export type ArticleCitation = {
   "types"?: Array<Def_PublicationType>;
   /** The provider does not supply checked publication types. */
   "types_unknown"?: boolean;
+  /** Publication categories outside the listed types, kept as the source wrote them. */
+  "unlisted_types"?: Array<Def_Text>;
 };

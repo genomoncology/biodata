@@ -47,6 +47,13 @@
         }
       ],
       "description": "Registry-supplied PubMed identity, when present."
+    },
+    "unlisted_kind": {
+      "description": "Reference category outside the listed kinds, kept as the registry wrote it while kind\nstays empty.",
+      "type": [
+        "string",
+        "null"
+      ]
     }
   },
   "title": "TrialReference",

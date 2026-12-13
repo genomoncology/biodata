@@ -30,4 +30,9 @@ export type GtrGeneRow = {
   "object_name": string;
   /** Test category reported on the gene row. */
   "test_type"?: Def_GtrTestType | null;
+  /**
+   * Test category outside the listed types, kept as GTR wrote it while test_type stays
+   * empty.
+   */
+  "unlisted_test_type"?: string | null;
 };

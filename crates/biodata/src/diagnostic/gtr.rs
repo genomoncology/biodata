@@ -299,6 +299,13 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub test_type: Option<GtrTestType>,
+        /// Test category outside the listed types, kept as GTR wrote it while test_type stays
+        /// empty.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub unlisted_test_type: Option<Box<str>>,
         /// Gene identifier and symbol from NCBI GTR's `GeneID` and `gene_symbol`, when supplied.
         pub gene: GtrGeneReference,
         /// Unchanged nonempty text from NCBI GTR's `gene_or_SNOMED_CT_ID` when it does not parse as an NCBI Gene identifier.
@@ -333,6 +340,13 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub test_type: Option<GtrTestType>,
+        /// Test category outside the listed types, kept as GTR wrote it while test_type stays
+        /// empty.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub unlisted_test_type: Option<Box<str>>,
         /// Shared MedGen concept with source label.
         pub condition: GtrConditionReference,
         /// Mendelian Inheritance in Man identifier cell, which can be blank.
@@ -411,6 +425,13 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub test_type: Option<GtrTestType>,
+        /// Test category outside the listed types, kept as GTR wrote it while test_type stays
+        /// empty.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub unlisted_test_type: Option<Box<str>>,
         /// Gene identifier and symbol from GTR's `GeneID` and `gene_symbol`, when supplied.
         pub gene: GtrGeneReference,
         /// Unchanged nonempty text from GTR's `gene_or_SNOMED_CT_ID` when it does not parse as an NCBI Gene identifier.
@@ -435,6 +456,7 @@ impl From<GtrGeneRelation> for GtrGeneRow {
     fn from(row: GtrGeneRelation) -> Self {
         Self {
             test_type: row.test_type,
+            unlisted_test_type: row.unlisted_test_type,
             gene: row.gene,
             native_gene_or_snomed_ct_id: row.native_gene_or_snomed_ct_id,
             native_medgen: row.native_medgen,
@@ -455,6 +477,13 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub test_type: Option<GtrTestType>,
+        /// Test category outside the listed types, kept as GTR wrote it while test_type stays
+        /// empty.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub unlisted_test_type: Option<Box<str>>,
         /// The condition's MedGen identifier, when given, and its label.
         pub condition: GtrConditionMention,
         /// Mendelian Inheritance in Man identifier cell, which can be blank.
@@ -467,6 +496,7 @@ impl From<GtrConditionRelation> for GtrConditionRow {
     fn from(row: GtrConditionRelation) -> Self {
         Self {
             test_type: row.test_type,
+            unlisted_test_type: row.unlisted_test_type,
             condition: GtrConditionMention {
                 id: Some(row.condition.id),
                 label: row.condition.label,

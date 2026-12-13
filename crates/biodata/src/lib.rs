@@ -46,7 +46,7 @@ mod markdown;
 pub use markdown::Markdown;
 
 mod variant;
-pub use variant::{Representation, Variant};
+pub use variant::{Representation, UncheckedNotation, UncheckedRepresentation, Variant};
 
 pub use variant::CodingChange;
 
@@ -290,7 +290,8 @@ pub use transcript_position::TranscriptPosition;
 mod reference;
 
 pub use reference::{
-    Build, Chromosome, Contig, ReferenceError, Strand, parse_chromosome, without_chr_prefix,
+    Build, Chromosome, Contig, ReferenceAssembly, ReferenceError, Strand, parse_chromosome,
+    without_chr_prefix,
 };
 
 mod coordinate;

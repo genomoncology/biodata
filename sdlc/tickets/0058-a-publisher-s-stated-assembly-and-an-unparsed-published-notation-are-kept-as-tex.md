@@ -1,6 +1,7 @@
 # 0058 — A publisher's stated assembly and an unparsed published notation are kept as text
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 52fad9c880c1084cd4c8374700647fb2a2074ce2
 
 ## Outcome
 

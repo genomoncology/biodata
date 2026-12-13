@@ -10,6 +10,7 @@ impl JsonSchema for crate::Representation {
         let _ = generator.subschema_for::<crate::Build>();
         let _ = generator.subschema_for::<crate::Expression>();
         let _ = generator.subschema_for::<crate::ExpressionSyntax>();
+        let _ = generator.subschema_for::<crate::ReferenceAssembly>();
         let _ = generator.subschema_for::<crate::Sequence>();
         let _ = generator.subschema_for::<crate::SequenceLocation>();
         let _ = generator.subschema_for::<crate::Span0>();
@@ -27,6 +28,17 @@ impl JsonSchema for crate::Representation {
                 }
               ],
               "description": "Source-supplied allele, without local normalization or equivalence inference."
+            },
+            "assembly": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ReferenceAssembly"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Assembly as the source names it, kept even when it is not a Build."
             },
             "build": {
               "anyOf": [

@@ -36,9 +36,23 @@ crate::serde_object::object_record! {
         /// HGNC locus group.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub locus_group: Option<LocusGroup>,
+        /// HGNC locus group outside the listed groups, kept as HGNC spells it while locus_group
+        /// stays empty.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub unlisted_locus_group: Option<Text>,
         /// HGNC locus type, if stated and recognized.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub locus_type: Option<LocusType>,
+        /// HGNC locus type outside the listed types, kept as HGNC spells it while locus_type
+        /// stays empty.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub unlisted_locus_type: Option<Text>,
         /// Source-stated location, including unparsed publisher text.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub location: Option<GeneLocation>,
@@ -100,6 +114,13 @@ crate::serde_object::object_record! {
         /// HGNC locus group.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub locus_group: Option<LocusGroup>,
+        /// HGNC locus group outside the listed groups, kept as HGNC spells it while locus_group
+        /// stays empty.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub unlisted_locus_group: Option<Text>,
         /// Source-stated location, including unparsed publisher text.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub location: Option<GeneLocation>,
@@ -139,6 +160,7 @@ impl From<Gene> for GeneSearchRow {
             hgnc_id: gene.hgnc_id,
             symbol: gene.symbol,
             locus_group: gene.locus_group,
+            unlisted_locus_group: gene.unlisted_locus_group,
             location: gene.location,
             status: gene.status,
             unlisted_status: gene.unlisted_status,
@@ -153,6 +175,7 @@ impl From<&Gene> for GeneSearchRow {
             hgnc_id: gene.hgnc_id,
             symbol: gene.symbol.clone(),
             locus_group: gene.locus_group,
+            unlisted_locus_group: gene.unlisted_locus_group.clone(),
             location: gene.location.clone(),
             status: gene.status,
             unlisted_status: gene.unlisted_status.clone(),

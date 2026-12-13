@@ -142,4 +142,6 @@ export type Article = ({
   "title"?: Def_Text;
   /** Publication categories supplied by the source. */
   "types"?: Array<Def_PublicationType>;
+  /** Publication categories outside the listed types, kept as the source wrote them. */
+  "unlisted_types"?: Array<Def_Text>;
 });

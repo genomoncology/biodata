@@ -2227,6 +2227,10 @@
     "schema_name": "ReactomeId",
     "type": "ReactomeId"
   },
+  "biodata.reference-assembly/1": {
+    "schema_name": "ReferenceAssembly",
+    "type": "ReferenceAssembly"
+  },
   "biodata.refseq-prefix/1": {
     "schema_name": "RefSeqPrefix",
     "type": "RefSeqPrefix"
@@ -2670,6 +2674,14 @@
   "biodata.uncertain-span0/1": {
     "schema_name": "UncertainSpan0",
     "type": "UncertainSpan0"
+  },
+  "biodata.unchecked-notation/1": {
+    "schema_name": "UncheckedNotation",
+    "type": "UncheckedNotation"
+  },
+  "biodata.unchecked-representation/1": {
+    "schema_name": "UncheckedRepresentation",
+    "type": "UncheckedRepresentation"
   },
   "biodata.uniprot-acc/1": {
     "schema_name": "UniProtAcc",

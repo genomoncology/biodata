@@ -103,6 +103,13 @@ crate::serde_object::object_record! {
         /// How UniProt identifies the isoform's sequence, such as the displayed sequence or an external sequence.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub sequence_status: Option<ProteinIsoformStatus>,
+        /// Sequence status outside the listed statuses, kept as the source wrote it while
+        /// sequence_status stays empty.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub unlisted_sequence_status: Option<Box<str>>,
         /// Source VSP sequence identifiers.
         #[cfg_attr(
             feature = "serde",

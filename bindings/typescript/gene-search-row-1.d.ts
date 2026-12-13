@@ -47,6 +47,11 @@ export type GeneSearchRow = {
   /** Source-preserved symbol. */
   "symbol": Def_GeneSymbol;
   /**
+   * HGNC locus group outside the listed groups, kept as HGNC spells it while locus_group
+   * stays empty.
+   */
+  "unlisted_locus_group"?: Def_Text | null;
+  /**
    * HGNC record status outside the listed statuses, kept as HGNC spells it while status
    * stays empty.
    */

@@ -39,6 +39,13 @@
         }
       ],
       "description": "Source official role."
+    },
+    "unlisted_role": {
+      "description": "Official role outside the listed roles, kept as the registry wrote it while role stays\nempty.",
+      "type": [
+        "string",
+        "null"
+      ]
     }
   },
   "title": "TrialOfficial",

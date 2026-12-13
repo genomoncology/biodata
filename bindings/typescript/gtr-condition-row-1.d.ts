@@ -24,4 +24,9 @@ export type GtrConditionRow = {
   "snomed_ct_id": string;
   /** Test category reported on the condition row. */
   "test_type"?: Def_GtrTestType | null;
+  /**
+   * Test category outside the listed types, kept as GTR wrote it while test_type stays
+   * empty.
+   */
+  "unlisted_test_type"?: string | null;
 };

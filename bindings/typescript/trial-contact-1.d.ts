@@ -15,4 +15,9 @@ export type TrialContact = {
   "phone_ext"?: string | null;
   /** Source contact role, absent if the registry omitted it. */
   "role"?: Def_TrialContactRole | null;
+  /**
+   * Contact role outside the listed roles, kept as the registry wrote it while role stays
+   * empty.
+   */
+  "unlisted_role"?: string | null;
 };

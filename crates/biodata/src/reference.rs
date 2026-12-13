@@ -38,6 +38,19 @@ pub enum Build {
     GRCh38,
 }
 
+crate::native_enum! {
+    /// A reference assembly as a publisher names it, such as a registry's `referenceGenome`.
+    /// It records what the source stated; `Build` remains the build a caller selects.
+    ReferenceAssembly {
+        /// Genome Reference Consortium human build 38.
+        GRCh38 => "GRCh38",
+        /// Genome Reference Consortium human build 37.
+        GRCh37 => "GRCh37",
+        /// NCBI human build 36.
+        Ncbi36 => "NCBI36",
+    }
+}
+
 /// Transcript direction on the reference chromosome.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]

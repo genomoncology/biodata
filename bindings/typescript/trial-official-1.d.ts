@@ -11,4 +11,9 @@ export type TrialOfficial = {
   "name"?: string | null;
   /** Source official role. */
   "role"?: Def_TrialOfficialRole | null;
+  /**
+   * Official role outside the listed roles, kept as the registry wrote it while role stays
+   * empty.
+   */
+  "unlisted_role"?: string | null;
 };

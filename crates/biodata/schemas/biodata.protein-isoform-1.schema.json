@@ -81,6 +81,13 @@
         "$ref": "#/$defs/Text"
       },
       "type": "array"
+    },
+    "unlisted_sequence_status": {
+      "description": "Sequence status outside the listed statuses, kept as the source wrote it while\nsequence_status stays empty.",
+      "type": [
+        "string",
+        "null"
+      ]
     }
   },
   "required": [

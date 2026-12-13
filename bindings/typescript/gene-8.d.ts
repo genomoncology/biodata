@@ -191,6 +191,16 @@ export type Gene = {
   /** All stated UniProt base accessions. */
   "uniprot"?: Array<Def_UniProtAcc>;
   /**
+   * HGNC locus group outside the listed groups, kept as HGNC spells it while locus_group
+   * stays empty.
+   */
+  "unlisted_locus_group"?: Def_Text | null;
+  /**
+   * HGNC locus type outside the listed types, kept as HGNC spells it while locus_type
+   * stays empty.
+   */
+  "unlisted_locus_type"?: Def_Text | null;
+  /**
    * HGNC record status outside the listed statuses, kept as HGNC spells it while status
    * stays empty.
    */

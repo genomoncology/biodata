@@ -34,4 +34,9 @@ export type GtrGeneRelation = {
   "test_id": Def_GtrTestId;
   /** Test category reported on the gene relation row. */
   "test_type"?: Def_GtrTestType | null;
+  /**
+   * Test category outside the listed types, kept as GTR wrote it while test_type stays
+   * empty.
+   */
+  "unlisted_test_type"?: string | null;
 };

@@ -15,6 +15,11 @@ type Def_TrialContact = {
   "phone_ext"?: string | null;
   /** Source contact role, absent if the registry omitted it. */
   "role"?: Def_TrialContactRole | null;
+  /**
+   * Contact role outside the listed roles, kept as the registry wrote it while role stays
+   * empty.
+   */
+  "unlisted_role"?: string | null;
 };
 /** Role assigned to the named contact, such as study chair or investigator. */
 type Def_TrialContactRole = "CONTACT" | "STUDY_CHAIR" | "STUDY_DIRECTOR" | "PRINCIPAL_INVESTIGATOR" | "SUB_INVESTIGATOR";
@@ -43,6 +48,11 @@ export type TrialLocation = {
   "state"?: string | null;
   /** Recruitment status reported for the individual site. */
   "status"?: Def_TrialSiteStatus | null;
+  /**
+   * Site status outside the listed statuses, kept as the registry wrote it while status
+   * stays empty.
+   */
+  "unlisted_status"?: string | null;
   /** Source postal code. */
   "zip"?: string | null;
 };

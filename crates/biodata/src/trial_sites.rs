@@ -26,6 +26,13 @@ crate::serde_object::object_record! {
         /// Recruitment status reported for the individual site.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub status: Option<TrialSiteStatus>,
+        /// Site status outside the listed statuses, kept as the registry wrote it while status
+        /// stays empty.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub unlisted_status: Option<Box<str>>,
         /// Registry coordinates without a derived distance.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub coordinates: Option<TrialCoordinates>,
@@ -49,6 +56,13 @@ crate::serde_object::object_record! {
         /// Source contact role, absent if the registry omitted it.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub role: Option<TrialContactRole>,
+        /// Contact role outside the listed roles, kept as the registry wrote it while role stays
+        /// empty.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub unlisted_role: Option<Box<str>>,
         /// Source telephone number, without normalization.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub phone: Option<Box<str>>,
@@ -75,6 +89,13 @@ crate::serde_object::object_record! {
         /// Source official role.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub role: Option<TrialOfficialRole>,
+        /// Official role outside the listed roles, kept as the registry wrote it while role stays
+        /// empty.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub unlisted_role: Option<Box<str>>,
     }
 }
 crate::wire_enum! {

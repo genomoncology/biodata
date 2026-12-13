@@ -53,6 +53,8 @@ type Def_ExpressionSyntax = (
   /**  Source-preserved cytogenetic notation. */
   | "iscn"
 );
+/** Native publisher vocabulary; new values are retained unchanged. Known values: GRCh38; GRCh37; NCBI36; */
+type Def_ReferenceAssembly = string;
 /** A literal IUPAC DNA sequence; empty sequences express insertions or deletions. */
 type Def_Sequence = string;
 /** An interbase interval on one versioned sequence accession. */
@@ -75,6 +77,8 @@ type Def_Text = string;
 export type Representation = {
   /** Source-supplied allele, without local normalization or equivalence inference. */
   "allele"?: Def_Allele | null;
+  /** Assembly as the source names it, kept even when it is not a Build. */
+  "assembly"?: Def_ReferenceAssembly | null;
   /** Assembly stated by the source, omitted when absent. */
   "build"?: Def_Build | null;
   /** Published notation kept unchanged. */
