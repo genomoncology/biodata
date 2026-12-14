@@ -1,6 +1,6 @@
 //! Molecular shorthand shares the HGVS nucleotide and protein grammars.
 use super::{AlterationCode, Category, Change, GeneEvent, Scope};
-use crate::Code;
+use crate::RefusalCode;
 use crate::hgvs::NaChange;
 use crate::parse::{Expect, Input, Result, decimal, refuse, step};
 use winnow::Parser;
@@ -8,7 +8,7 @@ use winnow::combinator::{alt, cut_err, not, opt, peek};
 use winnow::stream::Stream;
 
 const CODING: Expect = Expect {
-    code: Code::Alteration(AlterationCode::EventInvalid),
+    code: RefusalCode::Alteration(AlterationCode::EventInvalid),
     label: "coding interval or molecular detail",
 };
 
@@ -23,7 +23,7 @@ fn nucleotide(input: &mut Input<'_>) -> Result<NaChange> {
     }
     input.reset(&start);
     refuse(
-        Code::Alteration(AlterationCode::PredictedUnsupported),
+        RefusalCode::Alteration(AlterationCode::PredictedUnsupported),
         crate::hgvs::nucleotide::change,
     )
     .parse_next(input)
@@ -115,14 +115,14 @@ pub(super) fn protein(input: &mut Input<'_>) -> Result<crate::hgvs::ProteinChang
     let token = text.split(' ').next().unwrap_or(text);
     if token.starts_with('(') && token.ends_with(')') {
         return refuse(
-            Code::Alteration(AlterationCode::MultiplicityUnsupported),
+            RefusalCode::Alteration(AlterationCode::MultiplicityUnsupported),
             '(',
         )
         .parse_next(input);
     }
     if token.contains(['-', '~']) && !token.contains("ext-") {
         return refuse(
-            Code::Alteration(AlterationCode::RangeUnsupported),
+            RefusalCode::Alteration(AlterationCode::RangeUnsupported),
             winnow::token::take_till(1.., |c| c == '-' || c == '~'),
         )
         .parse_next(input);
@@ -136,7 +136,7 @@ pub(super) fn protein(input: &mut Input<'_>) -> Result<crate::hgvs::ProteinChang
             && (codon_input.is_empty() || codon_input.starts_with(' '))
         {
             return refuse(
-                Code::Alteration(AlterationCode::CodonUnsupported),
+                RefusalCode::Alteration(AlterationCode::CodonUnsupported),
                 winnow::token::take_till(1.., ' '),
             )
             .parse_next(input);
@@ -149,14 +149,14 @@ pub(super) fn protein(input: &mut Input<'_>) -> Result<crate::hgvs::ProteinChang
         })
     {
         return refuse(
-            Code::Alteration(AlterationCode::ProteinInvalid),
+            RefusalCode::Alteration(AlterationCode::ProteinInvalid),
             winnow::token::take_till(1.., ' '),
         )
         .parse_next(input);
     }
     let protein = cut_err(crate::hgvs::protein::body)
         .context(Expect {
-            code: Code::Alteration(AlterationCode::ProteinInvalid),
+            code: RefusalCode::Alteration(AlterationCode::ProteinInvalid),
             label: "protein change",
         })
         .parse_next(input)?;

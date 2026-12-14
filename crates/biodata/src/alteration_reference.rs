@@ -1,6 +1,6 @@
 //! Convert only source-stated alteration categories into shared references.
 use crate::{
-    Category, Coding, EditKind, GeneRef, Region, RegionKind, SoCode, Text, VariantRef,
+    Category, EditKind, FrameworkCode, GeneRef, Region, RegionKind, SoCode, Text, VariantRef,
     VariantRefError,
     alteration::{self, Alteration},
 };
@@ -74,7 +74,7 @@ impl VariantRef {
                 (
                     Category::ExonMutation,
                     Some(region),
-                    Some(Coding::So(SoCode::Edit(EditKind::Deletion))),
+                    Some(FrameworkCode::So(SoCode::Edit(EditKind::Deletion))),
                 )
             }
             _ => return Err(AlterationReferenceError::Unsupported),

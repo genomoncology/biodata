@@ -619,10 +619,6 @@
     "schema_name": "CodingChange",
     "type": "CodingChange"
   },
-  "biodata.coding/1": {
-    "schema_name": "Coding",
-    "type": "Coding"
-  },
   "biodata.cohort-observation/2": {
     "schema_name": "CohortObservation",
     "type": "CohortObservation"
@@ -658,10 +654,6 @@
   "biodata.complex-portal-id/1": {
     "schema_name": "ComplexPortalId",
     "type": "ComplexPortalId"
-  },
-  "biodata.concept/1": {
-    "schema_name": "Concept",
-    "type": "Concept"
   },
   "biodata.condition-count/2": {
     "schema_name": "ConditionCount",
@@ -1211,6 +1203,10 @@
     "schema_name": "Fraction",
     "type": "Fraction"
   },
+  "biodata.framework-code/1": {
+    "schema_name": "FrameworkCode",
+    "type": "FrameworkCode"
+  },
   "biodata.gencc-submission/1": {
     "schema_name": "GenccSubmission",
     "type": "GenccSubmission"
@@ -1558,22 +1554,6 @@
   "biodata.hpo-term-match/1": {
     "schema_name": "HpoTermMatch",
     "type": "HpoTermMatch"
-  },
-  "biodata.identifier-int64/2": {
-    "schema_name": "Identifier_int64",
-    "type": "Identifier<i64>"
-  },
-  "biodata.identifier-namespace/1": {
-    "schema_name": "IdentifierNamespace",
-    "type": "IdentifierNamespace"
-  },
-  "biodata.identifier-nonzero-uint64/2": {
-    "schema_name": "Identifier_NonZeroU64",
-    "type": "Identifier<std::num::NonZeroU64>"
-  },
-  "biodata.identifier-text/1": {
-    "schema_name": "Identifier_Text",
-    "type": "Identifier<biodata::Text>"
   },
   "biodata.interaction-evidence/1": {
     "schema_name": "InteractionEvidence",
@@ -2302,6 +2282,26 @@
   "biodata.so-code/1": {
     "schema_name": "SoCode",
     "type": "SoCode"
+  },
+  "biodata.source-concept/1": {
+    "schema_name": "SourceConcept",
+    "type": "SourceConcept"
+  },
+  "biodata.source-identifier-int64/2": {
+    "schema_name": "SourceIdentifier_int64",
+    "type": "SourceIdentifier<i64>"
+  },
+  "biodata.source-identifier-namespace/1": {
+    "schema_name": "SourceIdentifierNamespace",
+    "type": "SourceIdentifierNamespace"
+  },
+  "biodata.source-identifier-nonzero-uint64/2": {
+    "schema_name": "SourceIdentifier_NonZeroU64",
+    "type": "SourceIdentifier<std::num::NonZeroU64>"
+  },
+  "biodata.source-identifier-text/1": {
+    "schema_name": "SourceIdentifier_Text",
+    "type": "SourceIdentifier<biodata::Text>"
   },
   "biodata.source-local-timestamp-value/1": {
     "schema_name": "SourceLocalTimestampValue",

@@ -66,7 +66,7 @@ enum Fields {
         region: Option<crate::Region>,
         /// Sequence Ontology code for the stated exon edit.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
-        edit: Option<crate::Coding>,
+        edit: Option<crate::FrameworkCode>,
         /// Protein site named by the source.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         site: Option<crate::ProteinSite>,
@@ -465,7 +465,7 @@ impl VariantRef {
         category: crate::Category,
         partner: Option<SourceGeneRef>,
         region: Option<crate::Region>,
-        edit: Option<crate::Coding>,
+        edit: Option<crate::FrameworkCode>,
         site: Option<crate::ProteinSite>,
         label: Text,
     ) -> Result<Self, crate::VariantRefError> {
@@ -475,7 +475,9 @@ impl VariantRef {
         if (region.is_some() || edit.is_some()) && category != crate::Category::ExonMutation {
             return Err(crate::VariantRefError::RegionMisplaced);
         }
-        if edit.is_some_and(|code| !matches!(code, crate::Coding::So(crate::SoCode::Edit(_)))) {
+        if edit
+            .is_some_and(|code| !matches!(code, crate::FrameworkCode::So(crate::SoCode::Edit(_))))
+        {
             return Err(crate::VariantRefError::RegionMisplaced);
         }
         if site.is_some() != (category == crate::Category::Residue) {

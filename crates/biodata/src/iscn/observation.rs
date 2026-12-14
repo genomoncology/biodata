@@ -1,6 +1,6 @@
 //! Marker refusals for observation families that have no consumer.
 use super::{IscnCode, grammar::chromosome};
-use crate::Code;
+use crate::RefusalCode;
 use crate::parse::{Input, Result, refuse, step};
 use winnow::Parser;
 use winnow::combinator::{alt, not, opt, peek, terminated};
@@ -12,11 +12,11 @@ pub(super) fn unsupported<T>(input: &mut Input<'_>) -> Result<T> {
     step(input)?;
     alt((
         refuse(
-            Code::Iscn(IscnCode::FishUnsupported),
+            RefusalCode::Iscn(IscnCode::FishUnsupported),
             terminated(alt(("nuc ish", "fib ish", "rev ish", "ish")), boundary),
         ),
         refuse(
-            Code::Iscn(IscnCode::ArrayUnsupported),
+            RefusalCode::Iscn(IscnCode::ArrayUnsupported),
             terminated(
                 "arr",
                 alt((
@@ -26,15 +26,15 @@ pub(super) fn unsupported<T>(input: &mut Input<'_>) -> Result<T> {
             ),
         ),
         refuse(
-            Code::Iscn(IscnCode::RsaUnsupported),
+            RefusalCode::Iscn(IscnCode::RsaUnsupported),
             terminated("rsa", boundary),
         ),
         refuse(
-            Code::Iscn(IscnCode::SequenceUnsupported),
+            RefusalCode::Iscn(IscnCode::SequenceUnsupported),
             terminated("seq", boundary),
         ),
         refuse(
-            Code::Iscn(IscnCode::MeioticUnsupported),
+            RefusalCode::Iscn(IscnCode::MeioticUnsupported),
             terminated(
                 (
                     opt(alt(("fem ", "mal "))),
@@ -47,11 +47,11 @@ pub(super) fn unsupported<T>(input: &mut Input<'_>) -> Result<T> {
             ),
         ),
         refuse(
-            Code::Iscn(IscnCode::UpdUnsupported),
+            RefusalCode::Iscn(IscnCode::UpdUnsupported),
             terminated("upd", boundary),
         ),
         refuse(
-            Code::Iscn(IscnCode::NormalVariantUnsupported),
+            RefusalCode::Iscn(IscnCode::NormalVariantUnsupported),
             (
                 peek(one_of(|c: char| c.is_ascii_digit() || "XY?".contains(c))),
                 chromosome,
@@ -60,7 +60,7 @@ pub(super) fn unsupported<T>(input: &mut Input<'_>) -> Result<T> {
                 alt(("h", "stk", "s", "var")),
             ),
         ),
-        refuse(Code::Iscn(IscnCode::CompoundUnsupported), '.'),
+        refuse(RefusalCode::Iscn(IscnCode::CompoundUnsupported), '.'),
     ))
     .parse_next(input)
 }

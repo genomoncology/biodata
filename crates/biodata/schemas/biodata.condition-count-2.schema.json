@@ -1,6 +1,11 @@
 {
   "$defs": {
-    "Concept": {
+    "Curie": {
+      "description": "Checked prefix:local ontology identifier.",
+      "pattern": "^[A-Za-z0-9_.-]+:[^:/\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\x00-\\x1f\\x7f-\\x9f][^:\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\x00-\\x1f\\x7f-\\x9f]*$",
+      "type": "string"
+    },
+    "SourceConcept": {
       "description": "One source concept with its optional ontology identifier.",
       "properties": {
         "id": {
@@ -24,11 +29,6 @@
       ],
       "type": "object"
     },
-    "Curie": {
-      "description": "Checked prefix:local ontology identifier.",
-      "pattern": "^[A-Za-z0-9_.-]+:[^:/\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\x00-\\x1f\\x7f-\\x9f][^:\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\x00-\\x1f\\x7f-\\x9f]*$",
-      "type": "string"
-    },
     "Text": {
       "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
       "maxLength": 1048576,
@@ -43,7 +43,7 @@
   "description": "Source-stated count for one condition.",
   "properties": {
     "condition": {
-      "$ref": "#/$defs/Concept",
+      "$ref": "#/$defs/SourceConcept",
       "description": "Condition for which the count was reported."
     },
     "count": {

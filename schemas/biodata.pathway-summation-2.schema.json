@@ -1,13 +1,13 @@
 {
   "$defs": {
-    "IdentifierNamespace": {
+    "SourceIdentifierNamespace": {
       "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
       "maxLength": 1048576,
       "minLength": 1,
       "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
       "type": "string"
     },
-    "Identifier_NonZeroU64": {
+    "SourceIdentifier_NonZeroU64": {
       "description": "Identifier paired with its issuing authority. The unknown namespace means no authority was stated.",
       "properties": {
         "id": {
@@ -18,7 +18,7 @@
           "type": "integer"
         },
         "namespace": {
-          "$ref": "#/$defs/IdentifierNamespace",
+          "$ref": "#/$defs/SourceIdentifierNamespace",
           "description": "Issuing authority as written. The literal unknown represents an unstated authority."
         }
       },
@@ -35,7 +35,7 @@
   "description": "One Reactome summary record with its own identifier and text.",
   "properties": {
     "db_id": {
-      "$ref": "#/$defs/Identifier_NonZeroU64",
+      "$ref": "#/$defs/SourceIdentifier_NonZeroU64",
       "description": "Reactome database identifier assigned to the summary record."
     },
     "text": {

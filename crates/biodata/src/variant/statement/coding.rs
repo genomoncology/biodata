@@ -2,14 +2,14 @@ use crate::{AlleleOrigin, ReviewStatus};
 #[cfg(feature = "serde")]
 use serde::Serialize;
 crate::serde_object::object_enum! {
-CodingFields, "system", "code", "snake_case";
+FrameworkCodeFields, "system", "code", "snake_case";
 /// A code in one explicitly named source framework.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(Serialize))]
 #[cfg_attr(feature = "serde", serde(tag = "system", content = "code"))]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[non_exhaustive]
-pub enum Coding {
+pub enum FrameworkCode {
     /// ClinVar publisher review status.
     #[cfg_attr(feature = "serde", serde(rename = "clinvar_review_status"))]
     ClinvarReviewStatus(ReviewStatus),

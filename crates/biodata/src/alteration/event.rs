@@ -1,6 +1,6 @@
 //! Gene-event shorthand uses the shared cursor and budgets.
 use super::{AlterationCode, Change};
-use crate::Code;
+use crate::RefusalCode;
 use crate::parse::{Expect, Input, Result, decimal, refuse, step};
 use std::fmt;
 use winnow::Parser;
@@ -8,7 +8,7 @@ use winnow::ascii::Caseless;
 use winnow::combinator::{alt, cut_err, opt};
 
 const EVENT: Expect = Expect {
-    code: Code::Alteration(AlterationCode::EventInvalid),
+    code: RefusalCode::Alteration(AlterationCode::EventInvalid),
     label: "gene event category and compatible scope",
 };
 
@@ -23,7 +23,7 @@ pub(super) fn change(input: &mut Input<'_>) -> Result<Change> {
             .parse_next(input)?
             .is_some()
         {
-            return refuse(Code::Alteration(code), word(text)).parse_next(input);
+            return refuse(RefusalCode::Alteration(code), word(text)).parse_next(input);
         }
     }
     if opt(winnow::combinator::peek((
@@ -36,13 +36,13 @@ pub(super) fn change(input: &mut Input<'_>) -> Result<Change> {
     .is_some()
     {
         return refuse(
-            Code::Alteration(AlterationCode::SegmentUnsupported),
+            RefusalCode::Alteration(AlterationCode::SegmentUnsupported),
             ('(', winnow::token::take_till(1.., ')'), ')'),
         )
         .parse_next(input);
     }
     opt(refuse::<_, ()>(
-        Code::Alteration(AlterationCode::EventInvalid),
+        RefusalCode::Alteration(AlterationCode::EventInvalid),
         word("Del"),
     ))
     .parse_next(input)?;
@@ -78,7 +78,7 @@ pub(super) fn change(input: &mut Input<'_>) -> Result<Change> {
     };
     if !compatible {
         return refuse(
-            Code::Alteration(AlterationCode::EventInvalid),
+            RefusalCode::Alteration(AlterationCode::EventInvalid),
             winnow::combinator::empty,
         )
         .parse_next(input);
@@ -130,7 +130,7 @@ fn scope(input: &mut Input<'_>) -> Result<Scope> {
         .map(|(_, n)| n);
     if plural && last.is_none() {
         return refuse(
-            Code::Alteration(AlterationCode::EventInvalid),
+            RefusalCode::Alteration(AlterationCode::EventInvalid),
             winnow::combinator::empty,
         )
         .parse_next(input);

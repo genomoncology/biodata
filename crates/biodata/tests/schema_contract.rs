@@ -180,7 +180,7 @@ record!(
 );
 record!(
     concept,
-    biodata::Concept,
+    biodata::SourceConcept,
     json!({"label":"source label","id":"TEST:1"})
 );
 record!(

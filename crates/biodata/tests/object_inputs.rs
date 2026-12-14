@@ -236,7 +236,7 @@ fn method_relation() -> Value {
 }
 witness!(
     coding,
-    biodata::Coding,
+    biodata::FrameworkCode,
     json!({"system":"so","code":"SO:0001583"}),
     ["system", "code"]
 );
@@ -504,7 +504,7 @@ plain_records! {
     CompanionIndividualCells => biodata::CompanionIndividualCells, json!({"Diagnostic Name (Manufacturer)":{"text":"synthetic text","links":[]},"Indication - Sample Type":{"text":"synthetic text","links":[]},"Drug Trade Name (Generic) NDA / BLA":{"text":"synthetic text","links":[]},"Biomarker(s)":{"text":"synthetic text","links":[]},"Biomarker(s) (Details)":{"text":"synthetic text","links":[]},"PMA / 510(k) /\n513(f)(2) / HDE (Approval / Clearance / Grant Date)":{"text":"synthetic text","links":[]}}), ["Diagnostic Name (Manufacturer)", "Indication - Sample Type", "Drug Trade Name (Generic) NDA / BLA", "Biomarker(s)", "Biomarker(s) (Details)", "PMA / 510(k) /\n513(f)(2) / HDE (Approval / Clearance / Grant Date)"];
     CompanionRowLinks => biodata::CompanionRowLinks, json!({"diagnostic":[],"indication":[],"device":[],"drug":[],"biomarker":[],"biomarker_details":[]}), ["diagnostic", "indication", "device", "drug", "biomarker", "biomarker_details"];
     CompanionRowText => biodata::CompanionRowText, json!({"row_date":null,"diagnostic":null,"indication":null,"device":null,"drug":null}), ["row_date", "diagnostic", "indication", "device", "drug"];
-    Concept => biodata::Concept, json!({"id":null,"label":"synthetic text"}), ["id", "label"];
+    SourceConcept => biodata::SourceConcept, json!({"id":null,"label":"synthetic text"}), ["id", "label"];
     ConditionCount => biodata::ConditionCount, json!({"condition":{"id":null,"label":"synthetic text"},"count":1,"profiled_sample_count":null}), ["condition", "count", "profiled_sample_count"];
     Constraint => biodata::Constraint, json!({"pli":null,"loeuf":null,"oe_lof":null,"mis_z":null,"syn_z":null,"flags":[],"transcript":"NM_000001","version":"synthetic text"}), ["pli", "loeuf", "oe_lof", "mis_z", "syn_z", "flags", "transcript", "version"];
     CopyNumberChange => biodata::CopyNumberChange, json!({"location":{"sequence":"NC_000001.11","span":{"start":{"min":0,"max":0},"end":{"min":1,"max":1}}},"copy_change":"loss"}), ["location", "copy_change"];
@@ -603,7 +603,7 @@ plain_records! {
     HpoDiseaseMatch => biodata::HpoDiseaseMatch, json!({"id":"synthetic:1","label":"synthetic text","matches":[{"requested":"HP:0000001","annotated":["HP:0000001"]}],"gene_links":[],"gene_links_missing":true}), ["id", "label", "matches", "gene_links", "gene_links_missing"];
     HpoGeneLink => biodata::HpoGeneLink, json!({"id":"synthetic:1","symbol":"synthetic text","association_type":"synthetic text","source":"synthetic text"}), ["id", "symbol", "association_type", "source"];
     HpoTermMatch => biodata::HpoTermMatch, json!({"requested":"HP:0000001","annotated":["HP:0000001","HP:0000002"]}), ["requested", "annotated"];
-    Identifier => biodata::Identifier<i64>, json!({"namespace":"synthetic","id":1}), ["namespace", "id"];
+    SourceIdentifier => biodata::SourceIdentifier<i64>, json!({"namespace":"synthetic","id":1}), ["namespace", "id"];
     InteractionEvidence => biodata::InteractionEvidence, json!({"experiments":null,"databases":null,"textmining":null,"coexpression":null,"neighborhood":null,"fusion":null,"cooccurrence":null}), ["experiments", "databases", "textmining", "coexpression", "neighborhood", "fusion", "cooccurrence"];
     LitVarCandidate => biodata::LitVarCandidate, json!({"rsid":null,"gene":[],"name":null,"count":null}), ["rsid", "gene", "name", "count"];
     MaudeDevice => biodata::MaudeDevice, json!({"sequence":null,"brand_name":null,"generic_name":null,"manufacturer":null,"product_code":null,"model_number":null,"catalog_number":null,"udi_di":null,"udi_public":null,"lot_number":null,"device_operator":null,"implant_flag":null,"implanted":null,"removal_flag":null,"removed":null,"device_age_text":null,"expiration_date":null,"availability":null,"manufacturer_evaluation":null,"device_event_id":null,"received":null,"other_id":null,"combination_product_flag":null,"third_party_service_flag":null}), ["sequence", "brand_name", "generic_name", "manufacturer", "product_code", "model_number", "catalog_number", "udi_di", "udi_public", "lot_number", "device_operator", "implant_flag", "implanted", "removal_flag", "removed", "device_age_text", "expiration_date", "availability", "manufacturer_evaluation", "device_event_id", "received", "other_id", "combination_product_flag", "third_party_service_flag"];

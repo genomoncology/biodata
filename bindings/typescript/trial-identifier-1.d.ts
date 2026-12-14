@@ -2,7 +2,7 @@
 // biodata.trial-identifier/1
 
 /** A source-stated authority or an explicit unknown authority, represented by the string unknown. */
-type Def_IdentifierNamespace = string;
+type Def_SourceIdentifierNamespace = string;
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
 /** A trial cross-reference with its publisher-assigned identifier and issuing authority. */
@@ -12,5 +12,5 @@ export type TrialIdentifier = {
   /** Type reported by the publisher, when provided. */
   "id_type"?: Def_Text | null;
   /** Name of the issuing authority as supplied, or unknown if the authority was unstated. */
-  "namespace": Def_IdentifierNamespace;
+  "namespace": Def_SourceIdentifierNamespace;
 };

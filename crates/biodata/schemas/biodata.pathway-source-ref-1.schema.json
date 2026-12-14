@@ -1,6 +1,6 @@
 {
   "$defs": {
-    "IdentifierNamespace": {
+    "SourceIdentifierNamespace": {
       "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
       "maxLength": 1048576,
       "minLength": 1,
@@ -24,7 +24,7 @@
       "description": "Identifier in the named database, including any isoform suffix."
     },
     "namespace": {
-      "$ref": "#/$defs/IdentifierNamespace",
+      "$ref": "#/$defs/SourceIdentifierNamespace",
       "description": "Name of the database or scheme that owns the reference identifier."
     }
   },

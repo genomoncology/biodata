@@ -1,6 +1,6 @@
 //! Expression, exact scores, sample signatures and named splice variants.
 use super::{AlterationCode, Change, Kind};
-use crate::Code;
+use crate::RefusalCode;
 use crate::parse::{Expect, Input, Result, decimal, refuse, reject, step};
 use std::fmt;
 use winnow::Parser;
@@ -106,11 +106,11 @@ pub enum Signature {
     Ctdna(Finding),
 }
 const SCORE: Expect = Expect {
-    code: Code::Alteration(AlterationCode::ScoreInvalid),
+    code: RefusalCode::Alteration(AlterationCode::ScoreInvalid),
     label: "exact score",
 };
 const MARKER: Expect = Expect {
-    code: Code::Alteration(AlterationCode::MarkerInvalid),
+    code: RefusalCode::Alteration(AlterationCode::MarkerInvalid),
     label: "marker result",
 };
 
@@ -173,7 +173,7 @@ fn unsupported_signature(input: &mut Input<'_>) -> Result<Kind> {
         .parse_next(input)?;
     }
     refuse(
-        Code::Alteration(AlterationCode::SignatureUnsupported),
+        RefusalCode::Alteration(AlterationCode::SignatureUnsupported),
         (
             take_while(1.., |c: char| c.is_ascii_alphabetic()),
             super::end_change,
@@ -204,7 +204,7 @@ fn splice(input: &mut Input<'_>) -> Result<Change> {
         .is_some_and(|word| word.eq_ignore_ascii_case("splice variant"))
     {
         return refuse(
-            Code::Alteration(AlterationCode::SpliceUnsupported),
+            RefusalCode::Alteration(AlterationCode::SpliceUnsupported),
             Caseless("Splice Variant"),
         )
         .parse_next(input);
@@ -216,7 +216,7 @@ fn splice(input: &mut Input<'_>) -> Result<Change> {
     // A V followed by Roman letters is never converted to a variant number.
     if has_splice && !input.chars().nth(1).is_some_and(|c| c.is_ascii_digit()) {
         return refuse(
-            Code::Alteration(AlterationCode::SpliceUnsupported),
+            RefusalCode::Alteration(AlterationCode::SpliceUnsupported),
             take_while(1.., |c: char| c != ' '),
         )
         .parse_next(input);
@@ -267,7 +267,7 @@ fn score_body(input: &mut Input<'_>) -> Result<Score> {
     step(input)?;
     let Some(system) = opt(ScoringSystem::parse).parse_next(input)? else {
         return refuse(
-            Code::Alteration(AlterationCode::ScoringSystemUnsupported),
+            RefusalCode::Alteration(AlterationCode::ScoringSystemUnsupported),
             take_while(1.., |c: char| c != ' ' && c != ')'),
         )
         .parse_next(input);

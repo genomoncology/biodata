@@ -147,7 +147,7 @@ type Def_ClinvarClassificationCode = "germline" | "somatic_clinical_impact" | "o
 /** Checked ClinVar review status codes. */
 type Def_ClinvarReviewStatusCode = "practice_guideline" | "expert_panel" | "criteria_provided_multiple_submitters_no_conflicts" | "criteria_provided_conflicting_classifications" | "criteria_provided_multiple_submitters" | "criteria_provided_single_submitter" | "no_assertion_criteria_provided" | "no_classification_provided" | "no_classification_for_the_individual_variant";
 /** A code in one explicitly named source framework. */
-type Def_Coding = {
+type Def_FrameworkCode = {
   /** ClinVar publisher review status. */
   "code": Def_ClinvarReviewStatusCode;
   /** Selects which vocabulary defines the reported code. This branch uses `clinvar_review_status`. */
@@ -295,7 +295,7 @@ type Def_SoCode = "SO:0001819" | "SO:0001624" | "SO:0001574" | "SO:0001575" | "S
 /** A source label with explicitly supported codings in source order. */
 type Def_Term = {
   /** Published vocabulary codes that the source explicitly associates with the label. */
-  "codings"?: Array<Def_Coding>;
+  "codings"?: Array<Def_FrameworkCode>;
   /** Display wording used for the assessment or category in the source. */
   "label": Def_Text;
 };

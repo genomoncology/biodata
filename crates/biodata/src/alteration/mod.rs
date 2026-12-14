@@ -17,7 +17,7 @@ pub use pharmacogenomic::{HlaSuffix, Star, StarSuffix};
 use crate::GeneSymbol;
 use crate::hgvs::{NaChange, ProteinChange};
 use crate::parse::{Expect, Input, Result, refuse, run, step};
-use crate::{Code, Parsed};
+use crate::{Parsed, RefusalCode};
 use std::fmt;
 use winnow::Parser;
 use winnow::ascii::Caseless;
@@ -174,7 +174,7 @@ pub enum AlterationCode {
 }
 
 const SHAPE: Expect = Expect {
-    code: Code::Alteration(AlterationCode::ShapeInvalid),
+    code: RefusalCode::Alteration(AlterationCode::ShapeInvalid),
     label: "gene and change",
 };
 /// Parses one alteration description. Edge spaces are ignored.
@@ -209,7 +209,7 @@ fn alteration_value(input: &mut Input<'_>) -> Result<Alteration> {
         .is_some_and(|prefix| prefix.eq_ignore_ascii_case("HLA-"));
     if !hla_subject && input.contains(':') && !input.trim_end().contains(' ') {
         return refuse(
-            Code::Alteration(AlterationCode::HgvsUnsupported),
+            RefusalCode::Alteration(AlterationCode::HgvsUnsupported),
             winnow::token::take_till(1.., ':'),
         )
         .parse_next(input);
@@ -273,7 +273,7 @@ fn origin(input: &mut Input<'_>) -> Result<Origin> {
     " (".parse_next(input)?;
     cut_err((Origin::parse, ')'))
         .context(Expect {
-            code: Code::Alteration(AlterationCode::OriginInvalid),
+            code: RefusalCode::Alteration(AlterationCode::OriginInvalid),
             label: "germline or somatic origin",
         })
         .map(|(origin, _)| origin)

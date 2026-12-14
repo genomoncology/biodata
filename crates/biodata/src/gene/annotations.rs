@@ -1,5 +1,5 @@
 use super::SummarySource;
-use crate::{AccessionBase, FiniteNumber, Identifier, PublisherDate, Text};
+use crate::{AccessionBase, FiniteNumber, PublisherDate, SourceIdentifier, Text};
 #[cfg(feature = "serde")]
 use serde::Serialize;
 crate::serde_object::object_record! {
@@ -72,7 +72,7 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct CivicGene {
         /// CIViC feature identifier of the gene.
-        pub id: Identifier<u64>,
+        pub id: SourceIdentifier<u64>,
         /// Number of curated variants CIViC reports for the gene.
         #[cfg_attr(
             feature = "serde",

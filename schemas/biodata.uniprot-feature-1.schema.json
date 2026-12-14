@@ -226,7 +226,7 @@
       ],
       "type": "string"
     },
-    "Coding": {
+    "FrameworkCode": {
       "description": "A code in one explicitly named source framework.",
       "oneOf": [
         {
@@ -620,7 +620,7 @@
         "codings": {
           "description": "Published vocabulary codes that the source explicitly associates with the label.",
           "items": {
-            "$ref": "#/$defs/Coding"
+            "$ref": "#/$defs/FrameworkCode"
           },
           "type": "array"
         },

@@ -1,12 +1,5 @@
 {
   "$defs": {
-    "IdentifierNamespace": {
-      "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
-      "maxLength": 1048576,
-      "minLength": 1,
-      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
-      "type": "string"
-    },
     "OrcidAssertionSource": {
       "description": "Source and assertion origin remain distinct provider claims.",
       "properties": {
@@ -92,7 +85,7 @@
           "description": "Identifier as written in the external database's scheme."
         },
         "namespace": {
-          "$ref": "#/$defs/IdentifierNamespace",
+          "$ref": "#/$defs/SourceIdentifierNamespace",
           "description": "Identifier scheme assigned in ORCID's `external-id-type`, such as DOI."
         },
         "relationship": {
@@ -164,6 +157,13 @@
         }
       ],
       "description": "A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read."
+    },
+    "SourceIdentifierNamespace": {
+      "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
     },
     "Text": {
       "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",

@@ -1,8 +1,8 @@
 //! Public common-value contracts, including the copied reference boundaries.
 use biodata::{
-    Accession, Allele, AlleleOrigin as ClinvarAlleleOriginCode, Base, Build, Chromosome, Coding,
-    Expression, HgvsText, ReviewStatus as ClinvarReviewStatusCode, Sequence, Statement, Text,
-    VariantId,
+    Accession, Allele, AlleleOrigin as ClinvarAlleleOriginCode, Base, Build, Chromosome,
+    Expression, FrameworkCode, HgvsText, ReviewStatus as ClinvarReviewStatusCode, Sequence,
+    Statement, Text, VariantId,
 };
 use serde_json::json;
 type Check = Result<(), Box<dyn std::error::Error>>;
@@ -350,11 +350,18 @@ fn public_civic_tier_and_level_remain_separate() -> Check {
     assert_eq!(statement.attribution.source.as_str(), "civic");
     assert_eq!(
         statement.classification.codings.as_ref(),
-        &[Coding::AmpAscoCap2017Tier(AmpAscoCap2017TierCode::TierI)]
+        &[FrameworkCode::AmpAscoCap2017Tier(
+            AmpAscoCap2017TierCode::TierI
+        )]
     );
     assert_eq!(
         statement.strength.as_ref().map(|s| s.codings.as_ref()),
-        Some([Coding::AmpAscoCap2017Level(AmpAscoCap2017LevelCode::LevelA)].as_slice())
+        Some(
+            [FrameworkCode::AmpAscoCap2017Level(
+                AmpAscoCap2017LevelCode::LevelA
+            )]
+            .as_slice()
+        )
     );
     assert!(statement.attribution.version.is_none());
     assert!(statement.attribution.evaluated.is_none());
@@ -432,8 +439,10 @@ fn term_retains_multiple_source_codings_and_concept_refuses_system_uris() -> Che
         "urn:oid:1.2.3",
     ] {
         assert!(
-            serde_json::from_value::<biodata::Concept>(json!({"id":id,"label":"source label"}))
-                .is_err()
+            serde_json::from_value::<biodata::SourceConcept>(
+                json!({"id":id,"label":"source label"})
+            )
+            .is_err()
         );
     }
     Ok(())
@@ -445,11 +454,11 @@ fn clinvar_codings_use_exact_publisher_labels() -> Check {
         .ok_or("review label")?;
     let origin = ClinvarAlleleOriginCode::from_source_label("de novo").ok_or("origin label")?;
     assert_eq!(
-        serde_json::to_value(Coding::ClinvarReviewStatus(review))?,
+        serde_json::to_value(FrameworkCode::ClinvarReviewStatus(review))?,
         json!({"system":"clinvar_review_status","code":"criteria_provided_single_submitter"})
     );
     assert_eq!(
-        serde_json::to_value(Coding::ClinvarAlleleOrigin(origin))?,
+        serde_json::to_value(FrameworkCode::ClinvarAlleleOrigin(origin))?,
         json!({"system":"clinvar_allele_origin","code":"de_novo"})
     );
     assert!(ClinvarReviewStatusCode::from_source_label("future review label").is_none());

@@ -1,6 +1,6 @@
 {
   "$defs": {
-    "IdentifierNamespace": {
+    "SourceIdentifierNamespace": {
       "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
       "maxLength": 1048576,
       "minLength": 1,
@@ -24,7 +24,7 @@
       "description": "Identifier as written in the external database's scheme."
     },
     "namespace": {
-      "$ref": "#/$defs/IdentifierNamespace",
+      "$ref": "#/$defs/SourceIdentifierNamespace",
       "description": "Identifier scheme assigned in ORCID's `external-id-type`, such as DOI."
     },
     "relationship": {

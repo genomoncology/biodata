@@ -2,7 +2,7 @@
 // biodata.orcid-external-id/1
 
 /** A source-stated authority or an explicit unknown authority, represented by the string unknown. */
-type Def_IdentifierNamespace = string;
+type Def_SourceIdentifierNamespace = string;
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
 /** Identifier for a work in a database outside ORCID, with its relationship to the work. */
@@ -10,7 +10,7 @@ export type OrcidExternalId = {
   /** Identifier as written in the external database's scheme. */
   "id": Def_Text;
   /** Identifier scheme assigned in ORCID's `external-id-type`, such as DOI. */
-  "namespace": Def_IdentifierNamespace;
+  "namespace": Def_SourceIdentifierNamespace;
   /** How the identifier relates to the work, such as identifying the work itself or a containing work. */
   "relationship"?: Def_Text;
   /** Link to the record named by the external identifier. */

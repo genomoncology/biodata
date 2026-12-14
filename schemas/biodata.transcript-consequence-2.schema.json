@@ -292,7 +292,7 @@
       ],
       "type": "string"
     },
-    "Coding": {
+    "FrameworkCode": {
       "description": "A code in one explicitly named source framework.",
       "oneOf": [
         {
@@ -855,7 +855,7 @@
     "consequences": {
       "description": "Nonempty list of distinct Sequence Ontology consequence codes.",
       "items": {
-        "$ref": "#/$defs/Coding"
+        "$ref": "#/$defs/FrameworkCode"
       },
       "type": "array"
     },

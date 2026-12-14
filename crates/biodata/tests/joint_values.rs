@@ -1,7 +1,7 @@
 //! The shared public fixture fixes the wire form of joint variant values.
 use biodata::{
-    AlterationReferenceError, Bound, Category, Coding, CopyChange, CopyNumberChange,
-    CopyNumberCount, GeneRef, HgvsText, Outcome, PartialDate, Position1, ProteinSite, Region,
+    AlterationReferenceError, Bound, Category, CopyChange, CopyNumberChange, CopyNumberCount,
+    FrameworkCode, GeneRef, HgvsText, Outcome, PartialDate, Position1, ProteinSite, Region,
     RegionKind, Text, TranscriptConsequence, UncertainSpan0, VariantRef, alteration,
 };
 
@@ -83,10 +83,13 @@ fn coding_checks_each_named_system_and_keeps_so_edit_distinct() {
         ("clingen_gene_validity_2017", "definitive"),
         ("clingen_dosage_score", "30"),
     ] {
-        let coding = Coding::from_system_code(system, code).unwrap();
+        let coding = FrameworkCode::from_system_code(system, code).unwrap();
         let wire = serde_json::json!({"system": system, "code": code});
         assert_eq!(serde_json::to_value(coding).unwrap(), wire);
-        assert_eq!(serde_json::from_value::<Coding>(wire).unwrap(), coding);
+        assert_eq!(
+            serde_json::from_value::<FrameworkCode>(wire).unwrap(),
+            coding
+        );
     }
     for (system, code) in [
         ("so", "SO:9999999"),
@@ -94,7 +97,7 @@ fn coding_checks_each_named_system_and_keeps_so_edit_distinct() {
         ("clingen_dosage_score", "5"),
         ("unknown", "x"),
     ] {
-        assert!(Coding::from_system_code(system, code).is_err());
+        assert!(FrameworkCode::from_system_code(system, code).is_err());
     }
 }
 
@@ -243,7 +246,7 @@ fn consequence_and_category_edges_refuse_unstated_details() {
             Category::ExonMutation,
             None,
             None,
-            Some(Coding::from_system_code("acmg_amp_2015", "pathogenic").unwrap()),
+            Some(FrameworkCode::from_system_code("acmg_amp_2015", "pathogenic").unwrap()),
             None,
             Text::new("GENE exon mutation").unwrap()
         )

@@ -5,20 +5,20 @@
 type Def_Curie = string;
 /** Source spelling of a gene symbol, with ASCII case-insensitive identity. */
 type Def_GeneSymbol = string;
+/** Positive PubMed identifier. */
+type Def_Pmid = string;
 /** A source-stated authority or an explicit unknown authority, represented by the string unknown. */
-type Def_IdentifierNamespace = string;
+type Def_SourceIdentifierNamespace = string;
 /** Identifier paired with its issuing authority. The unknown namespace means no authority was stated. */
-type Def_Identifier_int64 = {
+type Def_SourceIdentifier_int64 = {
   /**
    * Identifier as supplied, preserving its scalar type and precision; a numeric
    * identifier stays within the safe integer range.
    */
   "id": number;
   /** Issuing authority as written. The literal unknown represents an unstated authority. */
-  "namespace": Def_IdentifierNamespace;
+  "namespace": Def_SourceIdentifierNamespace;
 };
-/** Positive PubMed identifier. */
-type Def_Pmid = string;
 /** CPIC record linking a gene to a drug, with related guidance and evidence classifications. */
 export type PgxPair = {
   /** ClinPGx evidence level associated with the gene-drug pair. */
@@ -36,7 +36,7 @@ export type PgxPair = {
   /** Web address of the published CPIC prescribing guideline. */
   "guidelineurl"?: string | null;
   /** Numeric identifier for the gene-drug pair. */
-  "pairid": Def_Identifier_int64;
+  "pairid": Def_SourceIdentifier_int64;
   /** CPIC's assessment of whether pharmacogenetic testing is appropriate for this pair. */
   "pgxtesting"?: string | null;
   /** PubMed identifiers cited for the pair. */

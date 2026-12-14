@@ -20,7 +20,7 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "schema", schemars(extend("x-identifier" = true)))]
     pub struct OrcidExternalId {
         /// Identifier scheme assigned in ORCID's `external-id-type`, such as DOI.
-        pub namespace: crate::IdentifierNamespace,
+        pub namespace: crate::SourceIdentifierNamespace,
         /// Identifier as written in the external database's scheme.
         pub id: Text,
         /// How the identifier relates to the work, such as identifying the work itself or a containing work.

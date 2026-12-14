@@ -162,8 +162,30 @@ type Def_ClinvarHaplotypeMember = {
 };
 /** Checked ClinVar review status codes. */
 type Def_ClinvarReviewStatusCode = "practice_guideline" | "expert_panel" | "criteria_provided_multiple_submitters_no_conflicts" | "criteria_provided_conflicting_classifications" | "criteria_provided_multiple_submitters" | "criteria_provided_single_submitter" | "no_assertion_criteria_provided" | "no_classification_provided" | "no_classification_for_the_individual_variant";
+/** Units a source counts in a cohort. */
+type Def_CohortUnit = (
+  /** Count of samples. */
+  | "samples"
+  /** Count of patients. */
+  | "patients"
+  /** Count of tumors. */
+  | "tumors"
+);
+/** Source-stated count for one condition. */
+type Def_ConditionCount = {
+  /** Condition for which the count was reported. */
+  "condition": Def_SourceConcept;
+  /** Count of the source's selected units. */
+  "count": number;
+  /** Source-stated count of units profiled at the locus. */
+  "profiled_sample_count"?: number | null;
+};
+/** Checked prefix:local ontology identifier. */
+type Def_Curie = string;
+/**  A human Ensembl gene stable identifier with a separately retained version. */
+type Def_EnsemblGeneId = string;
 /** A code in one explicitly named source framework. */
-type Def_Coding = {
+type Def_FrameworkCode = {
   /** ClinVar publisher review status. */
   "code": Def_ClinvarReviewStatusCode;
   /** Selects which vocabulary defines the reported code. This branch uses `clinvar_review_status`. */
@@ -239,35 +261,6 @@ type Def_Coding = {
   /** Selects which vocabulary defines the reported code. This branch uses `clingen_dosage_score`. */
   "system": "clingen_dosage_score";
 };
-/** Units a source counts in a cohort. */
-type Def_CohortUnit = (
-  /** Count of samples. */
-  | "samples"
-  /** Count of patients. */
-  | "patients"
-  /** Count of tumors. */
-  | "tumors"
-);
-/** One source concept with its optional ontology identifier. */
-type Def_Concept = {
-  /** Source-stated concept identifier. */
-  "id"?: Def_Curie | null;
-  /** Name used for the concept in the source, which can be supplied without an identifier. */
-  "label": Def_Text;
-};
-/** Source-stated count for one condition. */
-type Def_ConditionCount = {
-  /** Condition for which the count was reported. */
-  "condition": Def_Concept;
-  /** Count of the source's selected units. */
-  "count": number;
-  /** Source-stated count of units profiled at the locus. */
-  "profiled_sample_count"?: number | null;
-};
-/** Checked prefix:local ontology identifier. */
-type Def_Curie = string;
-/**  A human Ensembl gene stable identifier with a separately retained version. */
-type Def_EnsemblGeneId = string;
 /** A source-stated gene reference; its label never implies an identifier. */
 type Def_GeneRef = {
   /** Ensembl gene identifier with an `ENSG` prefix. */
@@ -416,6 +409,13 @@ type Def_RegionKind = (
   | "intron"
 );
 type Def_SoCode = "SO:0001819" | "SO:0001624" | "SO:0001574" | "SO:0001575" | "SO:0001630" | "SO:0001627" | "SO:0001623" | "SO:0001587" | "SO:0001583" | "SO:0001822" | "SO:0001821" | "SO:0001589" | "SO:0001578" | "SO:0001619" | "SO:1000002" | "SO:0000159" | "SO:0000667" | "SO:1000035" | "SO:1000036" | "SO:1000032" | "SO:0002073";
+/** One source concept with its optional ontology identifier. */
+type Def_SourceConcept = {
+  /** Source-stated concept identifier. */
+  "id"?: Def_Curie | null;
+  /** Name used for the concept in the source, which can be supplied without an identifier. */
+  "label": Def_Text;
+};
 /** One gene label and the publisher identifiers known for it. */
 type Def_SymbolGeneRef = {
   /** Unversioned Ensembl gene accession in `ENSG` followed by eleven digits. */
@@ -438,7 +438,7 @@ type Def_VariantRef = {
   /** Kind of gene-level change named by the source. */
   "category": Def_Category;
   /** Sequence Ontology code for the stated exon edit. */
-  "edit"?: Def_Coding | null;
+  "edit"?: Def_FrameworkCode | null;
   /** Gene named by the source. */
   "gene": Def_GeneRef;
   /** Original label for the gene-level change. */

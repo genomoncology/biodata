@@ -1,4 +1,4 @@
-use crate::{HgncId, Identifier, Text};
+use crate::{HgncId, SourceIdentifier, Text};
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};
 use std::num::NonZeroU64;
@@ -67,7 +67,7 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "schema", schemars(extend("x-identifier" = true)))]
     pub struct PathwaySourceRef {
         /// Name of the database or scheme that owns the reference identifier.
-        pub namespace: crate::IdentifierNamespace,
+        pub namespace: crate::SourceIdentifierNamespace,
         /// Identifier in the named database, including any isoform suffix.
         pub id: Text,
     }
@@ -132,12 +132,12 @@ pub enum PathwayEventRef {
     /// Reactome event named only by its numeric database identifier.
     Database {
         /// Positive integer identifier assigned to the event by Reactome.
-        db_id: Identifier<NonZeroU64>,
+        db_id: SourceIdentifier<NonZeroU64>,
     },
     /// Expanded Reactome event record, with stable identity and other metadata when supplied.
     Object {
         /// Positive integer identifying this event within Reactome.
-        db_id: Identifier<NonZeroU64>,
+        db_id: SourceIdentifier<NonZeroU64>,
         /// Reactome stable identifier for the event, when supplied.
         #[cfg_attr(
             feature = "serde",
@@ -179,7 +179,7 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct PathwaySummation {
         /// Reactome database identifier assigned to the summary record.
-        pub db_id: Identifier<NonZeroU64>,
+        pub db_id: SourceIdentifier<NonZeroU64>,
         /// Full summary text as supplied by Reactome.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub text: Option<Box<str>>,
@@ -192,7 +192,7 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct PathwayLiteratureRef {
         /// Reactome database identifier for the literature record.
-        pub db_id: Identifier<NonZeroU64>,
+        pub db_id: SourceIdentifier<NonZeroU64>,
         /// PubMed identifier in decimal digits, when supplied.
         #[cfg_attr(
             feature = "serde",
@@ -221,7 +221,7 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct PathwayParticipant {
         /// Reactome database identifier for the physical entity itself.
-        pub db_id: Identifier<NonZeroU64>,
+        pub db_id: SourceIdentifier<NonZeroU64>,
         /// Whole physical entity label, including source-stated modification context.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub name: Option<Text>,

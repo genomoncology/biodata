@@ -26,7 +26,7 @@ TITLE_STEMS = {
     "ClassificationType": "clinvar-classification-type",
     "ClinvarAlleleOriginCode": "clinvar-allele-origin",
     "ClinvarReviewStatusCode": "clinvar-review-status",
-    "Identifier_NonZeroU64": "identifier-nonzero-uint64",
+    "SourceIdentifier_NonZeroU64": "source-identifier-nonzero-uint64",
     "PmaNumber": "fda-pma-number",
     "ProteinDomainLocation": "interpro-domain-location",
     "ProteinDomainMatch": "interpro-domain-match",

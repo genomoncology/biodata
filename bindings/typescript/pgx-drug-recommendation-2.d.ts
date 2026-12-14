@@ -4,16 +4,16 @@
 /** Checked prefix:local ontology identifier. */
 type Def_Curie = string;
 /** A source-stated authority or an explicit unknown authority, represented by the string unknown. */
-type Def_IdentifierNamespace = string;
+type Def_SourceIdentifierNamespace = string;
 /** Identifier paired with its issuing authority. The unknown namespace means no authority was stated. */
-type Def_Identifier_int64 = {
+type Def_SourceIdentifier_int64 = {
   /**
    * Identifier as supplied, preserving its scalar type and precision; a numeric
    * identifier stays within the safe integer range.
    */
   "id": number;
   /** Issuing authority as written. The literal unknown represents an unstated authority. */
-  "namespace": Def_IdentifierNamespace;
+  "namespace": Def_SourceIdentifierNamespace;
 };
 /** CPIC recommendation for a specific drug, with its lookup values and recommendation details. */
 export type PgxDrugRecommendation = {
@@ -38,9 +38,9 @@ export type PgxDrugRecommendation = {
   /** CPIC prescribing guidance for the drug and matched gene results. */
   "drugrecommendation"?: string | null;
   /** Numeric guideline identifier. */
-  "guidelineid"?: Def_Identifier_int64 | null;
+  "guidelineid"?: Def_SourceIdentifier_int64 | null;
   /** Numeric recommendation row identifier. */
-  "id": Def_Identifier_int64;
+  "id": Def_SourceIdentifier_int64;
   /** Implication text keyed by gene. */
   "implications"?: {
     [key: string]: string;

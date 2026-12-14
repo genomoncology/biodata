@@ -1,7 +1,7 @@
 //! The parse wrapper: winnow plus the length and step budget, and the one
 //! place a winnow error becomes a [`Refusal`].
 
-use crate::outcome::{Code, InputCode, Outcome, Parsed, Refusal, Span};
+use crate::outcome::{InputRefusalCode, Outcome, Parsed, Refusal, RefusalCode, Span};
 use std::fmt::{self, Display, Write as _};
 use std::str::FromStr;
 use winnow::error::{AddContext, ErrMode, ParserError};
@@ -26,14 +26,14 @@ pub(crate) struct Budget {
 pub(crate) struct Fail {
     start: usize,
     end: Option<usize>,
-    code: Option<Code>,
+    code: Option<RefusalCode>,
     expected: Option<&'static str>,
 }
 
 /// The code and label a construct gives a failure inside it.
 #[derive(Clone, Copy, Debug)]
 pub(crate) struct Expect {
-    pub(crate) code: Code,
+    pub(crate) code: RefusalCode,
     pub(crate) label: &'static str,
 }
 
@@ -73,7 +73,7 @@ impl AddContext<Input<'_>, Expect> for Fail {
 }
 
 const TOO_LONG: Refusal = Refusal {
-    code: Code::Input(InputCode::LengthLimit),
+    code: RefusalCode::Input(InputRefusalCode::LengthLimit),
     span: None,
     expected: None,
 };
@@ -101,7 +101,7 @@ pub(crate) fn value<T: Display>(
             Ok(value) => {
                 if write!(&mut CanonicalBudget(MAX_LEN), "{value}").is_err() {
                     Outcome::refused(Refusal {
-                        code: Code::Input(InputCode::RenderLengthLimit),
+                        code: RefusalCode::Input(InputRefusalCode::RenderLengthLimit),
                         span: None,
                         expected: None,
                     })
@@ -139,7 +139,7 @@ pub fn parse_bytes<T>(bytes: &[u8], parse: fn(&str) -> Parsed<T>) -> Parsed<T> {
             end: end as u32,
         };
         Refusal {
-            code: Code::Input(InputCode::Utf8Invalid),
+            code: RefusalCode::Input(InputRefusalCode::Utf8Invalid),
             span: Some(span),
             expected: None,
         }
@@ -152,7 +152,7 @@ pub fn parse_bytes<T>(bytes: &[u8], parse: fn(&str) -> Parsed<T>) -> Parsed<T> {
 
 impl Fail {
     pub(crate) fn override_context(mut self, expect: Expect) -> Self {
-        if !self.code.is_some_and(Code::is_limit) {
+        if !self.code.is_some_and(RefusalCode::is_limit) {
             self.code = Some(expect.code);
             self.expected = Some(expect.label);
         }
@@ -163,7 +163,10 @@ impl Fail {
         // Only the final end-of-input check fails without a code.
         let (code, end) = match self.code {
             Some(code) => (code, self.end),
-            None => (Code::Input(InputCode::TrailingInvalid), Some(text.len())),
+            None => (
+                RefusalCode::Input(InputRefusalCode::TrailingInvalid),
+                Some(text.len()),
+            ),
         };
         let end = end.unwrap_or_else(|| {
             text.get(self.start..)
@@ -187,14 +190,14 @@ impl Fail {
 pub(crate) fn step(input: &mut Input<'_>) -> Result<()> {
     input.state.steps += 1;
     if input.state.steps > MAX_STEPS {
-        return Err(limit(input, InputCode::StepLimit));
+        return Err(limit(input, InputRefusalCode::StepLimit));
     }
     Ok(())
 }
 
-fn limit(input: &Input<'_>, code: InputCode) -> ErrMode<Fail> {
+fn limit(input: &Input<'_>, code: InputRefusalCode) -> ErrMode<Fail> {
     ErrMode::Cut(Fail {
-        code: Some(Code::Input(code)),
+        code: Some(RefusalCode::Input(code)),
         ..Fail::from_input(input)
     })
 }
@@ -202,7 +205,7 @@ fn limit(input: &Input<'_>, code: InputCode) -> ErrMode<Fail> {
 /// Refuses, with the given code, the construct the parser recognizes. A
 /// construct this crate does not parse yet is refused at its marker.
 pub(crate) fn refuse<'a, O, T>(
-    code: Code,
+    code: RefusalCode,
     mut marker: impl Parser<Input<'a>, O, ErrMode<Fail>>,
 ) -> impl Parser<Input<'a>, T, ErrMode<Fail>> {
     move |input: &mut Input<'a>| {

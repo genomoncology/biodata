@@ -1,6 +1,6 @@
 //! Recognize deferred description families at their written markers.
 use super::AlterationCode;
-use crate::Code;
+use crate::RefusalCode;
 use crate::parse::{Input, Result, refuse, step};
 use winnow::Parser;
 use winnow::token::take;
@@ -98,7 +98,8 @@ pub(super) fn unsupported(input: &mut Input<'_>) -> Result<()> {
             .split_once(marker)
             .map_or(0, |(prefix, _)| prefix.chars().count());
         take(start).parse_next(input)?;
-        return refuse(Code::Alteration(code), take(marker.chars().count())).parse_next(input);
+        return refuse(RefusalCode::Alteration(code), take(marker.chars().count()))
+            .parse_next(input);
     }
     Ok(())
 }

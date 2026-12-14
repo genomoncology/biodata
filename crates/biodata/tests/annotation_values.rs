@@ -1,11 +1,11 @@
 //! Public annotation values retain source distinctions across callers.
 use biodata::{
     Accession, AlleleKey, AlleleOrigin, AminoAcids, Attribution, Base, Bound, Build, Chromosome,
-    ClassificationType, ClinVarValueError, Coding, Consequence, ConsequenceError, FrequencyError,
-    GeneExtent, GeneRef, GeneSymbol, GenomicInterval, NmdEscape, NmdEscapeReason, NmdRuleId,
-    PopulationFrequency, Residue, ReviewStatus, SoCode, SoTerm, Span0, Strand, Term, Text,
-    TranscriptAccession, TranscriptConsequence, UncertainSpan0, UniProtFeature, UniProtIsoform,
-    VariantRef,
+    ClassificationType, ClinVarValueError, Consequence, ConsequenceError, FrameworkCode,
+    FrequencyError, GeneExtent, GeneRef, GeneSymbol, GenomicInterval, NmdEscape, NmdEscapeReason,
+    NmdRuleId, PopulationFrequency, Residue, ReviewStatus, SoCode, SoTerm, Span0, Strand, Term,
+    Text, TranscriptAccession, TranscriptConsequence, UncertainSpan0, UniProtFeature,
+    UniProtIsoform, VariantRef,
     hgvs::ProteinChange,
     peptide::{Frame, PeptideError, difference, replacement},
 };
@@ -37,8 +37,8 @@ fn legacy_consequence_keeps_allele_identity_and_deduplicates_so_terms() {
 fn consequence_retains_distinct_source_terms_on_one_transcript() {
     let transcript = TranscriptAccession::new("NM_004333.4".parse().unwrap()).unwrap();
     let terms = vec![
-        Coding::So(SoCode::Consequence(SoTerm::Missense)),
-        Coding::So(SoCode::Consequence(SoTerm::SpliceRegion)),
+        FrameworkCode::So(SoCode::Consequence(SoTerm::Missense)),
+        FrameworkCode::So(SoCode::Consequence(SoTerm::SpliceRegion)),
     ];
     let source =
         serde_json::from_value::<Attribution>(serde_json::json!({"source":"VEP"})).unwrap();

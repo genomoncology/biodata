@@ -2,7 +2,7 @@
 use super::{Nucleotide, Nucleotides};
 
 use crate::Position1;
-use crate::outcome::Code;
+use crate::outcome::RefusalCode;
 use crate::parse::{Expect, Input, Result, decimal, refuse, reject, step};
 use std::fmt;
 use std::num::NonZeroI32;
@@ -283,15 +283,15 @@ pub enum NaCode {
 }
 
 const EDIT: Expect = Expect {
-    code: Code::Nucleotide(NaCode::EditInvalid),
+    code: RefusalCode::Nucleotide(NaCode::EditInvalid),
     label: "edit",
 };
 const POSITION: Expect = Expect {
-    code: Code::Nucleotide(NaCode::PositionInvalid),
+    code: RefusalCode::Nucleotide(NaCode::PositionInvalid),
     label: "position",
 };
 const BASE: Expect = Expect {
-    code: Code::Nucleotide(NaCode::BaseInvalid),
+    code: RefusalCode::Nucleotide(NaCode::BaseInvalid),
     label: "base",
 };
 
@@ -299,7 +299,7 @@ pub(crate) fn change(input: &mut Input<'_>) -> Result<(NaChange, bool)> {
     step(input)?;
     let molecule = alt((
         Molecule::parse,
-        refuse(Code::Nucleotide(NaCode::AlleleUnsupported), "["),
+        refuse(RefusalCode::Nucleotide(NaCode::AlleleUnsupported), "["),
     ))
     .parse_next(input)?;
     let (body, predicted) = cut_err(|i: &mut Input<'_>| predicted_body(i, molecule))
@@ -346,11 +346,14 @@ fn predicted_body(input: &mut Input<'_>, molecule: Molecule) -> Result<(NaBody, 
 
 fn unsupported(input: &mut Input<'_>) -> Result<()> {
     alt((
-        refuse(Code::Nucleotide(NaCode::AlleleUnsupported), "(;)"),
-        refuse(Code::Nucleotide(NaCode::ChimericUnsupported), "//"),
-        refuse(Code::Nucleotide(NaCode::MosaicUnsupported), "/"),
-        refuse(Code::Nucleotide(NaCode::FusionUnsupported), "::"),
-        refuse(Code::Nucleotide(NaCode::ConversionUnsupported), "con"),
+        refuse(RefusalCode::Nucleotide(NaCode::AlleleUnsupported), "(;)"),
+        refuse(RefusalCode::Nucleotide(NaCode::ChimericUnsupported), "//"),
+        refuse(RefusalCode::Nucleotide(NaCode::MosaicUnsupported), "/"),
+        refuse(RefusalCode::Nucleotide(NaCode::FusionUnsupported), "::"),
+        refuse(
+            RefusalCode::Nucleotide(NaCode::ConversionUnsupported),
+            "con",
+        ),
         ().value(()),
     ))
     .parse_next(input)
@@ -363,14 +366,14 @@ fn unsupported(input: &mut Input<'_>) -> Result<()> {
 fn body(input: &mut Input<'_>, molecule: Molecule, predicted: bool) -> Result<NaBody> {
     step(input)?;
     opt(refuse::<_, ()>(
-        Code::Nucleotide(NaCode::AlleleUnsupported),
+        RefusalCode::Nucleotide(NaCode::AlleleUnsupported),
         "[",
     ))
     .parse_next(input)?;
     unsupported(input)?;
     if molecule == Molecule::Rna {
         opt(refuse::<_, ()>(
-            Code::Nucleotide(NaCode::RnaOutcomeUnsupported),
+            RefusalCode::Nucleotide(NaCode::RnaOutcomeUnsupported),
             "0?",
         ))
         .parse_next(input)?;
@@ -379,7 +382,7 @@ fn body(input: &mut Input<'_>, molecule: Molecule, predicted: bool) -> Result<Na
         alt(("pter", "qter")),
         preceded(
             winnow::token::take_until(0.., "::"),
-            refuse::<_, ()>(Code::Nucleotide(NaCode::FusionUnsupported), "::"),
+            refuse::<_, ()>(RefusalCode::Nucleotide(NaCode::FusionUnsupported), "::"),
         ),
     ))
     .parse_next(input)?;
@@ -415,7 +418,7 @@ fn body(input: &mut Input<'_>, molecule: Molecule, predicted: bool) -> Result<Na
                     .all(|base| Nucleotide::from_letter(base).is_some())
         }) {
             return refuse(
-                Code::Nucleotide(NaCode::RangeIdentityUnsupported),
+                RefusalCode::Nucleotide(NaCode::RangeIdentityUnsupported),
                 winnow::ascii::alpha1,
             )
             .parse_next(input);
@@ -444,7 +447,7 @@ fn body(input: &mut Input<'_>, molecule: Molecule, predicted: bool) -> Result<Na
                 if start == end && matches!(start, Bound::Between(a, b) if a == b))
         {
             return refuse(
-                Code::Nucleotide(NaCode::UnknownInversionUnsupported),
+                RefusalCode::Nucleotide(NaCode::UnknownInversionUnsupported),
                 winnow::combinator::empty,
             )
             .parse_next(input);
@@ -661,14 +664,20 @@ fn bases(input: &mut Input<'_>, molecule: Molecule) -> Result<Nucleotides> {
 
 fn inserted(input: &mut Input<'_>, molecule: Molecule) -> Result<Nucleotides> {
     alt((
-        refuse(Code::Nucleotide(NaCode::InsertedLengthUnsupported), "("),
-        refuse(Code::Nucleotide(NaCode::InsertedReferenceUnsupported), "["),
+        refuse(
+            RefusalCode::Nucleotide(NaCode::InsertedLengthUnsupported),
+            "(",
+        ),
+        refuse(
+            RefusalCode::Nucleotide(NaCode::InsertedReferenceUnsupported),
+            "[",
+        ),
         |i: &mut Input<'_>| bases(i, molecule),
     ))
     .parse_next(input)
     .and_then(|value| {
         opt(refuse::<_, ()>(
-            Code::Nucleotide(NaCode::InsertedLengthUnsupported),
+            RefusalCode::Nucleotide(NaCode::InsertedLengthUnsupported),
             "[",
         ))
         .parse_next(input)?;
@@ -679,7 +688,7 @@ fn inserted(input: &mut Input<'_>, molecule: Molecule) -> Result<Nucleotides> {
 fn edit(input: &mut Input<'_>, molecule: Molecule) -> Result<NaEdit> {
     step(input)?;
     let edit = alt((
-        refuse(Code::Nucleotide(NaCode::RepeatUnsupported), "["),
+        refuse(RefusalCode::Nucleotide(NaCode::RepeatUnsupported), "["),
         preceded("del", |i: &mut Input<'_>| {
             let deleted = opt(|i: &mut Input<'_>| bases(i, molecule)).parse_next(i)?;
             if opt("ins").parse_next(i)?.is_some() {
@@ -702,7 +711,7 @@ fn edit(input: &mut Input<'_>, molecule: Molecule) -> Result<NaEdit> {
             ))
             .parse_next(i)?;
             opt(refuse::<_, ()>(
-                Code::Nucleotide(NaCode::RepeatUnsupported),
+                RefusalCode::Nucleotide(NaCode::RepeatUnsupported),
                 "[",
             ))
             .parse_next(i)?;

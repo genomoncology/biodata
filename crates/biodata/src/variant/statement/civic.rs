@@ -3,7 +3,7 @@
 //! Field meanings follow CIViC's GraphQL schema:
 //! https://github.com/griffithlab/civic-v2/tree/main/server/app/graphql/types
 use super::{Attribution, Curie, PublisherRecord, SourceReference, Statement, Term, VariantRef};
-use crate::{DiseaseConcept, Identifier, Pmid, Text};
+use crate::{DiseaseConcept, Pmid, SourceIdentifier, Text};
 #[cfg(feature = "serde")]
 use serde::Serialize;
 
@@ -288,7 +288,7 @@ crate::serde_object::object_record! {
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub id: Option<Identifier<u64>>,
+        pub id: Option<SourceIdentifier<u64>>,
         /// Whole therapy name as CIViC gives it.
         #[cfg_attr(
             feature = "serde",

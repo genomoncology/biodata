@@ -8,7 +8,7 @@ mod serde_object;
 pub use id::{Doi, EuropePmcId, Pmcid, Pmid, SemanticScholarId};
 
 mod source_identifier;
-pub use source_identifier::{Identifier, IdentifierNamespace};
+pub use source_identifier::{SourceIdentifier, SourceIdentifierNamespace};
 
 mod source_text_value;
 pub use source_text_value::DocumentText;
@@ -106,9 +106,9 @@ pub use trial_results::{
 pub use variant::{
     AcmgAmp2015Code, AmpAscoCap2017LevelCode, AmpAscoCap2017TierCode, Attribution,
     CivicEvidenceLevelCode, ClingenCgcVicc2022Code, ClingenLowPenetrance2024Code, ClinvarHaplotype,
-    ClinvarHaplotypeMember, Coding, Concept, Curie, Direction, OncokbLevelCode,
-    OncokbOncogenicityCode, Predicate, ProfileExpression, ProfileNode, Proposition, Statement,
-    Term, VariantRef,
+    ClinvarHaplotypeMember, Curie, Direction, FrameworkCode, OncokbLevelCode,
+    OncokbOncogenicityCode, Predicate, ProfileExpression, ProfileNode, Proposition, SourceConcept,
+    Statement, Term, VariantRef,
 };
 
 pub use variant::{
@@ -259,7 +259,7 @@ pub mod iscn;
 
 mod outcome;
 
-pub use outcome::{Code, InputCode, Outcome, Parsed, Refusal, Span};
+pub use outcome::{InputRefusalCode, Outcome, Parsed, Refusal, RefusalCode, Span};
 
 mod parse;
 

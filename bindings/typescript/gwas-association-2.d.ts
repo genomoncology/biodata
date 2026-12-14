@@ -35,10 +35,8 @@ type Def_GwasTrait = {
   /** Whole trait wording the ontology gives the term. */
   "label"?: Def_Text | null;
   /** Ontology that issued the term, such as `EFO`; `unknown` when the term's spelling states none. */
-  "namespace": Def_IdentifierNamespace;
+  "namespace": Def_SourceIdentifierNamespace;
 };
-/** A source-stated authority or an explicit unknown authority, represented by the string unknown. */
-type Def_IdentifierNamespace = string;
 /** Exact normalized scientific p value; no floating-point conversion is used. */
 type Def_ScientificPValue = {
   /** Source base-ten exponent; values below the double range remain exact. */
@@ -46,6 +44,8 @@ type Def_ScientificPValue = {
   /** Source mantissa spelling, including significant trailing zeros. */
   "mantissa": string;
 };
+/** A source-stated authority or an explicit unknown authority, represented by the string unknown. */
+type Def_SourceIdentifierNamespace = string;
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
 /** One Catalog association with its traits, effect alleles, p-value and effect sizes, without clinical inference. */

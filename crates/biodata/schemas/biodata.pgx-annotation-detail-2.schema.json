@@ -10,35 +10,6 @@
       "format": "double",
       "type": "number"
     },
-    "IdentifierNamespace": {
-      "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
-      "maxLength": 1048576,
-      "minLength": 1,
-      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
-      "type": "string"
-    },
-    "Identifier_int64": {
-      "description": "Identifier paired with its issuing authority. The unknown namespace means no authority was stated.",
-      "properties": {
-        "id": {
-          "description": "Identifier as supplied, preserving its scalar type and precision; a numeric\nidentifier stays within the safe integer range.",
-          "format": "int64",
-          "maximum": 9007199254740991,
-          "minimum": -9007199254740991,
-          "type": "integer"
-        },
-        "namespace": {
-          "$ref": "#/$defs/IdentifierNamespace",
-          "description": "Issuing authority as written. The literal unknown represents an unstated authority."
-        }
-      },
-      "required": [
-        "namespace",
-        "id"
-      ],
-      "type": "object",
-      "x-identifier": true
-    },
     "PgxAllelePhenotype": {
       "description": "An allele and phenotype entry within a ClinPGx clinical annotation.",
       "properties": {
@@ -50,7 +21,7 @@
           ]
         },
         "id": {
-          "$ref": "#/$defs/Identifier_int64",
+          "$ref": "#/$defs/SourceIdentifier_int64",
           "description": "Published record identifier."
         },
         "limitedEvidence": {
@@ -91,7 +62,7 @@
           ]
         },
         "id": {
-          "$ref": "#/$defs/Identifier_int64",
+          "$ref": "#/$defs/SourceIdentifier_int64",
           "description": "Published record identifier."
         },
         "type": {
@@ -129,7 +100,7 @@
           ]
         },
         "id": {
-          "$ref": "#/$defs/Identifier_int64",
+          "$ref": "#/$defs/SourceIdentifier_int64",
           "description": "Published record identifier."
         },
         "name": {
@@ -163,7 +134,7 @@
       "description": "Numeric identifier for a diplotype attached to a ClinPGx location.",
       "properties": {
         "id": {
-          "$ref": "#/$defs/Identifier_int64",
+          "$ref": "#/$defs/SourceIdentifier_int64",
           "description": "Published record identifier."
         }
       },
@@ -176,7 +147,7 @@
       "description": "The term and optional qualifiers that ClinPGx uses for an evidence level.",
       "properties": {
         "id": {
-          "$ref": "#/$defs/Identifier_int64",
+          "$ref": "#/$defs/SourceIdentifier_int64",
           "description": "Published record identifier."
         },
         "resource": {
@@ -293,7 +264,7 @@
           "type": "array"
         },
         "id": {
-          "$ref": "#/$defs/Identifier_int64",
+          "$ref": "#/$defs/SourceIdentifier_int64",
           "description": "Published record identifier."
         },
         "linkedObjects": {
@@ -399,6 +370,35 @@
     "PgxUnobserved": {
       "description": "No element shape was captured for these empty arrays. Populated values require new source proof.",
       "not": {}
+    },
+    "SourceIdentifierNamespace": {
+      "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "SourceIdentifier_int64": {
+      "description": "Identifier paired with its issuing authority. The unknown namespace means no authority was stated.",
+      "properties": {
+        "id": {
+          "description": "Identifier as supplied, preserving its scalar type and precision; a numeric\nidentifier stays within the safe integer range.",
+          "format": "int64",
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        },
+        "namespace": {
+          "$ref": "#/$defs/SourceIdentifierNamespace",
+          "description": "Issuing authority as written. The literal unknown represents an unstated authority."
+        }
+      },
+      "required": [
+        "namespace",
+        "id"
+      ],
+      "type": "object",
+      "x-identifier": true
     }
   },
   "$id": "biodata.pgx-annotation-detail/2",
@@ -419,7 +419,7 @@
     "conflictingVariantAnnotationIds": {
       "description": "Numeric IDs of variant annotations marked as conflicting from ClinPGx's `conflictingVariantAnnotationIds`.",
       "items": {
-        "$ref": "#/$defs/Identifier_int64"
+        "$ref": "#/$defs/SourceIdentifier_int64"
       },
       "type": "array"
     },
@@ -431,7 +431,7 @@
       "type": "array"
     },
     "id": {
-      "$ref": "#/$defs/Identifier_int64",
+      "$ref": "#/$defs/SourceIdentifier_int64",
       "description": "Published record identifier."
     },
     "levelOfEvidence": {

@@ -1,6 +1,6 @@
 {
   "$defs": {
-    "IdentifierNamespace": {
+    "SourceIdentifierNamespace": {
       "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
       "maxLength": 1048576,
       "minLength": 1,
@@ -24,7 +24,7 @@
       "description": "Identifier the publisher assigns to the entry."
     },
     "namespace": {
-      "$ref": "#/$defs/IdentifierNamespace",
+      "$ref": "#/$defs/SourceIdentifierNamespace",
       "description": "Issuing authority as written; the literal unknown means the publisher stated none."
     },
     "url": {

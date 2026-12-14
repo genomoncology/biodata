@@ -183,7 +183,7 @@ codes!(frozen OncokbOncogenicityCode, "Oncogenicity code used by OncoKB." {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct ClinvarClassificationCode(Classified);
 
-// One byte, so every `Coding` stays small; the spellings are `ClassificationType`'s.
+// One byte, so every `FrameworkCode` stays small; the spellings are `ClassificationType`'s.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Classified {
     Germline,

@@ -2,7 +2,7 @@
 // biodata.gwas-trait/1
 
 /** A source-stated authority or an explicit unknown authority, represented by the string unknown. */
-type Def_IdentifierNamespace = string;
+type Def_SourceIdentifierNamespace = string;
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
 /** Ontology term the Catalog mapped a trait to. */
@@ -12,5 +12,5 @@ export type GwasTrait = {
   /** Whole trait wording the ontology gives the term. */
   "label"?: Def_Text | null;
   /** Ontology that issued the term, such as `EFO`; `unknown` when the term's spelling states none. */
-  "namespace": Def_IdentifierNamespace;
+  "namespace": Def_SourceIdentifierNamespace;
 };

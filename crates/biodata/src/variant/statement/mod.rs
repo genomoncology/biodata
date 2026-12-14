@@ -90,13 +90,13 @@ crate::serde_object::object_record! {
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub condition: Option<Concept>,
+        pub condition: Option<SourceConcept>,
         /// Therapies named in the statement, in the publisher's order.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[ _ ]>::is_empty")
         )]
-        pub therapies: Box<[Concept]>,
+        pub therapies: Box<[SourceConcept]>,
         /// Origin of the subject as stated in the record, such as germline or somatic.
         #[cfg_attr(
             feature = "serde",
@@ -138,7 +138,7 @@ crate::serde_object::object_record! {
             feature = "serde",
             serde(default, skip_serializing_if = "<[ _ ]>::is_empty")
         )]
-        pub codings: Box<[Coding]>,
+        pub codings: Box<[FrameworkCode]>,
     }
 }
 crate::serde_object::object_record! {
@@ -146,7 +146,7 @@ crate::serde_object::object_record! {
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
-    pub struct Concept {
+    pub struct SourceConcept {
         /// Source-stated concept identifier.
         #[cfg_attr(
             feature = "serde",

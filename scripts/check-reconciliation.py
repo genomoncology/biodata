@@ -196,6 +196,14 @@ RENAMED = {
     ("second", "Error"): "SourceShapeError",
     ("biomcp", "ClinvarReviewStatusCode"): "ReviewStatus",
     ("biomcp", "ClinvarAlleleOriginCode"): "AlleleOrigin",
+    ("biomcp", "Coding"): "FrameworkCode",
+    ("second", "Coding"): "FrameworkCode",
+    ("biomcp", "Concept"): "SourceConcept",
+    ("second", "Concept"): "SourceConcept",
+    ("biomcp", "Identifier"): "SourceIdentifier",
+    ("biomcp", "IdentifierNamespace"): "SourceIdentifierNamespace",
+    ("second", "Code"): "RefusalCode",
+    ("second", "InputCode"): "InputRefusalCode",
 }
 
 

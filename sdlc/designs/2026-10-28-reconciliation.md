@@ -274,7 +274,7 @@ This waits for the SDK milestone, as the plan says. No proposal yet.
 | `FiniteNumber` in `src/number.rs` | `FiniteNumber` in `src/source_shapes.rs` | ONE | Same `f64` storage and wire. | `FiniteNumber` in `src/source_shapes.rs` |
 | `Error` in `src/error.rs` | `Error` in `src/source_shapes.rs` | NAME | Distinct meanings. BioMCP's code enum keeps `Error`; the second consumer's two-case concept and article error becomes `SourceShapeError`. | `Error` in `src/error.rs`<br>`SourceShapeError` in `src/source_shapes.rs` |
 | `Attribution` in `src/variant/statement/mod.rs` | `Attribution` in `src/attribution.rs` | ONE-W | The second consumer adds `approved` and `published` dates. See the schema additions table. | `Attribution` in `src/variant/statement/mod.rs` |
-| `Concept` in `src/variant/statement/mod.rs` | `Concept` in `src/source_shapes.rs` | ONE | Same fields. | `Concept` in `src/variant/statement/mod.rs` |
+| `Concept` in `src/variant/statement/mod.rs` | `Concept` in `src/source_shapes.rs` | ONE | Same fields. Ticket 0072 renames the merged type to `SourceConcept`. | `SourceConcept` in `src/variant/statement/mod.rs` |
 | `Term` in `src/variant/statement/mod.rs` | `Term` in `src/source_shapes.rs` | ONE-W | Keep BioMCP label and codings list, omitted when empty. The second consumer maps its optional single coding to zero or one entries. No schema addition. | `Term` in `src/variant/statement/mod.rs` |
 | `Curie` in `src/variant/statement/reference.rs` | `Curie` in `src/variant/statement/reference.rs` | ONE | PM ruling: adopt the frozen BioMCP grammar and schema. The second consumer refuses local parts containing `:` or beginning `/`. | `Curie` in `src/variant/statement/reference.rs` |
 | `Direction` in `src/variant/statement/mod.rs` | `Direction` in `src/source_shapes.rs` | ONE | Same spellings. BioMCP marks it `non_exhaustive`; the merge keeps that. | `Direction` in `src/variant/statement/mod.rs` |
@@ -283,7 +283,7 @@ This waits for the SDK milestone, as the plan says. No proposal yet.
 | `Statement` in `src/variant/statement/mod.rs` | `Statement` in `src/source_shapes.rs` | ONE-W | The second consumer adds four fields and gene and region subjects. See the schema additions table and settled subject ruling. | `Statement` in `src/variant/statement/mod.rs` |
 | `VariantRef` in `src/variant/statement/reference.rs` | `VariantRef` in `src/variant_reference.rs` | ONE-W | The second consumer adds a `categorical` case. Its `protein.gene` stays `SourceGeneRef`, which holds every value of the second consumer's `GeneRef`. See the schema additions table. | `VariantRef` in `src/variant/statement/reference.rs` |
 | `PredictorScore` in `src/variant/predictor.rs` | `PredictorScore` in `src/source_shapes.rs` | ONE-W | The second consumer adds `gene` and `transcript`. See the schema additions table. | `PredictorScore` in `src/variant/predictor.rs` |
-| `Coding` in `src/variant/statement/coding.rs` | `Coding` in `src/coding/mod.rs` | ONE-W | Known conflict. Both write `{system, code}` with the same spellings for BioMCP's systems. BioData's type takes the union of systems; see the schema additions table. | `Coding` in `src/variant/statement/coding.rs` |
+| `Coding` in `src/variant/statement/coding.rs` | `Coding` in `src/coding/mod.rs` | ONE-W | Known conflict. Both write `{system, code}` with the same spellings for BioMCP's systems. BioData's type takes the union of systems; see the schema additions table. Ticket 0072 renames the merged type to `FrameworkCode`. | `FrameworkCode` in `src/variant/statement/coding.rs` |
 | `AcmgAmp2015Code` in `src/variant/statement/coding.rs` | `AcmgAmp2015Code` in `src/coding/vocab.rs` | ONE | Same code spellings. | `AcmgAmp2015Code` in `src/coding/vocab.rs` |
 | `AmpAscoCap2017LevelCode` in `src/variant/statement/coding.rs` | `AmpAscoCap2017LevelCode` in `src/coding/vocab.rs` | ONE | Same code spellings. | `AmpAscoCap2017LevelCode` in `src/coding/vocab.rs` |
 | `AmpAscoCap2017TierCode` in `src/variant/statement/coding.rs` | `AmpAscoCap2017TierCode` in `src/coding/vocab.rs` | ONE | Same code spellings. | `AmpAscoCap2017TierCode` in `src/coding/vocab.rs` |
@@ -566,8 +566,8 @@ This waits for the SDK milestone, as the plan says. No proposal yet.
 | `FaersAgeUnit` in `src/adverse_event/age.rs` | none | MOVE | Ticket 0033: the unit code and its published meaning, as seriousness flags are. | `FaersAgeUnit` in `src/adverse_event/codes.rs` |
 | `GtrConditionReference` in `src/diagnostic/gtr.rs` | none | MOVE |  | `GtrConditionReference` in `src/diagnostic/gtr.rs` |
 | `GtrGeneReference` in `src/diagnostic/gtr.rs` | none | MOVE |  | `GtrGeneReference` in `src/diagnostic/gtr.rs` |
-| `Identifier` in `src/identifier.rs` | none | MOVE |  | `Identifier` in `src/source_identifier.rs` |
-| `IdentifierNamespace` in `src/identifier.rs` | none | MOVE |  | `IdentifierNamespace` in `src/source_identifier.rs` |
+| `Identifier` in `src/identifier.rs` | none | MOVE | Ticket 0072 renames the merged type to `SourceIdentifier`. | `SourceIdentifier` in `src/source_identifier.rs` |
+| `IdentifierNamespace` in `src/identifier.rs` | none | MOVE | Ticket 0072 renames the merged type to `SourceIdentifierNamespace`. | `SourceIdentifierNamespace` in `src/source_identifier.rs` |
 | `TrialReferenceKind` in `src/trial_publications.rs` | none | MOVE |  | `TrialReferenceKind` in `src/trial_publications.rs` |
 | `TrialUploadTime` in `src/trial_upload_time.rs` | none | MOVE |  | `TrialUploadTime` in `src/trial_upload_time.rs` |
 | `WHITESPACE` in `src/schema_pattern.rs` | none | MOVE |  | `WHITESPACE` in `src/schema_pattern.rs` |
@@ -698,8 +698,8 @@ This waits for the SDK milestone, as the plan says. No proposal yet.
 | none | `LiftFailure` in `src/lift.rs` | MOVE |  | `LiftFailure` in `src/lift.rs` |
 | none | `LiftOutcome` in `src/lift.rs` | MOVE |  | `LiftOutcome` in `src/lift.rs` |
 | none | `Lifted` in `src/lift.rs` | MOVE |  | `Lifted` in `src/lift.rs` |
-| none | `Code` in `src/outcome.rs` | MOVE |  | `Code` in `src/outcome.rs` |
-| none | `InputCode` in `src/outcome.rs` | MOVE |  | `InputCode` in `src/outcome.rs` |
+| none | `Code` in `src/outcome.rs` | MOVE | Ticket 0072 renames the merged type to `RefusalCode`. | `RefusalCode` in `src/outcome.rs` |
+| none | `InputCode` in `src/outcome.rs` | MOVE | Ticket 0072 renames the merged type to `InputRefusalCode`. | `InputRefusalCode` in `src/outcome.rs` |
 | none | `Outcome` in `src/outcome.rs` | MOVE |  | `Outcome` in `src/outcome.rs` |
 | none | `Parsed` in `src/outcome.rs` | MOVE |  | `Parsed` in `src/outcome.rs` |
 | none | `Refusal` in `src/outcome.rs` | MOVE |  | `Refusal` in `src/outcome.rs` |
@@ -1069,7 +1069,7 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `safe_integer` in `src/safe_integer.rs` | Ticket 0065: one rule for every published integer: within JavaScript's safe range, stated by every schema and enforced by every reader. |
 | `MAX` in `src/safe_integer.rs` | Ticket 0065: the safe bound, 2^53 - 1 (9007199254740991). |
 | `REFUSAL` in `src/safe_integer.rs` | Ticket 0065: the refusal code `integer.safe_range.exceeded`. |
-| `SafeInteger` in `src/safe_integer.rs` | Ticket 0065: a value whose integers lie within the safe range; `Identifier<T>` requires it, and every 64-bit record field reads through it. `Decimal.digits` is published as canonical decimal text. |
+| `SafeInteger` in `src/safe_integer.rs` | Ticket 0065: a value whose integers lie within the safe range; `SourceIdentifier<T>` requires it, and every 64-bit record field reads through it. `Decimal.digits` is published as canonical decimal text. |
 | `UncheckedNotation` in `src/variant/model.rs` | Ticket 0058: a published sequence notation kept exactly as written that did not pass the `Expression` check; it is never an `Expression`. |
 | `PublisherDate` in `src/publisher_date.rs` | Ticket 0059: a publisher's date, the checked `PartialDate` when its text reads as one, otherwise the text kept unchanged as `{"kind":"source_text","value":...}`. Every record field that held a `PartialDate` publisher date holds it; a readable date keeps its JSON. `ReportDate` is now an alias of it, so adverse-event readable dates serialise as plain date strings. |
 | `UncheckedRepresentation` in `src/variant/model.rs` | Ticket 0058: one source's unchecked notation and stated assembly; `Variant` gains them as `unchecked_representations`. |
@@ -1115,7 +1115,7 @@ Validated object values refuse positional JSON arrays before deserializing their
 
 The struct-helper values are `Span0`, `Bound`, `UncertainSpan0`, `GeneRef`, `Mane`, `TranscriptConsequence`, `Region`, `ProteinSite`, `TrialCoordinates`, `Allele`, `DrugTargetRelation`, `DrugInteractionClaim`, `SourceGeneRef`, `Expression`, `PopulationFrequency`, `ScientificPValue` and `ProfileExpression`. `Subject` applies the same boundary before its untagged gene and region wire helpers. `VariantRef`'s internally tagged helper already requires an object. Primitive text, numeric and collection values keep their own input shapes. The exported value macros deserialize primitive strings or enum names; their schema-only helper structs do not deserialize values.
 
-The adjacently tagged enums `Coding`, `PathwayId`, `GtrTestRelation` and `DiagnosticRecord` also refuse positional arrays, which serde's generated helper previously accepted. Each enum and its private deserialization helper share one variant declaration. Their cases, serialized object fields and schemas stay unchanged. Plain directly derived public records retain their existing serde behavior. Non-human-readable deserializers retain the original helper path.
+The adjacently tagged enums `FrameworkCode`, `PathwayId`, `GtrTestRelation` and `DiagnosticRecord` also refuse positional arrays, which serde's generated helper previously accepted. Each enum and its private deserialization helper share one variant declaration. Their cases, serialized object fields and schemas stay unchanged. Plain directly derived public records retain their existing serde behavior. Non-human-readable deserializers retain the original helper path.
 
 
 ### Transcript string schema unions

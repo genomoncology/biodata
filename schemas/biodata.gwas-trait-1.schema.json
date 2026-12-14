@@ -1,6 +1,6 @@
 {
   "$defs": {
-    "IdentifierNamespace": {
+    "SourceIdentifierNamespace": {
       "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
       "maxLength": 1048576,
       "minLength": 1,
@@ -35,7 +35,7 @@
       "description": "Whole trait wording the ontology gives the term."
     },
     "namespace": {
-      "$ref": "#/$defs/IdentifierNamespace",
+      "$ref": "#/$defs/SourceIdentifierNamespace",
       "description": "Ontology that issued the term, such as `EFO`; `unknown` when the term's spelling states none."
     }
   },

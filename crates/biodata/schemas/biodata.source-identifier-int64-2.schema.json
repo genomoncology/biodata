@@ -1,6 +1,6 @@
 {
   "$defs": {
-    "IdentifierNamespace": {
+    "SourceIdentifierNamespace": {
       "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
       "maxLength": 1048576,
       "minLength": 1,
@@ -8,19 +8,19 @@
       "type": "string"
     }
   },
-  "$id": "biodata.identifier-nonzero-uint64/2",
+  "$id": "biodata.source-identifier-int64/2",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "Identifier paired with its issuing authority. The unknown namespace means no authority was stated.",
   "properties": {
     "id": {
       "description": "Identifier as supplied, preserving its scalar type and precision; a numeric\nidentifier stays within the safe integer range.",
-      "format": "uint64",
+      "format": "int64",
       "maximum": 9007199254740991,
-      "minimum": 1,
+      "minimum": -9007199254740991,
       "type": "integer"
     },
     "namespace": {
-      "$ref": "#/$defs/IdentifierNamespace",
+      "$ref": "#/$defs/SourceIdentifierNamespace",
       "description": "Issuing authority as written. The literal unknown represents an unstated authority."
     }
   },
@@ -28,7 +28,7 @@
     "namespace",
     "id"
   ],
-  "title": "Identifier_NonZeroU64",
+  "title": "SourceIdentifier_int64",
   "type": "object",
   "x-identifier": true
 }

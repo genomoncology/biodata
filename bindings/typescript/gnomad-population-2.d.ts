@@ -169,8 +169,13 @@ type Def_ClinvarHaplotypeMember = {
 };
 /** Checked ClinVar review status codes. */
 type Def_ClinvarReviewStatusCode = "practice_guideline" | "expert_panel" | "criteria_provided_multiple_submitters_no_conflicts" | "criteria_provided_conflicting_classifications" | "criteria_provided_multiple_submitters" | "criteria_provided_single_submitter" | "no_assertion_criteria_provided" | "no_classification_provided" | "no_classification_for_the_individual_variant";
+/** Checked prefix:local ontology identifier. */
+type Def_Curie = string;
+/**  A human Ensembl gene stable identifier with a separately retained version. */
+type Def_EnsemblGeneId = string;
+type Def_Fraction = number;
 /** A code in one explicitly named source framework. */
-type Def_Coding = {
+type Def_FrameworkCode = {
   /** ClinVar publisher review status. */
   "code": Def_ClinvarReviewStatusCode;
   /** Selects which vocabulary defines the reported code. This branch uses `clinvar_review_status`. */
@@ -246,11 +251,6 @@ type Def_Coding = {
   /** Selects which vocabulary defines the reported code. This branch uses `clingen_dosage_score`. */
   "system": "clingen_dosage_score";
 };
-/** Checked prefix:local ontology identifier. */
-type Def_Curie = string;
-/**  A human Ensembl gene stable identifier with a separately retained version. */
-type Def_EnsemblGeneId = string;
-type Def_Fraction = number;
 /** A source-stated gene reference; its label never implies an identifier. */
 type Def_GeneRef = {
   /** Ensembl gene identifier with an `ENSG` prefix. */
@@ -497,7 +497,7 @@ type Def_VariantRef = {
   /** Kind of gene-level change named by the source. */
   "category": Def_Category;
   /** Sequence Ontology code for the stated exon edit. */
-  "edit"?: Def_Coding | null;
+  "edit"?: Def_FrameworkCode | null;
   /** Gene named by the source. */
   "gene": Def_GeneRef;
   /** Original label for the gene-level change. */

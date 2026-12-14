@@ -1,34 +1,5 @@
 {
   "$defs": {
-    "IdentifierNamespace": {
-      "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
-      "maxLength": 1048576,
-      "minLength": 1,
-      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
-      "type": "string"
-    },
-    "Identifier_NonZeroU64": {
-      "description": "Identifier paired with its issuing authority. The unknown namespace means no authority was stated.",
-      "properties": {
-        "id": {
-          "description": "Identifier as supplied, preserving its scalar type and precision; a numeric\nidentifier stays within the safe integer range.",
-          "format": "uint64",
-          "maximum": 9007199254740991,
-          "minimum": 1,
-          "type": "integer"
-        },
-        "namespace": {
-          "$ref": "#/$defs/IdentifierNamespace",
-          "description": "Issuing authority as written. The literal unknown represents an unstated authority."
-        }
-      },
-      "required": [
-        "namespace",
-        "id"
-      ],
-      "type": "object",
-      "x-identifier": true
-    },
     "PathwayId": {
       "description": "Source-owned pathway identity; equal names never merge sources.",
       "oneOf": [
@@ -77,7 +48,7 @@
       "description": "A paper or other reference explicitly linked to the whole pathway.",
       "properties": {
         "db_id": {
-          "$ref": "#/$defs/Identifier_NonZeroU64",
+          "$ref": "#/$defs/SourceIdentifier_NonZeroU64",
           "description": "Reactome database identifier for the literature record."
         },
         "pubmed": {
@@ -131,7 +102,7 @@
       "description": "One Reactome summary record with its own identifier and text.",
       "properties": {
         "db_id": {
-          "$ref": "#/$defs/Identifier_NonZeroU64",
+          "$ref": "#/$defs/SourceIdentifier_NonZeroU64",
           "description": "Reactome database identifier assigned to the summary record."
         },
         "text": {
@@ -156,6 +127,35 @@
       "description": "A checked human Reactome stable pathway identifier.",
       "pattern": "^R-HSA-[1-9][0-9]*$",
       "type": "string"
+    },
+    "SourceIdentifierNamespace": {
+      "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "SourceIdentifier_NonZeroU64": {
+      "description": "Identifier paired with its issuing authority. The unknown namespace means no authority was stated.",
+      "properties": {
+        "id": {
+          "description": "Identifier as supplied, preserving its scalar type and precision; a numeric\nidentifier stays within the safe integer range.",
+          "format": "uint64",
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "namespace": {
+          "$ref": "#/$defs/SourceIdentifierNamespace",
+          "description": "Issuing authority as written. The literal unknown represents an unstated authority."
+        }
+      },
+      "required": [
+        "namespace",
+        "id"
+      ],
+      "type": "object",
+      "x-identifier": true
     },
     "Text": {
       "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",

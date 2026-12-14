@@ -9,7 +9,7 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct PgxAllelePhenotype {
         /// Published record identifier.
-        pub id: crate::Identifier<i64>,
+        pub id: crate::SourceIdentifier<i64>,
         /// Name of the allele in this annotation entry.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub allele: Option<Box<str>>,
@@ -29,7 +29,7 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct PgxAnnotationHistory {
         /// Published record identifier.
-        pub id: crate::Identifier<i64>,
+        pub id: crate::SourceIdentifier<i64>,
         /// Date of the history entry as text.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub date: Option<Box<str>>,
@@ -57,7 +57,7 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct PgxAnnotationDetail {
         /// Published record identifier.
-        pub id: crate::Identifier<i64>,
+        pub id: crate::SourceIdentifier<i64>,
         /// ClinPGx accession for the annotation from ClinPGx's `accessionId`.
         #[cfg_attr(feature = "serde", serde(rename = "accessionId"))]
         pub accession_id: ClinPgxAccession,
@@ -74,7 +74,7 @@ crate::serde_object::object_record! {
             feature = "serde",
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
-        pub conflicting_variant_annotation_ids: Box<[crate::Identifier<i64>]>,
+        pub conflicting_variant_annotation_ids: Box<[crate::SourceIdentifier<i64>]>,
         /// Dated changes recorded for the annotation.
         #[cfg_attr(
             feature = "serde",

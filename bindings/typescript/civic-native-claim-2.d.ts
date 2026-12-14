@@ -73,7 +73,7 @@ type Def_CivicEvidenceLevelCode = (
 /** One therapy a CIViC claim names; a name does not imply an identifier. */
 type Def_CivicTherapy = {
   /** CIViC's therapy identifier, when given. */
-  "id"?: Def_Identifier_uint64 | null;
+  "id"?: Def_SourceIdentifier_uint64 | null;
   /** Whole therapy name as CIViC gives it. */
   "label"?: Def_Text | null;
 };
@@ -140,8 +140,17 @@ type Def_ClinvarAlleleOriginCode = "germline" | "somatic" | "de_novo" | "inherit
 type Def_ClinvarClassificationCode = "germline" | "somatic_clinical_impact" | "oncogenicity";
 /** Checked ClinVar review status codes. */
 type Def_ClinvarReviewStatusCode = "practice_guideline" | "expert_panel" | "criteria_provided_multiple_submitters_no_conflicts" | "criteria_provided_conflicting_classifications" | "criteria_provided_multiple_submitters" | "criteria_provided_single_submitter" | "no_assertion_criteria_provided" | "no_classification_provided" | "no_classification_for_the_individual_variant";
+/** Checked prefix:local ontology identifier. */
+type Def_Curie = string;
+/** A disease identity whose label and identifier are supplied independently. */
+type Def_DiseaseConcept = {
+  /** Source-stated exact identifier. */
+  "id"?: Def_Curie | null;
+  /** Display label of the concept referenced by the record, when supplied. */
+  "label"?: Def_Text;
+};
 /** A code in one explicitly named source framework. */
-type Def_Coding = {
+type Def_FrameworkCode = {
   /** ClinVar publisher review status. */
   "code": Def_ClinvarReviewStatusCode;
   /** Selects which vocabulary defines the reported code. This branch uses `clinvar_review_status`. */
@@ -217,15 +226,6 @@ type Def_Coding = {
   /** Selects which vocabulary defines the reported code. This branch uses `clingen_dosage_score`. */
   "system": "clingen_dosage_score";
 };
-/** Checked prefix:local ontology identifier. */
-type Def_Curie = string;
-/** A disease identity whose label and identifier are supplied independently. */
-type Def_DiseaseConcept = {
-  /** Source-stated exact identifier. */
-  "id"?: Def_Curie | null;
-  /** Display label of the concept referenced by the record, when supplied. */
-  "label"?: Def_Text;
-};
 /** Mode of inheritance identified by a Human Phenotype Ontology accession. */
 type Def_HpoInheritanceCode = (
   /** Autosomal dominant inheritance. */
@@ -239,18 +239,6 @@ type Def_HpoInheritanceCode = (
   /** Semidominant inheritance. */
   | "HP:0032113"
 );
-/** A source-stated authority or an explicit unknown authority, represented by the string unknown. */
-type Def_IdentifierNamespace = string;
-/** Identifier paired with its issuing authority. The unknown namespace means no authority was stated. */
-type Def_Identifier_uint64 = {
-  /**
-   * Identifier as supplied, preserving its scalar type and precision; a numeric
-   * identifier stays within the safe integer range.
-   */
-  "id": number;
-  /** Issuing authority as written. The literal unknown represents an unstated authority. */
-  "namespace": Def_IdentifierNamespace;
-};
 /** Evidence level code used by OncoKB. */
 type Def_OncokbLevelCode = (
   /** The FDA recognizes the biomarker as predicting response to an approved therapy for this indication. */
@@ -307,10 +295,22 @@ type Def_PublisherDate = Def_PartialDate | {
   "value": string;
 };
 type Def_SoCode = "SO:0001819" | "SO:0001624" | "SO:0001574" | "SO:0001575" | "SO:0001630" | "SO:0001627" | "SO:0001623" | "SO:0001587" | "SO:0001583" | "SO:0001822" | "SO:0001821" | "SO:0001589" | "SO:0001578" | "SO:0001619" | "SO:1000002" | "SO:0000159" | "SO:0000667" | "SO:1000035" | "SO:1000036" | "SO:1000032" | "SO:0002073";
+/** A source-stated authority or an explicit unknown authority, represented by the string unknown. */
+type Def_SourceIdentifierNamespace = string;
+/** Identifier paired with its issuing authority. The unknown namespace means no authority was stated. */
+type Def_SourceIdentifier_uint64 = {
+  /**
+   * Identifier as supplied, preserving its scalar type and precision; a numeric
+   * identifier stays within the safe integer range.
+   */
+  "id": number;
+  /** Issuing authority as written. The literal unknown represents an unstated authority. */
+  "namespace": Def_SourceIdentifierNamespace;
+};
 /** A source label with explicitly supported codings in source order. */
 type Def_Term = {
   /** Published vocabulary codes that the source explicitly associates with the label. */
-  "codings"?: Array<Def_Coding>;
+  "codings"?: Array<Def_FrameworkCode>;
   /** Display wording used for the assessment or category in the source. */
   "label": Def_Text;
 };

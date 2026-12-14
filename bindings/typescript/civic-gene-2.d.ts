@@ -2,16 +2,16 @@
 // biodata.civic-gene/2
 
 /** A source-stated authority or an explicit unknown authority, represented by the string unknown. */
-type Def_IdentifierNamespace = string;
+type Def_SourceIdentifierNamespace = string;
 /** Identifier paired with its issuing authority. The unknown namespace means no authority was stated. */
-type Def_Identifier_uint64 = {
+type Def_SourceIdentifier_uint64 = {
   /**
    * Identifier as supplied, preserving its scalar type and precision; a numeric
    * identifier stays within the safe integer range.
    */
   "id": number;
   /** Issuing authority as written. The literal unknown represents an unstated authority. */
-  "namespace": Def_IdentifierNamespace;
+  "namespace": Def_SourceIdentifierNamespace;
 };
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
@@ -20,7 +20,7 @@ export type CivicGene = {
   /** CIViC's whole gene description, absent when CIViC has none. */
   "description"?: Def_Text | null;
   /** CIViC feature identifier of the gene. */
-  "id": Def_Identifier_uint64;
+  "id": Def_SourceIdentifier_uint64;
   /** Link to the gene's CIViC page. */
   "url"?: Def_Text | null;
   /** Number of curated variants CIViC reports for the gene. */

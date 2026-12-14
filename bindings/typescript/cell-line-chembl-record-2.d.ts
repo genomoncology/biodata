@@ -6,23 +6,23 @@ type Def_CellosaurusAccession = string;
 /** A ChEMBL source-local cell ID, never a compound or target identity. */
 type Def_ChemblCellId = string;
 /** A source-stated authority or an explicit unknown authority, represented by the string unknown. */
-type Def_IdentifierNamespace = string;
+type Def_SourceIdentifierNamespace = string;
 /** Identifier paired with its issuing authority. The unknown namespace means no authority was stated. */
-type Def_Identifier_uint64 = {
+type Def_SourceIdentifier_uint64 = {
   /**
    * Identifier as supplied, preserving its scalar type and precision; a numeric
    * identifier stays within the safe integer range.
    */
   "id": number;
   /** Issuing authority as written. The literal unknown represents an unstated authority. */
-  "namespace": Def_IdentifierNamespace;
+  "namespace": Def_SourceIdentifierNamespace;
 };
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
 /** One ChEMBL cell record joined to a Cellosaurus accession; it implies no assay. */
 export type CellLineChemblRecord = {
   /** ChEMBL's separate integer cell record number. */
-  "cell_id": Def_Identifier_uint64;
+  "cell_id": Def_SourceIdentifier_uint64;
   /** Cellosaurus accession that ChEMBL states for this cell. */
   "cellosaurus_id": Def_CellosaurusAccession;
   /** Cell Line Ontology term that ChEMBL links; absence means ChEMBL states none. */

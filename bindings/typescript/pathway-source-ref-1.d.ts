@@ -2,7 +2,7 @@
 // biodata.pathway-source-ref/1
 
 /** A source-stated authority or an explicit unknown authority, represented by the string unknown. */
-type Def_IdentifierNamespace = string;
+type Def_SourceIdentifierNamespace = string;
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
 /** Identifier within a named provider or database, with its original namespace retained. */
@@ -10,5 +10,5 @@ export type PathwaySourceRef = {
   /** Identifier in the named database, including any isoform suffix. */
   "id": Def_Text;
   /** Name of the database or scheme that owns the reference identifier. */
-  "namespace": Def_IdentifierNamespace;
+  "namespace": Def_SourceIdentifierNamespace;
 };

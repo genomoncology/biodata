@@ -37,7 +37,7 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct PgxCrossReference {
         /// Published record identifier.
-        pub id: crate::Identifier<i64>,
+        pub id: crate::SourceIdentifier<i64>,
         /// Name of the registry or database that owns the linked record.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub resource: Option<Box<str>>,
@@ -64,7 +64,7 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct PgxDiplotypeReference {
         /// Published record identifier.
-        pub id: crate::Identifier<i64>,
+        pub id: crate::SourceIdentifier<i64>,
     }
 }
 crate::serde_object::object_record! {
@@ -74,7 +74,7 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct PgxLocation {
         /// Published record identifier.
-        pub id: crate::Identifier<i64>,
+        pub id: crate::SourceIdentifier<i64>,
         /// Version text for the reference assembly from ClinPGx's `buildVersion`.
         #[cfg_attr(feature = "serde", serde(rename = "buildVersion"))]
         #[cfg_attr(
@@ -177,7 +177,7 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct PgxEvidenceTerm {
         /// Published record identifier.
-        pub id: crate::Identifier<i64>,
+        pub id: crate::SourceIdentifier<i64>,
         /// Name of the registry or database that owns the linked record.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub resource: Option<Box<str>>,
@@ -209,7 +209,7 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct PgxAnnotationHeader {
         /// Published record identifier.
-        pub id: crate::Identifier<i64>,
+        pub id: crate::SourceIdentifier<i64>,
         /// ClinPGx accession for the annotation from ClinPGx's `accessionId`.
         #[cfg_attr(feature = "serde", serde(rename = "accessionId"))]
         pub accession_id: ClinPgxAccession,

@@ -1,7 +1,7 @@
 //! Shared structural grammar for events and derivative changes.
 use super::grammar::{breakpoint_group, chromosome, detailed, site};
 use super::{Breakpoint, Derivative, IscnCode, Item, Neo, Part, Rearrangement, RearrangementKind};
-use crate::Code;
+use crate::RefusalCode;
 use crate::parse::{Input, Result, refuse, step};
 use winnow::Parser;
 use winnow::combinator::{alt, cut_err, delimited, not, opt, peek, repeat, separated};
@@ -147,11 +147,11 @@ pub(crate) fn parts(input: &mut Input<'_>, form: Parts<'_>) -> Result<(Vec<Part>
         },
         alt((
             refuse(
-                Code::Iscn(IscnCode::ShortFormUnsupported),
+                RefusalCode::Iscn(IscnCode::ShortFormUnsupported),
                 one_of(['p', 'q']).verify(|_| kind.is_some()),
             ),
             refuse(
-                Code::Iscn(IscnCode::ShortFormUnsupported),
+                RefusalCode::Iscn(IscnCode::ShortFormUnsupported),
                 (')', not(peek('('))).verify(|_| {
                     kind.is_some_and(|kind| {
                         !matches!(

@@ -3,22 +3,10 @@
 
 /** An HGNC identifier with canonical namespace and positive numeric value. */
 type Def_HgncId = string;
-/** A source-stated authority or an explicit unknown authority, represented by the string unknown. */
-type Def_IdentifierNamespace = string;
-/** Identifier paired with its issuing authority. The unknown namespace means no authority was stated. */
-type Def_Identifier_NonZeroU64 = {
-  /**
-   * Identifier as supplied, preserving its scalar type and precision; a numeric
-   * identifier stays within the safe integer range.
-   */
-  "id": number;
-  /** Issuing authority as written. The literal unknown represents an unstated authority. */
-  "namespace": Def_IdentifierNamespace;
-};
 /** Physical entity in the pathway with the record to which it points. */
 type Def_PathwayParticipant = {
   /** Reactome database identifier for the physical entity itself. */
-  "db_id": Def_Identifier_NonZeroU64;
+  "db_id": Def_SourceIdentifier_NonZeroU64;
   /** Whole physical entity label, including source-stated modification context. */
   "name"?: Def_Text | null;
   /** Reactome class of the physical entity, independent of the referenced record's class. */
@@ -29,7 +17,19 @@ type Def_PathwaySourceRef = {
   /** Identifier in the named database, including any isoform suffix. */
   "id": Def_Text;
   /** Name of the database or scheme that owns the reference identifier. */
-  "namespace": Def_IdentifierNamespace;
+  "namespace": Def_SourceIdentifierNamespace;
+};
+/** A source-stated authority or an explicit unknown authority, represented by the string unknown. */
+type Def_SourceIdentifierNamespace = string;
+/** Identifier paired with its issuing authority. The unknown namespace means no authority was stated. */
+type Def_SourceIdentifier_NonZeroU64 = {
+  /**
+   * Identifier as supplied, preserving its scalar type and precision; a numeric
+   * identifier stays within the safe integer range.
+   */
+  "id": number;
+  /** Issuing authority as written. The literal unknown represents an unstated authority. */
+  "namespace": Def_SourceIdentifierNamespace;
 };
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;

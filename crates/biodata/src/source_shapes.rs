@@ -1,5 +1,7 @@
 //! Source assertions and measurements without clinical interpretation.
-use crate::{AccessionBase, Attribution, Concept, GeneRef, GenomicInterval, Text, VariantRef};
+use crate::{
+    AccessionBase, Attribution, GeneRef, GenomicInterval, SourceConcept, Text, VariantRef,
+};
 #[cfg(feature = "serde")]
 use crate::{GeneSymbol, HgncId, NcbiGeneId};
 use std::fmt;
@@ -268,7 +270,7 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct ConditionCount {
         /// Condition for which the count was reported.
-        pub condition: Concept,
+        pub condition: SourceConcept,
         /// Count of the source's selected units.
         #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
         #[cfg_attr(feature = "schema", schemars(transform = crate::safe_integer::bound_schema))]

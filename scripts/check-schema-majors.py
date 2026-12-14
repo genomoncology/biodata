@@ -11,8 +11,18 @@ from checked_in_schemas import schema_file, schema_nodes
 SCHEMAS = Path(__file__).resolve().parents[1] / "schemas"
 NON_STRUCTURAL = {
     "$defs",
+    "$id",
     "$comment", "title", "description", "default", "examples",
     "deprecated", "readOnly", "writeOnly", "x-enum-descriptions",
+}
+# Pre-1.0 schema families renamed without changing their wire shapes.
+RENAMED_FAMILIES = {
+    "biodata.coding": "biodata.framework-code",
+    "biodata.concept": "biodata.source-concept",
+    "biodata.identifier-int64": "biodata.source-identifier-int64",
+    "biodata.identifier-namespace": "biodata.source-identifier-namespace",
+    "biodata.identifier-nonzero-uint64": "biodata.source-identifier-nonzero-uint64",
+    "biodata.identifier-text": "biodata.source-identifier-text",
 }
 UNORDERED = {"enum", "required", "type"}
 COMBINATORS = {"allOf", "anyOf", "oneOf", "prefixItems"}
@@ -96,13 +106,23 @@ def schema_changes(before, after):
                         yield field
             elif left is MISSING or right is MISSING:
                 yield location
-            elif key == "$ref" and left == right and left.startswith("#/"):
-                pointer = left[1:]
-                visit = (pointer, allow_optional)
+            elif (
+                key == "$ref"
+                and isinstance(left, str)
+                and isinstance(right, str)
+                and left.startswith("#/")
+                and right.startswith("#/")
+            ):
+                old_pointer, new_pointer = left[1:], right[1:]
+                visit = (old_pointer, new_pointer, allow_optional)
                 if visit not in seen:
                     seen.add(visit)
-                    yield from compare(resolve(before, pointer), resolve(after, pointer),
-                                       pointer, allow_optional)
+                    yield from compare(
+                        resolve(before, old_pointer),
+                        resolve(after, new_pointer),
+                        new_pointer,
+                        allow_optional,
+                    )
             elif key in SUBSCHEMAS:
                 yield from compare(left, right, location, allow_optional and key not in {"not", "if"})
             elif key in COMBINATORS and len(left) == len(right):
@@ -120,7 +140,7 @@ def schema_changes(before, after):
     return compare(before, after, "")
 
 
-def check(baseline, current):
+def check(baseline, current, renamed_families=RENAMED_FAMILIES):
     invalid_references = list(reference_problems(baseline)) + list(reference_problems(current))
     if invalid_references:
         return invalid_references
@@ -133,11 +153,13 @@ def check(baseline, current):
     problems = []
     for schema_id, before in baseline.items():
         family, major = schema_id.split("/")
-        if schema_id in current:
-            paths = sorted(set(schema_changes(before, current[schema_id])))
+        current_family = renamed_families.get(family, family)
+        current_id = f"{current_family}/{major}"
+        if current_id in current:
+            paths = sorted(set(schema_changes(before, current[current_id])))
             if paths:
-                problems.append(f"{schema_id} needs a new major ID: {', '.join(paths)}")
-        elif latest.get(family, 0) <= int(major):
+                problems.append(f"{current_id} needs a new major ID: {', '.join(paths)}")
+        elif latest.get(current_family, 0) <= int(major):
             problems.append(f"{schema_id} is missing a replacement with a higher major ID")
     return problems
 

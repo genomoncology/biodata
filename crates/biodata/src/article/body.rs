@@ -1,6 +1,6 @@
 //! What an article's full-text record states in its body: its title and identifiers, its
 //! sections, tables and paragraphs, and the entries of its reference list.
-use crate::{Doi, Identifier, Markdown, Pmid, SourceText, Text};
+use crate::{Doi, Markdown, Pmid, SourceIdentifier, SourceText, Text};
 #[cfg(feature = "serde")]
 use serde::Serialize;
 
@@ -18,7 +18,7 @@ crate::serde_object::object_record! {
             feature = "serde",
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
-        pub identifiers: Box<[Identifier<Text>]>,
+        pub identifiers: Box<[SourceIdentifier<Text>]>,
     }
 }
 

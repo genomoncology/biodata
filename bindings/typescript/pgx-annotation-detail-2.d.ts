@@ -5,24 +5,12 @@
 type Def_ClinPgxAccession = string;
 /** A finite decimal that JSON can represent without losing its value to null. */
 type Def_FiniteNumber = number;
-/** A source-stated authority or an explicit unknown authority, represented by the string unknown. */
-type Def_IdentifierNamespace = string;
-/** Identifier paired with its issuing authority. The unknown namespace means no authority was stated. */
-type Def_Identifier_int64 = {
-  /**
-   * Identifier as supplied, preserving its scalar type and precision; a numeric
-   * identifier stays within the safe integer range.
-   */
-  "id": number;
-  /** Issuing authority as written. The literal unknown represents an unstated authority. */
-  "namespace": Def_IdentifierNamespace;
-};
 /** An allele and phenotype entry within a ClinPGx clinical annotation. */
 type Def_PgxAllelePhenotype = {
   /** Name of the allele in this annotation entry. */
   "allele"?: string | null;
   /** Published record identifier. */
-  "id": Def_Identifier_int64;
+  "id": Def_SourceIdentifier_int64;
   /** Flag indicating that the evidence is limited from ClinPGx's `limitedEvidence`. */
   "limitedEvidence"?: boolean | null;
   /** Trait or outcome linked to the named allele. */
@@ -35,7 +23,7 @@ type Def_PgxAnnotationHistory = {
   /** Text describing the history entry. */
   "description"?: string | null;
   /** Published record identifier. */
-  "id": Def_Identifier_int64;
+  "id": Def_SourceIdentifier_int64;
   /** Source category as text from ClinPGx's `type`. */
   "type"?: string | null;
   /** Integer revision number attached to this history entry. */
@@ -46,7 +34,7 @@ type Def_PgxCrossReference = {
   /** Web address supplied for the external cross-reference. */
   "_url"?: string | null;
   /** Published record identifier. */
-  "id": Def_Identifier_int64;
+  "id": Def_SourceIdentifier_int64;
   /** Label supplied for the external record. */
   "name"?: string | null;
   /** Name of the registry or database that owns the linked record. */
@@ -57,12 +45,12 @@ type Def_PgxCrossReference = {
 /** Numeric identifier for a diplotype attached to a ClinPGx location. */
 type Def_PgxDiplotypeReference = {
   /** Published record identifier. */
-  "id": Def_Identifier_int64;
+  "id": Def_SourceIdentifier_int64;
 };
 /** The term and optional qualifiers that ClinPGx uses for an evidence level. */
 type Def_PgxEvidenceTerm = {
   /** Published record identifier. */
-  "id": Def_Identifier_int64;
+  "id": Def_SourceIdentifier_int64;
   /** Name of the registry or database that owns the linked record. */
   "resource"?: string | null;
   /** List of raw synonym values. */
@@ -95,7 +83,7 @@ type Def_PgxLocation = {
   /** Haplotype references for this location. */
   "haplotypes"?: Array<Def_PgxObjectReference>;
   /** Published record identifier. */
-  "id": Def_Identifier_int64;
+  "id": Def_SourceIdentifier_int64;
   /** Other objects linked to this location from ClinPGx's `linkedObjects`. */
   "linkedObjects"?: Array<Def_PgxObjectReference>;
   /** Cross-reference to a RefSeq record from ClinPGx's `refSeqCrossReference`. */
@@ -124,6 +112,18 @@ type Def_PgxObjectReference = {
 };
 /** No element shape was captured for these empty arrays. Populated values require new source proof. */
 type Def_PgxUnobserved = never;
+/** A source-stated authority or an explicit unknown authority, represented by the string unknown. */
+type Def_SourceIdentifierNamespace = string;
+/** Identifier paired with its issuing authority. The unknown namespace means no authority was stated. */
+type Def_SourceIdentifier_int64 = {
+  /**
+   * Identifier as supplied, preserving its scalar type and precision; a numeric
+   * identifier stays within the safe integer range.
+   */
+  "id": number;
+  /** Issuing authority as written. The literal unknown represents an unstated authority. */
+  "namespace": Def_SourceIdentifierNamespace;
+};
 /** The full ClinPGx clinical annotation, including its evidence rating, related records and edit history. */
 export type PgxAnnotationDetail = {
   /** ClinPGx accession for the annotation from ClinPGx's `accessionId`. */
@@ -131,11 +131,11 @@ export type PgxAnnotationDetail = {
   /** Entries pairing alleles with their associated traits or outcomes from ClinPGx's `allelePhenotypes`. */
   "allelePhenotypes"?: Array<Def_PgxAllelePhenotype>;
   /** Numeric IDs of variant annotations marked as conflicting from ClinPGx's `conflictingVariantAnnotationIds`. */
-  "conflictingVariantAnnotationIds"?: Array<Def_Identifier_int64>;
+  "conflictingVariantAnnotationIds"?: Array<Def_SourceIdentifier_int64>;
   /** Dated changes recorded for the annotation. */
   "history"?: Array<Def_PgxAnnotationHistory>;
   /** Published record identifier. */
-  "id": Def_Identifier_int64;
+  "id": Def_SourceIdentifier_int64;
   /** Evidence rating assigned to the clinical annotation from ClinPGx's `levelOfEvidence`. */
   "levelOfEvidence"?: Def_PgxEvidenceTerm | null;
   /** The locus and related sequence records covered by the annotation. */

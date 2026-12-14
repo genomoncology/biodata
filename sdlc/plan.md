@@ -20,7 +20,7 @@ BioData is one free Rust crate of typed biomedical values that BioMCP and other 
 1. Reconcile the two crates on paper before code arrives. The record gives every public item a merge rule and proposes the architecture decisions below.
 2. When BioMCP's PM names its extraction commit, import both crates as snapshots and merge them by the record. From that commit until BioMCP switches, BioMCP leaves its crate alone.
 3. Each consumer switches to the merged crate in its own repository and proves its constraint above.
-4. Before BioMCP cuts its release candidate, the old repository is renamed and archived, this one takes the name `biodata` and becomes public with Ian's approval, and 1.0.0 is tagged. BioMCP 1.0 ships on it after Ian approves publication.
+4. While BioData remains unpublicized (`1.0.0-dev.1`), consumers pin an exact commit without waiting for a public BioData 1.0 tag ([ruling](decisions/2026-12-14-biodata-stays-unpublicized-for-now.md)). Before BioData's own public 1.0 release, settle the pre-1.0 architecture items below; then, with Ian's approval, rename and archive the old repository, publish this repository as `biodata`, cut the 1.0 schema baseline, and tag `1.0.0`.
 
 Code fixes before step 2 go to BioMCP's PM as asks, because BioMCP owns its crate until then.
 
@@ -43,6 +43,14 @@ Ian's rule: the first users are public datasets, experiments and papers that we 
 ## Checks
 
 `make gate`, run once per ticket through Relay (`relay ticket check`); focused builds use one combined `relay-job` per commit.
+
+## Architecture items to settle before BioData 1.0 (2026-12-14)
+
+Before tagging BioData 1.0 or publishing it externally ([ruling](decisions/2026-12-14-biodata-stays-unpublicized-for-now.md)):
+
+- Reader compatibility across builds and wire-open extensible enums, rather than requiring every caller to share one pinned revision for public APIs.
+- Stopping cascading schema major bumps caused by inlined shared definitions and additive open-enum values, before cutting the 1.0 schema baseline.
+- Deciding clinical record shape ownership across consumers and placing clinical values in their own crate rather than growing the core biomedical value crate into a clinical record model.
 
 ## After 1.0 (cross-project review, 2026-12-13)
 

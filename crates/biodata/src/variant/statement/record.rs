@@ -1,5 +1,5 @@
 //! A publisher's own entry: its identifier and a link to it.
-use crate::{IdentifierNamespace, Text};
+use crate::{SourceIdentifierNamespace, Text};
 #[cfg(feature = "serde")]
 use serde::Serialize;
 crate::serde_object::object_record! {
@@ -10,7 +10,7 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "schema", schemars(extend("x-identifier" = true)))]
     pub struct PublisherRecord {
         /// Issuing authority as written; the literal unknown means the publisher stated none.
-        pub namespace: IdentifierNamespace,
+        pub namespace: SourceIdentifierNamespace,
         /// Identifier the publisher assigns to the entry.
         pub id: Text,
         /// Link to the entry on the publisher's site.

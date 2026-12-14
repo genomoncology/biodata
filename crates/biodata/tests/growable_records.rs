@@ -105,7 +105,7 @@ fn author_records() -> Check {
         AuthorPaperExternalId { namespace } = bd::AuthorPaperExternalId::new("synthetic".parse()?, "TEST:1".parse()?);
         AuthorPaperHeader { paper_id } = bd::AuthorPaperHeader::new("0123456789abcdef0123456789abcdef01234567".parse()?);
         OrcidAssertionSource { source_orcid } = bd::OrcidAssertionSource::default();
-        OrcidExternalId { namespace } = bd::OrcidExternalId::new(bd::IdentifierNamespace::Unknown, "synthetic".parse()?);
+        OrcidExternalId { namespace } = bd::OrcidExternalId::new(bd::SourceIdentifierNamespace::Unknown, "synthetic".parse()?);
         OrcidWorkAssertion { put_code } = bd::OrcidWorkAssertion::new(1.try_into()?, bd::OrcidPublicVisibility::Public);
         OrcidWorkGroup { external_ids } = bd::OrcidWorkGroup::default();
     }
@@ -126,7 +126,7 @@ fn cell_line_records() -> Check {
     construct_and_match! {
         CellLineChemblRecord { id } = bd::CellLineChemblRecord::new(
             "CHEMBL1".parse()?,
-            bd::Identifier::new("synthetic".parse()?, 1),
+            bd::SourceIdentifier::new("synthetic".parse()?, 1),
             "CVCL_0001".parse()?
         );
         CellLineEntryDates { created } = bd::CellLineEntryDates::default();
@@ -547,7 +547,7 @@ fn gene_records() -> Check {
             "synthetic".parse()?,
             serde_json::from_str(r#"{"value":1.0,"unit":"nTPM"}"#)?
         );
-        CivicGene { id } = bd::CivicGene::new(bd::Identifier::new("synthetic".parse()?, 1));
+        CivicGene { id } = bd::CivicGene::new(bd::SourceIdentifier::new("synthetic".parse()?, 1));
         ClinGenActionabilityPair { outcome } = bd::ClinGenActionabilityPair::new(
             "synthetic".parse()?,
             "synthetic".parse()?,
@@ -617,15 +617,15 @@ fn gwas_records() -> Check {
 fn pathway_records() -> Check {
     construct_and_match! {
         Pathway { id } = bd::Pathway::new(bd::PathwayId::Reactome("R-HSA-1".parse()?), bd::PathwaySpecies::Human );
-        PathwayLiteratureRef { db_id } = bd::PathwayLiteratureRef::new(bd::Identifier::new("synthetic".parse()?, 1.try_into()?));
+        PathwayLiteratureRef { db_id } = bd::PathwayLiteratureRef::new(bd::SourceIdentifier::new("synthetic".parse()?, 1.try_into()?));
         PathwayMember { node_id } = bd::PathwayMember::new(
-            bd::PathwaySourceRef::new(bd::IdentifierNamespace::Unknown, "synthetic".parse()?),
+            bd::PathwaySourceRef::new(bd::SourceIdentifierNamespace::Unknown, "synthetic".parse()?),
             1
         );
-        PathwayParticipant { db_id } = bd::PathwayParticipant::new(bd::Identifier::new("synthetic".parse()?, 1.try_into()?));
+        PathwayParticipant { db_id } = bd::PathwayParticipant::new(bd::SourceIdentifier::new("synthetic".parse()?, 1.try_into()?));
         PathwayRef { id } = bd::PathwayRef::new("R-HSA-1".parse()?);
-        PathwaySourceRef { namespace } = bd::PathwaySourceRef::new(bd::IdentifierNamespace::Unknown, "synthetic".parse()?);
-        PathwaySummation { db_id } = bd::PathwaySummation::new(bd::Identifier::new("synthetic".parse()?, 1.try_into()?));
+        PathwaySourceRef { namespace } = bd::PathwaySourceRef::new(bd::SourceIdentifierNamespace::Unknown, "synthetic".parse()?);
+        PathwaySummation { db_id } = bd::PathwaySummation::new(bd::SourceIdentifier::new("synthetic".parse()?, 1.try_into()?));
     }
     Ok(())
 }
@@ -633,29 +633,29 @@ fn pathway_records() -> Check {
 #[test]
 fn pgx_records() -> Check {
     construct_and_match! {
-        PgxAllelePhenotype { id } = bd::PgxAllelePhenotype::new(bd::Identifier::new("synthetic".parse()?, 1));
-        PgxAnnotationDetail { id } = bd::PgxAnnotationDetail::new(bd::Identifier::new("synthetic".parse()?, 1), "PA1".parse()?);
-        PgxAnnotationHeader { id } = bd::PgxAnnotationHeader::new(bd::Identifier::new("synthetic".parse()?, 1), "PA1".parse()?);
-        PgxAnnotationHistory { id } = bd::PgxAnnotationHistory::new(bd::Identifier::new("synthetic".parse()?, 1));
+        PgxAllelePhenotype { id } = bd::PgxAllelePhenotype::new(bd::SourceIdentifier::new("synthetic".parse()?, 1));
+        PgxAnnotationDetail { id } = bd::PgxAnnotationDetail::new(bd::SourceIdentifier::new("synthetic".parse()?, 1), "PA1".parse()?);
+        PgxAnnotationHeader { id } = bd::PgxAnnotationHeader::new(bd::SourceIdentifier::new("synthetic".parse()?, 1), "PA1".parse()?);
+        PgxAnnotationHistory { id } = bd::PgxAnnotationHistory::new(bd::SourceIdentifier::new("synthetic".parse()?, 1));
         PgxAnnotationReference { obj_cls } = bd::PgxAnnotationReference::new("synthetic".into(), "PA1".parse()?);
-        PgxCrossReference { id } = bd::PgxCrossReference::new(bd::Identifier::new("synthetic".parse()?, 1));
-        PgxDiplotypeReference { id } = bd::PgxDiplotypeReference::new(bd::Identifier::new("synthetic".parse()?, 1));
+        PgxCrossReference { id } = bd::PgxCrossReference::new(bd::SourceIdentifier::new("synthetic".parse()?, 1));
+        PgxDiplotypeReference { id } = bd::PgxDiplotypeReference::new(bd::SourceIdentifier::new("synthetic".parse()?, 1));
         PgxDiplotypeResult { genesymbol } = bd::PgxDiplotypeResult::new("TEST1".parse()?, "synthetic".into());
         PgxDrugIdentity { name } = bd::PgxDrugIdentity::new("synthetic".into());
         PgxDrugRecommendation { id } = bd::PgxDrugRecommendation::new(
-            bd::Identifier::new("synthetic".parse()?, 1),
+            bd::SourceIdentifier::new("synthetic".parse()?, 1),
             "TEST:1".parse()?,
             Default::default()
         );
-        PgxEvidenceTerm { id } = bd::PgxEvidenceTerm::new(bd::Identifier::new("synthetic".parse()?, 1));
+        PgxEvidenceTerm { id } = bd::PgxEvidenceTerm::new(bd::SourceIdentifier::new("synthetic".parse()?, 1));
         PgxGeneIdentity { symbol } = bd::PgxGeneIdentity::new("TEST1".parse()?);
         PgxGuidelineGene { url } = bd::PgxGuidelineGene::new("TEST1".parse()?);
         PgxGuidelineReference { guideline_name } = bd::PgxGuidelineReference::new("synthetic".into());
-        PgxLocation { id } = bd::PgxLocation::new(bd::Identifier::new("synthetic".parse()?, 1));
+        PgxLocation { id } = bd::PgxLocation::new(bd::SourceIdentifier::new("synthetic".parse()?, 1));
         PgxObjectReference { obj_cls } = bd::PgxObjectReference::new("PA1".parse()?);
-        PgxPair { pairid } = bd::PgxPair::new(bd::Identifier::new("synthetic".parse()?, 1), "TEST1".parse()?);
+        PgxPair { pairid } = bd::PgxPair::new(bd::SourceIdentifier::new("synthetic".parse()?, 1), "TEST1".parse()?);
         PgxRecommendation { recommendationid } = bd::PgxRecommendation::new(
-            bd::Identifier::new("synthetic".parse()?, 1),
+            bd::SourceIdentifier::new("synthetic".parse()?, 1),
             Default::default()
         );
     }
@@ -757,7 +757,7 @@ fn protein_records() -> Check {
 #[test]
 fn source_identifier_records() -> Check {
     construct_and_match! {
-        Identifier { namespace } = bd::Identifier::new("synthetic".parse()?, 1);
+        SourceIdentifier { namespace } = bd::SourceIdentifier::new("synthetic".parse()?, 1);
     }
     Ok(())
 }
@@ -780,7 +780,7 @@ fn source_shapes_records() -> Check {
             1,
             bd::Attribution::new("synthetic".parse()?)
         );
-        ConditionCount { condition } = bd::ConditionCount::new(bd::Concept::new("synthetic".parse()?), 1);
+        ConditionCount { condition } = bd::ConditionCount::new(bd::SourceConcept::new("synthetic".parse()?), 1);
         Method { label } = bd::Method::new("synthetic".parse()?);
     }
     Ok(())
@@ -833,14 +833,14 @@ fn trial_detail_records() -> Check {
         TrialArm { label } = bd::TrialArm::default();
         TrialDate { date } = bd::TrialDate::new(bd::PublisherDate::from_text("2026-01"));
         TrialEligibility { minimum_age } = bd::TrialEligibility::default();
-        TrialIdentifier { namespace } = bd::TrialIdentifier::new(bd::Identifier::new(
+        TrialIdentifier { namespace } = bd::TrialIdentifier::new(bd::SourceIdentifier::new(
             "synthetic".parse()?,
             "synthetic".parse()?
         ));
         TrialIntervention { name } = bd::TrialIntervention::default();
         TrialOutcome { kind } = bd::TrialOutcome::new(bd::TrialOutcomeKind::Primary);
         TrialProtocol { id } = bd::TrialProtocol::new(
-            bd::Identifier::new("synthetic".parse()?, "synthetic".parse()?),
+            bd::SourceIdentifier::new("synthetic".parse()?, "synthetic".parse()?),
             bd::TrialProtocolSummary::default()
         );
         TrialProtocolSummary { title } = bd::TrialProtocolSummary::default();
@@ -998,17 +998,17 @@ fn variant_statement_records() -> Check {
             bd::Attribution::new("synthetic".parse()?)
         ));
         CivicMember { record } = bd::CivicMember::new(bd::PublisherRecord::new(
-            bd::IdentifierNamespace::Unknown,
+            bd::SourceIdentifierNamespace::Unknown,
             "synthetic".parse()?
         ));
         CivicNativeClaim { classification } = bd::CivicNativeClaim::new(bd::Attribution::new("synthetic".parse()?));
         CivicProfile { record } = bd::CivicProfile::new(bd::PublisherRecord::new(
-            bd::IdentifierNamespace::Unknown,
+            bd::SourceIdentifierNamespace::Unknown,
             "synthetic".parse()?
         ));
         CivicProfileName { id } = bd::CivicProfileName::new("synthetic".parse()?);
         CivicStatement { statement_unmapped } = bd::CivicStatement::new(bd::PublisherRecord::new(
-            bd::IdentifierNamespace::Unknown,
+            bd::SourceIdentifierNamespace::Unknown,
             "synthetic".parse()?
         ));
         CivicTherapy { id } = bd::CivicTherapy::default();
@@ -1025,11 +1025,11 @@ fn variant_statement_records() -> Check {
         ClinvarHaplotypeMember { id } = bd::ClinvarHaplotypeMember::new(bd::ClinVarVariationId::new(1)?, "1".parse()?);
         ClinvarIncluded { record } = bd::ClinvarIncluded::new("VCV000000001".parse()?, Box::default());
         ClinvarVariationTitle { label } = bd::ClinvarVariationTitle::default();
-        Concept { id } = bd::Concept::new("synthetic".parse()?);
+        SourceConcept { id } = bd::SourceConcept::new("synthetic".parse()?);
         CuratedImplication { level } = bd::CuratedImplication::default();
         CuratedVariant { hugo_symbol } = bd::CuratedVariant::default();
         DrugConcept { id } = bd::DrugConcept::default();
-        PublisherRecord { namespace } = bd::PublisherRecord::new(bd::IdentifierNamespace::Unknown, "synthetic".parse()?);
+        PublisherRecord { namespace } = bd::PublisherRecord::new(bd::SourceIdentifierNamespace::Unknown, "synthetic".parse()?);
         SourceReference { role } = bd::SourceReference::new(
             bd::SourceReferenceRole::ClassificationSupport,
             bd::SourceReferenceSystem::Pubmed,
@@ -1056,14 +1056,14 @@ fn optional_publisher_fields_remain_writable_and_matchable() -> Check {
         term.codings.is_empty(),
         "the omitted coding list starts empty"
     );
-    term.codings = Box::new([bd::Coding::ClinvarClassificationType(
+    term.codings = Box::new([bd::FrameworkCode::ClinvarClassificationType(
         bd::ClinvarClassificationCode::GERMLINE,
     )]);
     let bd::Term { label, codings, .. } = term;
     assert_eq!(label.as_str(), "synthetic term");
     assert!(matches!(
         codings.as_ref(),
-        [bd::Coding::ClinvarClassificationType(code)] if *code == bd::ClinvarClassificationCode::GERMLINE
+        [bd::FrameworkCode::ClinvarClassificationType(code)] if *code == bd::ClinvarClassificationCode::GERMLINE
     ));
 
     let default = bd::CuratedImplication::default();

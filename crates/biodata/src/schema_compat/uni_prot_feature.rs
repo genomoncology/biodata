@@ -15,7 +15,7 @@ impl JsonSchema for crate::UniProtFeature {
         let _ = generator.subschema_for::<crate::ClingenLowPenetrance2024Code>();
         let _ = generator.subschema_for::<crate::AlleleOrigin>();
         let _ = generator.subschema_for::<crate::ReviewStatus>();
-        let _ = generator.subschema_for::<crate::Coding>();
+        let _ = generator.subschema_for::<crate::FrameworkCode>();
         let _ = generator.subschema_for::<crate::OncokbLevelCode>();
         let _ = generator.subschema_for::<crate::OncokbOncogenicityCode>();
         let _ = generator.subschema_for::<crate::Term>();

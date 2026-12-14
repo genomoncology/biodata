@@ -312,7 +312,7 @@ crate::serde_object::object_record! {
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub term: Option<crate::Concept>,
+        pub term: Option<crate::SourceConcept>,
         /// Reported MedDRA version for the reaction term as text from FDA FAERS's `reactionmeddraversionpt`.
         #[cfg_attr(
             feature = "serde",

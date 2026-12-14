@@ -1,6 +1,6 @@
 //! Neutral consequence and gene extent values.
 use crate::{
-    Accession, AlleleKey, Attribution, Coding, GeneRef, GenomicInterval, HgvsText, Region,
+    Accession, AlleleKey, Attribution, FrameworkCode, GeneRef, GenomicInterval, HgvsText, Region,
 };
 
 /// A Sequence Ontology term with the fixed `so` coding system.
@@ -134,7 +134,7 @@ pub struct TranscriptConsequence {
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     gene: Option<GeneRef>,
     /// Nonempty list of distinct Sequence Ontology consequence codes.
-    consequences: Vec<Coding>,
+    consequences: Vec<FrameworkCode>,
     /// HGVS expression for the coding change as reported by the source.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     coding_hgvs: Option<HgvsText>,
@@ -152,7 +152,7 @@ impl TranscriptConsequence {
     pub fn new(
         transcript: Accession,
         gene: Option<GeneRef>,
-        consequences: Vec<Coding>,
+        consequences: Vec<FrameworkCode>,
         coding_hgvs: Option<HgvsText>,
         protein_hgvs: Option<HgvsText>,
         region: Option<Region>,
@@ -166,7 +166,7 @@ impl TranscriptConsequence {
         }
         if consequences
             .iter()
-            .any(|code| !matches!(code, Coding::So(crate::SoCode::Consequence(_))))
+            .any(|code| !matches!(code, FrameworkCode::So(crate::SoCode::Consequence(_))))
         {
             return Err(ConsequenceError::NotSo);
         }
@@ -199,7 +199,7 @@ impl TranscriptConsequence {
     }
 
     /// Source SO codings, without a severity order.
-    pub fn consequences(&self) -> &[Coding] {
+    pub fn consequences(&self) -> &[FrameworkCode] {
         &self.consequences
     }
 
@@ -248,7 +248,7 @@ impl std::error::Error for ConsequenceError {}
 struct TranscriptConsequenceFields {
     transcript: Accession,
     gene: Option<GeneRef>,
-    consequences: Vec<Coding>,
+    consequences: Vec<FrameworkCode>,
     coding_hgvs: Option<HgvsText>,
     protein_hgvs: Option<HgvsText>,
     region: Option<Region>,

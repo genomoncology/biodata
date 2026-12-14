@@ -13,7 +13,7 @@ pub use protein::{
     Distance, Extension, ProteinChange, ProteinCode, ProteinRange, ProteinRangeError, ProteinSite,
 };
 
-use crate::outcome::{Code, Parsed};
+use crate::outcome::{Parsed, RefusalCode};
 use crate::parse::{Expect, Input, Result, run, step};
 use crate::value::{Accession, GeneSymbol, accession, gene_symbol_prefix};
 use std::fmt;
@@ -91,11 +91,11 @@ pub enum HgvsCode {
 }
 
 const REFERENCE: Expect = Expect {
-    code: Code::Hgvs(HgvsCode::ReferenceInvalid),
+    code: RefusalCode::Hgvs(HgvsCode::ReferenceInvalid),
     label: "reference",
 };
 const MOLECULE: Expect = Expect {
-    code: Code::Hgvs(HgvsCode::MoleculeInvalid),
+    code: RefusalCode::Hgvs(HgvsCode::MoleculeInvalid),
     label: "molecule",
 };
 

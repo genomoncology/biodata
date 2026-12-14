@@ -1,5 +1,5 @@
 //! Publisher detail of a ClinVar or ClinGen assertion that the shared statement cannot hold.
-use super::{Concept, Curie};
+use super::{Curie, SourceConcept};
 use crate::{Pmid, PublisherDate, SourceGeneRef, SourceText, Text};
 #[cfg(feature = "serde")]
 use serde::Serialize;
@@ -318,8 +318,8 @@ crate::serde_object::object_record! {
 
 impl AssertionCondition {
     /// The condition as a shared concept, which exists only when the publisher gave a label.
-    pub fn concept(&self) -> Option<Concept> {
-        self.label.clone().map(|label| Concept {
+    pub fn concept(&self) -> Option<SourceConcept> {
+        self.label.clone().map(|label| SourceConcept {
             id: self.id.clone(),
             label,
         })

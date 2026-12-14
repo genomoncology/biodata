@@ -1,31 +1,5 @@
 {
   "$defs": {
-    "IdentifierNamespace": {
-      "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
-      "maxLength": 1048576,
-      "minLength": 1,
-      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
-      "type": "string"
-    },
-    "Identifier_Text": {
-      "description": "Identifier paired with its issuing authority. The unknown namespace means no authority was stated.",
-      "properties": {
-        "id": {
-          "$ref": "#/$defs/Text",
-          "description": "Identifier as supplied, preserving its scalar type and precision; a numeric\nidentifier stays within the safe integer range."
-        },
-        "namespace": {
-          "$ref": "#/$defs/IdentifierNamespace",
-          "description": "Issuing authority as written. The literal unknown represents an unstated authority."
-        }
-      },
-      "required": [
-        "namespace",
-        "id"
-      ],
-      "type": "object",
-      "x-identifier": true
-    },
     "Markdown": {
       "description": "Nonempty source Markdown retains LF, CR and tab formatting; unsafe controls use visible escapes. The parser additionally rejects whitespace-only values.",
       "format": "markdown",
@@ -66,6 +40,32 @@
         }
       ],
       "description": "A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read."
+    },
+    "SourceIdentifierNamespace": {
+      "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "SourceIdentifier_Text": {
+      "description": "Identifier paired with its issuing authority. The unknown namespace means no authority was stated.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Text",
+          "description": "Identifier as supplied, preserving its scalar type and precision; a numeric\nidentifier stays within the safe integer range."
+        },
+        "namespace": {
+          "$ref": "#/$defs/SourceIdentifierNamespace",
+          "description": "Issuing authority as written. The literal unknown represents an unstated authority."
+        }
+      },
+      "required": [
+        "namespace",
+        "id"
+      ],
+      "type": "object",
+      "x-identifier": true
     },
     "Text": {
       "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
@@ -166,7 +166,7 @@
           "description": "Type reported by the publisher, when provided."
         },
         "namespace": {
-          "$ref": "#/$defs/IdentifierNamespace",
+          "$ref": "#/$defs/SourceIdentifierNamespace",
           "description": "Name of the issuing authority as supplied, or unknown if the authority was unstated."
         }
       },
@@ -237,7 +237,7 @@
       ]
     },
     "id": {
-      "$ref": "#/$defs/Identifier_Text",
+      "$ref": "#/$defs/SourceIdentifier_Text",
       "description": "Primary identifier in the publisher's registry."
     },
     "interventions": {

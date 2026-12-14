@@ -1,6 +1,6 @@
 //! Cytogenetic catalog forms reuse ISCN chromosomes, bands and events.
 use super::{AlterationCode, Kind};
-use crate::Code;
+use crate::RefusalCode;
 use crate::iscn::{self, Arm, Chromosome};
 use crate::parse::{Expect, Input, Result, decimal, refuse, step};
 use std::fmt;
@@ -85,7 +85,7 @@ text_table!(CountKind, "The subject of an aberration count.", Caseless, {
 text_table!(CopyChange, "A stated copy change.", Caseless, { Gain => "Gain", Loss => "Loss"});
 
 const CYTO: Expect = Expect {
-    code: Code::Alteration(AlterationCode::CytogeneticInvalid),
+    code: RefusalCode::Alteration(AlterationCode::CytogeneticInvalid),
     label: "cytogenetic alteration",
 };
 
@@ -114,7 +114,7 @@ fn somy(input: &mut Input<'_>) -> Result<Cytogenetic> {
         });
     }
     opt(refuse::<_, ()>(
-        Code::Alteration(AlterationCode::CytogeneticInvalid),
+        RefusalCode::Alteration(AlterationCode::CytogeneticInvalid),
         Caseless("Loss of "),
     ))
     .parse_next(input)?;
@@ -190,12 +190,12 @@ fn standalone(input: &mut Input<'_>) -> Result<Cytogenetic> {
     step(input)?;
     // Numeric prefixes with a comma name a whole karyotype, outside alteration shorthand.
     opt(refuse::<_, ()>(
-        Code::Alteration(AlterationCode::KaryotypeUnsupported),
+        RefusalCode::Alteration(AlterationCode::KaryotypeUnsupported),
         (winnow::ascii::digit1, ','),
     ))
     .parse_next(input)?;
     opt(refuse::<_, ()>(
-        Code::Alteration(AlterationCode::ChromosomeUnsupported),
+        RefusalCode::Alteration(AlterationCode::ChromosomeUnsupported),
         (
             one_of(['+', '-', '−']),
             peek((iscn::chromosome, super::end_change)),
@@ -205,7 +205,7 @@ fn standalone(input: &mut Input<'_>) -> Result<Cytogenetic> {
     iscn::event_start(input)?;
     // The wildcard refusal must not conceal a malformed band in the chromosome list.
     opt(refuse::<_, ()>(
-        Code::Alteration(AlterationCode::CytogeneticInvalid),
+        RefusalCode::Alteration(AlterationCode::CytogeneticInvalid),
         take_until(1.., ")").verify(|list: &str| {
             list.split_once('(')
                 .is_some_and(|(_, chromosomes)| chromosomes.contains(['p', 'q']))

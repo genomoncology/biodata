@@ -28,7 +28,7 @@ pub enum Outcome<T> {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Refusal {
     /// The stable code. Its last word fixes the outcome.
-    pub code: Code,
+    pub code: RefusalCode,
     /// The bytes the refusal points at.
     pub span: Option<Span>,
     /// What the grammar expected at the span.
@@ -47,9 +47,9 @@ pub struct Span {
 /// A stable refusal code, named `notation.construct.outcome`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[non_exhaustive]
-pub enum Code {
+pub enum RefusalCode {
     /// Raised before or around any grammar.
-    Input(InputCode),
+    Input(InputRefusalCode),
     /// Raised by checked reference accession text.
     Accession(crate::value::AccessionCode),
     /// Raised by the HGVS reference and molecule grammar.
@@ -66,7 +66,7 @@ pub enum Code {
 
 crate::table::codes! {
 /// Refusals of the input as a whole.
-pub enum InputCode {
+pub enum InputRefusalCode {
     /// The canonical spelling exceeds the input budget.
     RenderLengthLimit => "input.render_length.limit",
     /// The text is longer than [`crate::MAX_LEN`] bytes.
@@ -80,7 +80,7 @@ pub enum InputCode {
 }
 }
 
-impl Code {
+impl RefusalCode {
     pub(crate) fn is_limit(self) -> bool {
         self.name().ends_with(".limit")
     }

@@ -7,7 +7,7 @@
 )]
 use biodata::alteration::Decimal;
 use biodata::safe_integer::{MAX, REFUSAL};
-use biodata::{GnomadCounts, Identifier, ScientificPValue, Text};
+use biodata::{GnomadCounts, ScientificPValue, SourceIdentifier, Text};
 use serde::{Serialize, de::DeserializeOwned};
 use serde_json::{Value, json};
 use std::num::NonZeroU64;
@@ -130,45 +130,45 @@ fn identifiers_use_the_same_safe_range_on_read_and_write() -> Check {
     let signed_max = i64::try_from(MAX)?;
     for id in [-signed_max, signed_max] {
         assert_round_trip(
-            &Identifier::new(namespace.clone(), id),
+            &SourceIdentifier::new(namespace.clone(), id),
             json!({"namespace": "unknown", "id": id}),
         )?;
     }
     for id in [-signed_max - 1, signed_max + 1] {
         assert_refused(
-            &Identifier::new(namespace.clone(), id),
+            &SourceIdentifier::new(namespace.clone(), id),
             json!({"namespace": "unknown", "id": id}),
         );
     }
     assert_round_trip(
-        &Identifier::new(namespace.clone(), MAX),
+        &SourceIdentifier::new(namespace.clone(), MAX),
         json!({"namespace": "unknown", "id": MAX}),
     )?;
     assert_refused(
-        &Identifier::new(namespace.clone(), MAX + 1),
+        &SourceIdentifier::new(namespace.clone(), MAX + 1),
         json!({"namespace": "unknown", "id": MAX + 1}),
     );
 
     assert_round_trip(
-        &Identifier::new(namespace.clone(), NonZeroU64::try_from(MAX)?),
+        &SourceIdentifier::new(namespace.clone(), NonZeroU64::try_from(MAX)?),
         json!({"namespace": "unknown", "id": MAX}),
     )?;
     assert_refused(
-        &Identifier::new(namespace.clone(), NonZeroU64::try_from(MAX + 1)?),
+        &SourceIdentifier::new(namespace.clone(), NonZeroU64::try_from(MAX + 1)?),
         json!({"namespace": "unknown", "id": MAX + 1}),
     );
 
     assert_round_trip(
-        &Identifier::new(namespace.clone(), Box::<[u64]>::from([0, MAX])),
+        &SourceIdentifier::new(namespace.clone(), Box::<[u64]>::from([0, MAX])),
         json!({"namespace": "unknown", "id": [0, MAX]}),
     )?;
     assert_refused(
-        &Identifier::new(namespace.clone(), Box::<[u64]>::from([0, MAX + 1])),
+        &SourceIdentifier::new(namespace.clone(), Box::<[u64]>::from([0, MAX + 1])),
         json!({"namespace": "unknown", "id": [0, MAX + 1]}),
     );
 
     assert_round_trip(
-        &Identifier::new(namespace, Text::new("9007199254740993")?),
+        &SourceIdentifier::new(namespace, Text::new("9007199254740993")?),
         json!({"namespace": "unknown", "id": "9007199254740993"}),
     )
 }

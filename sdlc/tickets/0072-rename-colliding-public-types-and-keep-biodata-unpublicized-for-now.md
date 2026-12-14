@@ -1,6 +1,7 @@
 # 0072 — Rename colliding public types and keep BioData unpublicized for now
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 25349cfdd9044d0d6e09908679a9d88e65ad5d51
 
 ## Outcome
 

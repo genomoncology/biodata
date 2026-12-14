@@ -4,7 +4,7 @@ use super::{
     IscnCode, Item, Karyotype, Mixture, RearrangementKind, SexChromosome, Sign, Site, SiteKind,
     observation, structure,
 };
-use crate::Code;
+use crate::RefusalCode;
 use crate::parse::{Expect, Input, Result, decimal, refuse, reject, step};
 use structure::{derivative, marker, neo, rearrangement};
 use winnow::Parser;
@@ -14,7 +14,7 @@ use winnow::token::{one_of, take_while};
 
 fn expect(code: IscnCode, label: &'static str) -> Expect {
     Expect {
-        code: Code::Iscn(code),
+        code: RefusalCode::Iscn(code),
         label,
     }
 }
@@ -23,9 +23,9 @@ pub(super) fn iscn(input: &mut Input<'_>) -> Result<Karyotype> {
     step(input)?;
     alt((
         observation::unsupported,
-        refuse(Code::Iscn(IscnCode::MixtureUnsupported), "end "),
+        refuse(RefusalCode::Iscn(IscnCode::MixtureUnsupported), "end "),
         refuse(
-            Code::Iscn(IscnCode::EventUnsupported),
+            RefusalCode::Iscn(IscnCode::EventUnsupported),
             alt(((RearrangementKind::parse, '(').void(), unsupported_event)),
         ),
         karyotype,
@@ -93,7 +93,7 @@ fn clone(input: &mut Input<'_>) -> Result<Clone> {
     .parse_next(input)?;
     ','.parse_next(input)?;
     opt(refuse::<_, ()>(
-        Code::Iscn(IscnCode::CompositeUnsupported),
+        RefusalCode::Iscn(IscnCode::CompositeUnsupported),
         digit1,
     ))
     .parse_next(input)?;
@@ -124,7 +124,7 @@ fn clone(input: &mut Input<'_>) -> Result<Clone> {
     let cells = opt(cells).parse_next(input)?;
     if cells.is_some() {
         opt(refuse::<_, ()>(
-            Code::Iscn(IscnCode::CompositeUnsupported),
+            RefusalCode::Iscn(IscnCode::CompositeUnsupported),
             alt((',', '[')),
         ))
         .parse_next(input)?;
@@ -262,7 +262,10 @@ fn item(input: &mut Input<'_>, sign: Option<&Sign>) -> Result<Item> {
         derivative.map(Item::Derivative),
         neo.map(Item::Neo),
         marker,
-        refuse(Code::Iscn(IscnCode::EventUnsupported), unsupported_event),
+        refuse(
+            RefusalCode::Iscn(IscnCode::EventUnsupported),
+            unsupported_event,
+        ),
         rearrangement.map(Item::Rearrangement),
         chromosome.map(Item::Whole),
     ))
@@ -288,7 +291,7 @@ fn unsupported_event(input: &mut Input<'_>) -> Result<()> {
 
 pub(super) fn detailed<T>(input: &mut Input<'_>) -> Result<T> {
     refuse(
-        Code::Iscn(IscnCode::DetailedUnsupported),
+        RefusalCode::Iscn(IscnCode::DetailedUnsupported),
         alt(("::", "→", "->")),
     )
     .parse_next(input)
@@ -300,7 +303,7 @@ pub(crate) fn chromosome(input: &mut Input<'_>) -> Result<Chromosome> {
         'X'.value(Chromosome::X),
         'Y'.value(Chromosome::Y),
         '?'.value(Chromosome::Unknown),
-        refuse(Code::Iscn(IscnCode::ChromosomeUnsupported), 'v'),
+        refuse(RefusalCode::Iscn(IscnCode::ChromosomeUnsupported), 'v'),
         decimal
             .verify(|n: &u8| (1..=22).contains(n))
             .map(Chromosome::Autosome),

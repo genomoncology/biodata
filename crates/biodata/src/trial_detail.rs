@@ -1,6 +1,7 @@
 //! Source-preserving registry protocol records; no clinical interpretation.
 use crate::{
-    Identifier, IdentifierNamespace, Markdown, PublisherDate, Text, TrialEnrollment, TrialSex,
+    Markdown, PublisherDate, SourceIdentifier, SourceIdentifierNamespace, Text, TrialEnrollment,
+    TrialSex,
 };
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};
@@ -13,7 +14,7 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "schema", schemars(extend("x-identifier" = true)))]
     pub struct TrialIdentifier {
         /// Name of the issuing authority as supplied, or unknown if the authority was unstated.
-        pub namespace: IdentifierNamespace,
+        pub namespace: SourceIdentifierNamespace,
         /// Identifier assigned by that authority, with the original scalar type preserved.
         pub id: Text,
         /// Type reported by the publisher, when provided.
@@ -23,7 +24,7 @@ crate::serde_object::object_record! {
 }
 impl TrialIdentifier {
     /// Store a namespaced identifier from the publisher.
-    pub fn new(identifier: Identifier<Text>) -> Self {
+    pub fn new(identifier: SourceIdentifier<Text>) -> Self {
         Self {
             namespace: identifier.namespace,
             id: identifier.id,
@@ -109,7 +110,7 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct TrialProtocol {
         /// Primary identifier in the publisher's registry.
-        pub id: Identifier<Text>,
+        pub id: SourceIdentifier<Text>,
         /// Titles, status, phases, sponsor and key dates.
         #[cfg_attr(feature = "serde", serde(flatten))]
         pub summary: TrialProtocolSummary,

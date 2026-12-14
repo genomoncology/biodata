@@ -1,6 +1,6 @@
 //! ChEMBL cell records joined to Cellosaurus accessions.
 use super::{CellosaurusAccession, ChemblCellId};
-use crate::{Identifier, Text};
+use crate::{SourceIdentifier, Text};
 #[cfg(feature = "serde")]
 use serde::Serialize;
 crate::serde_object::object_record! {
@@ -12,7 +12,7 @@ crate::serde_object::object_record! {
         /// ChEMBL cell ID, never a compound or target.
         pub id: ChemblCellId,
         /// ChEMBL's separate integer cell record number.
-        pub cell_id: Identifier<u64>,
+        pub cell_id: SourceIdentifier<u64>,
         /// Cellosaurus accession that ChEMBL states for this cell.
         pub cellosaurus_id: CellosaurusAccession,
         /// ChEMBL display name, never used to join records.

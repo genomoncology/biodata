@@ -1,29 +1,5 @@
 {
   "$defs": {
-    "Concept": {
-      "description": "One source concept with its optional ontology identifier.",
-      "properties": {
-        "id": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Curie"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "description": "Source-stated concept identifier."
-        },
-        "label": {
-          "$ref": "#/$defs/Text",
-          "description": "Name used for the concept in the source, which can be supplied without an identifier."
-        }
-      },
-      "required": [
-        "label"
-      ],
-      "type": "object"
-    },
     "Curie": {
       "description": "Checked prefix:local ontology identifier.",
       "pattern": "^[A-Za-z0-9_.-]+:[^:/\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\x00-\\x1f\\x7f-\\x9f][^:\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\x00-\\x1f\\x7f-\\x9f]*$",
@@ -510,7 +486,7 @@
         "term": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Concept"
+              "$ref": "#/$defs/SourceConcept"
             },
             {
               "type": "null"
@@ -804,6 +780,30 @@
       "description": "Opaque published digits with source carried separately, never a prefixed wrapper.",
       "pattern": "^[0-9]+$",
       "type": "string"
+    },
+    "SourceConcept": {
+      "description": "One source concept with its optional ontology identifier.",
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Curie"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source-stated concept identifier."
+        },
+        "label": {
+          "$ref": "#/$defs/Text",
+          "description": "Name used for the concept in the source, which can be supplied without an identifier."
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "type": "object"
     },
     "Text": {
       "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",

@@ -94,7 +94,7 @@
           "description": "Whole trait wording the ontology gives the term."
         },
         "namespace": {
-          "$ref": "#/$defs/IdentifierNamespace",
+          "$ref": "#/$defs/SourceIdentifierNamespace",
           "description": "Ontology that issued the term, such as `EFO`; `unknown` when the term's spelling states none."
         }
       },
@@ -104,13 +104,6 @@
       ],
       "type": "object",
       "x-identifier": true
-    },
-    "IdentifierNamespace": {
-      "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
-      "maxLength": 1048576,
-      "minLength": 1,
-      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
-      "type": "string"
     },
     "ScientificPValue": {
       "description": "Exact normalized scientific p value; no floating-point conversion is used.",
@@ -133,6 +126,13 @@
         "exponent"
       ],
       "type": "object"
+    },
+    "SourceIdentifierNamespace": {
+      "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
     },
     "Text": {
       "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",

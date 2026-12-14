@@ -54,7 +54,7 @@ impl fmt::Display for CodingError {
 
 impl std::error::Error for CodingError {}
 
-impl crate::Coding {
+impl crate::FrameworkCode {
     /// Exact wire system name.
     pub const fn system(self) -> &'static str {
         match self {

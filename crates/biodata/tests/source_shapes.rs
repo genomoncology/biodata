@@ -60,7 +60,7 @@ fn source_claim_and_counts_keep_stated_qualifiers() {
     statement.status = Some(Term::new(Text::new("flagged").unwrap()));
     statement.predicate = Some(Predicate::IsCausalFor);
     statement.citations = Box::new([Pmid::new(123456).unwrap()]);
-    let mut condition = biodata::Concept::new(Text::new("condition").unwrap());
+    let mut condition = biodata::SourceConcept::new(Text::new("condition").unwrap());
     condition.id = Some("MONDO:0005105".parse().unwrap());
     statement.condition = Some(condition);
     let wire = serde_json::to_value(&statement).unwrap();

@@ -1,6 +1,6 @@
 //! GWAS Catalog association, study, locus and ancestry records, kept as the Catalog states them.
 use super::{GwasAssociationId, GwasStudyId, GwasTraitId, ScientificPValue};
-use crate::{FiniteNumber, IdentifierNamespace, Pmid, Text};
+use crate::{FiniteNumber, Pmid, SourceIdentifierNamespace, Text};
 #[cfg(feature = "serde")]
 use serde::Serialize;
 
@@ -120,7 +120,7 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "schema", schemars(extend("x-identifier" = true)))]
     pub struct GwasTrait {
         /// Ontology that issued the term, such as `EFO`; `unknown` when the term's spelling states none.
-        pub namespace: IdentifierNamespace,
+        pub namespace: SourceIdentifierNamespace,
         /// Ontology term spelled as the Catalog writes it, such as `EFO_0000305`.
         pub id: Text,
         /// Whole trait wording the ontology gives the term.

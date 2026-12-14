@@ -2,23 +2,23 @@
 // biodata.pgx-allele-phenotype/2
 
 /** A source-stated authority or an explicit unknown authority, represented by the string unknown. */
-type Def_IdentifierNamespace = string;
+type Def_SourceIdentifierNamespace = string;
 /** Identifier paired with its issuing authority. The unknown namespace means no authority was stated. */
-type Def_Identifier_int64 = {
+type Def_SourceIdentifier_int64 = {
   /**
    * Identifier as supplied, preserving its scalar type and precision; a numeric
    * identifier stays within the safe integer range.
    */
   "id": number;
   /** Issuing authority as written. The literal unknown represents an unstated authority. */
-  "namespace": Def_IdentifierNamespace;
+  "namespace": Def_SourceIdentifierNamespace;
 };
 /** An allele and phenotype entry within a ClinPGx clinical annotation. */
 export type PgxAllelePhenotype = {
   /** Name of the allele in this annotation entry. */
   "allele"?: string | null;
   /** Published record identifier. */
-  "id": Def_Identifier_int64;
+  "id": Def_SourceIdentifier_int64;
   /** Flag indicating that the evidence is limited from ClinPGx's `limitedEvidence`. */
   "limitedEvidence"?: boolean | null;
   /** Trait or outcome linked to the named allele. */

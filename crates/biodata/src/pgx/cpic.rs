@@ -39,7 +39,7 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct PgxPair {
         /// Numeric identifier for the gene-drug pair.
-        pub pairid: crate::Identifier<i64>,
+        pub pairid: crate::SourceIdentifier<i64>,
         /// Drug identifier in prefix:local form.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub drugid: Option<Curie>,
@@ -85,7 +85,7 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct PgxRecommendation {
         /// Numeric recommendation identifier.
-        pub recommendationid: crate::Identifier<i64>,
+        pub recommendationid: crate::SourceIdentifier<i64>,
         /// Gene result CPIC matches to select this recommendation, keyed by gene: a phenotype such as Poor Metabolizer, an activity score, or an allele status.
         pub lookupkey: BTreeMap<super::PgxGeneKey, Box<str>>,
         /// Name of the drug to which the record applies.
@@ -128,10 +128,10 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct PgxDrugRecommendation {
         /// Numeric recommendation row identifier.
-        pub id: crate::Identifier<i64>,
+        pub id: crate::SourceIdentifier<i64>,
         /// Numeric guideline identifier.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
-        pub guidelineid: Option<crate::Identifier<i64>>,
+        pub guidelineid: Option<crate::SourceIdentifier<i64>>,
         /// Drug identifier in prefix:local form.
         pub drugid: Curie,
         /// Implication text keyed by gene.

@@ -73,7 +73,7 @@ def public_schema_types(doc, require_record_schemas=False):
     representatives = {
         "Article": ["Article<Box<[biodata::Text]>>"],
         "ArticleIndexing": ["ArticleIndexing<Box<[biodata::Text]>>"],
-        "Identifier": ["Identifier<biodata::Text>", "Identifier<i64>", "Identifier<std::num::NonZeroU64>"],
+        "SourceIdentifier": ["SourceIdentifier<biodata::Text>", "SourceIdentifier<i64>", "SourceIdentifier<std::num::NonZeroU64>"],
         "Protein": ["Protein<biodata::UniProtAcc>", "Protein<biodata::UniProtIsoform>"],
         "WithUnit": ["WithUnit<biodata::FiniteNumber>", "WithUnit<biodata::FiniteNumber,biodata::FaersAgeUnit>"],
     }

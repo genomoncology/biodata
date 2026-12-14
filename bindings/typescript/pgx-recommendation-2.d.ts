@@ -2,16 +2,16 @@
 // biodata.pgx-recommendation/2
 
 /** A source-stated authority or an explicit unknown authority, represented by the string unknown. */
-type Def_IdentifierNamespace = string;
+type Def_SourceIdentifierNamespace = string;
 /** Identifier paired with its issuing authority. The unknown namespace means no authority was stated. */
-type Def_Identifier_int64 = {
+type Def_SourceIdentifier_int64 = {
   /**
    * Identifier as supplied, preserving its scalar type and precision; a numeric
    * identifier stays within the safe integer range.
    */
   "id": number;
   /** Issuing authority as written. The literal unknown represents an unstated authority. */
-  "namespace": Def_IdentifierNamespace;
+  "namespace": Def_SourceIdentifierNamespace;
 };
 /**
  * CPIC prescribing recommendation matched by a gene-keyed lookup.
@@ -51,5 +51,5 @@ export type PgxRecommendation = {
   /** Population to which the recommendation applies. */
   "population"?: string | null;
   /** Numeric recommendation identifier. */
-  "recommendationid": Def_Identifier_int64;
+  "recommendationid": Def_SourceIdentifier_int64;
 };

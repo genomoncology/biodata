@@ -1,6 +1,6 @@
 //! Shared biomedical value types and the grammar for their text.
 
-use crate::outcome::Code;
+use crate::outcome::RefusalCode;
 use crate::parse::{Expect, Fail, Input, Result, decimal, reject, step};
 use std::fmt;
 use std::str::FromStr;
@@ -70,31 +70,31 @@ pub enum AccessionCode {
 }
 }
 const PREFIX: Expect = Expect {
-    code: Code::Accession(AccessionCode::PrefixUnknown),
+    code: RefusalCode::Accession(AccessionCode::PrefixUnknown),
     label: "accession prefix",
 };
 const WIDTH: Expect = Expect {
-    code: Code::Accession(AccessionCode::DigitsWidth),
+    code: RefusalCode::Accession(AccessionCode::DigitsWidth),
     label: "accession digit width",
 };
 const VERSION_MISSING: Expect = Expect {
-    code: Code::Accession(AccessionCode::VersionMissing),
+    code: RefusalCode::Accession(AccessionCode::VersionMissing),
     label: "accession version",
 };
 const VERSION_LEADING_ZERO: Expect = Expect {
-    code: Code::Accession(AccessionCode::VersionLeadingZero),
+    code: RefusalCode::Accession(AccessionCode::VersionLeadingZero),
     label: "version without leading zero",
 };
 const VERSION_OVERFLOW: Expect = Expect {
-    code: Code::Accession(AccessionCode::VersionOverflow),
+    code: RefusalCode::Accession(AccessionCode::VersionOverflow),
     label: "supported accession version",
 };
 const VERSION_PRESENT: Expect = Expect {
-    code: Code::Accession(AccessionCode::VersionPresent),
+    code: RefusalCode::Accession(AccessionCode::VersionPresent),
     label: "unversioned accession",
 };
 const LRG_INVALID: Expect = Expect {
-    code: Code::Accession(AccessionCode::LrgInvalid),
+    code: RefusalCode::Accession(AccessionCode::LrgInvalid),
     label: "LRG accession",
 };
 

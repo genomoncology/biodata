@@ -1,6 +1,6 @@
 //! Star allele and HLA notation, without allele interpretation.
 use super::{AlterationCode, Change};
-use crate::Code;
+use crate::RefusalCode;
 use crate::parse::{Expect, Input, Result, decimal, refuse, step};
 use std::fmt;
 use winnow::Parser;
@@ -40,11 +40,11 @@ crate::table::text_table!(HlaSuffix, "An HLA expression or protein group suffix.
     P => "P",
 }, "SCREAMING_SNAKE_CASE");
 const STAR: Expect = Expect {
-    code: Code::Alteration(AlterationCode::StarInvalid),
+    code: RefusalCode::Alteration(AlterationCode::StarInvalid),
     label: "star allele or genotype",
 };
 const HLA: Expect = Expect {
-    code: Code::Alteration(AlterationCode::HlaInvalid),
+    code: RefusalCode::Alteration(AlterationCode::HlaInvalid),
     label: "HLA allele with one to four fields of at least two digits",
 };
 
@@ -91,20 +91,23 @@ fn hla_body(input: &mut Input<'_>) -> Result<Change> {
         count += 1;
     }
     if input.starts_with(':') {
-        return refuse(Code::Alteration(AlterationCode::HlaInvalid), ':').parse_next(input);
+        return refuse(RefusalCode::Alteration(AlterationCode::HlaInvalid), ':').parse_next(input);
     }
     let suffix = if input.starts_with(|c: char| c.is_ascii_alphabetic()) {
         // Any suffix needs at least two numeric fields, including unsupported groups.
         if count < 2 {
             return refuse(
-                Code::Alteration(AlterationCode::HlaInvalid),
+                RefusalCode::Alteration(AlterationCode::HlaInvalid),
                 one_of('A'..='Z'),
             )
             .parse_next(input);
         }
         if input.starts_with('G') {
-            return refuse(Code::Alteration(AlterationCode::HlaGroupUnsupported), 'G')
-                .parse_next(input);
+            return refuse(
+                RefusalCode::Alteration(AlterationCode::HlaGroupUnsupported),
+                'G',
+            )
+            .parse_next(input);
         }
         Some(HlaSuffix::parse(input)?)
     } else {

@@ -1,5 +1,5 @@
 //! HGVS protein changes.
-use crate::outcome::Code;
+use crate::outcome::RefusalCode;
 use crate::parse::{Expect, Input, Result, decimal, refuse, reject, step};
 use crate::residue::residue;
 use crate::{Position1, Residue};
@@ -229,15 +229,15 @@ pub enum ProteinCode {
 }
 
 pub(super) const EDIT: Expect = Expect {
-    code: Code::Protein(ProteinCode::EditInvalid),
+    code: RefusalCode::Protein(ProteinCode::EditInvalid),
     label: "protein edit",
 };
 const RESIDUE: Expect = Expect {
-    code: Code::Protein(ProteinCode::ResidueInvalid),
+    code: RefusalCode::Protein(ProteinCode::ResidueInvalid),
     label: "residue",
 };
 const POSITION: Expect = Expect {
-    code: Code::Protein(ProteinCode::PositionInvalid),
+    code: RefusalCode::Protein(ProteinCode::PositionInvalid),
     label: "positive position or distance",
 };
 
@@ -274,7 +274,7 @@ fn stop(input: &mut Input<'_>) -> Result<Distance> {
 fn sequence(input: &mut Input<'_>) -> Result<Vec<Residue>> {
     step(input)?;
     let count = refuse(
-        Code::Protein(ProteinCode::InsertedCountUnsupported),
+        RefusalCode::Protein(ProteinCode::InsertedCountUnsupported),
         alt(("X[".void(), winnow::ascii::digit1.void())),
     );
     let values = cut_err(alt((
@@ -308,7 +308,8 @@ enum Marker {
 pub(crate) fn body(input: &mut Input<'_>) -> Result<ProteinChange> {
     let value = edit(input)?;
     if input.starts_with("(;)") {
-        return refuse(Code::Protein(ProteinCode::AlleleUnsupported), "(;)").parse_next(input);
+        return refuse(RefusalCode::Protein(ProteinCode::AlleleUnsupported), "(;)")
+            .parse_next(input);
     }
     Ok(value)
 }
@@ -320,7 +321,7 @@ fn edit(input: &mut Input<'_>) -> Result<ProteinChange> {
     step(input)?;
     if input.chars().next().is_some_and(|c| c.is_ascii_digit()) && input.contains('[') {
         return refuse(
-            Code::Protein(ProteinCode::RepeatUnsupported),
+            RefusalCode::Protein(ProteinCode::RepeatUnsupported),
             winnow::ascii::digit1,
         )
         .parse_next(input);
@@ -334,7 +335,7 @@ fn edit(input: &mut Input<'_>) -> Result<ProteinChange> {
             .any(|marker| text.contains(marker))
     {
         return refuse(
-            Code::Protein(ProteinCode::OpaqueUnsupported),
+            RefusalCode::Protein(ProteinCode::OpaqueUnsupported),
             winnow::ascii::alpha1,
         )
         .parse_next(input);
@@ -342,7 +343,7 @@ fn edit(input: &mut Input<'_>) -> Result<ProteinChange> {
     if let Some(whole) = opt(one_of(['=', '?', '0'])).parse_next(input)? {
         if whole == '0' && input.starts_with('?') {
             return refuse(
-                Code::Protein(ProteinCode::UncertainNoProductUnsupported),
+                RefusalCode::Protein(ProteinCode::UncertainNoProductUnsupported),
                 '?',
             )
             .parse_next(input);
@@ -354,7 +355,7 @@ fn edit(input: &mut Input<'_>) -> Result<ProteinChange> {
         });
     }
     if input.starts_with('[') {
-        return refuse(Code::Protein(ProteinCode::AlleleUnsupported), '[').parse_next(input);
+        return refuse(RefusalCode::Protein(ProteinCode::AlleleUnsupported), '[').parse_next(input);
     }
     let start = site(input)?;
     let end = opt(('_', cut_err(site)).map(|(_, site)| site)).parse_next(input)?;
@@ -365,7 +366,7 @@ fn edit(input: &mut Input<'_>) -> Result<ProteinChange> {
             Err(ProteinRangeError) => return reject(input, Some(EDIT)),
         },
     };
-    let repeat = refuse(Code::Protein(ProteinCode::RepeatUnsupported), '[');
+    let repeat = refuse(RefusalCode::Protein(ProteinCode::RepeatUnsupported), '[');
     let marker = alt((
         repeat,
         "delins".value(Marker::Delins),
@@ -411,13 +412,20 @@ fn edit(input: &mut Input<'_>) -> Result<ProteinChange> {
     }
     let site = range.start;
     if input.starts_with('(') && input.contains('^') {
-        return refuse(Code::Protein(ProteinCode::ResidueChoiceUnsupported), '(').parse_next(input);
+        return refuse(
+            RefusalCode::Protein(ProteinCode::ResidueChoiceUnsupported),
+            '(',
+        )
+        .parse_next(input);
     }
     let to = opt(residue).parse_next(input)?;
     if opt("fs").parse_next(input)?.is_some() {
         if input.starts_with("X?") {
-            return refuse(Code::Protein(ProteinCode::LegacyStopUnsupported), "X?")
-                .parse_next(input);
+            return refuse(
+                RefusalCode::Protein(ProteinCode::LegacyStopUnsupported),
+                "X?",
+            )
+            .parse_next(input);
         }
         let stop = opt(stop).parse_next(input)?;
         if site.residue == Residue::Ter
@@ -429,7 +437,11 @@ fn edit(input: &mut Input<'_>) -> Result<ProteinChange> {
         return Ok(ProteinChange::Frameshift { site, to, stop });
     }
     if input.starts_with("ext") && !input.starts_with("ext-") && site.residue != Residue::Ter {
-        return refuse(Code::Protein(ProteinCode::ExtensionUnsupported), "ext").parse_next(input);
+        return refuse(
+            RefusalCode::Protein(ProteinCode::ExtensionUnsupported),
+            "ext",
+        )
+        .parse_next(input);
     }
     if opt("ext").parse_next(input)?.is_some() {
         if opt('-').parse_next(input)?.is_some() {
