@@ -41,6 +41,7 @@ The second consumer's hot-path values are the base. The target is no change. The
 | `AlleleKey` in `src/coordinate.rs` | None. `CoordinateError` already has `code()`. | None. |
 | `Span` in `src/outcome.rs` | None. | None. |
 | The HGVS parser in `src/hgvs/` | None. Two of its functions exceed BioMCP's line limit and get named lint exceptions instead of a split (see Lints below). | None. |
+| `NaEdit` in `src/hgvs/nucleotide.rs` | Ticket 0073 gives `Same` an `Option<Nucleotide>` so a caller can inspect the stated reference base. | `c.123A=` and `c.123=` keep their distinct spellings. Their edits serialize as `{"same":"A"}` and `{"same":null}`, respectively. RNA retains lowercase HGVS text and uses uppercase nucleotide letters in JSON. |
 | `ProteinChange` in `src/hgvs/protein.rs` | Ticket 0024: `Same` holds `Option<ProteinRange>` instead of `Option<ProteinSite>`, so a protein identity can cover a range. | None measured. Sizes and alignments of `ProteinSite`, `ProteinRange`, `ProteinChange`, `hgvs::Change`, `Hgvs`, `alteration::Change` and `Alteration` stay 8/4, 16/4, 48/8, 96/8, 144/8, 144/8 and 168/8 bytes on 64-bit targets, pinned by `tests/hgvs_layout.rs`. Every input that parsed before parses the same way and serializes to the same bytes in every serde format; the parser drops one early refusal check. Code that builds or matches `Same(Some(site))` adapts to `Same(Some(site.into()))` and reads `range.start`. |
 
 ## Known conflicts

@@ -1,6 +1,7 @@
 # 0073 — Preserve written reference base on HGVS nucleotide identity (NaEdit::Same)
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 18ee824e7abe0b9e3da4b0c5c5a0a147236b0541
 
 ## Problem
 

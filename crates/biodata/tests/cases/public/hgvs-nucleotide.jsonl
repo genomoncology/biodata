@@ -32,7 +32,7 @@
 {"input": "g.50_54inv", "outcome": "parsed"}
 {"input": "c.17delAG", "outcome": "invalid", "code": "hgvs.edit.invalid", "span": [9, 9]}
 {"input": "c.18dupT", "outcome": "parsed"}
-{"input": "c.19=", "outcome": "parsed"}
+{"input": "c.19=", "outcome": "parsed", "value": {"change": {"nucleotide": {"molecule": "coding", "body": {"edit": {"location": {"point": {"anchor": {"kind": "coding", "position": 19}}}, "edit": {"same": null}}}}}}}
 {"input": "c.20?", "outcome": "parsed"}
 {"input": "g.?", "outcome": "parsed"}
 {"input": "c.=", "outcome": "parsed"}
@@ -55,7 +55,7 @@
 {"input": "g.1_2ins[NC_000001.11:g.1_5]", "outcome": "unsupported", "code": "hgvs.inserted_reference.unsupported", "span": [8, 9]}
 {"input": "g.21_23insAC", "outcome": "invalid", "code": "hgvs.edit.invalid", "span": [12, 12]}
 {"input": "g.21insAC", "outcome": "invalid", "code": "hgvs.edit.invalid", "span": [9, 9]}
-{"input": "g.21A=", "outcome": "parsed", "render": "g.21="}
+{"input": "g.21A=", "outcome": "parsed", "value": {"change": {"nucleotide": {"molecule": "genomic", "body": {"edit": {"location": {"point": {"anchor": {"number": 21}}}, "edit": {"same": "A"}}}}}}}
 {"input": "c.-2_-1insA", "outcome": "parsed"}
 {"input": "c.-1_1insA", "outcome": "parsed"}
 {"input": "c.1+2_1+3insA", "outcome": "parsed"}

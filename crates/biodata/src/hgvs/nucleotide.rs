@@ -242,8 +242,8 @@ pub enum NaEdit {
     },
     /// Inverted sequence.
     Inversion,
-    /// Unchanged sequence.
-    Same,
+    /// Unchanged sequence with the reference base, if stated.
+    Same(Option<Nucleotide>),
     /// Unknown change.
     Unknown,
 }
@@ -701,7 +701,7 @@ fn edit(input: &mut Input<'_>, molecule: Molecule) -> Result<NaEdit> {
         preceded("dup", opt(|i: &mut Input<'_>| bases(i, molecule))).map(NaEdit::Duplication),
         preceded("ins", cut_err(|i: &mut Input<'_>| inserted(i, molecule))).map(NaEdit::Insertion),
         "inv".value(NaEdit::Inversion),
-        "=".value(NaEdit::Same),
+        "=".value(NaEdit::Same(None)),
         "?".value(NaEdit::Unknown),
         |i: &mut Input<'_>| {
             let from = nucleotide(i, molecule)?;
@@ -716,7 +716,7 @@ fn edit(input: &mut Input<'_>, molecule: Molecule) -> Result<NaEdit> {
             ))
             .parse_next(i)?;
             if opt('=').parse_next(i)?.is_some() {
-                return Ok(NaEdit::Same);
+                return Ok(NaEdit::Same(Some(from)));
             }
             cut_err('>').context(EDIT).parse_next(i)?;
             let to = cut_err(|i: &mut Input<'_>| nucleotide(i, molecule)).parse_next(i)?;
@@ -813,7 +813,12 @@ impl NaChange {
                         self.render_bases(f, inserted)?;
                     }
                     NaEdit::Inversion => f.write_str("inv")?,
-                    NaEdit::Same => f.write_str("=")?,
+                    NaEdit::Same(base) => {
+                        if let Some(base) = base {
+                            self.render_base(f, *base)?;
+                        }
+                        f.write_str("=")?;
+                    }
                     NaEdit::Unknown => f.write_str("?")?,
                 }
             }

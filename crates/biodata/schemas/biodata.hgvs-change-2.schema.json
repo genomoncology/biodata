@@ -1,96 +1,5 @@
 {
   "$defs": {
-    "Category": {
-      "description": "A stated gene-event category.",
-      "enum": [
-        "mutation",
-        "missense",
-        "nonsense",
-        "frameshift",
-        "deletion",
-        "insertion",
-        "substitution",
-        "splice_site",
-        "stop_loss",
-        "skipping",
-        "biallelic_mutation",
-        "somatic_hypermutation",
-        "promoter",
-        "fusion",
-        "itd",
-        "ptd",
-        "kdd",
-        "amplification",
-        "loss",
-        "synonymous",
-        "non_exonic",
-        "splice_region",
-        "exon_spanning",
-        "rearrangement",
-        "cnv_equivocal"
-      ],
-      "type": "string",
-      "x-enum-descriptions": [
-        "Mutation",
-        "Missense",
-        "Nonsense",
-        "Frameshift",
-        "Deletion",
-        "Insertion",
-        "Substitution",
-        "Splice Site",
-        "Stop Loss",
-        "Skipping",
-        "Biallelic Mutation",
-        "Somatic Hypermutation",
-        "Promoter",
-        "Fusion",
-        "ITD",
-        "PTD",
-        "KDD",
-        "Amplification",
-        "Loss",
-        "(=)",
-        "Non-Exonic",
-        "Splice Region",
-        "Exon-Spanning",
-        "Rearrangement",
-        "CNV Equivocal"
-      ]
-    },
-    "Change": {
-      "description": "The change a description states.",
-      "oneOf": [
-        {
-          "additionalProperties": false,
-          "description": "A change to a nucleotide sequence.",
-          "properties": {
-            "nucleotide": {
-              "$ref": "#/$defs/NaChange",
-              "description": "A change to a nucleotide sequence."
-            }
-          },
-          "required": [
-            "nucleotide"
-          ],
-          "type": "object"
-        },
-        {
-          "additionalProperties": false,
-          "description": "A change to a protein.",
-          "properties": {
-            "protein": {
-              "$ref": "#/$defs/ProteinChange",
-              "description": "A change to a protein."
-            }
-          },
-          "required": [
-            "protein"
-          ],
-          "type": "object"
-        }
-      ]
-    },
     "Distance": {
       "description": "A positive distance or an unknown distance.",
       "oneOf": [
@@ -115,18 +24,6 @@
           "description": "`?`.",
           "type": "string"
         }
-      ]
-    },
-    "Effect": {
-      "description": "A stated effect without inferring it from sequence.",
-      "enum": [
-        "activating",
-        "inactivating"
-      ],
-      "type": "string",
-      "x-enum-descriptions": [
-        "Activating",
-        "Inactivating"
       ]
     },
     "Extension": {
@@ -550,9 +447,25 @@
           "type": "string"
         },
         {
-          "const": "same",
-          "description": "Unchanged sequence.",
-          "type": "string"
+          "additionalProperties": false,
+          "description": "Unchanged sequence with the reference base, if stated.",
+          "properties": {
+            "same": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Nucleotide"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Unchanged sequence with the reference base, if stated."
+            }
+          },
+          "required": [
+            "same"
+          ],
+          "type": "object"
         },
         {
           "const": "unknown",
@@ -1022,105 +935,6 @@
         }
       ]
     },
-    "Scope": {
-      "description": "The region to which an event applies.",
-      "oneOf": [
-        {
-          "additionalProperties": false,
-          "description": "An inclusive coding interval.",
-          "properties": {
-            "coding_span": {
-              "description": "An inclusive coding interval.",
-              "properties": {
-                "first": {
-                  "description": "First coding position.",
-                  "format": "uint32",
-                  "minimum": 0,
-                  "type": "integer"
-                },
-                "last": {
-                  "description": "Last coding position.",
-                  "format": "uint32",
-                  "minimum": 0,
-                  "type": "integer"
-                }
-              },
-              "required": [
-                "first",
-                "last"
-              ],
-              "type": "object"
-            }
-          },
-          "required": [
-            "coding_span"
-          ],
-          "type": "object"
-        },
-        {
-          "additionalProperties": false,
-          "description": "One exon or an inclusive range.",
-          "properties": {
-            "exons": {
-              "description": "One exon or an inclusive range.",
-              "properties": {
-                "first": {
-                  "description": "The first exon.",
-                  "format": "uint16",
-                  "maximum": 65535,
-                  "minimum": 0,
-                  "type": "integer"
-                },
-                "last": {
-                  "description": "The last exon in a range.",
-                  "format": "uint16",
-                  "maximum": 65535,
-                  "minimum": 0,
-                  "type": [
-                    "integer",
-                    "null"
-                  ]
-                }
-              },
-              "required": [
-                "first"
-              ],
-              "type": "object"
-            }
-          },
-          "required": [
-            "exons"
-          ],
-          "type": "object"
-        },
-        {
-          "const": "unnumbered_exon",
-          "description": "An exon without a stated number.",
-          "type": "string"
-        },
-        {
-          "additionalProperties": false,
-          "description": "A stated codon number.",
-          "properties": {
-            "codon": {
-              "description": "A stated codon number.",
-              "format": "uint32",
-              "minimum": 0,
-              "type": "integer"
-            }
-          },
-          "required": [
-            "codon"
-          ],
-          "type": "object"
-        },
-        {
-          "const": "tkd",
-          "description": "The tyrosine kinase domain.",
-          "type": "string"
-        }
-      ]
-    },
     "Whole": {
       "description": "A whole sequence outcome.",
       "enum": [
@@ -1138,55 +952,38 @@
       ]
     }
   },
-  "$id": "biodata.alteration-gene-event/1",
+  "$id": "biodata.hgvs-change/2",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "A stated category with an optional region and effect.",
-  "properties": {
-    "category": {
-      "anyOf": [
-        {
-          "$ref": "#/$defs/Category"
-        },
-        {
-          "type": "null"
+  "description": "The change a description states.",
+  "oneOf": [
+    {
+      "additionalProperties": false,
+      "description": "A change to a nucleotide sequence.",
+      "properties": {
+        "nucleotide": {
+          "$ref": "#/$defs/NaChange",
+          "description": "A change to a nucleotide sequence."
         }
+      },
+      "required": [
+        "nucleotide"
       ],
-      "description": "The stated category."
+      "type": "object"
     },
-    "detail": {
-      "anyOf": [
-        {
-          "$ref": "#/$defs/Change"
-        },
-        {
-          "type": "null"
+    {
+      "additionalProperties": false,
+      "description": "A change to a protein.",
+      "properties": {
+        "protein": {
+          "$ref": "#/$defs/ProteinChange",
+          "description": "A change to a protein."
         }
+      },
+      "required": [
+        "protein"
       ],
-      "description": "A stated molecular detail."
-    },
-    "effect": {
-      "anyOf": [
-        {
-          "$ref": "#/$defs/Effect"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "description": "The stated activating or inactivating effect."
-    },
-    "scope": {
-      "anyOf": [
-        {
-          "$ref": "#/$defs/Scope"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "description": "The stated region."
+      "type": "object"
     }
-  },
-  "title": "GeneEvent",
-  "type": "object"
+  ],
+  "title": "Change"
 }

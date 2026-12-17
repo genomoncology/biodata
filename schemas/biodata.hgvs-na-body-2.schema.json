@@ -241,9 +241,25 @@
           "type": "string"
         },
         {
-          "const": "same",
-          "description": "Unchanged sequence.",
-          "type": "string"
+          "additionalProperties": false,
+          "description": "Unchanged sequence with the reference base, if stated.",
+          "properties": {
+            "same": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Nucleotide"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Unchanged sequence with the reference base, if stated."
+            }
+          },
+          "required": [
+            "same"
+          ],
+          "type": "object"
         },
         {
           "const": "unknown",
@@ -431,7 +447,7 @@
       ]
     }
   },
-  "$id": "biodata.hgvs-na-body/1",
+  "$id": "biodata.hgvs-na-body/2",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "What a nucleotide description states.",
   "oneOf": [

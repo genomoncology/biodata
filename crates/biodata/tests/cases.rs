@@ -50,6 +50,53 @@ fn debug_never_prints_the_source() {
 }
 
 #[test]
+fn nucleotide_identity_preserves_the_written_reference_base() {
+    use biodata::Base;
+    use biodata::hgvs::{Change, NaBody, NaEdit, Nucleotide};
+
+    let stated_base = |input: &str| {
+        let Outcome::Parsed(value) = biodata::hgvs::parse(input).outcome else {
+            panic!("{input} must parse");
+        };
+        assert_eq!(value.to_string(), input);
+        let Change::Nucleotide(change) = value.change else {
+            panic!("{input} must be a nucleotide change");
+        };
+        let NaBody::Edit {
+            edit: NaEdit::Same(base),
+            ..
+        } = change.body
+        else {
+            panic!("{input} must be an identity");
+        };
+        base
+    };
+    for input in ["c.123A=", "n.123A=", "g.123A="] {
+        assert_eq!(
+            stated_base(input),
+            Some(Nucleotide::Dna(Base::A)),
+            "{input}"
+        );
+    }
+    for input in ["c.123T=", "n.123T=", "g.123T="] {
+        assert_eq!(
+            stated_base(input),
+            Some(Nucleotide::Dna(Base::T)),
+            "{input}"
+        );
+    }
+    for input in ["r.123a=", "r.123u="] {
+        assert!(
+            matches!(stated_base(input), Some(Nucleotide::Rna(_))),
+            "{input}"
+        );
+    }
+    for input in ["c.123=", "n.123=", "g.123=", "r.123="] {
+        assert_eq!(stated_base(input), None, "{input}");
+    }
+}
+
+#[test]
 fn ranged_identity_with_stated_bases_has_a_named_compatibility_refusal() {
     for (input, marker) in [
         ("NC_000006.11:g.112508769_112508770TG=", "TG"),

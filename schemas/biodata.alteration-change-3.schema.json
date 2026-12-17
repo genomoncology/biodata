@@ -1,9 +1,62 @@
 {
   "$defs": {
-    "Accession": {
-      "description": "A reference sequence accession: RefSeq or Ensembl with its version, or LRG.",
-      "pattern": "^(?:(?:N[CGMPRTW]|X[MPR])_(?:[0-9]{6}|(?!000)[0-9]{9})\\.(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})|ENS[GTP][0-9]{11}\\.(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})|LRG_0*(?:0|(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0}))(?:[tp]0*(?:0|(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})))?)$",
-      "type": "string"
+    "Category": {
+      "description": "A stated gene-event category.",
+      "enum": [
+        "mutation",
+        "missense",
+        "nonsense",
+        "frameshift",
+        "deletion",
+        "insertion",
+        "substitution",
+        "splice_site",
+        "stop_loss",
+        "skipping",
+        "biallelic_mutation",
+        "somatic_hypermutation",
+        "promoter",
+        "fusion",
+        "itd",
+        "ptd",
+        "kdd",
+        "amplification",
+        "loss",
+        "synonymous",
+        "non_exonic",
+        "splice_region",
+        "exon_spanning",
+        "rearrangement",
+        "cnv_equivocal"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "Mutation",
+        "Missense",
+        "Nonsense",
+        "Frameshift",
+        "Deletion",
+        "Insertion",
+        "Substitution",
+        "Splice Site",
+        "Stop Loss",
+        "Skipping",
+        "Biallelic Mutation",
+        "Somatic Hypermutation",
+        "Promoter",
+        "Fusion",
+        "ITD",
+        "PTD",
+        "KDD",
+        "Amplification",
+        "Loss",
+        "(=)",
+        "Non-Exonic",
+        "Splice Region",
+        "Exon-Spanning",
+        "Rearrangement",
+        "CNV Equivocal"
+      ]
     },
     "Change": {
       "description": "The change a description states.",
@@ -38,6 +91,46 @@
         }
       ]
     },
+    "Comparison": {
+      "description": "An exact score comparison.",
+      "enum": [
+        "less_or_equal",
+        "greater_or_equal",
+        "equal",
+        "less",
+        "greater"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "<=",
+        ">=",
+        "=",
+        "<",
+        ">"
+      ]
+    },
+    "Decimal": {
+      "description": "An exact nonnegative decimal, normalized by the parser without trailing fractional zeros.",
+      "properties": {
+        "digits": {
+          "description": "All significant decimal digits as an integer, written as canonical decimal text so\nevery JSON reader keeps each digit.",
+          "pattern": "^(?:0|(?:18446744073709551615|[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|1844674407370955[0-0][0-9]{3}|18446744073709551[0-5][0-9]{2}|184467440737095516[0-0][0-9]{1}|1844674407370955161[0-4][0-9]{0}))$",
+          "type": "string"
+        },
+        "scale": {
+          "description": "The number of fractional places.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "digits",
+        "scale"
+      ],
+      "type": "object"
+    },
     "Distance": {
       "description": "A positive distance or an unknown distance.",
       "oneOf": [
@@ -62,6 +155,44 @@
           "description": "`?`.",
           "type": "string"
         }
+      ]
+    },
+    "Effect": {
+      "description": "A stated effect without inferring it from sequence.",
+      "enum": [
+        "activating",
+        "inactivating"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "Activating",
+        "Inactivating"
+      ]
+    },
+    "ExpressionState": {
+      "description": "The stated expression result.",
+      "enum": [
+        "high",
+        "low",
+        "absent",
+        "over",
+        "deficient",
+        "positive",
+        "negative",
+        "equivocal",
+        "expression"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "High Expression",
+        "Low Expression",
+        "No Expression",
+        "Overexpression",
+        "Deficient Expression",
+        "Positive",
+        "Negative",
+        "Equivocal",
+        "Expression"
       ]
     },
     "Extension": {
@@ -141,10 +272,67 @@
         }
       ]
     },
-    "GeneSymbol": {
-      "description": "Source spelling of a gene symbol, with ASCII case-insensitive identity.",
-      "pattern": "^[A-Za-z][A-Za-z0-9._/@-]{0,254}$",
-      "type": "string"
+    "Finding": {
+      "description": "A stated positive or negative finding.",
+      "enum": [
+        "positive",
+        "negative"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "Positive",
+        "Negative"
+      ]
+    },
+    "GeneEvent": {
+      "description": "A stated category with an optional region and effect.",
+      "properties": {
+        "category": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Category"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The stated category."
+        },
+        "detail": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Change"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "A stated molecular detail."
+        },
+        "effect": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Effect"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The stated activating or inactivating effect."
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Scope"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The stated region."
+        }
+      },
+      "type": "object"
     },
     "HgvsBound": {
       "description": "One bound of a location.",
@@ -207,37 +395,26 @@
       ],
       "type": "object"
     },
-    "Inner": {
-      "description": "What a reference's parentheses name. Text with an accession's prefix is an\naccession, and anything else is a gene.",
-      "oneOf": [
-        {
-          "additionalProperties": false,
-          "description": "An accession, such as a transcript on a genomic reference.",
-          "properties": {
-            "accession": {
-              "$ref": "#/$defs/Accession",
-              "description": "An accession, such as a transcript on a genomic reference."
-            }
-          },
-          "required": [
-            "accession"
-          ],
-          "type": "object"
-        },
-        {
-          "additionalProperties": false,
-          "description": "A gene symbol.",
-          "properties": {
-            "gene": {
-              "$ref": "#/$defs/GeneSymbol",
-              "description": "A gene symbol."
-            }
-          },
-          "required": [
-            "gene"
-          ],
-          "type": "object"
-        }
+    "HlaSuffix": {
+      "description": "An HLA expression or protein group suffix.",
+      "enum": [
+        "N",
+        "L",
+        "S",
+        "C",
+        "A",
+        "Q",
+        "P"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "N",
+        "L",
+        "S",
+        "C",
+        "A",
+        "Q",
+        "P"
       ]
     },
     "Location": {
@@ -523,9 +700,25 @@
           "type": "string"
         },
         {
-          "const": "same",
-          "description": "Unchanged sequence.",
-          "type": "string"
+          "additionalProperties": false,
+          "description": "Unchanged sequence with the reference base, if stated.",
+          "properties": {
+            "same": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Nucleotide"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Unchanged sequence with the reference base, if stated."
+            }
+          },
+          "required": [
+            "same"
+          ],
+          "type": "object"
         },
         {
           "const": "unknown",
@@ -954,30 +1147,6 @@
       ],
       "type": "object"
     },
-    "Reference": {
-      "description": "A reference sequence, with an optional inner accession or gene in parentheses.",
-      "properties": {
-        "accession": {
-          "$ref": "#/$defs/Accession",
-          "description": "The reference sequence."
-        },
-        "inner": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Inner"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "description": "What the parentheses name."
-        }
-      },
-      "required": [
-        "accession"
-      ],
-      "type": "object"
-    },
     "Residue": {
       "enum": [
         "Ala",
@@ -1019,6 +1188,301 @@
         }
       ]
     },
+    "Scope": {
+      "description": "The region to which an event applies.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "An inclusive coding interval.",
+          "properties": {
+            "coding_span": {
+              "description": "An inclusive coding interval.",
+              "properties": {
+                "first": {
+                  "description": "First coding position.",
+                  "format": "uint32",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "last": {
+                  "description": "Last coding position.",
+                  "format": "uint32",
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "first",
+                "last"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "coding_span"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "One exon or an inclusive range.",
+          "properties": {
+            "exons": {
+              "description": "One exon or an inclusive range.",
+              "properties": {
+                "first": {
+                  "description": "The first exon.",
+                  "format": "uint16",
+                  "maximum": 65535,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "last": {
+                  "description": "The last exon in a range.",
+                  "format": "uint16",
+                  "maximum": 65535,
+                  "minimum": 0,
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "first"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "exons"
+          ],
+          "type": "object"
+        },
+        {
+          "const": "unnumbered_exon",
+          "description": "An exon without a stated number.",
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A stated codon number.",
+          "properties": {
+            "codon": {
+              "description": "A stated codon number.",
+              "format": "uint32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "codon"
+          ],
+          "type": "object"
+        },
+        {
+          "const": "tkd",
+          "description": "The tyrosine kinase domain.",
+          "type": "string"
+        }
+      ]
+    },
+    "Score": {
+      "description": "A score preserves its stated system, bound and percentage unit.",
+      "properties": {
+        "bound": {
+          "$ref": "#/$defs/ScoreBound",
+          "description": "Exact decimal comparison, range or grade used to state the score."
+        },
+        "percent": {
+          "description": "Whether a percent sign was stated.",
+          "type": "boolean"
+        },
+        "system": {
+          "$ref": "#/$defs/ScoringSystem",
+          "description": "The stated scoring system."
+        }
+      },
+      "required": [
+        "system",
+        "bound"
+      ],
+      "type": "object"
+    },
+    "ScoreBound": {
+      "description": "A comparison, inclusive range, or IHC grade.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "A comparison with one exact decimal.",
+          "properties": {
+            "compare": {
+              "description": "A comparison with one exact decimal.",
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "$ref": "#/$defs/Comparison"
+                },
+                {
+                  "$ref": "#/$defs/Decimal"
+                }
+              ],
+              "type": "array"
+            }
+          },
+          "required": [
+            "compare"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Inclusive bounds, written with an equals sign.",
+          "properties": {
+            "between": {
+              "description": "Inclusive bounds, written with an equals sign.",
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "$ref": "#/$defs/Decimal"
+                },
+                {
+                  "$ref": "#/$defs/Decimal"
+                }
+              ],
+              "type": "array"
+            }
+          },
+          "required": [
+            "between"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "An IHC grade with an optional comparison.",
+          "properties": {
+            "ihc_grade": {
+              "description": "An IHC grade with an optional comparison.",
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Comparison"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "$ref": "#/$defs/Decimal"
+                }
+              ],
+              "type": "array"
+            }
+          },
+          "required": [
+            "ihc_grade"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ScoringSystem": {
+      "description": "The written expression scoring system.",
+      "enum": [
+        "tps",
+        "cps",
+        "ic",
+        "tc",
+        "expression",
+        "tap",
+        "tips2_plus",
+        "ihc"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "TPS",
+        "CPS",
+        "IC",
+        "TC",
+        "Expression",
+        "TAP",
+        "TIPS2+",
+        "IHC"
+      ]
+    },
+    "Star": {
+      "description": "A numbered star allele and its optional suffix.",
+      "properties": {
+        "number": {
+          "description": "The allele number as written, without interpretation.",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "suffix": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StarSuffix"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "A letter or decimal suballele number."
+        }
+      },
+      "required": [
+        "number"
+      ],
+      "type": "object"
+    },
+    "StarSuffix": {
+      "description": "A suffix on a star allele.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "An uppercase ASCII letter.",
+          "properties": {
+            "letter": {
+              "description": "An uppercase ASCII letter.",
+              "format": "uint8",
+              "maximum": 255,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "letter"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A decimal suballele number, rendered with at least three digits.",
+          "properties": {
+            "sub": {
+              "description": "A decimal suballele number, rendered with at least three digits.",
+              "format": "uint16",
+              "maximum": 65535,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "sub"
+          ],
+          "type": "object"
+        }
+      ]
+    },
     "Whole": {
       "description": "A whole sequence outcome.",
       "enum": [
@@ -1036,33 +1500,216 @@
       ]
     }
   },
-  "$id": "biodata.hgvs/1",
+  "$id": "biodata.alteration-change/3",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "One HGVS description.",
-  "properties": {
-    "change": {
-      "$ref": "#/$defs/Change",
-      "description": "Sequence alteration described by the expression, with its nucleotide or protein form."
-    },
-    "predicted": {
-      "description": "Whether the change is predicted.",
-      "type": "boolean"
-    },
-    "reference": {
-      "anyOf": [
-        {
-          "$ref": "#/$defs/Reference"
-        },
-        {
-          "type": "null"
+  "description": "A change stated for a gene.",
+  "oneOf": [
+    {
+      "additionalProperties": false,
+      "description": "A stated coding or noncoding nucleotide change.",
+      "properties": {
+        "coding": {
+          "$ref": "#/$defs/NaChange",
+          "description": "A stated coding or noncoding nucleotide change."
         }
+      },
+      "required": [
+        "coding"
       ],
-      "description": "The reference sequence, when written."
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "A named splice variant number.",
+      "properties": {
+        "splice_variant": {
+          "description": "A named splice variant number.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "splice_variant"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "A stated promoter methylation finding.",
+      "properties": {
+        "promoter_methylation": {
+          "$ref": "#/$defs/Finding",
+          "description": "A stated promoter methylation finding."
+        }
+      },
+      "required": [
+        "promoter_methylation"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "A stated expression result and optional exact score.",
+      "properties": {
+        "expression": {
+          "description": "A stated expression result and optional exact score.",
+          "properties": {
+            "score": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Score"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "An optional score, without derived thresholds."
+            },
+            "state": {
+              "$ref": "#/$defs/ExpressionState",
+              "description": "The expression result."
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "expression"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "A stated category with an optional scope and effect.",
+      "properties": {
+        "event": {
+          "$ref": "#/$defs/GeneEvent",
+          "description": "A stated category with an optional scope and effect."
+        }
+      },
+      "required": [
+        "event"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "A protein change, optionally paired with a coding change.",
+      "properties": {
+        "protein": {
+          "description": "A protein change, optionally paired with a coding change.",
+          "properties": {
+            "coding": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/NaChange"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "A stated coding change, added by the coding grammar."
+            },
+            "protein": {
+              "$ref": "#/$defs/ProteinChange",
+              "description": "The protein change shared with HGVS."
+            }
+          },
+          "required": [
+            "protein"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "protein"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "One star allele or a two-allele genotype.",
+      "properties": {
+        "star_alleles": {
+          "description": "One star allele or a two-allele genotype.",
+          "properties": {
+            "first": {
+              "$ref": "#/$defs/Star",
+              "description": "The first or single allele."
+            },
+            "second": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Star"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The second allele, when a genotype is stated."
+            }
+          },
+          "required": [
+            "first"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "star_alleles"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "An HLA allele with up to four ordered fields.",
+      "properties": {
+        "hla": {
+          "description": "An HLA allele with up to four ordered fields.",
+          "properties": {
+            "fields": {
+              "description": "Numeric fields in written order; unused trailing slots are absent.",
+              "items": {
+                "format": "uint16",
+                "maximum": 65535,
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "maxItems": 4,
+              "minItems": 4,
+              "type": "array"
+            },
+            "suffix": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/HlaSuffix"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The stated expression or protein group suffix."
+            }
+          },
+          "required": [
+            "fields"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "hla"
+      ],
+      "type": "object"
     }
-  },
-  "required": [
-    "change"
   ],
-  "title": "Hgvs",
-  "type": "object"
+  "title": "Change"
 }
