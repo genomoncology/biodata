@@ -29,7 +29,7 @@ Depends on: 0085
 **One type per fact**
 
 3. `DrugDiseaseReference`, `DrugNativeTarget` and `GwasTrait` are replaced by `PublisherRecord`, which gains an optional `label`. Keep the GWAS rule that takes the namespace from a term's checked spelling. `ProteinStructureRef` and `OrcidExternalId` stay, because they carry facts the others don't.
-4. `ModeOfInheritance` replaces `HpoInheritanceCode`. It keeps the root term, HP:0000005, and the JSON spelling `HpoInheritanceCode` writes.
+4. `ModeOfInheritance` replaces `HpoInheritanceCode`. It keeps the root term, HP:0000005, and the JSON spelling `HpoInheritanceCode` writes. The root term stays out of every published schema that lists the five modes today, because adding it would widen a closed list that a consumer publishes.
 
 **Named fields, not positions**
 
