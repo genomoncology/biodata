@@ -99,7 +99,7 @@
     "schema_name": "CountKind",
     "type": "alteration::CountKind"
   },
-  "biodata.alteration-cytogenetic/1": {
+  "biodata.alteration-cytogenetic/2": {
     "schema_name": "Cytogenetic",
     "type": "alteration::Cytogenetic"
   },
@@ -131,7 +131,7 @@
     "schema_name": "KaryotypeClass",
     "type": "alteration::KaryotypeClass"
   },
-  "biodata.alteration-kind/3": {
+  "biodata.alteration-kind/4": {
     "schema_name": "Kind",
     "type": "alteration::Kind"
   },
@@ -187,7 +187,7 @@
     "schema_name": "Star",
     "type": "alteration::Star"
   },
-  "biodata.alteration/3": {
+  "biodata.alteration/4": {
     "schema_name": "Alteration",
     "type": "alteration::Alteration"
   },
@@ -1607,7 +1607,7 @@
     "schema_name": "CloneBase",
     "type": "iscn::CloneBase"
   },
-  "biodata.iscn-clone/1": {
+  "biodata.iscn-clone/2": {
     "schema_name": "Clone",
     "type": "iscn::Clone"
   },
@@ -1619,15 +1619,15 @@
     "schema_name": "Derivative",
     "type": "iscn::Derivative"
   },
-  "biodata.iscn-event/1": {
+  "biodata.iscn-event/2": {
     "schema_name": "Event",
     "type": "iscn::Event"
   },
-  "biodata.iscn-item/1": {
+  "biodata.iscn-item/2": {
     "schema_name": "Item",
     "type": "iscn::Item"
   },
-  "biodata.iscn-karyotype/1": {
+  "biodata.iscn-karyotype/2": {
     "schema_name": "Karyotype",
     "type": "iscn::Karyotype"
   },

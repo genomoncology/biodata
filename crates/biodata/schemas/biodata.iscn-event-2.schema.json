@@ -105,150 +105,6 @@
       ],
       "type": "object"
     },
-    "Cells": {
-      "description": "The observed cell count and composite marker.",
-      "properties": {
-        "composite": {
-          "description": "Whether the cell count is composite, written cp.",
-          "type": "boolean"
-        },
-        "count": {
-          "description": "The number of cells.",
-          "format": "uint32",
-          "minimum": 0,
-          "type": "integer"
-        }
-      },
-      "required": [
-        "count"
-      ],
-      "type": "object"
-    },
-    "Clone": {
-      "description": "One chromosome constitution and its event list.",
-      "properties": {
-        "base": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/CloneBase"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "description": "An unresolved reference to another clone."
-        },
-        "base_times": {
-          "description": "The written multiplier of the referenced clone.",
-          "format": "uint8",
-          "maximum": 255,
-          "minimum": 0,
-          "type": [
-            "integer",
-            "null"
-          ]
-        },
-        "cells": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Cells"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "description": "The cells examined, when written."
-        },
-        "count": {
-          "$ref": "#/$defs/Count",
-          "description": "The written chromosome count."
-        },
-        "events": {
-          "description": "Events in written order.",
-          "items": {
-            "$ref": "#/$defs/Event"
-          },
-          "type": "array"
-        },
-        "ploidy": {
-          "description": "The written ploidy annotation, before n.",
-          "format": "uint8",
-          "maximum": 255,
-          "minimum": 0,
-          "type": [
-            "integer",
-            "null"
-          ]
-        },
-        "sex": {
-          "description": "The written sex chromosomes; empty with a clone base.",
-          "items": {
-            "$ref": "#/$defs/SexChromosome"
-          },
-          "type": "array"
-        },
-        "sex_constitutional": {
-          "description": "Whether the sex complement has a constitutional qualifier.",
-          "type": "boolean"
-        }
-      },
-      "required": [
-        "count",
-        "sex",
-        "events"
-      ],
-      "type": "object"
-    },
-    "CloneBase": {
-      "description": "A reference to an earlier clone.",
-      "oneOf": [
-        {
-          "const": "idem",
-          "description": "The preceding clone.",
-          "type": "string"
-        },
-        {
-          "additionalProperties": false,
-          "description": "The stemline.",
-          "properties": {
-            "sl": {
-              "description": "The stemline.",
-              "format": "uint8",
-              "maximum": 255,
-              "minimum": 0,
-              "type": [
-                "integer",
-                "null"
-              ]
-            }
-          },
-          "required": [
-            "sl"
-          ],
-          "type": "object"
-        },
-        {
-          "additionalProperties": false,
-          "description": "A sideline, optionally numbered.",
-          "properties": {
-            "sdl": {
-              "description": "A sideline, optionally numbered.",
-              "format": "uint8",
-              "maximum": 255,
-              "minimum": 0,
-              "type": [
-                "integer",
-                "null"
-              ]
-            }
-          },
-          "required": [
-            "sdl"
-          ],
-          "type": "object"
-        }
-      ]
-    },
     "Count": {
       "description": "An exact, approximate or inclusive chromosome count.",
       "oneOf": [
@@ -346,59 +202,6 @@
       ],
       "type": "object"
     },
-    "Event": {
-      "description": "One chromosome finding with its written modifiers.",
-      "properties": {
-        "constitutional": {
-          "description": "Whether the event has the constitutional c qualifier.",
-          "type": "boolean"
-        },
-        "copies": {
-          "description": "An exact copy multiplier written after x or ×.",
-          "format": "uint8",
-          "maximum": 255,
-          "minimum": 1,
-          "type": [
-            "integer",
-            "null"
-          ]
-        },
-        "item": {
-          "$ref": "#/$defs/Item",
-          "description": "The chromosome finding."
-        },
-        "prefix_count": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Count"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "description": "A count written before an unidentified marker, double minute or ring."
-        },
-        "sign": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Sign"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "description": "A gain or loss qualifier on the whole item."
-        },
-        "uncertain": {
-          "description": "Whether the event is uncertain.",
-          "type": "boolean"
-        }
-      },
-      "required": [
-        "item"
-      ],
-      "type": "object"
-    },
     "IscnChromosome": {
       "description": "An autosome, sex chromosome or unknown chromosome.",
       "oneOf": [
@@ -487,6 +290,38 @@
           "type": "string"
         },
         {
+          "additionalProperties": false,
+          "description": "An unidentified marker told apart by its written number, which is a\nlabel and never a chromosome.",
+          "properties": {
+            "numbered_marker": {
+              "description": "An unidentified marker told apart by its written number, which is a\nlabel and never a chromosome.",
+              "format": "uint32",
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "numbered_marker"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A ring of unidentified origin told apart by its written number, which\nis a label and never a chromosome.",
+          "properties": {
+            "numbered_ring": {
+              "description": "A ring of unidentified origin told apart by its written number, which\nis a label and never a chromosome.",
+              "format": "uint32",
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "numbered_ring"
+          ],
+          "type": "object"
+        },
+        {
           "const": "dmin",
           "description": "Double minutes.",
           "type": "string"
@@ -505,18 +340,6 @@
           ],
           "type": "object"
         }
-      ]
-    },
-    "Mixture": {
-      "description": "The stated relationship between clones.",
-      "enum": [
-        "mosaic",
-        "chimera"
-      ],
-      "type": "string",
-      "x-enum-descriptions": [
-        "A mosaic, written mos.",
-        "A chimera, written chi."
       ]
     },
     "Neo": {
@@ -646,18 +469,6 @@
         "add"
       ]
     },
-    "SexChromosome": {
-      "description": "A chromosome in the sex chromosome constitution.",
-      "enum": [
-        "x",
-        "y"
-      ],
-      "type": "string",
-      "x-enum-descriptions": [
-        "An X chromosome.",
-        "A Y chromosome."
-      ]
-    },
     "Sign": {
       "description": "An explicitly written gain or loss sign.",
       "enum": [
@@ -755,42 +566,58 @@
       ]
     }
   },
-  "$id": "biodata.iscn-karyotype/1",
+  "$id": "biodata.iscn-event/2",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "Ordered clones with their mixture and donor separator.",
+  "description": "One chromosome finding with its written modifiers.",
   "properties": {
-    "clones": {
-      "description": "The clones in written order.",
-      "items": {
-        "$ref": "#/$defs/Clone"
-      },
-      "type": "array"
+    "constitutional": {
+      "description": "Whether the event has the constitutional c qualifier.",
+      "type": "boolean"
     },
-    "donor_start": {
-      "description": "The index of the first recipient clone at a written donor separator.",
+    "copies": {
+      "description": "An exact copy multiplier written after x or ×.",
       "format": "uint8",
       "maximum": 255,
-      "minimum": 0,
+      "minimum": 1,
       "type": [
         "integer",
         "null"
       ]
     },
-    "mixture": {
+    "item": {
+      "$ref": "#/$defs/Item",
+      "description": "The chromosome finding."
+    },
+    "prefix_count": {
       "anyOf": [
         {
-          "$ref": "#/$defs/Mixture"
+          "$ref": "#/$defs/Count"
         },
         {
           "type": "null"
         }
       ],
-      "description": "The written mixture marker."
+      "description": "A count written before an unnumbered marker, double minute or ring."
+    },
+    "sign": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Sign"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "A gain or loss qualifier on the whole item."
+    },
+    "uncertain": {
+      "description": "Whether the event is uncertain.",
+      "type": "boolean"
     }
   },
   "required": [
-    "clones"
+    "item"
   ],
-  "title": "Karyotype",
+  "title": "Event",
   "type": "object"
 }

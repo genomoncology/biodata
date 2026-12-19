@@ -186,6 +186,14 @@ fn segment(input: &mut Input<'_>) -> Result<Cytogenetic> {
     .parse_next(input)
 }
 
+fn isolated_event(input: &mut Input<'_>) -> Result<iscn::Event> {
+    iscn::event_with_end(input, |input| {
+        opt(super::origin).parse_next(input)?;
+        winnow::ascii::space0.parse_next(input)?;
+        winnow::combinator::eof.void().parse_next(input)
+    })
+}
+
 fn standalone(input: &mut Input<'_>) -> Result<Cytogenetic> {
     step(input)?;
     // Numeric prefixes with a comma name a whole karyotype, outside alteration shorthand.
@@ -202,7 +210,7 @@ fn standalone(input: &mut Input<'_>) -> Result<Cytogenetic> {
         ),
     ))
     .parse_next(input)?;
-    iscn::event_start(input)?;
+    iscn::isolated_event_start(input)?;
     // The wildcard refusal must not conceal a malformed band in the chromosome list.
     opt(refuse::<_, ()>(
         RefusalCode::Alteration(AlterationCode::CytogeneticInvalid),
@@ -212,7 +220,7 @@ fn standalone(input: &mut Input<'_>) -> Result<Cytogenetic> {
         }),
     ))
     .parse_next(input)?;
-    cut_err(iscn::event)
+    cut_err(isolated_event)
         .context(CYTO)
         .map(Cytogenetic::Event)
         .parse_next(input)

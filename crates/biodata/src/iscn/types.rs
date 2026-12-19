@@ -131,7 +131,7 @@ pub struct Event {
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "std::ops::Not::not"))]
     #[cfg_attr(feature = "schema", schemars(default))]
     pub constitutional: bool,
-    /// A count written before an unidentified marker, double minute or ring.
+    /// A count written before an unnumbered marker, double minute or ring.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     pub prefix_count: Option<Count>,
     /// An exact copy multiplier written after x or ×.
@@ -160,6 +160,12 @@ pub enum Item {
     Derivative(Derivative),
     /// An unidentified marker chromosome.
     Marker,
+    /// An unidentified marker told apart by its written number, which is a
+    /// label and never a chromosome.
+    NumberedMarker(std::num::NonZeroU32),
+    /// A ring of unidentified origin told apart by its written number, which
+    /// is a label and never a chromosome.
+    NumberedRing(std::num::NonZeroU32),
     /// Double minutes.
     Dmin,
     /// A neocentromere with its written path.

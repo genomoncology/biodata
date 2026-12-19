@@ -43,7 +43,7 @@ fn karyotype(input: &mut Input<'_>) -> Result<Karyotype> {
     .parse_next(input)?;
     let explicit_chimera = matches!(mixture, Some(Mixture::Chimera));
     let leading = !explicit_chimera && opt("//").parse_next(input)?.is_some();
-    let mut clones = vec![clone.parse_next(input)?];
+    let mut clones = vec![clone(input, true)?];
     let mut donor_start = leading.then_some(0);
     loop {
         if opt("//").parse_next(input)?.is_some() {
@@ -64,12 +64,10 @@ fn karyotype(input: &mut Input<'_>) -> Result<Karyotype> {
             {
                 break;
             }
-            clones.push(cut_err(clone).parse_next(input)?);
-        } else if !explicit_chimera && opt('/').parse_next(input)?.is_some() {
-            clones.push(cut_err(clone).parse_next(input)?);
-        } else {
+        } else if explicit_chimera || opt('/').parse_next(input)?.is_none() {
             break;
         }
+        clones.push(cut_err(|input: &mut Input<'_>| clone(input, false)).parse_next(input)?);
     }
     opt(preceded(peek('.'), observation::unsupported::<()>)).parse_next(input)?;
     Ok(Karyotype {
@@ -79,7 +77,7 @@ fn karyotype(input: &mut Input<'_>) -> Result<Karyotype> {
     })
 }
 
-fn clone(input: &mut Input<'_>) -> Result<Clone> {
+fn clone(input: &mut Input<'_>, first: bool) -> Result<Clone> {
     step(input)?;
     let count = count
         .verify(|value| !matches!(value, Count::About(_)))
@@ -97,8 +95,15 @@ fn clone(input: &mut Input<'_>) -> Result<Clone> {
         digit1,
     ))
     .parse_next(input)?;
+    let base = |input: &mut Input<'_>| {
+        if first {
+            refuse(RefusalCode::Iscn(IscnCode::CloneBaseInvalid), clone_base).parse_next(input)
+        } else {
+            clone_base(input)
+        }
+    };
     let (sex, base) = cut_err(alt((
-        clone_base.map(|base| (Vec::new(), Some(base))),
+        base.map(|base| (Vec::new(), Some(base))),
         repeat(
             1..,
             alt(('X'.value(SexChromosome::X), 'Y'.value(SexChromosome::Y))),
@@ -184,8 +189,16 @@ fn cells(input: &mut Input<'_>) -> Result<Cells> {
     .parse_next(input)
 }
 
-/// Recognize an isolated event with the same markers used by the event grammar.
-pub(crate) fn event_start(input: &mut Input<'_>) -> Result<()> {
+/// Signed whole chromosomes can start alternatives, but are not standalone alterations.
+pub(crate) fn isolated_event_start(input: &mut Input<'_>) -> Result<()> {
+    alt((
+        event_start,
+        peek((peek((opt('?'), Sign::parse)), event_body, " or ")).void(),
+    ))
+    .parse_next(input)
+}
+
+fn event_start(input: &mut Input<'_>) -> Result<()> {
     step(input)?;
     peek((
         opt('?'),
@@ -208,11 +221,41 @@ pub(crate) fn event_start(input: &mut Input<'_>) -> Result<()> {
     .parse_next(input)
 }
 
-pub(crate) fn event(input: &mut Input<'_>) -> Result<Event> {
+fn event(input: &mut Input<'_>) -> Result<Event> {
+    event_with_end(input, clone_event_end)
+}
+
+pub(crate) fn event_with_end(
+    input: &mut Input<'_>,
+    end: fn(&mut Input<'_>) -> Result<()>,
+) -> Result<Event> {
     step(input)?;
-    event_body
+    let event = event_body
         .context(expect(IscnCode::EventInvalid, "event"))
-        .parse_next(input)
+        .parse_next(input)?;
+    // Alternatives between whole events are valid notation this crate does not read yet.
+    opt(refuse::<_, ()>(
+        RefusalCode::Iscn(IscnCode::AlternativeUnsupported),
+        (" or ", peek((separated_events, end))),
+    ))
+    .parse_next(input)?;
+    Ok(event)
+}
+
+// Look through the full chain without moving the refusal past the first separator.
+fn separated_events(input: &mut Input<'_>) -> Result<()> {
+    event_body(input)?;
+    while opt(" or ").parse_next(input)?.is_some() {
+        event_body(input)?;
+    }
+    Ok(())
+}
+
+fn clone_event_end(input: &mut Input<'_>) -> Result<()> {
+    if opt(cells).parse_next(input)?.is_none() && opt(',').parse_next(input)?.is_some() {
+        return Ok(());
+    }
+    alt((winnow::combinator::eof.void(), one_of(['/', '.']).void())).parse_next(input)
 }
 
 fn event_body(input: &mut Input<'_>) -> Result<Event> {
@@ -226,7 +269,11 @@ fn event_body(input: &mut Input<'_>) -> Result<Event> {
     .is_some()
         || uncertain;
     let (item, prefix_count) = alt((
-        (count, marker).map(|(count, item)| (item, Some(count))),
+        (
+            count,
+            marker.verify(|item| !matches!(item, Item::NumberedMarker(_) | Item::NumberedRing(_))),
+        )
+            .map(|(count, item)| (item, Some(count))),
         (|input: &mut Input<'_>| item(input, sign.as_ref())).map(|item| (item, None)),
     ))
     .parse_next(input)?;

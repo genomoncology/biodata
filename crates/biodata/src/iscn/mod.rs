@@ -5,7 +5,7 @@ mod render;
 mod structure;
 mod types;
 
-pub(crate) use grammar::{chromosome, event, event_start};
+pub(crate) use grammar::{chromosome, event_with_end, isolated_event_start};
 pub(crate) use render::parts as render_parts;
 pub(crate) use structure::{Parts, parts};
 pub use types::*;
@@ -33,6 +33,10 @@ pub enum IscnCode {
     EventInvalid => "iscn.event.invalid",
     /// The cell count is invalid.
     CellsInvalid => "iscn.cells.invalid",
+    /// The first clone refers back to an earlier clone with idem, sl or sdl.
+    CloneBaseInvalid => "iscn.clone_base.invalid",
+    /// Alternatives between whole events are outside the supported grammar.
+    AlternativeUnsupported => "iscn.alternative.unsupported",
     /// The short form of the notation is outside the supported grammar.
     ShortFormUnsupported => "iscn.short_form.unsupported",
     /// Detailed chromosome notation is outside the supported grammar.

@@ -382,7 +382,7 @@
       ]
     }
   },
-  "$id": "biodata.iscn-item/1",
+  "$id": "biodata.iscn-item/2",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "The chromosome finding inside an event.",
   "oneOf": [
@@ -432,6 +432,38 @@
       "const": "marker",
       "description": "An unidentified marker chromosome.",
       "type": "string"
+    },
+    {
+      "additionalProperties": false,
+      "description": "An unidentified marker told apart by its written number, which is a\nlabel and never a chromosome.",
+      "properties": {
+        "numbered_marker": {
+          "description": "An unidentified marker told apart by its written number, which is a\nlabel and never a chromosome.",
+          "format": "uint32",
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "numbered_marker"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "A ring of unidentified origin told apart by its written number, which\nis a label and never a chromosome.",
+      "properties": {
+        "numbered_ring": {
+          "description": "A ring of unidentified origin told apart by its written number, which\nis a label and never a chromosome.",
+          "format": "uint32",
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "numbered_ring"
+      ],
+      "type": "object"
     },
     {
       "const": "dmin",

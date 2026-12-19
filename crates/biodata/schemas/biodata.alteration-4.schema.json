@@ -843,7 +843,7 @@
               "type": "null"
             }
           ],
-          "description": "A count written before an unidentified marker, double minute or ring."
+          "description": "A count written before an unnumbered marker, double minute or ring."
         },
         "sign": {
           "anyOf": [
@@ -1207,6 +1207,38 @@
           "type": "string"
         },
         {
+          "additionalProperties": false,
+          "description": "An unidentified marker told apart by its written number, which is a\nlabel and never a chromosome.",
+          "properties": {
+            "numbered_marker": {
+              "description": "An unidentified marker told apart by its written number, which is a\nlabel and never a chromosome.",
+              "format": "uint32",
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "numbered_marker"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A ring of unidentified origin told apart by its written number, which\nis a label and never a chromosome.",
+          "properties": {
+            "numbered_ring": {
+              "description": "A ring of unidentified origin told apart by its written number, which\nis a label and never a chromosome.",
+              "format": "uint32",
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "numbered_ring"
+          ],
+          "type": "object"
+        },
+        {
           "const": "dmin",
           "description": "Double minutes.",
           "type": "string"
@@ -1241,6 +1273,67 @@
         "Complex karyotype",
         "Monosomal karyotype",
         "Normal karyotype"
+      ]
+    },
+    "Kind": {
+      "description": "What an alteration describes.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "A stated chromosome finding.",
+          "properties": {
+            "cytogenetic": {
+              "$ref": "#/$defs/Cytogenetic",
+              "description": "A stated chromosome finding."
+            }
+          },
+          "required": [
+            "cytogenetic"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A whole-sample signature.",
+          "properties": {
+            "signature": {
+              "$ref": "#/$defs/Signature",
+              "description": "A whole-sample signature."
+            }
+          },
+          "required": [
+            "signature"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A whole gene subject and its stated change.",
+          "properties": {
+            "gene": {
+              "description": "A whole gene subject and its stated change.",
+              "properties": {
+                "change": {
+                  "$ref": "#/$defs/Change",
+                  "description": "The stated change."
+                },
+                "subject": {
+                  "$ref": "#/$defs/GeneSymbol",
+                  "description": "The subject, without alias resolution or splitting."
+                }
+              },
+              "required": [
+                "subject",
+                "change"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "gene"
+          ],
+          "type": "object"
+        }
       ]
     },
     "Level": {
@@ -1625,6 +1718,18 @@
     "Nucleotides": {
       "description": "A nonempty sequence of HGVS nucleotides.",
       "type": "string"
+    },
+    "Origin": {
+      "description": "The stated source of an alteration.",
+      "enum": [
+        "germline",
+        "somatic"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "germline",
+        "somatic"
+      ]
     },
     "Part": {
       "description": "One chromosome and its ordered breakpoints.",
@@ -2738,66 +2843,29 @@
       ]
     }
   },
-  "$id": "biodata.alteration-kind/3",
+  "$id": "biodata.alteration/4",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "What an alteration describes.",
-  "oneOf": [
-    {
-      "additionalProperties": false,
-      "description": "A stated chromosome finding.",
-      "properties": {
-        "cytogenetic": {
-          "$ref": "#/$defs/Cytogenetic",
-          "description": "A stated chromosome finding."
-        }
-      },
-      "required": [
-        "cytogenetic"
-      ],
-      "type": "object"
+  "description": "One alteration and its stated origin.",
+  "properties": {
+    "kind": {
+      "$ref": "#/$defs/Kind",
+      "description": "The subject and change."
     },
-    {
-      "additionalProperties": false,
-      "description": "A whole-sample signature.",
-      "properties": {
-        "signature": {
-          "$ref": "#/$defs/Signature",
-          "description": "A whole-sample signature."
+    "origin": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Origin"
+        },
+        {
+          "type": "null"
         }
-      },
-      "required": [
-        "signature"
       ],
-      "type": "object"
-    },
-    {
-      "additionalProperties": false,
-      "description": "A whole gene subject and its stated change.",
-      "properties": {
-        "gene": {
-          "description": "A whole gene subject and its stated change.",
-          "properties": {
-            "change": {
-              "$ref": "#/$defs/Change",
-              "description": "The stated change."
-            },
-            "subject": {
-              "$ref": "#/$defs/GeneSymbol",
-              "description": "The subject, without alias resolution or splitting."
-            }
-          },
-          "required": [
-            "subject",
-            "change"
-          ],
-          "type": "object"
-        }
-      },
-      "required": [
-        "gene"
-      ],
-      "type": "object"
+      "description": "The stated origin, when given."
     }
+  },
+  "required": [
+    "kind"
   ],
-  "title": "Kind"
+  "title": "Alteration",
+  "type": "object"
 }

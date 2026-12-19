@@ -1,6 +1,7 @@
 # 0076 — The karyotype reader takes numbered markers and unknown ring segments and refuses a first clone that points back
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 89215c419cfb00dd47003aef4675fe16a04699b3
 
 ## Outcome
 
@@ -39,3 +40,11 @@ PM decision (2026-12-19): a numbered marker or ring is a new `Item` variant, so 
 ## Defers
 
 Parsing whole-event alternatives waits until a consumer needs the value.
+
+## Report
+
+- In karyotypes and isolated alteration events, `marN` and bare `rN` now parse with the usual event qualifiers and optional copy multiplier. New `iscn::Item::NumberedMarker(NonZeroU32)` and `NumberedRing(NonZeroU32)` carry positive decimal labels written without leading zeroes. A prefix count still requires an unnumbered item.
+- A ring segment with chromosome `?` and the entire breakpoint group `?` now parses, including in `dic r`, `trc r` and derivative changes. The existing `Part` keeps both unknowns. A single known breakpoint remains invalid.
+- A first clone using `idem`, `sl` or `sdl`, including numbered stemline and sideline references and references with multipliers, now returns `IscnCode::CloneBaseInvalid` (`iscn.clone_base.invalid`) over the base including any number. Later references retain their meaning.
+- Whole events separated by ` or ` now return `IscnCode::AlternativeUnsupported` (`iscn.alternative.unsupported`) over the separator in both readers. Single-band alternatives still parse. Pairs of breakpoints separated by ` or ` stay invalid.
+- Only `Item` and `IscnCode` gained Rust variants. The JSON schemas and TypeScript declarations for ISCN Item, Event, Clone, Karyotype and alteration Cytogenetic move from major 1 to 2. Alteration Kind and Alteration move from 3 to 4.

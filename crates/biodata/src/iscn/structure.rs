@@ -1,10 +1,14 @@
 //! Shared structural grammar for events and derivative changes.
 use super::grammar::{breakpoint_group, chromosome, detailed, site};
-use super::{Breakpoint, Derivative, IscnCode, Item, Neo, Part, Rearrangement, RearrangementKind};
+use super::{
+    Breakpoint, Chromosome, Derivative, IscnCode, Item, Neo, Part, Rearrangement,
+    RearrangementKind, SiteKind,
+};
 use crate::RefusalCode;
-use crate::parse::{Input, Result, refuse, step};
+use crate::parse::{Input, Result, decimal, refuse, step};
+use std::num::NonZeroU32;
 use winnow::Parser;
-use winnow::combinator::{alt, cut_err, delimited, not, opt, peek, repeat, separated};
+use winnow::combinator::{alt, cut_err, delimited, not, opt, peek, preceded, repeat, separated};
 use winnow::token::one_of;
 
 pub(super) fn rearrangement(input: &mut Input<'_>) -> Result<Rearrangement> {
@@ -55,11 +59,11 @@ fn valid_shape(kind: &RearrangementKind, parts: &[Part], ring: bool) -> bool {
             parts.len() == 1 && widths == [2]
         }
         Pulverization => parts.len() == 1 && widths == [0],
-        Dicentric if ring => parts.len() == 2 && widths == [2, 2],
-        Tricentric if ring => parts.len() == 3 && widths == [2, 2, 2],
+        Dicentric if ring => parts.len() == 2 && parts.iter().all(ring_segment),
+        Tricentric if ring => parts.len() == 3 && parts.iter().all(ring_segment),
         Tricentric => parts.len() == 3 && widths.iter().all(|n| *n >= 1),
         Dicentric | Robertsonian | ChromatidExchange => parts.len() == 2 && widths == [1, 1],
-        Ring => !parts.is_empty() && widths.iter().all(|n| *n == 0 || *n == 2),
+        Ring => !parts.is_empty() && parts.iter().all(ring_segment),
         Insertion => widths == [3] || widths == [1, 2],
         Isochromosome
         | AdditionalMaterial
@@ -72,11 +76,26 @@ fn valid_shape(kind: &RearrangementKind, parts: &[Part], ring: bool) -> bool {
     }
 }
 
+fn ring_segment(part: &Part) -> bool {
+    match part.breakpoints.as_slice() {
+        [] | [_, _] => true,
+        // Only a segment of unknown origin can use a single ? for the whole group.
+        [point] => {
+            part.chromosome == Chromosome::Unknown
+                && point.site.location == SiteKind::Unknown
+                && !point.site.uncertain
+                && point.alternative.is_none()
+        }
+        _ => false,
+    }
+}
+
 pub(super) fn marker(input: &mut Input<'_>) -> Result<Item> {
     step(input)?;
     alt((
-        "mar".value(Item::Marker),
+        preceded("mar", opt(label)).map(|number| number.map_or(Item::Marker, Item::NumberedMarker)),
         "dmin".value(Item::Dmin),
+        preceded('r', label).map(Item::NumberedRing),
         (
             'r',
             not(peek(one_of(|c: char| c.is_ascii_alphabetic() || c == '('))),
@@ -90,6 +109,11 @@ pub(super) fn marker(input: &mut Input<'_>) -> Result<Item> {
             })),
     ))
     .parse_next(input)
+}
+
+/// The number that tells markers or rings apart, written without a leading zero.
+fn label(input: &mut Input<'_>) -> Result<NonZeroU32> {
+    preceded(not('0'), decimal).parse_next(input)
 }
 
 pub(super) fn derivative(input: &mut Input<'_>) -> Result<Derivative> {

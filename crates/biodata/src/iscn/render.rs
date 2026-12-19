@@ -98,6 +98,8 @@ impl Display for Event {
             Item::Rearrangement(value) => write!(f, "{value}")?,
             Item::Derivative(value) => write!(f, "{value}")?,
             Item::Marker => f.write_str("mar")?,
+            Item::NumberedMarker(number) => write!(f, "mar{number}")?,
+            Item::NumberedRing(number) => write!(f, "r{number}")?,
             Item::Dmin => f.write_str("dmin")?,
             Item::Neo(value) => write!(f, "{value}")?,
         }

@@ -105,16 +105,148 @@
       ],
       "type": "object"
     },
-    "CopyChange": {
-      "description": "A stated copy change.",
-      "enum": [
-        "gain",
-        "loss"
+    "Cells": {
+      "description": "The observed cell count and composite marker.",
+      "properties": {
+        "composite": {
+          "description": "Whether the cell count is composite, written cp.",
+          "type": "boolean"
+        },
+        "count": {
+          "description": "The number of cells.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "count"
       ],
-      "type": "string",
-      "x-enum-descriptions": [
-        "Gain",
-        "Loss"
+      "type": "object"
+    },
+    "Clone": {
+      "description": "One chromosome constitution and its event list.",
+      "properties": {
+        "base": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CloneBase"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "An unresolved reference to another clone."
+        },
+        "base_times": {
+          "description": "The written multiplier of the referenced clone.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "cells": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Cells"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The cells examined, when written."
+        },
+        "count": {
+          "$ref": "#/$defs/Count",
+          "description": "The written chromosome count."
+        },
+        "events": {
+          "description": "Events in written order.",
+          "items": {
+            "$ref": "#/$defs/Event"
+          },
+          "type": "array"
+        },
+        "ploidy": {
+          "description": "The written ploidy annotation, before n.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "sex": {
+          "description": "The written sex chromosomes; empty with a clone base.",
+          "items": {
+            "$ref": "#/$defs/SexChromosome"
+          },
+          "type": "array"
+        },
+        "sex_constitutional": {
+          "description": "Whether the sex complement has a constitutional qualifier.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "count",
+        "sex",
+        "events"
+      ],
+      "type": "object"
+    },
+    "CloneBase": {
+      "description": "A reference to an earlier clone.",
+      "oneOf": [
+        {
+          "const": "idem",
+          "description": "The preceding clone.",
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "description": "The stemline.",
+          "properties": {
+            "sl": {
+              "description": "The stemline.",
+              "format": "uint8",
+              "maximum": 255,
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "sl"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A sideline, optionally numbered.",
+          "properties": {
+            "sdl": {
+              "description": "A sideline, optionally numbered.",
+              "format": "uint8",
+              "maximum": 255,
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "sdl"
+          ],
+          "type": "object"
+        }
       ]
     },
     "Count": {
@@ -186,22 +318,6 @@
         }
       ]
     },
-    "CountKind": {
-      "description": "The subject of an aberration count.",
-      "enum": [
-        "chromosome",
-        "numerical",
-        "structural",
-        "total"
-      ],
-      "type": "string",
-      "x-enum-descriptions": [
-        "ChrCount",
-        "NumVarCount",
-        "StrucVarCount",
-        "TotalVarCount"
-      ]
-    },
     "Derivative": {
       "description": "A derivative and the rearrangements written after it.",
       "properties": {
@@ -260,7 +376,7 @@
               "type": "null"
             }
           ],
-          "description": "A count written before an unidentified marker, double minute or ring."
+          "description": "A count written before an unnumbered marker, double minute or ring."
         },
         "sign": {
           "anyOf": [
@@ -371,6 +487,38 @@
           "type": "string"
         },
         {
+          "additionalProperties": false,
+          "description": "An unidentified marker told apart by its written number, which is a\nlabel and never a chromosome.",
+          "properties": {
+            "numbered_marker": {
+              "description": "An unidentified marker told apart by its written number, which is a\nlabel and never a chromosome.",
+              "format": "uint32",
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "numbered_marker"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A ring of unidentified origin told apart by its written number, which\nis a label and never a chromosome.",
+          "properties": {
+            "numbered_ring": {
+              "description": "A ring of unidentified origin told apart by its written number, which\nis a label and never a chromosome.",
+              "format": "uint32",
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "numbered_ring"
+          ],
+          "type": "object"
+        },
+        {
           "const": "dmin",
           "description": "Double minutes.",
           "type": "string"
@@ -391,20 +539,16 @@
         }
       ]
     },
-    "KaryotypeClass": {
-      "description": "A stated karyotype class.",
+    "Mixture": {
+      "description": "The stated relationship between clones.",
       "enum": [
-        "very_complex",
-        "complex",
-        "monosomal",
-        "normal"
+        "mosaic",
+        "chimera"
       ],
       "type": "string",
       "x-enum-descriptions": [
-        "Very Complex karyotype",
-        "Complex karyotype",
-        "Monosomal karyotype",
-        "Normal karyotype"
+        "A mosaic, written mos.",
+        "A chimera, written chi."
       ]
     },
     "Neo": {
@@ -450,30 +594,6 @@
         "breakpoints"
       ],
       "type": "object"
-    },
-    "Ploidy": {
-      "description": "A stated ploidy class.",
-      "enum": [
-        "near_diploidy",
-        "near_triploidy",
-        "near_tetraploidy",
-        "hypodiploidy",
-        "hyperdiploidy",
-        "diploidy",
-        "triploidy",
-        "tetraploidy"
-      ],
-      "type": "string",
-      "x-enum-descriptions": [
-        "Near diploidy",
-        "Near triploidy",
-        "Near tetraploidy",
-        "Hypodiploidy",
-        "Hyperdiploidy",
-        "Diploidy",
-        "Triploidy",
-        "Tetraploidy"
-      ]
     },
     "Rearrangement": {
       "description": "A structural change over ordered chromosome parts.",
@@ -556,6 +676,18 @@
         "ins",
         "i",
         "add"
+      ]
+    },
+    "SexChromosome": {
+      "description": "A chromosome in the sex chromosome constitution.",
+      "enum": [
+        "x",
+        "y"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "An X chromosome.",
+        "A Y chromosome."
       ]
     },
     "Sign": {
@@ -653,230 +785,44 @@
           "type": "string"
         }
       ]
-    },
-    "Somy": {
-      "description": "A stated chromosome copy class.",
-      "enum": [
-        "nullisomy",
-        "monosomy",
-        "trisomy",
-        "tetrasomy",
-        "pentasomy",
-        "polysomy"
-      ],
-      "type": "string",
-      "x-enum-descriptions": [
-        "Nullisomy",
-        "Monosomy",
-        "Trisomy",
-        "Tetrasomy",
-        "Pentasomy",
-        "Polysomy"
-      ]
     }
   },
-  "$id": "biodata.alteration-cytogenetic/1",
+  "$id": "biodata.iscn-karyotype/2",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "A cytogenetic alteration without interpretation.",
-  "oneOf": [
-    {
-      "additionalProperties": false,
-      "description": "A stated ploidy class.",
-      "properties": {
-        "ploidy": {
-          "$ref": "#/$defs/Ploidy",
-          "description": "A stated ploidy class."
-        }
+  "description": "Ordered clones with their mixture and donor separator.",
+  "properties": {
+    "clones": {
+      "description": "The clones in written order.",
+      "items": {
+        "$ref": "#/$defs/Clone"
       },
-      "required": [
-        "ploidy"
-      ],
-      "type": "object"
+      "type": "array"
     },
-    {
-      "additionalProperties": false,
-      "description": "A stated whole-chromosome copy class.",
-      "properties": {
-        "somy": {
-          "description": "A stated whole-chromosome copy class.",
-          "properties": {
-            "chromosome": {
-              "$ref": "#/$defs/IscnChromosome",
-              "description": "Chromosome affected by the stated copy or arm change."
-            },
-            "somy": {
-              "$ref": "#/$defs/Somy",
-              "description": "The copy class."
-            }
-          },
-          "required": [
-            "somy",
-            "chromosome"
-          ],
-          "type": "object"
-        }
-      },
-      "required": [
-        "somy"
-      ],
-      "type": "object"
+    "donor_start": {
+      "description": "The index of the first recipient clone at a written donor separator.",
+      "format": "uint8",
+      "maximum": 255,
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
     },
-    {
-      "additionalProperties": false,
-      "description": "A stated karyotype class.",
-      "properties": {
-        "karyotype": {
-          "$ref": "#/$defs/KaryotypeClass",
-          "description": "A stated karyotype class."
+    "mixture": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Mixture"
+        },
+        {
+          "type": "null"
         }
-      },
-      "required": [
-        "karyotype"
       ],
-      "type": "object"
-    },
-    {
-      "additionalProperties": false,
-      "description": "An inclusive aberration count.",
-      "properties": {
-        "count": {
-          "description": "An inclusive aberration count.",
-          "properties": {
-            "high": {
-              "description": "The upper bound, equal to low for an exact count.",
-              "format": "uint16",
-              "maximum": 65535,
-              "minimum": 0,
-              "type": "integer"
-            },
-            "kind": {
-              "$ref": "#/$defs/CountKind",
-              "description": "The count's subject."
-            },
-            "low": {
-              "description": "The lower bound.",
-              "format": "uint16",
-              "maximum": 65535,
-              "minimum": 0,
-              "type": "integer"
-            }
-          },
-          "required": [
-            "kind",
-            "low",
-            "high"
-          ],
-          "type": "object"
-        }
-      },
-      "required": [
-        "count"
-      ],
-      "type": "object"
-    },
-    {
-      "additionalProperties": false,
-      "description": "A standalone ISCN event.",
-      "properties": {
-        "event": {
-          "$ref": "#/$defs/Event",
-          "description": "A standalone ISCN event."
-        }
-      },
-      "required": [
-        "event"
-      ],
-      "type": "object"
-    },
-    {
-      "additionalProperties": false,
-      "description": "An arm short form such as del(5q).",
-      "properties": {
-        "arm_deletion": {
-          "description": "An arm short form such as del(5q).",
-          "properties": {
-            "arm": {
-              "$ref": "#/$defs/Arm",
-              "description": "Short arm (p) or long arm (q) of the named chromosome."
-            },
-            "chromosome": {
-              "$ref": "#/$defs/IscnChromosome",
-              "description": "Chromosome affected by the stated copy or arm change."
-            }
-          },
-          "required": [
-            "chromosome",
-            "arm"
-          ],
-          "type": "object"
-        }
-      },
-      "required": [
-        "arm_deletion"
-      ],
-      "type": "object"
-    },
-    {
-      "additionalProperties": false,
-      "description": "A stated arm gain or loss.",
-      "properties": {
-        "arm_copy": {
-          "description": "A stated arm gain or loss.",
-          "properties": {
-            "arm": {
-              "$ref": "#/$defs/Arm",
-              "description": "Short arm (p) or long arm (q) of the named chromosome."
-            },
-            "change": {
-              "$ref": "#/$defs/CopyChange",
-              "description": "The copy change."
-            },
-            "chromosome": {
-              "$ref": "#/$defs/IscnChromosome",
-              "description": "Chromosome affected by the stated copy or arm change."
-            }
-          },
-          "required": [
-            "change",
-            "chromosome",
-            "arm"
-          ],
-          "type": "object"
-        }
-      },
-      "required": [
-        "arm_copy"
-      ],
-      "type": "object"
-    },
-    {
-      "additionalProperties": false,
-      "description": "A stated segment gain or loss.",
-      "properties": {
-        "segment": {
-          "description": "A stated segment gain or loss.",
-          "properties": {
-            "change": {
-              "$ref": "#/$defs/CopyChange",
-              "description": "The copy change."
-            },
-            "part": {
-              "$ref": "#/$defs/Part",
-              "description": "The chromosome and breakpoints, shared with ISCN."
-            }
-          },
-          "required": [
-            "change",
-            "part"
-          ],
-          "type": "object"
-        }
-      },
-      "required": [
-        "segment"
-      ],
-      "type": "object"
+      "description": "The written mixture marker."
     }
+  },
+  "required": [
+    "clones"
   ],
-  "title": "Cytogenetic"
+  "title": "Karyotype",
+  "type": "object"
 }
