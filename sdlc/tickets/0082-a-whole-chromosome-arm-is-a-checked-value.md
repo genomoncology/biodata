@@ -1,6 +1,8 @@
 # 0082 — A whole chromosome arm is a checked value
 
-Status: OPEN.
+Status: WITHDRAWN.
+
+Reason: Merged into biodata-public/0085
 
 ## Outcome
 
