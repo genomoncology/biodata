@@ -32,6 +32,7 @@ Add one entry point beside `hgvs::parse`. It parses strictly, applies at most on
 - When the range can't fix the length, return the claim marked as unchecked.
 - RNA keeps its lower-case rule, so it gets no case rewrite.
 - A position with no change is refused. It isn't a variant.
+- If two rewrites could apply and give different readings, refuse. Never guess between them.
 - If no rewrite applies, or the rewritten text is refused, return the strict parser's original refusal.
 
 PM decision (2026-12-19): the caller asks for loose reading by name. Strict parsing never falls back to it.
