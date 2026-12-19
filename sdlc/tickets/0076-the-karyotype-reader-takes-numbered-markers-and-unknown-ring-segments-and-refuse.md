@@ -23,6 +23,8 @@ PM decision (2026-12-19): whole-event alternatives are refused by name, not pars
 
 PM decision (2026-12-19): ` or ` between pairs of breakpoints inside one bracket, as in `(pApB or pCpD)`, stays invalid. Neither edition writes it.
 
+PM decision (2026-12-19): a numbered marker or ring is a new `Item` variant, so a caller that matches every item stops compiling until it decides what to do with the number. An unknown ring segment keeps both its unknown chromosome and its unknown breakpoint in the value. The handoff lists every input form whose outcome changes, and every changed type and refusal code.
+
 ## Keeps
 
 - Every karyotype that parses today, except one whose first clone uses `idem`, `sl` or `sdl`, gives the same value, text and JSON bytes. Plain `mar`, plain `r` and `5mar` keep their JSON.
