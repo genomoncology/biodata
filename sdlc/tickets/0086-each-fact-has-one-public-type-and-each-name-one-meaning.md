@@ -2,6 +2,8 @@
 
 Status: OPEN.
 
+Held on 2026-12-19. `sdlc/plan.md` says what starts it.
+
 ## Outcome
 
 Each fact has one public type and each public name has one meaning. Types that nobody uses are gone. Every value written today keeps the same JSON.

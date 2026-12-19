@@ -19,12 +19,15 @@ Consumers' adapters map standards such as mCODE, FHIR, HL7 and OMOP to and from 
 
 ## Order
 
-1. Fix what consumers find wrong in values they use today, starting with the karyotype reader.
-2. Compare every science field a consumer reads or writes with BioData. File a ticket for each real gap. LOINC answer codes may sit on values BioData owns ([ruling](decisions/2026-12-19-loinc-codes-may-sit-on-biodata-values.md)).
-3. Give loosely written variant notation one home, so consumers don't each write a tolerant reader. The strict parsers stay strict.
-4. Bring every consumer to one commit. Each proves the move with its own checks, at a time that doesn't disturb its release.
-5. Review names, near-identical types and types no consumer uses, before anything public is frozen.
-6. Settle the architecture items below. With Ian's approval, cut the 1.0 schema baseline and tag `1.0.0`. Until then consumers pin exact commits ([ruling](decisions/2026-12-14-biodata-stays-unpublicized-for-now.md)).
+Narrowed on 2026-12-19, when Ian paused one consumer at a clean point: land what is built, then hold. A held ticket starts when a consumer that is still moving needs it now, or when Ian lifts the pause.
+
+1. Land the karyotype reader fixes, the loose HGVS reader, the fusion reader and the short vocabulary notice.
+2. Held: one model of a place on a chromosome, with the karyotype read before an unread section (0085).
+3. Held: one public type per fact and one meaning per name (0086). It breaks consumers' code, so it lands after 0085, and after BioMCP's 1.0 landings and the second consumer's next build.
+4. Held: HGVS repeats, unmeasured intronic positions and four forms the strict reader should refuse (0087). It also waits for a consumer's list of unread HGVS 21.1.5 forms.
+5. Bring every consumer to one commit in a single move, when those two releases are out. Each gets the commit, every input form whose outcome changes, and every changed type, refusal code and schema. Each proves the move with its own checks.
+6. LOINC answer codes may go on values BioData owns once a person has compared the current license ([ruling](decisions/2026-12-19-loinc-codes-may-sit-on-biodata-values.md)).
+7. Settle the architecture items below. With Ian's approval, cut the 1.0 schema baseline and tag `1.0.0`. Until then consumers pin exact commits ([ruling](decisions/2026-12-14-biodata-stays-unpublicized-for-now.md)).
 
 The Python distribution name waits for the SDK milestone, because `biodata` is taken on PyPI.
 

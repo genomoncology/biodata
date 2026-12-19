@@ -2,6 +2,8 @@
 
 Status: OPEN.
 
+Held on 2026-12-19. `sdlc/plan.md` says what starts it.
+
 ## Outcome
 
 The strict HGVS reader matches HGVS 21.1.5 where consumers found that it doesn't. It reads repeated sequences and unmeasured intronic positions as typed values, and refuses four forms that the standard calls invalid.

@@ -2,6 +2,8 @@
 
 Status: OPEN.
 
+Held on 2026-12-19. `sdlc/plan.md` says what starts it.
+
 ## Outcome
 
 BioData has one model of a place on a chromosome, used by gene locations, karyotypes and alteration shorthand, so no consumer splits band text by hand. A caller can also read the karyotype in front of an unread observation section.
