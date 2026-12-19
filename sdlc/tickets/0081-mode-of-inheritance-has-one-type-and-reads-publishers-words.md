@@ -20,6 +20,8 @@ Depends on: 0079
 4. A publisher's word for an undetermined mode, such as `Undetermined` or `UD`, is refused with its own code, so a caller can tell it from an unknown word. It is not read as the root term, because the root term alone doesn't say that. A consumer that maps it to the root term keeps that one choice.
 5. An unknown abbreviation is refused. The nearest one is never picked.
 
+6. While in `coding/vocab.rs`, rewrite the descriptions of `OncokbLevelCode` and `OncokbOncogenicityCode` as short factual statements in our own words. Today several follow the publisher's sentences closely, and its protocol is under AGPL v3. Codes and meanings don't change. Check the other descriptions in the file against their sources the same way, and correct the file's opening comment if it no longer describes them.
+
 PM decision (2026-12-19): only spellings found in a publisher's own data or documentation are accepted. Similar wording is not guessed at.
 
 ## Keeps
