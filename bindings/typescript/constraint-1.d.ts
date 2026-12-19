@@ -3,18 +3,24 @@
 
 /** An accession whose source states no version; never used for an allele location. */
 type Def_AccessionBase = string;
+/** A finite, nonnegative expected count that may include a fractional part. */
+type Def_ExpectedCount = number;
 /** A finite decimal that JSON can represent without losing its value to null. */
 type Def_FiniteNumber = number;
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
 /** gnomAD's gene constraint metrics for its preferred transcript of the gene. */
 export type Constraint = {
+  /** Expected number of loss-of-function variants gnomAD reports for this transcript. */
+  "exp_lof"?: Def_ExpectedCount | null;
   /** Quality flags gnomAD sets on the metrics, omitted when it sets none. */
   "flags"?: Array<Def_Text>;
   /** Upper confidence bound of the observed-to-expected loss-of-function ratio (LOEUF). */
   "loeuf"?: Def_FiniteNumber | null;
   /** Missense Z score. */
   "mis_z"?: Def_FiniteNumber | null;
+  /** Number of loss-of-function variants gnomAD observed for this transcript. */
+  "obs_lof"?: number | null;
   /** Observed-to-expected loss-of-function ratio. */
   "oe_lof"?: Def_FiniteNumber | null;
   /** Probability of loss-of-function intolerance (pLI). */

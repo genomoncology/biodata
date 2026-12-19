@@ -620,6 +620,8 @@ export type GnomadCounts = {
   "frequency"?: Def_PopulationFrequency | null;
   /** Whole gnomAD group key, including its sex suffix when present, such as `afr_XX`. */
   "group_id"?: Def_Text | null;
+  /** Total hemizygotes gnomAD published for this dataset or group. */
+  "hemizygote_count"?: number | null;
   /** Total homozygotes gnomAD published, never calculated from other counts. */
   "homozygote_count"?: number | null;
   /** Sex stratum read from the group key's suffix by gnomAD's documented grammar. */

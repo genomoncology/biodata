@@ -129,7 +129,7 @@ pub use variant::{
 };
 
 mod number;
-pub use number::{Fraction, WithUnit};
+pub use number::{ExpectedCount, Fraction, WithUnit};
 
 pub use variant::PredictorScore;
 pub use variant::VariantComponentNote;

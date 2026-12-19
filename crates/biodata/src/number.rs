@@ -1,6 +1,35 @@
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};
 
+/// A finite, nonnegative expected count that may include a fractional part.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
+#[cfg_attr(feature = "serde", serde(try_from = "f64", into = "f64"))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[cfg_attr(
+    feature = "schema",
+    schemars(with = "f64", extend("minimum" = 0))
+)]
+pub struct ExpectedCount(crate::FiniteNumber);
+
+impl TryFrom<f64> for ExpectedCount {
+    type Error = crate::Error;
+
+    fn try_from(value: f64) -> Result<Self, Self::Error> {
+        let count = crate::FiniteNumber::new(value).map_err(|_| crate::Error::NumberNonFinite)?;
+        if value < 0.0 {
+            return Err(crate::Error::CountNegative);
+        }
+        Ok(Self(count))
+    }
+}
+
+impl From<ExpectedCount> for f64 {
+    fn from(value: ExpectedCount) -> Self {
+        value.0.into()
+    }
+}
+
 /// A finite source fraction in the closed interval zero to one.
 #[derive(Clone, Copy, Debug, PartialEq)]
 #[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]

@@ -39,6 +39,11 @@ crate::serde_object::object_record! {
         #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
         #[cfg_attr(feature = "schema", schemars(transform = crate::safe_integer::bound_schema))]
         pub homozygote_count: Option<u64>,
+        /// Total hemizygotes gnomAD published for this dataset or group.
+        #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Option::is_none"))]
+        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
+        #[cfg_attr(feature = "schema", schemars(transform = crate::safe_integer::bound_schema))]
+        pub hemizygote_count: Option<u64>,
         /// Quality filter labels gnomAD applied, never turned into a classification; an empty list was supplied empty.
         #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Option::is_none"))]
         pub filters: Option<Box<[Text]>>,

@@ -873,6 +873,7 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `ClinGenRegionDosage` in `src/gene/clingen.rs` | Ticket 0036: one ClinGen region dosage assessment. |
 | `ClinGenValidity` in `src/disease/curation.rs` | Ticket 0036: one ClinGen gene-disease validity record. |
 | `Constraint` in `src/gene/annotations.rs` | Ticket 0036: gnomAD gene constraint metrics for one transcript. |
+| `ExpectedCount` in `src/number.rs` | Ticket 0074 adds a finite, nonnegative decimal for gnomAD's expected loss-of-function count. |
 | `GenccSubmission` in `src/disease/curation.rs` | Ticket 0036: one GenCC submitter's gene-disease submission. |
 | `GeneExpression` in `src/gene/expression.rs` | Ticket 0036: a gene's Human Protein Atlas expression and subcellular locations. |
 | `Oncokb` in `src/gene/oncokb.rs` | Ticket 0036: OncoKB's gene summary, background and transcripts. |

@@ -78,6 +78,8 @@ errors! {
     PopulationGrpmaxMisplaced => "population.grpmax.misplaced",
     /// A shared numeric value violates its bounds.
     NumberNonFinite => "number.value.non_finite",
+    /// A count cannot be negative.
+    CountNegative => "count.negative",
     /// A subject reference lacks its source identity or notation.
     VariantRefInvalid => "variant.reference.invalid",
     /// A profile expression has invalid syntax or relations.

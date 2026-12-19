@@ -2012,6 +2012,16 @@
       ],
       "description": "Whole gnomAD group key, including its sex suffix when present, such as `afr_XX`."
     },
+    "hemizygote_count": {
+      "description": "Total hemizygotes gnomAD published for this dataset or group.",
+      "format": "uint64",
+      "maximum": 9007199254740991,
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
     "homozygote_count": {
       "description": "Total homozygotes gnomAD published, never calculated from other counts.",
       "format": "uint64",

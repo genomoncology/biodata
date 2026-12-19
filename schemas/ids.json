@@ -1075,6 +1075,10 @@
     "schema_name": "EuropePmcId",
     "type": "EuropePmcId"
   },
+  "biodata.expected-count/1": {
+    "schema_name": "ExpectedCount",
+    "type": "ExpectedCount"
+  },
   "biodata.expression-syntax/2": {
     "schema_name": "ExpressionSyntax",
     "type": "ExpressionSyntax"

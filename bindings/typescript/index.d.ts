@@ -268,6 +268,7 @@ export type { EditKind } from "./edit-kind-1";
 export type { EnsemblFeature } from "./ensembl-feature-1";
 export type { EnsemblGeneId } from "./ensembl-gene-id-2";
 export type { EuropePmcId } from "./europepmc-id-2";
+export type { ExpectedCount } from "./expected-count-1";
 export type { Expression } from "./expression-4";
 export type { ExpressionSyntax } from "./expression-syntax-2";
 export type { FaersActionTaken } from "./faers-action-taken-1";

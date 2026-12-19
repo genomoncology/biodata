@@ -269,6 +269,7 @@
     ("biodata.ensembl-feature/1", include_str!("biodata.ensembl-feature-1.schema.json")),
     ("biodata.ensembl-gene-id/2", include_str!("biodata.ensembl-gene-id-2.schema.json")),
     ("biodata.europepmc-id/2", include_str!("biodata.europepmc-id-2.schema.json")),
+    ("biodata.expected-count/1", include_str!("biodata.expected-count-1.schema.json")),
     ("biodata.expression-syntax/2", include_str!("biodata.expression-syntax-2.schema.json")),
     ("biodata.expression/4", include_str!("biodata.expression-4.schema.json")),
     ("biodata.faers-action-taken-meaning/1", include_str!("biodata.faers-action-taken-meaning-1.schema.json")),

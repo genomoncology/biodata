@@ -1,5 +1,5 @@
 use super::SummarySource;
-use crate::{AccessionBase, FiniteNumber, PublisherDate, SourceIdentifier, Text};
+use crate::{AccessionBase, ExpectedCount, FiniteNumber, PublisherDate, SourceIdentifier, Text};
 #[cfg(feature = "serde")]
 use serde::Serialize;
 crate::serde_object::object_record! {
@@ -41,6 +41,14 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub oe_lof: Option<FiniteNumber>,
+        /// Number of loss-of-function variants gnomAD observed for this transcript.
+        #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Option::is_none"))]
+        #[cfg_attr(feature = "serde", serde(deserialize_with = "crate::safe_integer::deserialize", serialize_with = "crate::safe_integer::serialize"))]
+        #[cfg_attr(feature = "schema", schemars(transform = crate::safe_integer::bound_schema))]
+        pub obs_lof: Option<u64>,
+        /// Expected number of loss-of-function variants gnomAD reports for this transcript.
+        #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Option::is_none"))]
+        pub exp_lof: Option<ExpectedCount>,
         /// Missense Z score.
         #[cfg_attr(
             feature = "serde",

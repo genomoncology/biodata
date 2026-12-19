@@ -1,6 +1,7 @@
 # 0074 — Hold gnomAD hemizygote and loss-of-function counts
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: d607de92c1e155c1683891bc6cc590bb579511fe
 
 ## Outcome
 

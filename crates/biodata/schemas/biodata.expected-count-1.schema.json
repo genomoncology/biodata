@@ -1,0 +1,9 @@
+{
+  "$id": "biodata.expected-count/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A finite, nonnegative expected count that may include a fractional part.",
+  "format": "double",
+  "minimum": 0,
+  "title": "ExpectedCount",
+  "type": "number"
+}
