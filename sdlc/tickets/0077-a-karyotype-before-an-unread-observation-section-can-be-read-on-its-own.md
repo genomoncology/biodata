@@ -1,6 +1,8 @@
 # 0077 — A karyotype before an unread observation section can be read on its own
 
-Status: OPEN.
+Status: WITHDRAWN.
+
+Reason: Merged into biodata-public/0085
 
 ## Outcome
 
