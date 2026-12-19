@@ -31,6 +31,7 @@ These are the sentences to compare:
 6. Section 10, the notice: "This material contains content from LOINC (http://loinc.org). LOINC is copyright © 1995 through current year, Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at http://loinc.org/license. LOINC® is a registered United States trademark of Regenstrief Institute, Inc."
 7. Section 10, where it goes: "this notice must be accessible on the same Internet page from which the product is available for download"
 8. Section 10.3: "Any information that is extracted from the Licensed Material must always be associated with the corresponding identifier from LOINC" and "include the corresponding LOINC display name"
+9. Section 10.2: "Any such product or service is either (1) in compliance with all applicable third-party copyright license terms as described in the Notice of Third-Party Content and Copyright Terms section of this license, or (2) third-party copyrighted contents (e.g., third-party survey instruments and answers) are deleted"
 
 ## Options considered
 
