@@ -1,6 +1,8 @@
 # 0079 — Public type names mean one thing and one record states a publisher's entry
 
-Status: OPEN.
+Status: WITHDRAWN.
+
+Reason: Merged into biodata-public/0086
 
 ## Outcome
 
