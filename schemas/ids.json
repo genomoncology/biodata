@@ -1215,6 +1215,14 @@
     "schema_name": "FrameworkCode",
     "type": "FrameworkCode"
   },
+  "biodata.fusion-separator/1": {
+    "schema_name": "Separator",
+    "type": "fusion::Separator"
+  },
+  "biodata.fusion/1": {
+    "schema_name": "Fusion",
+    "type": "fusion::Fusion"
+  },
   "biodata.gencc-submission/1": {
     "schema_name": "GenccSubmission",
     "type": "GenccSubmission"

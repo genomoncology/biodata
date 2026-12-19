@@ -303,6 +303,8 @@ export type { FigureCaption } from "./figure-caption-1";
 export type { FiniteNumber } from "./finite-number-1";
 export type { Fraction } from "./fraction-1";
 export type { FrameworkCode } from "./framework-code-1";
+export type { Fusion } from "./fusion-1";
+export type { Separator } from "./fusion-separator-1";
 export type { GenccSubmission } from "./gencc-submission-1";
 export type { Gene } from "./gene-9";
 export type { GeneExpression } from "./gene-expression-1";

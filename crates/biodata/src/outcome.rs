@@ -62,6 +62,8 @@ pub enum RefusalCode {
     Iscn(crate::iscn::IscnCode),
     /// Raised by alteration shorthand.
     Alteration(crate::alteration::AlterationCode),
+    /// Raised by a gene fusion name.
+    Fusion(crate::fusion::FusionCode),
 }
 
 crate::table::codes! {
@@ -95,6 +97,7 @@ impl RefusalCode {
             Self::Protein(code) => code.name(),
             Self::Iscn(code) => code.name(),
             Self::Alteration(code) => code.name(),
+            Self::Fusion(code) => code.name(),
         }
     }
 }

@@ -6,6 +6,11 @@ use std::{fmt, str::FromStr};
 /// Source spelling of a gene symbol, with ASCII case-insensitive identity.
 #[derive(Clone, Debug)]
 pub struct GeneSymbol(Box<str>);
+
+pub(crate) fn symbol_byte(ch: u8) -> bool {
+    ch.is_ascii_alphanumeric() || b"-._/@".contains(&ch)
+}
+
 impl GeneSymbol {
     /// Maximum accepted symbol length in bytes.
     pub const MAX_LEN: usize = 255;
@@ -17,9 +22,7 @@ impl GeneSymbol {
                 .as_bytes()
                 .first()
                 .is_some_and(u8::is_ascii_alphabetic)
-            || !value
-                .bytes()
-                .all(|ch| ch.is_ascii_alphanumeric() || b"-._/@".contains(&ch))
+            || !value.bytes().all(symbol_byte)
         {
             return Err(Error::GeneSymbolInvalid);
         }

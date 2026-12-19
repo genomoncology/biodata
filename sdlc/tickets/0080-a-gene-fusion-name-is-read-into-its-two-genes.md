@@ -1,6 +1,7 @@
 # 0080 — A gene fusion name is read into its two genes
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: d0efdcf3599a0d6399d2af4a95658aa4eca0452c
 
 ## Outcome
 

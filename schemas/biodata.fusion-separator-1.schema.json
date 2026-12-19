@@ -1,0 +1,15 @@
+{
+  "$id": "biodata.fusion-separator/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The separator written between the genes.",
+  "enum": [
+    "double_colon",
+    "hyphen"
+  ],
+  "title": "Separator",
+  "type": "string",
+  "x-enum-descriptions": [
+    "An explicit `::` boundary.",
+    "A hyphen, which may also occur inside a symbol."
+  ]
+}

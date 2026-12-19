@@ -304,6 +304,8 @@
     ("biodata.finite-number/1", include_str!("biodata.finite-number-1.schema.json")),
     ("biodata.fraction/1", include_str!("biodata.fraction-1.schema.json")),
     ("biodata.framework-code/1", include_str!("biodata.framework-code-1.schema.json")),
+    ("biodata.fusion-separator/1", include_str!("biodata.fusion-separator-1.schema.json")),
+    ("biodata.fusion/1", include_str!("biodata.fusion-1.schema.json")),
     ("biodata.gencc-submission/1", include_str!("biodata.gencc-submission-1.schema.json")),
     ("biodata.gene-expression/1", include_str!("biodata.gene-expression-1.schema.json")),
     ("biodata.gene-location/1", include_str!("biodata.gene-location-1.schema.json")),

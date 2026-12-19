@@ -1081,6 +1081,12 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `UncheckedNotation` in `src/variant/model.rs` | Ticket 0058: a published sequence notation kept exactly as written that did not pass the `Expression` check; it is never an `Expression`. |
 | `PublisherDate` in `src/publisher_date.rs` | Ticket 0059: a publisher's date, the checked `PartialDate` when its text reads as one, otherwise the text kept unchanged as `{"kind":"source_text","value":...}`. Every record field that held a `PartialDate` publisher date holds it; a readable date keeps its JSON. `ReportDate` is now an alias of it, so adverse-event readable dates serialise as plain date strings. |
 | `UncheckedRepresentation` in `src/variant/model.rs` | Ticket 0058: one source's unchecked notation and stated assembly; `Variant` gains them as `unchecked_representations`. |
+| `fusion` in `src/fusion.rs` | Ticket 0080 adds a separate reader for names the caller knows describe a gene fusion. |
+| `parse` in `src/fusion.rs` | Read one explicit pair or every valid hyphen split in written order. |
+| `Fusion` in `src/fusion.rs` | Keep the candidate pairs and unread suffix. A caller's predicate can identify a unique known pair. |
+| `Separator` in `src/fusion.rs` | Distinguish a double colon from a hyphen. |
+| `FusionCode` in `src/fusion.rs` | Distinguish a missing separator, invalid partners and extra double colons. |
+| `SO_CODE` in `src/fusion.rs` | Sequence Ontology identifies gene fusion as `SO:0001565`. |
 
 ## Approved author namespace removal
 

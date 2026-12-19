@@ -252,6 +252,7 @@ pub fn absent_or_empty<T>(value: &Option<Box<[T]>>) -> bool {
 }
 
 pub mod alteration;
+pub mod fusion;
 
 pub mod hgvs;
 

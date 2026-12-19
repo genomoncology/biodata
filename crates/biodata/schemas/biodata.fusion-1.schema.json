@@ -1,0 +1,58 @@
+{
+  "$defs": {
+    "GeneSymbol": {
+      "description": "Source spelling of a gene symbol, with ASCII case-insensitive identity.",
+      "pattern": "^[A-Za-z][A-Za-z0-9._/@-]{0,254}$",
+      "type": "string"
+    },
+    "Separator": {
+      "description": "The separator written between the genes.",
+      "enum": [
+        "double_colon",
+        "hyphen"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "An explicit `::` boundary.",
+        "A hyphen, which may also occur inside a symbol."
+      ]
+    }
+  },
+  "$id": "biodata.fusion/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "All possible readings of one fusion name, without gene resolution.",
+  "properties": {
+    "candidates": {
+      "description": "Every valid pair of symbols in order of split position.",
+      "items": {
+        "maxItems": 2,
+        "minItems": 2,
+        "prefixItems": [
+          {
+            "$ref": "#/$defs/GeneSymbol"
+          },
+          {
+            "$ref": "#/$defs/GeneSymbol"
+          }
+        ],
+        "type": "array"
+      },
+      "type": "array"
+    },
+    "separator": {
+      "$ref": "#/$defs/Separator",
+      "description": "The punctuation between the two gene symbols."
+    },
+    "unread": {
+      "description": "The exact text following the second gene symbol.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "separator",
+    "candidates",
+    "unread"
+  ],
+  "title": "Fusion",
+  "type": "object"
+}
