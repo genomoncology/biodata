@@ -3,10 +3,21 @@
 
 /** How UniProt identifies a sequence for an alternative isoform. */
 type Def_ProteinIsoformStatus = "Displayed" | "Described" | "External";
+/** A versioned transcript that UniProt links to a protein isoform. */
+type Def_ProteinIsoformTranscript = {
+  /** Database that issued the accessions, such as RefSeq or Ensembl. */
+  "database": Def_Text;
+  /** Protein accession from the same cross-reference, when supplied. */
+  "protein_id"?: Def_Text | null;
+  /** Transcript accession including its version. */
+  "transcript": Def_TranscriptId;
+};
 /** Direct sequence availability is a retrieval fact, never constructed from another entry. */
 type Def_ProteinSequenceAvailability = "available" | "not_available" | "not_checked";
 /** Bounded nonempty text with surrounding Unicode whitespace removed. */
 type Def_Text = string;
+/** A RefSeq (NM_, NR_, XM_, XR_) or Ensembl (ENST) transcript with or without its version, or an LRG transcript, which has no version. */
+type Def_TranscriptId = string;
 /** A stated UniProt accession with an optional positive isoform number; never imputes -1. */
 type Def_UniProtIsoform = string;
 /** One source alternative-product row; all stated identifiers stay together. */
@@ -23,6 +34,8 @@ export type ProteinIsoform = {
   "sequence_status"?: Def_ProteinIsoformStatus | null;
   /** Every source synonym. */
   "synonyms"?: Array<Def_Text>;
+  /** Transcript cross-references UniProt assigns to this isoform. */
+  "transcripts"?: Array<Def_ProteinIsoformTranscript>;
   /**
    * Sequence status outside the listed statuses, kept as the source wrote it while
    * sequence_status stays empty.

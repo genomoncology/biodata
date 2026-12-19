@@ -43,6 +43,10 @@ errors! {
     ArticleMatchKindUnknown => "article.match_kind.unknown",
     /// The checked value was rejected.
     ProteinBoundAbsent => "protein.bound.absent",
+    /// A UniProt disease comment supplied neither a disease nor a note.
+    ProteinDiseaseEmpty => "protein.disease.empty",
+    /// An isoform transcript reference lacked its accession version.
+    ProteinTranscriptVersionRequired => "protein.transcript.version_required",
 
     /// The study identifier or import timestamp did not match its documented format.
     StudyValueInvalid => "study.value.invalid",

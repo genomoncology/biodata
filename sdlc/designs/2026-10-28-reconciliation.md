@@ -1029,6 +1029,12 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `UnmappedAssertion` in `src/variant/statement/assertion.rs` | Ticket 0040: A publisher conclusion and provenance kept when the statement form cannot carry its category. |
 | `ClinvarIncluded` in `src/variant/statement/assertion.rs` | Ticket 0040: A ClinVar record with no direct submissions and the VCV records that include it. |
 | `ClinvarVariationTitle` in `src/variant/statement/assertion.rs` | Ticket 0049: ClinVar's own title for a variation record. |
+| `ClinvarSummaryClassification` in `src/variant/statement/assertion.rs` | Ticket 0075 adds optional classifications alongside the ClinVar title, each with its own review and evaluation date. |
+| `ProteinIsoformTranscript` in `src/protein/transcript.rs` | Ticket 0075 adds optional transcript references to each isoform, with the database and any paired protein ID. |
+| `ProteinDiseaseComment` in `src/protein/disease.rs` | Ticket 0075 keeps a UniProt disease comment and its molecule, including comments consisting only of notes. |
+| `ProteinDisease` in `src/protein/disease.rs` | Ticket 0075 preserves the named condition and its UniProt and external identifiers. |
+| `ProteinDiseaseNote` in `src/protein/disease.rs` | Ticket 0075 keeps each note with the evidence for its wording. |
+| `ProteinEvidence` in `src/protein/disease.rs` | Ticket 0075 preserves an evidence code and its source reference. |
 | `AssertionKind` in `src/variant/statement/assertion.rs` | Ticket 0040: The record scope of an assertion row: VCV, RCV, SCV or evidence-repository document. |
 | `AssertionDetail` in `src/variant/statement/assertion_detail.rs` | Ticket 0040: Publisher detail of an assertion that the statement cannot hold. Ticket 0061 replaces `origins` with `observations` (repeats kept) and `citations` with `references` (role, system, original ID); `supporting_pmids` projects the statement's PubMed list. |
 | `AssertionCondition` in `src/variant/statement/assertion_detail.rs` | Ticket 0040: A named condition with optional database, accession, identifier and label. |

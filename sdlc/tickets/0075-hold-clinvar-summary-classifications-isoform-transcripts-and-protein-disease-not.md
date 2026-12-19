@@ -1,6 +1,7 @@
 # 0075 — Hold ClinVar summary classifications, isoform transcripts and protein disease notes
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 076f27e0f5bf6fddaf6d3ab981c86d10c371bf80
 
 ## Outcome
 
@@ -29,3 +30,13 @@ BioMCP reads all three from the publishers and has nowhere to put them, so agent
 ## Defers
 
 - Moving each consumer to the new commit.
+
+## Report
+
+The original readers dropped the classification and transcript lists on a JSON round trip. The schema registry had no UniProt disease comment. All three cases failed before the change.
+
+- `ClinvarVariationTitle.classifications` holds `ClinvarSummaryClassification` rows. Each uses `ClinvarClassificationCode`, the original wording, optional review text and an optional `PublisherDate`.
+- `ProteinIsoform.transcripts` holds `ProteinIsoformTranscript` rows. Each requires a versioned `TranscriptId` and keeps the database and optional protein ID. Both new lists default to empty and are omitted when empty.
+- `ProteinDiseaseComment` requires a named `ProteinDisease` or at least one `ProteinDiseaseNote`. Each can carry separate `ProteinEvidence` entries. The molecule applies to the comment.
+
+An offline check mapped saved publisher fields into the public types and verified JSON round trips and schema acceptance for 54 ClinVar summaries and 15 human UniProt entries. These covered 62 classifications, 134 transcript references across 31 isoforms and 27 disease comments, including three with notes alone. The sample did not contain 983225 or P08581. No publisher records were added to the repository.

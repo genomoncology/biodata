@@ -1,0 +1,221 @@
+{
+  "$defs": {
+    "Curie": {
+      "description": "Checked prefix:local ontology identifier.",
+      "pattern": "^[A-Za-z0-9_.-]+:[^:/\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\x00-\\x1f\\x7f-\\x9f][^:\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\x00-\\x1f\\x7f-\\x9f]*$",
+      "type": "string"
+    },
+    "ProteinDisease": {
+      "description": "A disease named in a UniProt comment.",
+      "properties": {
+        "acronym": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Short form UniProt gives for this disease."
+        },
+        "description": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "UniProt's description of the condition."
+        },
+        "evidence": {
+          "description": "Evidence attached directly to the structured disease.",
+          "items": {
+            "$ref": "#/$defs/ProteinEvidence"
+          },
+          "type": "array"
+        },
+        "id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "UniProt disease accession, such as DI-00001."
+        },
+        "name": {
+          "$ref": "#/$defs/Text",
+          "description": "Disease name given in UniProt's diseaseId field."
+        },
+        "xref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceIdentifier_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "External database and identifier attached to the disease."
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "ProteinDiseaseNote": {
+      "description": "One note in a UniProt disease comment.",
+      "properties": {
+        "evidence": {
+          "description": "Evidence attached to this note alone.",
+          "items": {
+            "$ref": "#/$defs/ProteinEvidence"
+          },
+          "type": "array"
+        },
+        "text": {
+          "$ref": "#/$defs/Text",
+          "description": "Complete wording of this note."
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "type": "object"
+    },
+    "ProteinEvidence": {
+      "description": "One UniProt evidence code with its optional source reference.",
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/Curie",
+          "description": "Evidence and Conclusion Ontology identifier supplied by UniProt."
+        },
+        "id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Identifier of the cited record in that source."
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Database or publication index cited for the evidence."
+        }
+      },
+      "required": [
+        "code"
+      ],
+      "type": "object"
+    },
+    "SourceIdentifierNamespace": {
+      "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "SourceIdentifier_Text": {
+      "description": "Identifier paired with its issuing authority. The unknown namespace means no authority was stated.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Text",
+          "description": "Identifier as supplied, preserving its scalar type and precision; a numeric\nidentifier stays within the safe integer range."
+        },
+        "namespace": {
+          "$ref": "#/$defs/SourceIdentifierNamespace",
+          "description": "Issuing authority as written. The literal unknown represents an unstated authority."
+        }
+      },
+      "required": [
+        "namespace",
+        "id"
+      ],
+      "type": "object",
+      "x-identifier": true
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.protein-disease-comment/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "properties": {
+        "disease": {
+          "description": "Structured condition named by UniProt.",
+          "type": "object"
+        }
+      },
+      "required": [
+        "disease"
+      ]
+    },
+    {
+      "properties": {
+        "notes": {
+          "description": "At least one statement when no condition is named.",
+          "minItems": 1
+        }
+      },
+      "required": [
+        "notes"
+      ]
+    }
+  ],
+  "description": "A UniProt disease comment containing a named disease, one or more notes, or both.",
+  "properties": {
+    "disease": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ProteinDisease"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Structured condition when UniProt names one."
+    },
+    "molecule": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Protein or isoform label that scopes the whole comment."
+    },
+    "notes": {
+      "description": "Statements in publisher order, each with its own evidence.",
+      "items": {
+        "$ref": "#/$defs/ProteinDiseaseNote"
+      },
+      "type": "array"
+    }
+  },
+  "title": "ProteinDiseaseComment",
+  "type": "object"
+}

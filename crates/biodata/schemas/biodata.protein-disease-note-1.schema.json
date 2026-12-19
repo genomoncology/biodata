@@ -1,0 +1,72 @@
+{
+  "$defs": {
+    "Curie": {
+      "description": "Checked prefix:local ontology identifier.",
+      "pattern": "^[A-Za-z0-9_.-]+:[^:/\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\x00-\\x1f\\x7f-\\x9f][^:\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\x00-\\x1f\\x7f-\\x9f]*$",
+      "type": "string"
+    },
+    "ProteinEvidence": {
+      "description": "One UniProt evidence code with its optional source reference.",
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/Curie",
+          "description": "Evidence and Conclusion Ontology identifier supplied by UniProt."
+        },
+        "id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Identifier of the cited record in that source."
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Database or publication index cited for the evidence."
+        }
+      },
+      "required": [
+        "code"
+      ],
+      "type": "object"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.protein-disease-note/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One note in a UniProt disease comment.",
+  "properties": {
+    "evidence": {
+      "description": "Evidence attached to this note alone.",
+      "items": {
+        "$ref": "#/$defs/ProteinEvidence"
+      },
+      "type": "array"
+    },
+    "text": {
+      "$ref": "#/$defs/Text",
+      "description": "Complete wording of this note."
+    }
+  },
+  "required": [
+    "text"
+  ],
+  "title": "ProteinDiseaseNote",
+  "type": "object"
+}

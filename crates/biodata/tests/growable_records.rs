@@ -727,6 +727,9 @@ fn protein_records() -> Check {
             bd::Attribution::new("synthetic".parse()?),
             bd::ProteinCoordinateConvention::OneBasedInclusive
         );
+        ProteinDisease { name } = bd::ProteinDisease::new("synthetic".parse()?);
+        ProteinDiseaseNote { text } = bd::ProteinDiseaseNote::new("synthetic".parse()?);
+        ProteinEvidence { code } = bd::ProteinEvidence::new("ECO:0000001".parse()?);
         ProteinFunction { molecule } = bd::ProteinFunction::new("synthetic".parse()?);
         ProteinHeader { protein } = bd::ProteinHeader::new(
             bd::Protein::<bd::UniProtIsoform>::new("P00001-1".parse()?),
@@ -1024,6 +1027,9 @@ fn variant_statement_records() -> Check {
         )?;
         ClinvarHaplotypeMember { id } = bd::ClinvarHaplotypeMember::new(bd::ClinVarVariationId::new(1)?, "1".parse()?);
         ClinvarIncluded { record } = bd::ClinvarIncluded::new("VCV000000001".parse()?, Box::default());
+        ClinvarSummaryClassification { domain } = bd::ClinvarSummaryClassification::new(
+            bd::ClinvarClassificationCode::GERMLINE, "synthetic".parse()?
+        );
         ClinvarVariationTitle { label } = bd::ClinvarVariationTitle::default();
         SourceConcept { id } = bd::SourceConcept::new("synthetic".parse()?);
         CuratedImplication { level } = bd::CuratedImplication::default();
