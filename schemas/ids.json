@@ -607,6 +607,10 @@
     "schema_name": "ClinvarReviewStatusCode",
     "type": "ReviewStatus"
   },
+  "biodata.clinvar-summary-classification/1": {
+    "schema_name": "ClinvarSummaryClassification",
+    "type": "ClinvarSummaryClassification"
+  },
   "biodata.clinvar-variation-id/2": {
     "schema_name": "ClinVarVariationId",
     "type": "ClinVarVariationId"
@@ -2107,9 +2111,25 @@
     "schema_name": "ProteinCoordinateConvention",
     "type": "ProteinCoordinateConvention"
   },
+  "biodata.protein-disease-comment/1": {
+    "schema_name": "ProteinDiseaseComment",
+    "type": "ProteinDiseaseComment"
+  },
+  "biodata.protein-disease-note/1": {
+    "schema_name": "ProteinDiseaseNote",
+    "type": "ProteinDiseaseNote"
+  },
+  "biodata.protein-disease/1": {
+    "schema_name": "ProteinDisease",
+    "type": "ProteinDisease"
+  },
   "biodata.protein-domain-fragment/1": {
     "schema_name": "ProteinDomainFragment",
     "type": "ProteinDomainFragment"
+  },
+  "biodata.protein-evidence/1": {
+    "schema_name": "ProteinEvidence",
+    "type": "ProteinEvidence"
   },
   "biodata.protein-feature/2": {
     "schema_name": "ProteinFeature",
@@ -2126,6 +2146,10 @@
   "biodata.protein-interaction/1": {
     "schema_name": "ProteinInteraction",
     "type": "ProteinInteraction"
+  },
+  "biodata.protein-isoform-transcript/1": {
+    "schema_name": "ProteinIsoformTranscript",
+    "type": "ProteinIsoformTranscript"
   },
   "biodata.protein-isoform/1": {
     "schema_name": "ProteinIsoform",

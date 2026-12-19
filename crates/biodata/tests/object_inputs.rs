@@ -52,6 +52,18 @@ fn interval() -> Value {
 }
 
 witness!(
+    protein_disease_comment,
+    biodata::ProteinDiseaseComment,
+    json!({"notes":[{"text":"synthetic"}]}),
+    ["disease", "notes", "molecule"]
+);
+witness!(
+    protein_isoform_transcript,
+    biodata::ProteinIsoformTranscript,
+    json!({"database":"RefSeq","transcript":"NM_123456.1"}),
+    ["database", "transcript", "protein_id"]
+);
+witness!(
     span,
     biodata::Span0,
     json!({"start":0,"end":1}),
@@ -497,7 +509,8 @@ plain_records! {
     ClinvarHaplotype => biodata::ClinvarHaplotype, json!({"kind":"Haplotype","id":"clinvar:1","accession":"VCV000000001","version":"synthetic text","number_of_chromosomes":"synthetic text","members":[]}), ["kind", "id", "accession", "version", "number_of_chromosomes", "members"];
     ClinvarHaplotypeMember => biodata::ClinvarHaplotypeMember, json!({"id":"clinvar:1","allele_id":"1"}), ["id", "allele_id"];
     ClinvarIncluded => biodata::ClinvarIncluded, json!({"record":"VCV000000001","version":null,"included_in":[]}), ["record", "version", "included_in"];
-    ClinvarVariationTitle => biodata::ClinvarVariationTitle, json!({"label":null}), ["label"];
+    ClinvarSummaryClassification => biodata::ClinvarSummaryClassification, json!({"domain":"germline","classification":"synthetic"}), ["domain","classification","review_status","evaluated"];
+    ClinvarVariationTitle => biodata::ClinvarVariationTitle, json!({"label":null,"classifications":[]}), ["label","classifications"];
     CohortObservation => biodata::CohortObservation, json!({"subject":{"level":"protein","gene":{"label":"SYNTH1"},"label":"p.A1T"},"dataset":"synthetic text","dataset_version":null,"unit":"samples","sample_count":1,"profiled_sample_count":null,"cohort_sample_count":null,"by_condition":[],"attribution":{"approved":null,"published":null,"source":"synthetic text","record":null,"version":null,"release":null,"submitter":null,"evaluated":null,"url":null}}), ["subject", "dataset", "dataset_version", "unit", "sample_count", "profiled_sample_count", "cohort_sample_count", "by_condition", "attribution"];
     CompanionBiomarkerText => biodata::CompanionBiomarkerText, json!({"biomarker":null,"biomarker_details":null}), ["biomarker", "biomarker_details"];
     CompanionGroupCells => biodata::CompanionGroupCells, json!({"Diagnostic Name\n(Manufacturer)":{"text":"synthetic text","links":[]},"Indication(s) - Sample Type":{"text":"synthetic text","links":[]},"PMA (Approval Date)":{"text":"synthetic text","links":[]},"Device Indication for a Specific Group of Oncology Therapeutic Products and Trade Name (Generic) – NDA/BLA":{"text":"synthetic text","links":[]}}), ["Diagnostic Name\n(Manufacturer)", "Indication(s) - Sample Type", "PMA (Approval Date)", "Device Indication for a Specific Group of Oncology Therapeutic Products and Trade Name (Generic) – NDA/BLA"];
@@ -671,10 +684,13 @@ plain_records! {
     ProteinDomainLocation => biodata::ProteinDomainLocation, json!({"fragments":[]}), ["fragments"];
     ProteinDomainMatch => biodata::ProteinDomainMatch, json!({"id":"IPR000001","name":null,"entry_type":null,"protein":"P00001","protein_length":null,"taxon":null,"locations":[],"member_signatures":[],"attribution":{"approved":null,"published":null,"source":"synthetic text","record":null,"version":null,"release":null,"submitter":null,"evaluated":null,"url":null}}), ["id", "name", "entry_type", "protein", "protein_length", "taxon", "locations", "member_signatures", "attribution"];
     ProteinFeature => biodata::ProteinFeature, json!({"feature":{"protein":"P00001","span":{"start":{"min":0,"max":0},"end":{"min":1,"max":1}},"kind":{"label":"synthetic text","codings":[]},"description":null,"id":null,"original":null,"alternative":[],"evidence":[]},"attribution":{"approved":null,"published":null,"source":"synthetic text","record":null,"version":null,"release":null,"submitter":null,"evaluated":null,"url":null},"source_coordinates":"one_based_inclusive"}), ["feature", "attribution", "source_coordinates"];
+    ProteinDisease => biodata::ProteinDisease, json!({"name":"synthetic","evidence":[]}), ["name","id","acronym","description","xref","evidence"];
+    ProteinDiseaseNote => biodata::ProteinDiseaseNote, json!({"text":"synthetic","evidence":[]}), ["text","evidence"];
+    ProteinEvidence => biodata::ProteinEvidence, json!({"code":"ECO:0000001"}), ["code","source","id"];
     ProteinFunction => biodata::ProteinFunction, json!({"molecule":null,"text":"synthetic text","evidence":[]}), ["molecule", "text", "evidence"];
     ProteinHeader => biodata::ProteinHeader, json!({"protein":{"accession":"P00001","name":null,"length":null,"function":[],"subcellular_locations":[]},"entry_id":null,"gene_names":[],"gene_ids":[],"taxon":1,"reviewed":false,"url":"synthetic text"}), ["protein", "entry_id", "gene_names", "gene_ids", "taxon", "reviewed", "url"];
     ProteinInteraction => biodata::ProteinInteraction, json!({"name":"synthetic text","string_id":"synthetic text","score":0.5,"evidence":{}}), ["name", "string_id", "score", "evidence"];
-    ProteinIsoform => biodata::ProteinIsoform, json!({"ids":[],"name":null,"synonyms":[],"sequence_status":null,"sequence_ids":[],"direct_sequence":"not_checked","unlisted_sequence_status":"synthetic sequence status"}), ["ids", "name", "synonyms", "sequence_status", "unlisted_sequence_status", "sequence_ids", "direct_sequence"];
+    ProteinIsoform => biodata::ProteinIsoform, json!({"ids":[],"name":null,"synonyms":[],"sequence_status":null,"sequence_ids":[],"direct_sequence":"not_checked","unlisted_sequence_status":"synthetic sequence status","transcripts":[]}), ["ids", "name", "synonyms", "sequence_status", "unlisted_sequence_status", "sequence_ids", "direct_sequence", "transcripts"];
     ProteinMemberSignature => biodata::ProteinMemberSignature, json!({"namespace":"synthetic text","id":"synthetic text","name":null}), ["namespace", "id", "name"];
     ProteinSequence => biodata::ProteinSequence, json!({"accession":"P00001","sequence":"AC","length":1,"crc64":null,"md5":null,"audit":{"entry_version":null,"sequence_version":null,"first_public":null,"last_annotation_update":null,"last_sequence_update":null,"release":null}}), ["accession", "sequence", "length", "crc64", "md5", "audit"];
     ProteinStructureProperty => biodata::ProteinStructureProperty, json!({"key":"synthetic text","value":"synthetic text"}), ["key", "value"];

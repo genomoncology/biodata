@@ -1,4 +1,7 @@
-use super::{ProteinCoordinateConvention, ProteinIsoformStatus, ProteinSequenceAvailability};
+use super::{
+    ProteinCoordinateConvention, ProteinIsoformStatus, ProteinIsoformTranscript,
+    ProteinSequenceAvailability,
+};
 use crate::UniProtFeature;
 use crate::{Attribution, Curie, Text, UniProtAcc, UniProtIsoform};
 #[cfg(feature = "serde")]
@@ -118,5 +121,8 @@ crate::serde_object::object_record! {
         pub sequence_ids: Box<[Text]>,
         /// Explicit direct-sequence retrieval state, independent of descriptive status.
         pub direct_sequence: ProteinSequenceAvailability,
+        /// Transcript cross-references UniProt assigns to this isoform.
+        #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "<[_]>::is_empty"))]
+        pub transcripts: Box<[ProteinIsoformTranscript]>,
     }
 }

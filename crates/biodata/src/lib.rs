@@ -113,9 +113,9 @@ pub use variant::{
 
 pub use variant::{
     AssertionAssessment, AssertionCondition, AssertionConditionRelationship, AssertionDetail,
-    AssertionDocument, AssertionKind, AssertionObservation, ClinvarIncluded, ClinvarVariationTitle,
-    SourceReference, SourceReferenceRole, SourceReferenceSystem, UnmappedAssertion,
-    VariantAssertion,
+    AssertionDocument, AssertionKind, AssertionObservation, ClinvarIncluded,
+    ClinvarSummaryClassification, ClinvarVariationTitle, SourceReference, SourceReferenceRole,
+    SourceReferenceSystem, UnmappedAssertion, VariantAssertion,
 };
 
 pub use variant::{

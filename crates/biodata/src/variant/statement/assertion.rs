@@ -1,6 +1,6 @@
 //! ClinVar and ClinGen assertion rows kept at their native record and domain boundaries.
 use super::{AssertionCondition, AssertionDetail, Attribution, Statement};
-use crate::{ClassificationType, Text, VcvId};
+use crate::{ClassificationType, ClinvarClassificationCode, PublisherDate, Text, VcvId};
 #[cfg(feature = "serde")]
 use serde::Serialize;
 
@@ -109,7 +109,26 @@ crate::serde_object::object_record! {
 }
 
 crate::serde_object::object_record! {
-    /// ClinVar's own title for a variation record, kept as published.
+    /// One classification from a ClinVar variation summary.
+    #[derive(Clone, Debug, PartialEq, Eq)]
+    #[cfg_attr(feature = "serde", derive(Serialize))]
+    #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+    pub struct ClinvarSummaryClassification {
+        /// Whether ClinVar reports germline significance, somatic clinical impact or oncogenicity.
+        pub domain: ClinvarClassificationCode,
+        /// Conclusion in ClinVar's own words.
+        pub classification: Text,
+        /// Review wording that accompanies this conclusion.
+        #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+        pub review_status: Option<Text>,
+        /// Date ClinVar gives for the last evaluation of this conclusion.
+        #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+        pub evaluated: Option<PublisherDate>,
+    }
+}
+
+crate::serde_object::object_record! {
+    /// ClinVar's title and summary classifications for a variation record.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -120,6 +139,9 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub label: Option<Text>,
+        /// Conclusions reported separately for each classification domain.
+        #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "<[_]>::is_empty"))]
+        pub classifications: Box<[ClinvarSummaryClassification]>,
     }
 }
 

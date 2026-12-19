@@ -4,6 +4,10 @@ pub use id::{ComplexPortalId, InterProId};
 
 mod identity;
 pub use identity::*;
+mod transcript;
+pub use transcript::ProteinIsoformTranscript;
+mod disease;
+pub use disease::*;
 mod domain;
 pub use domain::*;
 mod complex;

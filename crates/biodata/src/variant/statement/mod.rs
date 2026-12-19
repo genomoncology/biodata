@@ -13,7 +13,8 @@ mod reference;
 pub use reference::{Curie, VariantRef};
 mod assertion;
 pub use assertion::{
-    AssertionKind, ClinvarIncluded, ClinvarVariationTitle, UnmappedAssertion, VariantAssertion,
+    AssertionKind, ClinvarIncluded, ClinvarSummaryClassification, ClinvarVariationTitle,
+    UnmappedAssertion, VariantAssertion,
 };
 mod assertion_detail;
 pub use assertion_detail::{
