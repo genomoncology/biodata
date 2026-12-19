@@ -11,7 +11,7 @@ FAERS and MAUDE records keep every native value but use BioData's own field name
 
 ## Why
 
-Review finding 2 (lab-business-strategy `analysis/biodata-review-2026-12/review.md` and `weighing.md`), and the weighing's rule: a publisher's record keeps its native values but uses BioData's own field names and types. Ruling: `sdlc/decisions/2026-12-03-biomcp-builds-on-biodata-in-1-0.md`.
+Review finding 2 of the 2026-12-03 review, and the weighing's rule: a publisher's record keeps its native values but uses BioData's own field names and types. Ruling: `sdlc/decisions/2026-12-03-biomcp-builds-on-biodata-in-1-0.md`.
 
 ## Proof
 

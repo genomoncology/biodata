@@ -6,7 +6,7 @@ Date: 2026-11-11. Ends the idle state of 2026-11-04-biodata-goes-idle for consum
 
 - Ian, 2026-11-11, on a consumer's request for a new parse form: BioData is "not officially 1.0 yet, so make whatever changes necessary."
 - Ian, 2026-11-11: "no rush on publishing public biodata. just need to support internal ... dev and biomcp cli/mcp releases."
-- Jarvis, 2026-11-11 (m33757), confirming for Ian: BioMCP's PM owns BioData's plan and coordination. "Additive, non-colliding consumer changes that pass BioData checks and fresh review can land with notice; coordinate behavior/layout changes and collisions first. Preserve second-consumer layout test; do not relax it without [that consumer's] owner agreement. Additional PM review is only for a named unresolved issue, not an automatic second gate."
+- The workspace coordinator, 2026-11-11, confirming for Ian: BioMCP's PM owns BioData's plan and coordination. "Additive, non-colliding consumer changes that pass BioData checks and fresh review can land with notice; coordinate behavior/layout changes and collisions first. Preserve second-consumer layout test; do not relax it without [that consumer's] owner agreement. Additional PM review is only for a named unresolved issue, not an automatic second gate."
 
 ## The working agreement
 

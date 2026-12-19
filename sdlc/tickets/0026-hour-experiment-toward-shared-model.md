@@ -22,7 +22,7 @@ Checklist, in order. Each item is done only when its check passes in a `pm job`,
 
 ## Why
 
-The BioData review of 2026-12-03 (lab-business-strategy `analysis/biodata-review-2026-12/review.md`, findings checked by the BioMCP PM) graded BioData's use in BioMCP C+. The PM guessed the remediation at weeks; Ian, 2026-12-03: "Nothing in this world takes weeks with agents ... if we were to make a work tree and do an experiment, how much could a sole agent get done? Let's just say in an hour ... give them enough work you think it would take 2 hours to do ... see how long it takes, and then give me a better estimate based on that."
+The BioData review of 2026-12-03 (findings checked by the BioMCP PM) graded BioData's use in BioMCP C+. The PM guessed the remediation at weeks; Ian, 2026-12-03: "Nothing in this world takes weeks with agents ... if we were to make a work tree and do an experiment, how much could a sole agent get done? Let's just say in an hour ... give them enough work you think it would take 2 hours to do ... see how long it takes, and then give me a better estimate based on that."
 
 ## Proof
 

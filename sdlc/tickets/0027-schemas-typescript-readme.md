@@ -11,7 +11,7 @@ Every public BioData record has a `biodata.*` schema ID; the generated schema fi
 
 ## Why
 
-Review findings 5 and 10 (lab-business-strategy `analysis/biodata-review-2026-12/review.md` and `weighing.md`). Ruling: `sdlc/decisions/2026-12-03-biomcp-builds-on-biodata-in-1-0.md`.
+Review findings 5 and 10 of the 2026-12-03 review. Ruling: `sdlc/decisions/2026-12-03-biomcp-builds-on-biodata-in-1-0.md`.
 
 ## Proof
 

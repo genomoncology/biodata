@@ -11,7 +11,7 @@ A BioData trial is keyed by `Identifier` (namespace and value), with NCT as one 
 
 ## Why
 
-Review findings 3 and 9 (lab-business-strategy `analysis/biodata-review-2026-12/review.md` and `weighing.md`). Ruling: `sdlc/decisions/2026-12-03-biomcp-builds-on-biodata-in-1-0.md`.
+Review findings 3 and 9 of the 2026-12-03 review. Ruling: `sdlc/decisions/2026-12-03-biomcp-builds-on-biodata-in-1-0.md`.
 
 ## Proof
 

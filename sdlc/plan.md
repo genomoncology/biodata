@@ -1,12 +1,14 @@
 # BioData plan
 
-Owner: BioData PM. This plan says what to build, why and in what order. It never says what is done. Read status from `pm daily`, `pm next`, `pm item` and `pm inbox`.
+Owner: BioData PM. This plan says what to build, why and in what order. It never says what is done. Read status from Relay (`relay board`).
 
 Rulings: [decisions](decisions/). Milestones: [milestones](planning/milestones.md).
 
 ## Outcome
 
-BioData is one free Rust crate of typed biomedical values that BioMCP and other consumers share. Version 1.0 merges BioMCP's crate with a second consumer's crate and ships with BioMCP 1.0 ([ruling](decisions/2026-10-28-biodata-1-0-merges-two-crates.md)). Later releases add patient-level values read from FHIR and OMOP, then SDKs in other languages. BioData releases follow BioMCP releases.
+BioData is one Rust crate of typed biomedical values. Its consumers read, check, exchange and write biomedical facts through it, so none of them keeps its own copy of a notation, a vocabulary or a publisher's record ([owner and purpose](decisions/2026-12-19-biodata-has-its-own-pm.md)). BioMCP and three other consumers build on it.
+
+Consumers' adapters map standards such as mCODE, FHIR, HL7 and OMOP to and from BioData's values. BioData ships no readers for them ([ruling](decisions/2026-10-30-clinical-milestone-builds-small-values-only.md)). SDKs in other languages come later.
 
 ## What 1.0 must keep
 
@@ -17,24 +19,14 @@ BioData is one free Rust crate of typed biomedical values that BioMCP and other 
 
 ## Order
 
-1. Reconcile the two crates on paper before code arrives. The record gives every public item a merge rule and proposes the architecture decisions below.
-2. When BioMCP's PM names its extraction commit, import both crates as snapshots and merge them by the record. From that commit until BioMCP switches, BioMCP leaves its crate alone.
-3. Each consumer switches to the merged crate in its own repository and proves its constraint above.
-4. While BioData remains unpublicized (`1.0.0-dev.1`), consumers pin an exact commit without waiting for a public BioData 1.0 tag ([ruling](decisions/2026-12-14-biodata-stays-unpublicized-for-now.md)). Before BioData's own public 1.0 release, settle the pre-1.0 architecture items below; then, with Ian's approval, rename and archive the old repository, publish this repository as `biodata`, cut the 1.0 schema baseline, and tag `1.0.0`.
+1. Fix what consumers find wrong in values they use today, starting with the karyotype reader.
+2. Compare every science field a consumer reads or writes with BioData. File a ticket for each real gap. Decide there whether LOINC codes may sit on values BioData owns, after reading LOINC's license.
+3. Give loosely written variant notation one home, so consumers don't each write a tolerant reader. The strict parsers stay strict.
+4. Bring every consumer to one commit. Each proves the move with its own checks, at a time that doesn't disturb its release.
+5. Review names, near-identical types and types no consumer uses, before anything public is frozen.
+6. Settle the architecture items below. With Ian's approval, cut the 1.0 schema baseline and tag `1.0.0`. Until then consumers pin exact commits ([ruling](decisions/2026-12-14-biodata-stays-unpublicized-for-now.md)).
 
-Code fixes before step 2 go to BioMCP's PM as asks, because BioMCP owns its crate until then.
-
-## Architecture decisions to settle
-
-The PM rules on each in the import ticket before step 2:
-
-- Crate layout: one crate with features, or a small workspace.
-- Serialization: BioMCP derives it always, and the second consumer keeps it behind a feature. JSON schema export sits behind a feature.
-- Lints: the union of both consumers' lint sets, with each exception named.
-- Schema ownership: which `biodata.*` schema IDs BioData owns and which belong to BioMCP.
-- Distribution: how BioMCP pins a revision that resolves offline.
-- Which rules from the old repository's architecture records carry forward, such as parsing without interpreting, typed refusals, and private fields with validating constructors.
-- The Python distribution name, because `biodata` is taken on PyPI. This waits for the SDK milestone.
+The Python distribution name waits for the SDK milestone, because `biodata` is taken on PyPI.
 
 ## Pressure testing
 

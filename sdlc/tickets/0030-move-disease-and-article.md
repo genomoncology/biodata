@@ -11,7 +11,7 @@ BioData has a disease record and an article record (header and card, MeSH headin
 
 ## Why
 
-Review finding 1 (lab-business-strategy `analysis/biodata-review-2026-12/review.md` and `weighing.md`): BioData has no disease or article record, and its README claimed both. Ruling: `sdlc/decisions/2026-12-03-biomcp-builds-on-biodata-in-1-0.md`.
+Review finding 1 of the 2026-12-03 review: BioData has no disease or article record, and its README claimed both. Ruling: `sdlc/decisions/2026-12-03-biomcp-builds-on-biodata-in-1-0.md`.
 
 ## Proof
 
