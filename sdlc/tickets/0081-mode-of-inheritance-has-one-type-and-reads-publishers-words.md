@@ -1,6 +1,8 @@
 # 0081 — Mode of inheritance has one type and reads publishers' words
 
-Status: OPEN.
+Status: WITHDRAWN.
+
+Reason: Merged into biodata-public/0086
 
 ## Outcome
 
