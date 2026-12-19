@@ -17,7 +17,8 @@ Depends on: 0079
 1. `ModeOfInheritance` becomes the only type. It keeps the root term and the JSON spelling `HpoInheritanceCode` writes.
 2. It reads the labels and abbreviations that ClinGen, GenCC and OMIM publish for these terms, ignoring ASCII case. `ClingenGeneValidity2017Code` reads the labels ClinGen publishes. List each accepted spelling in one table with its publisher.
 3. Any other text is refused. Text naming two modes is refused too, and is never cut down to the first.
-4. A publisher's word for an undetermined mode is not read as the root term, because the root term alone doesn't say that.
+4. A publisher's word for an undetermined mode, such as `Undetermined` or `UD`, is refused with its own code, so a caller can tell it from an unknown word. It is not read as the root term, because the root term alone doesn't say that. A consumer that maps it to the root term keeps that one choice.
+5. An unknown abbreviation is refused. The nearest one is never picked.
 
 PM decision (2026-12-19): only spellings found in a publisher's own data or documentation are accepted. Similar wording is not guessed at.
 
