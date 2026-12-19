@@ -1,6 +1,7 @@
 # 0083 — BioData credits the outside vocabularies it carries
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: ff4068321310cbad92173286caff1b7a73d0337d
 
 ## Outcome
 

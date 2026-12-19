@@ -8,4 +8,13 @@ Find versioned JSON Schemas and their Rust types in [`schemas/`](schemas/ids.jso
 
 After changing a public record, run `make update-schemas && make update-typescript` to refresh both. New records get IDs automatically. When renaming a Rust type, update its entry in `schemas/ids.json` and keep its ID. For a structural change to a published schema, advance its major ID in `schemas/ids.json` before regenerating. Documentation edits and new optional properties can keep the published ID. `make check-schema-majors` compares the current documents against [the published baseline](schemas/baseline/README.md). `make gate` runs that check, verifies that both generated sets are current, and compiles the declarations with TypeScript.
 
-The plan lives in `sdlc/plan.md`. The license is MIT.
+The plan lives in `sdlc/plan.md`.
+
+## License and vocabulary credits
+
+BioData's code is MIT-licensed. Outside vocabularies retain their own licenses. The [vocabulary notice](crates/biodata/NOTICE.md) lists the terms used, versions, licenses and citations for each source.
+
+* The Sequence Ontology project supplies consequence and edit codes. BioData follows CC BY-SA 4.0, the stricter of the project's two license statements.
+* This product uses the [Human Phenotype Ontology](https://hpo.jax.org/) for inheritance codes and labels (release 2026-12-09 checked). We thank the Human Phenotype Ontology Consortium.
+* EMBL-EBI's Experimental Factor Ontology supplies copy change codes under Apache 2.0. The Information Artifact Ontology supplies the replacement property under CC BY 4.0.
+* BioData also uses classifications from ACMG, AMP, ASCO, CAP, ClinGen, CGC, VICC, CIViC and OncoKB, and codes or labels from GA4GH, AlphaGenome, HGNC, the Human Protein Atlas, Cellosaurus, UniProt, gnomAD, Semantic Scholar, NCBI, Ensembl, ClinicalTrials.gov, NCI and FDA.
