@@ -11,7 +11,6 @@ The strict HGVS reader reads repeated sequences and unmeasured intronic position
 Depends on: 0078
 Depends on: 0086
 
-Waits for a consumer's list of HGVS 21.1.5 forms that are still unread. The PM adds the ones that belong in this design before work starts, so the value changes once.
 
 ## Starts from
 
@@ -32,6 +31,27 @@ Waits for a consumer's list of HGVS 21.1.5 forms that are still unread. The PM a
 6. Any length, order or adjacency that depends on that distance is unknown, not assumed.
 7. The value is not converted to the form HGVS now recommends for uncertain ranges, because HGVS doesn't say that the two are equal.
 8. Check in HGVS 21.1.5 whether this spelling is still allowed. If it is, `hgvs::parse` reads it. If it isn't, only `parse_loose` does, and says that it read an older form. `hgvs::parse` then keeps refusing it.
+
+**Valid names that are called invalid**
+
+A consumer ran all 477 names in HGVS 21.1.5 on 2026-12-19. The parser refuses 179 valid ones. Many have a code ending in `.unsupported`, which is honest. Others are called invalid:
+
+| Form | Names | Code today |
+| --- | --- | --- |
+| An insertion or replacement copied from a range | 23 | `hgvs.base.invalid` |
+| `pter`, `qter` and ranges that wrap around a circular sequence | 16 | `hgvs.position.invalid` |
+| A stated unknown length, such as `N[15]`, and some other forms | 10 | `input.trailing.invalid` |
+| RNA and other forms with a length | 5 | `hgvs.molecule.invalid` |
+| A protein repeat, such as `p.(Gln18)[25]` | 1 | `hgvs.protein_edit.invalid` |
+
+9. Every valid HGVS 21.1.5 form that this crate doesn't read is refused as unsupported, with a code naming the form. `invalid` means that the standard doesn't allow the text.
+10. A test runs every name in the standard, with its version and license recorded, and checks that no valid name is refused as invalid and no invalid name parses. The standard's text is published under CC0; confirm that before adding the names.
+
+**Scope of the typed values**
+
+11. Read repeats of DNA, RNA and protein, and insertions and deletions with a stated unknown length, such as `N[15]`, since they share the count.
+
+PM decision (2026-12-19): alleles and phase (52 names), sequence copied from another place (44), mosaic and chimeric states, `pter` and `qter`, fusions and the `^` alternative stay refused by name. Each needs its own value, and no consumer has asked for one.
 
 ## Keeps
 

@@ -23,7 +23,7 @@ Depends on: 0078
    - A one-letter `X` in a protein change, such as `p.Trp24X` and `p.(Trp24X)`.
 2. `hgvs::parse` refuses each one the page confirms, with a named code and a span. Look for the same fault in neighboring forms, such as other molecules with no negative positions.
 3. Three-letter `Xaa` keeps reading as an unspecified amino acid wherever HGVS allows it.
-4. `parse_loose` reads a final `X` in a single-residue change as `Ter` and names the rewrite, so a caller can show both spellings. Where the text doesn't settle whether a stop or an unspecified amino acid is meant, it refuses as ambiguous.
+4. `parse_loose` reads a final `X` in a single-residue change as `Ter` and names the rewrite, so a caller can show both spellings. It takes the three-letter and one-letter spellings, `p.Trp24X` and `p.W24X`, with or without the prediction parentheses. Old reports write stops both ways. Where the text doesn't settle whether a stop or an unspecified amino acid is meant, it refuses as ambiguous.
 5. A stated base or sequence after `del` or `dup` stays readable in `hgvs::parse`. ClinVar writes it.
 6. If the alteration shorthand relies on `X`, keep what it reads today and tell the PM.
 
@@ -35,7 +35,7 @@ Depends on: 0078
 ## Proof
 
 - Integration tests cover each refused form, its valid neighbor, `Xaa`, and `X` through both readers. They fail on current main.
-- `relay ticket check` passes. The handoff lists every input form whose outcome changes, and every new code.
+- `relay ticket check` passes. The handoff lists every input form whose outcome changes, and every new code. It also lists every public type, field and function that changed since `3d2e7d1`, because two consumers move from that commit to this one.
 
 ## Lands
 

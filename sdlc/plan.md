@@ -25,8 +25,8 @@ Narrowed on 2026-12-19, when Ian paused one consumer at a clean point: land what
 2. Refuse four forms that HGVS calls invalid, because a public service needs it before launch. It lands right after the loose HGVS reader.
 3. Held: one model of a place on a chromosome, with the karyotype read before an unread section (0085).
 4. Held: one public type per fact and one meaning per name (0086). It breaks consumers' code, so it lands after 0085, and after BioMCP's 1.0 landings and the second consumer's next build.
-5. Held: HGVS repeats and unmeasured intronic positions (0087). It also waits for a consumer's list of unread HGVS 21.1.5 forms.
-6. Bring every consumer to one commit in a single move, when those two releases are out. Each gets the commit, every input form whose outcome changes, and every changed type, refusal code and schema. Each proves the move with its own checks.
+5. Held: HGVS repeats and unmeasured intronic positions (0087). It also stops calling valid HGVS names invalid when the crate can't read them yet.
+6. Two consumers move to the commit that refuses the invalid forms. They get the commit, every input form whose outcome changes since the one they pin, and every changed type, field, function, refusal code and schema, and prove the move with their own checks. The others join in the one move that carries the breaking names change.
 7. LOINC answer codes may go on values BioData owns once a person has compared the current license ([ruling](decisions/2026-12-19-loinc-codes-may-sit-on-biodata-values.md)).
 8. Settle the architecture items below. With Ian's approval, cut the 1.0 schema baseline and tag `1.0.0`. Until then consumers pin exact commits ([ruling](decisions/2026-12-14-biodata-stays-unpublicized-for-now.md)).
 
