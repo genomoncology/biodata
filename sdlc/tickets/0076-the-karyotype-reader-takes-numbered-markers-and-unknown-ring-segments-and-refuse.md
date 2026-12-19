@@ -1,0 +1,39 @@
+# 0076 — The karyotype reader takes numbered markers and unknown ring segments and refuses a first clone that points back
+
+Status: OPEN.
+
+## Outcome
+
+`biodata::iscn::parse` reads numbered markers, numbered rings and a ring segment of unknown origin, refuses a first clone that refers to an earlier one, and names alternatives between whole events as unsupported instead of calling them invalid.
+
+## Starts from
+
+- `marker`, `valid_shape` and `parts` in `crates/biodata/src/iscn/structure.rs`; `karyotype`, `clone` and `event_body` in `grammar.rs`; `Item` and `CloneBase` in `types.rs`; `render.rs`; `IscnCode` in `mod.rs`.
+- `alteration` shares the event grammar, so check its entry points too.
+- The rules are in ISCN 2016 and ISCN 2024, which agree on each point below.
+
+## Behavior
+
+1. An Arabic number after `mar` or after a bare `r` tells distinct markers or rings apart. It is a label and never a chromosome. Copies follow the number, as in `mar2x3`. A count before the symbol, as in `3mar`, keeps its meaning. A count before a numbered symbol stays refused.
+2. In a ring, `?` as a whole breakpoint group is valid for a segment whose chromosome is `?`. A ring with one known breakpoint on a chromosome stays refused.
+3. `idem`, `sl` and `sdl` refer back to an earlier clone, so the first clone in a karyotype may not use them. Refuse with a new code, `iscn.clone_base.invalid`, spanning the term.
+4. ` or ` between two whole events is valid notation that the crate doesn't read. Refuse with a new code, `iscn.alternative.unsupported`, spanning ` or `. ` or ` between two single bands inside brackets keeps parsing.
+
+PM decision (2026-12-19): whole-event alternatives are refused by name, not parsed. A new optional field that a caller overlooks would turn an uncertain finding into a certain one.
+
+PM decision (2026-12-19): ` or ` between pairs of breakpoints inside one bracket, as in `(pApB or pCpD)`, stays invalid. Neither edition writes it.
+
+## Keeps
+
+- Every karyotype that parses today, except one whose first clone uses `idem`, `sl` or `sdl`, gives the same value, text and JSON bytes. Plain `mar`, plain `r` and `5mar` keep their JSON.
+- `crates/biodata/tests/hgvs_layout.rs` is unchanged.
+
+## Proof
+
+- New tests in `crates/biodata/tests/iscn_synthetic.rs` fail on current main and cover each numbered behavior, its neighboring refusals and a parse, display, parse round trip.
+- Every test string is composed fresh from the rules. None may appear in either ISCN edition (`sdlc/decisions/2026-10-29-licensed-data-is-used-privately-never-redistributed.md`).
+- `relay ticket check` passes, with schemas, TypeScript and schema majors updated by the repository's scripts.
+
+## Defers
+
+Parsing whole-event alternatives waits until a consumer needs the value.
