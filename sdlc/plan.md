@@ -20,7 +20,7 @@ Consumers' adapters map standards such as mCODE, FHIR, HL7 and OMOP to and from 
 ## Order
 
 1. Fix what consumers find wrong in values they use today, starting with the karyotype reader.
-2. Compare every science field a consumer reads or writes with BioData. File a ticket for each real gap. Decide there whether LOINC codes may sit on values BioData owns, after reading LOINC's license.
+2. Compare every science field a consumer reads or writes with BioData. File a ticket for each real gap. LOINC answer codes may sit on values BioData owns ([ruling](decisions/2026-12-19-loinc-codes-may-sit-on-biodata-values.md)).
 3. Give loosely written variant notation one home, so consumers don't each write a tolerant reader. The strict parsers stay strict.
 4. Bring every consumer to one commit. Each proves the move with its own checks, at a time that doesn't disturb its release.
 5. Review names, near-identical types and types no consumer uses, before anything public is frozen.
