@@ -28,7 +28,7 @@ Depends on: 0085
 
 **One type per fact**
 
-3. `DrugDiseaseReference`, `DrugNativeTarget` and `GwasTrait` are replaced by `PublisherRecord`, which gains an optional `label`. Keep the GWAS rule that takes the namespace from a term's checked spelling. `ProteinStructureRef` and `OrcidExternalId` stay, because they carry facts the others don't.
+3. `GwasTrait` is replaced by `PublisherRecord`, which gains an optional `label`. `DrugDiseaseReference` and `DrugNativeTarget` stay, with their schema IDs, because BioMCP publishes both documents and keeps every ID it has published (its PM, 2026-12-19). Keep the GWAS rule that takes the namespace from a term's checked spelling. `ProteinStructureRef` and `OrcidExternalId` stay, because they carry facts the others don't.
 4. `ModeOfInheritance` replaces `HpoInheritanceCode`. It keeps the root term, HP:0000005, and the JSON spelling `HpoInheritanceCode` writes. The root term stays out of every published schema that lists the five modes today, because adding it would widen a closed list that a consumer publishes.
 
 **Named fields, not positions**
@@ -44,7 +44,7 @@ Depends on: 0085
 
 **Nothing unused**
 
-10. Remove public types that no consumer compiles against and no consumer has asked to keep. Show it by compiling each consumer, at its current main, against this branch. A name search is not enough. Start with `CopyNumberCount`, `TranscriptAccession`, `GeneExtent` and `PmaIdentity`. Keep `TranscriptConsequence` and whatever it needs. A type that is part of a kept value stays.
+10. Remove public types that no consumer compiles against and no consumer has asked to keep. Show it by compiling each consumer, at its current main, against this branch. A name search is not enough. Start with `CopyNumberCount`, `TranscriptAccession`, `GeneExtent` and `PmaIdentity`. Keep `TranscriptConsequence` and whatever it needs. A type that is part of a kept value stays. So does every type whose schema ID BioMCP publishes: 85 `biodata.*` documents in `crates/biomcp-types/schemas` on 2026-12-19. Check that list again before landing.
 
 No alias stays for an old name (`sdlc/decisions/2026-10-31-biodata-makes-no-backwards-compatibility-promises.md`).
 
