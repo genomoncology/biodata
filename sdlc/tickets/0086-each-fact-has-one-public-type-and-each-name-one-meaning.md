@@ -29,22 +29,26 @@ Depends on: 0085
 3. `DrugDiseaseReference`, `DrugNativeTarget` and `GwasTrait` are replaced by `PublisherRecord`, which gains an optional `label`. Keep the GWAS rule that takes the namespace from a term's checked spelling. `ProteinStructureRef` and `OrcidExternalId` stay, because they carry facts the others don't.
 4. `ModeOfInheritance` replaces `HpoInheritanceCode`. It keeps the root term, HP:0000005, and the JSON spelling `HpoInheritanceCode` writes.
 
+**Named fields, not positions**
+
+5. `fusion::Fusion` writes each candidate pair as a two-item array. Give the pair a small type with named fields for the first and second gene as written. No consumer uses this JSON yet. Look for other tuples in public types that reach the wire, and list them in the report rather than changing them.
+
 **Publishers' words**
 
-5. `ModeOfInheritance` reads the labels and abbreviations that ClinGen, GenCC and OMIM publish for its terms, ignoring ASCII case. `ClingenGeneValidity2017Code` reads the labels ClinGen publishes. One table lists each accepted spelling with its publisher. Only spellings found in a publisher's own data or documentation are accepted.
-6. An unknown word or abbreviation is refused, and the nearest one is never picked. Text naming two modes is refused, and never cut down to the first.
-7. A publisher's word for an undetermined mode, such as `Undetermined` or `UD`, is refused with its own code. It is not read as the root term, because the root term alone doesn't say that.
-8. Rewrite the descriptions of the OncoKB codes as short factual statements in our own words. Check the other descriptions in `coding/vocab.rs` against their sources the same way. Codes and meanings don't change.
+6. `ModeOfInheritance` reads the labels and abbreviations that ClinGen, GenCC and OMIM publish for its terms, ignoring ASCII case. `ClingenGeneValidity2017Code` reads the labels ClinGen publishes. One table lists each accepted spelling with its publisher. Only spellings found in a publisher's own data or documentation are accepted.
+7. An unknown word or abbreviation is refused, and the nearest one is never picked. Text naming two modes is refused, and never cut down to the first.
+8. A publisher's word for an undetermined mode, such as `Undetermined` or `UD`, is refused with its own code. It is not read as the root term, because the root term alone doesn't say that.
+9. Rewrite the descriptions of the OncoKB codes as short factual statements in our own words. Check the other descriptions in `coding/vocab.rs` against their sources the same way. Codes and meanings don't change.
 
 **Nothing unused**
 
-9. Remove public types that no consumer compiles against and no consumer has asked to keep. Show it by compiling each consumer, at its current main, against this branch. A name search is not enough. Start with `CopyNumberCount`, `TranscriptAccession`, `GeneExtent` and `PmaIdentity`. Keep `TranscriptConsequence` and whatever it needs. A type that is part of a kept value stays.
+10. Remove public types that no consumer compiles against and no consumer has asked to keep. Show it by compiling each consumer, at its current main, against this branch. A name search is not enough. Start with `CopyNumberCount`, `TranscriptAccession`, `GeneExtent` and `PmaIdentity`. Keep `TranscriptConsequence` and whatever it needs. A type that is part of a kept value stays.
 
 No alias stays for an old name (`sdlc/decisions/2026-10-31-biodata-makes-no-backwards-compatibility-promises.md`).
 
 ## Keeps
 
-- JSON bytes of every value that can be written today. Field names, enum values and refusal codes in `hgvs` don't change, because one consumer serves them publicly.
+- JSON bytes of every value that can be written today, except the fusion pair. Field names, enum values and refusal codes in `hgvs` don't change, because one consumer serves them publicly.
 - `crates/biodata/tests/hgvs_layout.rs` passes with only the renamed type.
 
 ## Proof
