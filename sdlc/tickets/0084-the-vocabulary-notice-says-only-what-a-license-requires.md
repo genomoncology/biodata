@@ -1,6 +1,7 @@
 # 0084 — The vocabulary notice says only what a license requires
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 1ca841b77f2a125f804affd6c1cd56fb458dec84
 
 ## Outcome
 

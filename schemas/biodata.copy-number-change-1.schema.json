@@ -55,7 +55,7 @@
       ],
       "type": "string",
       "x-enum-descriptions": [
-        "Entire genome is absent.",
+        "The source reports no copies of the region.",
         "Source calls a high-level loss.",
         "Source calls a low-level loss.",
         "Source calls a loss without a level.",

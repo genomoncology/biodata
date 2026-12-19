@@ -217,6 +217,9 @@ crate::serde_object::object_record! {
         pub url: Option<Text>,
     }
 }
+
+// Proposition, direction and predicate in GA4GH VA-Spec 1.1:
+// https://va-spec.ga4gh.org/en/1.1.0/core-information-model/entities/information-entities/statement.html
 crate::wire_enum! {
     /// Domain of a source claim.
 

@@ -16,6 +16,9 @@ crate::serde_object::object_record! {
     }
 }
 
+// VRS selects these codes from the Experimental Factor Ontology.
+// https://vrs.ga4gh.org/en/1.3/terms_and_model.html
+// https://www.ebi.ac.uk/ols4/ontologies/efo
 /// Relative copy change, using the VRS CopyChange EFO terms.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
@@ -23,7 +26,7 @@ crate::serde_object::object_record! {
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[cfg_attr(feature = "schema", schemars(transform = crate::schema_pattern::closed_choice))]
 pub enum CopyChange {
-    /// Entire genome is absent.
+    /// The source reports no copies of the region.
     CompleteGenomicLoss,
     /// Source calls a high-level loss.
     HighLevelLoss,

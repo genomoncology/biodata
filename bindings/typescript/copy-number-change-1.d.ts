@@ -16,7 +16,7 @@ type Def_Bound = ({
 });
 /** Relative copy change, using the VRS CopyChange EFO terms. */
 type Def_CopyChange = (
-  /** Entire genome is absent. */
+  /** The source reports no copies of the region. */
   | "complete_genomic_loss"
   /** Source calls a high-level loss. */
   | "high_level_loss"
