@@ -1,0 +1,142 @@
+{
+  "$defs": {
+    "LengthCheck": {
+      "description": "Whether the location alone confirmed a stated length. Bases are never\nchecked against an external reference.",
+      "enum": [
+        "checked",
+        "unchecked"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "The inclusive length matches.",
+        "The location does not determine a length."
+      ]
+    }
+  },
+  "$id": "biodata.hgvs-rewrite/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A spelling change and any claim absent from the strict value.",
+  "oneOf": [
+    {
+      "additionalProperties": false,
+      "description": "Removed a stated nucleotide count.",
+      "properties": {
+        "length": {
+          "description": "Removed a stated nucleotide count.",
+          "properties": {
+            "check": {
+              "$ref": "#/$defs/LengthCheck",
+              "description": "Whether the range confirms the count."
+            },
+            "stated_length": {
+              "description": "The nucleotide count stated in the spelling.",
+              "format": "uint64",
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "stated_length",
+            "check"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "length"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "Removed the bases after an inversion.",
+      "properties": {
+        "inversion_bases": {
+          "description": "Removed the bases after an inversion.",
+          "properties": {
+            "bases": {
+              "description": "The bases written after the inversion.",
+              "type": "string"
+            },
+            "check": {
+              "$ref": "#/$defs/LengthCheck",
+              "description": "Whether the range confirms the number of bases."
+            }
+          },
+          "required": [
+            "bases",
+            "check"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "inversion_bases"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "Replaced a range arrow with delins. The deleted bases are in the edit.",
+      "properties": {
+        "range_replacement": {
+          "description": "Replaced a range arrow with delins. The deleted bases are in the edit.",
+          "properties": {
+            "check": {
+              "$ref": "#/$defs/LengthCheck",
+              "description": "Whether the range confirms the number of deleted bases."
+            }
+          },
+          "required": [
+            "check"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "range_replacement"
+      ],
+      "type": "object"
+    },
+    {
+      "const": "dna_case",
+      "description": "Capitalized DNA bases.",
+      "type": "string"
+    },
+    {
+      "const": "closing_parenthesis",
+      "description": "Removed one unmatched final parenthesis.",
+      "type": "string"
+    },
+    {
+      "const": "protein_replacement",
+      "description": "Replaced a protein range arrow with delins.",
+      "type": "string"
+    },
+    {
+      "additionalProperties": false,
+      "description": "Removed residues matching the deletion length and endpoint residues.",
+      "properties": {
+        "deleted_residues": {
+          "description": "Removed residues matching the deletion length and endpoint residues.",
+          "properties": {
+            "residues": {
+              "description": "The residues written after the deletion.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "residues"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "deleted_residues"
+      ],
+      "type": "object"
+    }
+  ],
+  "title": "Rewrite"
+}

@@ -271,7 +271,7 @@ fn stop(input: &mut Input<'_>) -> Result<Distance> {
     alt(("Ter", "*")).parse_next(input)?;
     cut_err(distance).parse_next(input)
 }
-fn sequence(input: &mut Input<'_>) -> Result<Vec<Residue>> {
+pub(super) fn sequence(input: &mut Input<'_>) -> Result<Vec<Residue>> {
     step(input)?;
     let count = refuse(
         RefusalCode::Protein(ProteinCode::InsertedCountUnsupported),

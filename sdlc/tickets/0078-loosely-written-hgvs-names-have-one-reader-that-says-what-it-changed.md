@@ -1,6 +1,7 @@
 # 0078 — Loosely written HGVS names have one reader that says what it changed
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 0877ab35629fa0e6fb918572cfde891c6ba8debc
 
 ## Outcome
 

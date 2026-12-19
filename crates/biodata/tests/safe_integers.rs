@@ -239,14 +239,9 @@ const INTERNAL: [&str; 5] = [
 ];
 const WIDE: [&str; 4] = ["u64", "i64", "NonZeroU64", "std::num::NonZeroU64"];
 
-fn wide_field(line: &str) -> bool {
-    let line = line.trim().strip_prefix("pub ").unwrap_or(line.trim());
-    let Some((name, kind)) = line.split_once(": ") else {
-        return false;
-    };
-    let Some(kind) = kind.strip_suffix(',') else {
-        return false;
-    };
+fn wide(kind: &str) -> bool {
+    let kind = kind.trim();
+    let kind = kind.strip_prefix("pub ").unwrap_or(kind);
     let inner = kind
         .strip_prefix("Option<")
         .and_then(|rest| rest.strip_suffix('>'))
@@ -255,11 +250,104 @@ fn wide_field(line: &str) -> bool {
                 .and_then(|rest| rest.strip_suffix("]>"))
         })
         .unwrap_or(kind);
-    !name.is_empty()
-        && name
-            .chars()
-            .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_')
-        && WIDE.contains(&inner)
+    WIDE.contains(&inner)
+}
+
+// Scan rustfmt declarations, keeping type derives separate from field attributes.
+// object_record! and object_enum! generate a reader even with only a Serialize derive.
+fn unguarded_lines(source: &str) -> Vec<usize> {
+    let mut found = Vec::new();
+    let mut attributes = String::new();
+    let mut in_attribute = false;
+    let mut generated_reader = false;
+    let mut record_indent = None;
+    let mut needs_read = true;
+    for (index, line) in source.lines().enumerate() {
+        let trimmed = line.trim();
+        if trimmed.starts_with("#[") || in_attribute {
+            attributes.push_str(trimmed);
+            in_attribute = !trimmed.ends_with(']');
+            continue;
+        }
+        if trimmed.is_empty() || trimmed.starts_with("//") {
+            continue;
+        }
+        let attrs = std::mem::take(&mut attributes);
+        if trimmed.contains("object_record!") || trimmed.contains("object_enum!") {
+            generated_reader = true;
+        }
+        let indent = line.len() - line.trim_start().len();
+        let item = trimmed
+            .strip_prefix("pub ")
+            .or_else(|| trimmed.strip_prefix("pub(crate) "))
+            .unwrap_or(trimmed);
+        let declaration = item
+            .strip_prefix("struct ")
+            .or_else(|| item.strip_prefix("enum "));
+        if declaration.is_some() {
+            let writes = attrs.contains("Serialize");
+            let reads = generated_reader || attrs.contains("Deserialize");
+            needs_read = reads || !writes;
+            // Plain tuple wrappers without Serde derives can have a custom text representation.
+            record_indent = (item.ends_with('{') || writes || reads).then_some(indent);
+            generated_reader = false;
+        } else if record_indent.is_some_and(|start| indent <= start) {
+            record_indent = None;
+        }
+        if record_indent.is_none() {
+            continue;
+        }
+        let field = declaration.unwrap_or(item).trim_end_matches([',', ';']);
+        let missing = |attributes: &str| {
+            !attributes.contains("crate::safe_integer::serialize")
+                || (needs_read && !attributes.contains("crate::safe_integer::deserialize"))
+        };
+        if let Some((_, fields)) = field.strip_suffix(')').and_then(|s| s.split_once('(')) {
+            for part in fields.split(',') {
+                let (inline, kind) = part.rsplit_once(']').unwrap_or(("", part));
+                if wide(kind) && missing(inline) {
+                    found.push(index + 1);
+                }
+            }
+        } else if wide(field.split_once(": ").map_or(field, |(_, kind)| kind)) && missing(&attrs) {
+            found.push(index + 1);
+        }
+    }
+    found
+}
+
+#[test]
+fn guard_requires_each_applicable_bound() {
+    let source = r#"#[derive(Serialize, Deserialize)]
+struct Both {
+    #[serde(serialize_with = "crate::safe_integer::serialize")]
+    missing_read: u64,
+    #[serde(deserialize_with = "crate::safe_integer::deserialize")]
+    missing_write: i64,
+}
+#[derive(serde::Serialize)]
+enum Output {
+    Length {
+        #[serde(serialize_with = "crate::safe_integer::serialize")]
+        bounded: u64,
+        missing_write: u64,
+    },
+    Count(u64),
+}
+#[derive(Serialize)]
+struct Count(pub u64);
+object_record! {
+    #[derive(Serialize)]
+    struct Record {
+        #[serde(serialize_with = "crate::safe_integer::serialize")]
+        missing_read: u64,
+    }
+}"#;
+    assert_eq!(
+        unguarded_lines(source),
+        [4, 6, 13, 15, 18, 23],
+        "only fields missing a required bound are reported"
+    );
 }
 
 fn unguarded(folder: &std::path::Path, found: &mut Vec<String>) -> std::io::Result<()> {
@@ -279,49 +367,15 @@ fn unguarded(folder: &std::path::Path, found: &mut Vec<String>) -> std::io::Resu
             continue;
         }
         let source = std::fs::read_to_string(&path)?;
-        let lines: Vec<&str> = source.lines().collect();
-        let mut parameters = false;
-        for (index, line) in lines.iter().enumerate() {
-            let trimmed = line.trim();
-            if trimmed.contains("fn ") && trimmed.ends_with('(') {
-                parameters = true;
-            } else if parameters && trimmed.starts_with(')') {
-                parameters = false;
-            }
-            if parameters || !wide_field(line) {
-                continue;
-            }
-            let attributes = lines.iter().take(index).rev().take_while(|line| {
-                let line = line.trim();
-                [
-                    "#[",
-                    "///",
-                    "feature",
-                    "serde(",
-                    "schemars(",
-                    "deserialize_with",
-                    "serialize_with",
-                    ")",
-                ]
-                .iter()
-                .any(|start| line.starts_with(start))
-            });
-            let guarded = [
-                "crate::safe_integer::deserialize",
-                "crate::safe_integer::serialize",
-            ]
-            .iter()
-            .all(|guard| attributes.clone().any(|line| line.contains(guard)));
-            if !guarded {
-                found.push(format!("{}:{}", path.display(), index + 1));
-            }
+        for line in unguarded_lines(&source) {
+            found.push(format!("{}:{line}", path.display()));
         }
     }
     Ok(())
 }
 
 #[test]
-fn every_wide_record_field_uses_the_shared_bound_in_both_directions() -> Check {
+fn every_wide_record_field_uses_the_shared_bound_in_each_supported_direction() -> Check {
     let mut found = Vec::new();
     unguarded(
         &std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src"),

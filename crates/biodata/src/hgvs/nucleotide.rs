@@ -468,16 +468,20 @@ fn body(input: &mut Input<'_>, molecule: Molecule, predicted: bool) -> Result<Na
         NaEdit::Delins { deleted, .. } => deleted.as_ref(),
         _ => None,
     };
-    let length = match &location {
-        Location::Point(p) => distance(p, p).and_then(|d| d.steps),
-        Location::Range(a, b) => distance(a, b).and_then(|d| d.steps),
-        Location::Uncertain { .. } => None,
-    }
-    .map(|steps| steps + 1);
+    let length = location_length(&location);
     if stated.is_some_and(|bases| length.is_some_and(|n| n != bases.as_slice().len() as i64)) {
         return reject(input, Some(EDIT));
     }
     Ok(NaBody::Edit { location, edit })
+}
+
+pub(super) fn location_length(location: &Location) -> Option<i64> {
+    match location {
+        Location::Point(p) => distance(p, p).and_then(|d| d.steps),
+        Location::Range(a, b) => distance(a, b).and_then(|d| d.steps),
+        Location::Uncertain { .. } => None,
+    }
+    .map(|steps| steps + 1)
 }
 
 fn position(input: &mut Input<'_>, molecule: Molecule) -> Result<Position> {
@@ -652,7 +656,7 @@ fn nucleotide(input: &mut Input<'_>, molecule: Molecule) -> Result<Nucleotide> {
     .parse_next(input)
 }
 
-fn bases(input: &mut Input<'_>, molecule: Molecule) -> Result<Nucleotides> {
+pub(super) fn bases(input: &mut Input<'_>, molecule: Molecule) -> Result<Nucleotides> {
     repeat(1.., |i: &mut Input<'_>| nucleotide(i, molecule))
         .fold(Vec::new, |mut values, base| {
             values.push(base);

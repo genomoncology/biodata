@@ -3,6 +3,9 @@
 pub(crate) mod nucleotide;
 pub(crate) mod protein;
 
+mod loose;
+pub use loose::{LengthCheck, LooseHgvs, Rewrite, parse_loose};
+
 mod nucleotide_value;
 pub use nucleotide::{
     Anchor, Bound, Location, Molecule, NaBody, NaChange, NaCode, NaEdit, Position, PositionAnchor,
@@ -81,8 +84,12 @@ pub enum Change {
 }
 
 crate::table::codes! {
-/// Refusals of the reference and molecule.
+/// Refusals of the reference, molecule or loose spelling.
 pub enum HgvsCode {
+    /// The stated length or sequence contradicts the location.
+    ClaimContradictionInvalid => "hgvs.claim_contradiction.invalid",
+    /// The loose spelling has competing readings.
+    AmbiguousRewriteInvalid => "hgvs.ambiguous_rewrite.invalid",
     /// The reference or its colon is malformed.
     ReferenceInvalid => "hgvs.reference.invalid",
     /// No molecule such as `g.` starts the change.

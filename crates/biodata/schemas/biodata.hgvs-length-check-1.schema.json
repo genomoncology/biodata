@@ -1,0 +1,15 @@
+{
+  "$id": "biodata.hgvs-length-check/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Whether the location alone confirmed a stated length. Bases are never\nchecked against an external reference.",
+  "enum": [
+    "checked",
+    "unchecked"
+  ],
+  "title": "LengthCheck",
+  "type": "string",
+  "x-enum-descriptions": [
+    "The inclusive length matches.",
+    "The location does not determine a length."
+  ]
+}

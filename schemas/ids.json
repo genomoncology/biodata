@@ -1463,9 +1463,17 @@
     "schema_name": "Inner",
     "type": "hgvs::Inner"
   },
+  "biodata.hgvs-length-check/1": {
+    "schema_name": "LengthCheck",
+    "type": "hgvs::LengthCheck"
+  },
   "biodata.hgvs-location/1": {
     "schema_name": "Location",
     "type": "hgvs::Location"
+  },
+  "biodata.hgvs-loose-hgvs/1": {
+    "schema_name": "LooseHgvs",
+    "type": "hgvs::LooseHgvs"
   },
   "biodata.hgvs-molecule/1": {
     "schema_name": "Molecule",
@@ -1526,6 +1534,10 @@
   "biodata.hgvs-reference/1": {
     "schema_name": "Reference",
     "type": "hgvs::Reference"
+  },
+  "biodata.hgvs-rewrite/1": {
+    "schema_name": "Rewrite",
+    "type": "hgvs::Rewrite"
   },
   "biodata.hgvs-text/4": {
     "schema_name": "HgvsText",
