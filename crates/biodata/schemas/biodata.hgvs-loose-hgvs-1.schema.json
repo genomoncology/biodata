@@ -1161,6 +1161,11 @@
           "type": "string"
         },
         {
+          "const": "legacy_stop",
+          "description": "Replaced a final substitution X with Ter.",
+          "type": "string"
+        },
+        {
           "const": "protein_replacement",
           "description": "Replaced a protein range arrow with delins.",
           "type": "string"

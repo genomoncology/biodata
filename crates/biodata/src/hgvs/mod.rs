@@ -16,8 +16,8 @@ pub use protein::{
     Distance, Extension, ProteinChange, ProteinCode, ProteinRange, ProteinRangeError, ProteinSite,
 };
 
-use crate::outcome::{Parsed, RefusalCode};
-use crate::parse::{Expect, Input, Result, run, step};
+use crate::outcome::{Outcome, Parsed, Refusal, RefusalCode, Span};
+use crate::parse::{Expect, Input, Result, step};
 use crate::value::{Accession, GeneSymbol, accession, gene_symbol_prefix};
 use std::fmt;
 use winnow::Parser;
@@ -25,7 +25,87 @@ use winnow::combinator::{alt, cut_err, delimited, opt};
 
 /// Parses one HGVS description.
 pub fn parse(text: &str) -> Parsed<Hgvs> {
-    run(text, hgvs)
+    Parsed {
+        source: text.into(),
+        outcome: strict_value(text),
+    }
+}
+
+// Check only complete descriptions. Alteration shorthand uses the same edit
+// grammar but permits other spellings, including X for an unknown residue.
+fn strict_value(text: &str) -> Outcome<Hgvs> {
+    let outcome = crate::parse::value(text, hgvs);
+    if let Outcome::Parsed(value) = &outcome
+        && let Some(error) = value.spelling_error(text)
+    {
+        return Outcome::Invalid(error);
+    }
+    outcome
+}
+
+fn single_x(text: &str) -> Option<usize> {
+    text.match_indices('X')
+        .find_map(|(i, _)| (!text.get(i..)?.starts_with("Xaa")).then_some(i))
+}
+
+impl Hgvs {
+    fn spelling_error(&self, text: &str) -> Option<Refusal> {
+        let change = text.rsplit(':').next()?;
+        let offset = text.len() - change.len();
+        let (code, start, end) = match &self.change {
+            Change::Protein(protein) => {
+                if let Some(i) = single_x(change) {
+                    (HgvsCode::SingleXInvalid, offset + i, offset + i + 1)
+                } else if matches!(
+                    protein,
+                    ProteinChange::Extension(Extension::Start { to: Some(_), .. })
+                ) {
+                    let (site_and_to, _) = change.split_once("ext-")?;
+                    let i = site_and_to.rfind(|c: char| c.is_ascii_digit())? + 1;
+                    (
+                        HgvsCode::StartExtensionInvalid,
+                        offset + i,
+                        offset + site_and_to.len(),
+                    )
+                } else {
+                    return None;
+                }
+            }
+            Change::Nucleotide(na) if na.molecule == Molecule::Coding => {
+                let reference = self.reference.as_ref()?;
+                if !reference.accession.is_lrg()
+                    || reference.accession.is_transcript()
+                    || matches!(reference.inner, Some(Inner::Accession(inner)) if inner.is_transcript())
+                {
+                    return None;
+                }
+                (HgvsCode::LrgTranscriptInvalid, 0, text.find(['(', ':'])?)
+            }
+            Change::Nucleotide(na) if na.molecule != Molecule::Rna => {
+                // A minus after an anchor is an intronic offset. Only a
+                // minus at the beginning of a position is a negative anchor.
+                let i = change
+                    .as_bytes()
+                    .windows(2)
+                    .position(|pair| matches!(pair, [b'.' | b'(' | b'_', b'-']))?
+                    + 1;
+                (
+                    HgvsCode::NegativePositionInvalid,
+                    offset + i,
+                    offset + i + 1,
+                )
+            }
+            Change::Nucleotide(_) => return None,
+        };
+        Some(Refusal {
+            code: RefusalCode::Hgvs(code),
+            span: Some(Span {
+                start: start as u32,
+                end: end as u32,
+            }),
+            expected: None,
+        })
+    }
 }
 
 /// One HGVS description.
@@ -86,6 +166,14 @@ pub enum Change {
 crate::table::codes! {
 /// Refusals of the reference, molecule or loose spelling.
 pub enum HgvsCode {
+    /// A negative position outside coding DNA or RNA.
+    NegativePositionInvalid => "hgvs.negative_position.invalid",
+    /// An upstream extension changes the initial residue.
+    StartExtensionInvalid => "hgvs.start_extension.invalid",
+    /// A coding LRG description omits its transcript.
+    LrgTranscriptInvalid => "hgvs.lrg_transcript.invalid",
+    /// A one-letter X cannot distinguish an unknown residue from a legacy stop.
+    SingleXInvalid => "hgvs.single_x.invalid",
     /// The stated length or sequence contradicts the location.
     ClaimContradictionInvalid => "hgvs.claim_contradiction.invalid",
     /// The loose spelling has competing readings.

@@ -34,7 +34,7 @@ export type Rewrite = {
     /** Whether the range confirms the number of deleted bases. */
     "check": Def_LengthCheck;
   };
-} | "dna_case" | "closing_parenthesis" | "protein_replacement" | {
+} | "dna_case" | "closing_parenthesis" | "legacy_stop" | "protein_replacement" | {
   /** Removed residues matching the deletion length and endpoint residues. */
   "deleted_residues": {
     /** The residues written after the deletion. */

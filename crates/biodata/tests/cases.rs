@@ -165,7 +165,7 @@ fn notation_display_propagates_a_writer_refusal() {
         "p.Ala7_Gly8del",
         "p.Ala7_Gly8delinsSer",
         "p.Ala7SerfsTer8",
-        "p.Met1Valext-5",
+        "p.Met1ext-5",
         "p.Ter8GlnextTer5",
         "p.Ala7?",
     ] {

@@ -86,3 +86,12 @@ yen	119	PTV083	genomic	NC_000022.10 :g.51135989_51135991delGCA	invalid:hgvs.refe
 yen	122	PTV118	genomic	NW_00407087.1:g.569441G>T	invalid:hgvs.reference.invalid	invalid_reference_accession	https://pmc.ncbi.nlm.nih.gov/articles/PMC4702849/
 yen	128	PTV124	genomic	NC_000023.10:g.107845206_107845209delACC	invalid:hgvs.edit.invalid	invalid_deletion_extent	https://hgvs-nomenclature.org/stable/recommendations/DNA/deletion/
 yen	129	PTV124	genomic	NC_000023.10:g.107845203_107845209delACCACC	invalid:hgvs.edit.invalid	invalid_deletion_extent	https://hgvs-nomenclature.org/stable/recommendations/DNA/deletion/
+grammar	289	-	-	NP_000001.1:p.Met1Valext-10	invalid:hgvs.start_extension.invalid	changed_initiator	https://hgvs-nomenclature.org/stable/recommendations/protein/extension/
+clinvar	1076	139599	-	NR_125348.1:n.-285_-281dupTGCCC	invalid:hgvs.negative_position.invalid	negative_noncoding_position	https://hgvs-nomenclature.org/stable/background/numbering/
+clinvar	2804	15927	-	NR_132272.1:n.-437A>G	invalid:hgvs.negative_position.invalid	negative_noncoding_position	https://hgvs-nomenclature.org/stable/background/numbering/
+clinvar	2808	193105	-	NR_132272.1:n.-440_-438dupGCC	invalid:hgvs.negative_position.invalid	negative_noncoding_position	https://hgvs-nomenclature.org/stable/background/numbering/
+clinvar	3567	65402	-	NR_111932.1:n.-811A>T	invalid:hgvs.negative_position.invalid	negative_noncoding_position	https://hgvs-nomenclature.org/stable/background/numbering/
+clinvar	3780	157082	-	NR_027387.1:n.-287356_116323dup	invalid:hgvs.negative_position.invalid	negative_noncoding_position	https://hgvs-nomenclature.org/stable/background/numbering/
+clinvar	4073	152805	-	NR_030321.1:n.-137772_877124dup	invalid:hgvs.negative_position.invalid	negative_noncoding_position	https://hgvs-nomenclature.org/stable/background/numbering/
+clinvar	5654	14210	-	NR_003051.3:n.-22_-13dupTACTCTGTGA	invalid:hgvs.negative_position.invalid	negative_noncoding_position	https://hgvs-nomenclature.org/stable/background/numbering/
+clinvar	5655	14213	-	NR_003051.3:n.-6_-5insCCTGAG	invalid:hgvs.negative_position.invalid	negative_noncoding_position	https://hgvs-nomenclature.org/stable/background/numbering/

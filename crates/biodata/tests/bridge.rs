@@ -141,7 +141,10 @@ fn nucleotide_anchor_types_preserve_molecule_distinctions_and_text() {
         PositionAnchor::Transcript(Anchor::Noncoding { position: one })
     );
     assert_eq!(anchor("g.1A>T"), PositionAnchor::Absolute(one));
-    assert_eq!(anchor("n.-1A>T"), PositionAnchor::Upstream(one));
+    assert!(matches!(
+        biodata::hgvs::parse("n.-1A>T").outcome,
+        Outcome::Invalid(_)
+    ));
     assert_eq!(anchor("r.1a>u"), PositionAnchor::Rna(one));
     assert_eq!(anchor("r.-1a>u"), PositionAnchor::RnaUpstream(one));
     assert_eq!(anchor("r.*1a>u"), PositionAnchor::RnaDownstream(one));

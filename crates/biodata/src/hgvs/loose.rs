@@ -86,6 +86,8 @@ pub enum Rewrite {
     DnaCase,
     /// Removed one unmatched final parenthesis.
     ClosingParenthesis,
+    /// Replaced a final substitution X with Ter.
+    LegacyStop,
     /// Replaced a protein range arrow with delins.
     ProteinReplacement,
     /// Removed residues matching the deletion length and endpoint residues.
@@ -106,37 +108,43 @@ pub fn parse_loose(text: &str) -> Parsed<LooseHgvs> {
             rewrite: None,
         }),
         Outcome::LimitExceeded(error) => Outcome::LimitExceeded(error),
-        Outcome::Invalid(original) | Outcome::Unsupported(original) => match repair(text) {
-            Ok(Some(value)) => Outcome::Parsed(value),
-            Ok(None) => Outcome::refused(original),
-            Err(code) => Outcome::Invalid(Refusal {
-                code: RefusalCode::Hgvs(code),
-                span: None,
-                expected: None,
-            }),
-        },
+        Outcome::Invalid(original) | Outcome::Unsupported(original) => {
+            match repair(text, original.code) {
+                Ok(Some(value)) => Outcome::Parsed(value),
+                Ok(None) => Outcome::refused(original),
+                Err(code) => Outcome::Invalid(Refusal {
+                    code: RefusalCode::Hgvs(code),
+                    span: None,
+                    expected: None,
+                }),
+            }
+        }
     };
     Parsed { source, outcome }
 }
 
 type Reading = Result<Option<LooseHgvs>, HgvsCode>;
 
-fn strict(spelling: String, rewrite: Rewrite) -> Option<LooseHgvs> {
-    let Outcome::Parsed(hgvs) = crate::parse::value(&spelling, super::hgvs) else {
-        return None;
+fn strict(spelling: String, rewrite: Rewrite) -> Reading {
+    let hgvs = match super::strict_value(&spelling) {
+        Outcome::Parsed(hgvs) => hgvs,
+        Outcome::Invalid(error) if error.code == RefusalCode::Hgvs(HgvsCode::SingleXInvalid) => {
+            return Err(HgvsCode::AmbiguousRewriteInvalid);
+        }
+        _ => return Ok(None),
     };
-    Some(LooseHgvs {
+    Ok(Some(LooseHgvs {
         hgvs,
         spelling: spelling.into(),
         rewrite: Some(rewrite),
-    })
+    }))
 }
 
-fn repair(text: &str) -> Reading {
+fn repair(text: &str, code: RefusalCode) -> Reading {
     if let Some(shorter) = text.strip_suffix(')')
         && text.matches(')').count() > text.matches('(').count()
     {
-        return Ok(strict(shorter.into(), Rewrite::ClosingParenthesis));
+        return strict(shorter.into(), Rewrite::ClosingParenthesis);
     }
     let change = text.rsplit(':').next().unwrap_or(text);
     let Some((kind, body)) = change.split_once('.') else {
@@ -150,6 +158,19 @@ fn repair(text: &str) -> Reading {
         None => (body, ""),
     };
     if kind == "p" {
+        if code == RefusalCode::Hgvs(HgvsCode::SingleXInvalid) {
+            if let Some(site) = body.strip_suffix('X')
+                && let Some(value) =
+                    strict(format!("{prefix}{site}Ter{close}"), Rewrite::LegacyStop)?
+                && matches!(
+                    value.hgvs.change,
+                    Change::Protein(ProteinChange::Substitution { .. })
+                )
+            {
+                return Ok(Some(value));
+            }
+            return Err(HgvsCode::AmbiguousRewriteInvalid);
+        }
         return protein_reading(prefix, body, close);
     }
     let Some(index) = body.find(|c: char| c.is_ascii_alphabetic()) else {
@@ -166,7 +187,7 @@ fn repair(text: &str) -> Reading {
             if strict(
                 format!("{left}{}{close}", edit.to_ascii_uppercase()),
                 Rewrite::DnaCase,
-            )
+            )?
             .is_some()
             {
                 return Err(HgvsCode::AmbiguousRewriteInvalid);
@@ -197,7 +218,7 @@ fn repair(text: &str) -> Reading {
     if bases == edit {
         return Ok(None);
     }
-    Ok(strict(format!("{left}{bases}{close}"), Rewrite::DnaCase))
+    strict(format!("{left}{bases}{close}"), Rewrite::DnaCase)
 }
 
 // Preserve operator spelling, including the ins after stated deleted bases.
@@ -247,7 +268,7 @@ fn check(hgvs: &Hgvs, n: u64, bases: Option<&str>) -> Result<Option<LengthCheck>
 }
 
 fn claim(spelling: String, n: u64, bases: Option<&str>) -> Reading {
-    let Outcome::Parsed(hgvs) = crate::parse::value(&spelling, super::hgvs) else {
+    let Outcome::Parsed(hgvs) = super::strict_value(&spelling) else {
         return Ok(None);
     };
     let Some(status) = check(&hgvs, n, bases)? else {
@@ -272,7 +293,7 @@ fn claim(spelling: String, n: u64, bases: Option<&str>) -> Reading {
 
 fn replacement(left: &str, from: &str, to: &str, close: &str) -> Reading {
     let spelling = format!("{left}del{from}ins{to}{close}");
-    if let Outcome::Parsed(hgvs) = crate::parse::value(&spelling, super::hgvs) {
+    if let Outcome::Parsed(hgvs) = super::strict_value(&spelling) {
         let Some(status) = check(&hgvs, from.len() as u64, None)? else {
             return Ok(None);
         };
@@ -285,7 +306,7 @@ fn replacement(left: &str, from: &str, to: &str, close: &str) -> Reading {
     // Strict parsing rejects a wrong deleted length. Diagnose only when
     // the range, inserted sequence and deleted alphabet are all valid.
     let probe = format!("{left}delins{to}{close}");
-    if let Outcome::Parsed(hgvs) = crate::parse::value(&probe, super::hgvs) {
+    if let Outcome::Parsed(hgvs) = super::strict_value(&probe) {
         check(&hgvs, from.len() as u64, Some(from))?;
     }
     Ok(None)
@@ -296,10 +317,10 @@ fn protein_reading(prefix: &str, body: &str, close: &str) -> Reading {
         return Ok(None);
     }
     if let Some((range, inserted)) = body.split_once('>') {
-        return Ok(strict(
+        return strict(
             format!("{prefix}{range}delins{inserted}{close}"),
             Rewrite::ProteinReplacement,
-        ));
+        );
     }
     let Some((range, deleted)) = body.split_once("del") else {
         return Ok(None);
@@ -312,7 +333,8 @@ fn protein_reading(prefix: &str, body: &str, close: &str) -> Reading {
         Rewrite::DeletedResidues {
             residues: deleted.into(),
         },
-    ) else {
+    )?
+    else {
         return Ok(None);
     };
     let Change::Protein(ProteinChange::Deletion(range)) = &value.hgvs.change else {
@@ -321,6 +343,9 @@ fn protein_reading(prefix: &str, body: &str, close: &str) -> Reading {
     let Some(end) = &range.end else {
         return Ok(None);
     };
+    if super::single_x(deleted).is_some() {
+        return Err(HgvsCode::AmbiguousRewriteInvalid);
+    }
     if residues.len() != (end.position.get() - range.start.position.get() + 1) as usize
         || residues.first() != Some(&range.start.residue)
         || residues.last() != Some(&end.residue)

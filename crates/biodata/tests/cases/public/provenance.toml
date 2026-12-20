@@ -35,7 +35,7 @@ sha256 = "366f260c8be8ccf96376ea968b4048db5263c07e4983597e3f3b6046eed27a8b"
 
 [[file]]
 path = "hgvs-protein.jsonl"
-sha256 = "825dfb2e991fd58d0cb61c18ad133cc874675a2dd050e8695221781f1e9c932d"
+sha256 = "e0a2166d8f7db01beb3621f3e0d920639b806d7a86f5b58b8b3bd891e8018134"
 
 [[file]]
 path = "hgvs-reference.jsonl"

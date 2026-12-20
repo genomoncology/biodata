@@ -195,6 +195,7 @@ fn rewrite_json_names_each_claim_and_check() -> serde_json::Result<()> {
         ),
         ("g.41a>g", r#""dna_case""#),
         ("p.(G7S))", r#""closing_parenthesis""#),
+        ("p.G38X", r#""legacy_stop""#),
         ("p.(G7_S9>Ala)", r#""protein_replacement""#),
         (
             "p.G7_S9delGlyASer",

@@ -25,9 +25,9 @@
 {"input": "p.Gly5_Gly7dup", "outcome": "parsed"}
 {"input": "p.Gly5_Gly7delinsAlaSer", "outcome": "parsed"}
 {"input": "p.Ter110GlnextTer?", "outcome": "parsed"}
-{"input": "p.Met1Valext-?", "outcome": "parsed"}
+{"input": "p.Met1Valext-?", "outcome": "invalid", "code": "hgvs.start_extension.invalid", "span": [6, 9]}
 {"input": "p.Arg97ProfsTer?", "outcome": "parsed"}
-{"input": "p.X8Z", "outcome": "parsed", "render": "p.Xaa8Glx"}
+{"input": "p.X8Z", "outcome": "invalid", "code": "hgvs.single_x.invalid", "span": [2, 3]}
 {"input": "p.U8O", "outcome": "parsed", "render": "p.Sec8Pyl"}
 {"input": "p.W8*", "outcome": "parsed", "render": "p.Trp8Ter"}
 {"input": "p.Gln18[23]", "outcome": "unsupported", "code": "hgvs.protein_repeat.unsupported", "span": [7, 8]}
@@ -51,7 +51,7 @@
 {"input": "p.Ter110=", "outcome": "parsed", "value": {"change": {"protein": {"same": {"residue": "Ter", "position": 110}}}}}
 {"input": "p.Xaa2_Gly3=", "outcome": "parsed", "value": {"change": {"protein": {"same": {"start": {"residue": "Xaa", "position": 2}, "end": {"residue": "Gly", "position": 3}}}}}}
 {"input": "p.Ala2_Xaa3=", "outcome": "parsed"}
-{"input": "p.X2_G3=", "outcome": "parsed", "render": "p.Xaa2_Gly3="}
+{"input": "p.X2_G3=", "outcome": "invalid", "code": "hgvs.single_x.invalid", "span": [2, 3]}
 {"input": "p.Xaa2_Gly3del", "outcome": "parsed"}
 {"input": "p.Ala2_Xaa3dup", "outcome": "parsed"}
 {"input":"p.A41G","outcome":"parsed","value":{"change":{"protein":{"substitution":{"site":{"residue":"Ala","position":41},"to":"Gly"}}}},"render":"p.Ala41Gly"}
@@ -104,7 +104,7 @@
 {"input":"p.Asx41Ala","outcome":"parsed","value":{"change":{"protein":{"substitution":{"site":{"residue":"Asx","position":41},"to":"Ala"}}}}}
 {"input":"p.Z41A","outcome":"parsed","value":{"change":{"protein":{"substitution":{"site":{"residue":"Glx","position":41},"to":"Ala"}}}},"render":"p.Glx41Ala"}
 {"input":"p.Glx41Ala","outcome":"parsed","value":{"change":{"protein":{"substitution":{"site":{"residue":"Glx","position":41},"to":"Ala"}}}}}
-{"input":"p.X41A","outcome":"parsed","value":{"change":{"protein":{"substitution":{"site":{"residue":"Xaa","position":41},"to":"Ala"}}}},"render":"p.Xaa41Ala"}
+{"input": "p.X41A", "outcome": "invalid", "code": "hgvs.single_x.invalid", "span": [2, 3]}
 {"input":"p.Xaa41Ala","outcome":"parsed","value":{"change":{"protein":{"substitution":{"site":{"residue":"Xaa","position":41},"to":"Ala"}}}}}
 {"input": "p.[Ala6Gly;Ser9del]", "outcome": "unsupported", "code": "hgvs.protein_allele.unsupported", "span": [2, 3]}
 {"input": "p.([Ala6Gly;Ser9del])", "outcome": "unsupported", "code": "hgvs.protein_allele.unsupported", "span": [3, 4]}
