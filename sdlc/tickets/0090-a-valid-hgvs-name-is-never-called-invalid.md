@@ -119,4 +119,4 @@ A few names in that run were cut at a comma or carry a stray bracket. Check each
 
 ## Lands
 
-The PM sends the commit and that list to the consumers that show refusal codes.
+Update the Report in ticket 0088, so that it lists every change since `3d2e7d1`. Two consumers move from that commit to this one, and the PM sends them both.
