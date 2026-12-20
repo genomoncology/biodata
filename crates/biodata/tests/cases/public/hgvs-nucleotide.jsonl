@@ -51,7 +51,8 @@
 {"input": "g.1AC[3]", "outcome": "unsupported", "code": "hgvs.repeat.unsupported", "span": [5, 6]}
 {"input": "g.1_2insN[12]", "outcome": "unsupported", "code": "hgvs.inserted_length.unsupported", "span": [9, 10]}
 {"input": "g.1_2ins(10)", "outcome": "unsupported", "code": "hgvs.inserted_length.unsupported", "span": [8, 9]}
-{"input": "g.1_2ins31_32", "outcome": "invalid", "code": "hgvs.base.invalid", "span": [8, 9]}
+{"input": "g.1_2ins31_32", "outcome": "unsupported", "code": "hgvs.inserted_reference.unsupported"}
+{"input": "g.1_2ins31_", "outcome": "invalid", "code": "hgvs.base.invalid", "span": [8, 9]}
 {"input": "g.1_2ins[NC_000001.11:g.1_5]", "outcome": "unsupported", "code": "hgvs.inserted_reference.unsupported", "span": [8, 9]}
 {"input": "g.21_23insAC", "outcome": "invalid", "code": "hgvs.edit.invalid", "span": [12, 12]}
 {"input": "g.21insAC", "outcome": "invalid", "code": "hgvs.edit.invalid", "span": [9, 9]}

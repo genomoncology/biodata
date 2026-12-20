@@ -48,6 +48,31 @@ The PM sends the commit and the list of newly refused forms to every consumer.
 
 When upgrading, check which HGVS reader each caller uses. A strict protein substitution ending in one-letter `X` used to return `Xaa` silently. Call `hgvs::parse_loose` explicitly to read the historical stop spelling or ClinVar positions before a noncoding transcript. Exhaustive matches on `iscn::Item` need two new arms, and seven schema families moved to new major IDs.
 
+### HGVS refusals in 0090
+
+Both HGVS readers now use the following codes when the complete form is recognized and no value is read. This includes predictions and the applicable DNA and RNA prefixes. These refusals have no span or expected token. Previously parsed values, their JSON, the layout and alteration shorthand stay unchanged.
+
+| Input form | Previous invalid code | New unsupported code |
+| --- | --- | --- |
+| Local range after ins or delins, optionally inverted | `hgvs.base.invalid` | `hgvs.inserted_reference.unsupported` |
+| Range with copy number in braces | `hgvs.base.invalid` | `hgvs.copy_number.unsupported` |
+| Methylation suffix gom, lom or met= after a vertical bar | `hgvs.base.invalid` | `hgvs.methylation.unsupported` |
+| Unknown intronic offset written +? or -? | `hgvs.position.invalid` | `hgvs.unknown_offset.unsupported` |
+| Origin-spanning deletion, duplication or inversion on m. or o. | `hgvs.position.invalid` | `hgvs.circular_range.unsupported` |
+| Genomic terminal range with del, dup, inv, terminal delins or whole-chromosome sup | `hgvs.position.invalid` | `hgvs.telomere.unsupported` |
+| Whole-chromosome bracketed repeat count | `hgvs.position.invalid` | `hgvs.repeat.unsupported` |
+| Whole nucleotide identity followed by a slash or double slash and a change | `hgvs.position.invalid` | `hgvs.mosaic.unsupported` or `hgvs.chimeric.unsupported`, respectively |
+| Counted deletion at an uncertain interval | `input.trailing.invalid` or predicted `hgvs.edit.invalid` | `hgvs.deleted_length.unsupported` |
+| Caret-separated alternative reference descriptions | `input.trailing.invalid` | `hgvs.alternatives.unsupported` |
+| Protein change on a YP reference | `hgvs.molecule.invalid` | `hgvs.protein_reference.unsupported` |
+| Protein site identity followed by a slash or double slash and a replacement, deletion or duplication | `input.trailing.invalid` or predicted `hgvs.molecule.invalid` | `hgvs.mosaic.unsupported` or `hgvs.chimeric.unsupported`, respectively |
+| Caret-separated replacement residues | `input.trailing.invalid` or predicted `hgvs.molecule.invalid` | `hgvs.protein_residue_choice.unsupported` |
+| Protein alleles separated by (;) after a prediction | `input.trailing.invalid` | `hgvs.protein_allele.unsupported` |
+| Protein ins or delins with a bracketed Xaa count or a numbered stop | `input.trailing.invalid` or predicted `hgvs.molecule.invalid` | `hgvs.protein_inserted_count.unsupported` |
+| Parenthesized protein site followed by a repeat count | `hgvs.protein_edit.invalid` | `hgvs.protein_repeat.unsupported` |
+
+New variants are `HgvsCode::{AlternativesUnsupported, ProteinReferenceUnsupported}` and `NaCode::{CircularRangeUnsupported, CopyNumberUnsupported, DeletedLengthUnsupported, MethylationUnsupported, TelomereUnsupported, UnknownOffsetUnsupported}`. The other codes already existed. The [HGVS 21.1.5 examples](../../crates/biodata/tests/cases/hgvs-standard/names.tsv) record each page and the reasons for retaining existing parses. Restoring brackets and complete outer descriptions in the source list also recovered examples that already receive allele or inserted-reference refusals.
+
 ### Existing readers
 
 The four strict HGVS changes below apply to complete, formerly accepted descriptions, including predictions and descriptions with a reference. Each returns `Outcome::Invalid` with a byte span and a new `hgvs::HgvsCode`. The linked rules were checked in HGVS 21.1.5.

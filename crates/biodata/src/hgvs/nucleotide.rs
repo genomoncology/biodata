@@ -251,6 +251,18 @@ pub enum NaEdit {
 crate::table::codes! {
 /// Refusals of nucleotide forms.
 pub enum NaCode {
+    /// An offset of unknown magnitude in an intron.
+    UnknownOffsetUnsupported => "hgvs.unknown_offset.unsupported",
+    /// A range crossing the origin of a circular reference.
+    CircularRangeUnsupported => "hgvs.circular_range.unsupported",
+    /// A chromosome end in place of a numeric coordinate.
+    TelomereUnsupported => "hgvs.telomere.unsupported",
+    /// Copy number in braces.
+    CopyNumberUnsupported => "hgvs.copy_number.unsupported",
+    /// A methylation change or measurement.
+    MethylationUnsupported => "hgvs.methylation.unsupported",
+    /// A deletion described by its length.
+    DeletedLengthUnsupported => "hgvs.deleted_length.unsupported",
     /// An edit is malformed.
     EditInvalid => "hgvs.edit.invalid",
     /// A ranged identity with stated bases has unresolved compatibility.
@@ -551,7 +563,7 @@ fn bound(input: &mut Input<'_>, molecule: Molecule) -> Result<Bound> {
     .parse_next(input)
 }
 
-fn location(input: &mut Input<'_>, molecule: Molecule) -> Result<Location> {
+pub(super) fn location(input: &mut Input<'_>, molecule: Molecule) -> Result<Location> {
     step(input)?;
     let start = bound(input, molecule)?;
     let end = opt(preceded(

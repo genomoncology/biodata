@@ -4,6 +4,7 @@ pub(crate) mod nucleotide;
 pub(crate) mod protein;
 
 mod loose;
+mod unsupported;
 pub use loose::{Departure, LengthCheck, LooseHgvs, parse_loose};
 
 mod nucleotide_value;
@@ -20,8 +21,8 @@ use crate::outcome::{Outcome, Parsed, Refusal, RefusalCode, Span};
 use crate::parse::{Expect, Input, Result, step};
 use crate::value::{Accession, GeneSymbol, accession, gene_symbol_prefix};
 use std::fmt;
-use winnow::Parser;
 use winnow::combinator::{alt, cut_err, delimited, opt};
+use winnow::{LocatingSlice, Parser, Stateful};
 
 /// Parses one HGVS description.
 pub fn parse(text: &str) -> Parsed<Hgvs> {
@@ -31,8 +32,26 @@ pub fn parse(text: &str) -> Parsed<Hgvs> {
     }
 }
 
+fn input(text: &str) -> crate::parse::Input<'_> {
+    Stateful {
+        input: LocatingSlice::new(text),
+        state: Default::default(),
+    }
+}
+
 fn grammar_value(text: &str) -> Outcome<Hgvs> {
-    crate::parse::value(text, hgvs)
+    let outcome = crate::parse::value(text, hgvs);
+    // Alteration shorthand shares the edit parsers, but not these refusals.
+    if let Outcome::Invalid(_) = outcome
+        && let Some(code) = unsupported::recognize(text)
+    {
+        return Outcome::Unsupported(Refusal {
+            code,
+            span: None,
+            expected: None,
+        });
+    }
+    outcome
 }
 
 // Check only complete descriptions. Alteration shorthand uses the same edit
@@ -77,10 +96,7 @@ impl Hgvs {
             }
             Change::Nucleotide(na) if na.molecule == Molecule::Coding => {
                 let reference = self.reference.as_ref()?;
-                if !reference.accession.is_lrg()
-                    || reference.accession.is_transcript()
-                    || matches!(reference.inner, Some(Inner::Accession(inner)) if inner.is_transcript())
-                {
+                if !reference.missing_lrg_transcript() {
                     return None;
                 }
                 (HgvsCode::LrgTranscriptInvalid, 0, text.find(['(', ':'])?)
@@ -129,6 +145,14 @@ pub struct Hgvs {
     pub change: Change,
 }
 
+impl Reference {
+    fn missing_lrg_transcript(&self) -> bool {
+        self.accession.is_lrg()
+            && !self.accession.is_transcript()
+            && !matches!(self.inner, Some(Inner::Accession(inner)) if inner.is_transcript())
+    }
+}
+
 /// A reference sequence, with an optional inner accession or gene in parentheses.
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
@@ -170,6 +194,10 @@ pub enum Change {
 crate::table::codes! {
 /// Refusals of the reference, molecule or loose spelling.
 pub enum HgvsCode {
+    /// A YP protein reference outside the accession vocabulary.
+    ProteinReferenceUnsupported => "hgvs.protein_reference.unsupported",
+    /// Alternative full descriptions separated by a caret.
+    AlternativesUnsupported => "hgvs.alternatives.unsupported",
     /// A negative position outside coding DNA or RNA.
     NegativePositionInvalid => "hgvs.negative_position.invalid",
     /// An upstream extension changes the initial residue.

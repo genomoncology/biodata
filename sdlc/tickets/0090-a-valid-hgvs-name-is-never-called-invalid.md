@@ -1,6 +1,7 @@
 # 0090 — A valid HGVS name is never called invalid
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: e8917097a3c46b1e55aa18d01ae9b1aeca83219a
 
 ## Outcome
 
@@ -103,7 +104,7 @@ A few names in that run were cut at a comma or carry a stray bracket. Check each
 1. Each of the 55 forms that its page confirms as valid is refused as unsupported. Reuse a code that already names the form, such as the ones for repeats, alleles, inserted references and inserted lengths. Add a code only for a form that has none.
 2. Recognize the form, not the example. Cover its other molecules and predicted forms, and don't list names in the parser.
 3. Text that only resembles a valid form stays invalid, with its present code. An unsupported code must not become the answer for any text the parser can't follow.
-4. No example that the standard forbids starts to parse. Where one is refused as unsupported today, it may stay so. 20 forbidden examples parse today and keep parsing: some state the deleted or duplicated bases, which published records do, and others can only be judged with the transcript's sequence, which this crate doesn't have.
+4. No example that the standard forbids starts to parse. Where one is refused as unsupported today, it may stay so. 21 forbidden examples parse today and keep parsing: some state the deleted or duplicated bases, which published records do, and others can only be judged with the transcript's sequence, which this crate doesn't have.
 5. Nothing new is read in this ticket. Typed values for these forms stay in 0087.
 
 ## Keeps
@@ -121,3 +122,21 @@ A few names in that run were cut at a comma or carry a stray bracket. Check each
 ## Lands
 
 Update the Report in ticket 0088, so that it lists every change since `3d2e7d1`. Two consumers move from that commit to this one, and the PM sends them both.
+
+## Report
+
+The [consumer report](0088-the-strict-hgvs-reader-refuses-four-invalid-forms.md#hgvs-refusals-in-0090) lists the input forms and both codes. Classification runs only on an invalid result from the complete HGVS grammar. A malformed neighbor keeps the original refusal. The shared edit grammar, values, JSON and layout test did not change.
+
+### Corrections to the source list
+
+I compared the 477 starting rows against the rendered examples at [HGVS 21.1.5](https://hgvs-nomenclature.org/21.1.5/). The [fixture](../../crates/biodata/tests/cases/hgvs-standard/names.tsv) gives the source page, status, reason for each retained forbidden parse and context where needed.
+
+- Restored four comma-separated allele descriptions and the opening bracket of the two-reference allele. Restored four uncertain transcript ranges, removing two escaped underscores, and added the corresponding deletion starting before the transcript. All five are forbidden because one or both ends extend beyond the transcript. They retain their parses.
+- Restored three outer genomic insertions and two RNA delins descriptions around embedded references. Removed the closing bracket from a coding position inside a source fragment. Restored all three methylation suffixes from the single truncated position.
+- Marked the intronic RNA insertion in SVD-WG011, the overlapping deletion and duplication on the general recommendations page, and the out-of-transcript LRG offset on the open issues page as forbidden per their prose. The LRG offset already parsed, bringing the compatibility count from 20 to 21. The deletion with unknown offsets remains a valid form. Its page cautions against using it when neighboring exons are known to be present.
+- Added 49 examples missing from the starting list, including the fifth uncertain range, YP references and examples from syntax tables. Five examples use a seven-digit dummy protein accession. Their full names still fail reference validation, and the test checks the protein edits separately.
+- The 528 rows comprise 467 correct names, 44 forbidden names, 10 positions, two less preferred spellings and five syntax templates. Of the 44 forbidden names, 11 retain stated bases, five use positions outside a transcript or in an intron on a transcript alone, and five have uncertain bounds beyond transcript limits. The other 23 must remain refused.
+
+### Checks
+
+Job 2479 failed on the unchanged reader for 55 correct examples and the original 20 forbidden parses before the compatibility ruling. The published text test passed. Job 2481 passed the focused tests, then lint requested smaller test functions and removal of a redundant unit expression. Job 2483 caught an unqualified RNA variant after extracting the inserted-range check. Gate 3072 passed lint and caught the previous synthetic expectation for `g.1_2ins31_32`. That valid local source range now gets `hgvs.inserted_reference.unsupported`. A truncated neighbor retains `hgvs.base.invalid` and the original span.

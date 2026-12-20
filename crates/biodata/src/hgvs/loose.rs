@@ -1,7 +1,8 @@
 //! Opt-in reading of a single departure from strict HGVS.
+use super::input;
 use super::{Change, Hgvs, HgvsCode, NaBody, ProteinChange, nucleotide, protein};
 use crate::{Outcome, Parsed, Refusal, RefusalCode};
-use winnow::{LocatingSlice, Parser, Stateful};
+use winnow::Parser;
 
 /// An HGVS value, its spelling and any departure from strict HGVS.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -257,13 +258,6 @@ fn uppercase_bases(edit: &str) -> String {
         }
     }
     edit.to_ascii_uppercase()
-}
-
-fn input(text: &str) -> crate::parse::Input<'_> {
-    Stateful {
-        input: LocatingSlice::new(text),
-        state: Default::default(),
-    }
 }
 
 fn check(hgvs: &Hgvs, n: u64, bases: Option<&str>) -> Result<Option<LengthCheck>, HgvsCode> {

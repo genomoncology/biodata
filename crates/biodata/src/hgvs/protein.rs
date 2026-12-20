@@ -253,7 +253,7 @@ fn positive(input: &mut Input<'_>) -> Result<Position1> {
         }
     }
 }
-fn site(input: &mut Input<'_>) -> Result<ProteinSite> {
+pub(super) fn site(input: &mut Input<'_>) -> Result<ProteinSite> {
     step(input)?;
     let residue = residue.context(RESIDUE).parse_next(input)?;
     let position = positive(input)?;

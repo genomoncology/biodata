@@ -1,0 +1,6 @@
+license = "CC0-1.0"
+origin = "HGVS Nomenclature Contributors, https://hgvs-nomenclature.org/21.1.5/ (append the page column and a trailing slash). Example names transcribed from the rendered code spans, including examples on consultation pages. Status reflects the surrounding text and invalid markup."
+
+[[file]]
+path = "names.tsv"
+sha256 = "48261870cdba1e5d6b780bb8de216bc47ba09aabfc030bdd2e29f2e893888e2b"
