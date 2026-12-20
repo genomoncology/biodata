@@ -24,7 +24,7 @@ Narrowed on 2026-12-19, when Ian paused one consumer at a clean point: land what
 1. Held: one model of a place on a chromosome, with the karyotype read before an unread section (0085).
 2. Held: one public type per fact and one meaning per name (0086). It breaks consumers' code, so it lands after 0085, and after BioMCP's 1.0 landings and the second consumer's next build.
 3. Held: HGVS repeats and unmeasured intronic positions (0087).
-4. Two consumers move together to `419b1cc`. The Report in ticket 0088 lists every change since `3d2e7d1`, the commit they pin, with the old and new refusal codes. They prove the move with their own checks. The others join in the one move that carries the breaking names change.
+4. Two consumers move together to `419b1cc`. The Report in ticket 0088 lists every change since `3d2e7d1`, the commit they pin, with the old and new refusal codes. They prove the move with their own checks. The others join in the one move that carries the breaking names change. Ticket 0091 then lets the loose reader take the clear spellings that one of them still repairs itself, in a later commit.
 5. LOINC answer codes may go on values BioData owns once a person has compared the current license ([ruling](decisions/2026-12-19-loinc-codes-may-sit-on-biodata-values.md)).
 6. Settle the architecture items below. With Ian's approval, cut the 1.0 schema baseline and tag `1.0.0`. Until then consumers pin exact commits ([ruling](decisions/2026-12-14-biodata-stays-unpublicized-for-now.md)).
 
