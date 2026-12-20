@@ -1,5 +1,7 @@
 # BioData plan
 
+Paused since 2026-12-20: read [the current state](state.md) first.
+
 Owner: BioData PM. This plan says what to build, why and in what order. It never says what is done. Read status from Relay (`relay board`).
 
 Rulings: [decisions](decisions/). Milestones: [milestones](planning/milestones.md).
@@ -24,7 +26,7 @@ Narrowed on 2026-12-19, when Ian paused one consumer at a clean point: land what
 1. Held: one model of a place on a chromosome, with the karyotype read before an unread section (0085).
 2. Held: one public type per fact and one meaning per name (0086). It breaks consumers' code, so it lands after 0085, and after BioMCP's 1.0 landings and the second consumer's next build.
 3. Held: HGVS repeats and unmeasured intronic positions (0087).
-4. Two consumers move together, first to `419b1cc` and then to `de94893`, which adds the loose spellings that one of them still repaired itself. The Report in ticket 0088 lists every change from `3d2e7d1`, the commit they pin, to `419b1cc`. The Report in ticket 0091 lists the rest. They prove each move with their own checks. The others join in the one move that carries the breaking names change.
+4. Two consumers move together, straight to `de94893`. The Report in ticket 0088 lists every change from `3d2e7d1`, the commit they pin, to `419b1cc`. The Report in ticket 0091 lists the rest. They prove each move with their own checks. The others join in the one move that carries the breaking names change.
 5. LOINC answer codes may go on values BioData owns once a person has compared the current license ([ruling](decisions/2026-12-19-loinc-codes-may-sit-on-biodata-values.md)).
 6. Settle the architecture items below. With Ian's approval, cut the 1.0 schema baseline and tag `1.0.0`. Until then consumers pin exact commits ([ruling](decisions/2026-12-14-biodata-stays-unpublicized-for-now.md)).
 
