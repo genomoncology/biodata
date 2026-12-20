@@ -103,7 +103,7 @@ A few names in that run were cut at a comma or carry a stray bracket. Check each
 1. Each of the 55 forms that its page confirms as valid is refused as unsupported. Reuse a code that already names the form, such as the ones for repeats, alleles, inserted references and inserted lengths. Add a code only for a form that has none.
 2. Recognize the form, not the example. Cover its other molecules and predicted forms, and don't list names in the parser.
 3. Text that only resembles a valid form stays invalid, with its present code. An unsupported code must not become the answer for any text the parser can't follow.
-4. No example that the standard forbids starts to parse. Where one is refused as unsupported today, it may stay so. The forbidden examples that parse today, about 20, keep parsing: some state the deleted or duplicated bases, which published records do, and others can only be judged with the transcript's sequence, which this crate doesn't have.
+4. No example that the standard forbids starts to parse. Where one is refused as unsupported today, it may stay so. 20 forbidden examples parse today and keep parsing: some state the deleted or duplicated bases, which published records do, and others can only be judged with the transcript's sequence, which this crate doesn't have.
 5. Nothing new is read in this ticket. Typed values for these forms stay in 0087.
 
 ## Keeps
