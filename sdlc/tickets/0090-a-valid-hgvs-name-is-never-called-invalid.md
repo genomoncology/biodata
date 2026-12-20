@@ -115,6 +115,7 @@ A few names in that run were cut at a comma or carry a stray bracket. Check each
 
 - A test runs every example name in HGVS 21.1.5, with its page and status. No correct name is refused as invalid, and no forbidden name parses. It fails on current main. The standard is published under CC0 1.0 (the footer of its pages says so); record the version, source and license with the names.
 - For each form, a malformed neighbor stays invalid.
+- A test shows that `HgvsText` keeps `NR_132272.1:n.-437A>G` exactly as published. A record that carries published text must never fail because the strict reader refuses the name.
 - The full `relay ticket check` gate passes on the pushed commit, and the handoff names the job and lists every input form whose code changes, with both codes.
 
 ## Lands

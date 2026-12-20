@@ -33,7 +33,6 @@ Depends on: 0088
 
 - An integration test fails on current main. It covers a substitution, a range, a stated duplication, an insertion, a range that crosses into positive positions, and each refusal in items 5 and 6.
 - The eight ClinVar corpus rows read through `parse_loose` and display as written.
-- A test shows that `HgvsText` keeps `NR_132272.1:n.-437A>G` exactly as published. A record that carries published text must never fail because the strict reader refuses the name.
 - The full `relay ticket check` gate passes on the pushed commit, and the handoff names the job.
 
 ## Lands
