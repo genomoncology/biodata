@@ -1,5 +1,5 @@
 //! HGVS nucleotide changes.
-use super::{Nucleotide, Nucleotides};
+use super::{Departure, Nucleotide, Nucleotides};
 
 use crate::Position1;
 use crate::outcome::RefusalCode;
@@ -308,19 +308,39 @@ const BASE: Expect = Expect {
 };
 
 pub(crate) fn change(input: &mut Input<'_>) -> Result<(NaChange, bool)> {
+    change_with_positions(input, None)
+}
+
+#[derive(Default)]
+pub(super) struct SignedPositions {
+    pub(super) departure: Option<Departure>,
+    pub(super) omitted: Vec<std::ops::Range<usize>>,
+}
+
+pub(super) type Signs<'a> = Option<&'a mut SignedPositions>;
+
+pub(super) fn change_with_positions(
+    input: &mut Input<'_>,
+    mut signs: Signs<'_>,
+) -> Result<(NaChange, bool)> {
     step(input)?;
     let molecule = alt((
         Molecule::parse,
         refuse(RefusalCode::Nucleotide(NaCode::AlleleUnsupported), "["),
     ))
     .parse_next(input)?;
-    let (body, predicted) = cut_err(|i: &mut Input<'_>| predicted_body(i, molecule))
-        .context(EDIT)
-        .parse_next(input)?;
+    let (body, predicted) =
+        cut_err(|i: &mut Input<'_>| predicted_body(i, molecule, signs.as_deref_mut()))
+            .context(EDIT)
+            .parse_next(input)?;
     Ok((NaChange { molecule, body }, predicted))
 }
 
-fn predicted_body(input: &mut Input<'_>, molecule: Molecule) -> Result<(NaBody, bool)> {
+fn predicted_body(
+    input: &mut Input<'_>,
+    molecule: Molecule,
+    mut signs: Signs<'_>,
+) -> Result<(NaBody, bool)> {
     let remaining: &str = input;
     // Only the matching close belongs to this opening. A caller's closing
     // parenthesis must not turn an uncertain location into a predicted body.
@@ -346,13 +366,13 @@ fn predicted_body(input: &mut Input<'_>, molecule: Molecule) -> Result<(NaBody, 
     if predicted {
         delimited(
             '(',
-            |i: &mut Input<'_>| body(i, molecule, true),
+            |i: &mut Input<'_>| body(i, molecule, true, signs.as_deref_mut()),
             cut_err(')'),
         )
         .parse_next(input)
         .map(|body| (body, true))
     } else {
-        body(input, molecule, false).map(|body| (body, false))
+        body(input, molecule, false, signs).map(|body| (body, false))
     }
 }
 
@@ -375,7 +395,12 @@ fn unsupported(input: &mut Input<'_>) -> Result<()> {
     clippy::too_many_lines,
     reason = "preserve the reviewed parser layout and hot-path behavior"
 )]
-fn body(input: &mut Input<'_>, molecule: Molecule, predicted: bool) -> Result<NaBody> {
+fn body(
+    input: &mut Input<'_>,
+    molecule: Molecule,
+    predicted: bool,
+    mut signs: Signs<'_>,
+) -> Result<NaBody> {
     step(input)?;
     opt(refuse::<_, ()>(
         RefusalCode::Nucleotide(NaCode::AlleleUnsupported),
@@ -410,7 +435,7 @@ fn body(input: &mut Input<'_>, molecule: Molecule, predicted: bool) -> Result<Na
     if let Some(whole) = whole {
         return Ok(NaBody::Whole(whole));
     }
-    let location = (|i: &mut Input<'_>| location(i, molecule))
+    let location = (|i: &mut Input<'_>| location_with_positions(i, molecule, signs.as_deref_mut()))
         .context(POSITION)
         .parse_next(input)?;
     unsupported(input)?;
@@ -498,8 +523,14 @@ pub(super) fn location_length(location: &Location) -> Option<i64> {
 
 pub(super) fn position(input: &mut Input<'_>, molecule: Molecule) -> Result<Position> {
     step(input)?;
+    let anchor = anchor(input, molecule)?;
+    let offset = offset(input, molecule)?;
+    Ok(Position { anchor, offset })
+}
+
+fn anchor(input: &mut Input<'_>, molecule: Molecule) -> Result<PositionAnchor> {
     let positive = || decimal::<u32>.verify_map(|n| Position1::new(n).ok());
-    let anchor = alt((
+    alt((
         preceded('-', cut_err(positive())).map(|distance| {
             if molecule == Molecule::Coding {
                 PositionAnchor::Transcript(Anchor::Upstream { distance })
@@ -526,7 +557,10 @@ pub(super) fn position(input: &mut Input<'_>, molecule: Molecule) -> Result<Posi
             _ => PositionAnchor::Absolute(position),
         }),
     ))
-    .parse_next(input)?;
+    .parse_next(input)
+}
+
+fn offset(input: &mut Input<'_>, molecule: Molecule) -> Result<Option<NonZeroI32>> {
     let offset = opt((
         one_of(['+', '-']),
         cut_err(decimal::<i32>.verify(|n| *n > 0)).context(POSITION),
@@ -541,10 +575,56 @@ pub(super) fn position(input: &mut Input<'_>, molecule: Molecule) -> Result<Posi
     })
     .parse_next(input)?
     .flatten();
-    Ok(Position { anchor, offset })
+    Ok(offset)
 }
 
-fn bound(input: &mut Input<'_>, molecule: Molecule) -> Result<Bound> {
+// Only exact endpoints can carry a sign departure. The two positions
+// inside a parenthesized bound still use the strict grammar.
+fn exact_position(input: &mut Input<'_>, molecule: Molecule, signs: Signs<'_>) -> Result<Position> {
+    let Some(signs) = signs else {
+        return position(input, molecule);
+    };
+    step(input)?;
+    let plus = opt('+'.with_span()).parse_next(input)?;
+    let anchor = anchor(input, molecule)?;
+    let signed = if let Some((sign, span)) = plus {
+        Some((Departure::LeadingPlus { sign }, span))
+    } else {
+        // A longer decimal such as +01 is an ordinary nonzero offset.
+        opt(terminated(
+            terminated(one_of(['+', '-']), '0'),
+            winnow::combinator::not(winnow::ascii::digit1),
+        )
+        .with_span())
+        .parse_next(input)?
+        .map(|(sign, span)| (Departure::ZeroOffset { sign }, span))
+    };
+    let Some((departure, span)) = signed else {
+        return Ok(Position {
+            anchor,
+            offset: offset(input, molecule)?,
+        });
+    };
+    if !matches!(
+        anchor,
+        PositionAnchor::Transcript(Anchor::Coding { .. } | Anchor::Noncoding { .. })
+            | PositionAnchor::Rna(_)
+    ) || signs
+        .departure
+        .as_ref()
+        .is_some_and(|first| first != &departure)
+    {
+        return reject(input, Some(POSITION));
+    }
+    signs.departure = Some(departure);
+    signs.omitted.push(span);
+    Ok(Position {
+        anchor,
+        offset: None,
+    })
+}
+
+fn bound(input: &mut Input<'_>, molecule: Molecule, mut signs: Signs<'_>) -> Result<Bound> {
     step(input)?;
     alt((
         delimited(
@@ -558,17 +638,25 @@ fn bound(input: &mut Input<'_>, molecule: Molecule) -> Result<Bound> {
         )
         .verify(|(a, _, b)| distance(a, b).is_none_or(|d| d.order.is_lt()))
         .map(|(a, _, b)| Bound::Between(a, b)),
-        (|i: &mut Input<'_>| position(i, molecule)).map(Bound::Exact),
+        (|i: &mut Input<'_>| exact_position(i, molecule, signs.as_deref_mut())).map(Bound::Exact),
     ))
     .parse_next(input)
 }
 
 pub(super) fn location(input: &mut Input<'_>, molecule: Molecule) -> Result<Location> {
+    location_with_positions(input, molecule, None)
+}
+
+fn location_with_positions(
+    input: &mut Input<'_>,
+    molecule: Molecule,
+    mut signs: Signs<'_>,
+) -> Result<Location> {
     step(input)?;
-    let start = bound(input, molecule)?;
+    let start = bound(input, molecule, signs.as_deref_mut())?;
     let end = opt(preceded(
         '_',
-        cut_err(|i: &mut Input<'_>| bound(i, molecule)),
+        cut_err(|i: &mut Input<'_>| bound(i, molecule, signs.as_deref_mut())),
     ))
     .parse_next(input)?;
     // Refuse disjoint reversed bounds without guessing within overlapping uncertainty.

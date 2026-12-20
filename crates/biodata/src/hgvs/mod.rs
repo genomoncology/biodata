@@ -227,10 +227,15 @@ const MOLECULE: Expect = Expect {
 };
 
 fn hgvs(input: &mut Input<'_>) -> Result<Hgvs> {
+    hgvs_with_positions(input, None)
+}
+
+fn hgvs_with_positions(input: &mut Input<'_>, mut signs: nucleotide::Signs<'_>) -> Result<Hgvs> {
     step(input)?;
     let reference = opt(reference.context(REFERENCE)).parse_next(input)?;
     let (change, predicted) = cut_err(alt((
-        nucleotide::change.map(|(change, predicted)| (Change::Nucleotide(change), predicted)),
+        (|i: &mut Input<'_>| nucleotide::change_with_positions(i, signs.as_deref_mut()))
+            .map(|(change, predicted)| (Change::Nucleotide(change), predicted)),
         predicted_protein.map(|change| (change, true)),
         ("p.", cut_err(protein::body).context(protein::EDIT))
             .map(|(_, change)| (Change::Protein(change), false)),

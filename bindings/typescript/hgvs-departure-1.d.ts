@@ -13,6 +13,18 @@ type Def_LengthCheck = (
 );
 /** How the source departs from strict HGVS. */
 export type Departure = "outside_transcript" | {
+  /** Wrote a plus before a transcript position. */
+  "leading_plus": {
+    /** The written plus sign. */
+    "sign": string;
+  };
+} | {
+  /** Wrote an offset of zero from a transcript position. */
+  "zero_offset": {
+    /** The written offset sign. */
+    "sign": string;
+  };
+} | {
   /** Removed a stated nucleotide count. */
   "length": {
     /** Whether the range confirms the count. */

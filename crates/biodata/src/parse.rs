@@ -88,7 +88,7 @@ pub(crate) fn run<T: Display>(text: &str, grammar: fn(&mut Input<'_>) -> Result<
 
 pub(crate) fn value<T: Display>(
     text: &str,
-    mut grammar: fn(&mut Input<'_>) -> Result<T>,
+    mut grammar: impl FnMut(&mut Input<'_>) -> Result<T>,
 ) -> Outcome<T> {
     if text.len() > MAX_LEN {
         Outcome::refused(TOO_LONG)

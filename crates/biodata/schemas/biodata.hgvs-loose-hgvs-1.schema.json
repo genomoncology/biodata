@@ -48,6 +48,56 @@
         },
         {
           "additionalProperties": false,
+          "description": "Wrote a plus before a transcript position.",
+          "properties": {
+            "leading_plus": {
+              "description": "Wrote a plus before a transcript position.",
+              "properties": {
+                "sign": {
+                  "description": "The written plus sign.",
+                  "maxLength": 1,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "sign"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "leading_plus"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Wrote an offset of zero from a transcript position.",
+          "properties": {
+            "zero_offset": {
+              "description": "Wrote an offset of zero from a transcript position.",
+              "properties": {
+                "sign": {
+                  "description": "The written offset sign.",
+                  "maxLength": 1,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "sign"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "zero_offset"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
           "description": "Removed a stated nucleotide count.",
           "properties": {
             "length": {

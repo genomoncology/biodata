@@ -64,6 +64,16 @@ pub enum LengthCheck {
 pub enum Departure {
     /// A negative n. position before the first base of a noncoding transcript.
     OutsideTranscript,
+    /// Wrote a plus before a transcript position.
+    LeadingPlus {
+        /// The written plus sign.
+        sign: char,
+    },
+    /// Wrote an offset of zero from a transcript position.
+    ZeroOffset {
+        /// The written offset sign.
+        sign: char,
+    },
     /// Removed a stated nucleotide count.
     Length {
         /// The nucleotide count stated in the spelling.
@@ -211,6 +221,12 @@ fn repair(text: &str, code: RefusalCode) -> Reading {
         }
         return protein_reading(prefix, body, close);
     }
+    if matches!(kind, "c" | "n" | "r")
+        && body.contains(['+', '-'])
+        && let Some(value) = signed_reading(text)
+    {
+        return Ok(Some(value));
+    }
     if let Some(value) = position_reading(change, prefix, body, close)? {
         return Ok(Some(value));
     }
@@ -296,6 +312,29 @@ fn nucleotide_reading(prefix: &str, kind: &str, body: &str, close: &str) -> Read
         return Ok(None);
     }
     strict(format!("{left}{bases}{close}"), Departure::DnaCase)
+}
+
+fn signed_reading(text: &str) -> Option<LooseHgvs> {
+    let mut signs = nucleotide::SignedPositions::default();
+    let Outcome::Parsed(hgvs) = crate::parse::value(text, |input| {
+        super::hgvs_with_positions(input, Some(&mut signs))
+    }) else {
+        return None;
+    };
+    let departure = signs.departure?;
+    // Only the display spelling changes. The value came from the original input.
+    let mut spelling = text.to_owned();
+    for span in signs.omitted.into_iter().rev() {
+        spelling.replace_range(span, "");
+    }
+    if hgvs.spelling_error(&spelling).is_some() {
+        return None;
+    }
+    Some(LooseHgvs {
+        hgvs,
+        spelling: spelling.into(),
+        departure: Some(departure),
+    })
 }
 
 // Read exact coordinates separately because strict ranges require increasing ends.

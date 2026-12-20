@@ -146,6 +146,12 @@ fn refuses_conflicts_and_competing_range_readings() {
 #[test]
 fn otherwise_preserves_the_original_refusal() {
     for source in [
+        "r.+0",
+        "r.0+0",
+        "r.0-0",
+        "r.(+0)",
+        "r.(0+0)",
+        "r.(0-0)",
         "r.41A>G",
         "g.41",
         "p.G7",
@@ -310,6 +316,21 @@ fn reads_positions_before_a_noncoding_transcript() {
 #[test]
 fn refuses_other_anchors_and_combined_departures() {
     for text in [
+        "g.+1799T>A",
+        "g.1799+0T>A",
+        "c.+0T>A",
+        "c.0+0T>A",
+        "c.-1799+0T>A",
+        "c.*1799+0T>A",
+        "c.+-1799T>A",
+        "c.+1799+0T>A",
+        "c.+1799_1801+0del",
+        "c.+1799+1T>A",
+        "c.+7_9-0del",
+        "c.7+0_9-0del",
+        "c.+1799t>a",
+        "c.1799-0del1",
+        "c.1799+0+1T>A",
         "g.-9A>G",
         "m.-9A>G",
         "o.-9A>G",
@@ -377,5 +398,92 @@ fn one_base_inversions_keep_the_point_without_guessing_a_base() {
         };
         assert_eq!(value.spelling(), spelling);
         assert_eq!(value.hgvs().to_string(), spelling);
+    }
+}
+
+#[test]
+fn reads_leading_plus_on_transcript_positions() {
+    for (source, spelling) in [
+        ("c.+1799T>A", "c.1799T>A"),
+        ("c.(+1799?)", "c.(1799?)"),
+        ("c.+1799_+1801del", "c.1799_1801del"),
+        ("n.+7_9del", "n.7_9del"),
+        ("r.7_+9del", "r.7_9del"),
+    ] {
+        assert!(
+            !matches!(hgvs::parse(source).outcome, Outcome::Parsed(_)),
+            "{source}"
+        );
+        let value = read(source, spelling);
+        assert!(value.departure().is_some(), "{source}");
+        #[cfg(feature = "serde")]
+        assert_eq!(
+            serde_json::json!(value.departure()),
+            serde_json::json!({"leading_plus": {"sign": "+"}})
+        );
+    }
+}
+
+#[test]
+fn reads_signed_zero_offsets_on_transcript_positions() {
+    for (source, spelling, sign) in [
+        ("c.1799+0T>A", "c.1799T>A", "+"),
+        ("c.1799-0T>A", "c.1799T>A", "-"),
+        ("n.7+0_9del", "n.7_9del", "+"),
+        ("r.7_9-0del", "r.7_9del", "-"),
+        ("c.7-0_9-0del", "c.7_9del", "-"),
+    ] {
+        assert!(
+            !matches!(hgvs::parse(source).outcome, Outcome::Parsed(_)),
+            "{source}"
+        );
+        let value = read(source, spelling);
+        assert!(value.departure().is_some(), "{source} with {sign}");
+        #[cfg(feature = "serde")]
+        assert_eq!(
+            serde_json::json!(value.departure()),
+            serde_json::json!({"zero_offset": {"sign": sign}})
+        );
+    }
+}
+
+fn check_exact_endpoint(before: &str, base: &str, after: &str) {
+    for molecule in ["c", "n", "r"] {
+        let spelling = format!("{molecule}.{before}{base}{after}");
+        for (position, departure) in [
+            (format!("+{base}"), Departure::LeadingPlus { sign: '+' }),
+            (format!("{base}+0"), Departure::ZeroOffset { sign: '+' }),
+            (format!("{base}-0"), Departure::ZeroOffset { sign: '-' }),
+        ] {
+            let source = format!("{molecule}.{before}{position}{after}");
+            assert!(
+                matches!(hgvs::parse(&source).outcome, Outcome::Invalid(_)),
+                "{source}"
+            );
+            assert_eq!(
+                read(&source, &spelling).departure(),
+                Some(&departure),
+                "{source}"
+            );
+        }
+    }
+}
+
+#[test]
+fn reads_signed_positions_before_unknown_edits() {
+    check_exact_endpoint("", "1799", "?");
+    check_exact_endpoint("1799_", "1801", "?");
+}
+
+#[test]
+fn reads_signed_positions_after_uncertain_bounds() {
+    check_exact_endpoint("(1797_1799)_", "1801", "del");
+    check_exact_endpoint("", "1799", "_(1801_1802)del");
+}
+
+#[test]
+fn keeps_strict_position_meanings() {
+    for text in ["c.-1799T>A", "c.*1799T>A", "c.1799+1T>A", "c.1799-1T>A"] {
+        assert_eq!(read(text, text).departure(), None, "{text}");
     }
 }
