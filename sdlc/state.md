@@ -19,7 +19,7 @@ Nothing. The local branch `ticket/0024-protein-range-identity` is older work tha
 Nothing was under way. Three tickets are written and held: 0085, then 0086, with 0087 separate. Relay shows them as startable, but the plan says what each waits for.
 
 - 0086 breaks consumers' code. It waits for 0085, BioMCP's 1.0 landings and the second consumer's next build. Tell BioMCP about every JSON and schema difference before landing it, and recheck which schema IDs BioMCP publishes.
-- BioMCP will ask for a list of changes when it plans to move. The Reports in 0088 and 0091 start from `3d2e7d1`, so the changes from `537a0cf` to `3d2e7d1` must be worked out first.
+- BioMCP will ask for a list of changes when it plans to move. The Reports in 0088 and then 0091 hold it, counted from `3d2e7d1`. BioMCP's `537a0cf` is newer and already has 0074 and 0075, so leave those two out.
 
 No dates or promises to anyone outside.
 
