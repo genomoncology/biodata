@@ -496,7 +496,7 @@ pub(super) fn location_length(location: &Location) -> Option<i64> {
     .map(|steps| steps + 1)
 }
 
-fn position(input: &mut Input<'_>, molecule: Molecule) -> Result<Position> {
+pub(super) fn position(input: &mut Input<'_>, molecule: Molecule) -> Result<Position> {
     step(input)?;
     let positive = || decimal::<u32>.verify_map(|n| Position1::new(n).ok());
     let anchor = alt((
@@ -648,6 +648,16 @@ fn distance(a: &Position, b: &Position) -> Option<PositionDistance> {
         steps,
         adjacent,
     })
+}
+
+pub(super) fn same_intron(left: &Position, right: &Position) -> bool {
+    let anchor = |p: &Position| Position {
+        anchor: p.anchor,
+        offset: None,
+    };
+    left.offset.is_some_and(|n| n.get() > 0)
+        && right.offset.is_some_and(|n| n.get() < 0)
+        && distance(&anchor(left), &anchor(right)).is_some_and(|d| d.steps == Some(1))
 }
 
 fn nucleotide(input: &mut Input<'_>, molecule: Molecule) -> Result<Nucleotide> {

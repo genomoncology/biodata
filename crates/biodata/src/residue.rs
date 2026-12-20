@@ -54,3 +54,9 @@ residues! {
     Ser => 'S', Thr => 'T', Trp => 'W', Tyr => 'Y', Val => 'V',
     Sec => 'U', Pyl => 'O', Ter => '*', Asx => 'B', Glx => 'Z', Xaa => 'X',
 }
+
+impl Residue {
+    pub(crate) fn is_unambiguous(self) -> bool {
+        !matches!(self, Self::Xaa | Self::Asx | Self::Glx)
+    }
+}

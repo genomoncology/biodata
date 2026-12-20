@@ -29,6 +29,14 @@ type Def_Departure = "outside_transcript" | {
     "check": Def_LengthCheck;
   };
 } | {
+  /** Removed stated bases from an unchanged range. */
+  "range_identity_bases": {
+    /** The bases written before the equals sign. */
+    "bases": string;
+    /** Whether the range confirms the number of bases. */
+    "check": Def_LengthCheck;
+  };
+} | "equal_endpoints" | "unchanged_substitution" | "reversed_intron" | "single_base_inversion" | {
   /** Replaced a range arrow with delins. The deleted bases are in the edit. */
   "range_replacement": {
     /** Whether the range confirms the number of deleted bases. */
@@ -335,8 +343,8 @@ type Def_Whole = (
 export type LooseHgvs = {
   /** How the source departs from strict HGVS, if at all. */
   "departure"?: Def_Departure | null;
-  /** The value for this spelling. Only for OutsideTranscript does the strict reader refuse the spelling. */
+  /** The value for this spelling. OutsideTranscript and SingleBaseInversion have no strict spelling without reference information. */
   "hgvs": Def_Hgvs;
-  /** The spelling of the value. Only for OutsideTranscript does the strict reader refuse it. */
+  /** The spelling of the value. The strict reader refuses OutsideTranscript and SingleBaseInversion. A one-base inversion needs a reference base for a strict spelling. */
   "spelling": string;
 };

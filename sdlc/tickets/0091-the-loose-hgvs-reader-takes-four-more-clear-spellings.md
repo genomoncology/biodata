@@ -1,6 +1,7 @@
 # 0091 — The loose HGVS reader takes four more clear spellings
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 1c1dd1255033cd1c3135526ab1517b6fe6ca930b
 
 ## Outcome
 
@@ -37,3 +38,20 @@ Depends on: 0090
 ## Lands
 
 Add the changes since `419b1cc` to this ticket's Report. The PM sends the commit and the Report to the consumers.
+
+## Report
+
+Since `419b1cc`, only the opt-in HGVS reader changes behavior. The strict reader, alteration shorthand and value layouts are unchanged. The departure and loose-value JSON schemas and TypeScript declarations include the following choices. The original spelling remains in `Parsed.source`.
+
+| Source | Loose spelling | Departure in JSON |
+| --- | --- | --- |
+| `g.5986449_5986450CG=` | `g.5986449_5986450=` | `range_identity_bases` with `bases` and `check` |
+| `c.270_270delT` | `c.270delT` | `equal_endpoints` for edits valid at one position |
+| `c.215C>C`, `p.Gly12Gly`, `p.G12G` | `c.215C=`, `p.Gly12=`, `p.G12=` | `unchanged_substitution` |
+| `c.7-2_6+2del` | `c.6+2_7-2del` | `reversed_intron` only for opposing offsets from consecutive anchors |
+| `g.23_25invcGt` | `g.23_25inv` | Existing `inversion_bases` keeps `cGt` and the length check |
+| `c.10inv`, `c.10_10inv` | `c.10inv` | `single_base_inversion` |
+
+`unchanged_substitution` requires a single known base or residue. Matching DNA or RNA ambiguity codes and matching `Xaa`, `Asx` or `Glx` keep their original refusals. The reader still accepts matching `Ter`, `Sec` and `Pyl`.
+
+A length check is `checked` when the position establishes the count and `unchecked` when the distance is unknown. Conflicting counts or sequence lengths give `hgvs.claim_contradiction.invalid`. No reference sequence is consulted. A one-base inversion needs a reference base to write a strict substitution. Like `outside_transcript`, it has a loose spelling that the strict reader refuses. Removing an additional matching claim such as the length in `g.41inv1` would require a second departure and stays refused.

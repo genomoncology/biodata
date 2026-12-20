@@ -25,6 +25,14 @@ pub enum Nucleotide {
     Rna(RnaBase),
 }
 impl Nucleotide {
+    pub(super) fn is_unambiguous(self) -> bool {
+        matches!(
+            self,
+            Self::Dna(Base::A | Base::C | Base::G | Base::T)
+                | Self::Rna(RnaBase(b'A' | b'C' | b'G' | b'U'))
+        )
+    }
+
     pub(crate) fn from_letter(letter: char) -> Option<Self> {
         Base::from_letter(letter).map(Self::Dna)
     }

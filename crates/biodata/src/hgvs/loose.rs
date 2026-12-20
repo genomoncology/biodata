@@ -1,6 +1,9 @@
 //! Opt-in reading of a single departure from strict HGVS.
 use super::input;
-use super::{Change, Hgvs, HgvsCode, NaBody, ProteinChange, nucleotide, protein};
+use super::{
+    Change, Hgvs, HgvsCode, Location, Molecule, NaBody, NaEdit, PositionAnchor, ProteinChange,
+    nucleotide, protein,
+};
 use crate::{Outcome, Parsed, Refusal, RefusalCode};
 use winnow::Parser;
 
@@ -9,20 +12,20 @@ use winnow::Parser;
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct LooseHgvs {
-    /// The value for this spelling. Only for OutsideTranscript does the strict reader refuse the spelling.
+    /// The value for this spelling. OutsideTranscript and SingleBaseInversion have no strict spelling without reference information.
     hgvs: Hgvs,
-    /// The spelling of the value. Only for OutsideTranscript does the strict reader refuse it.
+    /// The spelling of the value. The strict reader refuses OutsideTranscript and SingleBaseInversion. A one-base inversion needs a reference base for a strict spelling.
     spelling: Box<str>,
     /// How the source departs from strict HGVS, if at all.
     departure: Option<Departure>,
 }
 
 impl LooseHgvs {
-    /// The value for this spelling. Only for OutsideTranscript does the strict reader refuse the spelling.
+    /// The value for this spelling. OutsideTranscript and SingleBaseInversion have no strict spelling without reference information.
     pub fn hgvs(&self) -> &Hgvs {
         &self.hgvs
     }
-    /// The spelling of the value, including aliases. Only for OutsideTranscript does the strict reader refuse it.
+    /// The spelling of the value, including aliases. The strict reader refuses OutsideTranscript and SingleBaseInversion. A one-base inversion needs a reference base for a strict spelling.
     pub fn spelling(&self) -> &str {
         &self.spelling
     }
@@ -80,6 +83,21 @@ pub enum Departure {
         /// Whether the range confirms the number of bases.
         check: LengthCheck,
     },
+    /// Removed stated bases from an unchanged range.
+    RangeIdentityBases {
+        /// The bases written before the equals sign.
+        bases: Box<str>,
+        /// Whether the range confirms the number of bases.
+        check: LengthCheck,
+    },
+    /// Wrote the same position at both ends of a range.
+    EqualEndpoints,
+    /// Wrote an unchanged base or residue as a substitution.
+    UnchangedSubstitution,
+    /// Wrote the ends of one intron in reverse order.
+    ReversedIntron,
+    /// Wrote an inversion of one base.
+    SingleBaseInversion,
     /// Replaced a range arrow with delins. The deleted bases are in the edit.
     RangeReplacement {
         /// Whether the range confirms the number of deleted bases.
@@ -193,11 +211,50 @@ fn repair(text: &str, code: RefusalCode) -> Reading {
         }
         return protein_reading(prefix, body, close);
     }
+    if let Some(value) = position_reading(change, prefix, body, close)? {
+        return Ok(Some(value));
+    }
+    nucleotide_reading(prefix, kind, body, close)
+}
+
+fn nucleotide_reading(prefix: &str, kind: &str, body: &str, close: &str) -> Reading {
     let Some(index) = body.find(|c: char| c.is_ascii_alphabetic()) else {
         return Ok(None);
     };
     let (position, edit) = body.split_at(index);
     let left = format!("{prefix}{position}");
+    if let Some(bases) = edit.strip_suffix('=')
+        && position.contains('_')
+        && let Outcome::Parsed(hgvs) = super::strict_value(&format!("{left}={close}"))
+        && matches!(&hgvs.change, Change::Nucleotide(na) if matches!(na.body, NaBody::Edit { location: Location::Range(..), .. }))
+        && let Some(check) = check(&hgvs, bases.len() as u64, Some(bases))?
+    {
+        return Ok(Some(LooseHgvs {
+            hgvs,
+            spelling: format!("{left}={close}").into(),
+            departure: Some(Departure::RangeIdentityBases {
+                bases: bases.into(),
+                check,
+            }),
+        }));
+    }
+    if let Some((from, to)) = edit.split_once('>')
+        && !position.contains('_')
+        && from == to
+        && from.len() == 1
+        && let Some(value) = strict(
+            format!("{left}{from}={close}"),
+            Departure::UnchangedSubstitution,
+        )?
+        && let Change::Nucleotide(na) = &value.hgvs.change
+        && let NaBody::Edit {
+            edit: NaEdit::Same(Some(base)),
+            ..
+        } = na.body
+        && base.is_unambiguous()
+    {
+        return Ok(Some(value));
+    }
     if let Some((from, to)) = edit.split_once('>')
         && position.contains('_')
     {
@@ -239,6 +296,97 @@ fn repair(text: &str, code: RefusalCode) -> Reading {
         return Ok(None);
     }
     strict(format!("{left}{bases}{close}"), Departure::DnaCase)
+}
+
+// Read exact coordinates separately because strict ranges require increasing ends.
+fn position_reading(change: &str, prefix: &str, body: &str, close: &str) -> Reading {
+    let Ok(molecule) = Molecule::parse(&mut input(change)) else {
+        return Ok(None);
+    };
+    let open = if close.is_empty() { "" } else { "(" };
+    let Some(raw) = body.strip_prefix(open) else {
+        return Ok(None);
+    };
+    let mut cursor = input(raw);
+    let Ok(first) = nucleotide::position(&mut cursor, molecule) else {
+        return Ok(None);
+    };
+    if first.anchor == PositionAnchor::Unknown {
+        return Ok(None);
+    }
+    let left = raw.split_at(raw.len() - cursor.len()).0;
+    let point = format!("{prefix}{open}{left}");
+    if let Some(rest) = cursor.strip_prefix('_') {
+        let mut end = input(rest);
+        let Ok(second) = nucleotide::position(&mut end, molecule) else {
+            return Ok(None);
+        };
+        let edit: &str = &end;
+        if nucleotide::same_intron(&second, &first) {
+            let right = rest.split_at(rest.len() - edit.len()).0;
+            return strict(
+                format!("{prefix}{open}{right}_{left}{edit}{close}"),
+                Departure::ReversedIntron,
+            );
+        }
+        if first != second || edit.starts_with('_') {
+            return Ok(None);
+        }
+        if let Some(tail) = edit.strip_prefix("inv") {
+            return point_inversion(&point, tail, close);
+        }
+        return strict(format!("{point}{edit}{close}"), Departure::EqualEndpoints);
+    }
+    if let Some(tail) = cursor.strip_prefix("inv") {
+        return point_inversion(&point, tail, close);
+    }
+    Ok(None)
+}
+
+fn inversion_bases(hgvs: &Hgvs, sequence: &str) -> String {
+    if matches!(&hgvs.change, Change::Nucleotide(na) if na.molecule == Molecule::Rna) {
+        sequence.into()
+    } else {
+        sequence.to_ascii_uppercase()
+    }
+}
+
+fn point_inversion(point: &str, tail: &str, close: &str) -> Reading {
+    // Validate the coordinate, reference and prediction with a legal point edit.
+    let Outcome::Parsed(mut hgvs) = super::strict_value(&format!("{point}={close}")) else {
+        return Ok(None);
+    };
+    if !tail.is_empty() {
+        // Diagnose conflicts, but removing a matching claim would be a second repair.
+        if tail.bytes().all(|b| b.is_ascii_digit()) {
+            if let Ok(n) = tail.parse() {
+                check(&hgvs, n, None)?;
+            }
+        } else {
+            check(
+                &hgvs,
+                tail.len() as u64,
+                Some(&inversion_bases(&hgvs, tail)),
+            )?;
+        }
+        return Ok(None);
+    }
+    let Change::Nucleotide(na) = &mut hgvs.change else {
+        return Ok(None);
+    };
+    let NaBody::Edit {
+        location: Location::Point(_),
+        edit,
+    } = &mut na.body
+    else {
+        return Ok(None);
+    };
+    *edit = NaEdit::Inversion;
+    Ok(Some(LooseHgvs {
+        hgvs,
+        spelling: format!("{point}inv{close}").into(),
+        departure: Some(Departure::SingleBaseInversion),
+    }))
 }
 
 // Preserve operator spelling, including the ins after stated deleted bases.
@@ -284,7 +432,8 @@ fn claim(spelling: String, n: u64, bases: Option<&str>) -> Reading {
     let Outcome::Parsed(hgvs) = super::strict_value(&spelling) else {
         return Ok(None);
     };
-    let Some(status) = check(&hgvs, n, bases)? else {
+    let normalized = bases.map(|s| inversion_bases(&hgvs, s));
+    let Some(status) = check(&hgvs, n, normalized.as_deref())? else {
         return Ok(None);
     };
     let departure = match bases {
@@ -327,6 +476,19 @@ fn replacement(left: &str, from: &str, to: &str, close: &str) -> Reading {
 
 fn protein_reading(prefix: &str, body: &str, close: &str) -> Reading {
     if !body.contains('_') {
+        let mut cursor = input(body.strip_prefix('(').unwrap_or(body));
+        if let Ok(site) = protein::site(&mut cursor)
+            && let Ok(to) = crate::residue::residue.parse(input(&cursor))
+            && to == site.residue
+            && to.is_unambiguous()
+            && super::single_x(body).is_none()
+        {
+            let site = body.split_at(body.len() - cursor.len()).0;
+            return strict(
+                format!("{prefix}{site}={close}"),
+                Departure::UnchangedSubstitution,
+            );
+        }
         return Ok(None);
     }
     if let Some((range, inserted)) = body.split_once('>') {

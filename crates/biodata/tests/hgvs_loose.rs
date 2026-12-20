@@ -123,6 +123,10 @@ fn refuses_conflicts_and_competing_range_readings() {
         "p.G7_S9delGS",
         "p.G7_S9delAAS",
         "p.G7_S9delGAA",
+        "g.10_11ACG=",
+        "c.10_11inva",
+        "c.10inv2",
+        "c.10_10invAC",
     ] {
         let Outcome::Invalid(error) = hgvs::parse_loose(source).outcome else {
             panic!("{source}")
@@ -148,6 +152,49 @@ fn otherwise_preserves_the_original_refusal() {
         "g.41a>g)",
         "g.41del2ins!",
         "g.41inv1",
+        "g.41invA",
+        "g.?inv",
+        "c.270_270insA",
+        "c.270_270del1",
+        "c.270_270deltt",
+        "c.215c>c",
+        "c.5N>N",
+        "c.5R>R",
+        "c.5Y>Y",
+        "c.5S>S",
+        "c.5W>W",
+        "c.5K>K",
+        "c.5M>M",
+        "c.5B>B",
+        "c.5D>D",
+        "c.5H>H",
+        "c.5V>V",
+        "r.5n>n",
+        "r.5r>r",
+        "r.5y>y",
+        "r.5s>s",
+        "r.5w>w",
+        "r.5k>k",
+        "r.5m>m",
+        "r.5b>b",
+        "r.5d>d",
+        "r.5h>h",
+        "r.5v>v",
+        "p.Xaa12Xaa",
+        "p.Asx12Asx",
+        "p.Glx12Glx",
+        "p.B12B",
+        "p.Z12Z",
+        "p.Gly12Gly)",
+        "c.76_8del",
+        "o.76_8del",
+        "c.7-2_5+2del",
+        "c.7+2_6-2del",
+        "c.7-2_7-3del",
+        "c.7-2_6+2del2",
+        "g.10_11ac=",
+        "g.10_11AZ=",
+        "n.-2inv",
         "g.41_42invZ",
         "p.G7delG",
         "p.G7_S9del!",
@@ -192,6 +239,24 @@ fn departure_json_names_each_claim_and_check() -> serde_json::Result<()> {
         (
             "g.23_25CGT>A",
             r#"{"range_replacement":{"check":"checked"}}"#,
+        ),
+        (
+            "g.10_11AC=",
+            r#"{"range_identity_bases":{"bases":"AC","check":"checked"}}"#,
+        ),
+        (
+            "c.23_*2CG=",
+            r#"{"range_identity_bases":{"bases":"CG","check":"unchecked"}}"#,
+        ),
+        ("c.270_270dup", r#""equal_endpoints""#),
+        ("c.215C>C", r#""unchanged_substitution""#),
+        ("p.G12G", r#""unchanged_substitution""#),
+        ("c.7-2_6+2del", r#""reversed_intron""#),
+        ("c.10_10inv", r#""single_base_inversion""#),
+        ("c.10inv", r#""single_base_inversion""#),
+        (
+            "g.23_25invcGt",
+            r#"{"inversion_bases":{"bases":"cGt","check":"checked"}}"#,
         ),
         ("n.-6del", r#""outside_transcript""#),
         ("g.41a>g", r#""dna_case""#),
@@ -263,5 +328,54 @@ fn refuses_other_anchors_and_combined_departures() {
             matches!(hgvs::parse_loose(text).outcome, Outcome::Invalid(_)),
             "{text}"
         );
+    }
+}
+
+#[test]
+fn reads_one_departure_and_preserves_strict_uncertainty() {
+    for (source, spelling) in [
+        ("g.5986449_5986450CG=", "g.5986449_5986450="),
+        ("c.(23_*2CG=)", "c.(23_*2=)"),
+        ("c.270_270delT", "c.270delT"),
+        ("c.(270_270dup)", "c.(270dup)"),
+        ("c.7+2_7+2delinsGT", "c.7+2delinsGT"),
+        ("c.270_270=", "c.270="),
+        ("c.270_270A>G", "c.270A>G"),
+        ("c.215C>C", "c.215C="),
+        ("r.215c>c", "r.215c="),
+        ("c.5T>T", "c.5T="),
+        ("r.5u>u", "r.5u="),
+        ("p.Ter12Ter", "p.Ter12="),
+        ("p.Sec12Sec", "p.Sec12="),
+        ("p.Pyl12Pyl", "p.Pyl12="),
+        ("p.Gly12Gly", "p.Gly12="),
+        ("p.G12G", "p.G12="),
+        ("p.(Gly12Gly)", "p.(Gly12=)"),
+        ("c.7-2_6+2del", "c.6+2_7-2del"),
+        ("c.(7-3_6+4dup)", "c.(6+4_7-3dup)"),
+        ("g.23_25invcGt", "g.23_25inv"),
+    ] {
+        assert!(
+            !matches!(hgvs::parse(source).outcome, Outcome::Parsed(_)),
+            "{source}"
+        );
+        assert!(read(source, spelling).departure().is_some());
+    }
+    assert_eq!(read("c.(100_101)del", "c.(100_101)del").departure(), None);
+}
+
+#[test]
+fn one_base_inversions_keep_the_point_without_guessing_a_base() {
+    for (source, spelling) in [
+        ("c.10inv", "c.10inv"),
+        ("c.10_10inv", "c.10inv"),
+        ("c.(10_10inv)", "c.(10inv)"),
+    ] {
+        assert!(matches!(hgvs::parse(source).outcome, Outcome::Invalid(_)));
+        let Outcome::Parsed(value) = hgvs::parse_loose(source).outcome else {
+            panic!("{source}")
+        };
+        assert_eq!(value.spelling(), spelling);
+        assert_eq!(value.hgvs().to_string(), spelling);
     }
 }

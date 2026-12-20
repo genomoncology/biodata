@@ -83,6 +83,54 @@
     },
     {
       "additionalProperties": false,
+      "description": "Removed stated bases from an unchanged range.",
+      "properties": {
+        "range_identity_bases": {
+          "description": "Removed stated bases from an unchanged range.",
+          "properties": {
+            "bases": {
+              "description": "The bases written before the equals sign.",
+              "type": "string"
+            },
+            "check": {
+              "$ref": "#/$defs/LengthCheck",
+              "description": "Whether the range confirms the number of bases."
+            }
+          },
+          "required": [
+            "bases",
+            "check"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "range_identity_bases"
+      ],
+      "type": "object"
+    },
+    {
+      "const": "equal_endpoints",
+      "description": "Wrote the same position at both ends of a range.",
+      "type": "string"
+    },
+    {
+      "const": "unchanged_substitution",
+      "description": "Wrote an unchanged base or residue as a substitution.",
+      "type": "string"
+    },
+    {
+      "const": "reversed_intron",
+      "description": "Wrote the ends of one intron in reverse order.",
+      "type": "string"
+    },
+    {
+      "const": "single_base_inversion",
+      "description": "Wrote an inversion of one base.",
+      "type": "string"
+    },
+    {
+      "additionalProperties": false,
       "description": "Replaced a range arrow with delins. The deleted bases are in the edit.",
       "properties": {
         "range_replacement": {

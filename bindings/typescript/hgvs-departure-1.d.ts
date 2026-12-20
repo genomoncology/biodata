@@ -29,6 +29,14 @@ export type Departure = "outside_transcript" | {
     "check": Def_LengthCheck;
   };
 } | {
+  /** Removed stated bases from an unchanged range. */
+  "range_identity_bases": {
+    /** The bases written before the equals sign. */
+    "bases": string;
+    /** Whether the range confirms the number of bases. */
+    "check": Def_LengthCheck;
+  };
+} | "equal_endpoints" | "unchanged_substitution" | "reversed_intron" | "single_base_inversion" | {
   /** Replaced a range arrow with delins. The deleted bases are in the edit. */
   "range_replacement": {
     /** Whether the range confirms the number of deleted bases. */
