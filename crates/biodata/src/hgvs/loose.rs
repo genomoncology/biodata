@@ -1,33 +1,33 @@
-//! An opt-in spelling repair. Only a full strict parse can supply the value.
+//! Opt-in reading of a single departure from strict HGVS.
 use super::{Change, Hgvs, HgvsCode, NaBody, ProteinChange, nucleotide, protein};
 use crate::{Outcome, Parsed, Refusal, RefusalCode};
 use winnow::{LocatingSlice, Parser, Stateful};
 
-/// A strict value and the spelling that produced it.
+/// An HGVS value, its spelling and any departure from strict HGVS.
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct LooseHgvs {
-    /// The value returned by the strict reader.
+    /// The value for this spelling. Only for OutsideTranscript does the strict reader refuse the spelling.
     hgvs: Hgvs,
-    /// The spelling accepted by the strict reader.
+    /// The spelling of the value. Only for OutsideTranscript does the strict reader refuse it.
     spelling: Box<str>,
-    /// The single change made, if any.
-    rewrite: Option<Rewrite>,
+    /// How the source departs from strict HGVS, if at all.
+    departure: Option<Departure>,
 }
 
 impl LooseHgvs {
-    /// The value returned by the strict reader.
+    /// The value for this spelling. Only for OutsideTranscript does the strict reader refuse the spelling.
     pub fn hgvs(&self) -> &Hgvs {
         &self.hgvs
     }
-    /// The exact input to the successful strict parse, including any aliases.
+    /// The spelling of the value, including aliases. Only for OutsideTranscript does the strict reader refuse it.
     pub fn spelling(&self) -> &str {
         &self.spelling
     }
-    /// The single change made, absent when strict parsing succeeded immediately.
-    pub fn rewrite(&self) -> Option<&Rewrite> {
-        self.rewrite.as_ref()
+    /// The single departure, absent when the source parses strictly.
+    pub fn departure(&self) -> Option<&Departure> {
+        self.departure.as_ref()
     }
 }
 
@@ -48,7 +48,7 @@ pub enum LengthCheck {
     Unchecked,
 }
 
-/// A spelling change and any claim absent from the strict value.
+/// How the source departs from strict HGVS.
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[non_exhaustive]
 #[cfg_attr(
@@ -57,7 +57,9 @@ pub enum LengthCheck {
     serde(rename_all = "snake_case")
 )]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
-pub enum Rewrite {
+pub enum Departure {
+    /// A negative n. position before the first base of a noncoding transcript.
+    OutsideTranscript,
     /// Removed a stated nucleotide count.
     Length {
         /// The nucleotide count stated in the spelling.
@@ -97,35 +99,52 @@ pub enum Rewrite {
     },
 }
 
-/// Parse strictly first, then try at most one known spelling change.
+/// Accept strict HGVS or one known departure from it.
 /// The source and any fallback refusal refer to the original input.
 pub fn parse_loose(text: &str) -> Parsed<LooseHgvs> {
-    let Parsed { source, outcome } = super::parse(text);
-    let outcome = match outcome {
-        Outcome::Parsed(hgvs) => Outcome::Parsed(LooseHgvs {
-            hgvs,
-            spelling: source.clone(),
-            rewrite: None,
-        }),
-        Outcome::LimitExceeded(error) => Outcome::LimitExceeded(error),
-        Outcome::Invalid(original) | Outcome::Unsupported(original) => {
-            match repair(text, original.code) {
-                Ok(Some(value)) => Outcome::Parsed(value),
-                Ok(None) => Outcome::refused(original),
-                Err(code) => Outcome::Invalid(Refusal {
-                    code: RefusalCode::Hgvs(code),
-                    span: None,
-                    expected: None,
-                }),
+    let outcome = match super::grammar_value(text) {
+        Outcome::Parsed(hgvs) => match hgvs.spelling_error(text) {
+            None => Outcome::Parsed(LooseHgvs {
+                hgvs,
+                spelling: text.into(),
+                departure: None,
+            }),
+            Some(error)
+                if error.code == RefusalCode::Hgvs(HgvsCode::NegativePositionInvalid)
+                    && matches!(&hgvs.change, Change::Nucleotide(na) if na.molecule == super::Molecule::Noncoding) =>
+            {
+                Outcome::Parsed(LooseHgvs {
+                    hgvs,
+                    spelling: text.into(),
+                    departure: Some(Departure::OutsideTranscript),
+                })
             }
-        }
+            Some(error) => fallback(text, error),
+        },
+        Outcome::LimitExceeded(error) => Outcome::LimitExceeded(error),
+        Outcome::Invalid(error) | Outcome::Unsupported(error) => fallback(text, error),
     };
-    Parsed { source, outcome }
+    Parsed {
+        source: text.into(),
+        outcome,
+    }
+}
+
+fn fallback(text: &str, original: Refusal) -> Outcome<LooseHgvs> {
+    match repair(text, original.code) {
+        Ok(Some(value)) => Outcome::Parsed(value),
+        Ok(None) => Outcome::refused(original),
+        Err(code) => Outcome::Invalid(Refusal {
+            code: RefusalCode::Hgvs(code),
+            span: None,
+            expected: None,
+        }),
+    }
 }
 
 type Reading = Result<Option<LooseHgvs>, HgvsCode>;
 
-fn strict(spelling: String, rewrite: Rewrite) -> Reading {
+fn strict(spelling: String, departure: Departure) -> Reading {
     let hgvs = match super::strict_value(&spelling) {
         Outcome::Parsed(hgvs) => hgvs,
         Outcome::Invalid(error) if error.code == RefusalCode::Hgvs(HgvsCode::SingleXInvalid) => {
@@ -136,7 +155,7 @@ fn strict(spelling: String, rewrite: Rewrite) -> Reading {
     Ok(Some(LooseHgvs {
         hgvs,
         spelling: spelling.into(),
-        rewrite: Some(rewrite),
+        departure: Some(departure),
     }))
 }
 
@@ -144,7 +163,7 @@ fn repair(text: &str, code: RefusalCode) -> Reading {
     if let Some(shorter) = text.strip_suffix(')')
         && text.matches(')').count() > text.matches('(').count()
     {
-        return strict(shorter.into(), Rewrite::ClosingParenthesis);
+        return strict(shorter.into(), Departure::ClosingParenthesis);
     }
     let change = text.rsplit(':').next().unwrap_or(text);
     let Some((kind, body)) = change.split_once('.') else {
@@ -161,7 +180,7 @@ fn repair(text: &str, code: RefusalCode) -> Reading {
         if code == RefusalCode::Hgvs(HgvsCode::SingleXInvalid) {
             if let Some(site) = body.strip_suffix('X')
                 && let Some(value) =
-                    strict(format!("{prefix}{site}Ter{close}"), Rewrite::LegacyStop)?
+                    strict(format!("{prefix}{site}Ter{close}"), Departure::LegacyStop)?
                 && matches!(
                     value.hgvs.change,
                     Change::Protein(ProteinChange::Substitution { .. })
@@ -186,7 +205,7 @@ fn repair(text: &str, code: RefusalCode) -> Reading {
             // range, while the arrow also suggests a deleted sequence.
             if strict(
                 format!("{left}{}{close}", edit.to_ascii_uppercase()),
-                Rewrite::DnaCase,
+                Departure::DnaCase,
             )?
             .is_some()
             {
@@ -218,7 +237,7 @@ fn repair(text: &str, code: RefusalCode) -> Reading {
     if bases == edit {
         return Ok(None);
     }
-    strict(format!("{left}{bases}{close}"), Rewrite::DnaCase)
+    strict(format!("{left}{bases}{close}"), Departure::DnaCase)
 }
 
 // Preserve operator spelling, including the ins after stated deleted bases.
@@ -274,12 +293,12 @@ fn claim(spelling: String, n: u64, bases: Option<&str>) -> Reading {
     let Some(status) = check(&hgvs, n, bases)? else {
         return Ok(None);
     };
-    let rewrite = match bases {
-        Some(sequence) => Rewrite::InversionBases {
+    let departure = match bases {
+        Some(sequence) => Departure::InversionBases {
             bases: sequence.into(),
             check: status,
         },
-        None => Rewrite::Length {
+        None => Departure::Length {
             stated_length: n,
             check: status,
         },
@@ -287,7 +306,7 @@ fn claim(spelling: String, n: u64, bases: Option<&str>) -> Reading {
     Ok(Some(LooseHgvs {
         hgvs,
         spelling: spelling.into(),
-        rewrite: Some(rewrite),
+        departure: Some(departure),
     }))
 }
 
@@ -300,7 +319,7 @@ fn replacement(left: &str, from: &str, to: &str, close: &str) -> Reading {
         return Ok(Some(LooseHgvs {
             hgvs,
             spelling: spelling.into(),
-            rewrite: Some(Rewrite::RangeReplacement { check: status }),
+            departure: Some(Departure::RangeReplacement { check: status }),
         }));
     }
     // Strict parsing rejects a wrong deleted length. Diagnose only when
@@ -319,7 +338,7 @@ fn protein_reading(prefix: &str, body: &str, close: &str) -> Reading {
     if let Some((range, inserted)) = body.split_once('>') {
         return strict(
             format!("{prefix}{range}delins{inserted}{close}"),
-            Rewrite::ProteinReplacement,
+            Departure::ProteinReplacement,
         );
     }
     let Some((range, deleted)) = body.split_once("del") else {
@@ -330,7 +349,7 @@ fn protein_reading(prefix: &str, body: &str, close: &str) -> Reading {
     };
     let Some(value) = strict(
         format!("{prefix}{range}del{close}"),
-        Rewrite::DeletedResidues {
+        Departure::DeletedResidues {
             residues: deleted.into(),
         },
     )?

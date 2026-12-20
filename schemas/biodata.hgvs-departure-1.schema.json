@@ -13,10 +13,15 @@
       ]
     }
   },
-  "$id": "biodata.hgvs-rewrite/1",
+  "$id": "biodata.hgvs-departure/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "A spelling change and any claim absent from the strict value.",
+  "description": "How the source departs from strict HGVS.",
   "oneOf": [
+    {
+      "const": "outside_transcript",
+      "description": "A negative n. position before the first base of a noncoding transcript.",
+      "type": "string"
+    },
     {
       "additionalProperties": false,
       "description": "Removed a stated nucleotide count.",
@@ -143,5 +148,5 @@
       "type": "object"
     }
   ],
-  "title": "Rewrite"
+  "title": "Departure"
 }

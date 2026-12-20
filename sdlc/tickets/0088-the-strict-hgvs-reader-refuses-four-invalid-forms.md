@@ -46,7 +46,7 @@ The PM sends the commit and the list of newly refused forms to every consumer.
 
 ### Consumer changes since `3d2e7d1`
 
-Two changes need particular attention when upgrading. A strict protein substitution ending in one-letter `X` used to return `Xaa` silently. Call `hgvs::parse_loose` explicitly to read the historical stop spelling. Exhaustive matches on `iscn::Item` need two new arms, and seven schema families moved to new major IDs.
+When upgrading, check which HGVS reader each caller uses. A strict protein substitution ending in one-letter `X` used to return `Xaa` silently. Call `hgvs::parse_loose` explicitly to read the historical stop spelling or ClinVar positions before a noncoding transcript. Exhaustive matches on `iscn::Item` need two new arms, and seven schema families moved to new major IDs.
 
 ### Existing readers
 
@@ -72,9 +72,10 @@ The checks follow the shared grammar. Stated bases after `del` and `dup` still p
 
 ### New readers and their public API
 
-- `hgvs::parse_loose(&str) -> Parsed<LooseHgvs>` tries strict parsing first and permits one rewrite. `Parsed.source` keeps the original. `LooseHgvs` exposes `hgvs()`, `spelling()` and `rewrite()` for the strict value, successful text and optional change.
-- `hgvs::Rewrite::LegacyStop` replaces a final substitution `X` with `Ter`, for one- and three-letter reference residues with or without prediction parentheses. Other ambiguous residue uses, including inserted and deleted sequences, are refused. Explicit `Xaa` gets no stop rewrite.
-- Other `Rewrite` variants are `Length { stated_length, check }` for counts after del, dup or inv and between del and ins, `InversionBases { bases, check }`, `RangeReplacement { check }` for a nucleotide range arrow, `DnaCase`, `ClosingParenthesis` for an extra final close, `ProteinReplacement` for a protein range arrow and `DeletedResidues { residues }` for a protein range deletion. `hgvs::LengthCheck` is `Checked` or `Unchecked` according to whether the range determines the length.
+- `hgvs::parse_loose(&str) -> Parsed<LooseHgvs>` accepts strict HGVS or one departure. `Parsed.source` keeps the original. `LooseHgvs` exposes `hgvs()`, `spelling()` and `departure()` for the value, its spelling and the optional departure from strict HGVS. The JSON field is `departure`.
+- `hgvs::Departure::OutsideTranscript` preserves a negative `n.` anchor before the first transcript base, including in ranges. This is the only case where the strict reader refuses `spelling()`. It cannot be combined with another departure.
+- `hgvs::Departure::LegacyStop` replaces a final substitution `X` with `Ter`, for one- and three-letter reference residues with or without prediction parentheses. Other ambiguous residue uses, including inserted and deleted sequences, are refused. Explicit `Xaa` gets no stop rewrite.
+- Other `Departure` variants are `Length { stated_length, check }` for counts after del, dup or inv and between del and ins, `InversionBases { bases, check }`, `RangeReplacement { check }` for a nucleotide range arrow, `DnaCase`, `ClosingParenthesis` for an extra final close, `ProteinReplacement` for a protein range arrow and `DeletedResidues { residues }` for a protein range deletion. `hgvs::LengthCheck` is `Checked` or `Unchecked` according to whether the range determines the length.
 - New `HgvsCode` variants `ClaimContradictionInvalid` → `hgvs.claim_contradiction.invalid` and `AmbiguousRewriteInvalid` → `hgvs.ambiguous_rewrite.invalid` cover conflicting claims and competing readings. Strict parsing never opts into repairs.
 - New module `fusion` supplies `SO_CODE` (`SO:0001565`) and `parse(&str) -> Parsed<Fusion>`. The reader prefers `::` over hyphens, keeps every valid hyphen split and preserves the trailing text. `Separator` has `DoubleColon` and `Hyphen`. `Fusion` implements display and exposes `separator()`, `candidates()` (ordered gene-symbol pairs), `unread()` and `unique_known(predicate)` (exactly one pair with both partners known).
 - `RefusalCode::Fusion(fusion::FusionCode)` extends `RefusalCode::name()` with `SeparatorInvalid` → `fusion.separator.invalid`, `PartnerInvalid` → `fusion.partner.invalid` and `CountInvalid` → `fusion.count.invalid` for missing separators, invalid partners and excess double colons.
@@ -97,11 +98,11 @@ The new fields on existing records are optional on the wire. Deserialization now
 | --- | --- |
 | Major 1 → 2 | `iscn-item`, `iscn-event`, `iscn-clone`, `iscn-karyotype`, `alteration-cytogenetic` |
 | Major 3 → 4 | `alteration-kind`, `alteration` |
-| New at major 1 | `expected-count`, `clinvar-summary-classification`, `protein-isoform-transcript`, `protein-evidence`, `protein-disease`, `protein-disease-note`, `protein-disease-comment`, `fusion`, `fusion-separator`, `hgvs-length-check`, `hgvs-rewrite`, `hgvs-loose-hgvs` |
+| New at major 1 | `expected-count`, `clinvar-summary-classification`, `protein-isoform-transcript`, `protein-evidence`, `protein-disease`, `protein-disease-note`, `protein-disease-comment`, `fusion`, `fusion-separator`, `hgvs-length-check`, `hgvs-departure`, `hgvs-loose-hgvs` |
 | Optional additions | `constraint/1`, `gnomad-counts/2`, `gnomad-population/2`, `clinvar-variation-title/1`, `protein-isoform/1` |
 | Description only | `copy-change/1`, `copy-number-change/1` clarify `CopyChange::CompleteGenomicLoss` for the reported region. |
 
-This ticket adds the wire choice `legacy_stop` to the new rewrite and loose-value schemas. The strict HGVS schemas retain their IDs and contents.
+The departure and loose-value schemas include `legacy_stop` and `outside_transcript`. The strict HGVS schemas retain their IDs and contents.
 
 ### Verification
 

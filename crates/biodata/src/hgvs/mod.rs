@@ -4,7 +4,7 @@ pub(crate) mod nucleotide;
 pub(crate) mod protein;
 
 mod loose;
-pub use loose::{LengthCheck, LooseHgvs, Rewrite, parse_loose};
+pub use loose::{Departure, LengthCheck, LooseHgvs, parse_loose};
 
 mod nucleotide_value;
 pub use nucleotide::{
@@ -31,10 +31,14 @@ pub fn parse(text: &str) -> Parsed<Hgvs> {
     }
 }
 
+fn grammar_value(text: &str) -> Outcome<Hgvs> {
+    crate::parse::value(text, hgvs)
+}
+
 // Check only complete descriptions. Alteration shorthand uses the same edit
 // grammar but permits other spellings, including X for an unknown residue.
 fn strict_value(text: &str) -> Outcome<Hgvs> {
-    let outcome = crate::parse::value(text, hgvs);
+    let outcome = grammar_value(text);
     if let Outcome::Parsed(value) = &outcome
         && let Some(error) = value.spelling_error(text)
     {

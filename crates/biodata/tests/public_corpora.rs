@@ -172,6 +172,7 @@ fn biocommons_clinvar_has_no_unobserved_cases() {
     let mut differences = Vec::new();
     let mut observations = Vec::new();
     let reviewed = reviewed("clinvar");
+    let mut outside = 0;
     let mut reviewed_seen = 0;
     for row in reader.lines() {
         let row = row.unwrap();
@@ -188,6 +189,15 @@ fn biocommons_clinvar_has_no_unobserved_cases() {
                 &format!("{}\t{}\t{input}", records, fields[1]),
                 &result,
             ));
+            if result == "invalid:hgvs.negative_position.invalid" {
+                let Outcome::Parsed(value) = hgvs::parse_loose(input).outcome else {
+                    panic!("{input}")
+                };
+                assert_eq!(value.departure(), Some(&hgvs::Departure::OutsideTranscript));
+                assert_eq!(value.spelling(), input);
+                assert_eq!(value.hgvs().to_string(), input);
+                outside += 1;
+            }
             observations.push(format!("{}\t{}\t{input}\t{result}", records, fields[1]));
             *outcomes.entry(result.clone()).or_insert(0usize) += 1;
             if result != "parsed" {
@@ -203,6 +213,7 @@ fn biocommons_clinvar_has_no_unobserved_cases() {
     retain("clinvar", &observations);
     assert_eq!(records, 7498);
     assert_eq!(expressions, 25815);
+    assert_eq!(outside, 8);
     assert_eq!(reviewed_seen, reviewed.len());
 }
 

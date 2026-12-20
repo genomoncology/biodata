@@ -1,7 +1,7 @@
 //! Synthetic examples written for this test, licensed under MIT.
 use biodata::{
     Outcome,
-    hgvs::{self, LengthCheck, LooseHgvs, Rewrite},
+    hgvs::{self, Departure, LengthCheck, LooseHgvs},
 };
 use proptest::prelude::*;
 
@@ -40,16 +40,16 @@ fn keeps_stated_lengths_and_marks_unknown_distance() {
         ("c.(43+2_43+4del3insCA)", "c.(43+2_43+4delinsCA)", 3),
     ] {
         assert_eq!(
-            read(source, spelling).rewrite(),
-            Some(&Rewrite::Length {
+            read(source, spelling).departure(),
+            Some(&Departure::Length {
                 stated_length: length,
                 check: LengthCheck::Checked
             })
         );
     }
     assert_eq!(
-        read("c.43_*2del8", "c.43_*2del").rewrite(),
-        Some(&Rewrite::Length {
+        read("c.43_*2del8", "c.43_*2del").departure(),
+        Some(&Departure::Length {
             stated_length: 8,
             check: LengthCheck::Unchecked
         })
@@ -57,34 +57,34 @@ fn keeps_stated_lengths_and_marks_unknown_distance() {
 }
 
 #[test]
-fn preserves_sequences_and_reports_each_rewrite() {
+fn preserves_sequences_and_reports_each_departure() {
     use LengthCheck::{Checked, Unchecked};
     assert_eq!(
-        read("g.23_25invCGT", "g.23_25inv").rewrite(),
-        Some(&Rewrite::InversionBases {
+        read("g.23_25invCGT", "g.23_25inv").departure(),
+        Some(&Departure::InversionBases {
             bases: "CGT".into(),
             check: Checked
         })
     );
     assert_eq!(
-        read("c.23_*2invCGT", "c.23_*2inv").rewrite(),
-        Some(&Rewrite::InversionBases {
+        read("c.23_*2invCGT", "c.23_*2inv").departure(),
+        Some(&Departure::InversionBases {
             bases: "CGT".into(),
             check: Unchecked
         })
     );
     assert_eq!(
-        read("g.23_25CGT>A", "g.23_25delCGTinsA").rewrite(),
-        Some(&Rewrite::RangeReplacement { check: Checked })
+        read("g.23_25CGT>A", "g.23_25delCGTinsA").departure(),
+        Some(&Departure::RangeReplacement { check: Checked })
     );
     assert_eq!(
-        read("r.23_*2cgu>a", "r.23_*2delcguinsa").rewrite(),
-        Some(&Rewrite::RangeReplacement { check: Unchecked })
+        read("r.23_*2cgu>a", "r.23_*2delcguinsa").departure(),
+        Some(&Departure::RangeReplacement { check: Unchecked })
     );
     for molecule in ["g", "c", "n", "m", "o"] {
         assert_eq!(
-            read(&format!("{molecule}.41a>g"), &format!("{molecule}.41A>G")).rewrite(),
-            Some(&Rewrite::DnaCase)
+            read(&format!("{molecule}.41a>g"), &format!("{molecule}.41A>G")).departure(),
+            Some(&Departure::DnaCase)
         );
     }
     assert_eq!(
@@ -92,20 +92,20 @@ fn preserves_sequences_and_reports_each_rewrite() {
             "NM_123456.2:c.(17_18delaTinsgc)",
             "NM_123456.2:c.(17_18delATinsGC)"
         )
-        .rewrite(),
-        Some(&Rewrite::DnaCase)
+        .departure(),
+        Some(&Departure::DnaCase)
     );
     assert_eq!(
-        read("p.(G7S))", "p.(G7S)").rewrite(),
-        Some(&Rewrite::ClosingParenthesis)
+        read("p.(G7S))", "p.(G7S)").departure(),
+        Some(&Departure::ClosingParenthesis)
     );
     assert_eq!(
-        read("p.(G7_S9>Ala)", "p.(G7_S9delinsAla)").rewrite(),
-        Some(&Rewrite::ProteinReplacement)
+        read("p.(G7_S9>Ala)", "p.(G7_S9delinsAla)").departure(),
+        Some(&Departure::ProteinReplacement)
     );
     assert_eq!(
-        read("p.G7_S9delGlyASer", "p.G7_S9del").rewrite(),
-        Some(&Rewrite::DeletedResidues {
+        read("p.G7_S9delGlyASer", "p.G7_S9del").departure(),
+        Some(&Departure::DeletedResidues {
             residues: "GlyASer".into()
         })
     );
@@ -172,14 +172,14 @@ proptest! {
         if let Outcome::Parsed(strict) = hgvs::parse(&source).outcome {
             let value = read(&source,&source);
             prop_assert_eq!(value.hgvs(),&strict);
-            prop_assert_eq!(value.rewrite(),None);
+            prop_assert_eq!(value.departure(),None);
         }
     }
 }
 
 #[cfg(feature = "serde")]
 #[test]
-fn rewrite_json_names_each_claim_and_check() -> serde_json::Result<()> {
+fn departure_json_names_each_claim_and_check() -> serde_json::Result<()> {
     for (source, expected) in [
         (
             "g.43_45del3",
@@ -193,6 +193,7 @@ fn rewrite_json_names_each_claim_and_check() -> serde_json::Result<()> {
             "g.23_25CGT>A",
             r#"{"range_replacement":{"check":"checked"}}"#,
         ),
+        ("n.-6del", r#""outside_transcript""#),
         ("g.41a>g", r#""dna_case""#),
         ("p.(G7S))", r#""closing_parenthesis""#),
         ("p.G38X", r#""legacy_stop""#),
@@ -205,11 +206,62 @@ fn rewrite_json_names_each_claim_and_check() -> serde_json::Result<()> {
         let Outcome::Parsed(value) = hgvs::parse_loose(source).outcome else {
             panic!("{source}")
         };
+        let json = serde_json::to_value(&value)?;
         assert_eq!(
-            serde_json::to_string(&value.rewrite())?,
-            expected,
+            json.get("departure"),
+            Some(&serde_json::from_str(expected)?),
             "{source}"
         );
     }
     Ok(())
+}
+
+#[test]
+fn reads_positions_before_a_noncoding_transcript() {
+    for text in [
+        "n.-6del",
+        "n.-9A>G",
+        "n.-8_-6del",
+        "n.-8_-6delACT",
+        "n.-8_-6dupACT",
+        "n.-4_-3insG",
+        "n.-3_2dup",
+        "n.(?_-7)_12del",
+        "n.(-8_3del)",
+    ] {
+        let Outcome::Invalid(error) = hgvs::parse(text).outcome else {
+            panic!("{text}")
+        };
+        assert_eq!(error.code.name(), "hgvs.negative_position.invalid");
+        let Outcome::Parsed(value) = hgvs::parse_loose(text).outcome else {
+            panic!("{text}")
+        };
+        assert_eq!(value.departure(), Some(&Departure::OutsideTranscript));
+        assert_eq!(value.spelling(), text);
+        assert_eq!(value.hgvs().to_string(), text);
+    }
+}
+
+#[test]
+fn refuses_other_anchors_and_combined_departures() {
+    for text in [
+        "g.-9A>G",
+        "m.-9A>G",
+        "o.-9A>G",
+        "n.*5",
+        "n.*5del",
+        "n.-9a>g",
+        "n.-9del1",
+        "n.-9A>G)",
+        "n.-9_-8AC>G",
+    ] {
+        assert!(
+            matches!(hgvs::parse(text).outcome, Outcome::Invalid(_)),
+            "{text}"
+        );
+        assert!(
+            matches!(hgvs::parse_loose(text).outcome, Outcome::Invalid(_)),
+            "{text}"
+        );
+    }
 }

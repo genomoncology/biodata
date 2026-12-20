@@ -11,6 +11,36 @@ type Def_Change = {
   /** A change to a protein. */
   "protein": Def_ProteinChange;
 };
+/** How the source departs from strict HGVS. */
+type Def_Departure = "outside_transcript" | {
+  /** Removed a stated nucleotide count. */
+  "length": {
+    /** Whether the range confirms the count. */
+    "check": Def_LengthCheck;
+    /** The nucleotide count stated in the spelling. */
+    "stated_length": number;
+  };
+} | {
+  /** Removed the bases after an inversion. */
+  "inversion_bases": {
+    /** The bases written after the inversion. */
+    "bases": string;
+    /** Whether the range confirms the number of bases. */
+    "check": Def_LengthCheck;
+  };
+} | {
+  /** Replaced a range arrow with delins. The deleted bases are in the edit. */
+  "range_replacement": {
+    /** Whether the range confirms the number of deleted bases. */
+    "check": Def_LengthCheck;
+  };
+} | "dna_case" | "closing_parenthesis" | "legacy_stop" | "protein_replacement" | {
+  /** Removed residues matching the deletion length and endpoint residues. */
+  "deleted_residues": {
+    /** The residues written after the deletion. */
+    "residues": string;
+  };
+};
 /** A positive distance or an unknown distance. */
 type Def_Distance = {
   /** The stated distance. */
@@ -289,36 +319,6 @@ type Def_Reference = {
   "inner"?: Def_Inner | null;
 };
 type Def_Residue = "Ala" | "Arg" | "Asn" | "Asp" | "Cys" | "Gln" | "Glu" | "Gly" | "His" | "Ile" | "Leu" | "Lys" | "Met" | "Phe" | "Pro" | "Ser" | "Thr" | "Trp" | "Tyr" | "Val" | "Sec" | "Pyl" | "Ter" | "Asx" | "Glx" | "Xaa";
-/** A spelling change and any claim absent from the strict value. */
-type Def_Rewrite = {
-  /** Removed a stated nucleotide count. */
-  "length": {
-    /** Whether the range confirms the count. */
-    "check": Def_LengthCheck;
-    /** The nucleotide count stated in the spelling. */
-    "stated_length": number;
-  };
-} | {
-  /** Removed the bases after an inversion. */
-  "inversion_bases": {
-    /** The bases written after the inversion. */
-    "bases": string;
-    /** Whether the range confirms the number of bases. */
-    "check": Def_LengthCheck;
-  };
-} | {
-  /** Replaced a range arrow with delins. The deleted bases are in the edit. */
-  "range_replacement": {
-    /** Whether the range confirms the number of deleted bases. */
-    "check": Def_LengthCheck;
-  };
-} | "dna_case" | "closing_parenthesis" | "legacy_stop" | "protein_replacement" | {
-  /** Removed residues matching the deletion length and endpoint residues. */
-  "deleted_residues": {
-    /** The residues written after the deletion. */
-    "residues": string;
-  };
-};
 type Def_SameLocation = Def_HgvsProteinSite | Def_ProteinRange;
 /** A whole sequence outcome. */
 type Def_Whole = (
@@ -331,12 +331,12 @@ type Def_Whole = (
   /** spl */
   | "splice"
 );
-/** A strict value and the spelling that produced it. */
+/** An HGVS value, its spelling and any departure from strict HGVS. */
 export type LooseHgvs = {
-  /** The value returned by the strict reader. */
+  /** How the source departs from strict HGVS, if at all. */
+  "departure"?: Def_Departure | null;
+  /** The value for this spelling. Only for OutsideTranscript does the strict reader refuse the spelling. */
   "hgvs": Def_Hgvs;
-  /** The single change made, if any. */
-  "rewrite"?: Def_Rewrite | null;
-  /** The spelling accepted by the strict reader. */
+  /** The spelling of the value. Only for OutsideTranscript does the strict reader refuse it. */
   "spelling": string;
 };

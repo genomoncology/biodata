@@ -1451,6 +1451,10 @@
     "schema_name": "Change",
     "type": "hgvs::Change"
   },
+  "biodata.hgvs-departure/1": {
+    "schema_name": "Departure",
+    "type": "hgvs::Departure"
+  },
   "biodata.hgvs-distance/1": {
     "schema_name": "Distance",
     "type": "hgvs::Distance"
@@ -1534,10 +1538,6 @@
   "biodata.hgvs-reference/1": {
     "schema_name": "Reference",
     "type": "hgvs::Reference"
-  },
-  "biodata.hgvs-rewrite/1": {
-    "schema_name": "Rewrite",
-    "type": "hgvs::Rewrite"
   },
   "biodata.hgvs-text/4": {
     "schema_name": "HgvsText",

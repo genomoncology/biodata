@@ -1,6 +1,7 @@
 # 0089 — The loose HGVS reader reads ClinVar's positions before a transcript
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: aeccc876d41e69c3955bfbf832c8aa87ac8ba2f1
 
 ## Outcome
 

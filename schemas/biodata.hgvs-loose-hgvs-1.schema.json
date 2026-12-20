@@ -38,6 +38,141 @@
         }
       ]
     },
+    "Departure": {
+      "description": "How the source departs from strict HGVS.",
+      "oneOf": [
+        {
+          "const": "outside_transcript",
+          "description": "A negative n. position before the first base of a noncoding transcript.",
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Removed a stated nucleotide count.",
+          "properties": {
+            "length": {
+              "description": "Removed a stated nucleotide count.",
+              "properties": {
+                "check": {
+                  "$ref": "#/$defs/LengthCheck",
+                  "description": "Whether the range confirms the count."
+                },
+                "stated_length": {
+                  "description": "The nucleotide count stated in the spelling.",
+                  "format": "uint64",
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "stated_length",
+                "check"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "length"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Removed the bases after an inversion.",
+          "properties": {
+            "inversion_bases": {
+              "description": "Removed the bases after an inversion.",
+              "properties": {
+                "bases": {
+                  "description": "The bases written after the inversion.",
+                  "type": "string"
+                },
+                "check": {
+                  "$ref": "#/$defs/LengthCheck",
+                  "description": "Whether the range confirms the number of bases."
+                }
+              },
+              "required": [
+                "bases",
+                "check"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "inversion_bases"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Replaced a range arrow with delins. The deleted bases are in the edit.",
+          "properties": {
+            "range_replacement": {
+              "description": "Replaced a range arrow with delins. The deleted bases are in the edit.",
+              "properties": {
+                "check": {
+                  "$ref": "#/$defs/LengthCheck",
+                  "description": "Whether the range confirms the number of deleted bases."
+                }
+              },
+              "required": [
+                "check"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "range_replacement"
+          ],
+          "type": "object"
+        },
+        {
+          "const": "dna_case",
+          "description": "Capitalized DNA bases.",
+          "type": "string"
+        },
+        {
+          "const": "closing_parenthesis",
+          "description": "Removed one unmatched final parenthesis.",
+          "type": "string"
+        },
+        {
+          "const": "legacy_stop",
+          "description": "Replaced a final substitution X with Ter.",
+          "type": "string"
+        },
+        {
+          "const": "protein_replacement",
+          "description": "Replaced a protein range arrow with delins.",
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Removed residues matching the deletion length and endpoint residues.",
+          "properties": {
+            "deleted_residues": {
+              "description": "Removed residues matching the deletion length and endpoint residues.",
+              "properties": {
+                "residues": {
+                  "description": "The residues written after the deletion.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "residues"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "deleted_residues"
+          ],
+          "type": "object"
+        }
+      ]
+    },
     "Distance": {
       "description": "A positive distance or an unknown distance.",
       "oneOf": [
@@ -1065,136 +1200,6 @@
       ],
       "type": "string"
     },
-    "Rewrite": {
-      "description": "A spelling change and any claim absent from the strict value.",
-      "oneOf": [
-        {
-          "additionalProperties": false,
-          "description": "Removed a stated nucleotide count.",
-          "properties": {
-            "length": {
-              "description": "Removed a stated nucleotide count.",
-              "properties": {
-                "check": {
-                  "$ref": "#/$defs/LengthCheck",
-                  "description": "Whether the range confirms the count."
-                },
-                "stated_length": {
-                  "description": "The nucleotide count stated in the spelling.",
-                  "format": "uint64",
-                  "maximum": 9007199254740991,
-                  "minimum": 0,
-                  "type": "integer"
-                }
-              },
-              "required": [
-                "stated_length",
-                "check"
-              ],
-              "type": "object"
-            }
-          },
-          "required": [
-            "length"
-          ],
-          "type": "object"
-        },
-        {
-          "additionalProperties": false,
-          "description": "Removed the bases after an inversion.",
-          "properties": {
-            "inversion_bases": {
-              "description": "Removed the bases after an inversion.",
-              "properties": {
-                "bases": {
-                  "description": "The bases written after the inversion.",
-                  "type": "string"
-                },
-                "check": {
-                  "$ref": "#/$defs/LengthCheck",
-                  "description": "Whether the range confirms the number of bases."
-                }
-              },
-              "required": [
-                "bases",
-                "check"
-              ],
-              "type": "object"
-            }
-          },
-          "required": [
-            "inversion_bases"
-          ],
-          "type": "object"
-        },
-        {
-          "additionalProperties": false,
-          "description": "Replaced a range arrow with delins. The deleted bases are in the edit.",
-          "properties": {
-            "range_replacement": {
-              "description": "Replaced a range arrow with delins. The deleted bases are in the edit.",
-              "properties": {
-                "check": {
-                  "$ref": "#/$defs/LengthCheck",
-                  "description": "Whether the range confirms the number of deleted bases."
-                }
-              },
-              "required": [
-                "check"
-              ],
-              "type": "object"
-            }
-          },
-          "required": [
-            "range_replacement"
-          ],
-          "type": "object"
-        },
-        {
-          "const": "dna_case",
-          "description": "Capitalized DNA bases.",
-          "type": "string"
-        },
-        {
-          "const": "closing_parenthesis",
-          "description": "Removed one unmatched final parenthesis.",
-          "type": "string"
-        },
-        {
-          "const": "legacy_stop",
-          "description": "Replaced a final substitution X with Ter.",
-          "type": "string"
-        },
-        {
-          "const": "protein_replacement",
-          "description": "Replaced a protein range arrow with delins.",
-          "type": "string"
-        },
-        {
-          "additionalProperties": false,
-          "description": "Removed residues matching the deletion length and endpoint residues.",
-          "properties": {
-            "deleted_residues": {
-              "description": "Removed residues matching the deletion length and endpoint residues.",
-              "properties": {
-                "residues": {
-                  "description": "The residues written after the deletion.",
-                  "type": "string"
-                }
-              },
-              "required": [
-                "residues"
-              ],
-              "type": "object"
-            }
-          },
-          "required": [
-            "deleted_residues"
-          ],
-          "type": "object"
-        }
-      ]
-    },
     "SameLocation": {
       "anyOf": [
         {
@@ -1224,25 +1229,25 @@
   },
   "$id": "biodata.hgvs-loose-hgvs/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "A strict value and the spelling that produced it.",
+  "description": "An HGVS value, its spelling and any departure from strict HGVS.",
   "properties": {
-    "hgvs": {
-      "$ref": "#/$defs/Hgvs",
-      "description": "The value returned by the strict reader."
-    },
-    "rewrite": {
+    "departure": {
       "anyOf": [
         {
-          "$ref": "#/$defs/Rewrite"
+          "$ref": "#/$defs/Departure"
         },
         {
           "type": "null"
         }
       ],
-      "description": "The single change made, if any."
+      "description": "How the source departs from strict HGVS, if at all."
+    },
+    "hgvs": {
+      "$ref": "#/$defs/Hgvs",
+      "description": "The value for this spelling. Only for OutsideTranscript does the strict reader refuse the spelling."
     },
     "spelling": {
-      "description": "The spelling accepted by the strict reader.",
+      "description": "The spelling of the value. Only for OutsideTranscript does the strict reader refuse it.",
       "type": "string"
     }
   },

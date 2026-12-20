@@ -774,8 +774,8 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `TextLiteral` in `src/text_literal.rs` | A checked static input token; its const constructor returns the same errors as Text's runtime constructor. Conversion to Text trims and allocates without a runtime refusal. |
 | `text` in `src/text_literal.rs` | `text!(literal)` forces validation during const evaluation; invalid literals cannot compile. |
 | `parse_loose` in `src/hgvs/loose.rs` | Ticket 0078 adds opt-in reading of one loose spelling after strict refusal. |
-| `LooseHgvs` in `src/hgvs/loose.rs` | The strict value, accepted spelling and optional rewrite. |
-| `Rewrite` in `src/hgvs/loose.rs` | The spelling change and claims absent from the strict value. |
+| `LooseHgvs` in `src/hgvs/loose.rs` | The value, spelling and optional departure from strict HGVS. |
+| `Departure` in `src/hgvs/loose.rs` | How the source departs from strict HGVS, including positions before a noncoding transcript. |
 | `LengthCheck` in `src/hgvs/loose.rs` | Whether the location confirms the stated length. |
 | `ProteinRangeError` in `src/hgvs/protein.rs` | Ticket 0024: `ProteinRange::new(first, last)` refuses a last position that does not lie after the first, with code `hgvs.protein_range.order`. One site is written through `ProteinRange::from(site)`. The HGVS parser checks range order through this constructor and still reports a disordered range as `hgvs.protein_edit.invalid`, so this code never reaches a parse result. The error type has no schema and is never serialized. |
 | `TrialIdentifier` in `src/trial_detail.rs` | A trial cross-reference with the publisher's original identifier type. |
