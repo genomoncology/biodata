@@ -16,4 +16,9 @@ This repository becomes public. Public text, tests, commit messages and diagnost
 
 ## Value contracts
 
-Values parse without interpretation. Parsers return typed refusals with stable codes. A refusal carries no source text, but the `Parsed` around it keeps the text as given, so a serialized `Parsed` includes rejected input as its `source`. Fields stay private behind validating constructors unless a plain record carries no invariant.
+Values parse without interpretation. Parsers return typed refusals with stable codes. A refusal carries no source text, but the `Parsed` around it keeps the text as given, so a serialized `Parsed` includes rejected input as its `source`. A reader never guesses between two meanings, and a loose reading says what it changed. Fields stay private behind validating constructors unless a plain record carries no invariant.
+
+## Traps
+
+- `Chromosome::accession` treats every `Build` except GRCh37 as GRCh38. Fix it before adding a build such as NCBI36, or accessions will be wrong.
+- Test a reader against the whole published set before filing its first ticket. Skipping that turned one HGVS reader into five tickets.

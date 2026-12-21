@@ -1,6 +1,6 @@
 # BioData plan
 
-Paused since 2026-12-20: read [the current state](state.md) first.
+Paused by Ian on 2026-12-20, with no PM. Nothing was under way.
 
 Owner: BioData PM. This plan says what to build, why and in what order. It never says what is done. Read status from Relay (`relay board`).
 
@@ -26,7 +26,7 @@ Narrowed on 2026-12-19, when Ian paused one consumer at a clean point: land what
 1. Held: one model of a place on a chromosome, with the karyotype read before an unread section (0085).
 2. Held: one public type per fact and one meaning per name (0086). It breaks consumers' code, so it lands after 0085, and after BioMCP's 1.0 landings and the second consumer's next build.
 3. Held: HGVS repeats and unmeasured intronic positions (0087).
-4. Two consumers move together, straight to `de94893`. The Report in ticket 0088 lists every change from `3d2e7d1`, the commit they pin, to `419b1cc`. The Report in ticket 0091 lists the rest. They prove each move with their own checks. The others join in the one move that carries the breaking names change.
+4. Two consumers move together, straight to `de94893`. The Report in ticket 0088 lists every change from `3d2e7d1`, the commit they pin, to `419b1cc`. The Report in ticket 0091 lists the rest. BioMCP will ask for the same list when it plans to move. It pins `537a0cf`, which already has 0074 and 0075, so leave those two out. They prove each move with their own checks. The others join in the one move that carries the breaking names change.
 5. LOINC answer codes may go on values BioData owns once a person has compared the current license ([ruling](decisions/2026-12-19-loinc-codes-may-sit-on-biodata-values.md)).
 6. Settle the architecture items below. With Ian's approval, cut the 1.0 schema baseline and tag `1.0.0`. Until then consumers pin exact commits ([ruling](decisions/2026-12-14-biodata-stays-unpublicized-for-now.md)).
 
@@ -50,4 +50,11 @@ Before tagging BioData 1.0 or publishing it externally ([ruling](decisions/2026-
 
 ## After 1.0 (cross-project review, 2026-12-13)
 
-Planned, not blocking 1.0: an exact-quantity value (original decimal text, scale, unit, conversion rule, loss reason); a versioned serialization profile for signed bytes, since two JSON writers produced different bytes for the same value; clinical assertion content once two callers consume it; a strict contig helper and a VCF record around `Site`; distinct TypeScript export names per schema version; an opt-in parse result that retains no input. BioData stays one small public Rust library; the clinical platform's tables stay with their consumer.
+Planned, not blocking 1.0: an exact-quantity value (original decimal text, scale, unit, conversion rule, loss reason); a versioned serialization profile for signed bytes, since two JSON writers produced different bytes for the same value; clinical assertion content once two callers consume it; a strict contig helper and a VCF record around `Site`; distinct TypeScript export names per schema version; an opt-in parse result that retains no input. ACMG criteria with their strength, and ICD-10 codes, wait until a consumer needs them. BioData stays one small public Rust library; the clinical platform's tables stay with their consumer.
+
+## Open questions
+
+- **A faster check:** can developers have a check of under a minute, with the full check run once, on the commit that lands? `make gate` is the only check, and 25 full runs landed 10 tickets in the day before the pause. Schema checks could run before the tests, and the unused-dependency tool needn't be compiled on every run.
+- **Efficiency:** when work resumes, this plan needs the typical ticket cost, the biggest waste and its remedy.
+- **Loose HGVS names:** should the reader accept two unusual spellings in one name? None of 445,090 generated names needed it. Hand-typed names haven't been tested.
+- **ISCN rules:** should a caller be able to ask whether a karyotype follows the rules on event order and breakpoints? The reader checks notation only, so `+mar,+r` parses although the standard puts rings first.
