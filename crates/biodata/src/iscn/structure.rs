@@ -24,11 +24,12 @@ pub(super) fn rearrangement(input: &mut Input<'_>) -> Result<Rearrangement> {
     } else {
         false
     };
+    let everyday = input.state.everyday;
     cut_err(move |input: &mut Input<'_>| {
         let (parts, same_length) = parts(input, Parts::Rearrangement(&kind))?;
         opt(detailed::<()>).parse_next(input)?;
         let valid = same_length
-            && valid_shape(&kind, &parts, ring)
+            && (valid_shape(&kind, &parts, ring) || everyday && one_band(&kind, &parts))
             && (!pseudo
                 || matches!(
                     kind,
@@ -74,6 +75,17 @@ fn valid_shape(kind: &RearrangementKind, parts: &[Part], ring: bool) -> bool {
         | ChromatidBreak
         | ChromatidGap => parts.len() == 1 && widths == [1],
     }
+}
+
+/// An everyday duplication names one band and leaves its other end unsaid.
+fn one_band(kind: &RearrangementKind, parts: &[Part]) -> bool {
+    let [part] = parts else { return false };
+    let [point] = part.breakpoints.as_slice() else {
+        return false;
+    };
+    *kind == RearrangementKind::Duplication
+        && matches!(point.site.location, SiteKind::Band(..))
+        && point.alternative.is_none()
 }
 
 fn ring_segment(part: &Part) -> bool {
@@ -156,6 +168,20 @@ pub(crate) enum Parts<'a> {
     Segment,
 }
 
+/// Everyday writing puts a space after the semicolon.
+fn semicolon(input: &mut Input<'_>) -> Result<()> {
+    ';'.parse_next(input)?;
+    if input.state.everyday {
+        opt(' ').parse_next(input)?;
+    }
+    Ok(())
+}
+
+/// Each chromosome of a translocation breaks once, so only there is a hyphen surely a range.
+fn hyphen_is_range(input: &Input<'_>, kind: Option<&RearrangementKind>) -> bool {
+    input.state.everyday && kind == Some(&RearrangementKind::Translocation)
+}
+
 pub(crate) fn parts(input: &mut Input<'_>, form: Parts<'_>) -> Result<(Vec<Part>, bool)> {
     let kind = match form {
         Parts::Rearrangement(kind) => Some(kind),
@@ -167,7 +193,7 @@ pub(crate) fn parts(input: &mut Input<'_>, form: Parts<'_>) -> Result<(Vec<Part>
             Parts::Segment => chromosome
                 .map(|chromosome| vec![chromosome])
                 .parse_next(input),
-            _ => separated(1.., chromosome, ';').parse_next(input),
+            _ => separated(1.., chromosome, semicolon).parse_next(input),
         },
         alt((
             refuse(
@@ -189,11 +215,12 @@ pub(crate) fn parts(input: &mut Input<'_>, form: Parts<'_>) -> Result<(Vec<Part>
         )),
     )
     .parse_next(input)?;
+    let bands = breakpoint_group(hyphen_is_range(input, kind));
     let groups: Option<Vec<Vec<Breakpoint>>> = match form {
         Parts::Segment => Some(
             delimited(
                 '(',
-                breakpoint_group
+                bands
                     .verify(|points: &Vec<_>| points.len() <= 2)
                     .map(|points| vec![points]),
                 ')',
@@ -202,7 +229,7 @@ pub(crate) fn parts(input: &mut Input<'_>, form: Parts<'_>) -> Result<(Vec<Part>
         ),
         Parts::Derivative => opt(delimited(
             '(',
-            separated(1.., breakpoint_group, ';'),
+            separated(1.., bands, semicolon),
             cut_err(')'),
         ))
         .parse_next(input)?,
@@ -214,12 +241,8 @@ pub(crate) fn parts(input: &mut Input<'_>, form: Parts<'_>) -> Result<(Vec<Part>
             None
         }
         Parts::Rearrangement(_) => Some(
-            delimited(
-                '(',
-                cut_err(separated(1.., breakpoint_group, ';')),
-                cut_err(')'),
-            )
-            .parse_next(input)?,
+            delimited('(', cut_err(separated(1.., bands, semicolon)), cut_err(')'))
+                .parse_next(input)?,
         ),
     };
     let valid = groups

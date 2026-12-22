@@ -68,7 +68,9 @@ impl FromStr for PanelAlteration {
         let Outcome::Parsed(alteration) = alteration::parse(text).outcome else {
             return Err(Error::PanelExactChangeInvalid);
         };
-        let canonical = alteration.origin.is_none() && alteration.to_string() == text;
+        // The published pattern has no protein form such as CLDN18.2.
+        let numbered = matches!(&alteration.kind, Kind::Gene { subject, .. } if subject.as_str().contains('.'));
+        let canonical = alteration.origin.is_none() && !numbered && alteration.to_string() == text;
         let value = Self(alteration);
         if canonical && value.change().is_some_and(is_exact) {
             Ok(value)

@@ -65,10 +65,6 @@ pub(super) fn change(input: &mut Input<'_>) -> Result<Change> {
             Some(Category::parse(input)?)
         };
     let compatible = match scope {
-        Some(Scope::Exons { last: Some(_), .. }) => matches!(
-            category,
-            Some(Category::Skipping | Category::Amplification | Category::Loss)
-        ),
         Some(Scope::Codon(_)) => category == Some(Category::Missense),
         Some(Scope::Tkd) => matches!(
             category,

@@ -127,6 +127,7 @@ fn span(input: &str, place: &str, at: &str) -> [usize; 2] {
     if place == "the end" {
         return [input.len(); 2];
     }
+    let place = if place == "a space" { " " } else { place };
     let found: Vec<_> = input.match_indices(place).collect();
     assert_eq!(found.len(), 1, "{place:?} must be in the name once at {at}");
     [found[0].0, found[0].0 + place.len()]

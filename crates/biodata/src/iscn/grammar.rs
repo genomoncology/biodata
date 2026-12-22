@@ -5,11 +5,12 @@ use super::{
     observation, structure,
 };
 use crate::RefusalCode;
+use crate::alteration::AlterationCode;
 use crate::parse::{Expect, Input, Result, decimal, refuse, reject, step};
 use structure::{derivative, marker, neo, rearrangement};
 use winnow::Parser;
 use winnow::ascii::digit1;
-use winnow::combinator::{alt, cut_err, delimited, not, opt, peek, preceded, repeat};
+use winnow::combinator::{alt, cut_err, delimited, not, opt, peek, preceded, repeat, terminated};
 use winnow::token::{one_of, take_while};
 
 fn expect(code: IscnCode, label: &'static str) -> Expect {
@@ -362,33 +363,52 @@ pub(crate) fn chromosome(input: &mut Input<'_>) -> Result<Chromosome> {
     .parse_next(input)
 }
 
-pub(crate) fn breakpoint_group(input: &mut Input<'_>) -> Result<Vec<Breakpoint>> {
-    step(input)?;
-    repeat(1.., breakpoint)
-        .context(expect(IscnCode::BreakpointInvalid, "breakpoint"))
-        .parse_next(input)
+/// Reads the bands of one chromosome. A hyphen writes a range only where the caller allows it.
+pub(crate) fn breakpoint_group(
+    hyphen: bool,
+) -> impl FnMut(&mut Input<'_>) -> Result<Vec<Breakpoint>> {
+    move |input: &mut Input<'_>| {
+        step(input)?;
+        repeat(1.., |input: &mut Input<'_>| breakpoint(input, hyphen))
+            .context(expect(IscnCode::BreakpointInvalid, "breakpoint"))
+            .parse_next(input)
+    }
 }
 
-fn breakpoint(input: &mut Input<'_>) -> Result<Breakpoint> {
+fn breakpoint(input: &mut Input<'_>, hyphen: bool) -> Result<Breakpoint> {
     step(input)?;
-    alt((detailed, breakpoint_body))
-        .context(expect(
-            IscnCode::BreakpointInvalid,
-            "band, terminal or centromere",
-        ))
-        .parse_next(input)
+    alt((detailed, |input: &mut Input<'_>| {
+        breakpoint_body(input, hyphen)
+    }))
+    .context(expect(
+        IscnCode::BreakpointInvalid,
+        "band, terminal or centromere",
+    ))
+    .parse_next(input)
 }
 
-fn breakpoint_body(input: &mut Input<'_>) -> Result<Breakpoint> {
+fn breakpoint_body(input: &mut Input<'_>, hyphen: bool) -> Result<Breakpoint> {
     let point = site(input)?;
     let arm = match &point.location {
         SiteKind::Band(arm, _) | SiteKind::Arm(arm) | SiteKind::Terminal(arm) => Some(*arm),
         _ => None,
     };
+    if input.state.everyday && !hyphen {
+        // The band range of a deletion or a duplication, or one unsure break. The text doesn't say.
+        opt(refuse::<_, ()>(
+            RefusalCode::Alteration(AlterationCode::RangeUnsupported),
+            terminated('-', peek(|input: &mut Input<'_>| site_with_arm(input, arm))),
+        ))
+        .parse_next(input)?;
+    }
     let alternative = opt(alt((
         preceded(" or ", cut_err(site)).map(Alternative::Or),
         preceded(
-            alt(('~', '∼')),
+            alt((
+                one_of(['~', '∼']).void(),
+                // An arrow is detailed notation, refused by its own code.
+                ('-', not('>')).verify(|_| hyphen).void(),
+            )),
             cut_err(|input: &mut Input<'_>| {
                 (|input: &mut Input<'_>| site_with_arm(input, arm))
                     .verify(|end: &Site| point.location != end.location)

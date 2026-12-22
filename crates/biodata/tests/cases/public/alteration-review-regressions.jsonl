@@ -22,3 +22,12 @@
 {"input":"BRAF A1V c.(90_100del)","outcome":"unsupported","code":"alteration.predicted.unsupported","span":[9,22]}
 {"input":"BRAF ITD (c.(100_101)_(90_99)del)","outcome":"invalid","code":"hgvs.position.invalid","span":[29,30]}
 {"input":"BRAF ITD (c.((100_101)_(90_99)del))","outcome":"invalid","code":"hgvs.position.invalid","span":[30,31]}
+{"input":"t(6;9)(p21->p22;q34)","outcome":"unsupported","code":"iscn.detailed.unsupported","span":[10,12]}
+{"input":"t(6;9)(p21-21;q34)","outcome":"invalid","code":"iscn.breakpoint.invalid","span":[11,12]}
+{"input":"dup(7)(q34~35)","outcome":"invalid","code":"iscn.event.invalid","span":[14,14]}
+{"input":"dup(7)(q32-34)","outcome":"unsupported","code":"alteration.range.unsupported","span":[10,11]}
+{"input":"t(v;11q)","outcome":"invalid","code":"alteration.cytogenetic.invalid","span":[0,7]}
+{"input":"c.35 Mutation","outcome":"unsupported","code":"alteration.subject.unsupported","span":[0,4]}
+{"input":"ENST00000288602.11 Loss","outcome":"unsupported","code":"alteration.subject.unsupported","span":[0,18]}
+{"input":"CLDN18.2 Inversion","outcome":"unsupported","code":"alteration.inversion.unsupported","span":[9,18]}
+{"input":"t(v;11)(v;q23)","outcome":"unsupported","code":"iscn.chromosome.unsupported","span":[2,3]}

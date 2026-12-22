@@ -291,6 +291,7 @@ fn alteration_categories_convert_only_with_their_stated_context() {
     // These names are read in specs/alteration-names.md.
     let on_the_page = [
         "GENE Deletion",
+        "GENE Exons 2-4 Deletion",
         "GENE Fusion",
         "GENE Insertion",
         "GENE Loss",
@@ -314,7 +315,7 @@ fn alteration_categories_convert_only_with_their_stated_context() {
         }
         checked += 1;
     }
-    assert_eq!(checked, 43);
+    assert_eq!(checked, 45);
     let exon = parsed("EGFR Exon 19 Deletion");
     assert!(matches!(
         VariantRef::from_alteration(&exon, Text::new("EGFR Exon 19 Deletion").unwrap(), None),

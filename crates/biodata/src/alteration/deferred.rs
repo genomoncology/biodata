@@ -3,6 +3,7 @@ use super::AlterationCode;
 use crate::RefusalCode;
 use crate::parse::{Input, Result, refuse, step};
 use winnow::Parser;
+use winnow::combinator::{alt, eof, opt, peek};
 use winnow::token::take;
 
 #[expect(
@@ -11,6 +12,9 @@ use winnow::token::take;
 )]
 pub(super) fn unsupported(input: &mut Input<'_>) -> Result<()> {
     step(input)?;
+    let subject_read = opt(peek((super::subject, alt((" ", eof)))))
+        .parse_next(input)?
+        .is_some();
     let text: &str = input;
     let lower = text.to_ascii_lowercase();
     let (subject, tail) = lower.split_once(' ').unwrap_or((&lower, ""));
@@ -62,9 +66,10 @@ pub(super) fn unsupported(input: &mut Input<'_>) -> Result<()> {
         .any(|prefix| lower.starts_with(prefix))
     {
         Some((AlterationCode::RiskClassUnsupported, "risk"))
-    } else if subject
-        .split_once('.')
-        .is_some_and(|(_, suffix)| suffix.bytes().all(|b| b.is_ascii_digit()))
+    } else if (!subject_read
+        && subject
+            .split_once('.')
+            .is_some_and(|(_, suffix)| suffix.bytes().all(|b| b.is_ascii_digit())))
         || ["antigen", "target expression", "molecular signature "]
             .into_iter()
             .any(|prefix| tail.starts_with(prefix))

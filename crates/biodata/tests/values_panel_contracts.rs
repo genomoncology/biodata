@@ -323,6 +323,7 @@ fn an_exact_change_is_biodatas_alteration_and_never_a_group_of_changes() -> Chec
     for text in [
         "SYNA1 p.V60E",               // another spelling of a change
         "SYNA1 V60",                  // a codon
+        "SYNA1.2 V60E",               // a protein form, which the schema has no place for
         "SYNA1 Amplification",        // a kind of change on a whole gene
         "SYNA1 Exon 14 Skipping",     // a kind of change on an exon
         "SYNA1 V60E (somatic)",       // the sample, not the target, speaks for origin

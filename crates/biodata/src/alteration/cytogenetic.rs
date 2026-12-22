@@ -6,7 +6,7 @@ use crate::parse::{Expect, Input, Result, decimal, refuse, step};
 use std::fmt;
 use winnow::Parser;
 use winnow::ascii::Caseless;
-use winnow::combinator::{alt, cut_err, delimited, opt, peek, preceded};
+use winnow::combinator::{alt, backtrack_err, cut_err, delimited, not, opt, peek, preceded};
 use winnow::token::{one_of, take_until};
 
 /// A cytogenetic alteration without interpretation.
@@ -211,13 +211,18 @@ fn standalone(input: &mut Input<'_>) -> Result<Cytogenetic> {
     ))
     .parse_next(input)?;
     iscn::isolated_event_start(input)?;
-    // The wildcard refusal must not conceal a malformed band in the chromosome list.
+    // The wildcard refusal must not conceal a malformed band in the chromosome list. A sound
+    // band beside any partner, t(v;11q23), is left for that refusal.
+    let any_partner = ("t(v;", iscn::chromosome, iscn::breakpoint_group(false), ')');
     opt(refuse::<_, ()>(
         RefusalCode::Alteration(AlterationCode::CytogeneticInvalid),
-        take_until(1.., ")").verify(|list: &str| {
-            list.split_once('(')
-                .is_some_and(|(_, chromosomes)| chromosomes.contains(['p', 'q']))
-        }),
+        preceded(
+            not(backtrack_err(any_partner)),
+            take_until(1.., ")").verify(|list: &str| {
+                list.split_once('(')
+                    .is_some_and(|(_, chromosomes)| chromosomes.contains(['p', 'q']))
+            }),
+        ),
     ))
     .parse_next(input)?;
     cut_err(isolated_event)

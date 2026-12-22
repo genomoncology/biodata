@@ -7,7 +7,7 @@ mod render;
 mod structure;
 mod types;
 
-pub(crate) use grammar::{chromosome, event_with_end, isolated_event_start};
+pub(crate) use grammar::{breakpoint_group, chromosome, event_with_end, isolated_event_start};
 pub(crate) use render::parts as render_parts;
 pub(crate) use structure::{Parts, parts};
 pub use types::*;

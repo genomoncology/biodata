@@ -19,7 +19,7 @@ Every row below is checked against the code whenever the code changes. If they d
 For a refused name, **Says** has two things:
 
 - `code` is the reason, as a fixed label that programs use.
-- `at` is the text where reading stopped, copied from the name. It is never a position or a count. `at = the end` means something is missing at the end.
+- `at` is the text where reading stopped, copied from the name. It is never a position or a count. `at = the end` means something is missing at the end, and `at = a space` means reading stopped at a space.
 
 ## 1. Do two spellings mean one thing?
 
@@ -50,7 +50,7 @@ Source: BioData's own rule: [keep what is written and add nothing](../AGENTS.md#
 
 ## 3. Which exons does a range cover?
 
-An exon is a numbered section of a gene. A range covers the first exon, the last exon and every exon between them. The smaller number comes first. A range written backwards is refused, because BioData won't guess which number is the slip. It stops at the second number, which should be the larger one.
+An exon is a numbered section of a gene. A range covers the first exon, the last exon and every exon between them. The smaller number comes first. Every kind of change that can name one exon can name a range. A range written backwards is refused, because BioData won't guess which number is the slip. It stops at the second number, which should be the larger one.
 
 Source: BioData's own rule: [never guess between two meanings](../AGENTS.md#value-contracts).
 
@@ -58,6 +58,8 @@ Source: BioData's own rule: [never guess between two meanings](../AGENTS.md#valu
 |---|---|---|---|
 | `GENE Exons 2-4 Loss` | read | `GENE Exons 2-4 Loss` | `exons.first = 2`<br>`exons.last = 4` |
 | `GENE Exons 4-2 Loss` | not valid | — | `code = alteration.event.invalid`<br>`at = 2` |
+| `GENE Exons 2-4 Deletion` | read | `GENE Exons 2-4 Deletion` | `category = deletion`<br>`exons.first = 2`<br>`exons.last = 4` |
+| `GENE Exons 4-2 Deletion` | not valid | — | `code = alteration.event.invalid`<br>`at = 2` |
 
 ## 4. Are two kinds ever treated as one?
 
@@ -137,3 +139,75 @@ Source: BioData's own rule: [refuse with a stated reason](../AGENTS.md#value-con
 | `GENE Insertion` | read | `GENE Insertion` | `category = insertion` |
 | `GENE Inversion` | not supported | — | `code = alteration.inversion.unsupported`<br>`at = Inversion` |
 | `BRAF V600E (somatic` | not valid | — | `code = alteration.origin.invalid`<br>`at = the end` |
+
+## 9. Does a space change a chromosome name?
+
+One space after a semicolon doesn't. It is an everyday habit, so the name is read as if the space weren't there, and written back without it. A space anywhere else is refused.
+
+`t` is a translocation: two chromosomes swap pieces. The first brackets hold the chromosomes and the second hold the band where each one breaks, in the same order. `first.breakpoints` and `second.breakpoints` are the bands of the first and the second chromosome. `sub` is the number after the point in a band.
+
+Source: BioData also reads this everyday spelling. ISCN 2016 writes no space there.
+
+| Name | Answer | Written back as | Says |
+|---|---|---|---|
+| `t(11;19)(q23;p13.1)` | read | `t(11;19)(q23;p13.1)` | `first.breakpoints.first.site.location.band.second.region = 2`<br>`second.breakpoints.first.site.location.band.first = p`<br>`second.breakpoints.first.site.location.band.second.sub = 1` |
+| `t(11;19)(q23; p13.1)` | read | `t(11;19)(q23;p13.1)` | `first.breakpoints.first.site.location.band.second.region = 2`<br>`second.breakpoints.first.site.location.band.first = p`<br>`second.breakpoints.first.site.location.band.second.sub = 1` |
+| `t(11; 19)(q23;p13.1)` | read | `t(11;19)(q23;p13.1)` | `first.breakpoints.first.site.location.band.second.region = 2`<br>`second.breakpoints.first.site.location.band.first = p`<br>`second.breakpoints.first.site.location.band.second.sub = 1` |
+| `t(11;19)(q23 ;p13.1)` | not valid | — | `code = iscn.event.invalid`<br>`at = a space` |
+
+## 10. What does a hyphen between two bands say?
+
+In a translocation, it says the break is somewhere from the first band to the second. Each chromosome breaks once there, so the hyphen can mean nothing else. The usual sign is `~`, and the name is written back with it. The order is kept as written.
+
+Anywhere else BioData refuses it, because it is unclear. In a deletion it could mean that everything between the two bands is gone, or that one break is somewhere between them.
+
+`site` is the first band and `range` is the second.
+
+Source: ISCN 2016 for `~`. The hyphen is an everyday spelling. The refusal is BioData's own rule: [never guess between two meanings](../AGENTS.md#value-contracts).
+
+| Name | Answer | Written back as | Says |
+|---|---|---|---|
+| `t(6;9)(p21~22;q34)` | read | `t(6;9)(p21~p22;q34)` | `parts.first.breakpoints.first.site.location.band.second.band = 1`<br>`range.location.band.first = p`<br>`range.location.band.second.region = 2`<br>`range.location.band.second.band = 2` |
+| `t(6;9)(p21-22;q34)` | read | `t(6;9)(p21~p22;q34)` | `parts.first.breakpoints.first.site.location.band.second.band = 1`<br>`range.location.band.first = p`<br>`range.location.band.second.region = 2`<br>`range.location.band.second.band = 2` |
+| `t(6;9)(p22~21;q34)` | read | `t(6;9)(p22~p21;q34)` | `parts.first.breakpoints.first.site.location.band.second.band = 2`<br>`range.location.band.first = p`<br>`range.location.band.second.region = 2`<br>`range.location.band.second.band = 1` |
+| `t(6;9)(p22-21;q34)` | read | `t(6;9)(p22~p21;q34)` | `parts.first.breakpoints.first.site.location.band.second.band = 2`<br>`range.location.band.first = p`<br>`range.location.band.second.region = 2`<br>`range.location.band.second.band = 1` |
+| `del(5)(q13-33)` | not supported | — | `code = alteration.range.unsupported`<br>`at = -` |
+
+## 11. Where does a duplication with one band end?
+
+The name doesn't say, so BioData doesn't either. It keeps the one band that was written. It never takes that band for the whole arm.
+
+A full name gives two bands, the start and the end. `breakpoints` lists the bands in the order written. An inversion still needs both of its bands.
+
+Source: ISCN 2016 for two bands. One band is an everyday short form that BioData also reads. What it leaves out is BioData's own rule: [keep what is written and add nothing](../AGENTS.md#value-contracts).
+
+| Name | Answer | Written back as | Says |
+|---|---|---|---|
+| `dup(7)(q34)` | read | `dup(7)(q34)` | `kind = duplication`<br>`breakpoints.first.site.location.band.first = q`<br>`breakpoints.first.site.location.band.second.region = 3`<br>`breakpoints.first.site.location.band.second.band = 4`<br>`breakpoints.second = not given` |
+| `dup(7)(q32q34)` | read | `dup(7)(q32q34)` | `kind = duplication`<br>`breakpoints.first.site.location.band.second.band = 2`<br>`breakpoints.second.site.location.band.second.band = 4` |
+| `inv(7)(q34)` | not valid | — | `code = iscn.event.invalid`<br>`at = the end` |
+
+## 12. Is "any partner" the same as "partner not known"?
+
+No. A question mark says nobody knows which chromosome the partner is, and BioData records it as unknown. A `v` says the partner varies: any chromosome counts. BioData has no way to record that, so it refuses the name and never reads `v` as unknown.
+
+Source: ISCN 2016 for `?`. The refusal is BioData's own rule: [never guess between two meanings](../AGENTS.md#value-contracts).
+
+| Name | Answer | Written back as | Says |
+|---|---|---|---|
+| `t(?;11)(?;q23)` | read | `t(?;11)(?;q23)` | `parts.first.chromosome = unknown`<br>`parts.second.chromosome.autosome = 11` |
+| `t(v;11q23)` | not supported | — | `code = iscn.chromosome.unsupported`<br>`at = v` |
+
+## 13. Can a subject have a number after a dot?
+
+Yes. `CLDN18.2` is one form of the protein that the gene CLDN18 makes. BioData keeps the subject exactly as written, so the form and the gene stay apart.
+
+A place on a chromosome can look the same. `Xp11.2` is a band on the X chromosome, not a gene, so it is refused.
+
+Source: BioData's own rule: [keep what is written and add nothing](../AGENTS.md#value-contracts).
+
+| Name | Answer | Written back as | Says |
+|---|---|---|---|
+| `CLDN18.2 Expression` | read | `CLDN18.2 Expression` | `subject = CLDN18.2`<br>`state = expression` |
+| `CLDN18 Expression` | read | `CLDN18 Expression` | `subject = CLDN18`<br>`state = expression` |
+| `Xp11.2 Loss` | not supported | — | `code = alteration.subject.unsupported`<br>`at = Xp11.2` |

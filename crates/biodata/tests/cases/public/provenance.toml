@@ -11,7 +11,7 @@ sha256 = "35eeea763b8f70647a9b7c5d75e450a7fe6bbfe35d077a37d6ea815816fa9724"
 
 [[file]]
 path = "alteration-event.jsonl"
-sha256 = "140e722781ec939f2bd38c59bbac5a620e14ee2348b0ea139a7e467c7150ab31"
+sha256 = "c0897d604c9f7067d03b1480102bcc251588a5e3029fe67e75369b0304ddf2e8"
 
 [[file]]
 path = "alteration-marker.jsonl"
@@ -27,7 +27,7 @@ sha256 = "c8d4ab053a5f3bd48d15be535606898d1811a90592b0294ada33d89179b64718"
 
 [[file]]
 path = "alteration-review-regressions.jsonl"
-sha256 = "5da4c41809dc53ae36db7244ceb540cf9b5d00a8a2003f573f83acb64fd45705"
+sha256 = "4d034f78e67db9522acbe997f4168fa7e9fac0a7bec97f935f55195fee933ebf"
 
 [[file]]
 path = "hgvs-nucleotide.jsonl"

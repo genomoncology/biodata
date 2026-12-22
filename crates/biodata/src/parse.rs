@@ -12,13 +12,16 @@ use winnow::{LocatingSlice, Parser, Stateful};
 pub const MAX_LEN: usize = 4096;
 const MAX_STEPS: u32 = 16_384;
 
-/// The cursor every grammar reads: located text plus the budget spent so far.
+/// The cursor every grammar reads: located text, the budget spent so far, and whether
+/// everyday spellings are read.
 pub(crate) type Input<'a> = Stateful<LocatingSlice<&'a str>, Budget>;
 pub(crate) type Result<T> = winnow::ModalResult<T, Fail>;
 
 #[derive(Clone, Copy, Debug, Default)]
 pub(crate) struct Budget {
     steps: u32,
+    /// Whether the text may use everyday spellings that its standard doesn't have.
+    pub(crate) everyday: bool,
 }
 
 /// A grammar failure: where it happened, and the code and label of the

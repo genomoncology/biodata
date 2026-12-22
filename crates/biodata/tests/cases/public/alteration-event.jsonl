@@ -38,7 +38,7 @@
 {"input": "GENE Exon 0 Deletion", "outcome": "invalid", "code": "alteration.event.invalid", "span": [10, 11]}
 {"input": "GENE Exon 65536 Deletion", "outcome": "invalid", "code": "alteration.event.invalid", "span": [10, 15]}
 {"input": "GENE Exons 2 Mutation", "outcome": "invalid", "code": "alteration.event.invalid", "span": [12, 12]}
-{"input": "GENE Exons 1-3 Mutation", "outcome": "invalid", "code": "alteration.event.invalid", "span": [23, 23]}
+{"input": "GENE Exons 1-3 Mutation", "outcome": "parsed"}
 {"input": "GENE Codon 842", "outcome": "invalid", "code": "alteration.event.invalid", "span": [14, 14]}
 {"input": "GENE Codon 0 Missense", "outcome": "invalid", "code": "alteration.event.invalid", "span": [11, 12]}
 {"input": "GENE Codon 4294967296 Missense", "outcome": "invalid", "code": "alteration.event.invalid", "span": [11, 21]}

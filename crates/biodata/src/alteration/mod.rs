@@ -182,6 +182,7 @@ pub fn parse(text: &str) -> Parsed<Alteration> {
     run(text, alteration)
 }
 fn alteration(input: &mut Input<'_>) -> Result<Alteration> {
+    input.state.everyday = true;
     let mut deferred = *input;
     match alteration_value(input)
         .and_then(|value| winnow::combinator::eof.value(value).parse_next(input))
@@ -231,10 +232,7 @@ fn gene_change(input: &mut Input<'_>) -> Result<(GeneSymbol, Change)> {
     let hla_subject = input
         .get(..4)
         .is_some_and(|prefix| prefix.eq_ignore_ascii_case("HLA-"));
-    let subject =
-        cut_err(|input: &mut Input<'_>| crate::value::gene_symbol_prefix(input, input.len()))
-            .context(SHAPE)
-            .parse_next(input)?;
+    let subject = cut_err(subject).context(SHAPE).parse_next(input)?;
     let change = if hla_subject && input.starts_with('*') {
         pharmacogenomic::hla(input)?
     } else {
@@ -242,6 +240,33 @@ fn gene_change(input: &mut Input<'_>) -> Result<(GeneSymbol, Change)> {
         gene_change_value(input)?
     };
     Ok((subject, change))
+}
+/// Reads a gene symbol, with the number of a protein form when one is written.
+fn subject(input: &mut Input<'_>) -> Result<GeneSymbol> {
+    let symbol = |input: &mut Input<'_>| crate::value::gene_symbol_prefix(input, input.len());
+    alt((
+        (symbol, '.', winnow::ascii::digit1)
+            .take()
+            .verify_map(protein_form),
+        symbol,
+    ))
+    .parse_next(input)
+}
+/// CLDN18.2 is a protein form. The same dot in a position (c.35), a band (Xp11.2) or a
+/// versioned accession belongs to another notation.
+fn protein_form(text: &str) -> Option<GeneSymbol> {
+    let (name, _) = text.split_once('.')?;
+    let band = name
+        .trim_start_matches(['X', 'Y'])
+        .strip_prefix(['p', 'q'])
+        .is_some_and(|digits| digits.bytes().all(|b| b.is_ascii_digit()));
+    if !name.ends_with(|c: char| c.is_ascii_digit())
+        || band
+        || text.parse::<crate::Accession>().is_ok()
+    {
+        return None;
+    }
+    GeneSymbol::new(text).ok()
 }
 fn end_change(input: &mut Input<'_>) -> Result<()> {
     winnow::combinator::peek(alt((
