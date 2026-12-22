@@ -1,8 +1,8 @@
 # BioData plan
 
-Paused by Ian on 2026-12-20, with no PM. Nothing was under way.
+Ian paused this plan on 2026-12-20. On 2026-12-22 Ian agreed that one consumer's PM runs this repository, for what that consumer needs, and asked that specs come first. Everything else stays held.
 
-Owner: BioData PM. This plan says what to build, why and in what order. It never says what is done. Read status from Relay (`relay board`).
+Owner: that consumer's PM, until BioData has its own again. This plan says what to build, why and in what order. It never says what is done. Read status from Relay (`relay board`).
 
 Rulings: [decisions](decisions/). Milestones: [milestones](planning/milestones.md).
 
@@ -22,6 +22,14 @@ Consumers' adapters map standards such as mCODE, FHIR, HL7 and OMOP to and from 
 ## Order
 
 Narrowed on 2026-12-19, when Ian paused one consumer at a clean point: land what was built, then hold. That work has landed. A held ticket starts when a consumer that is still moving needs it now, or when Ian lifts the pause.
+
+Under way, for the consumer that is still moving. Each piece starts with a page in `specs/` that people read and the tests run:
+
+- What an alteration name says.
+- A few ordinary spellings the alteration reader refuses today: a space after a semicolon, a range of bands, an unknown partner, one band on a duplication, and a protein form with a number.
+- One type for a set of terms and what is above, under and apart from them.
+
+Held:
 
 1. Held: one model of a place on a chromosome, with the karyotype read before an unread section (0085).
 2. Held: one public type per fact and one meaning per name (0086). It breaks consumers' code, so it lands after 0085, and after BioMCP's 1.0 landings and the second consumer's next build.
