@@ -23,10 +23,7 @@ Consumers' adapters map standards such as mCODE, FHIR, HL7 and OMOP to and from 
 
 Narrowed on 2026-12-19, when Ian paused one consumer at a clean point: land what was built, then hold. That work has landed. A held ticket starts when a consumer that is still moving needs it now, or when Ian lifts the pause.
 
-Under way, for the consumer that is still moving. Each piece starts with a page in `specs/` that people read and the tests run:
-
-- What an alteration name says, with the ordinary spellings people use ([page](../specs/alteration-names.md)).
-- One type for a set of terms and what is above, under and apart from them.
+For the consumer that is still moving, each piece starts with a page in [`specs/`](../specs/README.md) that people read and the tests run. [Alteration names](../specs/alteration-names.md) and [vocabularies](../specs/vocabularies.md) have theirs. The next one starts when that consumer needs it.
 
 Held:
 
