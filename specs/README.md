@@ -3,6 +3,7 @@
 Each page here answers plain questions about one kind of value. Its tables are the tests: `crates/biodata/tests/specs.rs` runs every row of every page, this one too.
 
 - [Alteration names](alteration-names.md)
+- [Vocabularies](vocabularies.md): terms, and what is above, under and apart from them
 
 ## Read a page
 
@@ -15,12 +16,22 @@ Start with a section's question and its rule. The table then shows the example t
 
 ## Add a row
 
-1. Write what you expect before you run it. If the code answers otherwise, one of them is wrong. Find out which, and don't bend the page to fit.
-2. Keep the four headings as they are. Put a name, a spelling and each part in backticks, and `<br>` between parts.
-3. The answer is `read`, `not supported` or `not valid`. A refused name has a dash (—) under **Written back as**, and exactly a `code` and an `at` under **Says**.
-4. A part is the end of its path in the value's JSON, with enough of the path to pick out one part. Items in a list are called `first`, `second`, `third` and `fourth`.
-5. Use `not given` only for a part that another row of the same table has. Otherwise a misspelled part would always pass.
-6. Make up the example, or use a well-known public name. Copy none from a licensed standard.
+Write what you expect before you run it. If the code answers otherwise, one of them is wrong. Find out which, and don't bend the page to fit.
+
+Make up the example, or use a well-known public name. Copy none from a licensed standard.
+
+### To a page of names
+
+1. Keep the four headings as they are. Put a name, a spelling and each part in backticks, and `<br>` between parts.
+2. The answer is `read`, `not supported` or `not valid`. A refused name has a dash (—) under **Written back as**, and exactly a `code` and an `at` under **Says**.
+3. A part is the end of its path in the value's JSON, with enough of the path to pick out one part. Items in a list are called `first`, `second`, `third` and `fourth`.
+4. Use `not given` only for a part that another row of the same table has. Otherwise a misspelled part would always pass.
+
+### To the page of vocabularies
+
+1. Keep the headings and the wording of each question as they are. Put every term in backticks, and a comma between terms in a list.
+2. A table of questions is about the last vocabulary above it. So is a table that says why one is refused.
+3. A question can use a term the vocabulary doesn't have. The answer then has to say so.
 
 ## Run it
 

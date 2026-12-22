@@ -737,6 +737,7 @@ export type { VariantTranscript } from "./variant-transcript-1";
 export type { VcfAlternate } from "./vcf-alternate-1";
 export type { VcfSite } from "./vcf-site-2";
 export type { VcvId } from "./vcv-id-2";
+export type { VocabularyTerm } from "./vocabulary-term-1";
 export type { VrsId } from "./vrs-id-1";
 export type { WhoDateStatus } from "./who-date-status-1";
 export type { WhoIvdProduct } from "./who-ivd-product-1";

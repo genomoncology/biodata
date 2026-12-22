@@ -2951,6 +2951,10 @@
     "schema_name": "VcvId",
     "type": "VcvId"
   },
+  "biodata.vocabulary-term/1": {
+    "schema_name": "VocabularyTerm",
+    "type": "VocabularyTerm"
+  },
   "biodata.vrs-id/1": {
     "schema_name": "VrsId",
     "type": "VrsId"

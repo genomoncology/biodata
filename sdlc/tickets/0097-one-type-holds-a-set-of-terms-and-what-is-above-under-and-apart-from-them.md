@@ -1,6 +1,7 @@
 # 0097 — One type holds a set of terms and what is above, under and apart from them
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 21c44805a59d6e5c7bc27b44812097fdda9f722f
 
 Status: OPEN.
 
@@ -64,3 +65,32 @@ Diseases, drugs, treatment settings and disease states are all terms with wider 
 Made-up, everyday terms only. Name no consumer. Run the public scan before each push.
 
 **Not here:** any vocabulary's content, reading a file or a database, and moving a consumer onto it.
+
+## Report
+
+**Built.** `Vocabulary` answers the four questions. `VocabularyTerm` is one term on the way in, with its schema and binding. `VocabularyRefusal` is the code and the term's place in the list, counted from zero. No public type had these names. The page is `specs/vocabularies.md`, and `specs.rs` runs every row of it.
+
+**Red, then green.** The page and its reader came first, and `cargo test -p biodata --test specs` failed because the type didn't exist. It passes now, with the random tests, the record tests and Clippy.
+
+**Trial breaks.** The page caught each one, and so did a random test:
+
+| Break | What the page's test said |
+|---|---|
+| Swap the arguments of `apart` | The rule asks for `Peak ticket`. Is `Off-peak ticket` apart? The page says yes, and the code says no |
+| Inherit from above the term asked for | The rule asks for `Early peak ticket`. Is `Off-peak ticket` apart? The page says no, and the code says yes |
+| Inherit from above the other term | The rule asks for `Peak ticket`. Is `Off-peak group ticket` apart? The page says no, and the code says yes |
+| Read "nobody has said" as an answer | The rule asks for `Peak return`. Is `Off-peak ticket` apart? The page says nobody has said, and the code says no |
+| Leave a term out of its own `above` | Is `Ticket` a kind of `Ticket`? The page says yes, and the code says no |
+| Accept a loop | the page says `vocabulary.loop`, and the code takes it |
+
+**Speed.** 10,000 terms on 14 levels, each under up to three others, were built in 0.04 s in a release build and 0.15 s in a debug build, on the check machine. The test in the suite allows 15 s, because shared machines vary. It is there to catch a build that takes every way up through the tree.
+
+**A fresh reader** with only the page answered all three questions correctly. The page now also says that "nobody has said" never means "we checked, and nothing is apart", that an unknown term is skipped without a warning, that an unknown term comes before an empty list, and what a term asked about itself gives.
+
+**Choices.**
+
+- One refusal at a time: names first, then unknown terms and a term apart from itself, then loops. For a loop, the term at fault is the first one in the list that is on it.
+- `None` from `apart` has two reasons. `knows` tells them apart.
+- Each term holds all that is above and under it, which makes `is_a` one short search. Memory grows with depth, so a chain thousands of levels deep would be costly.
+
+**Not possible by design:** to record "we checked, and nothing is apart". An empty list always means nobody has said.

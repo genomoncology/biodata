@@ -9,9 +9,13 @@
 
 #[path = "support/cases.rs"]
 mod cases;
+use biodata::{Vocabulary, VocabularyTerm};
 use serde_json::{Value, json};
 
-const HEADINGS: [&str; 4] = ["Name", "Answer", "Written back as", "Says"];
+const NAMES: &[&str] = &["Name", "Answer", "Written back as", "Says"];
+const TERMS: &[&str] = &["Term", "Above it", "Apart from"];
+const QUESTIONS: &[&str] = &["Question", "Answer"];
+const REFUSED: &[&str] = &["Refused with", "Row at fault"];
 /// How a page names the items of a list.
 const ITEMS: [&str; 4] = ["first", "second", "third", "fourth"];
 const NONE: &str = "—";
@@ -44,24 +48,48 @@ fn every_page_says_what_the_code_does() {
 fn page(name: &str, text: &str) {
     let lines: Vec<_> = (1..).zip(text.lines()).collect();
     let mut tables = 0;
+    let mut terms = Vec::new();
+    // Where a vocabulary stands that no table has asked about yet.
+    let mut unused: Option<String> = None;
     for table in lines.split(|(_, line)| !line.contains('|')) {
         let Some((number, heading)) = table.first() else {
             continue;
         };
         let at = format!("{name}:{number}");
-        assert_eq!(cells(heading, &at), HEADINGS, "unknown heading at {at}");
-        let rule = table.get(1).map(|(_, line)| *line);
-        assert_eq!(rule, Some("|---|---|---|---|"), "under the heading at {at}");
+        let heading = cells(heading, &at);
+        let rule = table.get(1).map(|(_, line)| (*line).to_owned());
+        let dashes = format!("|{}", "---|".repeat(heading.len()));
+        assert_eq!(rule, Some(dashes), "under the heading at {at}");
         assert!(table.len() > 2, "no row under the heading at {at}");
-        let rows: Vec<Row> = table[2..]
+        let rows: Vec<_> = table[2..]
             .iter()
-            .map(|(number, line)| row(line, &format!("{name}:{number}")))
+            .map(|(number, line)| {
+                let at = format!("{name}:{number}");
+                let cells = cells(line, &at);
+                assert_eq!(cells.len(), heading.len(), "cells at {at}");
+                (cells, at)
+            })
             .collect();
-        for row in rows.iter().filter(|row| row.read) {
-            says(row, &rows);
+        match heading.as_slice() {
+            NAMES => names(&rows),
+            TERMS => {
+                assert_eq!(unused, None, "no table asks about this vocabulary");
+                terms = rows.iter().map(|(cells, at)| term(cells, at)).collect();
+                unused = Some(at);
+            }
+            QUESTIONS => {
+                questions(&terms, &rows, &at);
+                unused = None;
+            }
+            REFUSED => {
+                refused(&terms, &rows, &at);
+                unused = None;
+            }
+            _ => panic!("unknown heading at {at}"),
         }
         tables += 1;
     }
+    assert_eq!(unused, None, "no table asks about this vocabulary");
     assert!(tables > 0, "{name}:1 has no table on the page");
 }
 
@@ -71,9 +99,103 @@ fn cells<'a>(line: &'a str, at: &str) -> Vec<&'a str> {
         .and_then(|line| line.strip_suffix('|'))
         .unwrap_or_else(|| panic!("a table line starts and ends with | at {at}"));
     let cells: Vec<_> = inner.split('|').map(str::trim).collect();
-    assert_eq!(cells.len(), HEADINGS.len(), "cells at {at}");
     assert!(!cells.contains(&""), "empty cell at {at}");
     cells
+}
+
+/// A row's cells, and where the row is.
+type Cells<'a> = (Vec<&'a str>, String);
+
+fn term(cells: &[&str], at: &str) -> VocabularyTerm {
+    let list = |cell: &str, none| match cell {
+        cell if cell == none => [].into(),
+        cell => cell.split(", ").map(|id| code(id, at).into()).collect(),
+    };
+    let mut term = VocabularyTerm::new(match cells[0] {
+        "no name" => "".into(),
+        id => code(id, at).into(),
+    });
+    term.parents = list(cells[1], "nothing");
+    term.apart = list(cells[2], "nobody has said");
+    term
+}
+
+fn questions(terms: &[VocabularyTerm], rows: &[Cells], at: &str) {
+    let vocabulary = Vocabulary::new(terms)
+        .unwrap_or_else(|refusal| panic!("the vocabulary before {at} is refused: {refusal}"));
+    for (cells, at) in rows {
+        let (question, page) = (cells[0], cells[1]);
+        let code = answer(&vocabulary, question, at);
+        assert!(
+            page == code,
+            "{question} The page says {page}, and the code says {code}, at {at}"
+        );
+    }
+}
+
+/// The code's answer, in the page's words.
+fn answer(vocabulary: &Vocabulary, question: &str, at: &str) -> String {
+    let pieces: Vec<_> = question.split('`').collect();
+    let words: Vec<_> = pieces.iter().step_by(2).copied().collect();
+    let ids: Vec<_> = pieces.iter().skip(1).step_by(2).copied().collect();
+    let unknown = |id: &&&str| !vocabulary.knows(id);
+    let said = |answer| match answer {
+        Some(true) => "yes",
+        Some(false) => "no",
+        None if ids.iter().any(|id| unknown(&id)) => "unknown term",
+        None => "nobody has said",
+    };
+    let list = |found: Vec<&str>| {
+        let coded: Vec<_> = found.iter().map(|id| format!("`{id}`")).collect();
+        let mut text = if coded.is_empty() {
+            "nothing".to_owned()
+        } else {
+            coded.join(", ")
+        };
+        for id in ids.iter().filter(unknown) {
+            text += &format!("; `{id}` is unknown");
+        }
+        text
+    };
+    match (words.join("_").as_str(), ids.as_slice()) {
+        ("Is _ known?", [id]) => said(Some(vocabulary.knows(id))).to_owned(),
+        ("Is _ a kind of _?", [id, wider]) => said(vocabulary.is_a(id, wider)).to_owned(),
+        ("The rule asks for _. Is _ apart?", [asked, has]) => {
+            said(vocabulary.apart(asked, has)).to_owned()
+        }
+        ("What is above _?" | "What is above _ and _?", _) => list(vocabulary.above(&ids)),
+        ("What is under _?" | "What is under _ and _?", _) => list(vocabulary.under(&ids)),
+        _ => panic!("unknown question {question:?} at {at}"),
+    }
+}
+
+fn refused(terms: &[VocabularyTerm], rows: &[Cells], at: &str) {
+    let [(cells, _)] = rows else {
+        panic!("a refused vocabulary has one row at {at}");
+    };
+    let refusal = Vocabulary::new(terms)
+        .err()
+        .unwrap_or_else(|| panic!("the page says {}, and the code takes it, at {at}", cells[0]));
+    let id = match &*terms[refusal.position].id {
+        "" => "no name".to_owned(),
+        id => format!("`{id}`"),
+    };
+    let code = [
+        format!("`{}`", refusal.code.code()),
+        format!("{}, {id}", refusal.position + 1),
+    ];
+    assert!(
+        cells[..] == code,
+        "the page says {cells:?}, and the code says {code:?}, at {at}"
+    );
+}
+
+/// Checks a table of alteration names.
+fn names(rows: &[Cells]) {
+    let rows: Vec<Row> = rows.iter().map(|(cells, at)| row(cells, at)).collect();
+    for row in rows.iter().filter(|row| row.read) {
+        says(row, &rows);
+    }
 }
 
 fn code<'a>(text: &'a str, at: &str) -> &'a str {
@@ -84,8 +206,7 @@ fn code<'a>(text: &'a str, at: &str) -> &'a str {
 }
 
 /// Checks a row's name, answer and spelling, and a refusal's code and place.
-fn row(line: &str, at: &str) -> Row {
-    let cells = cells(line, at);
+fn row(cells: &[&str], at: &str) -> Row {
     let input = code(cells[0], at);
     let at = format!("{at} `{input}`");
     let parts: Vec<(String, String)> = cells[3]

@@ -738,6 +738,7 @@
     ("biodata.vcf-alternate/1", include_str!("biodata.vcf-alternate-1.schema.json")),
     ("biodata.vcf-site/2", include_str!("biodata.vcf-site-2.schema.json")),
     ("biodata.vcv-id/2", include_str!("biodata.vcv-id-2.schema.json")),
+    ("biodata.vocabulary-term/1", include_str!("biodata.vocabulary-term-1.schema.json")),
     ("biodata.vrs-id/1", include_str!("biodata.vrs-id-1.schema.json")),
     ("biodata.who-date-status/1", include_str!("biodata.who-date-status-1.schema.json")),
     ("biodata.who-ivd-product/1", include_str!("biodata.who-ivd-product-1.schema.json")),

@@ -222,6 +222,14 @@ fn panel_records() -> Check {
 }
 
 #[test]
+fn vocabulary_records() -> Check {
+    construct_and_match! {
+        VocabularyTerm { id } = bd::VocabularyTerm::new("synthetic".into());
+    }
+    Ok(())
+}
+
+#[test]
 fn gtr_records() -> Check {
     construct_and_match! {
         GtrConditionMention { id } = bd::GtrConditionMention::default();

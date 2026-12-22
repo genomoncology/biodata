@@ -597,6 +597,7 @@ fn schema_group_publisher_vocabulary() -> BTreeMap<&'static str, serde_json::Val
     group!(
         ReferenceAssembly,
         UncheckedNotation,
-        UncheckedRepresentation
+        UncheckedRepresentation,
+        VocabularyTerm,
     )
 }

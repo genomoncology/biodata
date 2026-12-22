@@ -224,6 +224,9 @@ pub use panel::{
     PanelTargets, PanelUse, PanelVersion,
 };
 
+mod vocabulary;
+pub use vocabulary::{Vocabulary, VocabularyRefusal, VocabularyTerm};
+
 mod gwas;
 pub use gwas::{
     GwasAncestry, GwasAssociation, GwasAssociationId, GwasCatalogAllele, GwasCatalogAlleleKind,

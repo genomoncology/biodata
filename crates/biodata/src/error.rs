@@ -15,6 +15,18 @@ macro_rules! errors {
 }
 
 errors! {
+    /// A vocabulary's term has an empty id.
+    VocabularyIdEmpty => "vocabulary.id.empty",
+    /// Two of a vocabulary's terms have one id.
+    VocabularyIdRepeated => "vocabulary.id.repeated",
+    /// A vocabulary's term has a parent that is not in the vocabulary.
+    VocabularyParentUnknown => "vocabulary.parent.unknown",
+    /// A vocabulary's term is apart from one that is not in the vocabulary.
+    VocabularyApartUnknown => "vocabulary.apart.unknown",
+    /// A vocabulary's term is apart from itself.
+    VocabularyApartItself => "vocabulary.apart.itself",
+    /// Going up from a vocabulary's term leads back to it.
+    VocabularyLoop => "vocabulary.loop",
     /// An article needs at least one checked identity.
     ArticleIdentityRequired => "article identity required",
     /// The checked value was rejected.

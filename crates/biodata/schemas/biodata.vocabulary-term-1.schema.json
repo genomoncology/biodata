@@ -1,0 +1,31 @@
+{
+  "$id": "biodata.vocabulary-term/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One term of a vocabulary, as a consumer lists it. Growable.",
+  "properties": {
+    "apart": {
+      "description": "The ids whose records do not meet a rule about this term. Empty when nobody has said.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "id": {
+      "description": "The term's one name or code, compared exactly. No other term of the vocabulary has it.",
+      "type": "string"
+    },
+    "parents": {
+      "description": "The ids of the wider terms right above this one. There may be several.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "id"
+  ],
+  "title": "VocabularyTerm",
+  "type": "object"
+}

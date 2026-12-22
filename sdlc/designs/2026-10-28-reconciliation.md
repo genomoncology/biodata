@@ -1115,6 +1115,9 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `Separator` in `src/fusion.rs` | Distinguish a double colon from a hyphen. |
 | `FusionCode` in `src/fusion.rs` | Distinguish a missing separator, invalid partners and extra double colons. |
 | `SO_CODE` in `src/fusion.rs` | Sequence Ontology identifies gene fusion as `SO:0001565`. |
+| `Vocabulary` in `src/vocabulary.rs` | Ticket 0097, frozen: a checked set of terms that answers what is above, under and apart from each. |
+| `VocabularyTerm` in `src/vocabulary.rs` | Ticket 0097, growable: one term as a consumer lists it, with the ids right above it and those apart from it. |
+| `VocabularyRefusal` in `src/vocabulary.rs` | Ticket 0097, frozen: why a list of terms is no vocabulary, as a stable code and the place of the term at fault. |
 
 ## Approved author namespace removal
 
