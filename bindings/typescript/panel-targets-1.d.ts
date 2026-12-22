@@ -77,8 +77,10 @@ type Def_PanelExactChange = {
 type Def_PanelExtent = (
   /**  The whole gene, with its introns. */
   | "whole_gene"
-  /**  Every coding exon. */
+  /**  Every coding exon, without the splice sites beside them. A source that does not mention splice sites is recorded as this. */
   | "coding_exons"
+  /**  Every coding exon and the splice sites next to them: the two bases of the intron on each side. It promises nothing further into the intron, and nothing about untranslated exons. A source that states a wider margin is recorded as this too. */
+  | "coding_exons_and_splice_sites"
   /**  Only part of the gene, and the source does not say which part. */
   | "part_not_named"
 );

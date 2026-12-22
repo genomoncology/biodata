@@ -1086,7 +1086,7 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `PanelStain` in `src/panel/target.rs` | Ticket 0093, growable: a stain, with its antibody's clone. |
 | `PanelSubject` in `src/panel/subject.rs` | Ticket 0093, extension point: what a target is on. |
 | `PanelGene` in `src/panel/subject.rs` | Ticket 0093, growable: a gene, with how much of it is read. |
-| `PanelExtent` in `src/panel/subject.rs` | Ticket 0093, extension point: the whole gene, its coding exons, or a part the source does not name. |
+| `PanelExtent` in `src/panel/subject.rs` | Ticket 0093, extension point: the whole gene, its coding exons, with or without the splice sites beside them, or a part the source does not name. |
 | `PanelStretch` in `src/panel/subject.rs` | Ticket 0093, frozen: a run of a gene's exons, introns or codons, with their transcript when stated. `Region` and `TranscriptRegion` need a total that panel documents may not give. |
 | `PanelExactChange` in `src/panel/exact.rs` | Ticket 0093, growable: one exact change, with the transcript it is numbered along when stated. |
 | `PanelAlteration` in `src/panel/exact.rs` | Ticket 0093, frozen: the change itself, held as an `Alteration` and written as its canonical text. Unknown, ambiguous and broad names are refused. |

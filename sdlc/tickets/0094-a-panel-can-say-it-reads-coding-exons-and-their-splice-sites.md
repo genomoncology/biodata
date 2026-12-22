@@ -1,6 +1,7 @@
 # 0094 — A panel can say it reads coding exons and their splice sites
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 4eee5e64045cabb08d94cf78f3938d7a4f60b647
 
 **Files:** `crates/biodata/src/panel/subject.rs`, its tests, schemas, bindings and panel documentation.
 

@@ -136,6 +136,7 @@ fn a_long_gene_list_never_says_how_much_of_a_gene_is_read_unless_its_source_does
         NOT_STATED,
         r#"{"stated":"whole_gene"}"#,
         r#"{"stated":"coding_exons"}"#,
+        r#"{"stated":"coding_exons_and_splice_sites"}"#,
         r#"{"stated":"part_not_named"}"#,
     ] {
         let panel = keeps(&listing(&[&target("small_change", &gene(extent))]))?;
@@ -544,28 +545,31 @@ fn a_kind_of_change_a_subject_and_a_method_must_fit_together() -> Check {
 
 /// Which kind of change may be looked for on which subject.
 const FITS: &str = "
-    .                                gene exons introns codons protein_change dna_change splice_variant star_allele hla_allele gene_part positions rearranged_gene bands protein score
-    small_change                     yes  yes   yes     yes    yes            yes        -              -           -          yes       yes       -               -     -       -
-    internal_tandem_duplication      yes  yes   yes     yes    -              -          -              -           -          -         yes       -               -     -       -
-    small_insertion                  yes  yes   -       yes    -              -          -              -           -          -         yes       -               -     -       -
-    small_deletion                   yes  yes   -       yes    -              -          -              -           -          -         yes       -               -     -       -
-    copy_gain                        yes  yes   yes     -      -              -          -              -           -          yes       yes       -               yes   -       -
-    copy_loss                        yes  yes   yes     -      -              -          -              -           -          yes       yes       -               yes   -       -
-    copy_number_direction_not_stated yes  yes   yes     -      -              -          -              -           -          yes       yes       -               yes   -       -
-    exon_skipping                    yes  yes   -       -      -              -          yes            -           -          -         -         -               -     -       -
-    rearrangement                    -    yes   yes     -      -              -          -              -           -          -         yes       yes             -     -       -
-    expression                       yes  -     -       -      -              -          yes            -           -          -         -         -               -     yes     -
-    methylation                      yes  yes   -       -      -              -          -              -           -          yes       yes       -               yes   -       -
-    chromosome_change                -    -     -       -      -              -          -              -           -          -         yes       -               yes   -       -
-    genotype                         yes  -     -       -      yes            yes        -              yes         yes        -         yes       -               -     -       -
-    whole_sample_score               -    -     -       -      -              -          -              -           -          -         -         -               -     -       yes
-    other                            yes  yes   yes     yes    yes            yes        yes            yes         yes        yes       yes       yes             yes   yes     -
+    .                                gene coding_exons coding_exons_and_splice_sites exons introns codons protein_change dna_change splice_variant star_allele hla_allele gene_part positions rearranged_gene bands protein score
+    small_change                     yes  yes          yes                           yes   yes     yes    yes            yes        -              -           -          yes       yes       -               -     -       -
+    internal_tandem_duplication      yes  yes          yes                           yes   yes     yes    -              -          -              -           -          -         yes       -               -     -       -
+    small_insertion                  yes  yes          yes                           yes   -       yes    -              -          -              -           -          -         yes       -               -     -       -
+    small_deletion                   yes  yes          yes                           yes   -       yes    -              -          -              -           -          -         yes       -               -     -       -
+    copy_gain                        yes  yes          yes                           yes   yes     -      -              -          -              -           -          yes       yes       -               yes   -       -
+    copy_loss                        yes  yes          yes                           yes   yes     -      -              -          -              -           -          yes       yes       -               yes   -       -
+    copy_number_direction_not_stated yes  yes          yes                           yes   yes     -      -              -          -              -           -          yes       yes       -               yes   -       -
+    exon_skipping                    yes  yes          yes                           yes   -       -      -              -          yes            -           -          -         -         -               -     -       -
+    rearrangement                    -    -            -                             yes   yes     -      -              -          -              -           -          -         yes       yes             -     -       -
+    expression                       yes  yes          yes                           -     -       -      -              -          yes            -           -          -         -         -               -     yes     -
+    methylation                      yes  yes          yes                           yes   -       -      -              -          -              -           -          yes       yes       -               yes   -       -
+    chromosome_change                -    -            -                             -     -       -      -              -          -              -           -          -         yes       -               yes   -       -
+    genotype                         yes  yes          yes                           -     -       -      yes            yes        -              yes         yes        -         yes       -               -     -       -
+    whole_sample_score               -    -            -                             -     -       -      -              -          -              -           -          -         -         -               -     -       yes
+    other                            yes  yes          yes                           yes   yes     yes    yes            yes        yes            yes         yes        yes       yes       yes             yes   yes     -
 ";
 
 #[test]
 fn every_kind_of_change_fits_the_subjects_the_table_says_and_no_other() -> Check {
     let subject = |name: &str| match name {
         "gene" => Some(gene(NOT_STATED)),
+        "coding_exons" | "coding_exons_and_splice_sites" => {
+            Some(gene(&format!(r#"{{"stated":"{name}"}}"#)))
+        }
         "exons" | "introns" | "codons" => Some(stretch(name, NOT_STATED, 2, 4)),
         "protein_change" => Some(exact("SYNA1 V60E", NOT_STATED)),
         "dna_change" => Some(exact("SYNA1 c.179T>A", TRANSCRIPT)),
