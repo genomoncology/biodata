@@ -25,8 +25,7 @@ Narrowed on 2026-12-19, when Ian paused one consumer at a clean point: land what
 
 Under way, for the consumer that is still moving. Each piece starts with a page in `specs/` that people read and the tests run:
 
-- What an alteration name says.
-- A few ordinary spellings the alteration reader refuses today: a space after a semicolon, a range of bands, an unknown partner, one band on a duplication, and a protein form with a number.
+- What an alteration name says, with the ordinary spellings people use ([page](../specs/alteration-names.md)).
 - One type for a set of terms and what is above, under and apart from them.
 
 Held:
@@ -62,6 +61,7 @@ Planned, not blocking 1.0: an exact-quantity value (original decimal text, scale
 
 ## Open questions
 
+- **A band that looks like a gene:** `Xp11 Loss` is read as a gene named Xp11, and `Xp11.2 Loss` is refused. No published name we hold is written that way, so it waits for one that is.
 - **A faster check:** can developers have a check of under a minute, with the full check run once, on the commit that lands? `make gate` is the only check, and 25 full runs landed 10 tickets in the day before the pause. Schema checks could run before the tests, and the unused-dependency tool needn't be compiled on every run.
 - **Efficiency:** when work resumes, this plan needs the typical ticket cost, the biggest waste and its remedy.
 - **Loose HGVS names:** should the reader accept two unusual spellings in one name? None of 445,090 generated names needed it. Hand-typed names haven't been tested.
