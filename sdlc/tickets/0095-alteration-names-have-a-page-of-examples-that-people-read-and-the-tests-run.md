@@ -1,6 +1,7 @@
 # 0095 — Alteration names have a page of examples that people read and the tests run
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: f9369b4ccaabddd7ac06c2aa137411d0e24e2edd
 
 Status: OPEN.
 
@@ -55,3 +56,37 @@ Write what you expect in each row before you run it. If the code answers otherwi
 Every example is made up, or a well-known public name such as `BRAF V600E`. None comes from a consumer's list or a licensed standard's text. Run the public scan before each push.
 
 **Not here:** specs for other values, new spellings, and the hierarchy type. Those two come next, each with its page first.
+
+## Report
+
+**What changed.** `specs/alteration-names.md` answers the eight questions in 26 rows. `crates/biodata/tests/specs.rs` runs every row, and `specs/README.md` says how to read, add and run one. 15 rows left the JSONL files, and their checksums changed. The category conversion test in `joint_values.rs` read five of those names from the JSONL, so it now lists them itself and still checks 43 names. `README.md` and `AGENTS.md` point to the pages. No reading, public type, schema or binding changed.
+
+**Page against code.** The expected answers were committed first, in `0bd2503`. The code gave every one of them on its first run, so nothing was bent and no bug ticket is needed. The later row, `BRAF p.V600E (germline)`, and the added `between.first.scale` parts also held on their first run.
+
+**Choices**
+
+- A part under Says is the end of its path in the value's JSON, such as `exons.first`, and must pick out one part. List items are called `first` to `fourth`, so nobody has to count from zero.
+- `not given` passes only if another row of the same table has that part. Otherwise a misspelled part would always pass.
+- `at` is the refused text itself, not a character count, and must occur once in the name.
+
+**Trial breaks.** Each failed, then was undone.
+
+| Break | Message |
+|---|---|
+| Position 600 changed to 601 | `position at specs/alteration-names.md:37` with the name `BRAF V600K`, 600 against 601 |
+| The answers for `Exons 2-4` and `Exons 4-2` swapped | `a refused name isn't written back at specs/alteration-names.md:59`, with the name |
+| Inversion called not valid | `outcome at specs/alteration-names.md:138`, with the name, unsupported against invalid |
+| `Writen back as` | `unknown heading at specs/alteration-names.md:32`, with both sets of headings |
+| The grammar reads `Exons 4-2` | `outcome at specs/alteration-names.md:60`, with the name, parsed against invalid |
+| The grammar reads Loss as Deletion | `specs/alteration-names.md:59` with the name `GENE Exons 2-4 Loss`, written back as Deletion against Loss |
+| An unknown answer, an empty cell, a lost first pipe, a blank line inside a table, a misspelled `not given` part, a page with no table | Each named the page and line, and the last-named part or answer |
+
+**The fresh reader**, given only the first version of the page:
+
+- `BRAF p.V600E (germline)`: read, written back as `BRAF V600E (germline)`, with the origin germline, because `p.` is optional and a written origin is kept. About 95% sure, because no row showed germline or `p.` with an origin.
+- `GENE Exons 4-2 Loss`: not valid, because the range is backwards and BioData won't guess which number is the slip. About 99% sure.
+- `>= 2+`: read as a lowest level, 2+ or anything higher. About 98% sure.
+
+All three are right. The page now has a germline row. It also explains the part names, `at`, `not given`, exon, TPS, and what `first` and `second` hold, which the reader found confusing. No second reader has checked the new wording.
+
+**For the planner.** `GENE Exons 2-4 Deletion` is refused as not valid, because a range is read only with Skipping, Amplification or Loss. The name isn't broken, so by this page's own rule it should be read or called not supported. The page doesn't show it, and this ticket doesn't change it.

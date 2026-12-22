@@ -1,4 +1,4 @@
-//! One API assertion for each case-table row.
+//! One API assertion for each case-table row. Returns the result as JSON.
 #![cfg(feature = "serde")]
 #![allow(
     clippy::unwrap_used,
@@ -14,7 +14,7 @@ pub(crate) fn check<T: PartialEq + Display + Debug + serde::Serialize>(
     row: &Value,
     parse: fn(&str) -> Parsed<T>,
     at: &str,
-) {
+) -> Value {
     let input = row["input"].as_str().unwrap();
     let parsed = parse(input);
     assert_eq!(&*parsed.source, input, "{at}");
@@ -47,4 +47,5 @@ pub(crate) fn check<T: PartialEq + Display + Debug + serde::Serialize>(
         .as_array()
         .map(|s| [0, 1].map(|i| s[i].as_u64().unwrap() as u32));
     assert_eq!(span, expected_span, "{at}");
+    json
 }

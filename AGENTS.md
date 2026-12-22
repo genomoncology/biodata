@@ -18,6 +18,10 @@ This repository becomes public. Public text, tests, commit messages and diagnost
 
 Values parse without interpretation. Parsers return typed refusals with stable codes. A refusal carries no source text, but the `Parsed` around it keeps the text as given, so a serialized `Parsed` includes rejected input as its `source`. A reader never guesses between two meanings, and a loose reading says what it changed. Fields stay private behind validating constructors unless a plain record carries no invariant.
 
+## Specs
+
+`specs/` holds the pages that say what BioData decides, and the tests run every row ([how](specs/README.md)). Write the page before the code. When they disagree, find out which is wrong; never bend the page to fit. Long lists of odd cases stay in `crates/biodata/tests/cases/`.
+
 ## Traps
 
 - `Chromosome::accession` treats every `Build` except GRCh37 as GRCh38. Fix it before adding a build such as NCBI36, or accessions will be wrong.

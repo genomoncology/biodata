@@ -284,8 +284,19 @@ fn alteration_categories_convert_only_with_their_stated_context() {
         other => panic!("{source}: {other:?}"),
     };
     let mut checked = 0;
-    for case in fixtures.iter().filter(|case| case["outcome"] == "parsed") {
-        let source = case["input"].as_str().unwrap();
+    let listed = fixtures
+        .iter()
+        .filter(|case| case["outcome"] == "parsed")
+        .map(|case| case["input"].as_str().unwrap());
+    // These names are read in specs/alteration-names.md.
+    let on_the_page = [
+        "GENE Deletion",
+        "GENE Fusion",
+        "GENE Insertion",
+        "GENE Loss",
+        "GENE Rearrangement",
+    ];
+    for source in listed.chain(on_the_page) {
         let conversion =
             VariantRef::from_alteration(&parsed(source), Text::new(source).unwrap(), None);
         match source {
