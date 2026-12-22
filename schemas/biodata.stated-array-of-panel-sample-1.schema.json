@@ -1,0 +1,78 @@
+{
+  "$defs": {
+    "PanelSample": {
+      "description": "What a panel runs on, and what a result on it speaks for. A result on one sample does not\nspeak for another. An extension point.",
+      "oneOf": [
+        {
+          "const": "tumor_tissue",
+          "description": "Tissue of a solid tumor. A result speaks for the tumor in that tissue.",
+          "type": "string"
+        },
+        {
+          "const": "tumor_dna_in_blood",
+          "description": "Tumor DNA that circulates in blood. A result speaks for the DNA the tumor shed, and a tumor may shed too little to find.",
+          "type": "string"
+        },
+        {
+          "const": "blood_cancer",
+          "description": "Blood or marrow that holds a blood cancer. A result speaks for that cancer.",
+          "type": "string"
+        },
+        {
+          "const": "inherited",
+          "description": "A sample taken for inherited changes. A result speaks for what the person was born with, never for a tumor.",
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A sample this list does not name, in the source's words, such as spinal fluid. A result speaks for that sample and for nothing else.",
+          "properties": {
+            "other": {
+              "$ref": "#/$defs/Text",
+              "description": "A sample this list does not name, in the source's words, such as spinal fluid. A result speaks for that sample and for nothing else."
+            }
+          },
+          "required": [
+            "other"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.stated-array-of-panel-sample/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What a source states about one part, or that it does not state it.\n\nThe part is always written, as `\"not_stated\"` or `{\"stated\": ...}`. A document that leaves\nthe part out is refused, and there is no default, so nothing fills a silence in.\nFrozen: a source either states a part or does not.",
+  "oneOf": [
+    {
+      "const": "not_stated",
+      "description": "The source says nothing about this part.",
+      "type": "string"
+    },
+    {
+      "additionalProperties": false,
+      "description": "The source states this.",
+      "properties": {
+        "stated": {
+          "description": "The source states this.",
+          "items": {
+            "$ref": "#/$defs/PanelSample"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "stated"
+      ],
+      "type": "object"
+    }
+  ],
+  "title": "Stated_Array_of_PanelSample"
+}

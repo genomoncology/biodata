@@ -203,6 +203,25 @@ fn diagnostic_records() -> Check {
 }
 
 #[test]
+fn panel_records() -> Check {
+    let gene = || {
+        "SYNA1"
+            .parse()
+            .map(|label| bd::GeneRef::new(None, None, None, label))
+    };
+    construct_and_match! {
+        PanelExactChange { change } = bd::PanelExactChange::new("SYNA1 V60E".parse()?, bd::Stated::NotStated);
+        PanelGene { gene } = bd::PanelGene::new(gene()??, bd::Stated::NotStated);
+        PanelGenePart { part } = bd::PanelGenePart::new(gene()??, bd::PanelPart::Promoter);
+        PanelProtein { name } = bd::PanelProtein::new("synthetic".parse()?, bd::Stated::NotStated);
+        PanelRearrangedGene { partner } = bd::PanelRearrangedGene::new(gene()??, bd::Stated::NotStated);
+        PanelSource { document } = bd::PanelSource::new("synthetic".parse()?, bd::Stated::NotStated);
+        PanelStain { clone } = bd::PanelStain::new(bd::Stated::NotStated);
+    }
+    Ok(())
+}
+
+#[test]
 fn gtr_records() -> Check {
     construct_and_match! {
         GtrConditionMention { id } = bd::GtrConditionMention::default();

@@ -62,6 +62,26 @@ errors! {
     ComplexPortalIdInvalid => "id.complex_portal.invalid",
     /// Invalid ClinPGx object accession.
     ClinPgxAccession => "id.clinpgx.invalid",
+    /// A panel target's kind of change, subject and method do not fit together.
+    PanelTargetMismatch => "panel.target.mismatch",
+    /// A panel lists the same target twice.
+    PanelTargetDuplicate => "panel.target.duplicate",
+    /// A panel target states a detection limit of zero.
+    PanelDetectionLimitZero => "panel.detection_limit.zero",
+    /// A panel lists no target and does not say that it has no fixed list.
+    PanelTargetsEmpty => "panel.targets.empty",
+    /// An exon, intron or codon range runs backwards.
+    PanelStretchOrder => "panel.stretch.order",
+    /// A stretch of positions holds no position.
+    PanelPositionsEmpty => "panel.positions.empty",
+    /// A stretch of chromosome bands names no known chromosome or end.
+    PanelBandsInvalid => "panel.bands.invalid",
+    /// The text or alteration does not state one exact change.
+    PanelExactChangeInvalid => "panel.exact_change.invalid",
+    /// A panel left use before it came into use.
+    PanelDatesOrder => "panel.dates.order",
+    /// A stated list of samples is empty or repeats a sample.
+    PanelSamplesInvalid => "panel.samples.invalid",
     /// The publisher's diagnostic identifier did not match its documented format.
     DiagnosticIdInvalid => "diagnostic.id.invalid",
     /// The identifier did not match the drug publisher's format.

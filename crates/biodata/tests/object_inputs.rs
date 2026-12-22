@@ -52,6 +52,52 @@ fn interval() -> Value {
 }
 
 witness!(
+    iscn_band,
+    biodata::iscn::Band,
+    json!({"region":2,"band":2,"sub":1}),
+    ["region", "band", "sub"]
+);
+witness!(
+    panel_bands,
+    biodata::PanelBands,
+    json!({"chromosome":"x","first":{"arm":"p"},"last":{"arm":"q"}}),
+    ["chromosome", "first", "last"]
+);
+witness!(
+    panel_stretch,
+    biodata::PanelStretch,
+    json!({"gene":gene(),"transcript":"not_stated","first":2,"last":4}),
+    ["gene", "transcript", "first", "last"]
+);
+witness!(
+    panel_target,
+    biodata::PanelTarget,
+    json!({"change":"whole_sample_score","subject":{"score":"tumor_mutational_burden"},"method":"not_stated","detection_limit":"not_stated"}),
+    ["change", "subject", "method", "detection_limit"]
+);
+witness!(
+    panel_use,
+    biodata::PanelUse,
+    json!({"from":"not_stated","until":"not_stated"}),
+    ["from", "until"]
+);
+witness!(
+    panel_version,
+    biodata::PanelVersion,
+    json!({"laboratory":"Example Laboratory","name":"Example Panel","version":"not_stated",
+        "in_use":{"from":"not_stated","until":"not_stated"},"samples":"not_stated",
+        "source":{"document":"Example gene list","checked":"not_stated"},"targets":"no_fixed_list"}),
+    [
+        "laboratory",
+        "name",
+        "version",
+        "in_use",
+        "samples",
+        "source",
+        "targets"
+    ]
+);
+witness!(
     protein_disease_comment,
     biodata::ProteinDiseaseComment,
     json!({"notes":[{"text":"synthetic"}]}),
@@ -635,6 +681,13 @@ plain_records! {
     OrcidWorkGroup => biodata::OrcidWorkGroup, json!({"external_ids":[],"assertions":[]}), ["external_ids", "assertions"];
     OrphanetEpidemiology => biodata::OrphanetEpidemiology, json!({"id":"synthetic:1","label":null,"disorder_type":null,"prevalence":[],"onset":["synthetic text"],"inheritance":[],"attribution":{"approved":null,"published":null,"source":"synthetic text","record":null,"version":null,"release":null,"submitter":null,"evaluated":null,"url":null}}), ["id", "label", "disorder_type", "prevalence", "onset", "inheritance", "attribution"];
     OrphanetPrevalence => biodata::OrphanetPrevalence, json!({"id":null,"kind":"synthetic text","qualification":null,"class":null,"value":null,"geography":null,"source":null,"pmids":["1"],"validation":null}), ["id", "kind", "qualification", "class", "value", "geography", "source", "pmids", "validation"];
+    PanelExactChange => biodata::PanelExactChange, json!({"change":"SYNA1 V60E","transcript":"not_stated"}), ["change", "transcript"];
+    PanelGene => biodata::PanelGene, json!({"gene":{"label":"SYNA1"},"extent":"not_stated"}), ["gene", "extent"];
+    PanelGenePart => biodata::PanelGenePart, json!({"gene":{"label":"SYNA1"},"part":"promoter"}), ["gene", "part"];
+    PanelProtein => biodata::PanelProtein, json!({"name":"Synthetin A","accession":"not_stated"}), ["name", "accession"];
+    PanelRearrangedGene => biodata::PanelRearrangedGene, json!({"gene":{"label":"SYNA1"},"partner":"not_stated"}), ["gene", "partner"];
+    PanelSource => biodata::PanelSource, json!({"document":"Example gene list","checked":"not_stated"}), ["document", "checked"];
+    PanelStain => biodata::PanelStain, json!({"clone":"not_stated"}), ["clone"];
     Pathway => biodata::Pathway, json!({"id":{"namespace":"wikipathways","id":"WP1"},"name":null,"species":"Homo sapiens","description":null,"summations":null,"references":null,"cited_in":null,"version":null,"revision":null}), ["id", "name", "species", "description", "summations", "references", "cited_in", "version", "revision"];
     PathwayLiteratureRef => biodata::PathwayLiteratureRef, json!({"db_id":{"namespace":"synthetic","id":1},"pubmed":null,"title":null,"url":null}), ["db_id", "pubmed", "title", "url"];
     PathwayMember => biodata::PathwayMember, json!({"node_id":null,"reference":{"namespace":"synthetic","id":"synthetic text"},"name":null,"source_url":null,"gene":null,"schema_class":null,"physical_context_count":1,"participants":null}), ["node_id", "reference", "name", "source_url", "gene", "schema_class", "physical_context_count", "participants"];

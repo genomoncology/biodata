@@ -213,6 +213,17 @@ pub use pgx::*;
 mod diagnostic;
 pub use diagnostic::*;
 
+mod stated;
+pub use stated::Stated;
+
+mod panel;
+pub use panel::{
+    PanelAlteration, PanelBands, PanelChange, PanelEnd, PanelExactChange, PanelExtent, PanelGene,
+    PanelGenePart, PanelMethod, PanelPart, PanelPartner, PanelProtein, PanelRearrangedGene,
+    PanelSample, PanelScore, PanelSource, PanelStain, PanelStretch, PanelSubject, PanelTarget,
+    PanelTargets, PanelUse, PanelVersion,
+};
+
 mod gwas;
 pub use gwas::{
     GwasAncestry, GwasAssociation, GwasAssociationId, GwasCatalogAllele, GwasCatalogAlleleKind,

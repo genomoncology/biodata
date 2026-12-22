@@ -1,0 +1,34 @@
+{
+  "$defs": {
+    "PartialDate": {
+      "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
+      "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.stated-partial-date/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What a source states about one part, or that it does not state it.\n\nThe part is always written, as `\"not_stated\"` or `{\"stated\": ...}`. A document that leaves\nthe part out is refused, and there is no default, so nothing fills a silence in.\nFrozen: a source either states a part or does not.",
+  "oneOf": [
+    {
+      "const": "not_stated",
+      "description": "The source says nothing about this part.",
+      "type": "string"
+    },
+    {
+      "additionalProperties": false,
+      "description": "The source states this.",
+      "properties": {
+        "stated": {
+          "$ref": "#/$defs/PartialDate",
+          "description": "The source states this."
+        }
+      },
+      "required": [
+        "stated"
+      ],
+      "type": "object"
+    }
+  ],
+  "title": "Stated_PartialDate"
+}

@@ -1,0 +1,50 @@
+{
+  "$defs": {
+    "Stated_Text": {
+      "description": "What a source states about one part, or that it does not state it.\n\nThe part is always written, as `\"not_stated\"` or `{\"stated\": ...}`. A document that leaves\nthe part out is refused, and there is no default, so nothing fills a silence in.\nFrozen: a source either states a part or does not.",
+      "oneOf": [
+        {
+          "const": "not_stated",
+          "description": "The source says nothing about this part.",
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "description": "The source states this.",
+          "properties": {
+            "stated": {
+              "$ref": "#/$defs/Text",
+              "description": "The source states this."
+            }
+          },
+          "required": [
+            "stated"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.panel-stain/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A stain of a protein with an antibody. Growable.",
+  "properties": {
+    "clone": {
+      "$ref": "#/$defs/Stated_Text",
+      "description": "The antibody's clone. Two clones for one protein are two different tests."
+    }
+  },
+  "required": [
+    "clone"
+  ],
+  "title": "PanelStain",
+  "type": "object"
+}

@@ -1,0 +1,8 @@
+{
+  "$id": "biodata.panel-alteration/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One exact change to a gene, in BioData's canonical alteration text, such as `BRAF V600E`. A named HLA group, such as `HLA-B*57`, covers several alleles, and a test looks for them as one. The pattern is looser than the reader, which refuses a codon, a kind of change, an unknown or ambiguous part, and any other spelling.",
+  "pattern": "^[A-Za-z][A-Za-z0-9-]*[ *][^?(=]*[^?(= ]$",
+  "title": "PanelAlteration",
+  "type": "string"
+}

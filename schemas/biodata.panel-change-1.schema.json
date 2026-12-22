@@ -1,0 +1,101 @@
+{
+  "$defs": {
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.panel-change/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The kind of change a target looks for. An extension point.\n\n`small_change` means all small changes. A narrower kind, such as `small_deletion`, speaks only\nfor itself: it says nothing about the other small changes. `small_insertion` includes a short\nduplication, and `small_deletion` includes a deletion that also inserts. `other` holds the\nsource's words, and nothing may be concluded from it beyond them.",
+  "oneOf": [
+    {
+      "const": "small_change",
+      "description": "All small changes to the sequence: substitutions, and short insertions, duplications and deletions.",
+      "type": "string"
+    },
+    {
+      "const": "internal_tandem_duplication",
+      "description": "A stretch of the gene repeated directly after itself, and no other change. It may be longer than a small change.",
+      "type": "string"
+    },
+    {
+      "const": "small_insertion",
+      "description": "A short insertion, which includes a short duplication, and no other small change.",
+      "type": "string"
+    },
+    {
+      "const": "small_deletion",
+      "description": "A short deletion, which includes a deletion that also inserts, and no other small change.",
+      "type": "string"
+    },
+    {
+      "const": "copy_gain",
+      "description": "More copies than normal. It says nothing about losses. A panel that reports both lists both.",
+      "type": "string"
+    },
+    {
+      "const": "copy_loss",
+      "description": "Fewer copies than normal. It says nothing about gains.",
+      "type": "string"
+    },
+    {
+      "const": "copy_number_direction_not_stated",
+      "description": "A change in copy number, where the source does not say gain, loss or both.",
+      "type": "string"
+    },
+    {
+      "const": "exon_skipping",
+      "description": "Exons left out of the transcript, as an RNA test reports them.",
+      "type": "string"
+    },
+    {
+      "const": "rearrangement",
+      "description": "A gene joined to another place, as in a fusion.",
+      "type": "string"
+    },
+    {
+      "const": "expression",
+      "description": "How much of a gene's RNA or of a protein is made.",
+      "type": "string"
+    },
+    {
+      "const": "methylation",
+      "description": "Methylation of the DNA.",
+      "type": "string"
+    },
+    {
+      "const": "chromosome_change",
+      "description": "A change to a chromosome that is seen by its bands, an arm or the whole.",
+      "type": "string"
+    },
+    {
+      "const": "genotype",
+      "description": "An inherited genotype, such as a drug-metabolism or HLA type.",
+      "type": "string"
+    },
+    {
+      "const": "whole_sample_score",
+      "description": "A score for the whole sample.",
+      "type": "string"
+    },
+    {
+      "additionalProperties": false,
+      "description": "A kind this list does not name, in the source's words. Nothing may be concluded from it beyond those words.",
+      "properties": {
+        "other": {
+          "$ref": "#/$defs/Text",
+          "description": "A kind this list does not name, in the source's words. Nothing may be concluded from it beyond those words."
+        }
+      },
+      "required": [
+        "other"
+      ],
+      "type": "object"
+    }
+  ],
+  "title": "PanelChange"
+}

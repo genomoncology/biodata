@@ -1,0 +1,60 @@
+{
+  "$defs": {
+    "Stated_UniProtAcc": {
+      "description": "What a source states about one part, or that it does not state it.\n\nThe part is always written, as `\"not_stated\"` or `{\"stated\": ...}`. A document that leaves\nthe part out is refused, and there is no default, so nothing fills a silence in.\nFrozen: a source either states a part or does not.",
+      "oneOf": [
+        {
+          "const": "not_stated",
+          "description": "The source says nothing about this part.",
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "description": "The source states this.",
+          "properties": {
+            "stated": {
+              "$ref": "#/$defs/UniProtAcc",
+              "description": "The source states this."
+            }
+          },
+          "required": [
+            "stated"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "UniProtAcc": {
+      "description": " A whole UniProt base accession, without an isoform suffix.",
+      "pattern": "^([OPQ][0-9][A-Z0-9]{3}[0-9]|[A-NR-Z][0-9]([A-Z][A-Z0-9]{2}[0-9]){1,2})$",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.panel-protein/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A protein a panel looks for. Growable.",
+  "properties": {
+    "accession": {
+      "$ref": "#/$defs/Stated_UniProtAcc",
+      "description": "The protein's UniProt accession."
+    },
+    "name": {
+      "$ref": "#/$defs/Text",
+      "description": "The protein's name, as the source writes it."
+    }
+  },
+  "required": [
+    "name",
+    "accession"
+  ],
+  "title": "PanelProtein",
+  "type": "object"
+}

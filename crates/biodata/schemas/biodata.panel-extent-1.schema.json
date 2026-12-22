@@ -1,0 +1,18 @@
+{
+  "$id": "biodata.panel-extent/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "How much of a gene a panel reads. An extension point.",
+  "enum": [
+    "whole_gene",
+    "coding_exons",
+    "part_not_named"
+  ],
+  "title": "PanelExtent",
+  "type": "string",
+  "x-enum-descriptions": [
+    " The whole gene, with its introns.",
+    " Every coding exon.",
+    " Only part of the gene, and the source does not say which part."
+  ],
+  "x-enum-open": true
+}

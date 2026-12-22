@@ -1,6 +1,8 @@
 //! Typed conventional chromosome descriptions in ISCN 2016.
 mod grammar;
 mod observation;
+#[cfg(feature = "serde")]
+mod read;
 mod render;
 mod structure;
 mod types;

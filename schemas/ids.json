@@ -1855,6 +1855,98 @@
     "schema_name": "PaId",
     "type": "PaId"
   },
+  "biodata.panel-alteration/1": {
+    "schema_name": "PanelAlteration",
+    "type": "PanelAlteration"
+  },
+  "biodata.panel-bands/1": {
+    "schema_name": "PanelBands",
+    "type": "PanelBands"
+  },
+  "biodata.panel-change/1": {
+    "schema_name": "PanelChange",
+    "type": "PanelChange"
+  },
+  "biodata.panel-end/1": {
+    "schema_name": "PanelEnd",
+    "type": "PanelEnd"
+  },
+  "biodata.panel-exact-change/1": {
+    "schema_name": "PanelExactChange",
+    "type": "PanelExactChange"
+  },
+  "biodata.panel-extent/1": {
+    "schema_name": "PanelExtent",
+    "type": "PanelExtent"
+  },
+  "biodata.panel-gene-part/1": {
+    "schema_name": "PanelGenePart",
+    "type": "PanelGenePart"
+  },
+  "biodata.panel-gene/1": {
+    "schema_name": "PanelGene",
+    "type": "PanelGene"
+  },
+  "biodata.panel-method/1": {
+    "schema_name": "PanelMethod",
+    "type": "PanelMethod"
+  },
+  "biodata.panel-part/1": {
+    "schema_name": "PanelPart",
+    "type": "PanelPart"
+  },
+  "biodata.panel-partner/1": {
+    "schema_name": "PanelPartner",
+    "type": "PanelPartner"
+  },
+  "biodata.panel-protein/1": {
+    "schema_name": "PanelProtein",
+    "type": "PanelProtein"
+  },
+  "biodata.panel-rearranged-gene/1": {
+    "schema_name": "PanelRearrangedGene",
+    "type": "PanelRearrangedGene"
+  },
+  "biodata.panel-sample/1": {
+    "schema_name": "PanelSample",
+    "type": "PanelSample"
+  },
+  "biodata.panel-score/1": {
+    "schema_name": "PanelScore",
+    "type": "PanelScore"
+  },
+  "biodata.panel-source/1": {
+    "schema_name": "PanelSource",
+    "type": "PanelSource"
+  },
+  "biodata.panel-stain/1": {
+    "schema_name": "PanelStain",
+    "type": "PanelStain"
+  },
+  "biodata.panel-stretch/1": {
+    "schema_name": "PanelStretch",
+    "type": "PanelStretch"
+  },
+  "biodata.panel-subject/1": {
+    "schema_name": "PanelSubject",
+    "type": "PanelSubject"
+  },
+  "biodata.panel-target/1": {
+    "schema_name": "PanelTarget",
+    "type": "PanelTarget"
+  },
+  "biodata.panel-targets/1": {
+    "schema_name": "PanelTargets",
+    "type": "PanelTargets"
+  },
+  "biodata.panel-use/1": {
+    "schema_name": "PanelUse",
+    "type": "PanelUse"
+  },
+  "biodata.panel-version/1": {
+    "schema_name": "PanelVersion",
+    "type": "PanelVersion"
+  },
   "biodata.partial-date/2": {
     "schema_name": "PartialDate",
     "type": "PartialDate"
@@ -2390,6 +2482,46 @@
   "biodata.span0/1": {
     "schema_name": "Span0",
     "type": "Span0"
+  },
+  "biodata.stated-array-of-panel-sample/1": {
+    "schema_name": "Stated_Array_of_PanelSample",
+    "type": "Stated<Box<[biodata::PanelSample]>>"
+  },
+  "biodata.stated-fraction/1": {
+    "schema_name": "Stated_Fraction",
+    "type": "Stated<biodata::Fraction>"
+  },
+  "biodata.stated-panel-end/1": {
+    "schema_name": "Stated_PanelEnd",
+    "type": "Stated<biodata::PanelEnd>"
+  },
+  "biodata.stated-panel-extent/1": {
+    "schema_name": "Stated_PanelExtent",
+    "type": "Stated<biodata::PanelExtent>"
+  },
+  "biodata.stated-panel-method/1": {
+    "schema_name": "Stated_PanelMethod",
+    "type": "Stated<biodata::PanelMethod>"
+  },
+  "biodata.stated-panel-partner/1": {
+    "schema_name": "Stated_PanelPartner",
+    "type": "Stated<biodata::PanelPartner>"
+  },
+  "biodata.stated-partial-date/1": {
+    "schema_name": "Stated_PartialDate",
+    "type": "Stated<biodata::PartialDate>"
+  },
+  "biodata.stated-text/1": {
+    "schema_name": "Stated_Text",
+    "type": "Stated<biodata::Text>"
+  },
+  "biodata.stated-transcript-reference/1": {
+    "schema_name": "Stated_TranscriptReference",
+    "type": "Stated<biodata::TranscriptReference>"
+  },
+  "biodata.stated-uniprot-acc/1": {
+    "schema_name": "Stated_UniProtAcc",
+    "type": "Stated<biodata::UniProtAcc>"
   },
   "biodata.statement/8": {
     "schema_name": "Statement",

@@ -1073,6 +1073,30 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `VariantComponentNote` in `src/variant/predictor.rs` | Ticket 0056: an aggregator's caveat about one component's snapshot, as checked text. |
 | `ReferenceAssembly` in `src/reference.rs` | Ticket 0058: a reference assembly as a publisher names it (GRCh38, GRCh37, NCBI36 known); any other name is kept unchanged. `Representation` gains it as an optional `assembly`; `Build` does not change. |
 | `RepresentationError` in `src/variant/model.rs` | Ticket 0062: `Representation::new` refused a build that disagrees with a GRCh37, GRCh38 or NCBI36 stated assembly (`representation.build.mismatch`). |
+| `Stated` in `src/stated.rs` | Ticket 0093, frozen: a part a source may leave out, written as not stated or as what the source states, with no default. |
+| `PanelVersion` in `src/panel/mod.rs` | Ticket 0093, frozen: one version of a test panel, with its laboratory, dates, samples, source document and targets. |
+| `PanelUse` in `src/panel/mod.rs` | Ticket 0093, frozen: the dates a panel version was in use, never ending before they start. |
+| `PanelEnd` in `src/panel/mod.rs` | Ticket 0093, frozen: a panel version is still in use, or left use on a date. |
+| `PanelSource` in `src/panel/mod.rs` | Ticket 0093, growable: the document a panel's list came from, and when the list was checked against it. |
+| `PanelSample` in `src/panel/mod.rs` | Ticket 0093, extension point: what a panel runs on and what a result on it speaks for, with another sample held under its own name. |
+| `PanelTargets` in `src/panel/mod.rs` | Ticket 0093, frozen: the listed targets, that the panel has no fixed list, or that the source gives none. |
+| `PanelTarget` in `src/panel/target.rs` | Ticket 0093, frozen: one kind of change on one subject, with its method and detection limit, refused when they do not fit together. |
+| `PanelChange` in `src/panel/target.rs` | Ticket 0093, extension point: the kind of change looked for, with each class of small change, copy gain, copy loss and an unstated direction apart, and another kind held in the source's words. |
+| `PanelMethod` in `src/panel/target.rs` | Ticket 0093, extension point: how a target is read. |
+| `PanelStain` in `src/panel/target.rs` | Ticket 0093, growable: a stain, with its antibody's clone. |
+| `PanelSubject` in `src/panel/subject.rs` | Ticket 0093, extension point: what a target is on. |
+| `PanelGene` in `src/panel/subject.rs` | Ticket 0093, growable: a gene, with how much of it is read. |
+| `PanelExtent` in `src/panel/subject.rs` | Ticket 0093, extension point: the whole gene, its coding exons, or a part the source does not name. |
+| `PanelStretch` in `src/panel/subject.rs` | Ticket 0093, frozen: a run of a gene's exons, introns or codons, with their transcript when stated. `Region` and `TranscriptRegion` need a total that panel documents may not give. |
+| `PanelExactChange` in `src/panel/exact.rs` | Ticket 0093, growable: one exact change, with the transcript it is numbered along when stated. |
+| `PanelAlteration` in `src/panel/exact.rs` | Ticket 0093, frozen: the change itself, held as an `Alteration` and written as its canonical text. Unknown, ambiguous and broad names are refused. |
+| `PanelGenePart` in `src/panel/subject.rs` | Ticket 0093, growable: a named part of a gene that is no exon. |
+| `PanelPart` in `src/panel/subject.rs` | Ticket 0093, extension point: which part that is, such as the promoter. |
+| `PanelRearrangedGene` in `src/panel/subject.rs` | Ticket 0093, growable: a gene rearranged with any partner, or a definite pair. `Fusion` holds every reading of a written name instead. |
+| `PanelPartner` in `src/panel/subject.rs` | Ticket 0093, frozen: any gene, or one named gene. |
+| `PanelBands` in `src/panel/subject.rs` | Ticket 0093, frozen: a stretch of one chromosome in ISCN's chromosome, arm and band values. |
+| `PanelProtein` in `src/panel/subject.rs` | Ticket 0093, growable: a protein, with its accession when stated. |
+| `PanelScore` in `src/panel/subject.rs` | Ticket 0093, extension point: a score for the whole sample. |
 | `AssertionObservation` in `src/variant/statement/assertion_detail.rs` | Ticket 0061: one observation a publisher lists for an assertion: origin, species, affected status and collection method, each as written. |
 | `SourceReference` in `src/variant/statement/assertion_detail.rs` | Ticket 0061: one reference a publisher gives for an assertion: role, method label when grouped, identifier system, the publisher's name for another system, and the original ID. |
 | `SourceReferenceRole` in `src/variant/statement/assertion_detail.rs` | Ticket 0061: classification support or method; a method reference is never support. |

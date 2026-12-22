@@ -39,6 +39,7 @@ fn public_schema_ids_have_unique_owners_and_keep_inherited_types() {
     schemas.extend(schema_group_closing_values());
     schemas.extend(schema_group_allowed_name_text());
     schemas.extend(schema_group_publisher_vocabulary());
+    schemas.extend(schema_group_panel());
     let mut seen = BTreeSet::new();
     for (id, owner) in owners {
         let (family, version) = id.split_once('/').unwrap();
@@ -546,6 +547,34 @@ fn schema_group_closing_values() -> BTreeMap<&'static str, serde_json::Value> {
         SourceReleaseVersion,
         SourceTimestampValue,
         TrialDocumentCover,
+    )
+}
+
+fn schema_group_panel() -> BTreeMap<&'static str, serde_json::Value> {
+    group!(
+        PanelAlteration,
+        PanelBands,
+        PanelChange,
+        PanelEnd,
+        PanelExactChange,
+        PanelExtent,
+        PanelGene,
+        PanelGenePart,
+        PanelMethod,
+        PanelPart,
+        PanelPartner,
+        PanelProtein,
+        PanelRearrangedGene,
+        PanelSample,
+        PanelScore,
+        PanelSource,
+        PanelStain,
+        PanelStretch,
+        PanelSubject,
+        PanelTarget,
+        PanelTargets,
+        PanelUse,
+        PanelVersion,
     )
 }
 

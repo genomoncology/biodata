@@ -1,0 +1,840 @@
+{
+  "$defs": {
+    "Arm": {
+      "description": "The short or long chromosome arm.",
+      "enum": [
+        "p",
+        "q"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "p",
+        "q"
+      ]
+    },
+    "Band": {
+      "description": "A numbered chromosome band, with an optional one or two digit sub-band.",
+      "properties": {
+        "band": {
+          "description": "Second digit of the band, from 0 to 9 when known.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "region": {
+          "description": "First digit of the band, from 1 to 9.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "sub": {
+          "description": "Sub-band number, from 1 to 99 when supplied.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "region"
+      ],
+      "type": "object"
+    },
+    "Build": {
+      "description": "The assembly stated by the source; no default is inferred.",
+      "enum": [
+        "GRCh37",
+        "GRCh38"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Genome Reference Consortium human build 37.",
+        " Genome Reference Consortium human build 38."
+      ],
+      "x-enum-open": true
+    },
+    "Chromosome": {
+      "description": "A primary chromosome in the caller's reference build.",
+      "pattern": "^([1-9]|1[0-9]|2[0-2]|X|Y|MT)$",
+      "type": "string"
+    },
+    "GeneSymbol": {
+      "description": "Source spelling of a gene symbol, with ASCII case-insensitive identity.",
+      "pattern": "^[A-Za-z][A-Za-z0-9._/@-]{0,254}$",
+      "type": "string"
+    },
+    "HgncId": {
+      "description": "An HGNC identifier with canonical namespace and positive numeric value.",
+      "pattern": "^HGNC:(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0})$",
+      "type": "string"
+    },
+    "IscnChromosome": {
+      "description": "An autosome, sex chromosome or unknown chromosome.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "An autosome numbered 1 through 22.",
+          "properties": {
+            "autosome": {
+              "description": "An autosome numbered 1 through 22.",
+              "format": "uint8",
+              "maximum": 255,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "autosome"
+          ],
+          "type": "object"
+        },
+        {
+          "const": "x",
+          "description": "The X chromosome.",
+          "type": "string"
+        },
+        {
+          "const": "y",
+          "description": "The Y chromosome.",
+          "type": "string"
+        },
+        {
+          "const": "unknown",
+          "description": "An unknown chromosome, written ?.",
+          "type": "string"
+        }
+      ]
+    },
+    "NcbiGeneId": {
+      "description": "A positive NCBI Gene identifier in canonical decimal text.",
+      "pattern": "^(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0})$",
+      "type": "string"
+    },
+    "PanelAlteration": {
+      "description": "One exact change to a gene, in BioData's canonical alteration text, such as `BRAF V600E`. A named HLA group, such as `HLA-B*57`, covers several alleles, and a test looks for them as one. The pattern is looser than the reader, which refuses a codon, a kind of change, an unknown or ambiguous part, and any other spelling.",
+      "pattern": "^[A-Za-z][A-Za-z0-9-]*[ *][^?(=]*[^?(= ]$",
+      "type": "string"
+    },
+    "PanelBands": {
+      "additionalProperties": false,
+      "description": "A stretch of one chromosome, in ISCN's chromosomes, arms and bands.\n\nThe same arm at both ends is the whole arm, and the short arm to the long arm is the whole\nchromosome. The ends stay in the source's order, which is not checked. Frozen.",
+      "properties": {
+        "chromosome": {
+          "$ref": "#/$defs/IscnChromosome",
+          "description": "The chromosome, never an unknown one."
+        },
+        "first": {
+          "$ref": "#/$defs/SiteKind",
+          "description": "Where the stretch starts: a band, an arm, the end of an arm, or the centromere."
+        },
+        "last": {
+          "$ref": "#/$defs/SiteKind",
+          "description": "Where the stretch ends, included."
+        }
+      },
+      "required": [
+        "chromosome",
+        "first",
+        "last"
+      ],
+      "type": "object"
+    },
+    "PanelExactChange": {
+      "additionalProperties": false,
+      "description": "One exact change, with the transcript it is numbered along. Growable.",
+      "properties": {
+        "change": {
+          "$ref": "#/$defs/PanelAlteration",
+          "description": "The change and its gene."
+        },
+        "transcript": {
+          "$ref": "#/$defs/Stated_TranscriptReference",
+          "description": "The transcript the change is numbered along. Without it, a change to the DNA may name different bases in different transcripts. A protein change or a star allele often has none stated."
+        }
+      },
+      "required": [
+        "change",
+        "transcript"
+      ],
+      "type": "object"
+    },
+    "PanelExtent": {
+      "description": "How much of a gene a panel reads. An extension point.",
+      "enum": [
+        "whole_gene",
+        "coding_exons",
+        "part_not_named"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " The whole gene, with its introns.",
+        " Every coding exon.",
+        " Only part of the gene, and the source does not say which part."
+      ],
+      "x-enum-open": true
+    },
+    "PanelGene": {
+      "additionalProperties": false,
+      "description": "A gene, with how much of it a panel reads. Growable.",
+      "properties": {
+        "extent": {
+          "$ref": "#/$defs/Stated_PanelExtent",
+          "description": "How much of the gene is read. A gene listed with no word on this is not stated, never the whole gene."
+        },
+        "gene": {
+          "$ref": "#/$defs/SymbolGeneRef",
+          "description": "The gene's symbol, with any identifiers known for it."
+        }
+      },
+      "required": [
+        "gene",
+        "extent"
+      ],
+      "type": "object"
+    },
+    "PanelGenePart": {
+      "additionalProperties": false,
+      "description": "A named part of a gene that is no exon. Growable.",
+      "properties": {
+        "gene": {
+          "$ref": "#/$defs/SymbolGeneRef",
+          "description": "The gene's symbol, with any identifiers known for it."
+        },
+        "part": {
+          "$ref": "#/$defs/PanelPart",
+          "description": "Which part of the gene is read."
+        }
+      },
+      "required": [
+        "gene",
+        "part"
+      ],
+      "type": "object"
+    },
+    "PanelPart": {
+      "description": "A part of a gene that is no exon. An extension point.",
+      "oneOf": [
+        {
+          "const": "promoter",
+          "description": "The promoter.",
+          "type": "string"
+        },
+        {
+          "const": "five_prime_utr",
+          "description": "The untranslated region before the coding sequence.",
+          "type": "string"
+        },
+        {
+          "const": "three_prime_utr",
+          "description": "The untranslated region after the coding sequence.",
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A part this list does not name, in the source's words.",
+          "properties": {
+            "other": {
+              "$ref": "#/$defs/Text",
+              "description": "A part this list does not name, in the source's words."
+            }
+          },
+          "required": [
+            "other"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "PanelPartner": {
+      "description": "What a rearranged gene is joined to. Frozen.",
+      "oneOf": [
+        {
+          "const": "any_gene",
+          "description": "Any gene, known or not.",
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "description": "This gene. The pair has no order.",
+          "properties": {
+            "gene": {
+              "$ref": "#/$defs/SymbolGeneRef",
+              "description": "This gene. The pair has no order."
+            }
+          },
+          "required": [
+            "gene"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "PanelProtein": {
+      "additionalProperties": false,
+      "description": "A protein a panel looks for. Growable.",
+      "properties": {
+        "accession": {
+          "$ref": "#/$defs/Stated_UniProtAcc",
+          "description": "The protein's UniProt accession."
+        },
+        "name": {
+          "$ref": "#/$defs/Text",
+          "description": "The protein's name, as the source writes it."
+        }
+      },
+      "required": [
+        "name",
+        "accession"
+      ],
+      "type": "object"
+    },
+    "PanelRearrangedGene": {
+      "additionalProperties": false,
+      "description": "A gene rearranged with any partner, or a definite pair of genes. Growable.",
+      "properties": {
+        "gene": {
+          "$ref": "#/$defs/SymbolGeneRef",
+          "description": "The rearranged gene, or either gene of a definite pair."
+        },
+        "partner": {
+          "$ref": "#/$defs/Stated_PanelPartner",
+          "description": "What the gene is joined to. A list that names only the gene does not promise any partner."
+        }
+      },
+      "required": [
+        "gene",
+        "partner"
+      ],
+      "type": "object"
+    },
+    "PanelScore": {
+      "description": "A score for the whole sample. An extension point.",
+      "oneOf": [
+        {
+          "const": "microsatellite_instability",
+          "description": "Microsatellite instability.",
+          "type": "string"
+        },
+        {
+          "const": "tumor_mutational_burden",
+          "description": "Tumor mutational burden.",
+          "type": "string"
+        },
+        {
+          "const": "homologous_recombination_deficiency",
+          "description": "Homologous recombination deficiency.",
+          "type": "string"
+        },
+        {
+          "const": "genomic_loss_of_heterozygosity",
+          "description": "Genomic loss of heterozygosity.",
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A score this list does not name, in the source's words.",
+          "properties": {
+            "other": {
+              "$ref": "#/$defs/Text",
+              "description": "A score this list does not name, in the source's words."
+            }
+          },
+          "required": [
+            "other"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "PanelStretch": {
+      "additionalProperties": false,
+      "description": "A run of one gene's numbered exons, introns or codons. Exons 2 and 4 without exon 3 are two\ntargets. Frozen.",
+      "properties": {
+        "first": {
+          "$ref": "#/$defs/Position1",
+          "description": "The first number, counted from one."
+        },
+        "gene": {
+          "$ref": "#/$defs/SymbolGeneRef",
+          "description": "The gene's symbol, with any identifiers known for it."
+        },
+        "last": {
+          "$ref": "#/$defs/Position1",
+          "description": "The last number, included."
+        },
+        "transcript": {
+          "$ref": "#/$defs/Stated_TranscriptReference",
+          "description": "The transcript the numbers count along. Without it, a number may name different bases in different transcripts."
+        }
+      },
+      "required": [
+        "gene",
+        "transcript",
+        "first",
+        "last"
+      ],
+      "type": "object"
+    },
+    "Position1": {
+      "description": "A positive one-based position, without an assembly or biological meaning.",
+      "format": "uint32",
+      "maximum": 4294967295,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "SiteKind": {
+      "description": "A chromosome band, arm, terminal, centromere or unknown location.",
+      "oneOf": [
+        {
+          "const": "unknown",
+          "description": "An unknown breakpoint, written ?.",
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A numbered band on an arm.",
+          "properties": {
+            "band": {
+              "description": "A numbered band on an arm.",
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "$ref": "#/$defs/Arm"
+                },
+                {
+                  "$ref": "#/$defs/Band"
+                }
+              ],
+              "type": "array"
+            }
+          },
+          "required": [
+            "band"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "An arm with no known band.",
+          "properties": {
+            "arm": {
+              "$ref": "#/$defs/Arm",
+              "description": "An arm with no known band."
+            }
+          },
+          "required": [
+            "arm"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "The terminal end of an arm.",
+          "properties": {
+            "terminal": {
+              "$ref": "#/$defs/Arm",
+              "description": "The terminal end of an arm."
+            }
+          },
+          "required": [
+            "terminal"
+          ],
+          "type": "object"
+        },
+        {
+          "const": "centromere",
+          "description": "The centromere, written cen.",
+          "type": "string"
+        }
+      ]
+    },
+    "Stated_PanelExtent": {
+      "description": "What a source states about one part, or that it does not state it.\n\nThe part is always written, as `\"not_stated\"` or `{\"stated\": ...}`. A document that leaves\nthe part out is refused, and there is no default, so nothing fills a silence in.\nFrozen: a source either states a part or does not.",
+      "oneOf": [
+        {
+          "const": "not_stated",
+          "description": "The source says nothing about this part.",
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "description": "The source states this.",
+          "properties": {
+            "stated": {
+              "$ref": "#/$defs/PanelExtent",
+              "description": "The source states this."
+            }
+          },
+          "required": [
+            "stated"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Stated_PanelPartner": {
+      "description": "What a source states about one part, or that it does not state it.\n\nThe part is always written, as `\"not_stated\"` or `{\"stated\": ...}`. A document that leaves\nthe part out is refused, and there is no default, so nothing fills a silence in.\nFrozen: a source either states a part or does not.",
+      "oneOf": [
+        {
+          "const": "not_stated",
+          "description": "The source says nothing about this part.",
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "description": "The source states this.",
+          "properties": {
+            "stated": {
+              "$ref": "#/$defs/PanelPartner",
+              "description": "The source states this."
+            }
+          },
+          "required": [
+            "stated"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Stated_TranscriptReference": {
+      "description": "What a source states about one part, or that it does not state it.\n\nThe part is always written, as `\"not_stated\"` or `{\"stated\": ...}`. A document that leaves\nthe part out is refused, and there is no default, so nothing fills a silence in.\nFrozen: a source either states a part or does not.",
+      "oneOf": [
+        {
+          "const": "not_stated",
+          "description": "The source says nothing about this part.",
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "description": "The source states this.",
+          "properties": {
+            "stated": {
+              "$ref": "#/$defs/TranscriptReference",
+              "description": "The source states this."
+            }
+          },
+          "required": [
+            "stated"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Stated_UniProtAcc": {
+      "description": "What a source states about one part, or that it does not state it.\n\nThe part is always written, as `\"not_stated\"` or `{\"stated\": ...}`. A document that leaves\nthe part out is refused, and there is no default, so nothing fills a silence in.\nFrozen: a source either states a part or does not.",
+      "oneOf": [
+        {
+          "const": "not_stated",
+          "description": "The source says nothing about this part.",
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "description": "The source states this.",
+          "properties": {
+            "stated": {
+              "$ref": "#/$defs/UniProtAcc",
+              "description": "The source states this."
+            }
+          },
+          "required": [
+            "stated"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Strand": {
+      "description": "Source-stated forward or reverse strand.",
+      "enum": [
+        "+",
+        "-"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Forward strand.",
+        " Reverse strand."
+      ],
+      "x-enum-open": true
+    },
+    "SymbolGeneRef": {
+      "additionalProperties": false,
+      "description": "One gene label and the publisher identifiers known for it.",
+      "properties": {
+        "ensembl_gene_id": {
+          "anyOf": [
+            {
+              "pattern": "^ENSG[0-9]{11}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Unversioned Ensembl gene accession in `ENSG` followed by eleven digits."
+        },
+        "hgnc_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/HgncId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "HGNC gene identifier in `HGNC:<number>` form."
+        },
+        "label": {
+          "$ref": "#/$defs/GeneSymbol",
+          "description": "Gene symbol supplied by the source."
+        },
+        "ncbi_gene_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NcbiGeneId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Positive numeric NCBI Gene identifier."
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "type": "object"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "TranscriptReference": {
+      "description": "A RefSeq (NM_, NR_, XM_, XR_) or Ensembl (ENST) transcript with or without its version, or an LRG transcript, which has no version.",
+      "pattern": "^(?:(?:N[MR]|X[MR])_(?:[0-9]{6}|(?!000)[0-9]{9})(?:\\.(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0}))?|ENST[0-9]{11}(?:\\.(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0}))?|LRG_0*(?:0|(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0}))t0*(?:0|(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})))$",
+      "type": "string"
+    },
+    "UniProtAcc": {
+      "description": " A whole UniProt base accession, without an isoform suffix.",
+      "pattern": "^([OPQ][0-9][A-Z0-9]{3}[0-9]|[A-NR-Z][0-9]([A-Z][A-Z0-9]{2}[0-9]){1,2})$",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.panel-subject/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What a target is on. Only the part named here is looked at. An extension point.",
+  "oneOf": [
+    {
+      "additionalProperties": false,
+      "description": "A gene, with how much of it is read.",
+      "properties": {
+        "gene": {
+          "$ref": "#/$defs/PanelGene",
+          "description": "A gene, with how much of it is read."
+        }
+      },
+      "required": [
+        "gene"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "Some of a gene's exons.",
+      "properties": {
+        "exons": {
+          "$ref": "#/$defs/PanelStretch",
+          "description": "Some of a gene's exons."
+        }
+      },
+      "required": [
+        "exons"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "Some of a gene's introns, as a list of rearrangements may name them.",
+      "properties": {
+        "introns": {
+          "$ref": "#/$defs/PanelStretch",
+          "description": "Some of a gene's introns, as a list of rearrangements may name them."
+        }
+      },
+      "required": [
+        "introns"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "Some of a gene's codons.",
+      "properties": {
+        "codons": {
+          "$ref": "#/$defs/PanelStretch",
+          "description": "Some of a gene's codons."
+        }
+      },
+      "required": [
+        "codons"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "One exact change, and nothing else at its position.",
+      "properties": {
+        "exact_change": {
+          "$ref": "#/$defs/PanelExactChange",
+          "description": "One exact change, and nothing else at its position."
+        }
+      },
+      "required": [
+        "exact_change"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "A named part of a gene that is no exon, such as its promoter.",
+      "properties": {
+        "gene_part": {
+          "$ref": "#/$defs/PanelGenePart",
+          "description": "A named part of a gene that is no exon, such as its promoter."
+        }
+      },
+      "required": [
+        "gene_part"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "A stretch of positions, zero-based and half-open, on a stated build.",
+      "properties": {
+        "positions": {
+          "additionalProperties": false,
+          "description": "A stretch of positions, zero-based and half-open, on a stated build.",
+          "properties": {
+            "build": {
+              "$ref": "#/$defs/Build",
+              "description": "The assembly the positions are counted on."
+            },
+            "chromosome": {
+              "$ref": "#/$defs/Chromosome",
+              "description": "The primary chromosome that holds the positions."
+            },
+            "span": {
+              "additionalProperties": false,
+              "description": "Zero-based half-open bounds that hold at least one position.",
+              "properties": {
+                "end": {
+                  "description": "Zero-based interbase end offset, excluded from the span.",
+                  "format": "uint32",
+                  "maximum": 4294967295,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "start": {
+                  "description": "Zero-based interbase start offset, included in the span.",
+                  "format": "uint32",
+                  "maximum": 4294967295,
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "start",
+                "end"
+              ],
+              "type": "object"
+            },
+            "strand": {
+              "$ref": "#/$defs/Strand",
+              "description": "The direction the source states, left out when it states none."
+            }
+          },
+          "required": [
+            "build",
+            "chromosome",
+            "span"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "positions"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "A gene rearranged with any partner, or a definite pair of genes.",
+      "properties": {
+        "rearranged_gene": {
+          "$ref": "#/$defs/PanelRearrangedGene",
+          "description": "A gene rearranged with any partner, or a definite pair of genes."
+        }
+      },
+      "required": [
+        "rearranged_gene"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "A stretch of chromosome bands, a whole arm or a whole chromosome.",
+      "properties": {
+        "bands": {
+          "$ref": "#/$defs/PanelBands",
+          "description": "A stretch of chromosome bands, a whole arm or a whole chromosome."
+        }
+      },
+      "required": [
+        "bands"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "The product of a gene, such as a stain reads, by the name the source gives it.",
+      "properties": {
+        "protein": {
+          "$ref": "#/$defs/PanelProtein",
+          "description": "The product of a gene, such as a stain reads, by the name the source gives it."
+        }
+      },
+      "required": [
+        "protein"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "A score for the whole sample, which is on no gene.",
+      "properties": {
+        "score": {
+          "$ref": "#/$defs/PanelScore",
+          "description": "A score for the whole sample, which is on no gene."
+        }
+      },
+      "required": [
+        "score"
+      ],
+      "type": "object"
+    }
+  ],
+  "title": "PanelSubject"
+}

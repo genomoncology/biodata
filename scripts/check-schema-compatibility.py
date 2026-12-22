@@ -75,6 +75,10 @@ def public_schema_types(doc, require_record_schemas=False):
         "ArticleIndexing": ["ArticleIndexing<Box<[biodata::Text]>>"],
         "SourceIdentifier": ["SourceIdentifier<biodata::Text>", "SourceIdentifier<i64>", "SourceIdentifier<std::num::NonZeroU64>"],
         "Protein": ["Protein<biodata::UniProtAcc>", "Protein<biodata::UniProtIsoform>"],
+        "Stated": ["Stated<" + part + ">" for part in [
+            "biodata::Fraction", "biodata::PanelEnd", "biodata::PanelExtent", "biodata::PanelMethod",
+            "biodata::PanelPartner", "biodata::PartialDate", "biodata::Text",
+            "biodata::TranscriptReference", "biodata::UniProtAcc", "Box<[biodata::PanelSample]>"]],
         "WithUnit": ["WithUnit<biodata::FiniteNumber>", "WithUnit<biodata::FiniteNumber,biodata::FaersAgeUnit>"],
     }
     names = []
