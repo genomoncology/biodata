@@ -18,20 +18,20 @@ BioData has no such type. The GTR records in `crates/biodata/src/diagnostic/gtr.
 
 | Part | What it can say |
 |---|---|
-| Kind of change | small change, copy number, rearrangement, expression, methylation, chromosome change, drug-metabolism genotype, or a score for the whole sample |
-| What it is on | a gene; a gene's exons or codons on a named transcript; a named part that is no exon, such as a promoter; a stretch of positions with its build; one gene rearranged with any partner; a definite pair of genes; a stretch of chromosome bands; a protein; or, for a whole-sample score, the score's name |
-| How much of the gene | the whole gene, its coding exons, or only what is listed |
+| Kind of change | small change, copy gain, copy loss, copy number with no direction stated, exon skipping, rearrangement, expression, methylation, chromosome change, drug-metabolism genotype, or a score for the whole sample |
+| What it is on | a gene; a gene's exons or codons, with their transcript when the source names one; one exact change, held in BioData's own alteration value; a named part that is no exon, such as a promoter; a stretch of positions with its build; one gene rearranged with any partner; a definite pair of genes; a stretch of chromosome bands; a protein; or, for a whole-sample score, the score's name |
+| How much of the gene | the whole gene, its coding exons, or only part of it with no word on which part |
 | Method | such as sequencing or a stain, with the antibody clone |
 | Detection limit | the lowest detectable fraction |
 
-**The sample** states what it is and what a result on it speaks for: tumor tissue, tumor DNA in blood, blood or marrow of a blood cancer, or a sample taken for inherited changes. A panel run on one doesn't speak for another.
+**The sample** states what it is and what a result on it speaks for: tumor tissue, tumor DNA in blood, blood or marrow of a blood cancer, or a sample taken for inherited changes. A panel run on one doesn't speak for another. Every target is read on every sample the panel lists; a product that reads fewer genes in normal tissue than in tumor is two panel versions.
 
 **Not stated.** Every part a source may leave out can say so, and it reads and writes as such. No reader or constructor fills it in, and no default stands for it. A gene listed with no word on how much of it is read says "not stated", never "whole gene".
 
 **Refused,** each with a stable code:
 
 - a target whose kind and subject don't fit, such as a stain on a stretch of positions;
-- exons or codons with no transcript, and a range that runs backwards;
+- an exon or codon range that runs backwards;
 - positions with no build;
 - a panel with no targets, unless it says that it has no fixed list, as a test made for one patient does;
 - the same target twice;
@@ -56,7 +56,7 @@ If another type doesn't fit, stop and tell the ticket's owner.
 
 ## Proof
 
-- Tests, written first, with **made-up laboratories, panels and gene lists**: a long gene list with nothing said about how much is read; a panel with exons, codons and positions; a stain with its clone; two panels alike in everything but the sample; a panel with no fixed list; and each refusal beside its nearest valid neighbor.
+- Tests, written first, with **made-up laboratories, panels and gene lists**: a long gene list with nothing said about how much is read; a panel with exons, codons and positions; exons with a transcript, and with none stated; a panel that reports copy gains only; a gene read only in part; a test for one exact change; a stain with its clone; two panels alike in everything but the sample; a panel with no fixed list; and each refusal beside its nearest valid neighbor.
 - Each reads from JSON, writes back the same bytes, and matches its published schema and TypeScript declaration.
 - "Not stated" survives the round trip for every part that can say it.
 - The full `relay ticket check` gate passes on the pushed commit.
