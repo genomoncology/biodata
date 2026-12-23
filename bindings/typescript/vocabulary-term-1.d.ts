@@ -7,6 +7,8 @@ export type VocabularyTerm = {
   "apart"?: Array<string>;
   /** The term's one name or code, compared exactly. No other term of the vocabulary has it. */
   "id": string;
+  /** Other names, for finding the term by words alone. Two terms may share one. */
+  "other_names"?: Array<string>;
   /** The ids of the wider terms right above this one. There may be several. */
   "parents"?: Array<string>;
 };

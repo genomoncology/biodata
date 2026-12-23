@@ -19,6 +19,8 @@ errors! {
     VocabularyIdEmpty => "vocabulary.id.empty",
     /// Two of a vocabulary's terms have one id.
     VocabularyIdRepeated => "vocabulary.id.repeated",
+    /// A vocabulary's term has an other name that is empty or only white space.
+    VocabularyOtherNameBlank => "vocabulary.other_name.blank",
     /// A vocabulary's term has a parent that is not in the vocabulary.
     VocabularyParentUnknown => "vocabulary.parent.unknown",
     /// A vocabulary's term is apart from one that is not in the vocabulary.

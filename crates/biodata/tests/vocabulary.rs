@@ -6,7 +6,7 @@
 )]
 use biodata::{Vocabulary, VocabularyTerm};
 use proptest::{prelude::*, sample::Index};
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 /// For each term, whether each other one is above it, and whether it is apart.
 type Links = Vec<Vec<(bool, bool)>>;
@@ -52,7 +52,70 @@ fn walk<'a>(terms: &'a [VocabularyTerm], from: &'a str) -> BTreeSet<&'a str> {
     found
 }
 
+/// Words as written, and in small letters as Postgres 17 and 18 give them with `pg_c_utf8`.
+const WORDS: [(&str, &str); 17] = [
+    ("Fern", "fern"),
+    ("fern", "fern"),
+    (" FERN", "fern"),
+    ("fern\u{a0}\t", "fern"),
+    ("Tree fern", "tree fern"),
+    ("tree  fern", "tree  fern"),
+    ("Tree-Fern", "tree-fern"),
+    ("Ö", "ö"),
+    ("ö", "ö"),
+    ("ß", "ß"),
+    ("ẞ", "ß"),
+    ("SS", "ss"),
+    ("İ", "i"),
+    ("I", "i"),
+    ("ΟΣ", "οσ"),
+    ("ος", "ος"),
+    ("\u{212a}", "k"),
+];
+
+/// Terms whose ids and other names are all from `WORDS`, each kept as its place there.
+fn worded() -> impl Strategy<Value = Vec<(usize, Vec<usize>)>> {
+    let ids = proptest::sample::subsequence((0..WORDS.len()).collect::<Vec<_>>(), 0..8);
+    let names = proptest::collection::vec(proptest::collection::vec(0..WORDS.len(), 0..5), 8);
+    (ids.prop_shuffle(), names).prop_map(|(ids, names)| ids.into_iter().zip(names).collect())
+}
+
+/// What a plain loop over the list finds for words in small letters.
+fn meant(terms: &[(usize, Vec<usize>)], small: &str) -> BTreeSet<&'static str> {
+    let means = |place: &usize| WORDS[*place].1 == small;
+    let id = |term: &(usize, Vec<usize>)| WORDS[term.0].0;
+    let own: BTreeSet<_> = terms.iter().filter(|term| means(&term.0)).map(id).collect();
+    if !own.is_empty() {
+        return own;
+    }
+    terms
+        .iter()
+        .filter(|term| term.1.iter().any(means))
+        .map(id)
+        .collect()
+}
+
 proptest! {
+    #[test]
+    fn words_mean_what_a_plain_loop_finds(terms in worded()) {
+        let list: Vec<_> = terms.iter().map(|(id, names)| {
+            let mut term = VocabularyTerm::new(WORDS[*id].0.into());
+            term.other_names = names.iter().map(|name| WORDS[*name].0.into()).collect();
+            term
+        }).collect();
+        let vocabulary = Vocabulary::new(&list).map_err(|refusal| TestCaseError::fail(refusal.to_string()))?;
+        for (words, small) in WORDS {
+            let expected: Vec<_> = meant(&terms, small).into_iter().collect();
+            prop_assert_eq!(vocabulary.named(words), expected, "{}", words);
+        }
+        let used = terms.iter().flat_map(|(id, names)| names.iter().chain([id]));
+        let expected: BTreeMap<_, Vec<_>> = used.map(|place| {
+            let small = WORDS[*place].1;
+            (small, meant(&terms, small).into_iter().collect())
+        }).collect();
+        prop_assert_eq!(vocabulary.names().collect::<Vec<_>>(), expected.into_iter().collect::<Vec<_>>());
+    }
+
     #[test]
     fn the_answers_agree_with_a_plain_walk(
         terms in sound(0),
@@ -81,7 +144,8 @@ proptest! {
         mut terms in sound(1),
         at in any::<Index>(),
         other in any::<Index>(),
-        fault in 0..6,
+        fault in 0..7,
+        blank in proptest::sample::select(vec!["", " ", "\t\u{a0}"]),
     ) {
         let (at, other) = (at.index(terms.len()), other.index(terms.len()));
         let own = terms[at].id.clone();
@@ -111,6 +175,11 @@ proptest! {
                 add(&mut terms[at].apart, &own);
                 "vocabulary.apart.itself"
             }
+            5 => {
+                add(&mut terms[at].other_names, "name");
+                add(&mut terms[at].other_names, blank);
+                "vocabulary.other_name.blank"
+            }
             // Put the term above one that is above it, or above itself.
             _ => {
                 let top = if walk(&terms, &own).contains(&*terms[other].id) { other } else { at };
@@ -126,6 +195,18 @@ proptest! {
         let refusal = Vocabulary::new(&terms).expect_err("a broken vocabulary is refused");
         prop_assert_eq!(refusal.code.code(), code);
         prop_assert!(places.contains(&refusal.position), "{refusal}, and the fault is at {places:?}");
+    }
+}
+
+#[test]
+fn a_term_without_other_names_is_written_as_before() {
+    for text in [
+        r#"{"id":"a"}"#,
+        r#"{"id":"a","parents":["b"],"apart":["c"]}"#,
+        r#"{"id":"a","other_names":["A","d"]}"#,
+    ] {
+        let term: VocabularyTerm = serde_json::from_str(text).unwrap();
+        assert_eq!(serde_json::to_string(&term).unwrap(), text);
     }
 }
 

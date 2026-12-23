@@ -15,6 +15,13 @@
       "description": "The term's one name or code, compared exactly. No other term of the vocabulary has it.",
       "type": "string"
     },
+    "other_names": {
+      "description": "Other names, for finding the term by words alone. Two terms may share one.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
     "parents": {
       "description": "The ids of the wider terms right above this one. There may be several.",
       "items": {

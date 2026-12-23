@@ -14,6 +14,8 @@ use serde_json::{Value, json};
 
 const NAMES: &[&str] = &["Name", "Answer", "Written back as", "Says"];
 const TERMS: &[&str] = &["Term", "Above it", "Apart from"];
+const NAMED_TERMS: &[&str] = &["Term", "Other names"];
+const WORDS: &[&str] = &["Words", "Terms"];
 const QUESTIONS: &[&str] = &["Question", "Answer"];
 const KINDS: &[&str] = &["No.", "Kind", "What it means"];
 const COVERS: &[&str] = &["Looked for", "All of this too?", "Answer", "Why", "Source"];
@@ -76,13 +78,17 @@ fn page(name: &str, text: &str) {
             .collect();
         match heading.as_slice() {
             NAMES => names(&rows),
-            TERMS => {
+            TERMS | NAMED_TERMS => {
                 assert_eq!(unused, None, "no table asks about this vocabulary");
                 terms = rows.iter().map(|(cells, at)| term(cells, at)).collect();
                 unused = Some(at);
             }
             QUESTIONS => {
                 questions(&terms, &rows, &at);
+                unused = None;
+            }
+            WORDS => {
+                words(&terms, &rows, &at);
                 unused = None;
             }
             REFUSED => {
@@ -125,8 +131,15 @@ fn term(cells: &[&str], at: &str) -> VocabularyTerm {
         "no name" => "".into(),
         id => code(id, at).into(),
     });
-    term.parents = list(cells[1], "nothing");
-    term.apart = list(cells[2], "nobody has said");
+    match cells[1..] {
+        ["only a space"] => term.other_names = [" ".into()].into(),
+        [names] => term.other_names = list(names, "none"),
+        [above, apart] => {
+            term.parents = list(above, "nothing");
+            term.apart = list(apart, "nobody has said");
+        }
+        _ => panic!("two or three cells at {at}"),
+    }
     term
 }
 
@@ -141,6 +154,18 @@ fn questions(terms: &[VocabularyTerm], rows: &[Cells], at: &str) {
             "{question} The page says {page}, and the code says {code}, at {at}"
         );
     }
+}
+
+/// Checks a table of every name a vocabulary has, which `named` answers for in the same way.
+fn words(terms: &[VocabularyTerm], rows: &[Cells], at: &str) {
+    let vocabulary = Vocabulary::new(terms).unwrap();
+    let written = |(words, ids): (&str, Vec<&str>)| {
+        assert_eq!(vocabulary.named(words), ids, "{words} at {at}");
+        [format!("`{words}`"), format!("`{}`", ids.join("`, `"))]
+    };
+    let code: Vec<_> = vocabulary.names().map(written).collect();
+    let page: Vec<_> = rows.iter().map(|(cells, _)| cells.as_slice()).collect();
+    assert_eq!(page, code, "the page, then the code, at {at}");
 }
 
 /// The code's answer, in the page's words.
@@ -168,6 +193,10 @@ fn answer(vocabulary: &Vocabulary, question: &str, at: &str) -> String {
         text
     };
     match (words.join("_").as_str(), ids.as_slice()) {
+        ("What does _ mean?", [words]) => match vocabulary.named(words).join("`, `").as_str() {
+            "" => "nothing".to_owned(),
+            ids => format!("`{ids}`"),
+        },
         ("Is _ known?", [id]) => said(Some(vocabulary.knows(id))).to_owned(),
         ("Is _ a kind of _?", [id, wider]) => said(vocabulary.is_a(id, wider)).to_owned(),
         ("The rule asks for _. Is _ apart?", [asked, has]) => {

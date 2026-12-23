@@ -2,6 +2,7 @@
 //!
 //! The page `specs/vocabularies.md` shows every answer and every refusal.
 use crate::Error;
+use std::collections::BTreeMap;
 
 crate::serde_object::object_record! {
     /// One term of a vocabulary, as a consumer lists it. Growable.
@@ -24,6 +25,12 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
         pub apart: Box<[Box<str>]>,
+        /// Other names, for finding the term by words alone. Two terms may share one.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "<[_]>::is_empty")
+        )]
+        pub other_names: Box<[Box<str>]>,
     }
 }
 
@@ -47,6 +54,21 @@ impl std::error::Error for VocabularyRefusal {}
 /// A checked set of terms that answers what is above, under and apart from each. Frozen.
 ///
 /// It holds every term above and under each term, so it suits trees that are wide and not deep.
+///
+/// # Small letters
+///
+/// [`named`](Self::named) and [`names`](Self::names) drop the white space (Unicode `White_Space`)
+/// around the words, and give each character its own small letter, whatever stands beside it. `Ö`
+/// becomes `ö`, `İ` a plain `i`, the Kelvin sign `k`, and `Σ` always `σ`. `ß` and `ς` stay.
+///
+/// Postgres 17 and later do the same in a UTF-8 database:
+///
+/// ```sql
+/// regexp_replace(lower(words COLLATE pg_c_utf8), '^\s+|\s+$', '', 'g')
+/// ```
+///
+/// Every character was compared. The two differ only on capitals newer than the server's Unicode,
+/// such as Garay and Beria Erfe. `pg_unicode_fast` differs on `İ` and on a `Σ` that ends a word.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Vocabulary {
     /// Every id, sorted. A term's number is its place here, and never leaves this type.
@@ -55,11 +77,14 @@ pub struct Vocabulary {
     above: Lists,
     under: Lists,
     apart: Lists,
+    /// Every id and other name in small letters, sorted, and the terms each one means.
+    names: Box<[Box<str>]>,
+    named: Lists,
 }
 
 impl Vocabulary {
-    /// Check a list of terms once. Refuse an empty or repeated id, an id in `parents` or `apart`
-    /// that is not in the list, a term apart from itself, and a loop.
+    /// Check a list of terms once. Refuse an empty or repeated id, a blank other name, an id in
+    /// `parents` or `apart` that is not in the list, a term apart from itself, and a loop.
     pub fn new(terms: &[VocabularyTerm]) -> Result<Self, VocabularyRefusal> {
         let refusal = |code, position| VocabularyRefusal { code, position };
         if let Some(position) = terms.iter().position(|term| term.id.is_empty()) {
@@ -72,6 +97,11 @@ impl Vocabulary {
         let repeated = pairs.filter(|(one, next)| one.0 == next.0);
         if let Some(position) = repeated.map(|(_, next)| next.1).min() {
             return Err(refusal(Error::VocabularyIdRepeated, position));
+        }
+        let mut names = terms.iter().map(|term| term.other_names.iter());
+        if let Some(position) = names.position(|mut names| names.any(|name| name.trim().is_empty()))
+        {
+            return Err(refusal(Error::VocabularyOtherNameBlank, position));
         }
 
         let mut parents = vec![Vec::new(); terms.len()];
@@ -107,11 +137,14 @@ impl Vocabulary {
                 }
             }
         }
+        let (names, named): (Vec<_>, Vec<_>) = meanings(&ids, terms).into_iter().unzip();
         Ok(Self {
             ids: ids.into_iter().map(|(id, _)| id.into()).collect(),
             above: Lists::new(&above),
             under: Lists::new(&under),
             apart: Lists::new(&apart),
+            names: names.into(),
+            named: Lists::new(&named),
         })
     }
 
@@ -144,19 +177,68 @@ impl Vocabulary {
         (!list.is_empty()).then(|| list.binary_search(&has).is_ok())
     }
 
+    /// The terms these words mean, sorted by id: those whose id they are, or else those with that
+    /// other name. Empty when nobody knows the words.
+    ///
+    /// Capitals and outer white space don't count, as [the type](Self#small-letters) says exactly.
+    pub fn named(&self, words: &str) -> Vec<&str> {
+        let place = self.names.binary_search(&small(words));
+        place.map_or_else(|_| Vec::new(), |place| self.listed(self.named.of(place)))
+    }
+
+    /// Every id and other name in small letters, sorted, with what `named` answers for it.
+    pub fn names(&self) -> impl Iterator<Item = (&str, Vec<&str>)> {
+        let names = self.names.iter().zip(0..);
+        names.map(|(name, place)| (&**name, self.listed(self.named.of(place))))
+    }
+
     fn number(&self, id: &str) -> Option<usize> {
         self.ids.binary_search_by(|other| (**other).cmp(id)).ok()
     }
 
     fn reached(&self, lists: &Lists, ids: impl IntoIterator<Item = impl AsRef<str>>) -> Vec<&str> {
         let known = ids.into_iter().filter_map(|id| self.number(id.as_ref()));
-        let numbers = sorted(known.flat_map(|number| lists.of(number)).copied().collect());
+        self.listed(&sorted(
+            known.flat_map(|number| lists.of(number)).copied().collect(),
+        ))
+    }
+
+    fn listed(&self, numbers: &[usize]) -> Vec<&str> {
         let ids = numbers.iter().filter_map(|number| self.ids.get(*number));
         ids.map(|id| &**id).collect()
     }
 }
 
-/// One sorted list of numbers for each term, end to end.
+/// The words without outer white space, and each character as its own small letter.
+fn small(words: &str) -> Box<str> {
+    let letters = words.trim().chars();
+    // Only `İ` has more than one: an `i` and a dot above it, which Postgres leaves out.
+    letters.filter_map(|c| c.to_lowercase().next()).collect()
+}
+
+/// Every id and other name in small letters, with the numbers of the terms it means. An id wins.
+fn meanings(ids: &[(&str, usize)], terms: &[VocabularyTerm]) -> BTreeMap<Box<str>, Vec<usize>> {
+    let (mut own, mut other) = (BTreeMap::new(), BTreeMap::new());
+    for ((id, _), number) in ids.iter().zip(0..) {
+        let numbers: &mut Vec<_> = own.entry(small(id)).or_default();
+        numbers.push(number);
+    }
+    for ((_, position), number) in ids.iter().zip(0..) {
+        let term = terms.get(*position).into_iter();
+        let names = term.flat_map(|term| &term.other_names);
+        for name in names.map(|name| small(name)) {
+            let numbers: &mut Vec<_> = other.entry(name).or_default();
+            numbers.push(number);
+        }
+    }
+    other.retain(|name, _| !own.contains_key(name));
+    // The numbers came in order, so the same name twice on one term stands side by side.
+    other.values_mut().for_each(Vec::dedup);
+    own.append(&mut other);
+    own
+}
+
+/// One sorted list of numbers for each term, or for each name, end to end.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 struct Lists {
     ends: Box<[usize]>,

@@ -3,7 +3,7 @@
 Each page here answers plain questions about one kind of value. Its tables are the tests: `crates/biodata/tests/specs.rs` runs every row of every page, this one too.
 
 - [Alteration names](alteration-names.md)
-- [Vocabularies](vocabularies.md): terms, and what is above, under and apart from them
+- [Vocabularies](vocabularies.md): terms, what is above, under and apart from them, and their other names
 - [Kinds of change](kinds-of-change.md): which kinds a test for one covers, and which can be the same change
 
 ## Read a page
@@ -31,7 +31,7 @@ Make up the example, or use a well-known public name. Copy none from a licensed 
 ### To the page of vocabularies
 
 1. Keep the headings and the wording of each question as they are. Put every term in backticks, and a comma between terms in a list.
-2. A table of questions is about the last vocabulary above it. So is a table that says why one is refused.
+2. A table of questions is about the last vocabulary above it. So is a table that says why one is refused, or lists every name.
 3. A question can use a term the vocabulary doesn't have. The answer then has to say so.
 
 ### To the page of kinds of change

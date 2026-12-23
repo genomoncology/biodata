@@ -1,6 +1,6 @@
 # Vocabularies
 
-A vocabulary is a set of terms, and how they relate: which term is wider than which, and which can't stand in for which. This page shows what BioData answers about any vocabulary, and which ones it refuses. The examples are train tickets, made up for this page. BioData itself knows nothing about tickets. It only knows what the table says.
+A vocabulary is a set of terms, and how they relate: which term is wider than which, and which can't stand in for which. A term can have other names too. This page shows what BioData answers about any vocabulary, and which ones it refuses. The examples are train tickets, made up for this page. BioData itself knows nothing about tickets. It only knows what the table says.
 
 Every row below is checked against the code whenever the code changes. If they disagree, the check fails.
 
@@ -116,7 +116,82 @@ To a program, the last two are one answer: neither yes nor no. Question 1 tells 
 | The rule asks for `Bus pass`. Is `Peak ticket` apart? | unknown term |
 | The rule asks for `Peak return`. Is `Bus pass` apart? | unknown term |
 
-## 6. Which vocabularies are refused?
+## 6. What do these words mean?
+
+A term can have other names. Question 6 is the only one that looks at them, and the only one where a capital letter makes no difference. This vocabulary shows how:
+
+| Term | Other names |
+|---|---|
+| `Day ticket` | `One-day ticket`, `Day pass`, `DAY PASS`, `day ticket` |
+| `Day return` | `Day pass` |
+| `Season ticket` | `Railcard`, `Commuter card` |
+| `Railcard` | none |
+| `Plus ticket` | none |
+| `PLUS ticket` | none |
+| `Österlen ticket` | `İzmir ticket`, `Straße ticket`, `ΟΔΟΣ ticket` |
+
+**Capitals and outer spaces don't count.** Nothing else is changed. BioData drops no word, and leaves hyphens, inner spaces and the order of the words alone.
+
+| Question | Answer |
+|---|---|
+| What does `Day ticket` mean? | `Day ticket` |
+| What does `dAY tICKET` mean? | `Day ticket` |
+| What does `commuter card` mean? | `Season ticket` |
+| What does ` commuter card` mean? | `Season ticket` |
+| What does `commuter card ` mean? | `Season ticket` |
+| What does `One-day ticket` mean? | `Day ticket` |
+| What does `One day ticket` mean? | nothing |
+| What does `Commuter  card` mean? | nothing |
+| What does `Card commuter` mean? | nothing |
+| What does `Commuter` mean? | nothing |
+| What does `Bus pass` mean? | nothing |
+
+**A term's own name wins.** `Railcard` is a term, and also another name of `Season ticket`. It means the term. Words that are another name of several terms mean each of them, and so do words that are the names of several terms but for capitals. BioData never chooses.
+
+| Question | Answer |
+|---|---|
+| What does `railcard` mean? | `Railcard` |
+| What does `Day pass` mean? | `Day return`, `Day ticket` |
+| What does `Plus ticket` mean? | `PLUS ticket`, `Plus ticket` |
+
+**Each capital becomes its own small letter,** whatever stands beside it. So `Σ` becomes `σ` at the end of a word too, and never `ς`. `İ` becomes a plain `i`. `ß` is a small letter already, and isn't `ss`.
+
+| Question | Answer |
+|---|---|
+| What does `österlen ticket` mean? | `Österlen ticket` |
+| What does `Osterlen ticket` mean? | nothing |
+| What does `izmir ticket` mean? | `Österlen ticket` |
+| What does `STRAẞE ticket` mean? | `Österlen ticket` |
+| What does `STRASSE ticket` mean? | nothing |
+| What does `οδοσ ticket` mean? | `Österlen ticket` |
+| What does `οδος ticket` mean? | nothing |
+
+**The other questions don't know other names.**
+
+| Question | Answer |
+|---|---|
+| Is `Commuter card` known? | no |
+| Is `day ticket` known? | no |
+| Is `Commuter card` a kind of `Season ticket`? | unknown term |
+
+BioData can also list every name in small letters, each once, with what it means:
+
+| Words | Terms |
+|---|---|
+| `commuter card` | `Season ticket` |
+| `day pass` | `Day return`, `Day ticket` |
+| `day return` | `Day return` |
+| `day ticket` | `Day ticket` |
+| `izmir ticket` | `Österlen ticket` |
+| `one-day ticket` | `Day ticket` |
+| `plus ticket` | `PLUS ticket`, `Plus ticket` |
+| `railcard` | `Railcard` |
+| `season ticket` | `Season ticket` |
+| `straße ticket` | `Österlen ticket` |
+| `österlen ticket` | `Österlen ticket` |
+| `οδοσ ticket` | `Österlen ticket` |
+
+## 7. Which vocabularies are refused?
 
 BioData checks the whole vocabulary once, before it answers anything. If one term is wrong, it refuses all of it, so no question is ever answered from a broken vocabulary.
 
@@ -125,7 +200,7 @@ Each example below is a broken vocabulary, then what BioData says about it:
 - **Refused with** is the reason, as a fixed label that programs use.
 - **Row at fault** counts the rows of the example from 1.
 
-BioData names one fault at a time. It looks first for a missing or repeated name, then for a wrong term in **Above it** or **Apart from**, then for a loop.
+BioData names one fault at a time. It looks first for a missing or repeated name, then for a blank other name, then for a wrong term in **Above it** or **Apart from**, then for a loop.
 
 ### A term has no name
 
@@ -151,6 +226,19 @@ The second one is at fault.
 | Refused with | Row at fault |
 |---|---|
 | `vocabulary.id.repeated` | 3, `Day ticket` |
+
+### Another name is blank
+
+It is empty, or has nothing but spaces.
+
+| Term | Other names |
+|---|---|
+| `Ticket` | none |
+| `Day ticket` | only a space |
+
+| Refused with | Row at fault |
+|---|---|
+| `vocabulary.other_name.blank` | 2, `Day ticket` |
 
 ### The term above isn't in the vocabulary
 
