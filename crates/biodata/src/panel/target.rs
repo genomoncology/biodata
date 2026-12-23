@@ -9,6 +9,8 @@ use crate::{Error, Fraction, Stated, Text};
 /// for itself: it says nothing about the other small changes. `small_insertion` includes a short
 /// duplication, and `small_deletion` includes a deletion that also inserts. `other` holds the
 /// source's words, and nothing may be concluded from it beyond them.
+///
+/// `specs/kinds-of-change.md` says how each kind relates to each other one, and why.
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
@@ -23,8 +25,10 @@ pub enum PanelChange {
     SmallInsertion,
     /// A short deletion, which includes a deletion that also inserts, and no other small change.
     SmallDeletion,
-    /// More copies than normal. It says nothing about losses. A panel that reports both lists both.
+    /// More copies than normal, which includes an amplification. It says nothing about losses. A panel that reports both lists both.
     CopyGain,
+    /// Many more copies than normal of a gene or a longer stretch, where the laboratory sets how many. It says nothing about a smaller gain, or about losses.
+    Amplification,
     /// Fewer copies than normal. It says nothing about gains.
     CopyLoss,
     /// A change in copy number, where the source does not say gain, loss or both.
@@ -45,6 +49,126 @@ pub enum PanelChange {
     WholeSampleScore,
     /// A kind this list does not name, in the source's words. Nothing may be concluded from it beyond those words.
     Other(Text),
+}
+
+impl PanelChange {
+    /// Whether looking for this kind looks for all of the other, so that finding nothing here
+    /// speaks for the other too. When that isn't settled, the answer is no.
+    ///
+    /// Only the kinds are compared. The subject, the method and the detection limit are the
+    /// caller's to compare.
+    pub fn includes(&self, other: &Self) -> bool {
+        match self {
+            Self::SmallChange => matches!(
+                other,
+                Self::SmallChange | Self::SmallInsertion | Self::SmallDeletion
+            ),
+            Self::CopyGain => matches!(other, Self::CopyGain | Self::Amplification),
+            // The same words may stand for a gain or a loss, for RNA or a protein, or for anything.
+            Self::CopyNumberDirectionNotStated | Self::Expression | Self::Other(_) => false,
+            Self::InternalTandemDuplication
+            | Self::SmallInsertion
+            | Self::SmallDeletion
+            | Self::Amplification
+            | Self::CopyLoss
+            | Self::ExonSkipping
+            | Self::Rearrangement
+            | Self::Methylation
+            | Self::ChromosomeChange
+            | Self::Genotype
+            | Self::WholeSampleScore => self == other,
+        }
+    }
+
+    /// Whether one and the same change could rightly be reported as either kind. When that isn't
+    /// settled, the answer is yes. It is the same in both directions.
+    ///
+    /// It is no when one kind only causes the other, or when a test may mistake one for the other.
+    pub fn touches(&self, other: &Self) -> bool {
+        self == other || self.touches_later(other) || other.touches_later(self)
+    }
+
+    // Each pair of kinds that touch stands once, under the kind that is declared first.
+    fn touches_later(&self, other: &Self) -> bool {
+        match self {
+            Self::SmallChange => matches!(
+                other,
+                Self::InternalTandemDuplication
+                    | Self::SmallInsertion
+                    | Self::SmallDeletion
+                    | Self::CopyGain
+                    | Self::CopyLoss
+                    | Self::CopyNumberDirectionNotStated
+                    | Self::ExonSkipping
+                    | Self::Genotype
+            ),
+            Self::InternalTandemDuplication => matches!(
+                other,
+                Self::SmallInsertion
+                    | Self::SmallDeletion
+                    | Self::CopyGain
+                    | Self::CopyNumberDirectionNotStated
+                    | Self::ExonSkipping
+                    | Self::Rearrangement
+                    | Self::Genotype
+            ),
+            Self::SmallInsertion => matches!(
+                other,
+                Self::SmallDeletion
+                    | Self::CopyGain
+                    | Self::CopyNumberDirectionNotStated
+                    | Self::ExonSkipping
+                    | Self::Genotype
+            ),
+            Self::SmallDeletion => matches!(
+                other,
+                Self::CopyLoss
+                    | Self::CopyNumberDirectionNotStated
+                    | Self::ExonSkipping
+                    | Self::Genotype
+            ),
+            Self::CopyGain => matches!(
+                other,
+                Self::Amplification
+                    | Self::CopyNumberDirectionNotStated
+                    | Self::Rearrangement
+                    | Self::ChromosomeChange
+                    | Self::Genotype
+            ),
+            Self::Amplification => matches!(
+                other,
+                Self::CopyNumberDirectionNotStated
+                    | Self::Rearrangement
+                    | Self::ChromosomeChange
+                    | Self::Genotype
+            ),
+            Self::CopyLoss => matches!(
+                other,
+                Self::CopyNumberDirectionNotStated
+                    | Self::ExonSkipping
+                    | Self::Rearrangement
+                    | Self::ChromosomeChange
+                    | Self::Genotype
+            ),
+            Self::CopyNumberDirectionNotStated => matches!(
+                other,
+                Self::ExonSkipping | Self::Rearrangement | Self::ChromosomeChange | Self::Genotype
+            ),
+            Self::ExonSkipping => {
+                matches!(
+                    other,
+                    Self::Rearrangement | Self::Expression | Self::Genotype
+                )
+            }
+            Self::Rearrangement => matches!(other, Self::ChromosomeChange | Self::Genotype),
+            Self::Expression
+            | Self::Methylation
+            | Self::ChromosomeChange
+            | Self::Genotype
+            | Self::WholeSampleScore => false,
+            Self::Other(_) => true,
+        }
+    }
 }
 
 crate::serde_object::object_record! {
@@ -135,7 +259,7 @@ fn fits(change: &PanelChange, subject: &PanelSubject) -> bool {
     }
     let copies = matches!(
         change,
-        Kind::CopyGain | Kind::CopyLoss | Kind::CopyNumberDirectionNotStated
+        Kind::CopyGain | Kind::Amplification | Kind::CopyLoss | Kind::CopyNumberDirectionNotStated
     );
     let small = matches!(
         change,

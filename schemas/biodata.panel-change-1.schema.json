@@ -10,7 +10,7 @@
   },
   "$id": "biodata.panel-change/1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "The kind of change a target looks for. An extension point.\n\n`small_change` means all small changes. A narrower kind, such as `small_deletion`, speaks only\nfor itself: it says nothing about the other small changes. `small_insertion` includes a short\nduplication, and `small_deletion` includes a deletion that also inserts. `other` holds the\nsource's words, and nothing may be concluded from it beyond them.",
+  "description": "The kind of change a target looks for. An extension point.\n\n`small_change` means all small changes. A narrower kind, such as `small_deletion`, speaks only\nfor itself: it says nothing about the other small changes. `small_insertion` includes a short\nduplication, and `small_deletion` includes a deletion that also inserts. `other` holds the\nsource's words, and nothing may be concluded from it beyond them.\n\n`specs/kinds-of-change.md` says how each kind relates to each other one, and why.",
   "oneOf": [
     {
       "const": "small_change",
@@ -34,7 +34,12 @@
     },
     {
       "const": "copy_gain",
-      "description": "More copies than normal. It says nothing about losses. A panel that reports both lists both.",
+      "description": "More copies than normal, which includes an amplification. It says nothing about losses. A panel that reports both lists both.",
+      "type": "string"
+    },
+    {
+      "const": "amplification",
+      "description": "Many more copies than normal of a gene or a longer stretch, where the laboratory sets how many. It says nothing about a smaller gain, or about losses.",
       "type": "string"
     },
     {

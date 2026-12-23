@@ -19,7 +19,7 @@ text_table!(ScoringSystem, "The written expression scoring system.", Caseless, {
     Tps => "TPS", Cps => "CPS", Ic => "IC", Tc => "TC", Expression => "Expression",
     Tap => "TAP", Tips2Plus => "TIPS2+", Ihc => "IHC"
 });
-text_table!(Comparison, "An exact score comparison.", Caseless, {
+text_table!(read Comparison, "An exact score comparison.", Caseless, {
     LessOrEqual => "<=", GreaterOrEqual => ">=", Equal => "=", Less => "<", Greater => ">"
 });
 text_table!(Msi, "A stated microsatellite instability class.", Caseless, {High => "High", Low => "Low", Stable => "Stable"});

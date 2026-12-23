@@ -4,6 +4,7 @@ Each page here answers plain questions about one kind of value. Its tables are t
 
 - [Alteration names](alteration-names.md)
 - [Vocabularies](vocabularies.md): terms, and what is above, under and apart from them
+- [Kinds of change](kinds-of-change.md): which kinds a test for one covers, and which can be the same change
 
 ## Read a page
 
@@ -32,6 +33,12 @@ Make up the example, or use a well-known public name. Copy none from a licensed 
 1. Keep the headings and the wording of each question as they are. Put every term in backticks, and a comma between terms in a list.
 2. A table of questions is about the last vocabulary above it. So is a table that says why one is refused.
 3. A question can use a term the vocabulary doesn't have. The answer then has to say so.
+
+### To the page of kinds of change
+
+1. A new kind gets the next number, a row in the list of kinds, and a row and a column in both big tables.
+2. Every pair is in exactly one row of the reasons for each question. `the same kind`, `every kind` and `any other pair` stand for the pairs they name.
+3. Every reason has a source someone opened, or "Ours".
 
 ## Run it
 

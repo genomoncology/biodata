@@ -1,8 +1,8 @@
 //! What one version of a test panel looks for, read and written through the public API.
 //! Every laboratory, panel, gene and list here is made up and covered by this repository's MIT license.
 use biodata::{
-    CoordinateError, PanelAlteration, PanelSample, PanelSubject, PanelTarget, PanelTargets,
-    PanelVersion, Stated,
+    CoordinateError, PanelAlteration, PanelChange, PanelSample, PanelSubject, PanelTarget,
+    PanelTargets, PanelVersion, Stated,
 };
 
 type Check = Result<(), Box<dyn std::error::Error>>;
@@ -552,6 +552,7 @@ const FITS: &str = "
     small_insertion                  yes  yes          yes                           yes   -       yes    -              -          -              -           -          -         yes       -               -     -       -
     small_deletion                   yes  yes          yes                           yes   -       yes    -              -          -              -           -          -         yes       -               -     -       -
     copy_gain                        yes  yes          yes                           yes   yes     -      -              -          -              -           -          yes       yes       -               yes   -       -
+    amplification                    yes  yes          yes                           yes   yes     -      -              -          -              -           -          yes       yes       -               yes   -       -
     copy_loss                        yes  yes          yes                           yes   yes     -      -              -          -              -           -          yes       yes       -               yes   -       -
     copy_number_direction_not_stated yes  yes          yes                           yes   yes     -      -              -          -              -           -          yes       yes       -               yes   -       -
     exon_skipping                    yes  yes          yes                           yes   -       -      -              -          yes            -           -          -         -         -               -     -       -
@@ -655,6 +656,53 @@ fn every_choice_is_in_the_table(kinds: &[&str], subjects: &[String]) -> Check {
 }
 #[cfg(not(feature = "schema"))]
 fn every_choice_is_in_the_table(_: &[&str], _: &[String]) -> Check {
+    Ok(())
+}
+
+/// Every kind in the table above, with two that this list doesn't name.
+fn kinds() -> Result<Vec<PanelChange>, Box<dyn std::error::Error>> {
+    let names = FITS
+        .lines()
+        .filter_map(|line| line.split_whitespace().next())
+        .filter(|name| ![".", "other"].contains(name))
+        .map(|name| format!(r#""{name}""#));
+    let others =
+        ["example change", "another change"].map(|text| format!(r#"{{"other":"{text}"}}"#));
+    Ok(names
+        .chain(others)
+        .map(|kind| serde_json::from_str(&kind))
+        .collect::<Result<_, _>>()?)
+}
+
+/// `specs/kinds-of-change.md` holds each answer. These hold whatever the answers are.
+#[test]
+fn what_one_kind_includes_and_touches_fits_together_for_every_pair() -> Check {
+    let kinds = kinds()?;
+    let either = |kind: &PanelChange| {
+        matches!(
+            kind,
+            PanelChange::CopyGain | PanelChange::Amplification | PanelChange::CopyLoss
+        )
+    };
+    for one in &kinds {
+        assert!(one.touches(one), "{one:?} touches itself");
+        for two in &kinds {
+            assert_eq!(one.touches(two), two.touches(one), "{one:?} and {two:?}");
+            assert!(!one.includes(two) || one.touches(two), "{one:?}, {two:?}");
+            for three in &kinds {
+                let all = format!("{one:?}, {two:?}, {three:?}");
+                if one.includes(two) {
+                    assert!(!two.includes(three) || one.includes(three), "{all}");
+                    // A change that is both the second and the third is the first as well.
+                    assert!(!two.touches(three) || one.touches(three), "{all}");
+                }
+                // An unstated direction may be any of the three.
+                if *one == PanelChange::CopyNumberDirectionNotStated && either(two) {
+                    assert!(!two.touches(three) || one.touches(three), "{all}");
+                }
+            }
+        }
+    }
     Ok(())
 }
 

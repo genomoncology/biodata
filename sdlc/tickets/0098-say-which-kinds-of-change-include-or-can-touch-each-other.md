@@ -1,6 +1,7 @@
 # 0098 — Say which kinds of change include or can touch each other
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 0c240f745902230465bb99564dd8c35d6d531823
 
 Status: OPEN.
 Worth: B, because each program that reads a test's results needs this answer, and a slip in it gives a false "not detected".
@@ -32,3 +33,15 @@ Also: `Comparison`, in the alteration scores, can be written as JSON and not rea
 - `Comparison` reads what it writes, for each value.
 
 Public examples only.
+
+## Where this stands
+
+- **What changes:** `PanelChange` gets `includes`, `touches` and the kind `amplification`. `Comparison` can be read. The gate reuses its machine's build folder.
+- **What gets deleted:** the `CARGO_TARGET_DIR` setting in `sdlc/relay.json`.
+- **What proves it:** `specs/kinds-of-change.md`, whose tables the tests read; one test of how the answers fit together for every pair; and one for `Comparison`.
+
+Files beyond the ones listed above: `crates/biodata/src/table.rs` (the shared reader for `Comparison`), the tests, the schemas and bindings made from the code, the reconciliation record and `sdlc/relay.json`.
+
+**The type may grow.** Its own comment and the reconciliation record call it an extension point, and `sdlc/decisions/2026-12-13-which-public-types-may-grow-after-1-0.md` says such an enum will gain members. No panel schema is in the baseline, so no schema needs a new number.
+
+**What "touch" means** (question 19444): one and the same change could rightly be reported as either kind. Causing the other doesn't count, and neither does a test's mistake.

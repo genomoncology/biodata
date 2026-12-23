@@ -9,12 +9,15 @@
 
 #[path = "support/cases.rs"]
 mod cases;
-use biodata::{Vocabulary, VocabularyTerm};
+use biodata::{PanelChange, Vocabulary, VocabularyTerm};
 use serde_json::{Value, json};
 
 const NAMES: &[&str] = &["Name", "Answer", "Written back as", "Says"];
 const TERMS: &[&str] = &["Term", "Above it", "Apart from"];
 const QUESTIONS: &[&str] = &["Question", "Answer"];
+const KINDS: &[&str] = &["No.", "Kind", "What it means"];
+const COVERS: &[&str] = &["Looked for", "All of this too?", "Answer", "Why", "Source"];
+const TOUCHES: &[&str] = &["One kind", "The other", "Touch?", "Why", "Source"];
 const REFUSED: &[&str] = &["Refused with", "Row at fault"];
 /// How a page names the items of a list.
 const ITEMS: [&str; 4] = ["first", "second", "third", "fourth"];
@@ -49,6 +52,7 @@ fn page(name: &str, text: &str) {
     let lines: Vec<_> = (1..).zip(text.lines()).collect();
     let mut tables = 0;
     let mut terms = Vec::new();
+    let mut kinds = Kinds::default();
     // Where a vocabulary stands that no table has asked about yet.
     let mut unused: Option<String> = None;
     for table in lines.split(|(_, line)| !line.contains('|')) {
@@ -85,12 +89,18 @@ fn page(name: &str, text: &str) {
                 refused(&terms, &rows, &at);
                 unused = None;
             }
+            KINDS => kinds.list(&rows, &at),
+            COVERS => kinds.reasons(0, &rows),
+            TOUCHES => kinds.reasons(1, &rows),
+            ["Looked for", columns @ ..] => kinds.grid(0, columns, &rows, &at),
+            ["Kind", columns @ ..] => kinds.grid(1, columns, &rows, &at),
             _ => panic!("unknown heading at {at}"),
         }
         tables += 1;
     }
     assert_eq!(unused, None, "no table asks about this vocabulary");
     assert!(tables > 0, "{name}:1 has no table on the page");
+    kinds.finish(name);
 }
 
 fn cells<'a>(line: &'a str, at: &str) -> Vec<&'a str> {
@@ -188,6 +198,151 @@ fn refused(terms: &[VocabularyTerm], rows: &[Cells], at: &str) {
         cells[..] == code,
         "the page says {cells:?}, and the code says {code:?}, at {at}"
     );
+}
+
+/// The kinds of change a page lists, and the pairs it has answered so far. The first question is
+/// whether looking for one kind looks for all of another, and the second whether they touch.
+#[derive(Default)]
+struct Kinds {
+    kinds: Vec<(String, PanelChange)>,
+    grids: [bool; 2],
+    reasons: [std::collections::BTreeSet<(usize, usize)>; 2],
+}
+
+impl Kinds {
+    /// Reads the list of kinds, which must be every kind BioData has, in its order.
+    fn list(&mut self, rows: &[Cells], at: &str) {
+        for ((cells, at), number) in rows.iter().zip(1..) {
+            assert_eq!(cells[0], number.to_string(), "number at {at}");
+            let name = code(cells[1], at);
+            let written = match name {
+                "other" => json!({"other": "example change"}),
+                name => json!(name),
+            };
+            let kind = serde_json::from_value(written)
+                .unwrap_or_else(|_| panic!("unknown kind {name} at {at}"));
+            self.kinds.push((name.to_owned(), kind));
+        }
+        #[cfg(feature = "schema")]
+        {
+            let (_, schema) = biodata::schema::published()
+                .iter()
+                .find(|(id, _)| *id == "biodata.panel-change/1")
+                .unwrap();
+            let schema: Value = serde_json::from_str(schema).unwrap();
+            let all: Vec<_> = schema["oneOf"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .map(|kind| kind.get("const").or(kind.pointer("/required/0")).unwrap())
+                .collect();
+            let listed: Vec<_> = self.kinds.iter().map(|(name, _)| name).collect();
+            assert_eq!(listed, all, "the page lists every kind, at {at}");
+        }
+        #[cfg(not(feature = "schema"))]
+        let _ = at;
+    }
+
+    fn check(&self, question: usize, pair: (usize, usize), page: &str, at: &str) {
+        let ((left, one), (right, other)) = (&self.kinds[pair.0], &self.kinds[pair.1]);
+        let (words, answer) = match question {
+            0 => ("looks for all of", one.includes(other)),
+            _ => ("touches", one.touches(other)),
+        };
+        let code = if answer { "yes" } else { "no" };
+        assert!(
+            page.trim_matches('*') == code,
+            "{left} {words} {right}: the page says {page}, and the code says {code}, at {at}"
+        );
+    }
+
+    /// Checks a table with a row and a column for each kind.
+    fn grid(&mut self, question: usize, columns: &[&str], rows: &[Cells], at: &str) {
+        let numbers: Vec<_> = (1..=self.kinds.len()).map(|n| n.to_string()).collect();
+        assert_eq!(columns, numbers, "a column for each kind at {at}");
+        assert_eq!(rows.len(), self.kinds.len(), "a row for each kind at {at}");
+        for (one, (cells, at)) in rows.iter().enumerate() {
+            let row = format!("{} `{}`", one + 1, self.kinds[one].0);
+            assert_eq!(cells[0], row, "at {at}");
+            for (other, page) in cells[1..].iter().enumerate() {
+                self.check(question, (one, other), page, at);
+            }
+        }
+        self.grids[question] = true;
+    }
+
+    /// Checks a table of reasons. No pair has two of them. A pair that touches has no order.
+    fn reasons(&mut self, question: usize, rows: &[Cells]) {
+        for (cells, at) in rows {
+            let named = |cell: &str| -> Vec<usize> {
+                if cell == "every kind" {
+                    return (0..self.kinds.len()).collect();
+                }
+                cell.split(", ")
+                    .map(|name| {
+                        let name = code(name, at);
+                        let found = self.kinds.iter().position(|(kind, _)| kind == name);
+                        found.unwrap_or_else(|| panic!("unknown kind {name} at {at}"))
+                    })
+                    .collect()
+            };
+            let mut pairs = Vec::new();
+            if cells[..2] == ["any other pair"; 2] {
+                pairs = self.unanswered(question);
+            } else {
+                for one in named(cells[0]) {
+                    let others = match cells[1] {
+                        "the same kind" => vec![one],
+                        cell => named(cell),
+                    };
+                    pairs.extend(others.into_iter().map(|other| (one, other)));
+                }
+                // A row for every kind stands beside the rows that already name one of them.
+                if cells.contains(&"every kind") {
+                    pairs.retain(|pair| !self.answered(question, *pair));
+                }
+            }
+            assert!(!pairs.is_empty(), "no pair is left for the row at {at}");
+            for pair in pairs {
+                let (one, other) = (&self.kinds[pair.0].0, &self.kinds[pair.1].0);
+                assert!(
+                    !self.answered(question, pair),
+                    "{one} and {other} have a reason already, at {at}"
+                );
+                self.check(question, pair, cells[2], at);
+                self.reasons[question].insert(pair);
+            }
+        }
+    }
+
+    fn answered(&self, question: usize, (one, other): (usize, usize)) -> bool {
+        let seen = &self.reasons[question];
+        seen.contains(&(one, other)) || question == 1 && seen.contains(&(other, one))
+    }
+
+    fn unanswered(&self, question: usize) -> Vec<(usize, usize)> {
+        let count = self.kinds.len();
+        (0..count)
+            .flat_map(|one| (0..count).map(move |other| (one, other)))
+            .filter(|pair| !self.answered(question, *pair))
+            .collect()
+    }
+
+    /// A page that lists the kinds answers both questions for every pair, with a reason for each.
+    fn finish(&self, name: &str) {
+        if self.kinds.is_empty() {
+            return;
+        }
+        assert_eq!(self.grids, [true; 2], "{name} has both big tables");
+        for question in 0..2 {
+            let left: Vec<_> = self
+                .unanswered(question)
+                .into_iter()
+                .map(|(one, other)| (&self.kinds[one].0, &self.kinds[other].0))
+                .collect();
+            assert!(left.is_empty(), "{name} gives no reason for {left:?}");
+        }
+    }
 }
 
 /// Checks a table of alteration names.

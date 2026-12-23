@@ -61,8 +61,10 @@ type Def_PanelBands = {
  * for itself: it says nothing about the other small changes. `small_insertion` includes a short
  * duplication, and `small_deletion` includes a deletion that also inserts. `other` holds the
  * source's words, and nothing may be concluded from it beyond them.
+ *
+ * `specs/kinds-of-change.md` says how each kind relates to each other one, and why.
  */
-type Def_PanelChange = "small_change" | "internal_tandem_duplication" | "small_insertion" | "small_deletion" | "copy_gain" | "copy_loss" | "copy_number_direction_not_stated" | "exon_skipping" | "rearrangement" | "expression" | "methylation" | "chromosome_change" | "genotype" | "whole_sample_score" | {
+type Def_PanelChange = "small_change" | "internal_tandem_duplication" | "small_insertion" | "small_deletion" | "copy_gain" | "amplification" | "copy_loss" | "copy_number_direction_not_stated" | "exon_skipping" | "rearrangement" | "expression" | "methylation" | "chromosome_change" | "genotype" | "whole_sample_score" | {
   /** A kind this list does not name, in the source's words. Nothing may be concluded from it beyond those words. */
   "other": Def_Text;
 };

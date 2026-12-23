@@ -1081,7 +1081,7 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `PanelSample` in `src/panel/mod.rs` | Ticket 0093, extension point: what a panel runs on and what a result on it speaks for, with another sample held under its own name. |
 | `PanelTargets` in `src/panel/mod.rs` | Ticket 0093, frozen: the listed targets, that the panel has no fixed list, or that the source gives none. |
 | `PanelTarget` in `src/panel/target.rs` | Ticket 0093, frozen: one kind of change on one subject, with its method and detection limit, refused when they do not fit together. |
-| `PanelChange` in `src/panel/target.rs` | Ticket 0093, extension point: the kind of change looked for, with each class of small change, copy gain, copy loss and an unstated direction apart, and another kind held in the source's words. |
+| `PanelChange` in `src/panel/target.rs` | Ticket 0093, extension point: the kind of change looked for, with each class of small change, copy gain, amplification, copy loss and an unstated direction apart, and another kind held in the source's words. Ticket 0098: which kinds include or touch each other. |
 | `PanelMethod` in `src/panel/target.rs` | Ticket 0093, extension point: how a target is read. |
 | `PanelStain` in `src/panel/target.rs` | Ticket 0093, growable: a stain, with its antibody's clone. |
 | `PanelSubject` in `src/panel/subject.rs` | Ticket 0093, extension point: what a target is on. |

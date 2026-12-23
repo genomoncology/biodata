@@ -4,6 +4,14 @@ macro_rules! text_table {
         crate::table::text_table!(@define [Hash, PartialOrd, Ord] $name, $doc, $parser, {$($variant => $text),+}, $case);
         crate::frozen_api::canonical_extras!($name, AccessionInvalid { $($variant => $text),+ });
         crate::frozen_api::canonical_parse!($name, AccessionInvalid { $($variant => $text),+ });
+        crate::table::text_table!(@read $name, AccessionInvalid, {$($variant),+}, $case);
+    };
+    // A table that is also read from its stored spelling.
+    (read $name:ident, $doc:literal, $parser:expr, {$($variant:ident => $text:literal),+ $(,)?}) => {
+        crate::table::text_table!($name, $doc, $parser, {$($variant => $text),+});
+        crate::table::text_table!(@read $name, WireEnumUnknown, {$($variant),+}, "snake_case");
+    };
+    (@read $name:ident, $error:ident, {$($variant:ident),+}, $case:literal) => {
         #[cfg(feature = "serde")]
         impl<'de> serde::Deserialize<'de> for $name {
             fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> std::result::Result<Self, D::Error> {
@@ -15,7 +23,7 @@ macro_rules! text_table {
                 enum Stored { $($variant),+ }
                 let stored = <Stored as serde::Deserialize>::deserialize(
                     serde::de::value::StrDeserializer::<D::Error>::new(&value))
-                    .map_err(|_| serde::de::Error::custom(crate::Error::AccessionInvalid))?;
+                    .map_err(|_| serde::de::Error::custom(crate::Error::$error))?;
                 Ok(match stored { $(Stored::$variant => Self::$variant),+ })
             }
         }

@@ -182,6 +182,34 @@ fn expression_rule_exposes_system_comparison_exact_value_and_unit() {
 }
 
 #[test]
+fn a_score_comparison_reads_what_it_writes_and_refuses_any_other_word() {
+    for (value, word) in [
+        (Comparison::LessOrEqual, "less_or_equal"),
+        (Comparison::GreaterOrEqual, "greater_or_equal"),
+        (Comparison::Equal, "equal"),
+        (Comparison::Less, "less"),
+        (Comparison::Greater, "greater"),
+    ] {
+        let written = serde_json::json!(word);
+        assert_eq!(serde_json::to_value(value).unwrap(), written);
+        assert_eq!(
+            serde_json::from_value::<Comparison>(written).unwrap(),
+            value
+        );
+    }
+    for refused in [r#""at_least""#, r#"">=""#, r#""Less""#, r#""""#] {
+        let error = serde_json::from_str::<Comparison>(refused).unwrap_err();
+        assert!(
+            error.to_string().starts_with("wire_enum.unknown"),
+            "{error}"
+        );
+    }
+    for refused in ["null", "1", r#"{"less":null}"#] {
+        assert!(serde_json::from_str::<Comparison>(refused).is_err());
+    }
+}
+
+#[test]
 fn star_rule_exposes_both_stated_alleles() {
     let (subject, change) = gene("UGT1A1 *1/*28");
     assert_eq!(subject.to_string(), "UGT1A1");
