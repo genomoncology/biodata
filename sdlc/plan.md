@@ -6,6 +6,8 @@ Owner: that consumer's PM, until BioData has its own again. This plan says what 
 
 Rulings: [decisions](decisions/). Milestones: [milestones](planning/milestones.md).
 
+**Small fixes only, for now.** Each is one ticket with its own proof, so this plan has no initiative pages. The first larger change gets one.
+
 ## Outcome
 
 BioData is one Rust crate of typed biomedical values. Its consumers read, check, exchange and write biomedical facts through it, so none of them keeps its own copy of a notation, a vocabulary or a publisher's record ([owner and purpose](decisions/2026-12-19-biodata-has-its-own-pm.md)). BioMCP and three other consumers build on it.
