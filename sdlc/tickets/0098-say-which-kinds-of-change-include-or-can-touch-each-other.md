@@ -20,6 +20,8 @@ Two questions on `PanelChange`, each a pure function:
 
 Decide these from the doc comments and a source, and write each decision on the page: whether an internal tandem duplication touches a small insertion, whether a skipped exon touches a small change or a rearrangement, and whether a chromosome change touches a rearrangement or a copy number. When a source doesn't settle it: the first question says no, and the second says yes.
 
+**An amplification gets its own kind.** `copy_gain` means more copies than normal. A laboratory that writes "not amplified" may still have seen a small gain, so a consumer that stores it as "no copy gain" says too much. Looking for a copy gain looks for amplifications too. Looking for amplifications doesn't look for every gain. The two touch. Check first that the type may grow, in `sdlc/decisions/`.
+
 Also: `Comparison`, in the alteration scores, can be written as JSON and not read back. Let it be read, and refuse an unknown word.
 
 ## Proof
