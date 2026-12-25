@@ -26,21 +26,7 @@ pub(super) fn change(input: &mut Input<'_>) -> Result<Change> {
             return refuse(RefusalCode::Alteration(code), word(text)).parse_next(input);
         }
     }
-    if opt(winnow::combinator::peek((
-        '(',
-        winnow::token::take_while(1.., |c: char| c.is_ascii_alphabetic()),
-        ')',
-        ' ',
-    )))
-    .parse_next(input)?
-    .is_some()
-    {
-        return refuse(
-            RefusalCode::Alteration(AlterationCode::SegmentUnsupported),
-            ('(', winnow::token::take_till(1.., ')'), ')'),
-        )
-        .parse_next(input);
-    }
+    let segment = segment(input)?;
     opt(refuse::<_, ()>(
         RefusalCode::Alteration(AlterationCode::EventInvalid),
         word("Del"),
@@ -50,7 +36,7 @@ pub(super) fn change(input: &mut Input<'_>) -> Result<Change> {
     let spanning = opt(winnow::combinator::peek(word("Exon-Spanning")))
         .parse_next(input)?
         .is_some();
-    let scope = if spanning {
+    let scope = if spanning || segment.is_some() {
         None
     } else {
         opt(scope).context(EVENT).parse_next(input)?
@@ -59,7 +45,7 @@ pub(super) fn change(input: &mut Input<'_>) -> Result<Change> {
     let category =
         if scope == Some(Scope::Tkd) && opt(super::end_change).parse_next(input)?.is_some() {
             None
-        } else if scope.is_some() || effect.is_some() {
+        } else if scope.is_some() || segment.is_some() || effect.is_some() {
             Some(cut_err(Category::parse).context(EVENT).parse_next(input)?)
         } else {
             Some(Category::parse(input)?)
@@ -81,6 +67,7 @@ pub(super) fn change(input: &mut Input<'_>) -> Result<Change> {
     }
     Ok(Change::Event(GeneEvent {
         scope,
+        segment,
         category,
         effect,
         detail: match category {
@@ -90,29 +77,64 @@ pub(super) fn change(input: &mut Input<'_>) -> Result<Change> {
     }))
 }
 
+fn segment(input: &mut Input<'_>) -> Result<Option<Segment>> {
+    if opt(winnow::combinator::peek((
+        '(',
+        winnow::token::take_while(1.., |c: char| c.is_ascii_alphabetic()),
+        ')',
+        super::spaces,
+    )))
+    .parse_next(input)?
+    .is_none()
+    {
+        return Ok(None);
+    }
+    match opt(winnow::combinator::delimited(
+        '(',
+        Segment::parse,
+        (')', super::spaces),
+    ))
+    .parse_next(input)?
+    {
+        Some(segment) => Ok(Some(segment)),
+        None => refuse(
+            RefusalCode::Alteration(AlterationCode::SegmentUnsupported),
+            ('(', winnow::token::take_till(1.., ')'), ')'),
+        )
+        .parse_next(input),
+    }
+}
+
 fn effect(input: &mut Input<'_>) -> Result<Effect> {
     step(input)?;
     let effect = Effect::parse(input)?;
-    cut_err(' ').context(EVENT).parse_next(input)?;
+    cut_err(super::spaces).context(EVENT).parse_next(input)?;
     Ok(effect)
 }
 
 fn scope(input: &mut Input<'_>) -> Result<Scope> {
     step(input)?;
     if opt(word("TKD")).parse_next(input)?.is_some() {
-        if !input.starts_with(" (") {
-            opt(' ').parse_next(input)?;
+        if opt(winnow::combinator::peek((super::spaces, '(')))
+            .parse_next(input)?
+            .is_none()
+        {
+            opt(super::spaces).parse_next(input)?;
         }
         return Ok(Scope::Tkd);
     }
     if opt(word("Codon")).parse_next(input)?.is_some() {
-        let (_, number, _) = cut_err((' ', decimal::<u32>.verify(|n| *n > 0), ' '))
-            .context(EVENT)
-            .parse_next(input)?;
+        let (_, number, _) = cut_err((
+            super::spaces,
+            decimal::<u32>.verify(|n| *n > 0),
+            super::spaces,
+        ))
+        .context(EVENT)
+        .parse_next(input)?;
         return Ok(Scope::Codon(number));
     }
     let plural = alt((word("Exons").value(true), word("Exon").value(false))).parse_next(input)?;
-    cut_err(' ').context(EVENT).parse_next(input)?;
+    cut_err(super::spaces).context(EVENT).parse_next(input)?;
     let numbered = input.starts_with(|c: char| c.is_ascii_digit());
     if !plural && !numbered {
         return Ok(Scope::UnnumberedExon);
@@ -131,7 +153,7 @@ fn scope(input: &mut Input<'_>) -> Result<Scope> {
         )
         .parse_next(input);
     }
-    cut_err(' ').context(EVENT).parse_next(input)?;
+    cut_err(super::spaces).context(EVENT).parse_next(input)?;
     Ok(Scope::Exons { first, last })
 }
 
@@ -166,6 +188,7 @@ pub(super) fn hyphenated(input: &mut Input<'_>) -> Result<(crate::GeneSymbol, Ch
         symbol,
         Change::Event(GeneEvent {
             scope: None,
+            segment: None,
             category: Some(category),
             effect: None,
             detail: super::coding::detail(input, category)?,
@@ -194,7 +217,7 @@ text_table!(Category, "A stated gene-event category.", word, {
    Kdd => "KDD",
    Amplification => "Amplification",
    Loss => "Loss",
-   Synonymous => "(=)",
+   Synonymous => "(=)" | "Synonymous",
    NonExonic => "Non-Exonic",
    SpliceRegion => "Splice Region",
    ExonSpanning => "Exon-Spanning",
@@ -208,7 +231,11 @@ pub(super) fn word<'a>(
     move |input: &mut Input<'a>| {
         if let Some((first, second)) = text.split_once([' ', '-']) {
             Caseless(first).parse_next(input)?;
-            opt(winnow::token::one_of([' ', '-', '_'])).parse_next(input)?;
+            opt(alt((
+                super::spaces,
+                winnow::token::one_of(['-', '_']).void(),
+            )))
+            .parse_next(input)?;
             Caseless(second).parse_next(input)?;
         } else {
             Caseless(text).parse_next(input)?;
@@ -231,6 +258,9 @@ pub struct GeneEvent {
     /// The stated region.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     pub scope: Option<Scope>,
+    /// The stated antigen-receptor gene segment.
+    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+    pub segment: Option<Segment>,
     /// The stated category.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     pub category: Option<super::Category>,
@@ -241,6 +271,12 @@ pub struct GeneEvent {
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     pub detail: Option<crate::hgvs::Change>,
 }
+text_table!(Segment, "An antigen-receptor gene segment written in parentheses.", |text| text, {
+    V => "V",
+    D => "D",
+    J => "J",
+    C => "C",
+}, "SCREAMING_SNAKE_CASE");
 /// The region to which an event applies.
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
@@ -253,6 +289,10 @@ pub enum Scope {
         first: u32,
         /// Last coding position.
         last: u32,
+        /// Whether the interval used a tilde rather than a hyphen between its positions.
+        #[cfg_attr(feature = "serde", serde(skip_serializing_if = "std::ops::Not::not"))]
+        #[cfg_attr(feature = "schema", schemars(default))]
+        tilde: bool,
     },
     /// One exon or an inclusive range.
     Exons {
@@ -275,6 +315,12 @@ crate::table::text_table!(Effect, "A stated effect without inferring it from seq
 }, "snake_case");
 impl fmt::Display for GeneEvent {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        if let Some(segment) = self.segment {
+            write!(f, "({segment})")?;
+            if self.scope.is_some() || self.category.is_some() || self.effect.is_some() {
+                f.write_str(" ")?;
+            }
+        }
         if let Some(scope) = &self.scope {
             write!(f, "{scope}")?;
             if self.category.is_some() || self.effect.is_some() {
@@ -296,7 +342,10 @@ impl fmt::Display for GeneEvent {
 impl fmt::Display for Scope {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::CodingSpan { first, last } => write!(f, "c.{first}-c.{last}"),
+            Self::CodingSpan { first, last, tilde } => {
+                let separator = if *tilde { "~" } else { "-" };
+                write!(f, "c.{first}{separator}c.{last}")
+            }
             Self::Exons {
                 first,
                 last: Some(last),

@@ -211,3 +211,176 @@ Source: BioData's own rule: [keep what is written and add nothing](../AGENTS.md#
 | `CLDN18.2 Expression` | read | `CLDN18.2 Expression` | `subject = CLDN18.2`<br>`state = expression` |
 | `CLDN18 Expression` | read | `CLDN18 Expression` | `subject = CLDN18`<br>`state = expression` |
 | `Xp11.2 Loss` | not supported | — | `code = alteration.subject.unsupported`<br>`at = Xp11.2` |
+
+## 14. Do parentheses around a protein change mean something?
+
+Yes. In HGVS, parentheses around a protein change say it is predicted rather than directly observed. BioData records that mark in `predicted`, leaves it absent when no parentheses were written, and writes the parentheses back. The `p.` prefix is optional, and the predicted protein change can pair with a coding change. Putting `p.` inside the parentheses or omitting the closing parenthesis is refused, an invalid origin suffix after a coding change stays an origin refusal, double parentheses and parenthesized protein details stay `alteration.multiplicity.unsupported`, and a predicted coding change stays `alteration.predicted.unsupported`.
+
+Source: [HGVS protein general rules](https://hgvs-nomenclature.org/stable/recommendations/protein/general/) for `p.(...)`. Omitting `p.` is everyday shorthand that BioData also reads.
+
+| Name | Answer | Written back as | Says |
+|---|---|---|---|
+| `BRAF V600E` | read | `BRAF V600E` | `site.residue = Val`<br>`site.position = 600`<br>`protein.substitution.to = Glu`<br>`predicted = not given` |
+| `BRAF (V600E)` | read | `BRAF (V600E)` | `site.residue = Val`<br>`site.position = 600`<br>`protein.substitution.to = Glu`<br>`predicted = true` |
+| `BRAF p.(V600E)` | read | `BRAF (V600E)` | `site.residue = Val`<br>`site.position = 600`<br>`protein.substitution.to = Glu`<br>`predicted = true` |
+| `BRAF c.1799T>A (V600E)` | read | `BRAF (V600E) c.1799T>A` | `predicted = true`<br>`protein.substitution.to = Glu`<br>`anchor.position = 1799`<br>`edit.substitution.from = T`<br>`edit.substitution.to = A` |
+| `BRAF c.1799T>A (acquired)` | not valid | — | `code = alteration.origin.invalid`<br>`at = a` |
+| `BRAF (V600E` | not valid | — | `code = alteration.protein.invalid`<br>`at = the end` |
+| `BRAF (p.V600E)` | not valid | — | `code = hgvs.protein_residue.invalid`<br>`at = p` |
+| `BRAF c.(1799T>A)` | not supported | — | `code = alteration.predicted.unsupported`<br>`at = c.(1799T>A)` |
+
+## 15. What does an unknown coding change before a protein change say?
+
+It says a coding change is present without stating its position or bases. BioData records `whole = unknown` beside the protein change and never invents a position. Whole-sequence coding outcomes such as `c.=` also accept an origin suffix. Two question marks together are refused.
+
+Source: [HGVS DNA general rules](https://hgvs-nomenclature.org/stable/recommendations/DNA/general/) for `c.?` and `c.=`. Pairing `c.?` before a protein change is everyday shorthand that BioData also reads.
+
+| Name | Answer | Written back as | Says |
+|---|---|---|---|
+| `BRAF c.? (V600E)` | read | `BRAF (V600E) c.?` | `predicted = true`<br>`protein.substitution.to = Glu`<br>`coding.molecule = coding`<br>`coding.body.whole = unknown`<br>`origin = not given` |
+| `BRAF c.? V600E` | read | `BRAF V600E c.?` | `predicted = not given`<br>`protein.substitution.to = Glu`<br>`coding.body.whole = unknown`<br>`origin = not given` |
+| `BRAF c.= (somatic)` | read | `BRAF c.= (somatic)` | `predicted = not given`<br>`coding.molecule = coding`<br>`coding.body.whole = same`<br>`origin = somatic` |
+| `BRAF c.??` | not valid | — | `code = hgvs.edit.invalid`<br>`at = the end` |
+
+## 16. Can an insertion omit its bases beside a protein change?
+
+Yes, when paired with a protein change. BioData keeps the two adjacent coding positions and leaves the inserted bases absent (`edit.insertion = not given`), never inventing bases from the protein change. An insertion without bases on its own is still refused.
+
+Source: [HGVS DNA insertion](https://hgvs-nomenclature.org/stable/recommendations/DNA/insertion/) requires inserted bases. Omitting them beside a paired protein change is everyday shorthand that BioData also reads.
+
+| Name | Answer | Written back as | Says |
+|---|---|---|---|
+| `EGFR c.2300_2301ins (D770_N771insSVD)` | read | `EGFR (D770_N771insSVD) c.2300_2301ins` | `predicted = true`<br>`range.first.anchor.position = 2300`<br>`range.second.anchor.position = 2301`<br>`edit.insertion = not given` |
+| `EGFR c.2300_2301insAC (D770_N771insSVD)` | read | `EGFR (D770_N771insSVD) c.2300_2301insAC` | `predicted = true`<br>`range.first.anchor.position = 2300`<br>`range.second.anchor.position = 2301`<br>`edit.insertion = AC` |
+| `EGFR c.2300_2301ins` | not valid | — | `code = hgvs.base.invalid`<br>`at = the end` |
+
+## 17. Can a frameshift start at the stop codon?
+
+Yes, in everyday alteration shorthand. BioData keeps the termination site (`residue = Ter`) without inventing a new residue or termination distance. A frameshift to an immediate stop codon, or stopping at distance 1, is still refused.
+
+Source: [HGVS protein frameshift](https://hgvs-nomenclature.org/stable/recommendations/protein/frameshift/) restricts frameshifts to codons before the stop. Starting at `*` is everyday shorthand that BioData's alteration reader also reads.
+
+| Name | Answer | Written back as | Says |
+|---|---|---|---|
+| `TP53 *394fs` | read | `TP53 *394fs` | `frameshift.site.residue = Ter`<br>`frameshift.site.position = 394`<br>`frameshift.to = not given`<br>`frameshift.stop = not given` |
+| `TP53 *394Qfs*12` | read | `TP53 *394Qfs*12` | `frameshift.site.residue = Ter`<br>`frameshift.site.position = 394`<br>`frameshift.to = Gln`<br>`frameshift.stop.known = 12` |
+| `TP53 *394*fs` | not valid | — | `code = hgvs.protein_edit.invalid`<br>`at = the end` |
+| `TP53 *394Qfs*1` | not valid | — | `code = hgvs.protein_edit.invalid`<br>`at = the end` |
+
+## 18. What does a stop codon followed by one amino acid mean?
+
+A star, a number and one letter (`*2A`, `*3C`, `*394Q`)—alone, in parentheses, or paired with a coding change such as `DPYD c.1905+1G>A (*2A)`—can mean either a drug-metabolism star allele or a stop-codon change, so BioData refuses to guess between them and asks for an explicit spelling such as `*2A allele` or `*394Qext*?`. Where only one meaning is left (`Ter394Q`, `p.*394Q`, `p.(*394Q)`), BioData reads it as a stop-loss extension of unknown length, giving the same value as `ext*?` and writing back that way. A stop codon written as changing to another stop codon is refused.
+
+Source: [HGVS protein extension](https://hgvs-nomenclature.org/stable/recommendations/protein/extension/) writes `ext*?`. The refusal of `*2A` is BioData's own rule: [never guess between two meanings](../AGENTS.md#value-contracts).
+
+| Name | Answer | Written back as | Says |
+|---|---|---|---|
+| `DPYD *2A` | not valid | — | `code = alteration.star_or_stop.invalid`<br>`at = *2A` |
+| `CYP3A5 *3C` | not valid | — | `code = alteration.star_or_stop.invalid`<br>`at = *3C` |
+| `TP53 *394Q` | not valid | — | `code = alteration.star_or_stop.invalid`<br>`at = *394Q` |
+| `TP53 (*394Q)` | not valid | — | `code = alteration.star_or_stop.invalid`<br>`at = (*394Q)` |
+| `DPYD c.1905+1G>A (*2A)` | not valid | — | `code = alteration.star_or_stop.invalid`<br>`at = (*2A)` |
+| `DPYD *2A allele` | read | `DPYD *2A allele` | `first.number = 2`<br>`first.suffix.letter = 65` |
+| `TP53 *394Qext*?` | read | `TP53 *394Qext*?` | `predicted = not given`<br>`extension.stop.site.residue = Ter`<br>`extension.stop.site.position = 394`<br>`extension.stop.to = Gln`<br>`extension.stop.stop = unknown` |
+| `TP53 Ter394Q` | read | `TP53 *394Qext*?` | `predicted = not given`<br>`extension.stop.site.residue = Ter`<br>`extension.stop.site.position = 394`<br>`extension.stop.to = Gln`<br>`extension.stop.stop = unknown` |
+| `TP53 p.*394Q` | read | `TP53 *394Qext*?` | `predicted = not given`<br>`extension.stop.site.residue = Ter`<br>`extension.stop.site.position = 394`<br>`extension.stop.to = Gln`<br>`extension.stop.stop = unknown` |
+| `TP53 p.(*394Q)` | read | `TP53 (*394Qext*?)` | `predicted = true`<br>`extension.stop.site.residue = Ter`<br>`extension.stop.site.position = 394`<br>`extension.stop.to = Gln`<br>`extension.stop.stop = unknown` |
+| `TP53 *394*` | not valid | — | `code = hgvs.protein_edit.invalid`<br>`at = the end` |
+
+## 19. Can a chromosome rearrangement omit its bands or an arm's band number?
+
+Yes, in everyday alteration shorthand for translocations (`t`) and inversions (`inv`), including inside a derivative such as `der(9)t(9;22)`. Without a band group, BioData records the rearrangement and its chromosomes with no breakpoints, and writes it back without bands. When a band group of `t` or `inv` names an arm (`p` or `q`) with no band number, BioData records that arm without inventing a band and writes it back as `p?` or `q?`. `t(9;22)(q34;q)` and `t(9;22)(q34;q?)` give the same value. Other chromosome events and segments still require bands and band numbers, and a wrong chromosome count or a malformed band is still refused.
+
+Source: ISCN 2016 requires breakpoints and writes `q?` for an unnamed band on the long arm. Omitting the bands or `?` on `t` and `inv` is everyday shorthand that BioData's alteration reader also reads.
+
+| Name | Answer | Written back as | Says |
+|---|---|---|---|
+| `t(9;22)` | read | `t(9;22)` | `kind = translocation`<br>`parts.first.chromosome.autosome = 9`<br>`parts.second.chromosome.autosome = 22`<br>`parts.first.breakpoints.first = not given` |
+| `inv(16)` | read | `inv(16)` | `kind = inversion`<br>`parts.first.chromosome.autosome = 16`<br>`parts.first.breakpoints.first = not given` |
+| `der(9)t(9;22)` | read | `der(9)t(9;22)` | `derivative.parts.first.chromosome.autosome = 9`<br>`changes.first.kind = translocation`<br>`changes.first.parts.second.chromosome.autosome = 22` |
+| `t(9;22)(q34;q)` | read | `t(9;22)(q34;q?)` | `kind = translocation`<br>`parts.first.breakpoints.first.site.location.band.second.region = 3`<br>`parts.first.breakpoints.first.site.location.band.second.band = 4`<br>`parts.second.breakpoints.first.site.location.arm = q` |
+| `t(9;22)(q34;q?)` | read | `t(9;22)(q34;q?)` | `kind = translocation`<br>`parts.first.breakpoints.first.site.location.band.second.region = 3`<br>`parts.first.breakpoints.first.site.location.band.second.band = 4`<br>`parts.second.breakpoints.first.site.location.arm = q` |
+| `inv(16)(p13q)` | read | `inv(16)(p13q?)` | `kind = inversion`<br>`parts.first.breakpoints.first.site.location.band.first = p`<br>`parts.first.breakpoints.second.site.location.arm = q` |
+| `t(9)` | not valid | — | `code = iscn.event.invalid`<br>`at = the end` |
+| `inv(16)(p13q0)` | not valid | — | `code = iscn.event.invalid`<br>`at = q` |
+| `StrucLoss(13)(q)` | not valid | — | `code = iscn.breakpoint.invalid`<br>`at = q` |
+| `del(5)(q)` | not valid | — | `code = iscn.breakpoint.invalid`<br>`at = q` |
+| `del(5)` | not supported | — | `code = iscn.short_form.unsupported`<br>`at = )` |
+| `fra(16)` | not supported | — | `code = iscn.short_form.unsupported`<br>`at = )` |
+
+## 20. Can a count range have spaces around its hyphen?
+
+Yes, when there is space on both sides of the hyphen. BioData reads the same lower and upper bounds and writes the range back without spaces around the hyphen. A backwards range is still refused.
+
+Source: BioData's own rule: everyday spacing keeps the stated bounds and writes back canonically.
+
+| Name | Answer | Written back as | Says |
+|---|---|---|---|
+| `StrucVarCount 3-5` | read | `StrucVarCount 3-5` | `kind = structural`<br>`low = 3`<br>`high = 5` |
+| `StrucVarCount 3 - 5` | read | `StrucVarCount 3-5` | `kind = structural`<br>`low = 3`<br>`high = 5` |
+| `StrucVarCount 5 - 3` | not valid | — | `code = alteration.cytogenetic.invalid`<br>`at = 3` |
+
+## 21. Are `~` and `-` the same in a coding interval?
+
+No. BioData records `tilde = true` when the coding interval used `~`, omits it for `-`, and writes each separator back as given. A backwards interval is refused.
+
+Source: BioData's own rule: [keep what is written and add nothing](../AGENTS.md#value-contracts).
+
+| Name | Answer | Written back as | Says |
+|---|---|---|---|
+| `BRAF c.1700-c.1900 Mutation` | read | `BRAF c.1700-c.1900 Mutation` | `coding_span.first = 1700`<br>`coding_span.last = 1900`<br>`coding_span.tilde = not given`<br>`category = mutation` |
+| `BRAF c.1700~c.1900 Mutation` | read | `BRAF c.1700~c.1900 Mutation` | `coding_span.first = 1700`<br>`coding_span.last = 1900`<br>`coding_span.tilde = true`<br>`category = mutation` |
+| `BRAF c.900~c.700 Mutation` | not valid | — | `code = alteration.event.invalid`<br>`at = 7` |
+
+## 22. Does the word `Synonymous` mean the same as `(=)`?
+
+Yes. Both state the `synonymous` category of a gene event and write back as `(=)`. Extra words after `Synonymous` are refused.
+
+Source: BioData's own rule: `(=)` and `Synonymous` are two spellings of the same event category.
+
+| Name | Answer | Written back as | Says |
+|---|---|---|---|
+| `TP53 Synonymous` | read | `TP53 (=)` | `subject = TP53`<br>`category = synonymous` |
+| `TP53 (=)` | read | `TP53 (=)` | `subject = TP53`<br>`category = synonymous` |
+| `TP53 Synonymous Mutation` | not valid | — | `code = input.trailing.invalid`<br>`at = Mutation` |
+
+## 23. Can a gene event name an immunoglobulin segment?
+
+Yes, for the four antigen-receptor gene segments `V`, `D`, `J` and `C` written in parentheses before the event. BioData reads the segment on any gene as written, without checking whether the gene is an immunoglobulin locus, and writes it back. Any other parenthesized segment label stays not supported.
+
+Source: IMGT nomenclature for V, D, J and C gene segments.
+
+| Name | Answer | Written back as | Says |
+|---|---|---|---|
+| `IGH (V) Somatic Hypermutation` | read | `IGH (V) Somatic Hypermutation` | `subject = IGH`<br>`segment = V`<br>`category = somatic_hypermutation` |
+| `BRAF (V) Mutation` | read | `BRAF (V) Mutation` | `subject = BRAF`<br>`segment = V`<br>`category = mutation` |
+| `IGH Somatic Hypermutation` | read | `IGH Somatic Hypermutation` | `subject = IGH`<br>`segment = not given`<br>`category = somatic_hypermutation` |
+| `IGH (X) Somatic Hypermutation` | not supported | — | `code = alteration.segment.unsupported`<br>`at = (X)` |
+
+## 24. Can the first gene of a fusion have a number after a dot?
+
+Yes, when `Fusion` or `Rearrangement` follows. A dotted gene or clone name with digits after the dot can be joined by a hyphen to a partner gene for a fusion or rearrangement. Before any other change, such as `Expression`, a dotted name before a hyphen is refused, as is a chromosome band or a missing partner.
+
+Source: BioData's own rule: [keep what is written and add nothing](../AGENTS.md#value-contracts).
+
+| Name | Answer | Written back as | Says |
+|---|---|---|---|
+| `RP11.2-ALK Fusion` | read | `RP11.2-ALK Fusion` | `subject = RP11.2-ALK`<br>`category = fusion` |
+| `RP11.2-ALK Rearrangement` | read | `RP11.2-ALK Rearrangement` | `subject = RP11.2-ALK`<br>`category = rearrangement` |
+| `CLDN18.2-High Expression` | not valid | — | `code = alteration.shape.invalid`<br>`at = -` |
+| `RP11.2- Fusion` | not valid | — | `code = alteration.shape.invalid`<br>`at = -` |
+| `Xp11.2-ALK Fusion` | not valid | — | `code = alteration.shape.invalid`<br>`at = .` |
+
+## 25. Does more than one space between parts change the meaning?
+
+No. Extra ASCII spaces between parts of an alteration are read as one space and written back as one, across molecular, expression, event and cytogenetic phrases alike. A space inside one part is still refused.
+
+Source: BioData's own rule: everyday spacing between parts keeps the same value and writes back canonically.
+
+| Name | Answer | Written back as | Says |
+|---|---|---|---|
+| `BRAF V600E  c.1799T>A` | read | `BRAF V600E c.1799T>A` | `subject = BRAF`<br>`protein.substitution.to = Glu`<br>`anchor.position = 1799` |
+| `BRAF  V600E` | read | `BRAF V600E` | `subject = BRAF`<br>`protein.substitution.to = Glu`<br>`anchor.position = not given` |
+| `ERBB2 High  Expression` | read | `ERBB2 High Expression` | `subject = ERBB2`<br>`state = high`<br>`anchor.position = not given` |
+| `ERBB2 Expression  Positive` | read | `ERBB2 Positive` | `subject = ERBB2`<br>`state = positive`<br>`anchor.position = not given` |
+| `BRAF V600 E` | not supported | — | `code = alteration.codon.unsupported`<br>`at = V600` |

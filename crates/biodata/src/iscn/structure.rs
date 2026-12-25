@@ -1,5 +1,5 @@
 //! Shared structural grammar for events and derivative changes.
-use super::grammar::{breakpoint_group, chromosome, detailed, site};
+use super::grammar::{BandRules, breakpoint_group, chromosome, detailed, site};
 use super::{
     Breakpoint, Chromosome, Derivative, IscnCode, Item, Neo, Part, Rearrangement,
     RearrangementKind, SiteKind,
@@ -29,7 +29,8 @@ pub(super) fn rearrangement(input: &mut Input<'_>) -> Result<Rearrangement> {
         let (parts, same_length) = parts(input, Parts::Rearrangement(&kind))?;
         opt(detailed::<()>).parse_next(input)?;
         let valid = same_length
-            && (valid_shape(&kind, &parts, ring) || everyday && one_band(&kind, &parts))
+            && (valid_shape(&kind, &parts, ring)
+                || everyday && (one_band(&kind, &parts) || no_bands(&kind, &parts)))
             && (!pseudo
                 || matches!(
                     kind,
@@ -86,6 +87,18 @@ fn one_band(kind: &RearrangementKind, parts: &[Part]) -> bool {
     *kind == RearrangementKind::Duplication
         && matches!(point.site.location, SiteKind::Band(..))
         && point.alternative.is_none()
+}
+
+/// An everyday translocation or inversion names its chromosomes and leaves out its bands.
+fn no_bands(kind: &RearrangementKind, parts: &[Part]) -> bool {
+    if !parts.iter().all(|part| part.breakpoints.is_empty()) {
+        return false;
+    }
+    match kind {
+        RearrangementKind::Translocation => parts.len() >= 2,
+        RearrangementKind::Inversion => parts.len() == 1,
+        _ => false,
+    }
 }
 
 fn ring_segment(part: &Part) -> bool {
@@ -182,11 +195,29 @@ fn hyphen_is_range(input: &Input<'_>, kind: Option<&RearrangementKind>) -> bool 
     input.state.everyday && kind == Some(&RearrangementKind::Translocation)
 }
 
+fn allows_everyday_band_shorthand(everyday: bool, kind: Option<&RearrangementKind>) -> bool {
+    everyday
+        && matches!(
+            kind,
+            Some(RearrangementKind::Translocation | RearrangementKind::Inversion)
+        )
+}
+
+fn refuses_short_form(everyday: bool, kind: Option<&RearrangementKind>) -> bool {
+    kind.is_some_and(|kind| {
+        !matches!(
+            kind,
+            RearrangementKind::Pulverization | RearrangementKind::Ring
+        ) && !allows_everyday_band_shorthand(everyday, Some(kind))
+    })
+}
+
 pub(crate) fn parts(input: &mut Input<'_>, form: Parts<'_>) -> Result<(Vec<Part>, bool)> {
     let kind = match form {
         Parts::Rearrangement(kind) => Some(kind),
         _ => None,
     };
+    let everyday = input.state.everyday;
     let chromosomes: Vec<_> = delimited(
         '(',
         |input: &mut Input<'_>| match form {
@@ -202,20 +233,16 @@ pub(crate) fn parts(input: &mut Input<'_>, form: Parts<'_>) -> Result<(Vec<Part>
             ),
             refuse(
                 RefusalCode::Iscn(IscnCode::ShortFormUnsupported),
-                (')', not(peek('('))).verify(|_| {
-                    kind.is_some_and(|kind| {
-                        !matches!(
-                            kind,
-                            RearrangementKind::Pulverization | RearrangementKind::Ring
-                        )
-                    })
-                }),
+                (')', not(peek('('))).verify(|_| refuses_short_form(everyday, kind)),
             ),
             ')',
         )),
     )
     .parse_next(input)?;
-    let bands = breakpoint_group(hyphen_is_range(input, kind));
+    let bands = breakpoint_group(BandRules {
+        hyphen: hyphen_is_range(input, kind),
+        bare_arm: allows_everyday_band_shorthand(everyday, kind),
+    });
     let groups: Option<Vec<Vec<Breakpoint>>> = match form {
         Parts::Segment => Some(
             delimited(
@@ -235,7 +262,8 @@ pub(crate) fn parts(input: &mut Input<'_>, form: Parts<'_>) -> Result<(Vec<Part>
         .parse_next(input)?,
         Parts::Rearrangement(kind)
             if matches!(kind, RearrangementKind::Pulverization)
-                || (matches!(kind, RearrangementKind::Ring)
+                || ((matches!(kind, RearrangementKind::Ring)
+                    || allows_everyday_band_shorthand(everyday, Some(kind)))
                     && opt(peek('(')).parse_next(input)?.is_none()) =>
         {
             None

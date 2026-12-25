@@ -21,6 +21,10 @@
               "format": "uint32",
               "minimum": 0,
               "type": "integer"
+            },
+            "tilde": {
+              "description": "Whether the interval used a tilde rather than a hyphen between its positions.",
+              "type": "boolean"
             }
           },
           "required": [

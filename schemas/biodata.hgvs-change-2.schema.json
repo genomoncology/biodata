@@ -395,11 +395,18 @@
         },
         {
           "additionalProperties": false,
-          "description": "Inserted bases.",
+          "description": "Inserted bases, if stated. Strict [`crate::hgvs::parse`] always supplies bases and never\nreturns `None`; `None` only occurs in everyday alteration shorthand beside a protein change.",
           "properties": {
             "insertion": {
-              "$ref": "#/$defs/Nucleotides",
-              "description": "Inserted bases."
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Nucleotides"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Inserted bases, if stated. Strict [`crate::hgvs::parse`] always supplies bases and never\nreturns `None`; `None` only occurs in everyday alteration shorthand beside a protein change."
             }
           },
           "required": [

@@ -3,7 +3,7 @@ origin = "Written by hand for this project; no external source."
 
 [[file]]
 path = "alteration-coding.jsonl"
-sha256 = "5b9c22da173b0963d3fb0c7f8d32a1544b6d3be7c4ba9fb57572c308da9deeeb"
+sha256 = "b2cc5612410097d7714b5e6b1b31fa92c7782a83e26112a0d1aeb6997af7251c"
 
 [[file]]
 path = "alteration-deferred.jsonl"
@@ -23,11 +23,11 @@ sha256 = "87adb88ca67640a7c4c6a93bd4ce995d52063a89aad98bf1585d13d025bb78b4"
 
 [[file]]
 path = "alteration-protein.jsonl"
-sha256 = "c8d4ab053a5f3bd48d15be535606898d1811a90592b0294ada33d89179b64718"
+sha256 = "e656c738ce6863714dea6d07efbcc54263506775ef72ddcb6d0535c0353ae14e"
 
 [[file]]
 path = "alteration-review-regressions.jsonl"
-sha256 = "4d034f78e67db9522acbe997f4168fa7e9fac0a7bec97f935f55195fee933ebf"
+sha256 = "c80ad06e1da26aa50f67d9820cd96e6c0678c0cebf9e262c8a2fd6a54a898faa"
 
 [[file]]
 path = "hgvs-nucleotide.jsonl"

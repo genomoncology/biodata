@@ -12,7 +12,7 @@
 {"input": "GENE c.9_10insNC_000001.11:g.1_5", "outcome": "invalid", "code": "input.trailing.invalid", "span": [16, 32]}
 {"input": " GENE c.9A>T  ", "outcome": "parsed", "render": "GENE c.9A>T"}
 {"input": "GENE c.9A>T p.Ala3Val", "outcome": "parsed", "render": "GENE A3V c.9A>T"}
-{"input": "GENE c.0003~c.0009 Missense", "outcome": "parsed", "render": "GENE c.3-c.9 Missense"}
+{"input": "GENE c.0003~c.0009 Missense", "outcome": "parsed", "render": "GENE c.3~c.9 Missense"}
 {"input": "GENE c.?delA", "outcome": "parsed"}
 {"input": "GENE c.9+1_9+2delAA", "outcome": "parsed"}
 {"input": "GENE c.*9_*10delAA", "outcome": "parsed"}

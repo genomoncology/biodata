@@ -363,22 +363,38 @@ pub(crate) fn chromosome(input: &mut Input<'_>) -> Result<Chromosome> {
     .parse_next(input)
 }
 
-/// Reads the bands of one chromosome. A hyphen writes a range only where the caller allows it.
+/// Everyday band-parsing options allowed for a specific rearrangement kind.
+#[derive(Clone, Copy, Debug, Default)]
+pub(crate) struct BandRules {
+    /// Whether a hyphen between two bands writes an uncertain breakpoint range.
+    pub(crate) hyphen: bool,
+    /// Whether a bare arm (`p` or `q`) without a band number stands for `p?` or `q?`.
+    pub(crate) bare_arm: bool,
+}
+
+impl BandRules {
+    pub(crate) const STRICT: Self = Self {
+        hyphen: false,
+        bare_arm: false,
+    };
+}
+
+/// Reads the bands of one chromosome according to the caller's rules.
 pub(crate) fn breakpoint_group(
-    hyphen: bool,
+    rules: BandRules,
 ) -> impl FnMut(&mut Input<'_>) -> Result<Vec<Breakpoint>> {
     move |input: &mut Input<'_>| {
         step(input)?;
-        repeat(1.., |input: &mut Input<'_>| breakpoint(input, hyphen))
+        repeat(1.., |input: &mut Input<'_>| breakpoint(input, rules))
             .context(expect(IscnCode::BreakpointInvalid, "breakpoint"))
             .parse_next(input)
     }
 }
 
-fn breakpoint(input: &mut Input<'_>, hyphen: bool) -> Result<Breakpoint> {
+fn breakpoint(input: &mut Input<'_>, rules: BandRules) -> Result<Breakpoint> {
     step(input)?;
     alt((detailed, |input: &mut Input<'_>| {
-        breakpoint_body(input, hyphen)
+        breakpoint_body(input, rules)
     }))
     .context(expect(
         IscnCode::BreakpointInvalid,
@@ -387,30 +403,37 @@ fn breakpoint(input: &mut Input<'_>, hyphen: bool) -> Result<Breakpoint> {
     .parse_next(input)
 }
 
-fn breakpoint_body(input: &mut Input<'_>, hyphen: bool) -> Result<Breakpoint> {
-    let point = site(input)?;
+fn breakpoint_body(input: &mut Input<'_>, rules: BandRules) -> Result<Breakpoint> {
+    let point = site_with_arm(input, None, rules.bare_arm)?;
     let arm = match &point.location {
         SiteKind::Band(arm, _) | SiteKind::Arm(arm) | SiteKind::Terminal(arm) => Some(*arm),
         _ => None,
     };
-    if input.state.everyday && !hyphen {
+    if input.state.everyday && !rules.hyphen {
         // The band range of a deletion or a duplication, or one unsure break. The text doesn't say.
         opt(refuse::<_, ()>(
             RefusalCode::Alteration(AlterationCode::RangeUnsupported),
-            terminated('-', peek(|input: &mut Input<'_>| site_with_arm(input, arm))),
+            terminated(
+                '-',
+                peek(|input: &mut Input<'_>| site_with_arm(input, arm, rules.bare_arm)),
+            ),
         ))
         .parse_next(input)?;
     }
     let alternative = opt(alt((
-        preceded(" or ", cut_err(site)).map(Alternative::Or),
+        preceded(
+            " or ",
+            cut_err(|input: &mut Input<'_>| site_with_arm(input, None, rules.bare_arm)),
+        )
+        .map(Alternative::Or),
         preceded(
             alt((
                 one_of(['~', '∼']).void(),
                 // An arrow is detailed notation, refused by its own code.
-                ('-', not('>')).verify(|_| hyphen).void(),
+                ('-', not('>')).verify(|_| rules.hyphen).void(),
             )),
             cut_err(|input: &mut Input<'_>| {
-                (|input: &mut Input<'_>| site_with_arm(input, arm))
+                (|input: &mut Input<'_>| site_with_arm(input, arm, rules.bare_arm))
                     .verify(|end: &Site| point.location != end.location)
                     .parse_next(input)
             }),
@@ -425,17 +448,17 @@ fn breakpoint_body(input: &mut Input<'_>, hyphen: bool) -> Result<Breakpoint> {
 }
 
 pub(super) fn site(input: &mut Input<'_>) -> Result<Site> {
-    site_with_arm(input, None)
+    site_with_arm(input, None, false)
 }
 
-fn site_with_arm(input: &mut Input<'_>, inherited: Option<Arm>) -> Result<Site> {
+fn site_with_arm(input: &mut Input<'_>, inherited: Option<Arm>, allow_bare: bool) -> Result<Site> {
     step(input)?;
     let prefix = opt('?').parse_next(input)?.is_some();
     let mut location = alt((
         "cen".value((SiteKind::Centromere, false)),
         |input: &mut Input<'_>| {
             let arm = Arm::parse(input)?;
-            arm_site(input, arm)
+            arm_site(input, arm, allow_bare)
         },
         |input: &mut Input<'_>| {
             let Some(arm) = inherited else {
@@ -465,14 +488,28 @@ fn site_with_arm(input: &mut Input<'_>, inherited: Option<Arm>) -> Result<Site> 
     })
 }
 
-fn arm_site(input: &mut Input<'_>, arm: Arm) -> Result<(SiteKind, bool)> {
+fn arm_site(input: &mut Input<'_>, arm: Arm, allow_bare: bool) -> Result<(SiteKind, bool)> {
     alt((
         |input: &mut Input<'_>| band_site(input, arm),
         "ter".value((SiteKind::Terminal(arm), false)),
         preceded('?', |input: &mut Input<'_>| band_site(input, arm)).map(|(site, _)| (site, true)),
         '?'.value((SiteKind::Arm(arm), false)),
+        |input: &mut Input<'_>| bare_arm(input, arm, allow_bare),
     ))
     .parse_next(input)
+}
+
+fn bare_arm(input: &mut Input<'_>, arm: Arm, allow_bare: bool) -> Result<(SiteKind, bool)> {
+    if allow_bare
+        && input
+            .as_bytes()
+            .first()
+            .is_none_or(|b| matches!(b, b')' | b';' | b'p' | b'q' | b'?' | b'~' | b'-' | b' '))
+    {
+        Ok((SiteKind::Arm(arm), false))
+    } else {
+        winnow::combinator::fail.parse_next(input)
+    }
 }
 
 fn band_site(input: &mut Input<'_>, arm: Arm) -> Result<(SiteKind, bool)> {

@@ -10,7 +10,7 @@ use winnow::token::take_while;
 
 use crate::table::text_table;
 text_table!(Finding, "A stated positive or negative finding.", Caseless, {Positive => "Positive", Negative => "Negative"});
-text_table!(ExpressionState, "The stated expression result.", Caseless, {
+text_table!(ExpressionState, "The stated expression result.", super::phrase, {
     High => "High Expression", Low => "Low Expression", Absent => "No Expression",
     Over => "Overexpression", Deficient => "Deficient Expression", Positive => "Positive",
     Negative => "Negative", Equivocal => "Equivocal", Expression => "Expression"
@@ -23,7 +23,7 @@ text_table!(read Comparison, "An exact score comparison.", Caseless, {
     LessOrEqual => "<=", GreaterOrEqual => ">=", Equal => "=", Less => "<", Greater => ">"
 });
 text_table!(Msi, "A stated microsatellite instability class.", Caseless, {High => "High", Low => "Low", Stable => "Stable"});
-text_table!(Mmr, "A stated DNA mismatch repair finding.", Caseless, {
+text_table!(Mmr, "A stated DNA mismatch repair finding.", super::phrase, {
     Deficient => "Deficient DNA Mismatch Repair (dMMR)", Proficient => "Proficient DNA Mismatch Repair (pMMR)"
 });
 text_table!(Level, "A stated burden or risk level.", Caseless, {High => "High", Intermediate => "Intermediate", Medium => "Medium", Low => "Low"});
@@ -125,7 +125,7 @@ fn known_signature(input: &mut Input<'_>) -> Result<Kind> {
             Msi::parse.verify(|v| *v != Msi::Stable),
         )
         .map(Signature::Msi),
-        Caseless("Microsatellite Stable (MSS)").value(Signature::Msi(Msi::Stable)),
+        super::phrase("Microsatellite Stable (MSS)").value(Signature::Msi(Msi::Stable)),
         Mmr::parse.map(Signature::Mmr),
         preceded(
             Caseless("TMB-"),
@@ -133,13 +133,22 @@ fn known_signature(input: &mut Input<'_>) -> Result<Kind> {
         )
         .map(Signature::Tmb),
         preceded(
-            Caseless("Polygenic Risk - "),
+            super::phrase("Polygenic Risk - "),
             Level::parse.verify(|v| *v != Level::Intermediate),
         )
         .map(Signature::PolygenicRisk),
-        preceded(Caseless("HRD "), Finding::parse).map(Signature::Hrd),
-        preceded(Caseless("Genomic LOH "), Finding::parse).map(Signature::GenomicLoh),
-        preceded(Caseless("ctDNA "), Finding::parse).map(Signature::Ctdna),
+        preceded((Caseless("HRD"), super::spaces), Finding::parse).map(Signature::Hrd),
+        preceded(
+            (
+                Caseless("Genomic"),
+                super::spaces,
+                Caseless("LOH"),
+                super::spaces,
+            ),
+            Finding::parse,
+        )
+        .map(Signature::GenomicLoh),
+        preceded((Caseless("ctDNA"), super::spaces), Finding::parse).map(Signature::Ctdna),
     ))
     .context(MARKER)
     .map(Kind::Signature)
@@ -154,14 +163,14 @@ fn known_signature(input: &mut Input<'_>) -> Result<Kind> {
 
 fn unsupported_signature(input: &mut Input<'_>) -> Result<Kind> {
     let prefix = alt((
-        Caseless("MSI-"),
-        Caseless("MSI_"),
-        Caseless("TMB-"),
-        Caseless("TMB "),
-        Caseless("HRD "),
-        Caseless("Genomic LOH "),
-        Caseless("ctDNA "),
-        Caseless("Polygenic Risk - "),
+        Caseless("MSI-").take(),
+        Caseless("MSI_").take(),
+        Caseless("TMB-").take(),
+        super::phrase("TMB ").take(),
+        super::phrase("HRD ").take(),
+        super::phrase("Genomic LOH ").take(),
+        super::phrase("ctDNA ").take(),
+        super::phrase("Polygenic Risk - ").take(),
     ))
     .parse_next(input)?;
     // A signature subject can also carry an ordinary gene marker.
@@ -187,8 +196,8 @@ pub(super) fn change(input: &mut Input<'_>) -> Result<Change> {
     step(input)?;
     alt((
         preceded(
-            Caseless("Promoter Methylation"),
-            cut_err(preceded(' ', Finding::parse)),
+            (Caseless("Promoter"), super::spaces, Caseless("Methylation")),
+            cut_err(preceded(super::spaces, Finding::parse)),
         )
         .context(MARKER)
         .map(Change::PromoterMethylation),
@@ -199,20 +208,25 @@ pub(super) fn change(input: &mut Input<'_>) -> Result<Change> {
 }
 fn splice(input: &mut Input<'_>) -> Result<Change> {
     step(input)?;
-    if input
-        .get(..14)
-        .is_some_and(|word| word.eq_ignore_ascii_case("splice variant"))
+    if winnow::combinator::peek(super::phrase("Splice Variant"))
+        .parse_next(input)
+        .is_ok()
     {
         return refuse(
             RefusalCode::Alteration(AlterationCode::SpliceUnsupported),
-            Caseless("Splice Variant"),
+            super::phrase("Splice Variant"),
         )
         .parse_next(input);
     }
-    let has_splice = input
-        .as_bytes()
-        .windows(15)
-        .any(|word| word.eq_ignore_ascii_case(b" splice variant"));
+    let words: Vec<_> = input.split(' ').filter(|part| !part.is_empty()).collect();
+    let has_splice = words.windows(2).any(|pair| {
+        pair.first()
+            .is_some_and(|w| w.eq_ignore_ascii_case("splice"))
+            && pair.get(1).is_some_and(|w| {
+                w.get(..7)
+                    .is_some_and(|head| head.eq_ignore_ascii_case("variant"))
+            })
+    }) && words.len() >= 3;
     // A V followed by Roman letters is never converted to a variant number.
     if has_splice && !input.chars().nth(1).is_some_and(|c| c.is_ascii_digit()) {
         return refuse(
@@ -223,7 +237,12 @@ fn splice(input: &mut Input<'_>) -> Result<Change> {
     }
     let mut numbered = (
         preceded(Caseless("V"), decimal::<u8>),
-        Caseless(" Splice Variant"),
+        (
+            super::spaces,
+            Caseless("Splice"),
+            super::spaces,
+            Caseless("Variant"),
+        ),
     );
     let (number, _) = if has_splice {
         cut_err(numbered).context(MARKER).parse_next(input)?
@@ -238,8 +257,10 @@ fn splice(input: &mut Input<'_>) -> Result<Change> {
 fn expression(input: &mut Input<'_>) -> Result<Change> {
     step(input)?;
     let state = alt((
-        Caseless("Expression Positive").value(ExpressionState::Positive),
-        Caseless("Expression Negative").value(ExpressionState::Negative),
+        (Caseless("Expression"), super::spaces, Caseless("Positive"))
+            .value(ExpressionState::Positive),
+        (Caseless("Expression"), super::spaces, Caseless("Negative"))
+            .value(ExpressionState::Negative),
         ExpressionState::parse,
     ))
     .parse_next(input)?;
@@ -247,7 +268,7 @@ fn expression(input: &mut Input<'_>) -> Result<Change> {
         not(winnow::combinator::peek(winnow::combinator::backtrack_err(
             super::origin,
         ))),
-        winnow::combinator::peek(" ("),
+        winnow::combinator::peek((super::spaces, '(')),
     ))
     .parse_next(input)?
     .is_some()
@@ -260,7 +281,7 @@ fn expression(input: &mut Input<'_>) -> Result<Change> {
 }
 fn score(input: &mut Input<'_>) -> Result<Score> {
     step(input)?;
-    " (".parse_next(input)?;
+    (super::spaces, '(').parse_next(input)?;
     cut_err(score_body).context(SCORE).parse_next(input)
 }
 fn score_body(input: &mut Input<'_>) -> Result<Score> {
@@ -272,7 +293,7 @@ fn score_body(input: &mut Input<'_>) -> Result<Score> {
         )
         .parse_next(input);
     };
-    ' '.parse_next(input)?;
+    super::spaces(input)?;
     let comparison = opt(alt((
         Caseless("≥").value(Comparison::GreaterOrEqual),
         Caseless("≤").value(Comparison::LessOrEqual),
@@ -280,7 +301,7 @@ fn score_body(input: &mut Input<'_>) -> Result<Score> {
     )))
     .parse_next(input)?;
     if comparison.is_some() {
-        ' '.parse_next(input)?;
+        super::spaces(input)?;
     }
     let first = exact(input)?;
     let bound = if system == ScoringSystem::Ihc {

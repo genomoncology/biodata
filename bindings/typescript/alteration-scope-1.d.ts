@@ -9,6 +9,8 @@ export type Scope = {
     "first": number;
     /** Last coding position. */
     "last": number;
+    /** Whether the interval used a tilde rather than a hyphen between its positions. */
+    "tilde"?: boolean;
   };
 } | {
   /** One exon or an inclusive range. */

@@ -22,6 +22,8 @@ pub(crate) struct Budget {
     steps: u32,
     /// Whether the text may use everyday spellings that its standard doesn't have.
     pub(crate) everyday: bool,
+    /// Whether a stop codon followed by an amino acid may omit `ext*?`.
+    pub(crate) short_stop_loss: bool,
 }
 
 /// A grammar failure: where it happened, and the code and label of the
@@ -154,6 +156,10 @@ pub fn parse_bytes<T>(bytes: &[u8], parse: fn(&str) -> Parsed<T>) -> Parsed<T> {
 }
 
 impl Fail {
+    pub(crate) fn code(&self) -> Option<RefusalCode> {
+        self.code
+    }
+
     pub(crate) fn override_context(mut self, expect: Expect) -> Self {
         if !self.code.is_some_and(RefusalCode::is_limit) {
             self.code = Some(expect.code);
@@ -219,6 +225,23 @@ pub(crate) fn refuse<'a, O, T>(
             end: Some(input.current_token_start()),
             code: Some(code),
             expected: None,
+        }))
+    }
+}
+
+/// Refuses, with the given code and expectation message, the construct the parser recognizes.
+pub(crate) fn refuse_with<'a, O, T>(
+    expect: Expect,
+    mut marker: impl Parser<Input<'a>, O, ErrMode<Fail>>,
+) -> impl Parser<Input<'a>, T, ErrMode<Fail>> {
+    move |input: &mut Input<'a>| {
+        let start = input.current_token_start();
+        marker.parse_next(input)?;
+        Err(ErrMode::Cut(Fail {
+            start,
+            end: Some(input.current_token_start()),
+            code: Some(expect.code),
+            expected: Some(expect.label),
         }))
     }
 }

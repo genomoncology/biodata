@@ -53,6 +53,9 @@ impl VariantRef {
         else {
             return Err(AlterationReferenceError::Unsupported);
         };
+        if event.segment.is_some() {
+            return Err(AlterationReferenceError::Unsupported);
+        }
         let (category, region, edit) = match (&event.category, &event.scope) {
             (Some(alteration::Category::Amplification), None) => {
                 (Category::Amplification, no_region(region)?, None)

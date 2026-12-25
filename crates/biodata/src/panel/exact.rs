@@ -122,7 +122,7 @@ fn is_exact_nucleotide(change: &NaChange) -> bool {
             NaEdit::Deletion(stated) | NaEdit::Duplication(stated) => {
                 stated.as_ref().is_none_or(bases)
             }
-            NaEdit::Insertion(inserted) => bases(inserted),
+            NaEdit::Insertion(inserted) => inserted.as_ref().is_some_and(bases),
             NaEdit::Delins { deleted, inserted } => {
                 deleted.as_ref().is_none_or(bases) && bases(inserted)
             }

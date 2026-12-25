@@ -55,7 +55,7 @@ pub(super) fn star_change(input: &mut Input<'_>) -> Result<Change> {
         let second = if opt('/').parse_next(input)?.is_some() {
             Some(star(input)?)
         } else {
-            Caseless(" allele").parse_next(input)?;
+            (super::spaces, Caseless("allele")).parse_next(input)?;
             None
         };
         Ok(Change::StarAlleles { first, second })

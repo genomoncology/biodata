@@ -330,6 +330,17 @@
             }
           ],
           "description": "The stated region."
+        },
+        "segment": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Segment"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The stated antigen-receptor gene segment."
         }
       },
       "type": "object"
@@ -648,11 +659,18 @@
         },
         {
           "additionalProperties": false,
-          "description": "Inserted bases.",
+          "description": "Inserted bases, if stated. Strict [`crate::hgvs::parse`] always supplies bases and never\nreturns `None`; `None` only occurs in everyday alteration shorthand beside a protein change.",
           "properties": {
             "insertion": {
-              "$ref": "#/$defs/Nucleotides",
-              "description": "Inserted bases."
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Nucleotides"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Inserted bases, if stated. Strict [`crate::hgvs::parse`] always supplies bases and never\nreturns `None`; `None` only occurs in everyday alteration shorthand beside a protein change."
             }
           },
           "required": [
@@ -1209,6 +1227,10 @@
                   "format": "uint32",
                   "minimum": 0,
                   "type": "integer"
+                },
+                "tilde": {
+                  "description": "Whether the interval used a tilde rather than a hyphen between its positions.",
+                  "type": "boolean"
                 }
               },
               "required": [
@@ -1417,6 +1439,22 @@
         "IHC"
       ]
     },
+    "Segment": {
+      "description": "An antigen-receptor gene segment written in parentheses.",
+      "enum": [
+        "V",
+        "D",
+        "J",
+        "C"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "V",
+        "D",
+        "J",
+        "C"
+      ]
+    },
     "Star": {
       "description": "A numbered star allele and its optional suffix.",
       "properties": {
@@ -1614,6 +1652,10 @@
                 }
               ],
               "description": "A stated coding change, added by the coding grammar."
+            },
+            "predicted": {
+              "description": "Whether the protein change was marked as predicted with parentheses. Omitted when\nfalse; a JSON reader that ignores this field treats a predicted change as observed.",
+              "type": "boolean"
             },
             "protein": {
               "$ref": "#/$defs/ProteinChange",

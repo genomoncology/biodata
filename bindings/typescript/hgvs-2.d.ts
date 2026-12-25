@@ -133,8 +133,11 @@ type Def_NaEdit = {
   /** Duplicated bases, if stated. */
   "duplication": Def_Nucleotides | null;
 } | {
-  /** Inserted bases. */
-  "insertion": Def_Nucleotides;
+  /**
+   * Inserted bases, if stated. Strict [`crate::hgvs::parse`] always supplies bases and never
+   * returns `None`; `None` only occurs in everyday alteration shorthand beside a protein change.
+   */
+  "insertion": Def_Nucleotides | null;
 } | {
   /** Replacement bases. */
   "delins": {

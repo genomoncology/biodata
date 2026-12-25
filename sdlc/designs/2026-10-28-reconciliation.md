@@ -1118,6 +1118,7 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `Vocabulary` in `src/vocabulary.rs` | Ticket 0097, frozen: a checked set of terms that answers what is above, under and apart from each. Ticket 0099: which terms some words mean. |
 | `VocabularyTerm` in `src/vocabulary.rs` | Ticket 0097, growable: one term as a consumer lists it, with the ids right above it and those apart from it. Ticket 0099: and its other names. |
 | `VocabularyRefusal` in `src/vocabulary.rs` | Ticket 0097, frozen: why a list of terms is no vocabulary, as a stable code and the place of the term at fault. |
+| `Segment` in `src/alteration/event.rs` | Ticket 0100, frozen: an antigen-receptor gene segment (`V`, `D`, `J` or `C`) stated in parentheses before a gene event. |
 
 ## Approved author namespace removal
 

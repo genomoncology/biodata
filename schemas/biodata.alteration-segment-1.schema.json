@@ -1,0 +1,19 @@
+{
+  "$id": "biodata.alteration-segment/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "An antigen-receptor gene segment written in parentheses.",
+  "enum": [
+    "V",
+    "D",
+    "J",
+    "C"
+  ],
+  "title": "Segment",
+  "type": "string",
+  "x-enum-descriptions": [
+    "V",
+    "D",
+    "J",
+    "C"
+  ]
+}

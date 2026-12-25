@@ -171,6 +171,10 @@
     "schema_name": "ScoringSystem",
     "type": "alteration::ScoringSystem"
   },
+  "biodata.alteration-segment/1": {
+    "schema_name": "Segment",
+    "type": "alteration::Segment"
+  },
   "biodata.alteration-signature/1": {
     "schema_name": "Signature",
     "type": "alteration::Signature"

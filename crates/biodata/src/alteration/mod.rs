@@ -1,9 +1,15 @@
 //! Catalog alteration shorthand, without annotation or gene resolution.
+//!
+//! Predicted protein changes written in parentheses decode to [`Change::PredictedProtein`] rather
+//! than [`Change::Protein`] and serialize under `"protein"` with `"predicted": true` (omitted for
+//! observed changes). Strict [`crate::hgvs::parse`] and [`crate::iscn::parse`] never accept the
+//! everyday forms allowed here.
 mod coding;
+pub(crate) use coding::starts_with_origin;
 mod cytogenetic;
 mod deferred;
 mod event;
-pub use event::{Category, Effect, GeneEvent, Scope};
+pub use event::{Category, Effect, GeneEvent, Scope, Segment};
 mod marker;
 mod pharmacogenomic;
 
@@ -59,9 +65,6 @@ pub enum Kind {
 }
 /// A change stated for a gene.
 #[derive(Clone, Debug, PartialEq, Eq)]
-#[cfg_attr(feature = "serde", derive(serde::Serialize))]
-#[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[non_exhaustive]
 pub enum Change {
     /// A stated coding or noncoding nucleotide change.
@@ -75,25 +78,37 @@ pub enum Change {
         /// The expression result.
         state: ExpressionState,
         /// An optional score, without derived thresholds.
-        #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         score: Option<Score>,
     },
     /// A stated category with an optional scope and effect.
     Event(GeneEvent),
-    /// A protein change, optionally paired with a coding change.
+    /// An observed protein change, optionally paired with a coding change.
+    ///
+    /// Predicted protein changes written in parentheses decode to [`Change::PredictedProtein`]; a
+    /// match arm covering only `Change::Protein` does not see them.
     Protein {
         /// The protein change shared with HGVS.
         protein: ProteinChange,
         /// A stated coding change, added by the coding grammar.
-        #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         coding: Option<NaChange>,
+    },
+    /// A predicted protein change written in parentheses, optionally paired with a coding change.
+    ///
+    /// Distinct from [`Change::Protein`]: a match arm covering only `Change::Protein` does not see
+    /// predicted changes. Serializes under `"protein"` with `"predicted": true` (omitted for
+    /// observed changes), so a JSON reader that ignores `"predicted"` treats a predicted change as
+    /// observed.
+    PredictedProtein {
+        /// The protein change shared with HGVS.
+        protein: ProteinChange,
+        /// A stated coding change, added by the coding grammar.
+        coding: Option<Box<NaChange>>,
     },
     /// One star allele or a two-allele genotype.
     StarAlleles {
         /// The first or single allele.
         first: Star,
         /// The second allele, when a genotype is stated.
-        #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         second: Option<Star>,
     },
     /// An HLA allele with up to four ordered fields.
@@ -101,9 +116,113 @@ pub enum Change {
         /// Numeric fields in written order; unused trailing slots are absent.
         fields: [Option<u16>; 4],
         /// The stated expression or protein group suffix.
-        #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         suffix: Option<HlaSuffix>,
     },
+}
+
+#[cfg(feature = "serde")]
+/// A change stated for a gene.
+#[derive(serde::Serialize)]
+#[serde(rename_all = "snake_case")]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schema", schemars(rename = "Change"))]
+enum ChangeWire<'a> {
+    /// A stated coding or noncoding nucleotide change.
+    Coding(&'a NaChange),
+    /// A named splice variant number.
+    SpliceVariant(u8),
+    /// A stated promoter methylation finding.
+    PromoterMethylation(Finding),
+    /// A stated expression result and optional exact score.
+    Expression {
+        /// The expression result.
+        state: ExpressionState,
+        /// An optional score, without derived thresholds.
+        #[serde(skip_serializing_if = "Option::is_none")]
+        score: Option<&'a Score>,
+    },
+    /// A stated category with an optional scope and effect.
+    Event(&'a GeneEvent),
+    /// A protein change, optionally paired with a coding change.
+    Protein {
+        /// The protein change shared with HGVS.
+        protein: &'a ProteinChange,
+        /// Whether the protein change was marked as predicted with parentheses. Omitted when
+        /// false; a JSON reader that ignores this field treats a predicted change as observed.
+        #[serde(skip_serializing_if = "std::ops::Not::not")]
+        #[cfg_attr(feature = "schema", schemars(default))]
+        predicted: bool,
+        /// A stated coding change, added by the coding grammar.
+        #[serde(skip_serializing_if = "Option::is_none")]
+        coding: Option<&'a NaChange>,
+    },
+    /// One star allele or a two-allele genotype.
+    StarAlleles {
+        /// The first or single allele.
+        first: Star,
+        /// The second allele, when a genotype is stated.
+        #[serde(skip_serializing_if = "Option::is_none")]
+        second: Option<Star>,
+    },
+    /// An HLA allele with up to four ordered fields.
+    Hla {
+        /// Numeric fields in written order; unused trailing slots are absent.
+        fields: [Option<u16>; 4],
+        /// The stated expression or protein group suffix.
+        #[serde(skip_serializing_if = "Option::is_none")]
+        suffix: Option<HlaSuffix>,
+    },
+}
+
+#[cfg(feature = "serde")]
+impl serde::Serialize for Change {
+    fn serialize<S: serde::Serializer>(
+        &self,
+        serializer: S,
+    ) -> std::result::Result<S::Ok, S::Error> {
+        let wire = match self {
+            Self::Coding(value) => ChangeWire::Coding(value),
+            Self::SpliceVariant(number) => ChangeWire::SpliceVariant(*number),
+            Self::PromoterMethylation(finding) => ChangeWire::PromoterMethylation(*finding),
+            Self::Expression { state, score } => ChangeWire::Expression {
+                state: *state,
+                score: score.as_ref(),
+            },
+            Self::Event(event) => ChangeWire::Event(event),
+            Self::Protein { protein, coding } => ChangeWire::Protein {
+                protein,
+                predicted: false,
+                coding: coding.as_ref(),
+            },
+            Self::PredictedProtein { protein, coding } => ChangeWire::Protein {
+                protein,
+                predicted: true,
+                coding: coding.as_deref(),
+            },
+            Self::StarAlleles { first, second } => ChangeWire::StarAlleles {
+                first: *first,
+                second: *second,
+            },
+            Self::Hla { fields, suffix } => ChangeWire::Hla {
+                fields: *fields,
+                suffix: *suffix,
+            },
+        };
+        wire.serialize(serializer)
+    }
+}
+
+#[cfg(feature = "schema")]
+impl schemars::JsonSchema for Change {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        ChangeWire::schema_name()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::Change").into()
+    }
+    fn json_schema(generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        ChangeWire::json_schema(generator)
+    }
 }
 crate::table::codes! {
 /// Stable refusals from alteration shorthand.
@@ -152,6 +271,9 @@ pub enum AlterationCode {
     ShapeInvalid => "alteration.shape.invalid",
     /// A malformed star allele or genotype.
     StarInvalid => "alteration.star.invalid",
+    /// A bare `*` followed by a number and one letter can be a star allele or a stop codon change;
+    /// write `*2A allele` or `*394Qext*?`.
+    StarOrStopInvalid => "alteration.star_or_stop.invalid",
     /// A malformed HLA allele.
     HlaInvalid => "alteration.hla.invalid",
     /// An HLA nucleotide group suffix.
@@ -178,6 +300,10 @@ const SHAPE: Expect = Expect {
     label: "gene and change",
 };
 /// Parses one alteration description. Edge spaces are ignored.
+///
+/// Predicted protein changes in parentheses return [`Change::PredictedProtein`] rather than
+/// [`Change::Protein`]. Strict [`crate::hgvs::parse`] never emits `NaEdit::Insertion(None)` or
+/// stop-codon frameshifts.
 pub fn parse(text: &str) -> Parsed<Alteration> {
     run(text, alteration)
 }
@@ -228,6 +354,29 @@ fn alteration_value(input: &mut Input<'_>) -> Result<Alteration> {
         origin,
     })
 }
+/// One or more ASCII spaces separating two parts of an alteration.
+pub(super) fn spaces(input: &mut Input<'_>) -> Result<()> {
+    winnow::token::take_while(1.., ' ').void().parse_next(input)
+}
+/// Matches a phrase case-insensitively, reading one or more ASCII spaces wherever the canonical
+/// phrase has a space.
+pub(super) fn phrase<'a>(
+    text: &'static str,
+) -> impl Parser<Input<'a>, (), winnow::error::ErrMode<crate::parse::Fail>> {
+    move |input: &mut Input<'a>| {
+        let mut parts = text.split(' ');
+        if let Some(first) = parts.next() {
+            Caseless(first).parse_next(input)?;
+            for part in parts {
+                spaces(input)?;
+                if !part.is_empty() {
+                    Caseless(part).parse_next(input)?;
+                }
+            }
+        }
+        Ok(())
+    }
+}
 fn gene_change(input: &mut Input<'_>) -> Result<(GeneSymbol, Change)> {
     let hla_subject = input
         .get(..4)
@@ -236,18 +385,31 @@ fn gene_change(input: &mut Input<'_>) -> Result<(GeneSymbol, Change)> {
     let change = if hla_subject && input.starts_with('*') {
         pharmacogenomic::hla(input)?
     } else {
-        cut_err(' ').context(SHAPE).parse_next(input)?;
+        cut_err(spaces).context(SHAPE).parse_next(input)?;
         gene_change_value(input)?
     };
     Ok((subject, change))
 }
-/// Reads a gene symbol, with the number of a protein form when one is written.
+/// Reads a gene symbol, with a protein form or (before Fusion/Rearrangement) a dotted partner.
 fn subject(input: &mut Input<'_>) -> Result<GeneSymbol> {
     let symbol = |input: &mut Input<'_>| crate::value::gene_symbol_prefix(input, input.len());
-    alt((
+    let dotted = |input: &mut Input<'_>| {
         (symbol, '.', winnow::ascii::digit1)
             .take()
-            .verify_map(protein_form),
+            .verify_map(protein_form)
+            .parse_next(input)
+    };
+    let fusion_category = winnow::combinator::peek((
+        spaces,
+        alt((event::word("Fusion"), event::word("Rearrangement"))),
+    ));
+    alt((
+        winnow::combinator::terminated(
+            (dotted, '-', alt((dotted, symbol))).take(),
+            fusion_category,
+        )
+        .verify_map(|text: &str| GeneSymbol::new(text).ok()),
+        dotted,
         symbol,
     ))
     .parse_next(input)
@@ -271,7 +433,7 @@ fn protein_form(text: &str) -> Option<GeneSymbol> {
 fn end_change(input: &mut Input<'_>) -> Result<()> {
     winnow::combinator::peek(alt((
         winnow::combinator::eof.void(),
-        " (".void(),
+        (spaces, '(').void(),
         (winnow::ascii::space1, winnow::combinator::eof).void(),
     )))
     .parse_next(input)
@@ -281,6 +443,7 @@ fn gene_change_value(input: &mut Input<'_>) -> Result<Change> {
         && (input.contains('/')
             || input
                 .split(' ')
+                .filter(|part| !part.is_empty())
                 .nth(1)
                 .is_some_and(|word| word.eq_ignore_ascii_case("allele"))
             || input
@@ -295,7 +458,7 @@ fn gene_change_value(input: &mut Input<'_>) -> Result<Change> {
     }
 }
 fn origin(input: &mut Input<'_>) -> Result<Origin> {
-    " (".parse_next(input)?;
+    (spaces, '(').parse_next(input)?;
     cut_err((Origin::parse, ')'))
         .context(Expect {
             code: RefusalCode::Alteration(AlterationCode::OriginInvalid),
@@ -331,6 +494,17 @@ impl fmt::Display for Change {
             Self::Coding(coding) => write!(f, "{coding}"),
             Self::Protein { protein, coding } => {
                 write!(f, "{protein:#}")?;
+                if let Some(coding) = coding {
+                    write!(f, " {coding}")?;
+                }
+                Ok(())
+            }
+            Self::PredictedProtein { protein, coding } => {
+                if matches!(protein, ProteinChange::Same(None)) {
+                    f.write_str("p.(=)")?;
+                } else {
+                    write!(f, "({protein:#})")?;
+                }
                 if let Some(coding) = coding {
                     write!(f, " {coding}")?;
                 }

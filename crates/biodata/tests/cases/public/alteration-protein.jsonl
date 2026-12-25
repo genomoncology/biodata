@@ -1,7 +1,7 @@
 {"input": " BRAF V600E ", "outcome": "parsed", "render": "BRAF V600E"}
 {"input": "BRAF V600E (acquired)", "outcome": "invalid", "code": "alteration.origin.invalid", "span": [12, 13]}
-{"input": "BRAF V600E  (somatic)", "outcome": "invalid", "code": "input.trailing.invalid", "span": [12, 21]}
-{"input": "BRAF  V600E", "outcome": "invalid", "code": "hgvs.protein_residue.invalid", "span": [5, 6]}
+{"input": "BRAF V600E  (somatic)", "outcome": "parsed", "render": "BRAF V600E (somatic)"}
+{"input": "BRAF  V600E", "outcome": "parsed", "render": "BRAF V600E"}
 {"input": "ERBB2 P780_G778dup", "outcome": "invalid", "code": "hgvs.protein_edit.invalid", "span": [15, 16]}
 {"input": "BRAF V600E (SOMATIC)", "outcome": "parsed", "render": "BRAF V600E (somatic)"}
 {"input": "BRAF V600E (GERMLINE)", "outcome": "parsed", "render": "BRAF V600E (germline)"}

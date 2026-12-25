@@ -498,11 +498,18 @@
         },
         {
           "additionalProperties": false,
-          "description": "Inserted bases.",
+          "description": "Inserted bases, if stated. Strict [`crate::hgvs::parse`] always supplies bases and never\nreturns `None`; `None` only occurs in everyday alteration shorthand beside a protein change.",
           "properties": {
             "insertion": {
-              "$ref": "#/$defs/Nucleotides",
-              "description": "Inserted bases."
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Nucleotides"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Inserted bases, if stated. Strict [`crate::hgvs::parse`] always supplies bases and never\nreturns `None`; `None` only occurs in everyday alteration shorthand beside a protein change."
             }
           },
           "required": [
@@ -1059,6 +1066,10 @@
                   "format": "uint32",
                   "minimum": 0,
                   "type": "integer"
+                },
+                "tilde": {
+                  "description": "Whether the interval used a tilde rather than a hyphen between its positions.",
+                  "type": "boolean"
                 }
               },
               "required": [
@@ -1137,6 +1148,22 @@
         }
       ]
     },
+    "Segment": {
+      "description": "An antigen-receptor gene segment written in parentheses.",
+      "enum": [
+        "V",
+        "D",
+        "J",
+        "C"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "V",
+        "D",
+        "J",
+        "C"
+      ]
+    },
     "Whole": {
       "description": "A whole sequence outcome.",
       "enum": [
@@ -1201,6 +1228,17 @@
         }
       ],
       "description": "The stated region."
+    },
+    "segment": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Segment"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The stated antigen-receptor gene segment."
     }
   },
   "title": "GeneEvent",

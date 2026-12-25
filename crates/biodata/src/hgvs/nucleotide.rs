@@ -230,8 +230,9 @@ pub enum NaEdit {
     Deletion(Option<Nucleotides>),
     /// Duplicated bases, if stated.
     Duplication(Option<Nucleotides>),
-    /// Inserted bases.
-    Insertion(Nucleotides),
+    /// Inserted bases, if stated. Strict [`crate::hgvs::parse`] always supplies bases and never
+    /// returns `None`; `None` only occurs in everyday alteration shorthand beside a protein change.
+    Insertion(Option<Nucleotides>),
     /// Replacement bases.
     Delins {
         /// Deleted bases, when stated.
@@ -307,8 +308,18 @@ const BASE: Expect = Expect {
     label: "base",
 };
 
-pub(crate) fn change(input: &mut Input<'_>) -> Result<(NaChange, bool)> {
-    change_with_positions(input, None)
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(crate) enum BareInsertion {
+    None,
+    BeforeProtein,
+    AfterProtein,
+}
+
+pub(crate) fn change_for_alteration(
+    input: &mut Input<'_>,
+    bare_insertion: BareInsertion,
+) -> Result<(NaChange, bool)> {
+    change_with_options(input, None, bare_insertion)
 }
 
 #[derive(Default)]
@@ -321,7 +332,15 @@ pub(super) type Signs<'a> = Option<&'a mut SignedPositions>;
 
 pub(super) fn change_with_positions(
     input: &mut Input<'_>,
+    signs: Signs<'_>,
+) -> Result<(NaChange, bool)> {
+    change_with_options(input, signs, BareInsertion::None)
+}
+
+fn change_with_options(
+    input: &mut Input<'_>,
     mut signs: Signs<'_>,
+    bare_insertion: BareInsertion,
 ) -> Result<(NaChange, bool)> {
     step(input)?;
     let molecule = alt((
@@ -329,10 +348,11 @@ pub(super) fn change_with_positions(
         refuse(RefusalCode::Nucleotide(NaCode::AlleleUnsupported), "["),
     ))
     .parse_next(input)?;
-    let (body, predicted) =
-        cut_err(|i: &mut Input<'_>| predicted_body(i, molecule, signs.as_deref_mut()))
-            .context(EDIT)
-            .parse_next(input)?;
+    let (body, predicted) = cut_err(|i: &mut Input<'_>| {
+        predicted_body(i, molecule, signs.as_deref_mut(), bare_insertion)
+    })
+    .context(EDIT)
+    .parse_next(input)?;
     Ok((NaChange { molecule, body }, predicted))
 }
 
@@ -340,6 +360,7 @@ fn predicted_body(
     input: &mut Input<'_>,
     molecule: Molecule,
     mut signs: Signs<'_>,
+    bare_insertion: BareInsertion,
 ) -> Result<(NaBody, bool)> {
     let remaining: &str = input;
     // Only the matching close belongs to this opening. A caller's closing
@@ -366,13 +387,13 @@ fn predicted_body(
     if predicted {
         delimited(
             '(',
-            |i: &mut Input<'_>| body(i, molecule, true, signs.as_deref_mut()),
+            |i: &mut Input<'_>| body(i, molecule, true, signs.as_deref_mut(), BareInsertion::None),
             cut_err(')'),
         )
         .parse_next(input)
         .map(|body| (body, true))
     } else {
-        body(input, molecule, false, signs).map(|body| (body, false))
+        body(input, molecule, false, signs, bare_insertion).map(|body| (body, false))
     }
 }
 
@@ -400,6 +421,7 @@ fn body(
     molecule: Molecule,
     predicted: bool,
     mut signs: Signs<'_>,
+    bare_insertion: BareInsertion,
 ) -> Result<NaBody> {
     step(input)?;
     opt(refuse::<_, ()>(
@@ -426,10 +448,16 @@ fn body(
     let whole = Whole::parse.verify(|whole| {
         molecule == Molecule::Rna || !matches!(whole, Whole::NoProduct | Whole::Splice)
     });
-    // A whole outcome must end the body, before a prediction's closing parenthesis.
+    let everyday = input.state.everyday;
+    // A whole outcome must end the body, before a prediction's closing parenthesis
+    // or a space separating another part in alteration shorthand.
     let whole = opt(terminated(
         whole,
-        winnow::combinator::peek(alt((winnow::combinator::eof.void(), ")".void()))),
+        winnow::combinator::peek(alt((
+            winnow::combinator::eof.void(),
+            ")".void(),
+            ' '.verify(move |_| everyday).void(),
+        ))),
     ))
     .parse_next(input)?;
     if let Some(whole) = whole {
@@ -461,7 +489,7 @@ fn body(
             .parse_next(input);
         }
     }
-    let edit = edit(input, molecule)?;
+    let edit = edit(input, molecule, bare_insertion)?;
     unsupported(input)?;
     if matches!(
         location,
@@ -799,7 +827,30 @@ fn inserted(input: &mut Input<'_>, molecule: Molecule) -> Result<Nucleotides> {
     })
 }
 
-fn edit(input: &mut Input<'_>, molecule: Molecule) -> Result<NaEdit> {
+fn allows_bare_insertion(tail: &str, mode: BareInsertion) -> bool {
+    match mode {
+        BareInsertion::None => false,
+        BareInsertion::BeforeProtein => {
+            tail.starts_with(' ') && {
+                let rest = tail.trim_start_matches(' ');
+                !rest.is_empty() && !crate::alteration::starts_with_origin(rest)
+            }
+        }
+        BareInsertion::AfterProtein => {
+            tail.is_empty()
+                || (tail.starts_with(' ') && {
+                    let rest = tail.trim_start_matches(' ');
+                    rest.is_empty() || crate::alteration::starts_with_origin(rest)
+                })
+        }
+    }
+}
+
+fn edit(
+    input: &mut Input<'_>,
+    molecule: Molecule,
+    bare_insertion: BareInsertion,
+) -> Result<NaEdit> {
     step(input)?;
     let edit = alt((
         refuse(RefusalCode::Nucleotide(NaCode::RepeatUnsupported), "["),
@@ -813,7 +864,14 @@ fn edit(input: &mut Input<'_>, molecule: Molecule) -> Result<NaEdit> {
             }
         }),
         preceded("dup", opt(|i: &mut Input<'_>| bases(i, molecule))).map(NaEdit::Duplication),
-        preceded("ins", cut_err(|i: &mut Input<'_>| inserted(i, molecule))).map(NaEdit::Insertion),
+        preceded("ins", |i: &mut Input<'_>| {
+            if allows_bare_insertion(i, bare_insertion) {
+                return Ok(NaEdit::Insertion(None));
+            }
+            cut_err(|i: &mut Input<'_>| inserted(i, molecule))
+                .map(|bases| NaEdit::Insertion(Some(bases)))
+                .parse_next(i)
+        }),
         "inv".value(NaEdit::Inversion),
         "=".value(NaEdit::Same(None)),
         "?".value(NaEdit::Unknown),
@@ -916,7 +974,9 @@ impl NaChange {
                     }
                     NaEdit::Insertion(bases) => {
                         f.write_str("ins")?;
-                        self.render_bases(f, bases)?;
+                        if let Some(bases) = bases {
+                            self.render_bases(f, bases)?;
+                        }
                     }
                     NaEdit::Delins { deleted, inserted } => {
                         f.write_str("del")?;

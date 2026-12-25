@@ -188,6 +188,14 @@ fn notation_display_propagates_a_writer_refusal() {
         "MSI-High",
         "StrucVarCount 11-17",
         "StrucLoss(13)(q21q31)",
+        "BRAF (V600E)",
+        "BRAF p.(=)",
+        "BRAF c.1799T>A (V600E)",
+        "BRAF c.? (V600E)",
+        "EGFR c.2300_2301ins (D770_N771insSVD)",
+        "BRAF c.1700~c.1900 Mutation",
+        "IGH (V) Somatic Hypermutation",
+        "t(9;22)",
     ] {
         let Outcome::Parsed(value) = biodata::alteration::parse(input).outcome else {
             panic!("the alteration must parse");

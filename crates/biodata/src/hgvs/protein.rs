@@ -428,7 +428,7 @@ fn edit(input: &mut Input<'_>) -> Result<ProteinChange> {
             .parse_next(input);
         }
         let stop = opt(stop).parse_next(input)?;
-        if site.residue == Residue::Ter
+        if (!input.state.everyday && site.residue == Residue::Ter)
             || to == Some(Residue::Ter)
             || stop == Some(Distance::Known(1))
         {
@@ -461,7 +461,17 @@ fn edit(input: &mut Input<'_>) -> Result<ProteinChange> {
     }
     // A plain substitution must have a replacement residue.
     let to = required(to, input)?;
-    if site.residue == Residue::Ter || site.residue == to {
+    if site.residue == to {
+        return reject(input, Some(EDIT));
+    }
+    if site.residue == Residue::Ter {
+        if input.state.short_stop_loss {
+            return Ok(ProteinChange::Extension(Extension::Stop {
+                site,
+                to,
+                stop: Distance::Unknown,
+            }));
+        }
         return reject(input, Some(EDIT));
     }
     Ok(ProteinChange::Substitution { site, to })

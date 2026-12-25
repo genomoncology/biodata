@@ -157,6 +157,8 @@ type Def_GeneEvent = {
   "effect"?: Def_Effect | null;
   /** The stated region. */
   "scope"?: Def_Scope | null;
+  /** The stated antigen-receptor gene segment. */
+  "segment"?: Def_Segment | null;
 };
 /** One bound of a location. */
 type Def_HgvsBound = {
@@ -257,8 +259,11 @@ type Def_NaEdit = {
   /** Duplicated bases, if stated. */
   "duplication": Def_Nucleotides | null;
 } | {
-  /** Inserted bases. */
-  "insertion": Def_Nucleotides;
+  /**
+   * Inserted bases, if stated. Strict [`crate::hgvs::parse`] always supplies bases and never
+   * returns `None`; `None` only occurs in everyday alteration shorthand beside a protein change.
+   */
+  "insertion": Def_Nucleotides | null;
 } | {
   /** Replacement bases. */
   "delins": {
@@ -396,6 +401,8 @@ type Def_Scope = {
     "first": number;
     /** Last coding position. */
     "last": number;
+    /** Whether the interval used a tilde rather than a hyphen between its positions. */
+    "tilde"?: boolean;
   };
 } | {
   /** One exon or an inclusive range. */
@@ -447,6 +454,17 @@ type Def_ScoringSystem = (
   | "tips2_plus"
   /** IHC */
   | "ihc"
+);
+/** An antigen-receptor gene segment written in parentheses. */
+type Def_Segment = (
+  /** V */
+  | "V"
+  /** D */
+  | "D"
+  /** J */
+  | "J"
+  /** C */
+  | "C"
 );
 /** A numbered star allele and its optional suffix. */
 type Def_Star = {
@@ -500,6 +518,11 @@ export type AlterationChange = {
   "protein": {
     /** A stated coding change, added by the coding grammar. */
     "coding"?: Def_NaChange | null;
+    /**
+     * Whether the protein change was marked as predicted with parentheses. Omitted when
+     * false; a JSON reader that ignores this field treats a predicted change as observed.
+     */
+    "predicted"?: boolean;
     /** The protein change shared with HGVS. */
     "protein": Def_ProteinChange;
   };

@@ -1,4 +1,4 @@
-{"input":"BRAF Ter600Q","outcome":"invalid","code":"hgvs.protein_edit.invalid","span":[12,12]}
+{"input":"BRAF Ter600Q","outcome":"parsed","render":"BRAF *600Qext*?"}
 {"input":"HLA-A*002:01","outcome":"invalid","code":"alteration.hla.invalid","span":[6,7]}
 {"input":"GENE *4.1 allele","outcome":"invalid","code":"alteration.star.invalid","span":[8,9]}
 {"input":"FLT3 TKD","outcome":"parsed","value":{"kind":{"gene":{"subject":"FLT3","change":{"event":{"scope":"tkd"}}}}}}

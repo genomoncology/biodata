@@ -43,6 +43,7 @@
     ("biodata.alteration-score-bound/2", include_str!("biodata.alteration-score-bound-2.schema.json")),
     ("biodata.alteration-score/2", include_str!("biodata.alteration-score-2.schema.json")),
     ("biodata.alteration-scoring-system/1", include_str!("biodata.alteration-scoring-system-1.schema.json")),
+    ("biodata.alteration-segment/1", include_str!("biodata.alteration-segment-1.schema.json")),
     ("biodata.alteration-signature/1", include_str!("biodata.alteration-signature-1.schema.json")),
     ("biodata.alteration-somy/1", include_str!("biodata.alteration-somy-1.schema.json")),
     ("biodata.alteration-star-suffix/1", include_str!("biodata.alteration-star-suffix-1.schema.json")),

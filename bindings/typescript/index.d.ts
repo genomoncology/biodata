@@ -43,6 +43,7 @@ export type { Scope } from "./alteration-scope-1";
 export type { Score } from "./alteration-score-2";
 export type { ScoreBound } from "./alteration-score-bound-2";
 export type { ScoringSystem } from "./alteration-scoring-system-1";
+export type { Segment } from "./alteration-segment-1";
 export type { Signature } from "./alteration-signature-1";
 export type { Somy } from "./alteration-somy-1";
 export type { Star } from "./alteration-star-1";

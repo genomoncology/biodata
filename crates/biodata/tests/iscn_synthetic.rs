@@ -247,7 +247,13 @@ fn alternatives_require_complete_events_in_their_own_reader() {
 #[test]
 fn everyday_spellings_stay_out_of_the_karyotype_reader() {
     use biodata::alteration;
-    for event in ["t(11;19)(q23; p13.1)", "t(6;9)(p21-22;q34)", "dup(7)(q34)"] {
+    for event in [
+        "t(11;19)(q23; p13.1)",
+        "t(6;9)(p21-22;q34)",
+        "dup(7)(q34)",
+        "t(9;22)(q34;q)",
+        "inv(16)(p13q)",
+    ] {
         assert!(
             matches!(alteration::parse(event).outcome, Outcome::Parsed(_)),
             "the alteration reader takes {event}"
@@ -256,6 +262,17 @@ fn everyday_spellings_stay_out_of_the_karyotype_reader() {
         assert!(
             matches!(iscn::parse(&source).outcome, Outcome::Invalid(_)),
             "the karyotype reader refuses {source}"
+        );
+    }
+    for event in ["t(9;22)", "inv(16)"] {
+        assert!(
+            matches!(alteration::parse(event).outcome, Outcome::Parsed(_)),
+            "the alteration reader takes {event}"
+        );
+        let source = format!("46,XY,{event}[5]");
+        assert!(
+            matches!(iscn::parse(&source).outcome, Outcome::Unsupported(_)),
+            "the karyotype reader refuses short form {source}"
         );
     }
 }

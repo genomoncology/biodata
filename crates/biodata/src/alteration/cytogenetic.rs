@@ -64,7 +64,7 @@ pub enum Cytogenetic {
 
 // The text table is shared by parsing and canonical rendering.
 use crate::table::text_table;
-text_table!(Ploidy, "A stated ploidy class.", Caseless, {
+text_table!(Ploidy, "A stated ploidy class.", super::phrase, {
     NearDiploidy => "Near diploidy", NearTriploidy => "Near triploidy",
     NearTetraploidy => "Near tetraploidy", Hypodiploidy => "Hypodiploidy",
     Hyperdiploidy => "Hyperdiploidy", Diploidy => "Diploidy",
@@ -74,7 +74,7 @@ text_table!(Somy, "A stated chromosome copy class.", Caseless, {
     Nullisomy => "Nullisomy", Monosomy => "Monosomy", Trisomy => "Trisomy",
     Tetrasomy => "Tetrasomy", Pentasomy => "Pentasomy", Polysomy => "Polysomy",
 });
-text_table!(KaryotypeClass, "A stated karyotype class.", Caseless, {
+text_table!(KaryotypeClass, "A stated karyotype class.", super::phrase, {
     VeryComplex => "Very Complex karyotype", Complex => "Complex karyotype",
     Monosomal => "Monosomal karyotype", Normal => "Normal karyotype",
 });
@@ -107,7 +107,16 @@ pub(super) fn kind(input: &mut Input<'_>) -> Result<Kind> {
 
 fn somy(input: &mut Input<'_>) -> Result<Cytogenetic> {
     step(input)?;
-    if opt(Caseless("Loss of Y")).parse_next(input)?.is_some() {
+    if opt((
+        Caseless("Loss"),
+        super::spaces,
+        Caseless("of"),
+        super::spaces,
+        Caseless("Y"),
+    ))
+    .parse_next(input)?
+    .is_some()
+    {
         return Ok(Cytogenetic::Somy {
             somy: Somy::Nullisomy,
             chromosome: Chromosome::Y,
@@ -115,11 +124,16 @@ fn somy(input: &mut Input<'_>) -> Result<Cytogenetic> {
     }
     opt(refuse::<_, ()>(
         RefusalCode::Alteration(AlterationCode::CytogeneticInvalid),
-        Caseless("Loss of "),
+        (
+            Caseless("Loss"),
+            super::spaces,
+            Caseless("of"),
+            super::spaces,
+        ),
     ))
     .parse_next(input)?;
     let somy = Somy::parse(input)?;
-    cut_err(preceded(' ', iscn::chromosome))
+    cut_err(preceded(super::spaces, iscn::chromosome))
         .context(CYTO)
         .map(|chromosome| Cytogenetic::Somy { somy, chromosome })
         .parse_next(input)
@@ -129,10 +143,10 @@ fn count(input: &mut Input<'_>) -> Result<Cytogenetic> {
     step(input)?;
     let kind = CountKind::parse(input)?;
     cut_err(|input: &mut Input<'_>| {
-        ' '.parse_next(input)?;
+        super::spaces(input)?;
         let low: u16 = decimal(input)?;
         let high = opt(preceded(
-            '-',
+            alt(((super::spaces, '-', super::spaces).void(), '-'.void())),
             cut_err(decimal.verify(move |n: &u16| *n > low)),
         ))
         .parse_next(input)?
@@ -149,10 +163,10 @@ fn arm_copy(input: &mut Input<'_>) -> Result<Cytogenetic> {
     peek((
         alt((winnow::ascii::digit1, alt(("X", "Y", "?")))),
         one_of(['p', 'q']),
-        ' ',
+        super::spaces,
     ))
     .parse_next(input)?;
-    let (chromosome, arm, _) = (iscn::chromosome, Arm::parse, ' ').parse_next(input)?;
+    let (chromosome, arm, _) = (iscn::chromosome, Arm::parse, super::spaces).parse_next(input)?;
     cut_err(CopyChange::parse)
         .context(CYTO)
         .map(|change| Cytogenetic::ArmCopy {
@@ -213,7 +227,16 @@ fn standalone(input: &mut Input<'_>) -> Result<Cytogenetic> {
     iscn::isolated_event_start(input)?;
     // The wildcard refusal must not conceal a malformed band in the chromosome list. A sound
     // band beside any partner, t(v;11q23), is left for that refusal.
-    let any_partner = ("t(v;", iscn::chromosome, iscn::breakpoint_group(false), ')');
+    let any_partner = |input: &mut Input<'_>| -> Result<()> {
+        (
+            "t(v;",
+            iscn::chromosome,
+            iscn::breakpoint_group(iscn::BandRules::STRICT),
+            ')',
+        )
+            .void()
+            .parse_next(input)
+    };
     opt(refuse::<_, ()>(
         RefusalCode::Alteration(AlterationCode::CytogeneticInvalid),
         preceded(
