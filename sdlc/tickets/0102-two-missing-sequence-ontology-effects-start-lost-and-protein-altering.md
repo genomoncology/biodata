@@ -30,7 +30,8 @@ PM decision, 2026-12-28:
 - These two terms only. A code BioData doesn't list is still refused. `initiator_codon_variant` (`SO:0001582`) isn't added: it is the wider term above `start_lost`, for transcripts whose first codon isn't a methionine, and no consumer writes it.
 - Both go at the end of the enum and of `ALL`, so the order of the existing values, which `Ord` follows, stays.
 - BioData says what a code is. It doesn't decide which change gets it, and adds no order of severity.
-- The schemas list the codes, so a new code is a structural change. Only `so-code`, `term` and `uniprot-feature` are still at the major ID in the baseline: they go to `/2` in `schemas/ids.json`. The other 18 schemas that list the codes are already past it and keep their IDs. `make check-schema-majors` confirms this; if it names another schema, follow the check and say so in the report.
+- The schemas list the codes, so a longer list is a structural change: whoever holds the old file would refuse a new code under the same ID. So **all 21 schemas that list the codes move to the next major ID** in `schemas/ids.json`: those where `grep -l SO:0001619 schemas/*.schema.json` finds one. Changed on 2026-12-28; the first version of this ticket moved only `so-code`, `term` and `uniprot-feature`.
+- `make check-schema-majors` asks for those three only, because it compares with a snapshot of 2026-12-13, and the other 18 had moved past it before. That is not enough here: BioMCP 1.0.3 is released with files such as `biodata.statement/8` and `biodata.population-frequency/9`.
 
 ## Keeps
 
@@ -43,4 +44,8 @@ Write the tests first and see them fail on main. They go through the public API:
 
 ## Lands
 
-The PM tells the consumers the commit, and the three schema IDs that moved.
+The PM tells the consumers the commit, and the 21 schema IDs that moved.
+
+## Defers
+
+A snapshot that matches what a released consumer carries is in [the plan](../plan.md), under the items to settle before 1.0.

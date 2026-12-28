@@ -52,6 +52,7 @@ Before tagging BioData 1.0 or publishing it externally ([ruling](decisions/2026-
 
 - Reader compatibility across builds and wire-open extensible enums, rather than requiring every caller to share one pinned revision for public APIs.
 - Stopping cascading schema major bumps caused by inlined shared definitions and additive open-enum values, before cutting the 1.0 schema baseline.
+- Comparing schemas with what a released consumer carries. The check for major IDs uses a snapshot of 2026-12-13, but BioMCP 1.0.3 is released with the set of `537a0cf`, so a structural change since then can keep its ID unnoticed. Changes to the alteration and HGVS schemas did.
 - Deciding clinical record shape ownership across consumers and placing clinical values in their own crate rather than growing the core biomedical value crate into a clinical record model.
 
 ## After 1.0 (cross-project review, 2026-12-13)
