@@ -62,9 +62,13 @@ pub enum ReviewStatus {
     NoClassification,
     /// No classification directly names this individual variant.
     NoClassificationForIndividualVariant,
+    /// ClinVar flagged the submission.
+    FlaggedSubmission,
+    /// No unflagged record supplies a classification.
+    NoClassificationsFromUnflaggedRecords,
 }
 impl ReviewStatus {
-    pub(crate) const ALL: [Self; 9] = [
+    pub(crate) const ALL: [Self; 11] = [
         Self::PracticeGuideline,
         Self::ExpertPanel,
         Self::CriteriaMultipleSubmittersNoConflicts,
@@ -74,6 +78,8 @@ impl ReviewStatus {
         Self::NoAssertionCriteria,
         Self::NoClassification,
         Self::NoClassificationForIndividualVariant,
+        Self::FlaggedSubmission,
+        Self::NoClassificationsFromUnflaggedRecords,
     ];
 
     /// Snake-case code used in a shared Coding value.
@@ -93,6 +99,10 @@ impl ReviewStatus {
             Self::NoClassification => "no_classification_provided",
             Self::NoClassificationForIndividualVariant => {
                 "no_classification_for_the_individual_variant"
+            }
+            Self::FlaggedSubmission => "flagged_submission",
+            Self::NoClassificationsFromUnflaggedRecords => {
+                "no_classifications_from_unflagged_records"
             }
         }
     }
@@ -114,6 +124,10 @@ impl ReviewStatus {
             Self::NoClassification => "no classification provided",
             Self::NoClassificationForIndividualVariant => {
                 "no classification for the individual variant"
+            }
+            Self::FlaggedSubmission => "flagged submission",
+            Self::NoClassificationsFromUnflaggedRecords => {
+                "no classifications from unflagged records"
             }
         }
     }
@@ -156,9 +170,13 @@ pub enum AlleleOrigin {
     NotProvided,
     /// Unknown origin.
     Unknown,
+    /// An origin does not apply.
+    NotApplicable,
+    /// The origin was not reported.
+    NotReported,
 }
 impl AlleleOrigin {
-    pub(crate) const ALL: [Self; 10] = [
+    pub(crate) const ALL: [Self; 12] = [
         Self::Germline,
         Self::Somatic,
         Self::DeNovo,
@@ -169,6 +187,8 @@ impl AlleleOrigin {
         Self::Uniparental,
         Self::NotProvided,
         Self::Unknown,
+        Self::NotApplicable,
+        Self::NotReported,
     ];
 
     /// Snake-case code used in a shared Coding value.
@@ -184,6 +204,8 @@ impl AlleleOrigin {
             Self::Uniparental => "uniparental",
             Self::NotProvided => "not_provided",
             Self::Unknown => "unknown",
+            Self::NotApplicable => "not_applicable",
+            Self::NotReported => "not_reported",
         }
     }
 
@@ -201,6 +223,8 @@ impl AlleleOrigin {
             Self::Uniparental => "uniparental",
             Self::NotProvided => "not provided",
             Self::Unknown => "unknown",
+            Self::NotApplicable => "not applicable",
+            Self::NotReported => "not-reported",
         }
     }
 }
@@ -251,7 +275,7 @@ impl schemars::JsonSchema for ReviewStatus {
         "ClinvarReviewStatusCode".into()
     }
     fn json_schema(_: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        schemars::json_schema!({"type":"string", "description":"Checked ClinVar review status codes.", "enum":["practice_guideline","expert_panel","criteria_provided_multiple_submitters_no_conflicts","criteria_provided_conflicting_classifications","criteria_provided_multiple_submitters","criteria_provided_single_submitter","no_assertion_criteria_provided","no_classification_provided","no_classification_for_the_individual_variant"]})
+        schemars::json_schema!({"type":"string", "description":"Checked ClinVar review status codes.", "enum":Self::ALL.map(Self::code)})
     }
 }
 
@@ -287,6 +311,6 @@ impl schemars::JsonSchema for AlleleOrigin {
         "ClinvarAlleleOriginCode".into()
     }
     fn json_schema(_: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        schemars::json_schema!({"type":"string", "description":"Checked ClinVar allele origin codes.", "enum":["germline","somatic","de_novo","inherited","maternal","paternal","biparental","uniparental","not_provided","unknown"]})
+        schemars::json_schema!({"type":"string", "description":"Checked ClinVar allele origin codes.", "enum":Self::ALL.map(Self::code)})
     }
 }

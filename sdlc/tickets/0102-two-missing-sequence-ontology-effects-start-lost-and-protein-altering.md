@@ -1,6 +1,7 @@
 # 0102 — Two missing Sequence Ontology effects: start lost and protein altering
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: b7d08e9c462319f6ad35faf42f32007e7858ab75
 
 Worth: B, because a consumer's annotation service gives a changed start codon no Sequence Ontology code, and writes the code for a protein-altering change by hand, since `SoTerm` has neither. The same consumer read every value of ClinVar's May 2026 file with BioData's types, and four of ClinVar's own words were refused, one of them used 532,875 times.
 
@@ -61,3 +62,31 @@ The PM tells the consumers the commit, and the 23 schema IDs that moved.
 ## Defers
 
 A snapshot that matches what a released consumer carries is in [the plan](../plan.md), under the items to settle before 1.0.
+
+## Where this stands
+
+- Added both Sequence Ontology effects, both review statuses and both allele origins. All 23 affected schema IDs advanced once from the revised ticket's starting point.
+- Removed only the duplicate ClinVar schema code lists. Both schemas now use the same values as their readers. The existing values retain their order and spelling.
+- Focused checks passed. Review and the full gate remain pending.
+
+## Report
+
+Before adding the ClinVar values, parsing failed with `ReviewStatus` for `flagged submission` and `no classifications from unflagged records`, and with `AlleleOrigin` for `not applicable` and `not-reported`. All four now round-trip through text, standalone JSON and `FrameworkCode`. Both `tested-inconclusive` and `SO:0001582` remain invalid.
+
+The ticket's search matched 23 schemas. All moved up one major from `fcbfc29`, including the four in the earlier report. The two schema copies, TypeScript declarations, indexes and registry differ only by the six new codes and 23 ID changes. Repeating both generators left all files unchanged.
+
+All 108 Rust tests across `annotation_values`, `schema_contract`, `schema_ids`, `joint_values`, `frozen_operations` and `values_variant_values` passed. The 30 script tests, formatting, Clippy, public schema and major checks, and strict TypeScript checks passed. Only `SoTerm` derives `Ord`. The two ClinVar enums preserve declaration and list order without adding a comparison trait.
+
+### First implementation under the original scope
+
+The revised decision above supersedes the four-ID plan below.
+
+- Added `StartLost` and `ProteinAltering` after the existing 14 terms. Both round-trip through JSON and the transcript constructor. No values were removed. `SO:0001582` remains invalid.
+- Updated both schema copies and TypeScript. Four IDs moved to /2. Review and the full gate remain pending.
+- The focused checks passed. The only correction to the plan was the fourth ID required by the baseline check.
+
+Before the change, reading `SO:0002012` as a `FrameworkCode` failed with `coding.value.invalid`. Adding both identity rows then failed compilation with E0599 for both missing variants. The identity test now covers 16 terms. The JSON test reads each new code through `FrameworkCode`, passes the resulting `SoCode` consequence to `TranscriptConsequence::new`, and checks the serialized coding.
+
+With the three planned moves, `make check-schema-majors` reported `biodata.framework-code/1 needs a new major ID: /$defs/SoCode/enum`. The check maps the baseline family `biodata.coding` to `biodata.framework-code`. Consumers need the four new IDs `biodata.framework-code/2`, `biodata.so-code/2`, `biodata.term/2` and `biodata.uniprot-feature/2`. The other 17 affected schemas keep their IDs.
+
+All 71 tests in `annotation_values`, `schema_contract` and `schema_ids` passed, as did 30 script tests, formatting, Clippy, schema majors, public schemas and strict TypeScript checks. The 66 generated and registry files differ only by the two codes and four ID moves. Repeating both generators left their output byte-for-byte unchanged.

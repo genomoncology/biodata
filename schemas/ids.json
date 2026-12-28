@@ -479,7 +479,7 @@
     "schema_name": "CitationIntent",
     "type": "CitationIntent"
   },
-  "biodata.civic-common-statement/2": {
+  "biodata.civic-common-statement/3": {
     "schema_name": "CivicCommonStatement",
     "type": "CivicCommonStatement"
   },
@@ -499,11 +499,11 @@
     "schema_name": "CivicKind",
     "type": "CivicKind"
   },
-  "biodata.civic-member/2": {
+  "biodata.civic-member/3": {
     "schema_name": "CivicMember",
     "type": "CivicMember"
   },
-  "biodata.civic-native-claim/2": {
+  "biodata.civic-native-claim/3": {
     "schema_name": "CivicNativeClaim",
     "type": "CivicNativeClaim"
   },
@@ -511,7 +511,7 @@
     "schema_name": "CivicProfileName",
     "type": "CivicProfileName"
   },
-  "biodata.civic-profile/2": {
+  "biodata.civic-profile/3": {
     "schema_name": "CivicProfile",
     "type": "CivicProfile"
   },
@@ -519,7 +519,7 @@
     "schema_name": "CivicSignificance",
     "type": "CivicSignificance"
   },
-  "biodata.civic-statement/3": {
+  "biodata.civic-statement/4": {
     "schema_name": "CivicStatement",
     "type": "CivicStatement"
   },
@@ -583,7 +583,7 @@
     "schema_name": "ClinVarAlleleId",
     "type": "ClinVarAlleleId"
   },
-  "biodata.clinvar-allele-origin/1": {
+  "biodata.clinvar-allele-origin/2": {
     "schema_name": "ClinvarAlleleOriginCode",
     "type": "AlleleOrigin"
   },
@@ -607,7 +607,7 @@
     "schema_name": "ClinvarIncluded",
     "type": "ClinvarIncluded"
   },
-  "biodata.clinvar-review-status/1": {
+  "biodata.clinvar-review-status/2": {
     "schema_name": "ClinvarReviewStatusCode",
     "type": "ReviewStatus"
   },
@@ -627,7 +627,7 @@
     "schema_name": "CodingChange",
     "type": "CodingChange"
   },
-  "biodata.cohort-observation/2": {
+  "biodata.cohort-observation/3": {
     "schema_name": "CohortObservation",
     "type": "CohortObservation"
   },
@@ -747,7 +747,7 @@
     "schema_name": "TrialUploadTime",
     "type": "TrialUploadTime"
   },
-  "biodata.curated-implication/2": {
+  "biodata.curated-implication/3": {
     "schema_name": "CuratedImplication",
     "type": "CuratedImplication"
   },
@@ -1215,7 +1215,7 @@
     "schema_name": "Fraction",
     "type": "Fraction"
   },
-  "biodata.framework-code/1": {
+  "biodata.framework-code/2": {
     "schema_name": "FrameworkCode",
     "type": "FrameworkCode"
   },
@@ -1279,11 +1279,11 @@
     "schema_name": "StudyFileKind",
     "type": "StudyFileKind"
   },
-  "biodata.gnomad-counts/2": {
+  "biodata.gnomad-counts/3": {
     "schema_name": "GnomadCounts",
     "type": "GnomadCounts"
   },
-  "biodata.gnomad-population/2": {
+  "biodata.gnomad-population/3": {
     "schema_name": "GnomadPopulation",
     "type": "GnomadPopulation"
   },
@@ -2171,7 +2171,7 @@
     "schema_name": "PopulationDataType",
     "type": "PopulationDataType"
   },
-  "biodata.population-frequency/9": {
+  "biodata.population-frequency/10": {
     "schema_name": "PopulationFrequency",
     "type": "PopulationFrequency"
   },
@@ -2191,7 +2191,7 @@
     "schema_name": "PredictorContext",
     "type": "PredictorContext"
   },
-  "biodata.predictor-score/2": {
+  "biodata.predictor-score/3": {
     "schema_name": "PredictorScore",
     "type": "PredictorScore"
   },
@@ -2247,7 +2247,7 @@
     "schema_name": "ProteinEvidence",
     "type": "ProteinEvidence"
   },
-  "biodata.protein-feature/2": {
+  "biodata.protein-feature/3": {
     "schema_name": "ProteinFeature",
     "type": "ProteinFeature"
   },
@@ -2423,7 +2423,7 @@
     "schema_name": "Sequence",
     "type": "Sequence"
   },
-  "biodata.so-code/1": {
+  "biodata.so-code/2": {
     "schema_name": "SoCode",
     "type": "SoCode"
   },
@@ -2527,7 +2527,7 @@
     "schema_name": "Stated_UniProtAcc",
     "type": "Stated<biodata::UniProtAcc>"
   },
-  "biodata.statement/8": {
+  "biodata.statement/9": {
     "schema_name": "Statement",
     "type": "Statement"
   },
@@ -2611,7 +2611,7 @@
     "schema_name": "Study",
     "type": "Study"
   },
-  "biodata.subject/2": {
+  "biodata.subject/3": {
     "schema_name": "Subject",
     "type": "Subject"
   },
@@ -2647,7 +2647,7 @@
     "schema_name": "SymbolGeneRef",
     "type": "GeneRef"
   },
-  "biodata.term/1": {
+  "biodata.term/2": {
     "schema_name": "Term",
     "type": "Term"
   },
@@ -2663,7 +2663,7 @@
     "schema_name": "TissueNtpm",
     "type": "TissueNtpm"
   },
-  "biodata.transcript-consequence/2": {
+  "biodata.transcript-consequence/3": {
     "schema_name": "TranscriptConsequence",
     "type": "TranscriptConsequence"
   },
@@ -2887,7 +2887,7 @@
     "schema_name": "UniProtAcc",
     "type": "UniProtAcc"
   },
-  "biodata.uniprot-feature/1": {
+  "biodata.uniprot-feature/2": {
     "schema_name": "UniProtFeature",
     "type": "UniProtFeature"
   },
@@ -2919,7 +2919,7 @@
     "schema_name": "VaersTable",
     "type": "VaersTable"
   },
-  "biodata.variant-assertion/3": {
+  "biodata.variant-assertion/4": {
     "schema_name": "VariantAssertion",
     "type": "VariantAssertion"
   },
@@ -2931,7 +2931,7 @@
     "schema_name": "VariantId",
     "type": "VariantId"
   },
-  "biodata.variant-ref/2": {
+  "biodata.variant-ref/3": {
     "schema_name": "VariantRef",
     "type": "VariantRef"
   },

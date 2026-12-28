@@ -36,9 +36,13 @@ pub enum SoTerm {
     StopLost,
     /// Noncoding transcript variant, SO:0001619.
     NoncodingTranscript,
+    /// Start lost, SO:0002012.
+    StartLost,
+    /// Protein altering variant, SO:0001818.
+    ProteinAltering,
 }
 impl SoTerm {
-    pub(crate) const ALL: [Self; 14] = [
+    pub(crate) const ALL: [Self; 16] = [
         Self::Synonymous,
         Self::ThreePrimeUtr,
         Self::SpliceAcceptor,
@@ -53,6 +57,8 @@ impl SoTerm {
         Self::Frameshift,
         Self::StopLost,
         Self::NoncodingTranscript,
+        Self::StartLost,
+        Self::ProteinAltering,
     ];
     /// Sequence Ontology is the coding system for every value.
     pub const fn system(self) -> &'static str {
@@ -75,6 +81,8 @@ impl SoTerm {
             Self::Frameshift => "SO:0001589",
             Self::StopLost => "SO:0001578",
             Self::NoncodingTranscript => "SO:0001619",
+            Self::StartLost => "SO:0002012",
+            Self::ProteinAltering => "SO:0001818",
         }
     }
 }

@@ -96,8 +96,34 @@ fn sequence_ontology_codes_keep_their_published_identity() {
         (SoTerm::Frameshift, "SO:0001589"),
         (SoTerm::StopLost, "SO:0001578"),
         (SoTerm::NoncodingTranscript, "SO:0001619"),
+        (SoTerm::StartLost, "SO:0002012"),
+        (SoTerm::ProteinAltering, "SO:0001818"),
     ] {
         assert_eq!((term.system(), term.code()), ("so", code));
+    }
+}
+
+#[test]
+fn transcript_consequences_round_trip_start_lost_and_protein_altering() {
+    let wire = |code: &str| serde_json::json!({"system":"so","code":code});
+    assert!(serde_json::from_value::<FrameworkCode>(wire("SO:0001582")).is_err());
+
+    for code in ["SO:0002012", "SO:0001818"] {
+        let term: FrameworkCode = serde_json::from_value(wire(code)).unwrap();
+        let result = TranscriptConsequence::new(
+            "NM_004333.4".parse().unwrap(),
+            None,
+            vec![term],
+            None,
+            None,
+            None,
+            serde_json::from_value(serde_json::json!({"source":"VEP"})).unwrap(),
+        )
+        .unwrap();
+        assert_eq!(
+            serde_json::to_value(result).unwrap()["consequences"][0],
+            wire(code)
+        );
     }
 }
 
@@ -323,4 +349,79 @@ fn peptide_replacement_refuses_invalid_public_spans() {
         replacement(&original, 1, 2, Vec::new()),
         Ok(ProteinChange::Deletion(_))
     ));
+}
+
+fn check_clinvar_word<T>(
+    word: &str,
+    code: &str,
+    system: &str,
+    wrap: fn(T) -> FrameworkCode,
+) -> Result<(), Box<dyn std::error::Error>>
+where
+    T: std::str::FromStr<Err = ClinVarValueError>
+        + std::fmt::Display
+        + std::fmt::Debug
+        + PartialEq
+        + serde::Serialize
+        + serde::de::DeserializeOwned,
+{
+    let value = word.parse::<T>()?;
+    assert_eq!(value.to_string(), word, "publisher spelling for {code}");
+    assert_eq!(serde_json::to_value(&value)?, code, "JSON code for {word}");
+    let decoded: T = serde_json::from_value(code.into())?;
+    assert_eq!(decoded, value, "read {code}");
+
+    let wire = serde_json::json!({"system":system,"code":code});
+    let coding: FrameworkCode = serde_json::from_value(wire.clone())?;
+    assert_eq!(coding, wrap(value), "read {system} code {code}");
+    assert_eq!(serde_json::to_value(coding)?, wire, "write {code}");
+    Ok(())
+}
+
+#[test]
+fn clinvar_flagged_submission() -> Result<(), Box<dyn std::error::Error>> {
+    check_clinvar_word(
+        "flagged submission",
+        "flagged_submission",
+        "clinvar_review_status",
+        FrameworkCode::ClinvarReviewStatus,
+    )
+}
+
+#[test]
+fn clinvar_no_classifications_from_unflagged_records() -> Result<(), Box<dyn std::error::Error>> {
+    check_clinvar_word(
+        "no classifications from unflagged records",
+        "no_classifications_from_unflagged_records",
+        "clinvar_review_status",
+        FrameworkCode::ClinvarReviewStatus,
+    )
+}
+
+#[test]
+fn clinvar_origin_not_applicable() -> Result<(), Box<dyn std::error::Error>> {
+    check_clinvar_word(
+        "not applicable",
+        "not_applicable",
+        "clinvar_allele_origin",
+        FrameworkCode::ClinvarAlleleOrigin,
+    )
+}
+
+#[test]
+fn clinvar_origin_not_reported() -> Result<(), Box<dyn std::error::Error>> {
+    check_clinvar_word(
+        "not-reported",
+        "not_reported",
+        "clinvar_allele_origin",
+        FrameworkCode::ClinvarAlleleOrigin,
+    )
+}
+
+#[test]
+fn clinvar_refuses_tested_inconclusive() {
+    assert_eq!(
+        "tested-inconclusive".parse::<AlleleOrigin>(),
+        Err(ClinVarValueError::AlleleOrigin)
+    );
 }
