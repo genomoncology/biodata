@@ -407,6 +407,8 @@ fn reads_leading_plus_on_transcript_positions() {
         ("c.+1799T>A", "c.1799T>A"),
         ("c.(+1799?)", "c.(1799?)"),
         ("c.+1799_+1801del", "c.1799_1801del"),
+        ("c.+7_9+2del", "c.7_9+2del"),
+        ("c.(1797_1799)_+1801del", "c.(1797_1799)_1801del"),
         ("n.+7_9del", "n.7_9del"),
         ("r.7_+9del", "r.7_9del"),
     ] {
@@ -422,6 +424,36 @@ fn reads_leading_plus_on_transcript_positions() {
             serde_json::json!({"leading_plus": {"sign": "+"}})
         );
     }
+}
+
+#[test]
+fn refuses_ambiguous_intron_range_ends() {
+    let mut failures = Vec::new();
+    for source in [
+        "c.-28+1_+4del",
+        "c.88+1_+100del",
+        "c.4+2_+15del",
+        "n.4+2_+15del",
+        "r.4+2_+15del",
+        "c.88+1_+4del",
+        "c.4-2_+15dup",
+        "c.(4+1_5-1)_+15del",
+        "c.(4+1_5)_+15inv",
+        "c.(4_5-1)_+15delinsA",
+        "NM_123456.2:c.(4+2_+15del)",
+        "c.4+2_+15insA",
+        "c.4+2_+15A>T",
+        "c.4+2_+15=",
+        "c.4+2_+15?",
+    ] {
+        let result = hgvs::parse_loose(source);
+        assert_eq!(&*result.source, source);
+        if !matches!(result.outcome, Outcome::Invalid(error) if error.code.name() == "hgvs.ambiguous_rewrite.invalid")
+        {
+            failures.push(source);
+        }
+    }
+    assert!(failures.is_empty(), "expected ambiguity for {failures:?}");
 }
 
 #[test]
@@ -483,7 +515,15 @@ fn reads_signed_positions_after_uncertain_bounds() {
 
 #[test]
 fn keeps_strict_position_meanings() {
-    for text in ["c.-1799T>A", "c.*1799T>A", "c.1799+1T>A", "c.1799-1T>A"] {
+    for text in [
+        "c.-1799T>A",
+        "c.*1799T>A",
+        "c.1799+1T>A",
+        "c.1799-1T>A",
+        "c.-28-5_-3del",
+        "c.88+1_100del",
+        "c.88+1_88+4del",
+    ] {
         assert_eq!(read(text, text).departure(), None, "{text}");
     }
 }

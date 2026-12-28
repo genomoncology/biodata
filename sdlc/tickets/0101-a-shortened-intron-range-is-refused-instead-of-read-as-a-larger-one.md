@@ -1,6 +1,7 @@
 # 0101 — A shortened intron range is refused instead of read as a larger one
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: c31d54af08dda1d778cc5da2cfe2518cf4de6832
 
 Worth: A, because a small splice-site deletion is read as a deletion through the start codon.
 
@@ -50,3 +51,17 @@ Write the cases first and see them fail on main: the four rows of the table and 
 ## Lands
 
 The PM tells the consumers which names are now refused.
+
+## Where this stands
+
+Loose transcript ranges now refuse an end beginning with a plus when the start carries an intron offset. The reader no longer drops that plus or tries another repair after detecting the ambiguity. Strict parsing is unchanged.
+
+On 5782be2 with only the test changes, all 15 inputs in `refuses_ambiguous_intron_range_ends` missed the expected code. The other 15 loose tests passed, including the expanded checks under Keeps. After the fix all 16 loose tests passed, along with 4 strict, 5 standard and 7 public corpus tests. Formatting and crate Clippy passed.
+
+## Report
+
+At `nucleotide.rs:685` on 5782be2, `location_with_positions` read the second bound independently, letting `exact_position` at line 616 treat its plus as removable even when the start had an offset. The leading-plus tests covered ranges without such a start. This is the only reader that removes a leading plus. In `loose.rs`, `signed_reading` treated every parse failure as a reason to try later repairs. It now passes this refusal to `repair` before those repairs run.
+
+The check runs before range ordering and edit parsing. The cases cover c., n. and r., both offset signs, either or both positions of an uncertain start, reversed order, a reference with prediction parentheses, deletion, duplication, inversion, deletion-insertion, insertion, substitution, identity and unknown edits. A minus or an explicit end base retains its strict meaning.
+
+No open implementation questions. Review and the full gate remain pending.

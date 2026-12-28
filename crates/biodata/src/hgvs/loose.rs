@@ -223,7 +223,7 @@ fn repair(text: &str, code: RefusalCode) -> Reading {
     }
     if matches!(kind, "c" | "n" | "r")
         && body.contains(['+', '-'])
-        && let Some(value) = signed_reading(text)
+        && let Some(value) = signed_reading(text)?
     {
         return Ok(Some(value));
     }
@@ -314,27 +314,35 @@ fn nucleotide_reading(prefix: &str, kind: &str, body: &str, close: &str) -> Read
     strict(format!("{left}{bases}{close}"), Departure::DnaCase)
 }
 
-fn signed_reading(text: &str) -> Option<LooseHgvs> {
+fn signed_reading(text: &str) -> Reading {
     let mut signs = nucleotide::SignedPositions::default();
-    let Outcome::Parsed(hgvs) = crate::parse::value(text, |input| {
+    let hgvs = match crate::parse::value(text, |input| {
         super::hgvs_with_positions(input, Some(&mut signs))
-    }) else {
-        return None;
+    }) {
+        Outcome::Parsed(hgvs) => hgvs,
+        Outcome::Invalid(error)
+            if error.code == RefusalCode::Hgvs(HgvsCode::AmbiguousRewriteInvalid) =>
+        {
+            return Err(HgvsCode::AmbiguousRewriteInvalid);
+        }
+        _ => return Ok(None),
     };
-    let departure = signs.departure?;
+    let Some(departure) = signs.departure else {
+        return Ok(None);
+    };
     // Only the display spelling changes. The value came from the original input.
     let mut spelling = text.to_owned();
     for span in signs.omitted.into_iter().rev() {
         spelling.replace_range(span, "");
     }
     if hgvs.spelling_error(&spelling).is_some() {
-        return None;
+        return Ok(None);
     }
-    Some(LooseHgvs {
+    Ok(Some(LooseHgvs {
         hgvs,
         spelling: spelling.into(),
         departure: Some(departure),
-    })
+    }))
 }
 
 // Read exact coordinates separately because strict ranges require increasing ends.

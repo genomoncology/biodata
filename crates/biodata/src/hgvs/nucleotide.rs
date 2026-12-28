@@ -1,5 +1,5 @@
 //! HGVS nucleotide changes.
-use super::{Departure, Nucleotide, Nucleotides};
+use super::{Departure, HgvsCode, Nucleotide, Nucleotides};
 
 use crate::Position1;
 use crate::outcome::RefusalCode;
@@ -682,6 +682,19 @@ fn location_with_positions(
 ) -> Result<Location> {
     step(input)?;
     let start = bound(input, molecule, signs.as_deref_mut())?;
+    // After an intronic start, +N could repeat the offset anchor or name a new base.
+    if signs.is_some()
+        && match &start {
+            Bound::Exact(a) => a.offset.is_some(),
+            Bound::Between(a, b) => a.offset.is_some() || b.offset.is_some(),
+        }
+    {
+        opt(refuse::<_, ()>(
+            RefusalCode::Hgvs(HgvsCode::AmbiguousRewriteInvalid),
+            "_+",
+        ))
+        .parse_next(input)?;
+    }
     let end = opt(preceded(
         '_',
         cut_err(|i: &mut Input<'_>| bound(i, molecule, signs.as_deref_mut())),
