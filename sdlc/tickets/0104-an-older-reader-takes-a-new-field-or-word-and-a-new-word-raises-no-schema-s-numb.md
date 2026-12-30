@@ -23,12 +23,12 @@ A schema's number goes up only when an older reader could **misread** a record. 
 | Any other new optional field | stays: an older reader ignores it, as FHIR R4 advises, or refuses it |
 | A new word in a list, or a new kind in a tagged choice, where the tag names it | stays: an older reader refuses it |
 
-**One number for each joint move.** The check compares with what each consumer carries now, not with the commit before: one list, kept in one place, of the commits that consumers pin (`537a0cf` and `0ee56420da` today). A changed schema needs a number that none of them has for another shape. However many tickets change it between two moves, it goes up at most once.
+**One number for each joint move.** The check compares with what each consumer carries now, not with the commit before: one list, kept in one place, of the commits that consumers pin (`537a0cf`, `c7688070` and `0ee56420da` today). A changed schema needs a number that none of them has for another shape. However many tickets change it between two moves, it goes up at most once.
 
 ## Wanted
 
 - `check-schema-majors.py` knows the rule. A program can't judge a meaning. So the check names each new optional field, each changed description, word description and default, which it skips today (`:14` to `:18`), and it passes when the ticket's type review has said for each whether an older reader misreads.
-- Numbers on main that no consumer carries and that went up without a reason in the table go back. The seven alteration and HGVS schemas in which an insertion may now be null stay up: a released consumer carries the old shape under the old number. The ticket lists each number that stays up, with its reason.
+- The ten numbers raised since `0ee56420da` stay up: `c7688070` carries `alteration/4`, `alteration-kind/4` and `hgvs-loose-hgvs/1` with the old shape, in which an insertion couldn't be null. If the new check finds one that needn't have gone up, the ticket names it, and it stays all the same: numbers don't go back.
 - `sdlc/type-review.md`, question 5, asks: could an older reader that drops this field misread the record?
 - `sdlc/decisions/2026-12-13-which-public-types-may-grow-after-1-0.md`, "Document identity and mixed versions", says the rule in two sentences. Consumers still move together.
 
@@ -49,7 +49,9 @@ New words or fields. Markers in schemas: none is added or removed. What a reader
 ## Type review
 
 1. **Does BioData have it already?** The check exists and is stricter than its purpose. This changes its rule, not its place.
-2. **How do FHIR and mCODE say it?** FHIR R4's page on versions tells readers to ignore unexpected elements, except modifier elements, which can turn the meaning around. That is the third row.
+2. **How do FHIR and mCODE say it?** FHIR R4's page on versions tells readers to ignore unexpected elements, except modifier elements, which can turn the meaning around. That is the row on `negated`.
 3. **Who needs it?** Every consumer that publishes BioData's schemas.
 4. **What is optional, what does empty mean?** No field changes.
-5. **Who has to change?** Nobody moved to the numbers that go back.
+5. **Who has to change?** Nobody now. Later, each consumer takes at most one new number for a schema with each move.
+
+Type review: yes, by an outside reviewer, 2026-12-30. Numbers rise only for misreadings or broken generated types, checked against every pinned commit.
