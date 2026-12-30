@@ -127,6 +127,7 @@ fn is_exact_nucleotide(change: &NaChange) -> bool {
                 deleted.as_ref().is_none_or(bases) && bases(inserted)
             }
             NaEdit::Inversion => true,
+            NaEdit::Repeat { unit, .. } => unit.as_ref().is_some_and(bases),
             NaEdit::Same(_) | NaEdit::Unknown => false,
         }
 }

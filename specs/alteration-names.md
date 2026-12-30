@@ -384,3 +384,12 @@ Source: BioData's own rule: everyday spacing between parts keeps the same value 
 | `ERBB2 High  Expression` | read | `ERBB2 High Expression` | `subject = ERBB2`<br>`state = high`<br>`anchor.position = not given` |
 | `ERBB2 Expression  Positive` | read | `ERBB2 Positive` | `subject = ERBB2`<br>`state = positive`<br>`anchor.position = not given` |
 | `BRAF V600 E` | not supported | — | `code = alteration.codon.unsupported`<br>`at = V600` |
+
+## What happens to a repeat in a coding change?
+
+Keep the repeat as written, including when the unit is omitted. These synthetic names are under MIT.
+
+| Name | Answer | Written back as | Says |
+|---|---|---|---|
+| `SYNA1 c.52CAG[20]` | read | `SYNA1 c.52CAG[20]` | `repeat.unit = CAG`<br>`repeat.count = 20` |
+| `SYNA1 c.52_54[1]` | read | `SYNA1 c.52_54[1]` | `repeat.unit = not given`<br>`repeat.count = 1` |

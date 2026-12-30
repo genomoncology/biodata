@@ -1,5 +1,276 @@
 {
   "$defs": {
+    "Accession": {
+      "description": "A reference sequence accession: RefSeq or Ensembl with its version, or LRG.",
+      "pattern": "^(?:(?:N[CGMPRTW]|X[MPR])_(?:[0-9]{6}|(?!000)[0-9]{9})\\.(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})|ENS[GTP][0-9]{11}\\.(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})|LRG_0*(?:0|(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0}))(?:[tp]0*(?:0|(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})))?)$",
+      "type": "string"
+    },
+    "Change": {
+      "description": "The change a description states.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "A change to a nucleotide sequence.",
+          "properties": {
+            "nucleotide": {
+              "$ref": "#/$defs/NaChange",
+              "description": "A change to a nucleotide sequence."
+            }
+          },
+          "required": [
+            "nucleotide"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A change to a protein.",
+          "properties": {
+            "protein": {
+              "$ref": "#/$defs/ProteinChange",
+              "description": "A change to a protein."
+            }
+          },
+          "required": [
+            "protein"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Departure": {
+      "description": "How the source departs from strict HGVS.",
+      "oneOf": [
+        {
+          "const": "outside_transcript",
+          "description": "A negative n. position before the first base of a noncoding transcript.",
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Wrote a plus before a transcript position.",
+          "properties": {
+            "leading_plus": {
+              "description": "Wrote a plus before a transcript position.",
+              "properties": {
+                "sign": {
+                  "description": "The written plus sign.",
+                  "maxLength": 1,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "sign"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "leading_plus"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Wrote an offset of zero from a transcript position.",
+          "properties": {
+            "zero_offset": {
+              "description": "Wrote an offset of zero from a transcript position.",
+              "properties": {
+                "sign": {
+                  "description": "The written offset sign.",
+                  "maxLength": 1,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "sign"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "zero_offset"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Removed a stated nucleotide count.",
+          "properties": {
+            "length": {
+              "description": "Removed a stated nucleotide count.",
+              "properties": {
+                "check": {
+                  "$ref": "#/$defs/LengthCheck",
+                  "description": "Whether the range confirms the count."
+                },
+                "stated_length": {
+                  "description": "The nucleotide count stated in the spelling.",
+                  "format": "uint64",
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "stated_length",
+                "check"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "length"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Removed the bases after an inversion.",
+          "properties": {
+            "inversion_bases": {
+              "description": "Removed the bases after an inversion.",
+              "properties": {
+                "bases": {
+                  "description": "The bases written after the inversion.",
+                  "type": "string"
+                },
+                "check": {
+                  "$ref": "#/$defs/LengthCheck",
+                  "description": "Whether the range confirms the number of bases."
+                }
+              },
+              "required": [
+                "bases",
+                "check"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "inversion_bases"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Removed stated bases from an unchanged range.",
+          "properties": {
+            "range_identity_bases": {
+              "description": "Removed stated bases from an unchanged range.",
+              "properties": {
+                "bases": {
+                  "description": "The bases written before the equals sign.",
+                  "type": "string"
+                },
+                "check": {
+                  "$ref": "#/$defs/LengthCheck",
+                  "description": "Whether the range confirms the number of bases."
+                }
+              },
+              "required": [
+                "bases",
+                "check"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "range_identity_bases"
+          ],
+          "type": "object"
+        },
+        {
+          "const": "equal_endpoints",
+          "description": "Wrote the same position at both ends of a range.",
+          "type": "string"
+        },
+        {
+          "const": "unchanged_substitution",
+          "description": "Wrote an unchanged base or residue as a substitution.",
+          "type": "string"
+        },
+        {
+          "const": "reversed_intron",
+          "description": "Wrote the ends of one intron in reverse order.",
+          "type": "string"
+        },
+        {
+          "const": "single_base_inversion",
+          "description": "Wrote an inversion of one base.",
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Replaced a range arrow with delins. The deleted bases are in the edit.",
+          "properties": {
+            "range_replacement": {
+              "description": "Replaced a range arrow with delins. The deleted bases are in the edit.",
+              "properties": {
+                "check": {
+                  "$ref": "#/$defs/LengthCheck",
+                  "description": "Whether the range confirms the number of deleted bases."
+                }
+              },
+              "required": [
+                "check"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "range_replacement"
+          ],
+          "type": "object"
+        },
+        {
+          "const": "dna_case",
+          "description": "Capitalized DNA bases.",
+          "type": "string"
+        },
+        {
+          "const": "closing_parenthesis",
+          "description": "Removed one unmatched final parenthesis.",
+          "type": "string"
+        },
+        {
+          "const": "legacy_stop",
+          "description": "Replaced a final substitution X with Ter.",
+          "type": "string"
+        },
+        {
+          "const": "protein_replacement",
+          "description": "Replaced a protein range arrow with delins.",
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Removed residues matching the deletion length and endpoint residues.",
+          "properties": {
+            "deleted_residues": {
+              "description": "Removed residues matching the deletion length and endpoint residues.",
+              "properties": {
+                "residues": {
+                  "description": "The residues written after the deletion.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "residues"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "deleted_residues"
+          ],
+          "type": "object"
+        }
+      ]
+    },
     "Distance": {
       "description": "A positive distance or an unknown distance.",
       "oneOf": [
@@ -103,6 +374,39 @@
         }
       ]
     },
+    "GeneSymbol": {
+      "description": "Source spelling of a gene symbol, with ASCII case-insensitive identity.",
+      "pattern": "^[A-Za-z][A-Za-z0-9._/@-]{0,254}$",
+      "type": "string"
+    },
+    "Hgvs": {
+      "description": "One HGVS description.",
+      "properties": {
+        "change": {
+          "$ref": "#/$defs/Change",
+          "description": "Sequence alteration described by the expression, with its nucleotide or protein form."
+        },
+        "predicted": {
+          "description": "Whether the change is predicted.",
+          "type": "boolean"
+        },
+        "reference": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The reference sequence, when written."
+        }
+      },
+      "required": [
+        "change"
+      ],
+      "type": "object"
+    },
     "HgvsBound": {
       "description": "One bound of a location.",
       "oneOf": [
@@ -163,6 +467,51 @@
         "position"
       ],
       "type": "object"
+    },
+    "Inner": {
+      "description": "What a reference's parentheses name. Text with an accession's prefix is an\naccession, and anything else is a gene.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "An accession, such as a transcript on a genomic reference.",
+          "properties": {
+            "accession": {
+              "$ref": "#/$defs/Accession",
+              "description": "An accession, such as a transcript on a genomic reference."
+            }
+          },
+          "required": [
+            "accession"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A gene symbol.",
+          "properties": {
+            "gene": {
+              "$ref": "#/$defs/GeneSymbol",
+              "description": "A gene symbol."
+            }
+          },
+          "required": [
+            "gene"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "LengthCheck": {
+      "description": "Whether the location alone confirmed a stated length. Bases are never\nchecked against an external reference.",
+      "enum": [
+        "checked",
+        "unchecked"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "The inclusive length matches.",
+        "The location does not determine a length."
+      ]
     },
     "Location": {
       "description": "Where an edit applies.",
@@ -452,6 +801,42 @@
           "const": "inversion",
           "description": "Inverted sequence.",
           "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "description": "One repeated DNA unit with an exact total copy count.",
+          "properties": {
+            "repeat": {
+              "description": "One repeated DNA unit with an exact total copy count.",
+              "properties": {
+                "count": {
+                  "description": "Total copies in the described sequence.",
+                  "format": "uint32",
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "unit": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Nucleotides"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Written unit, omitted when only a range is given."
+                }
+              },
+              "required": [
+                "count"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "repeat"
+          ],
+          "type": "object"
         },
         {
           "additionalProperties": false,
@@ -901,6 +1286,30 @@
       ],
       "type": "object"
     },
+    "Reference": {
+      "description": "A reference sequence, with an optional inner accession or gene in parentheses.",
+      "properties": {
+        "accession": {
+          "$ref": "#/$defs/Accession",
+          "description": "The reference sequence."
+        },
+        "inner": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Inner"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "What the parentheses name."
+        }
+      },
+      "required": [
+        "accession"
+      ],
+      "type": "object"
+    },
     "Residue": {
       "enum": [
         "Ala",
@@ -959,38 +1368,34 @@
       ]
     }
   },
-  "$id": "biodata.hgvs-change/2",
+  "$id": "biodata.hgvs-loose-hgvs/2",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "The change a description states.",
-  "oneOf": [
-    {
-      "additionalProperties": false,
-      "description": "A change to a nucleotide sequence.",
-      "properties": {
-        "nucleotide": {
-          "$ref": "#/$defs/NaChange",
-          "description": "A change to a nucleotide sequence."
+  "description": "An HGVS value, its spelling and any departure from strict HGVS.",
+  "properties": {
+    "departure": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Departure"
+        },
+        {
+          "type": "null"
         }
-      },
-      "required": [
-        "nucleotide"
       ],
-      "type": "object"
+      "description": "How the source departs from strict HGVS, if at all."
     },
-    {
-      "additionalProperties": false,
-      "description": "A change to a protein.",
-      "properties": {
-        "protein": {
-          "$ref": "#/$defs/ProteinChange",
-          "description": "A change to a protein."
-        }
-      },
-      "required": [
-        "protein"
-      ],
-      "type": "object"
+    "hgvs": {
+      "$ref": "#/$defs/Hgvs",
+      "description": "The value for this spelling. OutsideTranscript and SingleBaseInversion have no strict spelling without reference information."
+    },
+    "spelling": {
+      "description": "The spelling of the value. The strict reader refuses OutsideTranscript and SingleBaseInversion. A one-base inversion needs a reference base for a strict spelling.",
+      "type": "string"
     }
+  },
+  "required": [
+    "hgvs",
+    "spelling"
   ],
-  "title": "Change"
+  "title": "LooseHgvs",
+  "type": "object"
 }

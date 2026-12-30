@@ -5,7 +5,7 @@ use crate::Position1;
 use crate::outcome::RefusalCode;
 use crate::parse::{Expect, Input, Result, decimal, refuse, reject, step};
 use std::fmt;
-use std::num::NonZeroI32;
+use std::num::{NonZeroI32, NonZeroU32};
 use winnow::Parser;
 use winnow::combinator::{alt, cut_err, delimited, opt, preceded, repeat, terminated};
 use winnow::token::{any, one_of};
@@ -243,6 +243,14 @@ pub enum NaEdit {
     },
     /// Inverted sequence.
     Inversion,
+    /// One repeated DNA unit with an exact total copy count.
+    Repeat {
+        /// Written unit, omitted when only a range is given.
+        #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+        unit: Option<Nucleotides>,
+        /// Total copies in the described sequence.
+        count: NonZeroU32,
+    },
     /// Unchanged sequence with the reference base, if stated.
     Same(Option<Nucleotide>),
     /// Unknown change.
@@ -463,9 +471,11 @@ fn body(
     if let Some(whole) = whole {
         return Ok(NaBody::Whole(whole));
     }
-    let location = (|i: &mut Input<'_>| location_with_positions(i, molecule, signs.as_deref_mut()))
-        .context(POSITION)
-        .parse_next(input)?;
+    let (location, written) =
+        (|i: &mut Input<'_>| location_with_positions(i, molecule, signs.as_deref_mut()))
+            .context(POSITION)
+            .with_taken()
+            .parse_next(input)?;
     unsupported(input)?;
     if matches!(location, Location::Range(_, _)) {
         let remaining: &str = input;
@@ -489,7 +499,11 @@ fn body(
             .parse_next(input);
         }
     }
-    let edit = edit(input, molecule, bare_insertion)?;
+    step(input)?;
+    let edit = match exact_repeat(input, molecule, &location, written)? {
+        Some(repeat) => repeat,
+        None => edit(input, molecule, bare_insertion)?,
+    };
     unsupported(input)?;
     if matches!(
         location,
@@ -534,6 +548,14 @@ fn body(
         _ => None,
     };
     let length = location_length(&location);
+    if let NaEdit::Repeat {
+        unit: Some(unit), ..
+    } = &edit
+        && matches!(location, Location::Range(..))
+        && length.is_some_and(|n| n % unit.as_slice().len() as i64 != 0)
+    {
+        return reject(input, Some(EDIT));
+    }
     if stated.is_some_and(|bases| length.is_some_and(|n| n != bases.as_slice().len() as i64)) {
         return reject(input, Some(EDIT));
     }
@@ -859,12 +881,63 @@ fn allows_bare_insertion(tail: &str, mode: BareInsertion) -> bool {
     }
 }
 
+// Look ahead before consuming any part of a repeat. Other bracketed forms
+// keep their original refusal at the opening bracket.
+fn exact_repeat(
+    input: &mut Input<'_>,
+    molecule: Molecule,
+    location: &Location,
+    written: &str,
+) -> Result<Option<NaEdit>> {
+    if matches!(molecule, Molecule::Rna | Molecule::Circular) {
+        return Ok(None);
+    }
+    let text: &str = input;
+    let Some((letters, rest)) = text.split_once('[') else {
+        return Ok(None);
+    };
+    let Some((digits, tail)) = rest.split_once(']') else {
+        return Ok(None);
+    };
+    if !letters
+        .chars()
+        .all(|c| Nucleotide::from_letter(c).is_some())
+        || !tail.is_empty() && !tail.starts_with([')', ' '])
+        || written
+            .split(['_', '+', '-', '*'])
+            .any(|n| n.starts_with('0'))
+        || digits.starts_with('0')
+        || !digits.bytes().all(|b| b.is_ascii_digit())
+    {
+        return Ok(None);
+    }
+    let Ok(count) = digits.parse::<NonZeroU32>() else {
+        return Ok(None);
+    };
+    let start = match location {
+        Location::Point(p) if !letters.is_empty() => p,
+        Location::Range(a, b) if b.anchor != PositionAnchor::Unknown => a,
+        _ => return Ok(None),
+    };
+    if start.anchor == PositionAnchor::Unknown
+        || (matches!(
+            start.anchor,
+            PositionAnchor::Transcript(Anchor::Coding { .. })
+        ) && start.offset.is_none()
+            && !letters.len().is_multiple_of(3))
+    {
+        return Ok(None);
+    }
+    let unit = opt(|i: &mut Input<'_>| bases(i, molecule)).parse_next(input)?;
+    delimited('[', winnow::ascii::digit1, ']').parse_next(input)?;
+    Ok(Some(NaEdit::Repeat { unit, count }))
+}
+
 fn edit(
     input: &mut Input<'_>,
     molecule: Molecule,
     bare_insertion: BareInsertion,
 ) -> Result<NaEdit> {
-    step(input)?;
     let edit = alt((
         refuse(RefusalCode::Nucleotide(NaCode::RepeatUnsupported), "["),
         preceded("del", |i: &mut Input<'_>| {
@@ -1000,6 +1073,12 @@ impl NaChange {
                         self.render_bases(f, inserted)?;
                     }
                     NaEdit::Inversion => f.write_str("inv")?,
+                    NaEdit::Repeat { unit, count } => {
+                        if let Some(unit) = unit {
+                            self.render_bases(f, unit)?;
+                        }
+                        write!(f, "[{count}]")?;
+                    }
                     NaEdit::Same(base) => {
                         if let Some(base) = base {
                             self.render_base(f, *base)?;

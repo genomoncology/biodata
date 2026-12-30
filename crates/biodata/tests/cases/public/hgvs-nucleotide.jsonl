@@ -48,7 +48,7 @@
 {"input": "g.1A>T//1A>G", "outcome": "unsupported", "code": "hgvs.chimeric.unsupported", "span": [6, 8]}
 {"input": "g.1::g.2", "outcome": "unsupported", "code": "hgvs.fusion.unsupported", "span": [3, 5]}
 {"input": "g.1con2_3", "outcome": "unsupported", "code": "hgvs.conversion.unsupported", "span": [3, 6]}
-{"input": "g.1AC[3]", "outcome": "unsupported", "code": "hgvs.repeat.unsupported", "span": [5, 6]}
+{"input": "g.1AC[3]", "outcome": "parsed"}
 {"input": "g.1_2insN[12]", "outcome": "unsupported", "code": "hgvs.inserted_length.unsupported", "span": [9, 10]}
 {"input": "g.1_2ins(10)", "outcome": "unsupported", "code": "hgvs.inserted_length.unsupported", "span": [8, 9]}
 {"input": "g.1_2ins31_32", "outcome": "unsupported", "code": "hgvs.inserted_reference.unsupported"}
@@ -90,3 +90,20 @@
 {"input": "r.17+1?", "outcome": "parsed"}
 {"input":"g.(7_7)inv","outcome":"invalid","code":"hgvs.position.invalid","span":[2,3]}
 {"input": "g.(7_9)inv", "outcome": "parsed"}
+{"input":"g.1AC[4294967295]","outcome":"parsed"}
+{"input":"g.1AC[4294967296]","outcome":"unsupported","code":"hgvs.repeat.unsupported","span":[5,6]}
+{"input":"g.1AC[999999999999999999999999]","outcome":"unsupported","code":"hgvs.repeat.unsupported","span":[5,6]}
+{"input":"g.1ac[3]","outcome":"invalid","code":"hgvs.base.invalid","span":[3,4]}
+{"input":"g.1AX[3]","outcome":"unsupported","code":"hgvs.repeat.unsupported","span":[5,6]}
+{"input":"g.1N[15]","outcome":"parsed"}
+{"input":"g.1_2insN[15]","outcome":"unsupported","code":"hgvs.inserted_length.unsupported","span":[9,10]}
+{"input":"g.13_7AT[3]","outcome":"invalid","code":"hgvs.position.invalid","span":[6,7]}
+{"input":"c.52CAG[19]CAA[1]","outcome":"unsupported","code":"hgvs.repeat.unsupported","span":[7,8]}
+{"input":"c.[52CAG[20];100A>G]","outcome":"unsupported","code":"hgvs.allele.unsupported","span":[2,3]}
+{"input":"r.52cag[20]","outcome":"unsupported","code":"hgvs.repeat.unsupported","span":[7,8]}
+{"input":"r.52_54[20]","outcome":"unsupported","code":"hgvs.repeat.unsupported","span":[7,8]}
+{"input":"o.52CAG[20]","outcome":"unsupported","code":"hgvs.repeat.unsupported","span":[7,8]}
+{"input":"c.88+2_88+5CA[4]","outcome":"parsed"}
+{"input":"c.88+2_89-2CA[4]","outcome":"parsed"}
+{"input":"c.(52CAG[4])","outcome":"parsed"}
+{"input":"g.?AT[3]","outcome":"unsupported","code":"hgvs.repeat.unsupported","span":[5,6]}

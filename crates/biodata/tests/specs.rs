@@ -13,6 +13,7 @@ use biodata::{PanelChange, Vocabulary, VocabularyTerm};
 use serde_json::{Value, json};
 
 const NAMES: &[&str] = &["Name", "Answer", "Written back as", "Says"];
+const HGVS: &[&str] = &["HGVS", "Answer", "Written back as", "Says"];
 const TERMS: &[&str] = &["Term", "Above it", "Apart from"];
 const NAMED_TERMS: &[&str] = &["Term", "Other names"];
 const WORDS: &[&str] = &["Words", "Terms"];
@@ -77,7 +78,7 @@ fn page(name: &str, text: &str) {
             })
             .collect();
         match heading.as_slice() {
-            NAMES => names(&rows),
+            NAMES | HGVS => names(&rows, heading == HGVS),
             TERMS | NAMED_TERMS => {
                 assert_eq!(unused, None, "no table asks about this vocabulary");
                 terms = rows.iter().map(|(cells, at)| term(cells, at)).collect();
@@ -374,9 +375,12 @@ impl Kinds {
     }
 }
 
-/// Checks a table of alteration names.
-fn names(rows: &[Cells]) {
-    let rows: Vec<Row> = rows.iter().map(|(cells, at)| row(cells, at)).collect();
+/// Checks a table of names.
+fn names(rows: &[Cells], hgvs: bool) {
+    let rows: Vec<Row> = rows
+        .iter()
+        .map(|(cells, at)| row(cells, at, hgvs))
+        .collect();
     for row in rows.iter().filter(|row| row.read) {
         says(row, &rows);
     }
@@ -390,7 +394,7 @@ fn code<'a>(text: &'a str, at: &str) -> &'a str {
 }
 
 /// Checks a row's name, answer and spelling, and a refusal's code and place.
-fn row(cells: &[&str], at: &str) -> Row {
+fn row(cells: &[&str], at: &str, hgvs: bool) -> Row {
     let input = code(cells[0], at);
     let at = format!("{at} `{input}`");
     let parts: Vec<(String, String)> = cells[3]
@@ -419,7 +423,11 @@ fn row(cells: &[&str], at: &str) -> Row {
         assert_eq!([first, second], ["code", "at"], "{at}");
         json!({"input": input, "outcome": outcome, "code": reason, "span": span(input, place, &at)})
     };
-    let json = cases::check(&expected, biodata::alteration::parse, &at);
+    let json = if hgvs {
+        cases::check(&expected, biodata::hgvs::parse, &at)
+    } else {
+        cases::check(&expected, biodata::alteration::parse, &at)
+    };
     Row {
         at,
         read,

@@ -308,6 +308,7 @@ fn an_exact_change_is_biodatas_alteration_and_never_a_group_of_changes() -> Chec
         "SYNA1 M1ext-5",
         "SYNA1 c.100+1G>A",
         "SYNA1 c.100_101insACG",
+        "SYNA1 c.52CAG[20]",
         "SYNA1 V60E c.179T>A",
         "SYNA1 V7 Splice Variant",
         "SYNA1 *2 allele",
@@ -340,6 +341,8 @@ fn an_exact_change_is_biodatas_alteration_and_never_a_group_of_changes() -> Chec
         "SYNA1 c.179T>N", // an unknown base, or one of several
         "SYNA1 c.179R>A",
         "SYNA1 c.100_101insN",
+        "SYNA1 c.52CAN[20]",
+        "SYNA1 c.52_54[20]",
         "SYNA1 c.100_102delinsACY",
         "SYNA1 c.100delN",
         "SYNA1 V60E c.179T>N",

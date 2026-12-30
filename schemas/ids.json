@@ -83,7 +83,7 @@
     "schema_name": "Category",
     "type": "alteration::Category"
   },
-  "biodata.alteration-change/3": {
+  "biodata.alteration-change/4": {
     "schema_name": "Change",
     "type": "alteration::Change"
   },
@@ -119,7 +119,7 @@
     "schema_name": "Finding",
     "type": "alteration::Finding"
   },
-  "biodata.alteration-gene-event/2": {
+  "biodata.alteration-gene-event/3": {
     "schema_name": "GeneEvent",
     "type": "alteration::GeneEvent"
   },
@@ -131,7 +131,7 @@
     "schema_name": "KaryotypeClass",
     "type": "alteration::KaryotypeClass"
   },
-  "biodata.alteration-kind/4": {
+  "biodata.alteration-kind/5": {
     "schema_name": "Kind",
     "type": "alteration::Kind"
   },
@@ -191,7 +191,7 @@
     "schema_name": "Star",
     "type": "alteration::Star"
   },
-  "biodata.alteration/4": {
+  "biodata.alteration/5": {
     "schema_name": "Alteration",
     "type": "alteration::Alteration"
   },
@@ -1451,7 +1451,7 @@
     "schema_name": "HgvsBound",
     "type": "hgvs::Bound"
   },
-  "biodata.hgvs-change/2": {
+  "biodata.hgvs-change/3": {
     "schema_name": "Change",
     "type": "hgvs::Change"
   },
@@ -1479,7 +1479,7 @@
     "schema_name": "Location",
     "type": "hgvs::Location"
   },
-  "biodata.hgvs-loose-hgvs/1": {
+  "biodata.hgvs-loose-hgvs/2": {
     "schema_name": "LooseHgvs",
     "type": "hgvs::LooseHgvs"
   },
@@ -1487,15 +1487,15 @@
     "schema_name": "Molecule",
     "type": "hgvs::Molecule"
   },
-  "biodata.hgvs-na-body/2": {
+  "biodata.hgvs-na-body/3": {
     "schema_name": "NaBody",
     "type": "hgvs::NaBody"
   },
-  "biodata.hgvs-na-change/2": {
+  "biodata.hgvs-na-change/3": {
     "schema_name": "NaChange",
     "type": "hgvs::NaChange"
   },
-  "biodata.hgvs-na-edit/2": {
+  "biodata.hgvs-na-edit/3": {
     "schema_name": "NaEdit",
     "type": "hgvs::NaEdit"
   },
@@ -1555,7 +1555,7 @@
     "schema_name": "Whole",
     "type": "hgvs::Whole"
   },
-  "biodata.hgvs/2": {
+  "biodata.hgvs/3": {
     "schema_name": "Hgvs",
     "type": "hgvs::Hgvs"
   },

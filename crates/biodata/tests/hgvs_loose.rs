@@ -60,6 +60,10 @@ fn keeps_stated_lengths_and_marks_unknown_distance() {
 fn preserves_sequences_and_reports_each_departure() {
     use LengthCheck::{Checked, Unchecked};
     assert_eq!(
+        read("g.13nr[2]", "g.13NR[2]").departure(),
+        Some(&Departure::DnaCase)
+    );
+    assert_eq!(
         read("g.23_25invCGT", "g.23_25inv").departure(),
         Some(&Departure::InversionBases {
             bases: "CGT".into(),

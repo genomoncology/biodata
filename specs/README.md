@@ -3,6 +3,7 @@
 Each page here answers plain questions about one kind of value. Its tables are the tests: `crates/biodata/tests/specs.rs` runs every row of every page, this one too.
 
 - [Alteration names](alteration-names.md)
+- [HGVS nucleotide changes](nucleotide-changes.md)
 - [Vocabularies](vocabularies.md): terms, what is above, under and apart from them, and their other names
 - [Kinds of change](kinds-of-change.md): which kinds a test for one covers, and which can be the same change
 
@@ -23,7 +24,7 @@ Make up the example, or use a well-known public name. Copy none from a licensed 
 
 ### To a page of names
 
-1. Keep the four headings as they are. Put a name, a spelling and each part in backticks, and `<br>` between parts.
+1. Use `HGVS` for the first heading to run the strict HGVS reader or `Name` for alteration names. Keep the other three headings as they are. Put a name, a spelling and each part in backticks, and `<br>` between parts.
 2. The answer is `read`, `not supported` or `not valid`. A refused name has a dash (—) under **Written back as**, and exactly a `code` and an `at` under **Says**.
 3. A part is the end of its path in the value's JSON, with enough of the path to pick out one part. Items in a list are called `first`, `second`, `third` and `fourth`.
 4. Use `not given` only for a part that another row of the same table has. Otherwise a misspelled part would always pass.

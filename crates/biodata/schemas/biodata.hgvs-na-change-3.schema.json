@@ -316,6 +316,42 @@
         },
         {
           "additionalProperties": false,
+          "description": "One repeated DNA unit with an exact total copy count.",
+          "properties": {
+            "repeat": {
+              "description": "One repeated DNA unit with an exact total copy count.",
+              "properties": {
+                "count": {
+                  "description": "Total copies in the described sequence.",
+                  "format": "uint32",
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "unit": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Nucleotides"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Written unit, omitted when only a range is given."
+                }
+              },
+              "required": [
+                "count"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "repeat"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
           "description": "Unchanged sequence with the reference base, if stated.",
           "properties": {
             "same": {
@@ -521,7 +557,7 @@
       ]
     }
   },
-  "$id": "biodata.hgvs-na-change/2",
+  "$id": "biodata.hgvs-na-change/3",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "A nucleotide change.",
   "properties": {
