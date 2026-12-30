@@ -10,6 +10,12 @@ Decided by Ian.
 
 On the GENIE Data Model: "It's a reference only. You can use whatever data you want, just can't redistribute it."
 
+## Changed on December 30, 2026: open TCGA data
+
+Ian: "We definitely allow TCGA data to be used outside. So I don't know where that rule came from."
+
+TCGA's open-access data no longer belongs to the list above. Its controlled-access part, the raw reads and germline variants, stays out, as its owner demands. GENIE, UMLS and ISCN stay on the list. No TCGA file enters this repository because of this change. If a ticket needs one, it comes with its source and its citation.
+
 ## Reason
 
 This repository becomes public. Licensed and controlled-access data, and cases derived from it or from copyrighted references, would be redistributed the moment they entered it.
