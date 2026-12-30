@@ -1,5 +1,5 @@
 //! Publisher detail of a ClinVar or ClinGen assertion that the shared statement cannot hold.
-use super::{Curie, SourceConcept};
+use super::{Curie, SourceConcept, Term};
 use crate::{Pmid, PublisherDate, SourceGeneRef, SourceText, Text};
 #[cfg(feature = "serde")]
 use serde::Serialize;
@@ -129,7 +129,7 @@ impl AssertionDetail {
     }
 
     /// Distinct observation origins in first-seen order, a summary of `observations`.
-    pub fn distinct_origins(&self) -> Vec<&Text> {
+    pub fn distinct_origins(&self) -> Vec<&Term> {
         let mut origins = Vec::new();
         for origin in self
             .observations
@@ -150,12 +150,12 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct AssertionObservation {
-        /// Allele origin of the observed sample as the publisher wrote it, such as germline.
+        /// Allele origin of the observed sample as the publisher wrote it, such as germline, with its `clinvar_allele_origin` code when known.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub origin: Option<Text>,
+        pub origin: Option<Term>,
         /// Species of the observed sample as the publisher wrote it.
         #[cfg_attr(
             feature = "serde",

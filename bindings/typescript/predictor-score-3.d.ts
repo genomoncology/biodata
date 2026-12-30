@@ -152,7 +152,7 @@ type Def_ClingenLowPenetrance2024Code = (
   | "uncertain_risk_allele"
 );
 /** Checked ClinVar allele origin codes. */
-type Def_ClinvarAlleleOriginCode = "germline" | "somatic" | "de_novo" | "inherited" | "maternal" | "paternal" | "biparental" | "uniparental" | "not_provided" | "unknown" | "not_applicable" | "not_reported";
+type Def_ClinvarAlleleOriginCode = "germline" | "somatic" | "de_novo" | "inherited" | "maternal" | "paternal" | "biparental" | "uniparental" | "not_provided" | "unknown" | "not_applicable" | "not_reported" | "tested_inconclusive" | "experimentally_generated";
 type Def_ClinvarClassificationCode = "germline" | "somatic_clinical_impact" | "oncogenicity";
 type Def_ClinvarHaplotypeKind = "Haplotype";
 /** One variant or allele listed by ClinVar as a member of a haplotype. */

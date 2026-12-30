@@ -56,7 +56,7 @@ fn detail() -> Value {
         "conditions_missing":true,
         "condition_relationships":[{"relationship_type":"synthetic relation",
             "source_conditions":[condition()],"related_conditions":[unknown_condition()]}],
-        "observations":[{"origin":"germline"},{"origin":"somatic"}],
+        "observations":[{"origin":{"label":"germline","codings":[{"system":"clinvar_allele_origin","code":"germline"}]}},{"origin":{"label":"somatic","codings":[{"system":"clinvar_allele_origin","code":"somatic"}]}}],
         "references":[{"role":"classification_support","system":"pubmed","id":"1"},
             {"role":"method","method":"clinical testing","system":"pubmed","id":"2"}],
         "summary":"synthetic summary",
@@ -75,7 +75,7 @@ round_trips! {
     unmapped_variant_assertion: biodata::VariantAssertion => json!({"kind":"rcv",
         "domain":"somatic_clinical_impact","record":"RCV000000001","statement_unmapped":true,
         "unmapped":{"classification":"synthetic new category","attribution":attribution(),
-            "review_status":"synthetic new review status","conditions":[unknown_condition()]}});
+            "review_status":{"label":"synthetic new review status"},"conditions":[unknown_condition()]}});
     unclassified_variant_assertion: biodata::VariantAssertion => json!({"kind":"vcv","domain":"unclassified"});
     erepo_variant_assertion: biodata::VariantAssertion => json!({"kind":"erepo","domain":"germline",
         "detail":{"document":document()}});
@@ -345,7 +345,7 @@ fn variant_assertion_schema_is_version_5_and_retires_version_4()
 fn existing_variant_assertions_without_retracted_stay_unchanged() -> Result<(), serde_json::Error> {
     for wire in [
         json!({"kind":"scv","domain":"germline","record":"SCV000000001","submitter":"synthetic lab","statement":statement(),"detail":detail()}),
-        json!({"kind":"rcv","domain":"somatic_clinical_impact","record":"RCV000000001","statement_unmapped":true,"unmapped":{"classification":"synthetic new category","attribution":attribution(),"review_status":"synthetic new review status","conditions":[unknown_condition()]}}),
+        json!({"kind":"rcv","domain":"somatic_clinical_impact","record":"RCV000000001","statement_unmapped":true,"unmapped":{"classification":"synthetic new category","attribution":attribution(),"review_status":{"label":"synthetic new review status"},"conditions":[unknown_condition()]}}),
         json!({"kind":"vcv","domain":"unclassified"}),
         json!({"kind":"erepo","domain":"germline","detail":{"document":document()}}),
     ] {

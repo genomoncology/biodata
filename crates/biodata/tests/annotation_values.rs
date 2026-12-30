@@ -423,9 +423,29 @@ fn clinvar_origin_not_reported() -> Result<(), Box<dyn std::error::Error>> {
 }
 
 #[test]
-fn clinvar_refuses_tested_inconclusive() {
+fn clinvar_origin_tested_inconclusive() -> Result<(), Box<dyn std::error::Error>> {
+    check_clinvar_word(
+        "tested-inconclusive",
+        "tested_inconclusive",
+        "clinvar_allele_origin",
+        FrameworkCode::ClinvarAlleleOrigin,
+    )
+}
+
+#[test]
+fn clinvar_origin_experimentally_generated() -> Result<(), Box<dyn std::error::Error>> {
+    check_clinvar_word(
+        "experimentally generated",
+        "experimentally_generated",
+        "clinvar_allele_origin",
+        FrameworkCode::ClinvarAlleleOrigin,
+    )
+}
+
+#[test]
+fn clinvar_refuses_unlisted_origin() {
     assert_eq!(
-        "tested-inconclusive".parse::<AlleleOrigin>(),
+        "mosaic".parse::<AlleleOrigin>(),
         Err(ClinVarValueError::AlleleOrigin)
     );
 }

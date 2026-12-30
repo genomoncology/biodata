@@ -291,7 +291,7 @@
     "schema_name": "AssertionCondition",
     "type": "AssertionCondition"
   },
-  "biodata.assertion-detail/3": {
+  "biodata.assertion-detail/4": {
     "schema_name": "AssertionDetail",
     "type": "AssertionDetail"
   },
@@ -303,7 +303,7 @@
     "schema_name": "AssertionKind",
     "type": "AssertionKind"
   },
-  "biodata.assertion-observation/1": {
+  "biodata.assertion-observation/2": {
     "schema_name": "AssertionObservation",
     "type": "AssertionObservation"
   },
@@ -619,7 +619,7 @@
     "schema_name": "ClinvarReviewStatusCode",
     "type": "ReviewStatus"
   },
-  "biodata.clinvar-summary-classification/1": {
+  "biodata.clinvar-summary-classification/2": {
     "schema_name": "ClinvarSummaryClassification",
     "type": "ClinvarSummaryClassification"
   },
@@ -627,7 +627,7 @@
     "schema_name": "ClinVarVariationId",
     "type": "ClinVarVariationId"
   },
-  "biodata.clinvar-variation-title/1": {
+  "biodata.clinvar-variation-title/2": {
     "schema_name": "ClinvarVariationTitle",
     "type": "ClinvarVariationTitle"
   },
@@ -2927,7 +2927,7 @@
     "schema_name": "UniProtIsoform",
     "type": "UniProtIsoform"
   },
-  "biodata.unmapped-assertion/2": {
+  "biodata.unmapped-assertion/3": {
     "schema_name": "UnmappedAssertion",
     "type": "UnmappedAssertion"
   },

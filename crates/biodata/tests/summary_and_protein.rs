@@ -21,7 +21,7 @@ fn title_keeps_each_classification_with_its_own_review() -> Result<(), serde_jso
         "label":"Example variation",
         "classifications":[
             {"domain":"germline","classification":"First label",
-             "review_status":"Example review","evaluated":"2025-04-01"},
+             "review_status":{"label":"Example review"},"evaluated":"2025-04-01"},
             {"domain":"somatic_clinical_impact","classification":"Second label"},
             {"domain":"oncogenicity","classification":"Third label","evaluated":"2024"}
         ]

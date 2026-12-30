@@ -2,4 +2,4 @@
 // biodata.clinvar-allele-origin/2
 
 /** Checked ClinVar allele origin codes. */
-export type ClinvarAlleleOriginCode = "germline" | "somatic" | "de_novo" | "inherited" | "maternal" | "paternal" | "biparental" | "uniparental" | "not_provided" | "unknown" | "not_applicable" | "not_reported";
+export type ClinvarAlleleOriginCode = "germline" | "somatic" | "de_novo" | "inherited" | "maternal" | "paternal" | "biparental" | "uniparental" | "not_provided" | "unknown" | "not_applicable" | "not_reported" | "tested_inconclusive" | "experimentally_generated";

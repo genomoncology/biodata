@@ -90,8 +90,8 @@ strings! {
     low_penetrance: biodata::ClingenLowPenetrance2024Code => ["pathogenic_low_penetrance", "uncertain_risk_allele"];
     oncokb_level: biodata::OncokbLevelCode => ["level_1", "level_3a", "level_r1"];
     oncokb_oncogenicity: biodata::OncokbOncogenicityCode => ["oncogenic", "resistance", "unknown"];
-    review_status: biodata::ReviewStatus => ["practice_guideline", "no_classification_provided", "practice guideline"];
-    allele_origin: biodata::AlleleOrigin => ["germline", "de_novo", "de novo"];
+    review_status: biodata::ReviewStatus => ["practice_guideline", "no_classification_provided", "no_classification_for_the_individual_variant", "no_classification_for_the_single_variant", "practice guideline"];
+    allele_origin: biodata::AlleleOrigin => ["germline", "de_novo", "tested_inconclusive", "experimentally_generated", "tested-inconclusive", "de novo"];
     mane_status: biodata::ManeStatus => ["select", "plus_clinical"];
     no_count_reason: biodata::NoCountReason => ["kind_not_in_data_set", "not_covered", "not_in_data_set", "seen", "zero"];
 }

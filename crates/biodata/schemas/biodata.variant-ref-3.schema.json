@@ -197,7 +197,9 @@
         "not_provided",
         "unknown",
         "not_applicable",
-        "not_reported"
+        "not_reported",
+        "tested_inconclusive",
+        "experimentally_generated"
       ],
       "type": "string"
     },

@@ -48,7 +48,7 @@ fn doi_support() -> Value {
 
 /// Three observations with the same origin.
 fn repeated_observations() -> Value {
-    let observation = json!({"origin": "germline", "species": "human", "affected_status": "yes", "method": "clinical testing"});
+    let observation = json!({"origin": {"label": "germline", "codings": [{"system": "clinvar_allele_origin", "code": "germline"}]}, "species": "human", "affected_status": "yes", "method": "clinical testing"});
     json!({"observations": [observation, observation, observation]})
 }
 
@@ -180,7 +180,7 @@ fn repeated_observations_stay_and_their_origin_summary_is_derived() -> Check {
     let origins: Vec<_> = repeated
         .distinct_origins()
         .into_iter()
-        .map(|origin| origin.as_str())
+        .map(|origin| origin.label.as_str())
         .collect();
     assert_eq!(origins, ["germline"], "the unique summary is derived");
     Ok(())

@@ -492,13 +492,13 @@
         "origin": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Text"
+              "$ref": "#/$defs/Term"
             },
             {
               "type": "null"
             }
           ],
-          "description": "Allele origin of the observed sample as the publisher wrote it, such as germline."
+          "description": "Allele origin of the observed sample as the publisher wrote it, such as germline, with its `clinvar_allele_origin` code when known."
         },
         "species": {
           "anyOf": [
@@ -780,7 +780,9 @@
         "not_provided",
         "unknown",
         "not_applicable",
-        "not_reported"
+        "not_reported",
+        "tested_inconclusive",
+        "experimentally_generated"
       ],
       "type": "string"
     },
@@ -2900,13 +2902,13 @@
         "review_status": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Text"
+              "$ref": "#/$defs/Term"
             },
             {
               "type": "null"
             }
           ],
-          "description": "Review status wording exactly as the publisher wrote it."
+          "description": "Review status wording exactly as the publisher wrote it, with its `clinvar_review_status` code when known."
         }
       },
       "required": [

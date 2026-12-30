@@ -1,5 +1,5 @@
 //! ClinVar and ClinGen assertion rows kept at their native record and domain boundaries.
-use super::{AssertionCondition, AssertionDetail, Attribution, Statement};
+use super::{AssertionCondition, AssertionDetail, Attribution, Statement, Term};
 use crate::{ClassificationType, ClinvarClassificationCode, PublisherDate, Text, VcvId};
 #[cfg(feature = "serde")]
 use serde::Serialize;
@@ -80,12 +80,12 @@ crate::serde_object::object_record! {
         pub classification: Option<Text>,
         /// Provenance of the publisher record that holds the conclusion.
         pub attribution: Attribution,
-        /// Review status wording exactly as the publisher wrote it.
+        /// Review status wording exactly as the publisher wrote it, with its `clinvar_review_status` code when known.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub review_status: Option<Text>,
+        pub review_status: Option<Term>,
         /// Conditions the publisher names, including those given by identifier without a label.
         #[cfg_attr(
             feature = "serde",
@@ -124,9 +124,9 @@ crate::serde_object::object_record! {
         pub domain: ClinvarClassificationCode,
         /// Conclusion in ClinVar's own words.
         pub classification: Text,
-        /// Review wording that accompanies this conclusion.
+        /// Review status wording that accompanies this conclusion, with its `clinvar_review_status` code when known.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
-        pub review_status: Option<Text>,
+        pub review_status: Option<Term>,
         /// Date ClinVar gives for the last evaluation of this conclusion.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
         pub evaluated: Option<PublisherDate>,

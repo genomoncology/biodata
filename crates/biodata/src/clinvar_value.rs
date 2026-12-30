@@ -123,7 +123,7 @@ impl ReviewStatus {
             Self::NoAssertionCriteria => "no assertion criteria provided",
             Self::NoClassification => "no classification provided",
             Self::NoClassificationForIndividualVariant => {
-                "no classification for the individual variant"
+                "no classification for the single variant"
             }
             Self::FlaggedSubmission => "flagged submission",
             Self::NoClassificationsFromUnflaggedRecords => {
@@ -140,6 +140,9 @@ impl std::fmt::Display for ReviewStatus {
 impl FromStr for ReviewStatus {
     type Err = ClinVarValueError;
     fn from_str(text: &str) -> Result<Self, Self::Err> {
+        if text == "no classification for the individual variant" {
+            return Ok(Self::NoClassificationForIndividualVariant);
+        }
         Self::ALL
             .into_iter()
             .find(|status| status.as_str() == text)
@@ -174,9 +177,13 @@ pub enum AlleleOrigin {
     NotApplicable,
     /// The origin was not reported.
     NotReported,
+    /// Origin testing was inconclusive.
+    TestedInconclusive,
+    /// Variant was experimentally generated.
+    ExperimentallyGenerated,
 }
 impl AlleleOrigin {
-    pub(crate) const ALL: [Self; 12] = [
+    pub(crate) const ALL: [Self; 14] = [
         Self::Germline,
         Self::Somatic,
         Self::DeNovo,
@@ -189,6 +196,8 @@ impl AlleleOrigin {
         Self::Unknown,
         Self::NotApplicable,
         Self::NotReported,
+        Self::TestedInconclusive,
+        Self::ExperimentallyGenerated,
     ];
 
     /// Snake-case code used in a shared Coding value.
@@ -206,6 +215,8 @@ impl AlleleOrigin {
             Self::Unknown => "unknown",
             Self::NotApplicable => "not_applicable",
             Self::NotReported => "not_reported",
+            Self::TestedInconclusive => "tested_inconclusive",
+            Self::ExperimentallyGenerated => "experimentally_generated",
         }
     }
 
@@ -225,6 +236,8 @@ impl AlleleOrigin {
             Self::Unknown => "unknown",
             Self::NotApplicable => "not applicable",
             Self::NotReported => "not-reported",
+            Self::TestedInconclusive => "tested-inconclusive",
+            Self::ExperimentallyGenerated => "experimentally generated",
         }
     }
 }

@@ -141,8 +141,8 @@ type Def_AssertionObservation = {
   "affected_status"?: Def_Text | null;
   /** Collection method of the observation as the publisher wrote it, such as clinical testing. */
   "method"?: Def_Text | null;
-  /** Allele origin of the observed sample as the publisher wrote it, such as germline. */
-  "origin"?: Def_Text | null;
+  /** Allele origin of the observed sample as the publisher wrote it, such as germline, with its `clinvar_allele_origin` code when known. */
+  "origin"?: Def_Term | null;
   /** Species of the observed sample as the publisher wrote it. */
   "species"?: Def_Text | null;
 };
@@ -271,7 +271,7 @@ type Def_ClingenLowPenetrance2024Code = (
   | "uncertain_risk_allele"
 );
 /** Checked ClinVar allele origin codes. */
-type Def_ClinvarAlleleOriginCode = "germline" | "somatic" | "de_novo" | "inherited" | "maternal" | "paternal" | "biparental" | "uniparental" | "not_provided" | "unknown" | "not_applicable" | "not_reported";
+type Def_ClinvarAlleleOriginCode = "germline" | "somatic" | "de_novo" | "inherited" | "maternal" | "paternal" | "biparental" | "uniparental" | "not_provided" | "unknown" | "not_applicable" | "not_reported" | "tested_inconclusive" | "experimentally_generated";
 type Def_ClinvarClassificationCode = "germline" | "somatic_clinical_impact" | "oncogenicity";
 type Def_ClinvarHaplotypeKind = "Haplotype";
 /** One variant or allele listed by ClinVar as a member of a haplotype. */
@@ -938,8 +938,8 @@ type Def_UnmappedAssertion = {
   "classification"?: Def_Text | null;
   /** Conditions the publisher names, including those given by identifier without a label. */
   "conditions"?: Array<Def_AssertionCondition>;
-  /** Review status wording exactly as the publisher wrote it. */
-  "review_status"?: Def_Text | null;
+  /** Review status wording exactly as the publisher wrote it, with its `clinvar_review_status` code when known. */
+  "review_status"?: Def_Term | null;
 };
 /** Published variant-level identifiers, with each identifier's level retained. */
 type Def_VariantId = string;
