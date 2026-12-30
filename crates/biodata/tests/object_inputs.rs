@@ -148,8 +148,8 @@ witness!(
 witness!(
     region,
     biodata::Region,
-    json!({"kind":"exon","number":1,"total":2}),
-    ["kind", "number", "total"]
+    json!({"kind":"exon","number":1,"total":2,"bases_to_start":0,"bases_to_end":1}),
+    ["kind", "number", "total", "bases_to_start", "bases_to_end"]
 );
 witness!(
     representation,

@@ -1,7 +1,7 @@
-//! Shared DNA, code-table, ontology, and transcript-region values through biodata's public API.
+//! Shared DNA, code-table, ontology, and transcript-position values through biodata's public API.
 use biodata::{
     Base, CoordinateError, GeneticCode, ModeOfInheritance, Position1, Residue, Sequence,
-    TranscriptPosition, TranscriptRegion, TranscriptRegionKind,
+    TranscriptPosition,
     hgvs::{Anchor, Position, PositionAnchor},
     reverse_complement, without_chr_prefix,
 };
@@ -99,22 +99,6 @@ fn hpo_inheritance_codes_round_trip() {
         );
     }
     assert_eq!(ModeOfInheritance::from_hpo_code("HP:0000000"), None);
-}
-
-#[test]
-fn transcript_regions_validate_numbered_and_flanking_positions() {
-    use TranscriptRegionKind::{Downstream, Exon, Intron, Upstream};
-    let exon = TranscriptRegion::numbered(Exon, 2, 3).unwrap();
-    assert_eq!(
-        (exon.kind(), exon.number(), exon.total()),
-        (Exon, Some(2), Some(3))
-    );
-    assert_eq!(TranscriptRegion::numbered(Intron, 0, 3), None);
-    assert_eq!(TranscriptRegion::numbered(Intron, 3, 2), None);
-    assert_eq!(TranscriptRegion::numbered(Upstream, 1, 1), None);
-    let flank = TranscriptRegion::flank(Downstream).unwrap();
-    assert_eq!((flank.number(), flank.total()), (None, None));
-    assert_eq!(TranscriptRegion::flank(Exon), None);
 }
 
 #[test]

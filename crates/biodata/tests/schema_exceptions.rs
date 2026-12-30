@@ -244,6 +244,21 @@ witness!(
     json!({"gene":{"label":"GENE"},"position":2,"end":1})
 );
 witness!(
+    region_number_within_total,
+    biodata::Region,
+    json!({"kind":"exon","number":3,"total":2})
+);
+witness!(
+    region_intron_bases_to_start_is_positive,
+    biodata::Region,
+    json!({"kind":"intron","number":2,"total":26,"bases_to_start":0})
+);
+witness!(
+    region_intron_bases_to_end_is_positive,
+    biodata::Region,
+    json!({"kind":"intron","number":2,"total":26,"bases_to_end":0})
+);
+witness!(
     region_subject_needs_build,
     biodata::Subject,
     json!({"level":"region","label":"source","interval":{"chromosome":"1","span":{"start":0,"end":1}}})

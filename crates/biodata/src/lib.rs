@@ -302,7 +302,7 @@ pub use inheritance::ModeOfInheritance;
 
 mod transcript_region;
 
-pub use transcript_region::{Region, RegionKind, TranscriptRegion, TranscriptRegionKind};
+pub use transcript_region::{Region, RegionKind};
 
 mod transcript_position;
 

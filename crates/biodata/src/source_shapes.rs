@@ -14,7 +14,7 @@ pub struct Subject(SubjectFields);
 #[non_exhaustive]
 enum SubjectFields {
     /// One of the four variant reference levels.
-    Variant(VariantRef),
+    Variant(Box<VariantRef>),
     /// A source gene reference.
     Gene(GeneRef),
     /// A source region with explicit reference build.
@@ -46,7 +46,7 @@ impl std::error::Error for SubjectError {}
 
 impl From<VariantRef> for Subject {
     fn from(value: VariantRef) -> Self {
-        Self(SubjectFields::Variant(value))
+        Self(SubjectFields::Variant(Box::new(value)))
     }
 }
 impl Subject {
@@ -128,7 +128,7 @@ enum RegionLevel {
 #[cfg_attr(feature = "serde", serde(untagged))]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 enum SubjectWire {
-    Variant(VariantRef),
+    Variant(Box<VariantRef>),
     Gene(GeneSubjectWire),
     Region(RegionSubjectWire),
 }
@@ -166,7 +166,7 @@ impl<'de> serde::Deserialize<'de> for Subject {
         #[cfg(feature = "serde")]
         use serde::de::Error;
         match crate::serde_object::deserialize::<SubjectWire, D>(deserializer)? {
-            SubjectWire::Variant(value) => Ok(Self::from(value)),
+            SubjectWire::Variant(value) => Ok(Self(SubjectFields::Variant(value))),
             SubjectWire::Gene(wire) => GeneRef::new(
                 wire.hgnc_id,
                 wire.ncbi_gene_id,

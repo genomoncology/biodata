@@ -498,6 +498,10 @@ type Def_PublisherDate = Def_PartialDate | {
 };
 /** A numbered exon or intron with its stated total. */
 type Def_Region = {
+  /** Bases along the transcript from the nearest changed base to the exon's or intron's end; an exon's own last base is 0, an intron's is 1 (as in `c.101-1`, so 0 is invalid in an intron), and an insertion counts from its neighbor farther from the end. */
+  "bases_to_end"?: number | null;
+  /** Bases along the transcript from the exon's or intron's start to the nearest changed base; an exon's own first base is 0, an intron's is 1 (as in `c.100+1`, so 0 is invalid in an intron), and an insertion counts from its neighbor farther from the start. */
+  "bases_to_start"?: number | null;
   /** Whether the numbered region is an exon or an intron. */
   "kind": Def_RegionKind;
   /** One-based position of the region in the stated series. */

@@ -1,93 +1,15 @@
-//! Position of an exon, intron, or transcript flank in transcript order.
+//! Numbered exon or intron in transcript order.
 use crate::Position1;
-
-/// Kind of transcript region.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum TranscriptRegionKind {
-    /// A transcribed exon.
-    Exon,
-    /// A gap between transcribed exons.
-    Intron,
-    /// Before the transcript's first base.
-    Upstream,
-    /// After the transcript's last base.
-    Downstream,
-}
-
-/// One region with its one-based ordinal and total when numbered.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct TranscriptRegion {
-    kind: TranscriptRegionKind,
-    number: Option<u16>,
-    total: Option<u16>,
-}
-
-impl TranscriptRegion {
-    /// Region before the transcript's first base.
-    pub const UPSTREAM: Self = Self {
-        kind: TranscriptRegionKind::Upstream,
-        number: None,
-        total: None,
-    };
-    /// Region after the transcript's last base.
-    pub const DOWNSTREAM: Self = Self {
-        kind: TranscriptRegionKind::Downstream,
-        number: None,
-        total: None,
-    };
-    /// Build a numbered exon or intron. Its ordinal must lie within its total.
-    pub const fn numbered(kind: TranscriptRegionKind, number: u16, total: u16) -> Option<Self> {
-        if !matches!(
-            kind,
-            TranscriptRegionKind::Exon | TranscriptRegionKind::Intron
-        ) || number == 0
-            || total == 0
-            || number > total
-        {
-            return None;
-        }
-        Some(Self {
-            kind,
-            number: Some(number),
-            total: Some(total),
-        })
-    }
-
-    /// Build an unnumbered transcript flank.
-    pub const fn flank(kind: TranscriptRegionKind) -> Option<Self> {
-        if !matches!(
-            kind,
-            TranscriptRegionKind::Upstream | TranscriptRegionKind::Downstream
-        ) {
-            return None;
-        }
-        Some(Self {
-            kind,
-            number: None,
-            total: None,
-        })
-    }
-
-    /// Exon, intron, upstream, or downstream.
-    pub const fn kind(self) -> TranscriptRegionKind {
-        self.kind
-    }
-    /// One-based ordinal when the region is numbered.
-    pub const fn number(self) -> Option<u16> {
-        self.number
-    }
-    /// Number of regions of this kind when numbered.
-    pub const fn total(self) -> Option<u16> {
-        self.total
-    }
-}
 
 /// An exon or intron in a source transcript annotation.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
-#[cfg_attr(feature = "schema", schemars(transform = crate::schema_compat::closed_string_enum))]
+#[cfg_attr(
+    feature = "schema",
+    schemars(transform = crate::schema_compat::closed_string_enum)
+)]
 pub enum RegionKind {
     /// Exon in transcript order.
     Exon,
@@ -108,6 +30,12 @@ pub struct Region {
     number: Position1,
     /// Total number of exons or introns in the stated series.
     total: Position1,
+    /// Bases along the transcript from the exon's or intron's start to the nearest changed base; an exon's own first base is 0, an intron's is 1 (as in `c.100+1`, so 0 is invalid in an intron), and an insertion counts from its neighbor farther from the start.
+    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+    bases_to_start: Option<u32>,
+    /// Bases along the transcript from the nearest changed base to the exon's or intron's end; an exon's own last base is 0, an intron's is 1 (as in `c.101-1`, so 0 is invalid in an intron), and an insertion counts from its neighbor farther from the end.
+    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+    bases_to_end: Option<u32>,
 }
 
 impl Region {
@@ -117,7 +45,28 @@ impl Region {
             kind,
             number,
             total,
+            bases_to_start: None,
+            bases_to_end: None,
         })
+    }
+
+    /// Set optional distances to the region's start and end along the transcript.
+    ///
+    /// An exon's own first and last base are 0; an intron's are 1, so 0 is refused for an intron.
+    /// An insertion counts from its neighbor farther from that end.
+    pub const fn with_distances(
+        mut self,
+        bases_to_start: Option<u32>,
+        bases_to_end: Option<u32>,
+    ) -> Option<Self> {
+        if matches!(self.kind, RegionKind::Intron)
+            && (matches!(bases_to_start, Some(0)) || matches!(bases_to_end, Some(0)))
+        {
+            return None;
+        }
+        self.bases_to_start = bases_to_start;
+        self.bases_to_end = bases_to_end;
+        Some(self)
     }
 
     /// Exon or intron.
@@ -134,15 +83,27 @@ impl Region {
     pub const fn total(self) -> Position1 {
         self.total
     }
+
+    /// Bases along the transcript from the exon's or intron's start to the nearest changed base.
+    pub const fn bases_to_start(self) -> Option<u32> {
+        self.bases_to_start
+    }
+
+    /// Bases along the transcript from the nearest changed base to the exon's or intron's end.
+    pub const fn bases_to_end(self) -> Option<u32> {
+        self.bases_to_end
+    }
 }
 
 #[cfg(feature = "serde")]
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", derive(serde::Deserialize))]
 #[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 struct RegionFields {
     kind: RegionKind,
     number: Position1,
     total: Position1,
+    bases_to_start: Option<u32>,
+    bases_to_end: Option<u32>,
 }
 
 #[cfg(feature = "serde")]
@@ -150,7 +111,10 @@ impl TryFrom<RegionFields> for Region {
     type Error = &'static str;
 
     fn try_from(fields: RegionFields) -> Result<Self, Self::Error> {
-        Self::new(fields.kind, fields.number, fields.total).ok_or("transcript.region.number")
+        Self::new(fields.kind, fields.number, fields.total)
+            .ok_or("transcript.region.number")?
+            .with_distances(fields.bases_to_start, fields.bases_to_end)
+            .ok_or("transcript.region.distance")
     }
 }
 

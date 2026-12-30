@@ -743,8 +743,6 @@ This waits for the SDK milestone, as the plan says. No proposal yet.
 | none | `TranscriptPosition` in `src/transcript_position.rs` | MOVE |  | `TranscriptPosition` in `src/transcript_position.rs` |
 | none | `Region` in `src/transcript_region.rs` | MOVE |  | `Region` in `src/transcript_region.rs` |
 | none | `RegionKind` in `src/transcript_region.rs` | MOVE |  | `RegionKind` in `src/transcript_region.rs` |
-| none | `TranscriptRegion` in `src/transcript_region.rs` | MOVE |  | `TranscriptRegion` in `src/transcript_region.rs` |
-| none | `TranscriptRegionKind` in `src/transcript_region.rs` | MOVE |  | `TranscriptRegionKind` in `src/transcript_region.rs` |
 | none | `UncertainLocation` in `src/uncertain.rs` | MOVE |  | `UncertainLocation` in `src/uncertain.rs` |
 | none | `AminoAcidsError` in `src/uniprot_feature.rs` | MOVE |  | `AminoAcidsError` in `src/uniprot_feature.rs` |
 | none | `UniProtIsoformError` in `src/uniprot_feature.rs` | MOVE |  | `UniProtIsoformError` in `src/uniprot_feature.rs` |
@@ -1126,6 +1124,10 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 ## Approved author namespace removal
 
 The PM's 2026-11-01 ruling removes the `semanticscholar:` alias from `AuthorId`. Only `semantic-scholar:` identifies that provider. The AuthorId pattern loses the alternate namespace and its schema description loses the obsolete acceptance clause; every reachable copy changes identically. This is one alias removal. Other existing schema roots, names and identities stay unchanged except where they embed this AuthorId definition.
+
+## Approved API removals
+
+Ticket 0109 removes `TranscriptRegion` and `TranscriptRegionKind` from `src/transcript_region.rs`. `Region` carries numbered exons and introns with optional `bases_to_start` and `bases_to_end`, and transcript flanks use Sequence Ontology terms (`SO:0001631`, `SO:0001632`) or consumer-internal values.
 
 Winnow 1.0.4 declares only `ascii` and `alloc`, with defaults off. The resolved `parser` feature comes from `ascii`; `std` stays disabled. The feature declaration changes no parser API or wire contract.
 
