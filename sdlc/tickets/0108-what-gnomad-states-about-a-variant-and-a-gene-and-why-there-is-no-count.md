@@ -2,40 +2,31 @@
 
 Status: OPEN.
 
-Wave A. What two consumers need before they can send gnomAD's frequencies and constraint whole.
+Wave A. Cut on 2026-12-30 to its first rule: **a frequency without a count says why.** Constraint, the fixed words for groups, filters and flags, and one place for the counts that `GnomadCounts` holds twice follow as tickets of their own once this has landed.
+
+## Problem
+
+`PopulationFrequency` (`variant/population.rs`) may come without any count, and nobody can tell why. "The whole data set was read and the allele isn't in it" is evidence that a variant is rare. "Nobody was read well at this place" is no evidence at all.
 
 ## Wanted
 
-**Why there is no count.** A frequency says one of four things, a fixed list: `seen`, `zero` (looked at, none found), `not_seen` (the whole data set was read and the allele isn't in it), `not_covered`. `not_seen` may only be said by a reader that has the whole data set. Data that a consumer doesn't hold isn't said here. A record can't contradict itself: `zero` with a count above zero is refused.
+- **`no_count`, optional, a fixed list of two:** `not_in_data_set` (the whole data set was read, and it has no record of the allele) and `not_covered` (the data set has no usable reading at this place). Only a reader that has the whole data set may say the first; that stands beside the word.
+- **It stands only where no count stands.** With an allele count or an allele number it is refused. A count speaks for itself: 0 of 152,312 is "looked at, none found", and 0 of 0 is what the source writes where it read nobody. So there is no word for "seen" or "zero".
+- **It is a source's or a reader's finding, not a verdict.** Whether 0 of 40 is enough to call a variant rare is a program's judgement with its own thresholds. It stays with the program.
+- **The way in from code** that this needs: a constructor for a record without a count and its reason, and one that sets the frequency, the top group and its `faf95`, which only the JSON reader can set today (`:315` to `:377`). The same checks hold as for JSON.
 
-**Ways in from code** (`variant/population.rs:315` to `:377`). Today only the JSON reader can set the frequency, the top group with its `faf95`, and the four mitochondrial counts and frequencies. The same checks hold as for JSON.
-
-**Constraint** (`gene/annotations.rs:25`), each optional:
-
-| What | gnomAD 4.1 | gnomAD 2.1.1 |
-|---|---|---|
-| Missense and silent: ratio, lower and upper limit | `mis.oe`, `mis.oe_ci.lower`, `mis.oe_ci.upper`, the same with `syn.` | `oe_mis`, `oe_syn` and their limits |
-| Loss of function: lower limit and Z | `lof.oe_ci.lower`, `lof.z_score` | `oe_lof_lower`, `lof_z` |
-| Which transcript, with its version as the file has it, and whether it is MANE Select or canonical | `transcript`, `transcript_version`, `mane_select`, `canonical` | no MANE; some have no version |
-| Flags on the gene | `gene_flags` | none |
-
-gnomAD writes `NaN` in some cells. That isn't an empty cell, and the two are told apart.
-
-**Text that is a thing:** groups and the top group (`population.rs:135`, `counts.rs:23`): `afr`, `amr`, `asj`, `eas`, `fin`, `mid`, `nfe`, `sas`, `remaining`; filters (`population.rs:377`) and constraint flags (`annotations.rs:69`), six words each. Read the full lists from the files, older releases and mitochondria included. The variant of `GnomadPopulation` (`counts.rs:60`) is a checked allele with its build.
-
-**One way for one fact:** `GnomadCounts` holds data set, counts and filters itself and again inside `frequency` (`counts.rs:15` to `:49`). One of the two stays. It is a published record of one consumer: say what its JSON loses and what replaces it.
+Data that a consumer doesn't hold isn't said here; that belongs to the list beside an answer.
 
 ## Proof
 
-- Every row of the constraint files of 4.1 and 2.1.1 is read; how many `NaN`, how many empty.
-- Frequencies: ten alleles from the public browser, among them one seen, one with zero, one not covered, one mitochondrial, compared field by field.
-- Each contradiction between status and counts is refused.
-- What can be read today gives the same value and JSON, except where the ticket says otherwise.
+- From gnomAD's public browser: an allele that is seen, one with a count of 0, one that has no record at a place read well, one at a place that isn't covered. Each written, read back and compared.
+- Refused: `no_count` beside a count, beside a number, and a word that isn't in the list.
+- What can be read today gives the same value and the same JSON.
 
 ## Type review
 
-1. **Does BioData have it already?** The records exist; the reason for a missing count doesn't. `GnomadCounts` and `PopulationFrequency` overlap, and one of them gives way here.
-2. **How do FHIR and mCODE say it?** FHIR Genomics Reporting has a population allele frequency as one number. It can't say why there is none, except by FHIR's general `dataAbsentReason`. GA4GH's VA-Spec has a cohort allele frequency study result with counts, number and frequency. To be checked against both texts before the answer.
-3. **Who needs it?** Three consumers answer with gnomAD's numbers and define them themselves today.
-4. **What is optional, what does empty mean?** All of constraint is optional, because the two releases differ. Empty means that the release doesn't state it. `NaN` is said.
-5. **Who has to change?** Consumers that publish `gnomad-counts`, `gnomad-population`, `constraint` and `population-frequency`. Could an older reader that drops the status misread the record? Yes, a missing count without its reason looks like "none": a new number.
+1. **Does BioData have it already?** No. An absent count means "not stated" today.
+2. **How do FHIR and mCODE say it?** FHIR Genomics Reporting 3.0.0 has no population frequency in its variant: only `sample-allelic-frequency`, the share in the patient's own sample. FHIR's general `dataAbsentReason` gives a reason exactly where a value is missing, as here. GA4GH's VA-Spec 1.0 has `CohortAlleleFrequencyStudyResult`, which demands count, number and frequency, so it can't say this at all.
+3. **Who needs it?** Three consumers answer with gnomAD's numbers, and each says a missing count in its own way.
+4. **What is optional, what does empty mean?** `no_count` is optional. Neither a count nor `no_count` means what it means today: not stated.
+5. **Who has to change?** The consumers that publish `population-frequency`. An older reader that drops the field reads "not stated", which is true and only says less: no misreading, so the number stays.
