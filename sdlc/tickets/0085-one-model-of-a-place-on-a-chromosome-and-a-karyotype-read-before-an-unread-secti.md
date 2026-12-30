@@ -2,7 +2,7 @@
 
 Status: OPEN.
 
-Held on 2026-12-19. `sdlc/plan.md` says what starts it.
+Started again on 2026-12-30 as part of [one set of types](../decisions/2026-12-30-one-set-of-types.md).
 
 ## Outcome
 
@@ -54,3 +54,11 @@ PM decision (2026-12-19): `iscn::parse` still refuses the whole text, so no call
 ## Defers
 
 Reading the observation sections waits until a consumer needs their values. Consumers delete their own band readers when they move their pin.
+
+## Type review
+
+1. **Does BioData have it already?** Yes, several times: `B/iscn` has an arm, `Cytoband` checks its own pattern, and two shorthand variants repeat a chromosome and arm. This makes one of them and adds the whole arm as a value of its own.
+2. **How do FHIR and mCODE say it?** FHIR Genomics Reporting has a cytogenomic location as a coded value with free text beside it, and no separate arm. ISCN decides how a place is written, outside the order of standards. To be checked by whoever answers this review.
+3. **Who needs it?** A consumer's laboratory reports name whole arms, such as `7q` and `5q`, beside bands such as `17p13.1`.
+4. **What is optional, what does empty mean?** Nothing is optional in an arm or a band. A chromosome that isn't known in the shorthand is said, not left empty.
+5. **Who has to change?** No JSON written today changes. Rust callers that use the copies change an import.
