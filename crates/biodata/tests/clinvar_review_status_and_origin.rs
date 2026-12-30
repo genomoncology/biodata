@@ -423,8 +423,11 @@ fn unchanged_statement_and_somatic_fields_round_trip() -> Check {
         "attribution": {"source": "ClinVar", "record": "VCV000038077"}
     }))?;
     let _: AssertionDetail = round_trip(json!({
-        "impact_assertion_type": "therapeutic",
-        "impact_clinical_significance": "sensitivity/response"
+        "clinical_impact": {
+            "assertion_type": "therapeutic",
+            "significance": "sensitivity_response"
+        },
+        "impact_therapies": "Cobimetinib;Vemurafenib"
     }))?;
     Ok(())
 }

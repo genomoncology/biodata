@@ -1,0 +1,7 @@
+{
+  "$id": "biodata.clinvar-impact-assertion-type/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Native publisher vocabulary; new values are retained unchanged. Known values: therapeutic; diagnostic; prognostic; ",
+  "title": "ClinvarImpactAssertionType",
+  "type": "string"
+}

@@ -50,7 +50,7 @@ fn document() -> Value {
 }
 
 fn detail() -> Value {
-    json!({"impact_assertion_type":"synthetic impact type","impact_clinical_significance":"Tier II",
+    json!({"clinical_impact":{"assertion_type":"therapeutic","significance":"sensitivity_response"},
         "impact_therapies":"synthetic drug A; synthetic drug B","comments":["synthetic comment"],
         "methods":["clinical testing"],"conditions":[condition(), {"id":"MONDO:0000002"}],
         "conditions_missing":true,

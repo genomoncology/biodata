@@ -1,0 +1,106 @@
+{
+  "$defs": {
+    "ClinvarImpactAssertionType": {
+      "description": "Native publisher vocabulary; new values are retained unchanged. Known values: therapeutic; diagnostic; prognostic; ",
+      "type": "string"
+    },
+    "ClinvarImpactSignificance": {
+      "description": "Native publisher vocabulary; new values are retained unchanged. Known values: sensitivity_response; resistance; reduced_sensitivity; supports_diagnosis; excludes_diagnosis; better_outcome; poor_outcome; ",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.clinvar-clinical-impact/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A ClinVar somatic clinical impact pairing its assertion kind with the significance that belongs to it.",
+  "not": {
+    "anyOf": [
+      {
+        "properties": {
+          "assertion_type": {
+            "const": "therapeutic",
+            "description": "Therapeutic somatic clinical impact assertion type."
+          },
+          "significance": {
+            "description": "Known non-therapeutic somatic clinical significance forbidden on therapeutic assertions.",
+            "enum": [
+              "supports_diagnosis",
+              "excludes_diagnosis",
+              "better_outcome",
+              "poor_outcome"
+            ]
+          }
+        },
+        "required": [
+          "assertion_type",
+          "significance"
+        ]
+      },
+      {
+        "properties": {
+          "assertion_type": {
+            "const": "diagnostic",
+            "description": "Diagnostic somatic clinical impact assertion type."
+          },
+          "significance": {
+            "description": "Known non-diagnostic somatic clinical significance forbidden on diagnostic assertions.",
+            "enum": [
+              "sensitivity_response",
+              "resistance",
+              "reduced_sensitivity",
+              "better_outcome",
+              "poor_outcome"
+            ]
+          }
+        },
+        "required": [
+          "assertion_type",
+          "significance"
+        ]
+      },
+      {
+        "properties": {
+          "assertion_type": {
+            "const": "prognostic",
+            "description": "Prognostic somatic clinical impact assertion type."
+          },
+          "significance": {
+            "description": "Known non-prognostic somatic clinical significance forbidden on prognostic assertions.",
+            "enum": [
+              "sensitivity_response",
+              "resistance",
+              "reduced_sensitivity",
+              "supports_diagnosis",
+              "excludes_diagnosis"
+            ]
+          }
+        },
+        "required": [
+          "assertion_type",
+          "significance"
+        ]
+      }
+    ]
+  },
+  "properties": {
+    "assertion_type": {
+      "$ref": "#/$defs/ClinvarImpactAssertionType",
+      "description": "Kind of somatic clinical impact ClinVar states, such as therapeutic, diagnostic or prognostic."
+    },
+    "significance": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ClinvarImpactSignificance"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Somatic clinical significance belonging to the assertion type, when ClinVar states one."
+    }
+  },
+  "required": [
+    "assertion_type"
+  ],
+  "title": "ClinvarClinicalImpact",
+  "type": "object"
+}

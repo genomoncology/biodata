@@ -1020,7 +1020,7 @@ fn variant_statement_records() -> Check {
         AssertionAssessment { criterion } = bd::AssertionAssessment::default();
         AssertionCondition { database } = bd::AssertionCondition::default();
         AssertionConditionRelationship { relationship_type } = bd::AssertionConditionRelationship::default();
-        AssertionDetail { impact_assertion_type } = bd::AssertionDetail::default();
+        AssertionDetail { clinical_impact } = bd::AssertionDetail::default();
         AssertionDocument { uuid } = bd::AssertionDocument::new(
             "synthetic".parse()?,
             "synthetic".parse()?,

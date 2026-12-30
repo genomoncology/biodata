@@ -1,13 +1,15 @@
 //! ClinVar publisher vocabularies shared by aggregate and submission records.
 use std::str::FromStr;
 
-/// A text value is outside a ClinVar publisher vocabulary.
+/// A text value or somatic clinical impact pair is invalid in ClinVar's publisher vocabularies.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ClinVarValueError {
     /// The text is not a review status.
     ReviewStatus,
     /// The text is not an allele origin.
     AlleleOrigin,
+    /// A known somatic impact assertion type and significance do not belong together.
+    ClinicalImpactMismatch,
 }
 impl ClinVarValueError {
     /// Stable refusal code.
@@ -15,6 +17,7 @@ impl ClinVarValueError {
         match self {
             Self::ReviewStatus => "clinvar.review_status.invalid",
             Self::AlleleOrigin => "clinvar.allele_origin.invalid",
+            Self::ClinicalImpactMismatch => "clinvar.clinical_impact.mismatch",
         }
     }
 }
@@ -327,3 +330,171 @@ impl schemars::JsonSchema for AlleleOrigin {
         schemars::json_schema!({"type":"string", "description":"Checked ClinVar allele origin codes.", "enum":Self::ALL.map(Self::code)})
     }
 }
+
+crate::native_enum! {
+    /// Kind of somatic clinical impact ClinVar states. A kind ClinVar adds later is kept as published.
+    ClinvarImpactAssertionType {
+        /// Effect of the variant on response to a therapy.
+        Therapeutic => "therapeutic",
+        /// Role of the variant in establishing or excluding a diagnosis.
+        Diagnostic => "diagnostic",
+        /// Association of the variant with patient outcome.
+        Prognostic => "prognostic",
+    }
+}
+
+crate::native_enum! {
+    /// Somatic clinical significance paired with a ClinVar impact assertion type. A value ClinVar adds later is kept as published.
+    ClinvarImpactSignificance {
+        /// Variant predicts sensitivity or response to a therapy.
+        SensitivityResponse => "sensitivity_response",
+        /// Variant predicts resistance to a therapy.
+        Resistance => "resistance",
+        /// Variant predicts reduced sensitivity to a therapy.
+        ReducedSensitivity => "reduced_sensitivity",
+        /// Variant supports a diagnosis.
+        SupportsDiagnosis => "supports_diagnosis",
+        /// Variant excludes a diagnosis.
+        ExcludesDiagnosis => "excludes_diagnosis",
+        /// Variant is associated with a better outcome.
+        BetterOutcome => "better_outcome",
+        /// Variant is associated with a poor outcome.
+        PoorOutcome => "poor_outcome",
+    }
+}
+
+/// The value whose ClinVar label this is, whatever its ASCII capitals.
+fn labelled<T: Clone>(label: &str, known: &[(&str, T)]) -> Option<T> {
+    let found = known
+        .iter()
+        .find(|(name, _)| name.eq_ignore_ascii_case(label));
+    found.map(|(_, value)| value.clone())
+}
+
+impl ClinvarImpactAssertionType {
+    /// Map a ClinVar XML `ClinicalImpactAssertionType` label in any capitals, keeping any unlisted value unchanged.
+    pub fn from_source_label(label: &str) -> Self {
+        let known = [
+            ("therapeutic", Self::Therapeutic),
+            ("diagnostic", Self::Diagnostic),
+            ("prognostic", Self::Prognostic),
+        ];
+        labelled(label, &known).unwrap_or_else(|| Self::Unknown(label.into()))
+    }
+}
+
+impl ClinvarImpactSignificance {
+    /// Map a ClinVar XML `ClinicalImpactClinicalSignificance` label in any capitals, keeping any unlisted value unchanged.
+    pub fn from_source_label(label: &str) -> Self {
+        let known = [
+            ("sensitivity/response", Self::SensitivityResponse),
+            ("resistance", Self::Resistance),
+            ("reduced sensitivity", Self::ReducedSensitivity),
+            ("supports diagnosis", Self::SupportsDiagnosis),
+            ("excludes diagnosis", Self::ExcludesDiagnosis),
+            ("better outcome", Self::BetterOutcome),
+            ("poor outcome", Self::PoorOutcome),
+        ];
+        labelled(label, &known).unwrap_or_else(|| Self::Unknown(label.into()))
+    }
+}
+
+/// A ClinVar somatic clinical impact pairing its assertion kind with the significance that belongs to it.
+#[derive(Clone, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[cfg_attr(
+    feature = "schema",
+    schemars(
+        with = "ClinvarClinicalImpactFields",
+        extend("not" = {"anyOf": [
+            {"required": ["assertion_type", "significance"], "properties": {
+                "assertion_type": {"const": "therapeutic", "description": "Therapeutic somatic clinical impact assertion type."},
+                "significance": {"enum": ["supports_diagnosis", "excludes_diagnosis", "better_outcome", "poor_outcome"], "description": "Known non-therapeutic somatic clinical significance forbidden on therapeutic assertions."}
+            }},
+            {"required": ["assertion_type", "significance"], "properties": {
+                "assertion_type": {"const": "diagnostic", "description": "Diagnostic somatic clinical impact assertion type."},
+                "significance": {"enum": ["sensitivity_response", "resistance", "reduced_sensitivity", "better_outcome", "poor_outcome"], "description": "Known non-diagnostic somatic clinical significance forbidden on diagnostic assertions."}
+            }},
+            {"required": ["assertion_type", "significance"], "properties": {
+                "assertion_type": {"const": "prognostic", "description": "Prognostic somatic clinical impact assertion type."},
+                "significance": {"enum": ["sensitivity_response", "resistance", "reduced_sensitivity", "supports_diagnosis", "excludes_diagnosis"], "description": "Known non-prognostic somatic clinical significance forbidden on prognostic assertions."}
+            }}
+        ]})
+    )
+)]
+pub struct ClinvarClinicalImpact(ClinvarClinicalImpactFields);
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+struct ClinvarClinicalImpactFields {
+    /// Kind of somatic clinical impact ClinVar states, such as therapeutic, diagnostic or prognostic.
+    assertion_type: ClinvarImpactAssertionType,
+    /// Somatic clinical significance belonging to the assertion type, when ClinVar states one.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Option::is_none")
+    )]
+    significance: Option<ClinvarImpactSignificance>,
+}
+
+impl ClinvarClinicalImpact {
+    /// Keep a somatic clinical impact pair, refusing it only when both words are known and do not belong together.
+    pub fn new(
+        assertion_type: ClinvarImpactAssertionType,
+        significance: Option<ClinvarImpactSignificance>,
+    ) -> Result<Self, ClinVarValueError> {
+        let valid = match (&assertion_type, &significance) {
+            (ClinvarImpactAssertionType::Therapeutic, Some(sig)) => matches!(
+                sig,
+                ClinvarImpactSignificance::SensitivityResponse
+                    | ClinvarImpactSignificance::Resistance
+                    | ClinvarImpactSignificance::ReducedSensitivity
+                    | ClinvarImpactSignificance::Unknown(_)
+            ),
+            (ClinvarImpactAssertionType::Diagnostic, Some(sig)) => matches!(
+                sig,
+                ClinvarImpactSignificance::SupportsDiagnosis
+                    | ClinvarImpactSignificance::ExcludesDiagnosis
+                    | ClinvarImpactSignificance::Unknown(_)
+            ),
+            (ClinvarImpactAssertionType::Prognostic, Some(sig)) => matches!(
+                sig,
+                ClinvarImpactSignificance::BetterOutcome
+                    | ClinvarImpactSignificance::PoorOutcome
+                    | ClinvarImpactSignificance::Unknown(_)
+            ),
+            (ClinvarImpactAssertionType::Unknown(_), _) | (_, None) => true,
+        };
+        if !valid {
+            return Err(ClinVarValueError::ClinicalImpactMismatch);
+        }
+        Ok(Self(ClinvarClinicalImpactFields {
+            assertion_type,
+            significance,
+        }))
+    }
+
+    /// Kind of somatic clinical impact ClinVar states.
+    pub fn assertion_type(&self) -> &ClinvarImpactAssertionType {
+        &self.0.assertion_type
+    }
+
+    /// Somatic clinical significance paired with the assertion type, when stated.
+    pub fn significance(&self) -> Option<&ClinvarImpactSignificance> {
+        self.0.significance.as_ref()
+    }
+}
+
+#[cfg(feature = "serde")]
+impl TryFrom<ClinvarClinicalImpactFields> for ClinvarClinicalImpact {
+    type Error = ClinVarValueError;
+
+    fn try_from(fields: ClinvarClinicalImpactFields) -> Result<Self, Self::Error> {
+        Self::new(fields.assertion_type, fields.significance)
+    }
+}
+
+#[cfg(feature = "serde")]
+crate::serde_object::object_deserialize!(ClinvarClinicalImpact, ClinvarClinicalImpactFields);

@@ -1125,6 +1125,9 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `Program` in `src/annotation.rs` | Ticket 0107, growable: a program's name and version when a record was computed rather than attributed to a publisher. |
 | `ProteinState` in `src/annotation.rs` | Ticket 0107, frozen: whether a program predicted a protein change (`known`), could not determine it (`unknown`), had none to name (`absent`), or refused with its own code (`refused`). |
 | `UniprotFeatureTypeCode` in `src/coding/vocab.rs` | Ticket 0114, extension point: UniProtKB's 36 `featureType/@type` values from `uniprot.xsd`. |
+| `ClinvarImpactAssertionType` in `src/clinvar_value.rs` | Ticket 0116: ClinVar somatic clinical impact assertion type (`therapeutic`, `diagnostic`, `prognostic`); any unlisted word is kept unchanged in `Unknown(SourceText)`. |
+| `ClinvarImpactSignificance` in `src/clinvar_value.rs` | Ticket 0116: ClinVar somatic clinical impact significance (`sensitivity_response`, `resistance`, `reduced_sensitivity`, `supports_diagnosis`, `excludes_diagnosis`, `better_outcome`, `poor_outcome`); `from_source_label` maps XML spellings and keeps any unlisted word in `Unknown(SourceText)`. |
+| `ClinvarClinicalImpact` in `src/clinvar_value.rs` | Ticket 0116: checked ClinVar somatic clinical impact pair (`assertion_type` and optional `significance`), refusing a pair only when both words are known and do not belong together; replaces `impact_assertion_type` and `impact_clinical_significance` on `AssertionDetail`. |
 
 ## Approved author namespace removal
 

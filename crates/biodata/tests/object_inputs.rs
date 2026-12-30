@@ -98,6 +98,12 @@ witness!(
     ]
 );
 witness!(
+    clinvar_clinical_impact,
+    biodata::ClinvarClinicalImpact,
+    json!({"assertion_type":"therapeutic","significance":"sensitivity_response"}),
+    ["assertion_type", "significance"]
+);
+witness!(
     protein_disease_comment,
     biodata::ProteinDiseaseComment,
     json!({"notes":[{"text":"synthetic"}]}),
@@ -517,7 +523,7 @@ plain_records! {
     AssertionCondition => biodata::AssertionCondition, json!({"database":null,"accession":null,"id":null,"label":null}), ["database", "accession", "id", "label"];
     AssertionConditionRelationship => biodata::AssertionConditionRelationship, json!({"relationship_type":null,"source_conditions":[],"related_conditions":[]}), ["relationship_type", "source_conditions", "related_conditions"];
     AssertionObservation => biodata::AssertionObservation, json!({"origin":{"label":"germline","codings":[]},"species":null,"affected_status":null,"method":null}), ["origin", "species", "affected_status", "method"];
-    AssertionDetail => biodata::AssertionDetail, json!({"impact_assertion_type":null,"impact_clinical_significance":null,"impact_therapies":null,"comments":[],"methods":[],"conditions":[],"conditions_missing":false,"condition_relationships":[],"observations":[],"references":[],"summary":null,"unmet_criteria":[],"met_criteria":[],"gene_context":null,"published":null,"approved":null,"document":null,"versions":[]}), ["impact_assertion_type", "impact_clinical_significance", "impact_therapies", "comments", "methods", "conditions", "conditions_missing", "condition_relationships", "observations", "references", "summary", "unmet_criteria", "met_criteria", "gene_context", "published", "approved", "document", "versions"];
+    AssertionDetail => biodata::AssertionDetail, json!({"clinical_impact":null,"impact_therapies":null,"comments":[],"methods":[],"conditions":[],"conditions_missing":false,"condition_relationships":[],"observations":[],"references":[],"summary":null,"unmet_criteria":[],"met_criteria":[],"gene_context":null,"published":null,"approved":null,"document":null,"versions":[]}), ["clinical_impact", "impact_therapies", "comments", "methods", "conditions", "conditions_missing", "condition_relationships", "observations", "references", "summary", "unmet_criteria", "met_criteria", "gene_context", "published", "approved", "document", "versions"];
     AssertionDocument => biodata::AssertionDocument, json!({"uuid":"synthetic text","native_id":"synthetic text","document_type":"synthetic text","outcome_id":null,"outcome_iri":null,"assessments":[]}), ["uuid", "native_id", "document_type", "outcome_id", "outcome_iri", "assessments"];
     Attribution => biodata::Attribution, json!({"approved":null,"published":null,"source":"synthetic text","record":null,"version":null,"release":null,"submitter":null,"evaluated":null,"url":null}), ["approved", "published", "source", "record", "version", "release", "submitter", "evaluated", "url"];
     AuthorByline => biodata::AuthorByline, json!({"id":null,"name":null}), ["id", "name"];

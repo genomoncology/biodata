@@ -83,6 +83,8 @@ type Def_AssertionConditionRelationship = {
 type Def_AssertionDetail = {
   /** Date the publisher approved the record, distinct from evaluation and publication. */
   "approved"?: Def_PublisherDate | null;
+  /** Somatic clinical impact kind and its paired significance, without deriving a predicate. */
+  "clinical_impact"?: Def_ClinvarClinicalImpact | null;
   /** Classification comments in publisher order, without extracting clinical claims. */
   "comments"?: Array<Def_Text>;
   /** Relationships between traits that the publisher states, kept apart from the assertion's conditions. */
@@ -95,10 +97,6 @@ type Def_AssertionDetail = {
   "document"?: Def_AssertionDocument | null;
   /** Gene the publisher limits the assessment to, kept here when the conclusion has no shared statement. */
   "gene_context"?: Def_GeneRef | null;
-  /** Somatic impact assertion type as the publisher wrote it, without deriving a predicate. */
-  "impact_assertion_type"?: Def_Text | null;
-  /** Somatic clinical significance as the publisher wrote it, independent of the tier label. */
-  "impact_clinical_significance"?: Def_Text | null;
   /** Therapy wording for a somatic impact, without splitting it or assigning it to a predicate. */
   "impact_therapies"?: Def_Text | null;
   /** Criteria the publisher marks as met, kept here when no shared statement can carry them. */
@@ -273,6 +271,13 @@ type Def_ClingenLowPenetrance2024Code = (
 /** Checked ClinVar allele origin codes. */
 type Def_ClinvarAlleleOriginCode = "germline" | "somatic" | "de_novo" | "inherited" | "maternal" | "paternal" | "biparental" | "uniparental" | "not_provided" | "unknown" | "not_applicable" | "not_reported" | "tested_inconclusive" | "experimentally_generated";
 type Def_ClinvarClassificationCode = "germline" | "somatic_clinical_impact" | "oncogenicity";
+/** A ClinVar somatic clinical impact pairing its assertion kind with the significance that belongs to it. */
+type Def_ClinvarClinicalImpact = {
+  /** Kind of somatic clinical impact ClinVar states, such as therapeutic, diagnostic or prognostic. */
+  "assertion_type": Def_ClinvarImpactAssertionType;
+  /** Somatic clinical significance belonging to the assertion type, when ClinVar states one. */
+  "significance"?: Def_ClinvarImpactSignificance | null;
+};
 type Def_ClinvarHaplotypeKind = "Haplotype";
 /** One variant or allele listed by ClinVar as a member of a haplotype. */
 type Def_ClinvarHaplotypeMember = {
@@ -281,6 +286,10 @@ type Def_ClinvarHaplotypeMember = {
   /** ClinVar Variation ID for this member, in decimal digits. */
   "id": Def_ClinVarVariationId;
 };
+/** Native publisher vocabulary; new values are retained unchanged. Known values: therapeutic; diagnostic; prognostic; */
+type Def_ClinvarImpactAssertionType = string;
+/** Native publisher vocabulary; new values are retained unchanged. Known values: sensitivity_response; resistance; reduced_sensitivity; supports_diagnosis; excludes_diagnosis; better_outcome; poor_outcome; */
+type Def_ClinvarImpactSignificance = string;
 /** Checked ClinVar review status codes. */
 type Def_ClinvarReviewStatusCode = "practice_guideline" | "expert_panel" | "criteria_provided_multiple_submitters_no_conflicts" | "criteria_provided_conflicting_classifications" | "criteria_provided_multiple_submitters" | "criteria_provided_single_submitter" | "no_assertion_criteria_provided" | "no_classification_provided" | "no_classification_for_the_individual_variant" | "flagged_submission" | "no_classifications_from_unflagged_records";
 /** Checked prefix:local ontology identifier. */

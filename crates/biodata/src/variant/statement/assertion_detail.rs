@@ -1,6 +1,6 @@
 //! Publisher detail of a ClinVar or ClinGen assertion that the shared statement cannot hold.
 use super::{Curie, SourceConcept, Term};
-use crate::{Pmid, PublisherDate, SourceGeneRef, SourceText, Text};
+use crate::{ClinvarClinicalImpact, Pmid, PublisherDate, SourceGeneRef, SourceText, Text};
 #[cfg(feature = "serde")]
 use serde::Serialize;
 
@@ -10,18 +10,12 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct AssertionDetail {
-        /// Somatic impact assertion type as the publisher wrote it, without deriving a predicate.
+        /// Somatic clinical impact kind and its paired significance, without deriving a predicate.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub impact_assertion_type: Option<Text>,
-        /// Somatic clinical significance as the publisher wrote it, independent of the tier label.
-        #[cfg_attr(
-            feature = "serde",
-            serde(default, skip_serializing_if = "Option::is_none")
-        )]
-        pub impact_clinical_significance: Option<Text>,
+        pub clinical_impact: Option<ClinvarClinicalImpact>,
         /// Therapy wording for a somatic impact, without splitting it or assigning it to a predicate.
         #[cfg_attr(
             feature = "serde",

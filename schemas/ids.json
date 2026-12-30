@@ -603,6 +603,10 @@
     "schema_name": "ClassificationType",
     "type": "ClassificationType"
   },
+  "biodata.clinvar-clinical-impact/1": {
+    "schema_name": "ClinvarClinicalImpact",
+    "type": "ClinvarClinicalImpact"
+  },
   "biodata.clinvar-haplotype-member/1": {
     "schema_name": "ClinvarHaplotypeMember",
     "type": "ClinvarHaplotypeMember"
@@ -610,6 +614,14 @@
   "biodata.clinvar-haplotype/1": {
     "schema_name": "ClinvarHaplotype",
     "type": "ClinvarHaplotype"
+  },
+  "biodata.clinvar-impact-assertion-type/1": {
+    "schema_name": "ClinvarImpactAssertionType",
+    "type": "ClinvarImpactAssertionType"
+  },
+  "biodata.clinvar-impact-significance/1": {
+    "schema_name": "ClinvarImpactSignificance",
+    "type": "ClinvarImpactSignificance"
   },
   "biodata.clinvar-included/1": {
     "schema_name": "ClinvarIncluded",

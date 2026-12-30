@@ -387,7 +387,10 @@ pub use source_shapes::{
 mod population_frequency;
 pub use population_frequency::FrequencyError;
 mod clinvar_value;
-pub use clinvar_value::{AlleleOrigin, ClassificationType, ClinVarValueError, ReviewStatus};
+pub use clinvar_value::{
+    AlleleOrigin, ClassificationType, ClinVarValueError, ClinvarClinicalImpact,
+    ClinvarImpactAssertionType, ClinvarImpactSignificance, ReviewStatus,
+};
 
 mod gene_symbol;
 pub use gene_symbol::GeneSymbol;

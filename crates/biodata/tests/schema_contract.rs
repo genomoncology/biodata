@@ -92,6 +92,8 @@ strings! {
     oncokb_oncogenicity: biodata::OncokbOncogenicityCode => ["oncogenic", "resistance", "unknown"];
     review_status: biodata::ReviewStatus => ["practice_guideline", "no_classification_provided", "no_classification_for_the_individual_variant", "no_classification_for_the_single_variant", "practice guideline"];
     allele_origin: biodata::AlleleOrigin => ["germline", "de_novo", "tested_inconclusive", "experimentally_generated", "tested-inconclusive", "de novo"];
+    clinvar_impact_assertion_type: biodata::ClinvarImpactAssertionType => ["therapeutic", "diagnostic", "prognostic", "predictive"];
+    clinvar_impact_significance: biodata::ClinvarImpactSignificance => ["sensitivity_response", "resistance", "reduced_sensitivity", "supports_diagnosis", "excludes_diagnosis", "better_outcome", "poor_outcome", "partial sensitivity"];
     mane_status: biodata::ManeStatus => ["select", "plus_clinical"];
     no_count_reason: biodata::NoCountReason => ["kind_not_in_data_set", "not_covered", "not_in_data_set", "seen", "zero"];
 }
@@ -226,6 +228,11 @@ record!(
     uniprot_feature,
     biodata::UniProtFeature,
     json!({"protein":"P12345","span":{"start":{"min":0},"end":{"max":1}},"kind":{"label":"source"}})
+);
+record!(
+    clinvar_clinical_impact,
+    biodata::ClinvarClinicalImpact,
+    json!({"assertion_type":"therapeutic","significance":"sensitivity_response"})
 );
 record!(
     clingen_dosage_assessment,
