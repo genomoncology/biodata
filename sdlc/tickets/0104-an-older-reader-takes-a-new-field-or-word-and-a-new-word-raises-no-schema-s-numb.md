@@ -2,41 +2,51 @@
 
 Status: OPEN.
 
-This ticket is the rule for numbers and its check. Words that an older reader doesn't know are 0105. It was cut in two after its first type review said no.
+This ticket is the rule for schema numbers and its check, nothing else. What a reader does with a word it doesn't know is 0105.
 
 ## Problem
 
-Ticket 0102 added six words to three lists. Schemars writes a copy of each list into every schema that holds it, so 20 more schemas changed, and `scripts/check-schema-majors.py:27` forced 23 new major numbers in 76 files. Each consumer that publishes those schemas would have to publish new versions, although nothing that could be read before is read differently.
+Ticket 0102 added six words to three lists. Schemars writes a copy of each list into every schema that holds it, so `scripts/check-schema-majors.py:27` forced 23 new major numbers in 76 files. Each consumer that publishes those schemas would have to publish new versions, although an older reader misreads nothing: it refuses the new word.
 
-The check compares with a snapshot of 2026-12-13. Against `537a0cf`, the set that a released consumer carries, seven alteration and HGVS schemas changed without a new number: an insertion may now be null.
+## The rule
+
+A schema's number goes up only when an older reader could **misread** a record. To refuse it isn't to misread it.
+
+| Change | Number |
+|---|---|
+| A field removed, renamed or given another meaning; a word given another meaning | up |
+| A required field becomes optional, or a value may now be null | up: generated types in other languages rely on it |
+| A new optional field that turns the record around for whoever drops it, such as `negated` (`disease.rs:128`) | up |
+| Any other new optional field | stays: an older reader ignores it, as FHIR R4 advises, or refuses it |
+| A new word in a list, or a new kind in a tagged choice | stays: an older reader refuses it |
+
+**One number for each joint move.** The check compares with the set of schemas that consumers moved to last, which is kept in one place with its commit (`0ee56420da` now), not with the commit before. However many tickets change a schema between two moves, its number goes up at most once.
 
 ## Wanted
 
-- **A number goes up only when an older reader would misread the record:** a field removed, renamed, made required or given another meaning; a value that may now be null or of another kind; a word whose meaning changes. A new word in a list that may grow, and a new optional field, raise none.
-- **One number for each joint move.** The check compares with the version that consumers moved to last, kept in one place, and not with the commit before. However many tickets change a schema between two moves, its number goes up at most once.
-- **A new field is ignored by an older reader,** as FHIR R4 advises for unexpected elements. 380 of 391 growable records do that today. That is the rule, and the decision of 2026-12-13 says it. Frozen types keep refusing.
-- **The seven schemas** above get their number now.
-- `sdlc/decisions/2026-12-13-which-public-types-may-grow-after-1-0.md` says "only on a common pin". Consumers still move together; the sentence says what happens when somebody reads a record from another version.
+- `check-schema-majors.py` knows the rule. A new optional field can't be judged by a program, so the check names each one, and it passes when the ticket's type review has said whether dropping it misreads.
+- Numbers on main that went up since `0ee56420da` without a reason in the table go back. Nobody has moved to them. The ticket lists each number that stays up, with its reason.
+- `sdlc/type-review.md`, question 5, asks: could an older reader that drops this field misread the record?
+- `sdlc/decisions/2026-12-13-which-public-types-may-grow-after-1-0.md`, "Document identity and mixed versions", says the rule in two sentences. Consumers still move together.
 
 ## Not in this ticket
 
-What a reader does with an unknown word (0105). New words or fields.
+New words or fields. Markers in schemas: none is added or removed. What a reader does with an unknown word.
 
 ## Look at first
 
-`scripts/check-schema-majors.py`, `scripts/check-schema-compatibility.py:106`, `scripts/generate-typescript.py:83`, `crates/biodata/tests/schema_ids.rs`, and the 28 lists marked `x-enum-open` with `canonical_enum!` (`macros.rs:251`, `:372`).
+`scripts/check-schema-majors.py`, `scripts/check-schema-compatibility.py`, `schemas/ids.json`, `schemas/baseline/`, `crates/biodata/tests/schema_ids.rs`, `published_schemas.rs`.
 
 ## Proof
 
-- 0102 replayed on the new rule raises no number.
-- One planted change of each kind that misreads fails without a new number; a new number without one fails too.
-- The open marker stays in every schema that has it: a consumer's own check reads it.
+- The changes of 0102 and 0103 replayed on the new rule: which numbers go up, and why.
+- One planted change for each row of the table: right with the number it should have, refused with the other.
 - No JSON that is written today changes.
 
 ## Type review
 
 1. **Does BioData have it already?** The check exists and is stricter than its purpose. This changes its rule, not its place.
-2. **How do FHIR and mCODE say it?** FHIR R4's page on versions tells readers to ignore unexpected elements and unrecognized codes, except on a modifier element. Its JSON page lets a reader ignore or refuse unknown properties.
+2. **How do FHIR and mCODE say it?** FHIR R4's page on versions tells readers to ignore unexpected elements, except modifier elements, which can turn the meaning around. That is the third row.
 3. **Who needs it?** Every consumer that publishes BioData's schemas.
 4. **What is optional, what does empty mean?** No field changes.
-5. **Who has to change?** Consumers take seven new numbers with their next move, and fewer later.
+5. **Who has to change?** Nobody moved to the numbers that go back.

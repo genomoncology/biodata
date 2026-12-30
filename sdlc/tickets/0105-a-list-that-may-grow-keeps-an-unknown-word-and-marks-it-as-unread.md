@@ -2,6 +2,8 @@
 
 Status: OPEN.
 
+**Held on 2026-12-30, before anybody outside uses BioData.** Today's consumers move together and never meet an unknown word. Two type reviews said no, because the ticket left the hard part to the builder. Before it starts it needs: a table of every list, `FrameworkCode`'s systems included, that says "grows" or "frozen"; and, for each list that can turn a claim around, the call that refuses (`direction` is a public field, `statement/mod.rs:80`). A marked list then names the known words without forbidding others, and `Strand` loses its marker, which a consumer's own check must allow first.
+
 Wave A. Beside 0104: that one settles the numbers, this one the words.
 
 ## Problem
