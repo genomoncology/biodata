@@ -40,7 +40,7 @@ A closed `wire_enum!` without `x-enum-open` stays exhaustive.
 
 ## Document identity and mixed versions
 
-A BioData document is identified by its schema ID, the BioData revision that produced it, and the SHA-256 digest of its JSON bytes. Two consumers exchange documents only on a common pin, as 2026-11-11-consumers-build-changes-and-pin-commits rules.
+A BioData document is identified by its schema ID, the BioData revision that produced it, and the SHA-256 digest of its JSON bytes. A schema's number goes up only when an older reader could misread a record or generated types would break; refusing a new word in a list, a new kind in a tagged choice, or dropping a non-reversing optional field isn't a misreading. Checked against every commit consumers pin, a schema goes up at most once between joint moves, and consumers still move together on a common pin as 2026-11-11-consumers-build-changes-and-pin-commits rules.
 
 ## Proof
 

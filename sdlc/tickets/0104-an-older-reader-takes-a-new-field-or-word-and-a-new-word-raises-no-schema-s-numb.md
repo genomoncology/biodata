@@ -1,6 +1,7 @@
 # 0104 — An older reader takes a new field or word, and a new word raises no schema's number
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: b8152f8b06355fe985e5aee575258f365d160607
 
 This ticket is the rule for schema numbers and its check, nothing else. What a reader does with a word it doesn't know is 0105.
 
@@ -55,3 +56,36 @@ New words or fields. Markers in schemas: none is added or removed. What a reader
 5. **Who has to change?** Nobody now. Later, each consumer takes at most one new number for a schema with each move.
 
 Type review: yes, by an outside reviewer, 2026-12-30. Numbers rise only for misreadings or broken generated types, checked against every pinned commit.
+
+## Where this stands
+
+- **Done:** Implemented the misreading-only rule in `scripts/check-schema-majors.py` reading the pinned commits in `schemas/pins.json` (`537a0cf`, `c7688070`, `0ee56420da`) directly from Git, removed `schemas/baseline/` (confirmed nothing else in the repository reads it), put all schema-change rulings in one place (`schemas/reviews.md`, gated by `Type review: yes, by ...` while the named ticket file exists and rejecting dead rows that match no pin difference), added history-free and missing-commit handling with tests for every row of the rule table in `scripts/test_schema_majors.py`, replayed 0102 and 0103, and updated `sdlc/type-review.md`, `sdlc/decisions/2026-12-13-which-public-types-may-grow-after-1-0.md`, and `README.md`.
+- **Decision applied:** Pinned commits are read from Git only, and `schemas/reviews.md` is the single place for rulings so deleting closed ticket files never breaks `main` and dead rows fail when pins move past them. A copy with no `.git` or an empty `HEAD` tree prints `"not checked here: this copy has no history; the landing check does it"` and exits 0; a checkout whose `HEAD` holds files fails with exit 1, naming any missing pinned commit and how to fetch it.
+- **Assumptions and notes:** Rollback is restoring `scripts/check-schema-majors.py` and `schemas/baseline/` from the commit before this branch; one team should use the updated check for a day before tightening it across all teams.
+
+## Report
+
+### Replay of 0102 and 0103
+
+- **0102 (`4fb8296` against `4fb8296~1`):** **0 of 23** schemas go up. The commit only added six words across `SoCode`, `ClinvarAlleleOriginCode` and `ClinvarReviewStatusCode`. Replaying `4fb8296` as-landed fails on all 23 needless major bumps (`exit 1`); keeping the 23 prior major IDs passes (`exit 0`).
+- **0103 (`22d8d59` against `0ee56420da` alone):** **0 of 10** schemas go up. Relative to `0ee56420da`, 0103 only added the externally-tagged `repeat` branch to `NaEdit`. Replaying `22d8d59` as-landed against `0ee56420da` alone fails on all 10 needless bumps (`exit 1`); keeping prior IDs passes (`exit 0`).
+- **0103 (`22d8d59` against all three pinned commits `537a0cf`, `c7688070`, `0ee56420da`):** **All 10** schemas go up (`biodata.alteration/5`, `biodata.alteration-change/4`, `biodata.alteration-gene-event/3`, `biodata.alteration-kind/5`, `biodata.hgvs/3`, `biodata.hgvs-change/3`, `biodata.hgvs-loose-hgvs/2`, `biodata.hgvs-na-body/3`, `biodata.hgvs-na-change/3`, `biodata.hgvs-na-edit/3`). Keeping prior IDs fails on all 10 (`exit 1`) because `c7688070` (and `537a0cf` for 7 of them) carries the prior major ID with a non-nullable `insertion` while `22d8d59` allows `null`. None of the ten numbers raised since `0ee56420da` went up needlessly.
+
+### Same-ID changes already on `main` since pinned commits
+
+Three reviewed non-misreading differences between `537a0cf` / `c7688070` and `HEAD` are recorded in `schemas/reviews.md`:
+
+- `biodata.alteration-scope/1` `/oneOf/0/properties/coding_span/properties/tilde` (new optional field from `46e2ed4`): `no` — punctuation flag (`~` vs `-`); dropping it keeps the same inclusive coding interval.
+- `biodata.copy-change/1` `/x-enum-descriptions/complete_genomic_loss` (word description from `0862076`): `no` — wording fix only, same wire meaning.
+- `biodata.copy-number-change/1` `/$defs/CopyChange/x-enum-descriptions/complete_genomic_loss` (word description from `0862076`): `no` — same wording fix on embedded `CopyChange`.
+
+### Checkout history proof, timing and JSON invariance
+
+- `.github/workflows/backstop.yml` is the only workflow and checks out full history (`fetch-depth: 2147483647`), and the landing gate uses a full `git clone --no-checkout` without `--depth`, so both reach every pinned commit.
+- Nothing else in the repository referenced `schemas/baseline/`, so the folder was removed.
+- `python3 scripts/check-schema-majors.py` before: `0.42s` (696 documents from `3f40f24`).
+- `python3 scripts/check-schema-majors.py` after: `0.86s` (3 pinned commits read from Git against 750 current schemas).
+- No published schema under `schemas/*.schema.json`, `schemas/ids.json`, `crates/biodata/schemas/`, `bindings/typescript/` or Rust source file changed, so no JSON written today changes.
+
+
+
