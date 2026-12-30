@@ -27,8 +27,15 @@ fn pair() -> Value {
         "likelihood":"2C","nature_of_intervention":"2","effectiveness":"2B","overall":"8CB"})
 }
 
-fn region_dosage() -> Value {
-    json!({"score":3,"description":"synthetic description","pmids":["1","2"],"disease_id":"MONDO:0000001"})
+fn dosage_assessment() -> Value {
+    json!({"score":{"label":"synthetic score","codings":[{"system":"clingen_dosage_score","code":"3"}]},
+        "disease_id":"MONDO:0000001","pmids":["1","2"]})
+}
+
+fn dosage() -> Value {
+    json!({"haploinsufficiency":dosage_assessment(),
+        "triplosensitivity":{"score":{"label":"synthetic score","codings":[{"system":"clingen_dosage_score","code":"40"}]}},
+        "dosage_date":"2026-01-01"})
 }
 
 fn transcript() -> Value {
@@ -36,16 +43,13 @@ fn transcript() -> Value {
 }
 
 round_trips! {
-    clingen_dosage: biodata::ClinGenDosage => json!({"haploinsufficiency":"Sufficient Evidence",
-        "triplosensitivity":"No Evidence","dosage_date":"2026-01-01"});
-    clingen_gene_dosage: biodata::ClinGenGeneDosage => json!({"score":3,"pmids":["1","2"]});
+    clingen_dosage: biodata::ClinGenDosage => dosage();
+    clingen_dosage_assessment: biodata::ClinGenDosageAssessment => dosage_assessment();
     clingen_actionability_pair: biodata::ClinGenActionabilityPair => pair();
     clingen_actionability_row: biodata::ClinGenActionabilityRow => json!({"disease":"synthetic condition",
         "status":"Released","early_rule_out":"Passed","report_url":"https://example.org/report/1","pair":pair()});
     clingen_region: biodata::ClinGenRegion => json!({"id":"ISCA-00001","name":"synthetic region",
-        "cytoband":"1p36.33","location":"chr1:1-1000","haploinsufficiency":region_dosage(),
-        "triplosensitivity":{"score":40},"date":"2026-01-01"});
-    clingen_region_dosage: biodata::ClinGenRegionDosage => region_dosage();
+        "cytoband":"1p36.33","location":"chr1:1-1000","dosage":dosage()});
     clingen_validity: biodata::ClinGenValidity => json!({"disease":"synthetic disease",
         "mondo_id":"MONDO:0000001",
         "mode_of_inheritance":{"label":"AD","codings":[{"system":"hpo","code":"HP:0000006"}]},

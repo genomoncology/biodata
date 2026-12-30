@@ -36,8 +36,8 @@ mod gene;
 pub use gene::GeneSearchRow;
 pub use gene::{
     CancerPtpm, CivicGene, ClinGenActionabilityPair, ClinGenActionabilityRow, ClinGenDosage,
-    ClinGenGeneDosage, ClinGenRegion, ClinGenRegionDosage, Constraint, GeneExpression, Oncokb,
-    OncokbCard, OncokbGeneType, OncokbTranscript, RnaAbundance, RnaUnit, TissueNtpm, WithdrawnGene,
+    ClinGenDosageAssessment, ClinGenRegion, Constraint, GeneExpression, Oncokb, OncokbCard,
+    OncokbGeneType, OncokbTranscript, RnaAbundance, RnaUnit, TissueNtpm, WithdrawnGene,
 };
 pub use gene::{
     Gene, GeneLocation, GeneLocationKind, GeneStatus, HgncStatus, LocusGroup, LocusType, MatchKind,
@@ -119,13 +119,14 @@ pub use variant::{
 };
 
 pub use variant::{
-    CivicCommonStatement, CivicFeatureType, CivicKind, CivicMember, CivicNativeClaim, CivicProfile,
+    CivicDirection, CivicFeatureType, CivicKind, CivicMember, CivicNativeClaim, CivicProfile,
     CivicProfileName, CivicSignificance, CivicStatement, CivicStatus, CivicTherapy,
-    CuratedImplication, CuratedVariant, DrugConcept, PublisherRecord, TextCitation,
+    CivicTherapyInteractionType, CuratedImplication, CuratedVariant, DrugConcept, PublisherRecord,
+    TextCitation,
 };
 pub use variant::{
-    GenotypeFilter, GnomadCounts, GnomadPopulation, PopulationDataType, PopulationFrequency,
-    PopulationSex,
+    GenotypeFilter, GnomadCounts, GnomadPopulation, NoCountReason, PopulationDataType,
+    PopulationFrequency, PopulationSex,
 };
 
 mod number;
@@ -335,7 +336,9 @@ pub use protein_site::{
 
 mod sequence;
 
-pub use sequence::{Allele, Sequence, SequenceLocation, reverse_complement, trim_flanks};
+pub use sequence::{
+    Allele, Sequence, SequenceLocation, is_delins, reverse_complement, trim_flanks,
+};
 
 mod transcript;
 

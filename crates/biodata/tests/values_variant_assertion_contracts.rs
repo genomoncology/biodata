@@ -1,5 +1,5 @@
 //! ClinVar and ClinGen assertion records keep every stated field through a JSON round trip.
-//! Every value here is synthetic; none comes from a publisher's data.
+//! Values here are synthetic except the ClinGen Evidence Repository CA199322 retraction case (CC0).
 use serde::{Serialize, de::DeserializeOwned};
 use serde_json::{Value, json};
 
@@ -190,5 +190,173 @@ fn a_condition_is_a_concept_only_when_labelled() -> Result<(), serde_json::Error
         id_only.concept().is_none(),
         "an identifier alone is not a concept"
     );
+    Ok(())
+}
+
+// ClinGen Evidence Repository (CC0) retracted curation CA199322 (MECP2).
+#[test]
+fn retracted_erepo_assertion_round_trips_with_retracted_true() -> Result<(), serde_json::Error> {
+    let wire = json!({
+        "kind": "erepo",
+        "domain": "germline",
+        "record": "88dbea59-2fc0-49e6-9200-9a675d39f17a",
+        "retracted": true,
+        "statement": {
+            "subject": {
+                "level": "allele",
+                "id": "CA199322",
+                "hgvs": "NM_001110792.2:c.1250C>T"
+            },
+            "proposition": "pathogenicity",
+            "classification": { "label": "Benign" },
+            "condition": { "id": "MONDO:0010726", "label": "Rett syndrome" },
+            "gene_context": { "label": "MECP2" },
+            "attribution": {
+                "source": "ClinGen Evidence Repository",
+                "record": "88dbea59-2fc0-49e6-9200-9a675d39f17a"
+            }
+        }
+    });
+    let value: biodata::VariantAssertion = serde_json::from_value(wire.clone())?;
+    assert_eq!(value.retracted, Some(true));
+    let output = serde_json::to_value(&value)?;
+    assert_eq!(output.get("retracted"), Some(&json!(true)));
+    assert_eq!(output, wire);
+    let reread: biodata::VariantAssertion = serde_json::from_value(output)?;
+    assert_eq!(reread, value);
+
+    let unmapped_retracted = json!({
+        "kind": "erepo",
+        "domain": "germline",
+        "retracted": true,
+        "statement_unmapped": true,
+        "unmapped": {
+            "classification": "Benign",
+            "attribution": {
+                "source": "ClinGen Evidence Repository",
+                "record": "88dbea59-2fc0-49e6-9200-9a675d39f17a"
+            }
+        }
+    });
+    let unmapped: biodata::VariantAssertion = serde_json::from_value(unmapped_retracted.clone())?;
+    assert_eq!(unmapped.retracted, Some(true));
+    assert_eq!(serde_json::to_value(&unmapped)?, unmapped_retracted);
+    Ok(())
+}
+
+#[test]
+fn explicit_retracted_false_differs_from_absent() -> Result<(), serde_json::Error> {
+    let explicit_false_wire = json!({
+        "kind": "erepo",
+        "domain": "germline",
+        "retracted": false
+    });
+    let absent_wire = json!({
+        "kind": "erepo",
+        "domain": "germline"
+    });
+    let explicit_false: biodata::VariantAssertion =
+        serde_json::from_value(explicit_false_wire.clone())?;
+    let absent: biodata::VariantAssertion = serde_json::from_value(absent_wire.clone())?;
+    assert_eq!(explicit_false.retracted, Some(false));
+    assert_eq!(absent.retracted, None);
+    assert_ne!(
+        explicit_false, absent,
+        "explicit retracted: false must differ from absent retracted"
+    );
+    let false_out = serde_json::to_value(&explicit_false)?;
+    assert_eq!(false_out, explicit_false_wire);
+    assert_eq!(false_out.get("retracted"), Some(&json!(false)));
+    let absent_out = serde_json::to_value(&absent)?;
+    assert_eq!(absent_out, absent_wire);
+    assert_eq!(absent_out.get("retracted"), None);
+
+    let null_retracted: biodata::VariantAssertion = serde_json::from_value(json!({
+        "kind": "erepo",
+        "domain": "germline",
+        "retracted": null
+    }))?;
+    assert_eq!(null_retracted.retracted, None);
+    assert_eq!(null_retracted, absent);
+    assert_eq!(serde_json::to_value(&null_retracted)?, absent_wire);
+
+    let mut constructed = biodata::VariantAssertion::new(
+        biodata::AssertionKind::Erepo,
+        biodata::ClassificationType::Germline,
+    );
+    assert_eq!(constructed.retracted, None);
+    constructed.retracted = Some(false);
+    assert_eq!(serde_json::to_value(&constructed)?, explicit_false_wire);
+    constructed.retracted = Some(true);
+    assert_eq!(
+        serde_json::to_value(&constructed)?.get("retracted"),
+        Some(&json!(true))
+    );
+
+    for bad in [json!("true"), json!("false"), json!(1), json!(0)] {
+        assert!(
+            serde_json::from_value::<biodata::VariantAssertion>(json!({
+                "kind": "erepo",
+                "domain": "germline",
+                "retracted": bad
+            }))
+            .is_err(),
+            "non-boolean retracted value must be refused: {bad}"
+        );
+    }
+    Ok(())
+}
+
+#[cfg(feature = "schema")]
+#[test]
+fn variant_assertion_schema_is_version_5_and_retires_version_4()
+-> Result<(), Box<dyn std::error::Error>> {
+    let published = biodata::schema::published();
+    let (_, document) = published
+        .iter()
+        .find(|(id, _)| *id == "biodata.variant-assertion/5")
+        .ok_or("biodata.variant-assertion/5 must be published")?;
+    assert!(
+        !published
+            .iter()
+            .any(|(id, _)| *id == "biodata.variant-assertion/4"),
+        "biodata.variant-assertion/4 must be retired"
+    );
+    let schema: Value = serde_json::from_str(document)?;
+    let validator = jsonschema::validator_for(&schema)?;
+    for valid in [
+        json!({"kind":"erepo","domain":"germline","retracted":true}),
+        json!({"kind":"erepo","domain":"germline","retracted":false}),
+        json!({"kind":"erepo","domain":"germline","retracted":null}),
+        json!({"kind":"erepo","domain":"germline"}),
+    ] {
+        assert!(validator.is_valid(&valid), "schema accepts {valid}");
+    }
+    for invalid in [
+        json!({"kind":"erepo","domain":"germline","retracted":"true"}),
+        json!({"kind":"erepo","domain":"germline","retracted":1}),
+    ] {
+        assert!(!validator.is_valid(&invalid), "schema refuses {invalid}");
+    }
+    Ok(())
+}
+
+#[test]
+fn existing_variant_assertions_without_retracted_stay_unchanged() -> Result<(), serde_json::Error> {
+    for wire in [
+        json!({"kind":"scv","domain":"germline","record":"SCV000000001","submitter":"synthetic lab","statement":statement(),"detail":detail()}),
+        json!({"kind":"rcv","domain":"somatic_clinical_impact","record":"RCV000000001","statement_unmapped":true,"unmapped":{"classification":"synthetic new category","attribution":attribution(),"review_status":"synthetic new review status","conditions":[unknown_condition()]}}),
+        json!({"kind":"vcv","domain":"unclassified"}),
+        json!({"kind":"erepo","domain":"germline","detail":{"document":document()}}),
+    ] {
+        let value: biodata::VariantAssertion = serde_json::from_value(wire.clone())?;
+        assert_eq!(value.retracted, None, "absent retracted reads as None");
+        let output = serde_json::to_value(&value)?;
+        assert_eq!(
+            output, wire,
+            "existing VariantAssertion JSON stays identical"
+        );
+        assert_eq!(output.get("retracted"), None, "retracted stays omitted");
+    }
     Ok(())
 }

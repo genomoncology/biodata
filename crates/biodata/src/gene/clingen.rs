@@ -1,51 +1,53 @@
 //! ClinGen dosage, actionability and region curations as the publisher states them.
-use crate::{Pmid, Text};
+use crate::{Curie, Pmid, PublisherDate, Term, Text};
 #[cfg(feature = "serde")]
 use serde::Serialize;
 crate::serde_object::object_record! {
-    /// A gene's row in ClinGen's gene dosage summary: both assessments and their date.
+    /// One ClinGen dosage sensitivity assessment for one direction, copy loss or gain.
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
-    pub struct ClinGenDosage {
-        /// Haploinsufficiency (copy loss) assessment in ClinGen's words, when a dosage row exists.
+    pub struct ClinGenDosageAssessment {
+        /// ClinGen's dosage score phrase, with its `clingen_dosage_score` code when known.
+        pub score: Term,
+        /// Disease identifier ClinGen links to the dosage assessment, usually MONDO.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub haploinsufficiency: Option<Text>,
-        /// Triplosensitivity (copy gain) assessment in ClinGen's words, when a dosage row exists.
-        #[cfg_attr(
-            feature = "serde",
-            serde(default, skip_serializing_if = "Option::is_none")
-        )]
-        pub triplosensitivity: Option<Text>,
-        /// Date ClinGen gives for the dosage assessment, spelled as ClinGen spells it.
-        #[cfg_attr(
-            feature = "serde",
-            serde(default, skip_serializing_if = "Option::is_none")
-        )]
-        pub dosage_date: Option<Text>,
-    }
-}
-crate::serde_object::object_record! {
-    /// Evidence from ClinGen's detailed gene dosage file for one direction, copy loss or gain.
-    #[derive(Clone, Debug, PartialEq, Eq)]
-    #[cfg_attr(feature = "serde", derive(Serialize))]
-    #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
-    pub struct ClinGenGeneDosage {
-        /// Dosage score ClinGen published, when evaluated; zero means no evidence.
-        #[cfg_attr(
-            feature = "serde",
-            serde(default, skip_serializing_if = "Option::is_none")
-        )]
-        pub score: Option<u32>,
+        pub disease_id: Option<Curie>,
         /// PubMed identifiers of the supporting papers, in ClinGen's order.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
         pub pmids: Box<[Pmid]>,
+    }
+}
+crate::serde_object::object_record! {
+    /// One ClinGen dosage curation record for a gene or region: both directions and evaluation date.
+    #[derive(Clone, Debug, PartialEq, Eq)]
+    #[cfg_attr(feature = "serde", derive(Serialize))]
+    #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+    pub struct ClinGenDosage {
+        /// Haploinsufficiency (copy loss) assessment, when stated.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub haploinsufficiency: Option<ClinGenDosageAssessment>,
+        /// Triplosensitivity (copy gain) assessment, when stated.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub triplosensitivity: Option<ClinGenDosageAssessment>,
+        /// Date ClinGen last evaluated the dosage curation. The day; any time in the file is left out.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub dosage_date: Option<PublisherDate>,
     }
 }
 crate::serde_object::object_record! {
@@ -119,51 +121,11 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub location: Option<Text>,
-        /// Haploinsufficiency (copy loss) assessment.
+        /// Dosage sensitivity assessments and evaluation date for the region.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub haploinsufficiency: Option<ClinGenRegionDosage>,
-        /// Triplosensitivity (copy gain) assessment.
-        #[cfg_attr(
-            feature = "serde",
-            serde(default, skip_serializing_if = "Option::is_none")
-        )]
-        pub triplosensitivity: Option<ClinGenRegionDosage>,
-        /// Date ClinGen last evaluated the region, spelled as ClinGen spells it.
-        #[cfg_attr(
-            feature = "serde",
-            serde(default, skip_serializing_if = "Option::is_none")
-        )]
-        pub date: Option<Text>,
-    }
-}
-crate::serde_object::object_record! {
-    /// One ClinGen region dosage assessment.
-    #[derive(Clone, Debug, PartialEq, Eq)]
-    #[cfg_attr(feature = "serde", derive(Serialize))]
-    #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
-    pub struct ClinGenRegionDosage {
-        /// ClinGen score: 0 no evidence, 1 little, 2 some, 3 sufficient evidence for dosage pathogenicity, 30 autosomal recessive, 40 dosage sensitivity unlikely.
-        pub score: u32,
-        /// ClinGen's wording of what the score means.
-        #[cfg_attr(
-            feature = "serde",
-            serde(default, skip_serializing_if = "Option::is_none")
-        )]
-        pub description: Option<Text>,
-        /// PubMed identifiers of the supporting papers, in ClinGen's order.
-        #[cfg_attr(
-            feature = "serde",
-            serde(default, skip_serializing_if = "<[_]>::is_empty")
-        )]
-        pub pmids: Box<[Pmid]>,
-        /// Disease the assessment names, usually a MONDO identifier.
-        #[cfg_attr(
-            feature = "serde",
-            serde(default, skip_serializing_if = "Option::is_none")
-        )]
-        pub disease_id: Option<Text>,
+        pub dosage: Option<ClinGenDosage>,
     }
 }

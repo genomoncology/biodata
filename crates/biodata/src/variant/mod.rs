@@ -30,6 +30,6 @@ mod statement;
 pub use statement::*;
 mod population;
 pub use population::{
-    GenotypeFilter, GnomadCounts, GnomadPopulation, PopulationDataType, PopulationFrequency,
-    PopulationSex,
+    GenotypeFilter, GnomadCounts, GnomadPopulation, NoCountReason, PopulationDataType,
+    PopulationFrequency, PopulationSex,
 };

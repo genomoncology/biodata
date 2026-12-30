@@ -1,6 +1,7 @@
 # 0108 — What gnomAD states about a variant and a gene, and why there is no count
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: b21cc5dc8534264d3c95fbefb9c3d6a52363fdcf
 
 Wave A. Cut on 2026-12-30 to its first rule: **a frequency without a count says why.** Constraint, the fixed words for groups, filters and flags, and one place for the counts that `GnomadCounts` holds twice follow as tickets of their own once this has landed.
 
@@ -43,3 +44,10 @@ BRAF V600K isn't in gnomAD's file, because the file lists single changes and not
 5. **Who has to change?** The consumers that publish `population-frequency`. An older reader that drops the field reads "not stated", which is true and only says less: no misreading, so the number stays.
 
 Type review: yes, by an outside reviewer, 2026-12-30. Each reason has a test that a program can run, once one base replaced by two counts as an unlisted kind.
+
+## Where this stands
+
+- Done: added `NoCountReason` (`kind_not_in_data_set`, `not_covered`, `not_in_data_set`), optional `no_count` (documenting selection order and writer responsibility), `median_depth` and `median_depth_release` on `PopulationFrequency` with cross-field checks (`Error::PopulationNoCountConflict`, including `grpmax_group` and non-empty `filters`; `Error::PopulationMedianDepthIncomplete` whenever depth or release appears without the other; `Error::CountNegative`), code constructors (`without_count`, `with_frequency`, `with_median_depth` requiring `Text`, and checked `with_filters`), and `is_delins` built on `trim_flanks`. Verified every gnomAD v4.1 example from `https://gnomad.broadinstitute.org/api` (`gnomad_r4`, CC0-1.0) and GRCh38 bases from `https://api.genome.ucsc.edu/getData/sequence` (`hg38`): `7-140753336-A-T` exomes AC 2 / AN 1,460,618 / median 30 (release 4.0) and genomes AN 152,304 (joint 1,612,922 minus exomes 1,460,618) / median 32 (release 3.0.1); `7-140753253-G-T` exomes AC 0 / AN 1,417,298 / `AC0`; `17-7675088-C-T` exomes AC 6 / AN 1,461,858 / `grpmax_group` `nfe` / `faf95` 1.94e-6 / median 35 (release 4.0); `1-1668523-A-G` exomes AN 1,461,768 with no exome coverage row; `chr7:140754500` ref `T` (`NC_000007.14:g.140754500T>C`) uncovered in exomes; BRAF V600K (`7-140753336-AC-TT`, `NM_004333.6:c.1798_1799delinsAA`) absent. Updated `schema_exceptions.rs` (10 population cross-field witnesses), `reconciliation.md`, `schemas/reviews.md`, `biodata.no-count-reason/1`, `biodata.population-frequency/10`, `biodata.gnomad-counts/3`, `biodata.gnomad-population/3` and TypeScript bindings without raising schema numbers. Population tests, schema tests, `check-public-schemas`, `check-typescript`, `check-schema-majors.py` (3 pinned commits, 754 schemas) and `public-scan --diff origin/main` (0 findings) all passed.
+- Not done: gnomAD constraint, fixed vocabularies for groups/filters/flags, and consolidating `GnomadCounts` counts belong to follow-up tickets; landing `make gate` left for the landing check.
+- Assumed: `median_depth` is nonnegative finite (`FiniteNumber`, `minimum: 0`) always paired with `median_depth_release` (`Text`).
+- Got in the way: first round missed `grpmax_group`/`filters` beside `no_count`, optional vs required `median_depth_release`, three example values, and the two field-description sentences; all four were tested red first and corrected.

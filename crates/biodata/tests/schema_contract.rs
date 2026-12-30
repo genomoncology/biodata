@@ -81,6 +81,7 @@ strings! {
     amp_level: biodata::AmpAscoCap2017LevelCode => ["level_a", "level_d"];
     civic_level: biodata::CivicEvidenceLevelCode => ["a", "e", "A"];
     clingen: biodata::ClingenCgcVicc2022Code => ["oncogenic", "benign"];
+    clingen_dosage_score: biodata::ClingenDosageScoreCode => ["0", "1", "2", "3", "30", "40", "not_yet_evaluated", "-1", "5"];
     clingen_sop: biodata::ClinGenSop => ["SOP1", "SOP10", "SOP", "SOP0", "SOP01", "sop10", "10"];
     gencc_classification: biodata::GenccClassificationCode => ["GENCC:100001", "GENCC:100005", "GENCC:100007", "GENCC:100009"];
     hpo_inheritance: biodata::HpoInheritanceCode => ["HP:0000005", "HP:0000006", "HP:0001419", "HP:0001423", "HP:0012274", "HP:0001450", "HP:0010984", "HP:0000000"];
@@ -90,6 +91,7 @@ strings! {
     review_status: biodata::ReviewStatus => ["practice_guideline", "no_classification_provided", "practice guideline"];
     allele_origin: biodata::AlleleOrigin => ["germline", "de_novo", "de novo"];
     mane_status: biodata::ManeStatus => ["select", "plus_clinical"];
+    no_count_reason: biodata::NoCountReason => ["kind_not_in_data_set", "not_covered", "not_in_data_set", "seen", "zero"];
 }
 
 #[expect(
@@ -217,6 +219,21 @@ record!(
     uniprot_feature,
     biodata::UniProtFeature,
     json!({"protein":"P12345","span":{"start":{"min":0},"end":{"max":1}},"kind":{"label":"source"}})
+);
+record!(
+    clingen_dosage_assessment,
+    biodata::ClinGenDosageAssessment,
+    json!({"score":{"label":"Sufficient evidence for dosage pathogenicity","codings":[{"system":"clingen_dosage_score","code":"3"}]},"disease_id":"MONDO:0000001","pmids":["1","2"]})
+);
+record!(
+    clingen_dosage,
+    biodata::ClinGenDosage,
+    json!({"haploinsufficiency":{"score":{"label":"Sufficient evidence for dosage pathogenicity","codings":[{"system":"clingen_dosage_score","code":"3"}]},"disease_id":"MONDO:0000001","pmids":["1"]},"triplosensitivity":{"score":{"label":"Not yet evaluated","codings":[{"system":"clingen_dosage_score","code":"not_yet_evaluated"}]}},"dosage_date":"2021-07-14"})
+);
+record!(
+    clingen_region,
+    biodata::ClinGenRegion,
+    json!({"id":"ISCA-00001","name":"synthetic region","cytoband":"1p36.33","location":"tbd","dosage":{"triplosensitivity":{"score":{"label":"Some evidence for dosage pathogenicity","codings":[{"system":"clingen_dosage_score","code":"2"}]},"disease_id":"MONDO:0000001","pmids":["1"]},"dosage_date":"2026-01-01"}})
 );
 record!(
     clingen_validity,

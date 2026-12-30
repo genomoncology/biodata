@@ -153,7 +153,7 @@ crate::serde_object::object_record! {
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub statement: Option<CivicCommonStatement>,
+        pub statement: Option<Statement>,
         /// The claim's facts as CIViC gives them, when no common statement holds them.
         #[cfg_attr(
             feature = "serde",
@@ -186,7 +186,7 @@ crate::serde_object::object_record! {
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub direction: Option<Text>,
+        pub direction: Option<CivicDirection>,
         /// CIViC's significance.
         #[cfg_attr(
             feature = "serde",
@@ -204,29 +204,7 @@ crate::serde_object::object_record! {
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
         )]
-        pub therapy_interaction_type: Option<Text>,
-    }
-}
-impl CivicStatement {
-    /// CIViC's direction spelling for a claim to which direction does not apply.
-    pub const DIRECTION_NOT_APPLICABLE: &str = "NA";
-}
-
-crate::serde_object::object_record! {
-    /// A CIViC claim as a common statement, with CIViC's relationship between its therapies.
-    #[derive(Clone, Debug, PartialEq, Eq)]
-    #[cfg_attr(feature = "serde", derive(Serialize))]
-    #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
-    pub struct CivicCommonStatement {
-        /// The common statement.
-        #[cfg_attr(feature = "serde", serde(flatten))]
-        pub claim: Statement,
-        /// CIViC's therapy relationship: COMBINATION means given together, SUBSTITUTES means each taken alone, and SEQUENTIAL means given in order.
-        #[cfg_attr(
-            feature = "serde",
-            serde(default, skip_serializing_if = "Option::is_none")
-        )]
-        pub therapy_interaction_type: Option<Text>,
+        pub therapy_interaction_type: Option<CivicTherapyInteractionType>,
     }
 }
 
@@ -382,6 +360,28 @@ crate::native_enum! {
     }
 }
 crate::native_enum! {
+    /// CIViC evidence or assertion direction (evidence_direction_type.rb and assertion_direction_type.rb). A direction CIViC adds later is kept as published.
+    CivicDirection {
+        /// Evidence or assertion supports the claim.
+        Supports => "SUPPORTS",
+        /// Evidence or assertion does not support the claim; never implies the opposite effect.
+        DoesNotSupport => "DOES_NOT_SUPPORT",
+        /// Direction does not apply to this evidence item.
+        NotApplicable => "NA",
+    }
+}
+crate::native_enum! {
+    /// CIViC therapy interaction type (therapy_interaction_type.rb). A type CIViC adds later is kept as published.
+    CivicTherapyInteractionType {
+        /// Therapies are given together.
+        Combination => "COMBINATION",
+        /// Each therapy can be taken in place of another.
+        Substitutes => "SUBSTITUTES",
+        /// Therapies are given in order.
+        Sequential => "SEQUENTIAL",
+    }
+}
+crate::native_enum! {
     /// Kind of feature a CIViC variant is on, in lower case. A kind CIViC adds later is kept as published.
     CivicFeatureType {
         /// A gene.
@@ -395,6 +395,15 @@ crate::native_enum! {
     }
 }
 
+impl CivicDirection {
+    /// Read an assertion direction, whose vocabulary has no NA member.
+    pub fn from_assertion(value: String) -> Self {
+        match Self::from(value.clone()) {
+            Self::NotApplicable => Self::Unknown(value.into()),
+            known => known,
+        }
+    }
+}
 impl CivicKind {
     /// Read an assertion type, whose vocabulary has no FUNCTIONAL member.
     pub fn from_assertion(value: String) -> Self {

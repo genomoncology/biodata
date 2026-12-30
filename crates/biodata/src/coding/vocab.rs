@@ -298,7 +298,46 @@ codes!(ClingenDosageScoreCode, "Dosage sensitivity score code used by ClinGen." 
     Thirty => "30",
     /// Evidence argues against a phenotype caused by the copy loss or gain being scored.
     Forty => "40",
+    /// ClinGen has not yet evaluated the gene or region for the copy loss or gain being scored.
+    NotYetEvaluated => "not_yet_evaluated",
 });
+
+impl ClingenDosageScoreCode {
+    /// Parse a score cell from ClinGen's FTP gene or region dosage TSV.
+    pub fn from_tsv_score(score: &str) -> Result<Self, super::CodingError> {
+        match score {
+            "0" => Ok(Self::Zero),
+            "1" => Ok(Self::One),
+            "2" => Ok(Self::Two),
+            "3" => Ok(Self::Three),
+            "30" => Ok(Self::Thirty),
+            "40" => Ok(Self::Forty),
+            "Not yet evaluated" => Ok(Self::NotYetEvaluated),
+            _ => Err(super::CodingError),
+        }
+    }
+
+    /// Parse a direction-specific dosage phrase from ClinGen's website summary CSV.
+    pub fn from_summary_label(label: &str) -> Result<Self, super::CodingError> {
+        match label {
+            "No Evidence for Haploinsufficiency" | "No Evidence for Triplosensitivity" => {
+                Ok(Self::Zero)
+            }
+            "Little Evidence for Haploinsufficiency" | "Little Evidence for Triplosensitivity" => {
+                Ok(Self::One)
+            }
+            "Emerging Evidence for Haploinsufficiency"
+            | "Emerging Evidence for Triplosensitivity" => Ok(Self::Two),
+            "Sufficient Evidence for Haploinsufficiency"
+            | "Sufficient Evidence for Triplosensitivity" => Ok(Self::Three),
+            "Gene Associated with Autosomal Recessive Phenotype" => Ok(Self::Thirty),
+            "Dosage Sensitivity Unlikely for Haploinsufficiency"
+            | "Dosage Sensitivity Unlikely for Triplosensitivity" => Ok(Self::Forty),
+            "Not yet evaluated" => Ok(Self::NotYetEvaluated),
+            _ => Err(super::CodingError),
+        }
+    }
+}
 
 pub(super) fn review_code(value: ReviewStatus) -> &'static str {
     value.code()

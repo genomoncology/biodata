@@ -244,7 +244,8 @@
         "2",
         "3",
         "30",
-        "40"
+        "40",
+        "not_yet_evaluated"
       ],
       "type": "string",
       "x-enum-descriptions": [
@@ -253,7 +254,8 @@
         "Emerging evidence supports the effect of the copy loss or gain being scored.",
         "Sufficient evidence supports the effect of the copy loss or gain being scored.",
         "The gene is associated with an autosomal recessive phenotype.",
-        "Evidence argues against a phenotype caused by the copy loss or gain being scored."
+        "Evidence argues against a phenotype caused by the copy loss or gain being scored.",
+        "ClinGen has not yet evaluated the gene or region for the copy loss or gain being scored."
       ]
     },
     "ClingenGeneValidity2017Code": {
@@ -372,6 +374,11 @@
       "description": " A human Ensembl gene stable identifier with a separately retained version.",
       "pattern": "^ENSG[0-9]{11}(\\.(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0}))?$",
       "type": "string"
+    },
+    "FiniteNumber": {
+      "description": "A finite decimal that JSON can represent without losing its value to null.",
+      "format": "double",
+      "type": "number"
     },
     "Fraction": {
       "maximum": 1.0,
@@ -813,6 +820,20 @@
       "description": "A positive NCBI Gene identifier in canonical decimal text.",
       "pattern": "^(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0})$",
       "type": "string"
+    },
+    "NoCountReason": {
+      "description": "Reason a population frequency record carries no allele count.",
+      "enum": [
+        "kind_not_in_data_set",
+        "not_covered",
+        "not_in_data_set"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " The dataset does not list changes of this kind, so no lookup could find the allele.",
+        " The source had no usable reads at this site.",
+        " The whole dataset was searched and contains no record of the allele; only a reader with the whole dataset may state this."
+      ]
     },
     "OncokbLevelCode": {
       "description": "Evidence level code used by OncoKB.",
@@ -1988,6 +2009,40 @@
         "integer",
         "null"
       ]
+    },
+    "median_depth": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FiniteNumber"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Median read depth reported by the source coverage file at this site.",
+      "minimum": 0
+    },
+    "median_depth_release": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Release of the source coverage file that measured `median_depth`, such as `3.0.1` for gnomAD 4.x genomes."
+    },
+    "no_count": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/NoCountReason"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Reason why this observation carries no allele count. Choose the first reason that fits in order: `kind_not_in_data_set`, then `not_covered`, then `not_in_data_set`. BioData cannot check this choice because it does not know the dataset; the writer of the record answers for it."
     },
     "sex": {
       "anyOf": [

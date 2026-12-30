@@ -55,6 +55,465 @@
         "The evidence supports a benign or likely benign classification."
       ]
     },
+    "AssertionAssessment": {
+      "description": "One criterion assessment in an evidence-repository document; its labels and identifiers stay independent.",
+      "properties": {
+        "criterion": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Criterion code, such as an ACMG/AMP criterion, as the document writes it."
+        },
+        "criterion_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Identifier the document gives for the criterion."
+        },
+        "criterion_iri": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "IRI the document gives for the criterion."
+        },
+        "default_strength": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The criterion's default strength, distinct from any applied evidence strength."
+        },
+        "default_strength_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Identifier of the criterion's default strength; not an applied evidence strength."
+        },
+        "default_strength_iri": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "IRI of the criterion's default strength."
+        },
+        "outcome": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Assessment outcome wording, such as met or not met."
+        },
+        "outcome_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Outcome identifier the document gives, kept even when it conflicts with the wording."
+        },
+        "outcome_iri": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Outcome IRI the document gives."
+        }
+      },
+      "type": "object"
+    },
+    "AssertionCondition": {
+      "description": "A condition the publisher names, whose database, accession, identifier and label are each optional.",
+      "properties": {
+        "accession": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Accession in that database, kept even when no CURIE namespace is recognized."
+        },
+        "database": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Database name exactly as the publisher wrote it, without inventing a CURIE prefix."
+        },
+        "id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Curie"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Compact identifier, present only when the publisher's database and accession form one."
+        },
+        "label": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Condition name, present only when the publisher gives one."
+        }
+      },
+      "type": "object"
+    },
+    "AssertionConditionRelationship": {
+      "description": "A trait relationship the publisher states, without assigning a clinical interpretation.",
+      "properties": {
+        "related_conditions": {
+          "description": "Conditions named by the related trait.",
+          "items": {
+            "$ref": "#/$defs/AssertionCondition"
+          },
+          "type": "array"
+        },
+        "relationship_type": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Relationship type exactly as the publisher wrote it."
+        },
+        "source_conditions": {
+          "description": "Conditions on the trait that owns this relationship.",
+          "items": {
+            "$ref": "#/$defs/AssertionCondition"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "AssertionDetail": {
+      "description": "Publisher detail of one assertion that does not fit the compact shared statement.",
+      "properties": {
+        "approved": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PublisherDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Date the publisher approved the record, distinct from evaluation and publication."
+        },
+        "comments": {
+          "description": "Classification comments in publisher order, without extracting clinical claims.",
+          "items": {
+            "$ref": "#/$defs/Text"
+          },
+          "type": "array"
+        },
+        "condition_relationships": {
+          "description": "Relationships between traits that the publisher states, kept apart from the assertion's conditions.",
+          "items": {
+            "$ref": "#/$defs/AssertionConditionRelationship"
+          },
+          "type": "array"
+        },
+        "conditions": {
+          "description": "Every condition the publisher names; a condition given only by identifier stays without a label.",
+          "items": {
+            "$ref": "#/$defs/AssertionCondition"
+          },
+          "type": "array"
+        },
+        "conditions_missing": {
+          "description": "True when ClinVar supplied no condition for this variation and condition (RCV) record.",
+          "type": "boolean"
+        },
+        "document": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AssertionDocument"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Evidence-repository document facts for an explicitly selected historical version."
+        },
+        "gene_context": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GeneRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Gene the publisher limits the assessment to, kept here when the conclusion has no shared statement."
+        },
+        "impact_assertion_type": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Somatic impact assertion type as the publisher wrote it, without deriving a predicate."
+        },
+        "impact_clinical_significance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Somatic clinical significance as the publisher wrote it, independent of the tier label."
+        },
+        "impact_therapies": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Therapy wording for a somatic impact, without splitting it or assigning it to a predicate."
+        },
+        "met_criteria": {
+          "description": "Criteria the publisher marks as met, kept here when no shared statement can carry them.",
+          "items": {
+            "$ref": "#/$defs/Text"
+          },
+          "type": "array"
+        },
+        "methods": {
+          "description": "Assertion method labels the publisher states, not inferred from clinical testing.",
+          "items": {
+            "$ref": "#/$defs/Text"
+          },
+          "type": "array"
+        },
+        "observations": {
+          "description": "Every observation the publisher lists, in its order; identical observations repeat.",
+          "items": {
+            "$ref": "#/$defs/AssertionObservation"
+          },
+          "type": "array"
+        },
+        "published": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PublisherDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Date the publisher made the record public; never an inferred evaluation date."
+        },
+        "references": {
+          "description": "Every reference the publisher gives, with its role, identifier system and original ID.",
+          "items": {
+            "$ref": "#/$defs/SourceReference"
+          },
+          "type": "array"
+        },
+        "summary": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Publisher prose for the assertion, kept apart from structured criteria."
+        },
+        "unmet_criteria": {
+          "description": "Criteria the publisher explicitly marks as not met.",
+          "items": {
+            "$ref": "#/$defs/Text"
+          },
+          "type": "array"
+        },
+        "versions": {
+          "description": "Document versions the publisher offers for this record.",
+          "items": {
+            "$ref": "#/$defs/Text"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "AssertionDocument": {
+      "description": "Facts of a ClinGen Evidence Repository (SEPIO) interpretation document, kept apart from the shared statement.",
+      "properties": {
+        "assessments": {
+          "description": "Criterion assessments that directly support the interpretation, in document order.",
+          "items": {
+            "$ref": "#/$defs/AssertionAssessment"
+          },
+          "type": "array"
+        },
+        "document_type": {
+          "$ref": "#/$defs/Text",
+          "description": "Interpretation type the document states."
+        },
+        "native_id": {
+          "$ref": "#/$defs/Text",
+          "description": "The document's own interpretation identifier, separate from the summary's PCER identifier."
+        },
+        "outcome_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Outcome identifier, without assigning a shared coding system."
+        },
+        "outcome_iri": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Outcome IRI the document gives."
+        },
+        "uuid": {
+          "$ref": "#/$defs/Text",
+          "description": "Document UUID, checked against the selected summary link."
+        }
+      },
+      "required": [
+        "uuid",
+        "native_id",
+        "document_type"
+      ],
+      "type": "object"
+    },
+    "AssertionKind": {
+      "description": "Scope of the publisher record an assertion row comes from. The row's place in the record decides it, not a publisher spelling.",
+      "enum": [
+        "vcv",
+        "rcv",
+        "scv",
+        "erepo"
+      ],
+      "type": "string"
+    },
+    "AssertionObservation": {
+      "description": "One observation a publisher lists for an assertion, such as one sample group.",
+      "properties": {
+        "affected_status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Whether the observed individuals were affected, in the publisher's wording."
+        },
+        "method": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Collection method of the observation as the publisher wrote it, such as clinical testing."
+        },
+        "origin": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Allele origin of the observed sample as the publisher wrote it, such as germline."
+        },
+        "species": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Species of the observed sample as the publisher wrote it."
+        }
+      },
+      "type": "object"
+    },
     "Attribution": {
       "description": "Provenance for one source record.",
       "properties": {
@@ -213,6 +672,10 @@
         "An association inferred indirectly from results that did not directly test the claim."
       ]
     },
+    "ClassificationType": {
+      "description": "Native publisher vocabulary; new values are retained unchanged. Known values: germline; somatic_clinical_impact; oncogenicity; unclassified; ",
+      "type": "string"
+    },
     "ClinVarAlleleId": {
       "description": " An allele identifier inside a ClinVar record, not a variant identifier.",
       "pattern": "^(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0})$",
@@ -249,7 +712,8 @@
         "2",
         "3",
         "30",
-        "40"
+        "40",
+        "not_yet_evaluated"
       ],
       "type": "string",
       "x-enum-descriptions": [
@@ -258,7 +722,8 @@
         "Emerging evidence supports the effect of the copy loss or gain being scored.",
         "Sufficient evidence supports the effect of the copy loss or gain being scored.",
         "The gene is associated with an autosomal recessive phenotype.",
-        "Evidence argues against a phenotype caused by the copy loss or gain being scored."
+        "Evidence argues against a phenotype caused by the copy loss or gain being scored.",
+        "ClinGen has not yet evaluated the gene or region for the copy loss or gain being scored."
       ]
     },
     "ClingenGeneValidity2017Code": {
@@ -1294,6 +1759,107 @@
       ],
       "type": "object"
     },
+    "SourceReference": {
+      "description": "One reference a publisher gives for an assertion, with the role the publisher gives it and\nits original identifier.",
+      "properties": {
+        "abbreviation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceText"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Short citation label supplied by the publisher."
+        },
+        "citation_type": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceText"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Publisher's own category for the citation, such as a practice guideline."
+        },
+        "id": {
+          "$ref": "#/$defs/Text",
+          "description": "Reference identifier exactly as the publisher wrote it."
+        },
+        "method": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Assessment or observation method label, when the publisher groups the reference under one."
+        },
+        "role": {
+          "$ref": "#/$defs/SourceReferenceRole",
+          "description": "Where the publisher attached the citation in the assertion."
+        },
+        "system": {
+          "$ref": "#/$defs/SourceReferenceSystem",
+          "description": "Identifier system of the reference: PubMed, DOI, Bookshelf or other."
+        },
+        "system_name": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Publisher's own name for an identifier system outside the listed ones, such as ASCO."
+        }
+      },
+      "required": [
+        "role",
+        "system",
+        "id"
+      ],
+      "type": "object"
+    },
+    "SourceReferenceRole": {
+      "description": "Citation role based on where the publisher places the reference.",
+      "enum": [
+        "classification_support",
+        "method",
+        "cited"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Cited with the classification itself.",
+        " Cited with an assessment or observation method.",
+        " Cited elsewhere in the publisher's record."
+      ]
+    },
+    "SourceReferenceSystem": {
+      "description": "Identifier system of a publisher reference.",
+      "enum": [
+        "pubmed",
+        "doi",
+        "bookshelf",
+        "other"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " PubMed identifier.",
+        " Digital Object Identifier.",
+        " NCBI Bookshelf accession, such as NBK1116.",
+        " Another system, named by the reference's system_name."
+      ]
+    },
+    "SourceText": {
+      "description": "Unchanged free source text, including empty values and surrounding whitespace.",
+      "type": "string"
+    },
     "Span0": {
       "description": "A zero-based half-open span with ordered bounds; empty spans are valid.",
       "properties": {
@@ -1315,6 +1881,161 @@
       "required": [
         "start",
         "end"
+      ],
+      "type": "object"
+    },
+    "Statement": {
+      "description": "One source claim, kept in its own framework and context.",
+      "properties": {
+        "allele_origin": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Term"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Origin of the subject as stated in the record, such as germline or somatic."
+        },
+        "attribution": {
+          "$ref": "#/$defs/Attribution",
+          "description": "One source record and its provenance."
+        },
+        "citations": {
+          "description": "PubMed identifiers cited in support of this statement.",
+          "items": {
+            "$ref": "#/$defs/Pmid"
+          },
+          "type": "array"
+        },
+        "classification": {
+          "$ref": "#/$defs/Term",
+          "description": "Whole source classification label."
+        },
+        "condition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceConcept"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source disease or tumor context."
+        },
+        "criteria": {
+          "description": "Source criterion labels in source order.",
+          "items": {
+            "$ref": "#/$defs/Text"
+          },
+          "type": "array"
+        },
+        "criteria_not_met": {
+          "description": "Criteria assessed and not met.",
+          "items": {
+            "$ref": "#/$defs/Text"
+          },
+          "type": "array"
+        },
+        "direction": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Direction"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source-stated assessment direction."
+        },
+        "gene_context": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GeneRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Gene to which the publisher limits this assessment."
+        },
+        "method": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Method"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Method the publisher used to make or evaluate the claim."
+        },
+        "mode_of_inheritance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Term"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Pattern of inheritance associated with the claim's condition."
+        },
+        "predicate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Predicate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Relationship the publisher asserts between the subject and its context."
+        },
+        "proposition": {
+          "$ref": "#/$defs/Proposition",
+          "description": "Kind of claim, such as disease causality or drug response."
+        },
+        "status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Term"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Publication or review state assigned by the source. Withdrawal of a variant assertion belongs in VariantAssertion.retracted, never here."
+        },
+        "strength": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Term"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source evidence level or review status."
+        },
+        "subject": {
+          "$ref": "#/$defs/Subject",
+          "description": "Source-owned subject reference."
+        },
+        "therapies": {
+          "description": "Therapies named in the statement, in the publisher's order.",
+          "items": {
+            "$ref": "#/$defs/SourceConcept"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "subject",
+        "proposition",
+        "classification",
+        "attribution"
       ],
       "type": "object"
     },
@@ -2052,6 +2773,48 @@
       "pattern": "^(?:(?:N[MR]|X[MR])_(?:[0-9]{6}|(?!000)[0-9]{9})(?:\\.(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0}))?|ENST[0-9]{11}(?:\\.(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0}))?|LRG_0*(?:0|(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0}))t0*(?:0|(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})))$",
       "type": "string"
     },
+    "UnmappedAssertion": {
+      "description": "A publisher conclusion and its provenance kept without a shared statement.",
+      "properties": {
+        "attribution": {
+          "$ref": "#/$defs/Attribution",
+          "description": "Provenance of the publisher record that holds the conclusion."
+        },
+        "classification": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Classification wording exactly as the publisher wrote it, when present and valid."
+        },
+        "conditions": {
+          "description": "Conditions the publisher names, including those given by identifier without a label.",
+          "items": {
+            "$ref": "#/$defs/AssertionCondition"
+          },
+          "type": "array"
+        },
+        "review_status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Review status wording exactly as the publisher wrote it."
+        }
+      },
+      "required": [
+        "attribution"
+      ],
+      "type": "object"
+    },
     "VariantId": {
       "description": "Published variant-level identifiers, with each identifier's level retained.",
       "pattern": "(^rs(?:18446744073709551615|[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|1844674407370955[0-0][0-9]{3}|18446744073709551[0-5][0-9]{2}|184467440737095516[0-0][0-9]{1}|1844674407370955161[0-4][0-9]{0})$|^CA(?=[0-9]{6,}(?:[^0-9]|$))(?:(?=[0-9]{6}(?:[^0-9]|$))0*(?:18446744073709551615|[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|1844674407370955[0-0][0-9]{3}|18446744073709551[0-5][0-9]{2}|184467440737095516[0-0][0-9]{1}|1844674407370955161[0-4][0-9]{0})|(?:18446744073709551615|[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|1844674407370955[0-0][0-9]{3}|18446744073709551[0-5][0-9]{2}|184467440737095516[0-0][0-9]{1}|1844674407370955161[0-4][0-9]{0}))$|^PA(?:18446744073709551615|[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|1844674407370955[0-0][0-9]{3}|18446744073709551[0-5][0-9]{2}|184467440737095516[0-0][0-9]{1}|1844674407370955161[0-4][0-9]{0})$|^VCV(?!000000000)[0-9]{9}(\\.(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0}))?$|^clinvar:(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0})$|^COS[VMN](?:18446744073709551615|[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|1844674407370955[0-0][0-9]{3}|18446744073709551[0-5][0-9]{2}|184467440737095516[0-0][0-9]{1}|1844674407370955161[0-4][0-9]{0})$|^ga4gh:VA\\.[A-Za-z0-9_-]{32}$)",
@@ -2063,154 +2826,30 @@
       "type": "string"
     }
   },
-  "$id": "biodata.civic-common-statement/3",
+  "$id": "biodata.variant-assertion/5",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "A CIViC claim as a common statement, with CIViC's relationship between its therapies.",
+  "description": "One native record and classification domain pair, never a vote or merged classification.",
   "properties": {
-    "allele_origin": {
+    "detail": {
       "anyOf": [
         {
-          "$ref": "#/$defs/Term"
+          "$ref": "#/$defs/AssertionDetail"
         },
         {
           "type": "null"
         }
       ],
-      "description": "Origin of the subject as stated in the record, such as germline or somatic."
+      "description": "Publisher detail the statement cannot hold. Compact aggregate rows keep their conditions here."
     },
-    "attribution": {
-      "$ref": "#/$defs/Attribution",
-      "description": "One source record and its provenance."
+    "domain": {
+      "$ref": "#/$defs/ClassificationType",
+      "description": "ClinVar classification type the assertion sits under; an expert-panel document is germline. A type ClinVar adds later keeps its element name."
     },
-    "citations": {
-      "description": "PubMed identifiers cited in support of this statement.",
-      "items": {
-        "$ref": "#/$defs/Pmid"
-      },
-      "type": "array"
+    "kind": {
+      "$ref": "#/$defs/AssertionKind",
+      "description": "Scope of the publisher record that holds the assertion: aggregate, submission or expert-panel document."
     },
-    "classification": {
-      "$ref": "#/$defs/Term",
-      "description": "Whole source classification label."
-    },
-    "condition": {
-      "anyOf": [
-        {
-          "$ref": "#/$defs/SourceConcept"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "description": "Source disease or tumor context."
-    },
-    "criteria": {
-      "description": "Source criterion labels in source order.",
-      "items": {
-        "$ref": "#/$defs/Text"
-      },
-      "type": "array"
-    },
-    "criteria_not_met": {
-      "description": "Criteria assessed and not met.",
-      "items": {
-        "$ref": "#/$defs/Text"
-      },
-      "type": "array"
-    },
-    "direction": {
-      "anyOf": [
-        {
-          "$ref": "#/$defs/Direction"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "description": "Source-stated assessment direction."
-    },
-    "gene_context": {
-      "anyOf": [
-        {
-          "$ref": "#/$defs/GeneRef"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "description": "Gene to which the publisher limits this assessment."
-    },
-    "method": {
-      "anyOf": [
-        {
-          "$ref": "#/$defs/Method"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "description": "Method the publisher used to make or evaluate the claim."
-    },
-    "mode_of_inheritance": {
-      "anyOf": [
-        {
-          "$ref": "#/$defs/Term"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "description": "Pattern of inheritance associated with the claim's condition."
-    },
-    "predicate": {
-      "anyOf": [
-        {
-          "$ref": "#/$defs/Predicate"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "description": "Relationship the publisher asserts between the subject and its context."
-    },
-    "proposition": {
-      "$ref": "#/$defs/Proposition",
-      "description": "Kind of claim, such as disease causality or drug response."
-    },
-    "status": {
-      "anyOf": [
-        {
-          "$ref": "#/$defs/Term"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "description": "Publication or review state assigned by the source."
-    },
-    "strength": {
-      "anyOf": [
-        {
-          "$ref": "#/$defs/Term"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "description": "Source evidence level or review status."
-    },
-    "subject": {
-      "$ref": "#/$defs/Subject",
-      "description": "Source-owned subject reference."
-    },
-    "therapies": {
-      "description": "Therapies named in the statement, in the publisher's order.",
-      "items": {
-        "$ref": "#/$defs/SourceConcept"
-      },
-      "type": "array"
-    },
-    "therapy_interaction_type": {
+    "record": {
       "anyOf": [
         {
           "$ref": "#/$defs/Text"
@@ -2219,15 +2858,57 @@
           "type": "null"
         }
       ],
-      "description": "CIViC's therapy relationship: COMBINATION means given together, SUBSTITUTES means each taken alone, and SEQUENTIAL means given in order."
+      "description": "Accession of the publisher record, in the same place on mapped and unmapped rows."
+    },
+    "retracted": {
+      "description": "Whether the publisher withdrew or retracted this assertion; absent means not stated, never false. This is the only place for a withdrawal, never Statement.status. false means that the publisher says it isn't withdrawn; a newer assessment may still have replaced it.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "statement": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Statement"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The conclusion in the shared statement form, when that form can carry it."
+    },
+    "statement_unmapped": {
+      "description": "True when the publisher's conclusion has no shared statement form.",
+      "type": "boolean"
+    },
+    "submitter": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Submitter or expert panel named by the publisher, in the same place on mapped and unmapped rows."
+    },
+    "unmapped": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/UnmappedAssertion"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The conclusion and provenance kept without a statement, when the statement form cannot carry its category."
     }
   },
   "required": [
-    "subject",
-    "proposition",
-    "classification",
-    "attribution"
+    "kind",
+    "domain"
   ],
-  "title": "CivicCommonStatement",
+  "title": "VariantAssertion",
   "type": "object"
 }

@@ -315,9 +315,8 @@ fn schema_group_gene_sections() -> BTreeMap<&'static str, serde_json::Value> {
         ClinGenActionabilityPair,
         ClinGenActionabilityRow,
         ClinGenDosage,
-        ClinGenGeneDosage,
+        ClinGenDosageAssessment,
         ClinGenRegion,
-        ClinGenRegionDosage,
         ClinGenSop,
         ClinGenValidity,
         Constraint,
@@ -364,6 +363,7 @@ fn schema_group_gwas_population() -> BTreeMap<&'static str, serde_json::Value> {
     group!(
         GnomadCounts,
         GnomadPopulation,
+        NoCountReason,
         GwasAncestry,
         GwasAssociation,
         GwasCatalogAllele,
@@ -466,7 +466,7 @@ fn schema_group_article_values() -> BTreeMap<&'static str, serde_json::Value> {
 
 fn schema_group_civic_curated() -> BTreeMap<&'static str, serde_json::Value> {
     group!(
-        CivicCommonStatement,
+        CivicDirection,
         CivicFeatureType,
         CivicKind,
         CivicMember,
@@ -477,6 +477,7 @@ fn schema_group_civic_curated() -> BTreeMap<&'static str, serde_json::Value> {
         CivicStatement,
         CivicStatus,
         CivicTherapy,
+        CivicTherapyInteractionType,
         CuratedImplication,
         CuratedVariant,
         DrugConcept,

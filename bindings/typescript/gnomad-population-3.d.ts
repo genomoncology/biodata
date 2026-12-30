@@ -125,6 +125,8 @@ type Def_ClingenDosageScoreCode = (
   | "30"
   /** Evidence argues against a phenotype caused by the copy loss or gain being scored. */
   | "40"
+  /** ClinGen has not yet evaluated the gene or region for the copy loss or gain being scored. */
+  | "not_yet_evaluated"
 );
 /** Gene-disease validity classification code used by ClinGen. */
 type Def_ClingenGeneValidity2017Code = (
@@ -173,6 +175,8 @@ type Def_ClinvarReviewStatusCode = "practice_guideline" | "expert_panel" | "crit
 type Def_Curie = string;
 /**  A human Ensembl gene stable identifier with a separately retained version. */
 type Def_EnsemblGeneId = string;
+/** A finite decimal that JSON can represent without losing its value to null. */
+type Def_FiniteNumber = number;
 type Def_Fraction = number;
 /** A code in one explicitly named source framework. */
 type Def_FrameworkCode = {
@@ -344,6 +348,15 @@ type Def_HpoInheritanceCode = (
 );
 /** A positive NCBI Gene identifier in canonical decimal text. */
 type Def_NcbiGeneId = string;
+/** Reason a population frequency record carries no allele count. */
+type Def_NoCountReason = (
+  /**  The dataset does not list changes of this kind, so no lookup could find the allele. */
+  | "kind_not_in_data_set"
+  /**  The source had no usable reads at this site. */
+  | "not_covered"
+  /**  The whole dataset was searched and contains no record of the allele; only a reader with the whole dataset may state this. */
+  | "not_in_data_set"
+);
 /** Evidence level code used by OncoKB. */
 type Def_OncokbLevelCode = (
   /** The FDA recognizes the biomarker as predicting response to an approved therapy for this indication. */
@@ -434,6 +447,12 @@ type Def_PopulationFrequency = {
   "homoplasmic_frequency"?: Def_Fraction | null;
   /** Number of reported homozygotes for the allele. */
   "homozygote_count"?: number | null;
+  /** Median read depth reported by the source coverage file at this site. */
+  "median_depth"?: Def_FiniteNumber | null;
+  /** Release of the source coverage file that measured `median_depth`, such as `3.0.1` for gnomAD 4.x genomes. */
+  "median_depth_release"?: Def_Text | null;
+  /** Reason why this observation carries no allele count. Choose the first reason that fits in order: `kind_not_in_data_set`, then `not_covered`, then `not_in_data_set`. BioData cannot check this choice because it does not know the dataset; the writer of the record answers for it. */
+  "no_count"?: Def_NoCountReason | null;
   /** Sex stratum used by the source. */
   "sex"?: Def_PopulationSex | null;
   /** Variant whose frequency or counts were reported. */

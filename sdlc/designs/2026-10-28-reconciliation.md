@@ -869,10 +869,9 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `CivicGene` in `src/gene/annotations.rs` | Ticket 0036: CIViC's gene-level entry without evidence or variant lists. |
 | `ClinGenActionabilityPair` in `src/gene/clingen.rs` | Ticket 0036: a ClinGen actionability outcome-intervention pair and its scores. |
 | `ClinGenActionabilityRow` in `src/gene/clingen.rs` | Ticket 0036: one gene-condition row of a ClinGen actionability summary. |
-| `ClinGenDosage` in `src/gene/clingen.rs` | Ticket 0036: a gene's ClinGen dosage assessments and their date. |
-| `ClinGenGeneDosage` in `src/gene/clingen.rs` | Ticket 0036: ClinGen gene dosage score and supporting PubMed identifiers for one direction. |
-| `ClinGenRegion` in `src/gene/clingen.rs` | Ticket 0036: one ClinGen ISCA region dosage curation. |
-| `ClinGenRegionDosage` in `src/gene/clingen.rs` | Ticket 0036: one ClinGen region dosage assessment. |
+| `ClinGenDosage` in `src/gene/clingen.rs` | Ticket 0036, reshaped in ticket 0110: one ClinGen dosage curation record for a gene or region (both directions and evaluation date). |
+| `ClinGenDosageAssessment` in `src/gene/clingen.rs` | Ticket 0110: one ClinGen dosage sensitivity assessment for copy loss or gain (score term, optional disease CURIE, supporting PMIDs). |
+| `ClinGenRegion` in `src/gene/clingen.rs` | Ticket 0036, updated in ticket 0110: one ClinGen ISCA region dosage curation embedding `ClinGenDosage`. |
 | `ClinGenValidity` in `src/disease/curation.rs` | Ticket 0036: one ClinGen gene-disease validity record. |
 | `Constraint` in `src/gene/annotations.rs` | Ticket 0036: gnomAD gene constraint metrics for one transcript. |
 | `ExpectedCount` in `src/number.rs` | Ticket 0074 adds a finite, nonnegative decimal for gnomAD's expected loss-of-function count. |
@@ -998,13 +997,14 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `CivicProfile` in `src/variant/statement/civic.rs` | Ticket 0041: a CIViC molecular profile with its name, raw expression, subject, complex flag and every member variant, without its claims. |
 | `CivicProfileName` in `src/variant/statement/civic.rs` | Ticket 0041: a CIViC profile named by its identifier, name and complex flag only. |
 | `CivicMember` in `src/variant/statement/civic.rs` | Ticket 0041: one CIViC variant in a profile, with its feature, feature type, HGVS descriptions, subject and stated reference build. |
-| `CivicStatement` in `src/variant/statement/civic.rs` | Ticket 0041: one CIViC evidence item or assertion: its common statement or CIViC facts, identifier, type, status, direction, significance, AMP level and therapy relationship. Ticket 0061 adds `references`, every source CIViC cites with its system and original ID. |
-| `CivicCommonStatement` in `src/variant/statement/civic.rs` | Ticket 0041: a CIViC claim as a `Statement`, flattened, with CIViC's therapy relationship. |
+| `CivicStatement` in `src/variant/statement/civic.rs` | Ticket 0041: one CIViC evidence item or assertion: its common statement or CIViC facts, identifier, type, status, direction, significance, AMP level and therapy relationship. Ticket 0061 adds `references`, every source CIViC cites with its system and original ID. Ticket 0112 stores `Statement` directly in `statement` and types `direction` and `therapy_interaction_type`. |
 | `CivicNativeClaim` in `src/variant/statement/civic.rs` | Ticket 0041: a CIViC claim's facts when no common statement holds them; its disease is a `DiseaseConcept`. |
 | `CivicTherapy` in `src/variant/statement/civic.rs` | Ticket 0041: one therapy a CIViC claim names, with an optional numeric CIViC identifier. |
 | `CivicStatus` in `src/variant/statement/civic.rs` | Ticket 0041: CIViC's curation status; a status added later is kept as published. |
 | `CivicKind` in `src/variant/statement/civic.rs` | Ticket 0041: CIViC's evidence or assertion type; a type added later is kept as published. |
+| `CivicDirection` in `src/variant/statement/civic.rs` | Ticket 0112: CIViC's evidence or assertion direction; a direction added later is kept as published. |
 | `CivicSignificance` in `src/variant/statement/civic.rs` | Ticket 0041: CIViC's significance; a value added later is kept as published. |
+| `CivicTherapyInteractionType` in `src/variant/statement/civic.rs` | Ticket 0112: CIViC's relationship between therapies; a type added later is kept as published. |
 | `CivicFeatureType` in `src/variant/statement/civic.rs` | Ticket 0041: the kind of feature a CIViC variant is on; a kind added later is kept as published. |
 | `CuratedVariant` in `src/variant/statement/curated.rs` | Ticket 0041: a curated knowledge base's entry for one variant: resolved gene and alteration, data release and curation flags (shape only, no publisher data). |
 | `CuratedImplication` in `src/variant/statement/curated.rs` | Ticket 0041: a therapeutic, diagnostic or prognostic implication a knowledge base states for an alteration group in a tumor type (shape only). |
@@ -1120,6 +1120,8 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `ChromosomeArm` in `src/id/gene.rs` | Ticket 0085, frozen: a whole nuclear chromosome arm (reference `Chromosome` 1–22, X, Y and `iscn::Arm`), written as `5q` or `Xp`, with containment over `Cytoband`. |
 | `ClinGenSop` in `src/disease/curation.rs` | Ticket 0106, frozen: checked ClinGen gene-disease clinical validity standard operating procedure version (`SOP` followed by a positive whole number). |
 | `GenccClassificationCode` in `src/coding/vocab.rs` | Ticket 0106, extension point: GenCC's eight active gene-disease clinical validity classification codes (`GENCC:100001` to `GENCC:100006`, `GENCC:100008`, `GENCC:100009`). |
+| `NoCountReason` in `src/variant/population.rs` | Ticket 0108, frozen: why a `PopulationFrequency` record carries no allele count (`kind_not_in_data_set`, `not_covered`, `not_in_data_set`). |
+| `is_delins` in `src/sequence.rs` | Ticket 0108: whether trimming equal flanks via `trim_flanks` leaves bases on both sides and not one on each. |
 | `Program` in `src/annotation.rs` | Ticket 0107, growable: a program's name and version when a record was computed rather than attributed to a publisher. |
 | `ProteinState` in `src/annotation.rs` | Ticket 0107, frozen: whether a program predicted a protein change (`known`), could not determine it (`unknown`), had none to name (`absent`), or refused with its own code (`refused`). |
 

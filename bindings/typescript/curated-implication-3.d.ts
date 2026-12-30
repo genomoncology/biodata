@@ -127,6 +127,8 @@ type Def_ClingenDosageScoreCode = (
   | "30"
   /** Evidence argues against a phenotype caused by the copy loss or gain being scored. */
   | "40"
+  /** ClinGen has not yet evaluated the gene or region for the copy loss or gain being scored. */
+  | "not_yet_evaluated"
 );
 /** Gene-disease validity classification code used by ClinGen. */
 type Def_ClingenGeneValidity2017Code = (
@@ -522,7 +524,7 @@ type Def_Statement = {
   "predicate"?: Def_Predicate | null;
   /** Kind of claim, such as disease causality or drug response. */
   "proposition": Def_Proposition;
-  /** Publication or review state assigned by the source. */
+  /** Publication or review state assigned by the source. Withdrawal of a variant assertion belongs in VariantAssertion.retracted, never here. */
   "status"?: Def_Term | null;
   /** Source evidence level or review status. */
   "strength"?: Def_Term | null;

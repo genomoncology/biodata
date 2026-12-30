@@ -1,5 +1,5 @@
 //! Source population strata, without computed frequencies or classification.
-use crate::{Attribution, Build, Fraction, Text, VariantRef};
+use crate::{Attribution, Build, FiniteNumber, Fraction, Text, VariantRef};
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};
 mod counts;
@@ -187,6 +187,25 @@ struct Fields {
         serde(default, skip_serializing_if = "Option::is_none")
     )]
     heteroplasmic_frequency: Option<Fraction>,
+    /// Reason why this observation carries no allele count. Choose the first reason that fits in order: `kind_not_in_data_set`, then `not_covered`, then `not_in_data_set`. BioData cannot check this choice because it does not know the dataset; the writer of the record answers for it.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Option::is_none")
+    )]
+    no_count: Option<NoCountReason>,
+    /// Median read depth reported by the source coverage file at this site.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Option::is_none")
+    )]
+    #[cfg_attr(feature = "schema", schemars(extend("minimum" = 0)))]
+    median_depth: Option<FiniteNumber>,
+    /// Release of the source coverage file that measured `median_depth`, such as `3.0.1` for gnomAD 4.x genomes.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Option::is_none")
+    )]
+    median_depth_release: Option<Text>,
     /// Source and record information for the observation.
     attribution: Attribution,
 }
@@ -214,6 +233,35 @@ impl TryFrom<Fields> for PopulationFrequency {
             })
         {
             return Err(crate::Error::PopulationMitochondrialFieldMisplaced);
+        }
+        if fields.median_depth.is_some_and(|depth| depth.get() < 0.0) {
+            return Err(crate::Error::CountNegative);
+        }
+        if let Some(reason) = fields.no_count {
+            let has_other_observation = fields.allele_count.is_some()
+                || fields.allele_frequency.is_some()
+                || fields.homozygote_count.is_some()
+                || fields.hemizygote_count.is_some()
+                || fields.heterozygote_count.is_some()
+                || fields.faf95.is_some()
+                || fields.grpmax_group.is_some()
+                || !fields.filters.is_empty()
+                || has_mt_field;
+            let reason_conflict = match reason {
+                NoCountReason::KindNotInDataSet => fields.allele_number.is_some(),
+                NoCountReason::NotCovered => {
+                    fields.allele_number.is_some_and(|an| an > 0)
+                        || fields.median_depth.is_some()
+                        || fields.median_depth_release.is_some()
+                }
+                NoCountReason::NotInDataSet => fields.allele_number == Some(0),
+            };
+            if has_other_observation || reason_conflict {
+                return Err(crate::Error::PopulationNoCountConflict);
+            }
+        }
+        if fields.median_depth.is_some() != fields.median_depth_release.is_some() {
+            return Err(crate::Error::PopulationMedianDepthIncomplete);
         }
         Ok(Self(fields))
     }
@@ -307,6 +355,18 @@ impl PopulationFrequency {
     pub fn heteroplasmic_frequency(&self) -> Option<Fraction> {
         self.0.heteroplasmic_frequency
     }
+    /// Reason why this observation carries no allele count.
+    pub fn no_count(&self) -> Option<NoCountReason> {
+        self.0.no_count
+    }
+    /// Median read depth reported by the source coverage file at this site.
+    pub fn median_depth(&self) -> Option<FiniteNumber> {
+        self.0.median_depth
+    }
+    /// Release of the source coverage file that measured `median_depth`.
+    pub fn median_depth_release(&self) -> Option<&Text> {
+        self.0.median_depth_release.as_ref()
+    }
     /// Source-reported attribution.
     pub fn attribution(&self) -> &Attribution {
         &self.0.attribution
@@ -342,8 +402,26 @@ impl PopulationFrequency {
             heteroplasmic_count: None,
             homoplasmic_frequency: None,
             heteroplasmic_frequency: None,
+            no_count: None,
+            median_depth: None,
+            median_depth_release: None,
             filters: Box::default(),
         })
+    }
+    /// Preserve one dataset observation without an allele count, its reason and optional allele number.
+    pub fn without_count(
+        subject: VariantRef,
+        build: Build,
+        dataset: Text,
+        dataset_version: Text,
+        attribution: Attribution,
+        no_count: NoCountReason,
+        allele_number: Option<u64>,
+    ) -> Result<Self, crate::Error> {
+        let mut record = Self::new(subject, build, dataset, dataset_version, attribution);
+        record.0.no_count = Some(no_count);
+        record.0.allele_number = allele_number;
+        record.0.try_into()
     }
     /// Preserve source stratum labels without combining or remapping groups.
     pub fn with_stratum(
@@ -373,10 +451,45 @@ impl PopulationFrequency {
         self.0.hemizygote_count = hemizygote_count;
         self.0.try_into()
     }
-    /// Retain the filter labels in the order the dataset supplied them.
-    pub fn with_filters(mut self, filters: Box<[Text]>) -> Self {
+    /// Preserve source frequency, top-group label and filtering allele frequency,
+    /// enforcing the same checks as the JSON reader.
+    pub fn with_frequency(
+        mut self,
+        allele_frequency: Option<Fraction>,
+        grpmax_group: Option<Text>,
+        faf95: Option<Fraction>,
+    ) -> Result<Self, crate::Error> {
+        self.0.allele_frequency = allele_frequency;
+        self.0.grpmax_group = grpmax_group;
+        self.0.faf95 = faf95;
+        self.0.try_into()
+    }
+    /// Preserve median read depth from the source coverage file with the release that measured it.
+    pub fn with_median_depth(
+        mut self,
+        median_depth: FiniteNumber,
+        median_depth_release: Text,
+    ) -> Result<Self, crate::Error> {
+        self.0.median_depth = Some(median_depth);
+        self.0.median_depth_release = Some(median_depth_release);
+        self.0.try_into()
+    }
+    /// Retain the filter labels in the order the dataset supplied them,
+    /// refusing non-empty filters beside a `no_count` reason.
+    pub fn with_filters(mut self, filters: Box<[Text]>) -> Result<Self, crate::Error> {
         self.0.filters = filters;
-        self
+        self.0.try_into()
+    }
+}
+crate::wire_enum! { described
+    /// Reason a population frequency record carries no allele count.
+    NoCountReason {
+        /// The dataset does not list changes of this kind, so no lookup could find the allele.
+        KindNotInDataSet => "kind_not_in_data_set",
+        /// The source had no usable reads at this site.
+        NotCovered => "not_covered",
+        /// The whole dataset was searched and contains no record of the allele; only a reader with the whole dataset may state this.
+        NotInDataSet => "not_in_data_set",
     }
 }
 crate::wire_enum! {

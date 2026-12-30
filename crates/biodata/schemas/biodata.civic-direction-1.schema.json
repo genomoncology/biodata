@@ -1,0 +1,7 @@
+{
+  "$id": "biodata.civic-direction/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Native publisher vocabulary; new values are retained unchanged. Known values: SUPPORTS; DOES_NOT_SUPPORT; NA; ",
+  "title": "CivicDirection",
+  "type": "string"
+}

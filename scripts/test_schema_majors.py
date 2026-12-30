@@ -588,6 +588,78 @@ class SchemaMajorTest(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("biodata.synthetic/1 is missing a replacement", result.stderr)
 
+    def test_reviewed_retirement_allows_disappearing_family_and_requires_approval(self):
+        rows = [
+            ("biodata.synthetic/1", "/", "retired", "yes", "0999", "Replaced by another record."),
+        ]
+
+        # Open ticket with Type review: yes -> passes.
+        approved = self.run_check(
+            with_id(BASELINE, "biodata.other/1"),
+            review_rows=rows,
+            approval="Type review: yes, by reviewer, 2026-12-30. Approved.",
+            include_ticket=True,
+        )
+        self.assertEqual(approved.returncode, 0, approved.stderr)
+
+        # Landed ticket (file deleted) -> passes.
+        landed = self.run_check(
+            with_id(BASELINE, "biodata.other/1"),
+            review_rows=rows,
+            include_ticket=False,
+        )
+        self.assertEqual(landed.returncode, 0, landed.stderr)
+
+        # Open ticket without Type review: yes -> fails naming the ticket.
+        unapproved = self.run_check(
+            with_id(BASELINE, "biodata.other/1"),
+            review_rows=rows,
+            approval=None,
+            include_ticket=True,
+        )
+        self.assertNotEqual(unapproved.returncode, 0)
+        self.assertIn("0999-synthetic.md", unapproved.stderr)
+
+        # Still present in current -> dead retirement row fails loudly.
+        still_present = self.run_check(
+            with_id(BASELINE, "biodata.synthetic/1"),
+            review_rows=rows,
+            include_ticket=False,
+        )
+        self.assertNotEqual(still_present.returncode, 0)
+        self.assertIn("dead review row", still_present.stderr)
+
+        # Retirement row must have path `/` and older reader misreads = `yes`.
+        wrong_path = self.run_check(
+            with_id(BASELINE, "biodata.other/1"),
+            review_rows=[
+                ("biodata.synthetic/1", "/properties/label", "retired", "yes", "0999", "Bad path."),
+            ],
+            include_ticket=False,
+        )
+        self.assertNotEqual(wrong_path.returncode, 0)
+
+        wrong_misreads = self.run_check(
+            with_id(BASELINE, "biodata.other/1"),
+            review_rows=[
+                ("biodata.synthetic/1", "/", "retired", "no", "0999", "Retiring breaks readers."),
+            ],
+            include_ticket=False,
+        )
+        self.assertNotEqual(wrong_misreads.returncode, 0)
+
+        # Major number going backwards while family still exists is still rejected.
+        downgraded = self.run_check(
+            with_id(BASELINE, "biodata.synthetic/1"),
+            baseline=with_id(BASELINE, "biodata.synthetic/2"),
+            review_rows=[
+                ("biodata.synthetic/2", "/", "retired", "yes", "0999", "Cannot downgrade."),
+            ],
+            include_ticket=False,
+        )
+        self.assertNotEqual(downgraded.returncode, 0)
+        self.assertIn("biodata.synthetic/2 is missing a replacement", downgraded.stderr)
+
     # Single place for rulings (reviews.md) and ticket approval gating
     def test_reviews_md_with_open_ticket_yes_and_deleted_ticket_pass_and_without_yes_fails(self):
         changed = copy.deepcopy(BASELINE)

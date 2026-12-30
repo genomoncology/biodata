@@ -224,7 +224,8 @@
         "2",
         "3",
         "30",
-        "40"
+        "40",
+        "not_yet_evaluated"
       ],
       "type": "string",
       "x-enum-descriptions": [
@@ -233,7 +234,8 @@
         "Emerging evidence supports the effect of the copy loss or gain being scored.",
         "Sufficient evidence supports the effect of the copy loss or gain being scored.",
         "The gene is associated with an autosomal recessive phenotype.",
-        "Evidence argues against a phenotype caused by the copy loss or gain being scored."
+        "Evidence argues against a phenotype caused by the copy loss or gain being scored.",
+        "ClinGen has not yet evaluated the gene or region for the copy loss or gain being scored."
       ]
     },
     "ClingenGeneValidity2017Code": {

@@ -599,9 +599,8 @@ fn gene_records() -> Check {
             "synthetic".parse()?
         );
         ClinGenDosage { haploinsufficiency } = bd::ClinGenDosage::default();
-        ClinGenGeneDosage { score } = bd::ClinGenGeneDosage::default();
+        ClinGenDosageAssessment { score } = bd::ClinGenDosageAssessment::new(bd::Term::new("synthetic".parse()?));
         ClinGenRegion { id } = bd::ClinGenRegion::new("synthetic".parse()?);
-        ClinGenRegionDosage { score } = bd::ClinGenRegionDosage::new(1);
         Constraint { pli } = bd::Constraint::new("NM_000001".parse()?, "synthetic".parse()?);
         Gene { hgnc_id } = bd::Gene::new("HGNC:1".parse()?, "TEST1".parse()?);
         GeneExpression { rna_tissue_specificity } = bd::GeneExpression::default();
@@ -1029,12 +1028,6 @@ fn variant_statement_records() -> Check {
         );
         AssertionObservation { origin } = bd::AssertionObservation::default();
         Attribution { approved } = bd::Attribution::new("synthetic".parse()?);
-        CivicCommonStatement { claim } = bd::CivicCommonStatement::new(bd::Statement::new(
-            bd::Subject::gene(bd::GeneRef::new(None, None, None, "TEST1".parse()?)?),
-            bd::Proposition::Pathogenicity,
-            bd::Term::new("synthetic".parse()?),
-            bd::Attribution::new("synthetic".parse()?)
-        ));
         CivicMember { record } = bd::CivicMember::new(bd::PublisherRecord::new(
             bd::SourceIdentifierNamespace::Unknown,
             "synthetic".parse()?

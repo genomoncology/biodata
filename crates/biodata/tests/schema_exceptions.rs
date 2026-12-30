@@ -208,6 +208,28 @@ fn population_fields_match_the_stated_accession_build() {
     parser_only::<biodata::PopulationFrequency>(wire);
 }
 
+#[test]
+fn population_no_count_forbids_counts_and_contradictory_numbers_or_depth() {
+    for patch in [
+        json!({"no_count":"not_in_data_set","allele_count":0}),
+        json!({"no_count":"not_in_data_set","faf95":0.0}),
+        json!({"no_count":"not_in_data_set","grpmax_group":"nfe"}),
+        json!({"no_count":"not_in_data_set","filters":["AC0"]}),
+        json!({"no_count":"kind_not_in_data_set","allele_number":0}),
+        json!({"no_count":"not_covered","allele_number":1}),
+        json!({"no_count":"not_covered","median_depth":10.0,"median_depth_release":"4.0"}),
+        json!({"no_count":"not_in_data_set","allele_number":0}),
+        json!({"median_depth":30.0}),
+        json!({"median_depth_release":"3.0.1"}),
+    ] {
+        let mut wire = frequency();
+        wire.as_object_mut()
+            .expect("frequency object")
+            .extend(patch.as_object().expect("patch object").clone());
+        parser_only::<biodata::PopulationFrequency>(wire);
+    }
+}
+
 fn categorical(category: &str) -> Value {
     json!({"level":"categorical","gene":{"label":"GENE"},"category":category,"label":"source"})
 }

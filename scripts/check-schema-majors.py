@@ -29,7 +29,7 @@ SKIP_KEYS = {
     "$defs", "$id", "$schema", "$comment", "title",
     "examples", "deprecated", "readOnly", "writeOnly",
 }
-REVIEW_KINDS = {"new optional field", "description", "word description"}
+REVIEW_KINDS = {"new optional field", "description", "word description", "retired"}
 REVIEW_HEADER = ["schema", "path", "change", "older reader misreads", "source", "reason"]
 SCHEMA_MAPS = {"properties", "patternProperties", "dependentSchemas"}
 SUBSCHEMAS = {
@@ -430,6 +430,8 @@ def load_reviews(tickets_dir, reviews_path):
                 raise ValueError(f"{reviews_path.name}: invalid schema ID or path: {lines[idx]!r}")
             if change not in REVIEW_KINDS or misreads not in {"yes", "no"} or not source or not reason:
                 raise ValueError(f"{reviews_path.name}: invalid review row: {lines[idx]!r}")
+            if change == "retired" and (path != "/" or misreads != "yes"):
+                raise ValueError(f"{reviews_path.name}: invalid review row: {lines[idx]!r}")
             key = (schema_id, path, change)
             if key in approved or key in unapproved:
                 raise ValueError(f"{reviews_path.name}: duplicate review row for {schema_id} {path} ({change})")
@@ -484,7 +486,20 @@ def check_pins(pin_sets, current, approved_reviews=None, unapproved_reviews=None
     for family, entries in sorted(pinned_by_family.items()):
         max_major = max(major for major, _, _ in entries)
         pinned_id = f"{family}/{max_major}"
-        if family not in current_by_family or current_by_family[family][0] < max_major:
+        if family not in current_by_family:
+            retired_key = (pinned_id, "/", "retired")
+            if retired_key in approved_reviews:
+                matched.add(retired_key)
+            elif retired_key in unapproved_reviews:
+                matched.add(retired_key)
+                problems.append(
+                    f"{pinned_id} has an unapproved type review judgment in "
+                    f"{unapproved_reviews[retired_key]}: / (retired)"
+                )
+            else:
+                problems.append(f"{pinned_id} is missing a replacement with a higher major ID")
+            continue
+        if current_by_family[family][0] < max_major:
             problems.append(f"{pinned_id} is missing a replacement with a higher major ID")
             continue
         cur_major, cur_id, cur_doc = current_by_family[family]

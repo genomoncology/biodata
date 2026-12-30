@@ -47,6 +47,20 @@ pub fn trim_flanks(reference: &[Base], alternate: &[Base]) -> (usize, usize) {
         .count();
     (prefix, suffix)
 }
+/// Whether removing equal flanks from a changed replacement leaves bases on both
+/// sides and not one on each (a multi-base substitution or deletion-insertion).
+///
+/// Single-base substitutions, pure insertions, pure deletions and unchanged
+/// alleles return `false`.
+pub fn is_delins(reference: &[Base], alternate: &[Base]) -> bool {
+    if reference == alternate {
+        return false;
+    }
+    let (prefix, suffix) = trim_flanks(reference, alternate);
+    let ref_len = reference.len() - prefix - suffix;
+    let alt_len = alternate.len() - prefix - suffix;
+    ref_len > 0 && alt_len > 0 && (ref_len > 1 || alt_len > 1)
+}
 impl FromStr for Sequence {
     type Err = CoordinateError;
     fn from_str(text: &str) -> Result<Self, Self::Err> {

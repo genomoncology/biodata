@@ -1,7 +1,10 @@
 //! CIViC profile and claim records and curated knowledge-base records keep every stated field
 //! through a JSON round trip, and keep a value the publisher adds later.
 //! Every value here is synthetic; none comes from a publisher's data.
-use biodata::{CivicFeatureType, CivicKind, CivicSignificance, CivicStatus};
+use biodata::{
+    CivicDirection, CivicFeatureType, CivicKind, CivicSignificance, CivicStatus,
+    CivicTherapyInteractionType,
+};
 use serde::{Serialize, de::DeserializeOwned};
 use serde_json::{Value, json};
 
@@ -63,7 +66,7 @@ round_trips! {
     civic_member: biodata::CivicMember => member();
     civic_statement: biodata::CivicStatement => json!({"statement":{"subject":{"level":"gene","label":"SYNTH1"},
         "proposition":"therapeutic_response","classification":{"label":"SENSITIVITYRESPONSE"},
-        "attribution":attribution(),"therapy_interaction_type":"COMBINATION"},
+        "attribution":attribution()},
         "record":record("4"),"kind":"PREDICTIVE","status":"ACCEPTED","direction":"SUPPORTS",
         "significance":"SENSITIVITYRESPONSE","amp_level":"NA","therapy_interaction_type":"COMBINATION"});
     civic_unmapped_statement: biodata::CivicStatement => json!({"statement_unmapped":true,
@@ -72,11 +75,6 @@ round_trips! {
             "therapies":[{"id":{"namespace":"CIViC","id":5},"label":"synthetic therapy"},{"label":"synthetic therapy two"}],
             "allele_origin":{"label":"SOMATIC"},"citations":["1"],"attribution":attribution()},
         "record":record("5"),"kind":"FUNCTIONAL","status":"SUBMITTED","direction":"NA","significance":"NA"});
-    civic_common_statement: biodata::CivicCommonStatement => {
-        let mut wire = statement();
-        wire["therapy_interaction_type"] = json!("SEQUENTIAL");
-        wire
-    };
     civic_native_claim: biodata::CivicNativeClaim => json!({"condition":{"label":"synthetic disease"},
         "attribution":attribution()});
     civic_therapy: biodata::CivicTherapy => json!({"id":{"namespace":"CIViC","id":5},"label":"synthetic therapy"});
@@ -106,14 +104,29 @@ fn a_civic_value_added_later_is_kept_as_published() -> Result<(), serde_json::Er
     assert!(status.is_unknown(), "an unlisted status is marked unknown");
     assert_eq!(serde_json::to_value(&status)?, json!("SYNTHETIC_STATUS"));
     let claim: biodata::CivicStatement = serde_json::from_value(json!({"record":record("6"),
-        "kind":"SYNTHETIC_KIND","significance":"SYNTHETIC_SIGNIFICANCE","status":"SYNTHETIC_STATUS"}))?;
+        "kind":"SYNTHETIC_KIND","direction":"SYNTHETIC_DIRECTION","significance":"SYNTHETIC_SIGNIFICANCE",
+        "status":"SYNTHETIC_STATUS","therapy_interaction_type":"SYNTHETIC_INTERACTION"}))?;
     assert!(
         claim.kind.as_ref().is_some_and(CivicKind::is_unknown),
         "an unlisted kind keeps the claim"
     );
+    assert!(
+        claim
+            .direction
+            .as_ref()
+            .is_some_and(CivicDirection::is_unknown),
+        "an unlisted direction keeps the claim"
+    );
     assert_eq!(
         claim.significance.as_ref().map(CivicSignificance::as_str),
         Some("SYNTHETIC_SIGNIFICANCE")
+    );
+    assert!(
+        claim
+            .therapy_interaction_type
+            .as_ref()
+            .is_some_and(CivicTherapyInteractionType::is_unknown),
+        "an unlisted therapy interaction type keeps the claim"
     );
     let feature = CivicFeatureType::from_graphql("SYNTHETIC_FEATURE");
     assert!(
@@ -130,6 +143,14 @@ fn a_civic_value_added_later_is_kept_as_published() -> Result<(), serde_json::Er
 
 #[test]
 fn each_civic_claim_type_reads_only_its_own_vocabulary() {
+    assert!(
+        CivicDirection::from_assertion("NA".into()).is_unknown(),
+        "assertions have no NA direction"
+    );
+    assert_eq!(
+        CivicDirection::from_assertion("SUPPORTS".into()),
+        CivicDirection::Supports
+    );
     assert!(
         CivicKind::from_assertion("FUNCTIONAL".into()).is_unknown(),
         "assertions have no functional type"

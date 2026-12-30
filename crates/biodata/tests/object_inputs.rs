@@ -270,6 +270,9 @@ witness!(
         "heteroplasmic_count",
         "homoplasmic_frequency",
         "heteroplasmic_frequency",
+        "no_count",
+        "median_depth",
+        "median_depth_release",
         "attribution"
     ]
 );
@@ -540,7 +543,6 @@ plain_records! {
     CellLineVariation => biodata::CellLineVariation, json!({"variation_type":null,"mutation_type":null,"description":null,"note":null,"zygosity":null,"genes":[],"references":[],"provenance":[]}), ["variation_type", "mutation_type", "description", "note", "zygosity", "genes", "references", "provenance"];
     CellLineWarning => biodata::CellLineWarning, json!({"scope":"synthetic text","text":"synthetic text"}), ["scope", "text"];
     CellLineXref => biodata::CellLineXref, json!({"namespace":"synthetic text","id":"synthetic text","label":null,"url":null,"category":null,"iri":null,"discontinued":null}), ["namespace", "id", "label", "url", "category", "iri", "discontinued"];
-    CivicCommonStatement => biodata::CivicCommonStatement, json!({"subject":{"level":"gene","label":"SYNTH1"},"proposition":"pathogenicity","classification":{"label":"synthetic text"},"attribution":{"source":"synthetic text"},"therapy_interaction_type":"COMBINATION"}), ["method", "mode_of_inheritance", "criteria_not_met", "status", "subject", "proposition", "predicate", "direction", "classification", "strength", "condition", "therapies", "allele_origin", "gene_context", "criteria", "citations", "attribution", "therapy_interaction_type"], flattened_record;
     CivicGene => biodata::CivicGene, json!({"id":{"namespace":"unknown","id":1},"variant_count":null,"url":null,"description":null}), ["id", "variant_count", "url", "description"];
     CivicMember => biodata::CivicMember, json!({"record":{"namespace":"unknown","id":"1","url":null},"label":null,"feature":null,"feature_record":null,"feature_type":null,"ncit_id":null,"iscn_name":null,"hgvs_descriptions":[],"subject":null,"reference_build":null}), ["record", "label", "feature", "feature_record", "feature_type", "ncit_id", "iscn_name", "hgvs_descriptions", "subject", "reference_build"];
     CivicNativeClaim => biodata::CivicNativeClaim, json!({"classification":null,"strength":null,"condition":null,"therapies":[],"allele_origin":null,"citations":[],"attribution":{"approved":null,"published":null,"source":"synthetic text","record":null,"version":null,"release":null,"submitter":null,"evaluated":null,"url":null}}), ["classification", "strength", "condition", "therapies", "allele_origin", "citations", "attribution"];
@@ -551,9 +553,8 @@ plain_records! {
     ClinGenActionabilityPair => biodata::ClinGenActionabilityPair, json!({"outcome":"synthetic text","intervention":"synthetic text","severity":"2","likelihood":"2C","nature_of_intervention":"2","effectiveness":"2B","overall":"8CB"}), ["outcome", "intervention", "severity", "likelihood", "nature_of_intervention", "effectiveness", "overall"];
     ClinGenActionabilityRow => biodata::ClinGenActionabilityRow, json!({"disease":"synthetic condition","status":"synthetic text","early_rule_out":"synthetic text","report_url":"https://example.org/report/1","pair":null}), ["disease", "status", "early_rule_out", "report_url", "pair"];
     ClinGenDosage => biodata::ClinGenDosage, json!({"haploinsufficiency":null,"triplosensitivity":null,"dosage_date":null}), ["haploinsufficiency", "triplosensitivity", "dosage_date"];
-    ClinGenGeneDosage => biodata::ClinGenGeneDosage, json!({"score":null,"pmids":[]}), ["score", "pmids"];
-    ClinGenRegion => biodata::ClinGenRegion, json!({"id":"ISCA-00001","name":null,"cytoband":null,"location":null,"haploinsufficiency":null,"triplosensitivity":null,"date":null}), ["id", "name", "cytoband", "location", "haploinsufficiency", "triplosensitivity", "date"];
-    ClinGenRegionDosage => biodata::ClinGenRegionDosage, json!({"score":0,"description":null,"pmids":[],"disease_id":null}), ["score", "description", "pmids", "disease_id"];
+    ClinGenDosageAssessment => biodata::ClinGenDosageAssessment, json!({"score":{"label":"synthetic text","codings":[]},"disease_id":null,"pmids":[]}), ["score", "disease_id", "pmids"];
+    ClinGenRegion => biodata::ClinGenRegion, json!({"id":"ISCA-00001","name":null,"cytoband":null,"location":null,"dosage":null}), ["id", "name", "cytoband", "location", "dosage"];
     ClinGenValidity => biodata::ClinGenValidity, json!({"disease":null,"mondo_id":"MONDO:0000001","mode_of_inheritance":{"label":"synthetic text","codings":[]},"sop":null,"classification":null,"classification_date":null,"expert_panel":null,"report_url":null}), ["disease", "mondo_id", "mode_of_inheritance", "sop", "classification", "classification_date", "expert_panel", "report_url"];
     ClinvarHaplotype => biodata::ClinvarHaplotype, json!({"kind":"Haplotype","id":"clinvar:1","accession":"VCV000000001","version":"synthetic text","number_of_chromosomes":"synthetic text","members":[]}), ["kind", "id", "accession", "version", "number_of_chromosomes", "members"];
     ClinvarHaplotypeMember => biodata::ClinvarHaplotypeMember, json!({"id":"clinvar:1","allele_id":"1"}), ["id", "allele_id"];
@@ -833,7 +834,7 @@ plain_records! {
     VaersScope => biodata::VaersScope, json!({"variable":{"code":"D8.V12"},"value":{"code":"00"}}), ["variable", "value"];
     VaersTable => biodata::VaersTable, json!({"vaccine":{},"scope":{"variable":{},"value":{}},"grouping":{},"dataset":{},"measures":[],"measure_metadata":[],"report_total":"1","footer":{"label":{},"reports":{},"percent":{}},"rows":[],"notices":[]}), ["vaccine", "scope", "grouping", "dataset", "measures", "measure_metadata", "report_total", "footer", "rows", "notices"];
     Variant => biodata::Variant, json!({"ids":[],"representations":[],"genes":[],"unchecked_representations":[{"source":"synthetic text","notation":"CM000001.1:g.1A>G","assembly":"synthetic assembly"}]}), ["ids", "representations", "genes", "unchecked_representations"];
-    VariantAssertion => biodata::VariantAssertion, json!({"kind":"scv","domain":"germline","record":null,"submitter":null,"statement_unmapped":false,"statement":null,"unmapped":null,"detail":null}), ["kind", "domain", "record", "submitter", "statement_unmapped", "statement", "unmapped", "detail"];
+    VariantAssertion => biodata::VariantAssertion, json!({"kind":"scv","domain":"germline","record":null,"submitter":null,"retracted":null,"statement_unmapped":false,"statement":null,"unmapped":null,"detail":null}), ["kind", "domain", "record", "submitter", "retracted", "statement_unmapped", "statement", "unmapped", "detail"];
     VariantTranscript => biodata::VariantTranscript, json!({"component":"synthetic.ann","transcript":"NM_000000.1","gene":null,"hgvs_c":"c.1A>T","hgvs_p":null}), ["component", "transcript", "gene", "hgvs_c", "hgvs_p"];
     VocabularyTerm => biodata::VocabularyTerm, json!({"id":"a","parents":["b"],"apart":["c"],"other_names":["d"]}), ["id", "parents", "apart", "other_names"];
     WhoIvdProduct => biodata::WhoIvdProduct, json!({"id":"0001-001-00","native_rows":[]}), ["id", "native_rows"];

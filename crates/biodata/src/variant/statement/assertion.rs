@@ -26,6 +26,12 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub submitter: Option<Text>,
+        /// Whether the publisher withdrew or retracted this assertion; absent means not stated, never false. This is the only place for a withdrawal, never Statement.status. false means that the publisher says it isn't withdrawn; a newer assessment may still have replaced it.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub retracted: Option<bool>,
         /// True when the publisher's conclusion has no shared statement form.
         #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "is_false"))]
         pub statement_unmapped: bool,

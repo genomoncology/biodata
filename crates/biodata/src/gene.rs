@@ -7,8 +7,8 @@ pub use annotations::{CivicGene, Constraint};
 
 mod clingen;
 pub use clingen::{
-    ClinGenActionabilityPair, ClinGenActionabilityRow, ClinGenDosage, ClinGenGeneDosage,
-    ClinGenRegion, ClinGenRegionDosage,
+    ClinGenActionabilityPair, ClinGenActionabilityRow, ClinGenDosage, ClinGenDosageAssessment,
+    ClinGenRegion,
 };
 
 mod expression;

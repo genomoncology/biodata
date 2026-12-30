@@ -88,6 +88,7 @@ fn coding_checks_each_named_system_and_keeps_so_edit_distinct() {
         ("hpo", "HP:0010984"),
         ("clingen_gene_validity_2017", "definitive"),
         ("clingen_dosage_score", "30"),
+        ("clingen_dosage_score", "not_yet_evaluated"),
         ("gencc_classification", "GENCC:100001"),
         ("gencc_classification", "GENCC:100009"),
     ] {
@@ -103,6 +104,7 @@ fn coding_checks_each_named_system_and_keeps_so_edit_distinct() {
         ("so", "SO:9999999"),
         ("oncokb_level", "level_0"),
         ("clingen_dosage_score", "5"),
+        ("clingen_dosage_score", "-1"),
         ("unknown", "x"),
     ] {
         assert!(FrameworkCode::from_system_code(system, code).is_err());

@@ -19,17 +19,17 @@ Somebody who didn't write it says yes or no, with the reason, in the last line:
 - A no comes back with what would make it a yes.
 - A whole new kind of thing, such as a patient, also goes to Ian in a few plain lines.
 - If the build ends up with another shape, questions 4 and 5 are answered again before it lands.
-- Record each ruling for a new optional field, changed description, or changed word description in [`schemas/reviews.md`](../schemas/reviews.md) with the ticket number in `Source`:
+- Record each ruling for a new optional field, changed description, changed word description, or retired schema in [`schemas/reviews.md`](../schemas/reviews.md) with the ticket number in `Source`:
 
   | Schema | Path | Change | Older reader misreads | Source | Reason |
   |---|---|---|---|---|---|
   | `biodata.example/1` | `/properties/note` | new optional field | no | `0106` | Dropping `note` leaves the record intact. |
 
-  Allowed `Change` values are `new optional field`, `description` and `word description`; `Older reader misreads` is `yes` or `no`.
+  Allowed `Change` values are `new optional field`, `description`, `word description`, and `retired` (with path `/` and `Older reader misreads` set to `yes`); `Older reader misreads` is `yes` or `no`.
 
 ## Where it stands in the flow
 
-ticket filed, type review, build, code review, landing. The code reviewer checks that the built type is the reviewed one. `scripts/check-schema-majors.py` refuses an unreviewed new optional field, changed description or changed word description until its row stands in `schemas/reviews.md` and the ticket's `## Type review` holds `Type review: yes, ...`; rows matching no difference to any pin fail so the file cleans itself when pins move.
+ticket filed, type review, build, code review, landing. The code reviewer checks that the built type is the reviewed one. `scripts/check-schema-majors.py` refuses an unreviewed new optional field, changed description, changed word description, or retired schema until its row stands in `schemas/reviews.md` and the ticket's `## Type review` holds `Type review: yes, ...`; rows matching no difference to any pin fail so the file cleans itself when pins move.
 
 ## Once a quarter
 

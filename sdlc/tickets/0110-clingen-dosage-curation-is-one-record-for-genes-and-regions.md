@@ -1,6 +1,7 @@
 # 0110 — ClinGen dosage curation is one record for genes and regions
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 3a792ee8f71cb2911ddc977f1abfd06e036872a8
 
 Wave A.
 
@@ -34,3 +35,10 @@ BioData splits one ClinGen dosage row across four overlapping types in `crates/b
 5. **Who has to change when it changes?** Bumps `biodata.clin-gen-dosage/1` to `/2` and `biodata.clin-gen-region/1` to `/2` (both pin max `1`); publishes `biodata.clin-gen-dosage-assessment/1`; retires `biodata.clin-gen-gene-dosage/1` and `biodata.clin-gen-region-dosage/1` (requiring a retirement allowance in `scripts/check-schema-majors.py` or a pin move). Adding `"not_yet_evaluated"` to `ClingenDosageScoreCode` keeps `biodata.clingen-dosage-score-code/1` and all `FrameworkCode` schemas at their current numbers. Consumers collapse their separate summary/detail dosage types into one `ClinGenDosage`.
 
 Type review: yes, by BioData's PM, December 30, 2026. One record replaces four overlapping types, ClinGen's 30 and 40 stop looking like numbers, and 'not yet evaluated' is told apart from 'no evidence' and from an empty cell.
+
+## Where this stands
+
+- Done: added `ClingenDosageScoreCode::NotYetEvaluated` (`"not_yet_evaluated"`), `from_tsv_score`, and `from_summary_label` returning `Result<Self, CodingError>`; added `ClinGenDosageAssessment`; reshaped `ClinGenDosage` (shared by genes and regions, with `PublisherDate`) and `ClinGenRegion` (embedding `dosage: Option<ClinGenDosage>`); removed `ClinGenGeneDosage` and `ClinGenRegionDosage` from code, exports, tests, reconciliation, schemas, and TypeScript declarations; added reviewed schema retirement (`retired`) to `scripts/check-schema-majors.py`, `schemas/reviews.md`, `sdlc/type-review.md`, and `scripts/test_schema_majors.py`; regenerated schemas and TypeScript bindings; verified `make gate`, `scripts/check-schema-majors.py` against all 3 pinned commits, and `public-scan --diff origin/main` (0 findings).
+- Not done / not proved: not pushed or rebased onto newer `origin/main` commits; consumer adapters and file readers (splitting multi-PMID cells) stay outside BioData; all 3,800 rows of the three 2026-12-30 CC0 ClinGen files were checked against the field rules via Python rather than a Rust file reader, while the representative valid and all 9 malformed rows run in Rust in `crates/biodata/tests/clingen_dosage.rs`.
+- Assumed: `from_tsv_score` and `from_summary_label` return `Result<Self, CodingError>` (existing `"coding.value.invalid"` code) and accept only exact published FTP TSV scores and website CSV summary phrases; schema retirement requires a `Type review: yes` ruling with `Change = retired`, `Path = /`, and `Older reader misreads = yes` in `schemas/reviews.md`.
+- Blockers / friction: removing superseded `.schema.json` files before `make update-schemas` broke `published.rs`'s `include_str!` during `cargo rustdoc`; keeping them until after regeneration and deleting them afterward resolved it.

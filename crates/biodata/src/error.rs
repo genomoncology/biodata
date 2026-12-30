@@ -114,6 +114,10 @@ errors! {
     PopulationMitochondrialFieldMisplaced => "population.mt_field.misplaced",
     /// A source grpmax group appears on a named ancestry stratum.
     PopulationGrpmaxMisplaced => "population.grpmax.misplaced",
+    /// A reason for a missing count contradicts another observation, allele number or depth.
+    PopulationNoCountConflict => "population.no_count.conflict",
+    /// A median read depth and its coverage release must appear together.
+    PopulationMedianDepthIncomplete => "population.median_depth.incomplete",
     /// A shared numeric value violates its bounds.
     NumberNonFinite => "number.value.non_finite",
     /// A count cannot be negative.

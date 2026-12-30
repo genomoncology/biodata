@@ -1,0 +1,2 @@
+# Each ticket appends its own rows to this table; keep both sides. scripts/check-schema-majors.py refuses a row that stands twice.
+schemas/reviews.md merge=union

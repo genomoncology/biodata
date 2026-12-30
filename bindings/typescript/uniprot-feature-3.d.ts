@@ -89,6 +89,8 @@ type Def_ClingenDosageScoreCode = (
   | "30"
   /** Evidence argues against a phenotype caused by the copy loss or gain being scored. */
   | "40"
+  /** ClinGen has not yet evaluated the gene or region for the copy loss or gain being scored. */
+  | "not_yet_evaluated"
 );
 /** Gene-disease validity classification code used by ClinGen. */
 type Def_ClingenGeneValidity2017Code = (

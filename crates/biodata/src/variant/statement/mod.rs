@@ -26,8 +26,9 @@ mod record;
 pub use record::PublisherRecord;
 mod civic;
 pub use civic::{
-    CivicCommonStatement, CivicFeatureType, CivicKind, CivicMember, CivicNativeClaim, CivicProfile,
+    CivicDirection, CivicFeatureType, CivicKind, CivicMember, CivicNativeClaim, CivicProfile,
     CivicProfileName, CivicSignificance, CivicStatement, CivicStatus, CivicTherapy,
+    CivicTherapyInteractionType,
 };
 mod curated;
 pub use curated::{CuratedImplication, CuratedVariant, DrugConcept, TextCitation};
@@ -56,7 +57,7 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
         pub criteria_not_met: Box<[Text]>,
-        /// Publication or review state assigned by the source.
+        /// Publication or review state assigned by the source. Withdrawal of a variant assertion belongs in VariantAssertion.retracted, never here.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
