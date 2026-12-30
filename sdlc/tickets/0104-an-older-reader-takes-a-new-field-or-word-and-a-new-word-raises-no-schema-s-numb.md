@@ -2,43 +2,41 @@
 
 Status: OPEN.
 
-Wave A, first. It makes every later ticket smaller for all consumers.
+This ticket is the rule for numbers and its check. Words that an older reader doesn't know are 0105. It was cut in two after its first type review said no.
 
 ## Problem
 
-1. **An older reader refuses what it doesn't know.** A consumer that was built last month and reads a record written today stops at a new field or a new word of a list, although it could read all the rest.
-2. **One new word raises many numbers.** Ticket 0102 added five words to three lists. Because each schema holds its own copy of those lists, 20 schemas changed and got new major numbers, in 76 files. Each consumer that publishes them would have to publish new versions.
+Ticket 0102 added six words to three lists. Schemars writes a copy of each list into every schema that holds it, so 20 more schemas changed, and `scripts/check-schema-majors.py:27` forced 23 new major numbers in 76 files. Each consumer that publishes those schemas would have to publish new versions, although nothing that could be read before is read differently.
 
-`sdlc/decisions/2026-12-13-which-public-types-may-grow-after-1-0.md` says which types may grow. Rust code follows it. JSON readers and schemas don't yet.
+The check compares with a snapshot of 2026-12-13. Against `537a0cf`, the set that a released consumer carries, seven alteration and HGVS schemas changed without a new number: an insertion may now be null.
 
 ## Wanted
 
-- **A new word in a list that may grow:** an older reader keeps it as it was sent and marks it as unread, the way `native_enum!` does today with `Unknown`. It never maps it to a known word and never drops it. This holds for every list marked `x-enum-open` and for the code systems that grow, such as the effect codes.
-- **A new optional field in a growable record:** an older reader reads the rest. It doesn't stay silent: whoever reads can ask which fields weren't understood.
-- **A frozen type stays strict.** A wrong strand, base or position is refused as today. So is a record whose required field is missing.
-- **A schema's number** goes up only when an older reader would misread the record: a field removed, renamed, made required or given another meaning, or a word that changes its meaning. A new word or optional field doesn't raise it. The schema says which lists may grow, and lists the known words without forbidding others.
-- **A check holds it:** the schemas on a branch are compared with those on main, and with the set that a released consumer carries (`537a0cf`). A misreading change without a new number fails, and so does a new number without one.
+- **A number goes up only when an older reader would misread the record:** a field removed, renamed, made required or given another meaning; a value that may now be null or of another kind; a word whose meaning changes. A new word in a list that may grow, and a new optional field, raise none.
+- **One number for each joint move.** The check compares with the version that consumers moved to last, kept in one place, and not with the commit before. However many tickets change a schema between two moves, its number goes up at most once.
+- **A new field is ignored by an older reader,** as FHIR R4 advises for unexpected elements. 380 of 391 growable records do that today. That is the rule, and the decision of 2026-12-13 says it. Frozen types keep refusing.
+- **The seven schemas** above get their number now.
+- `sdlc/decisions/2026-12-13-which-public-types-may-grow-after-1-0.md` says "only on a common pin". Consumers still move together; the sentence says what happens when somebody reads a record from another version.
 
 ## Not in this ticket
 
-New words or fields. Renaming. Readers for other formats. Moving consumers.
+What a reader does with an unknown word (0105). New words or fields.
 
 ## Look at first
 
-`native_enum!`, `wire_enum!`, `__biodata_enum_schema!` and `object_record!` in `crates/biodata/src/macros.rs`; the 31 places with `deny_unknown_fields`; `scripts/checked_in_schemas.py`, which inlines the shared definitions; `crates/biodata/tests/growable_records.rs` and `schema_ids.rs`.
+`scripts/check-schema-majors.py`, `scripts/check-schema-compatibility.py:106`, `scripts/generate-typescript.py:83`, `crates/biodata/tests/schema_ids.rs`, and the 28 lists marked `x-enum-open` with `canonical_enum!` (`macros.rs:251`, `:372`).
 
 ## Proof
 
-- Records written with 0102's five words are read by a reader that lacks them: each word is kept, marked, and written again byte for byte.
-- The same for a record with one added optional field. For each frozen type, the refusals of today stay.
 - 0102 replayed on the new rule raises no number.
-- Every value that can be read today gives the same value and the same JSON.
-- `hgvs_layout.rs` unchanged.
+- One planted change of each kind that misreads fails without a new number; a new number without one fails too.
+- The open marker stays in every schema that has it: a consumer's own check reads it.
+- No JSON that is written today changes.
 
 ## Type review
 
-1. **Does BioData have it already?** Half of it: `native_enum!` keeps unknown words, `wire_enum!` refuses them. This makes one way out of two for lists that may grow.
-2. **How do FHIR and mCODE say it?** FHIR R4 binds each coded field as required, extensible, preferred or example. Only "required" forbids other codes, and the binding stands beside the field, so a new code in a list doesn't change the profile. For unknown elements FHIR leaves it to the reader and advises against ignoring silently what could change the meaning. To be checked against the text of R4 by whoever answers this review.
-3. **Who needs it?** Every consumer that exchanges records with one built on another commit, and everybody outside later.
-4. **What is optional, what does empty mean?** No new field. "Unread" is told apart from "not stated".
-5. **Who has to change?** All schemas that hold a list that may grow change their text once, now, instead of again with each word. Consumers that publish them take them with their next move. No JSON that is written today changes.
+1. **Does BioData have it already?** The check exists and is stricter than its purpose. This changes its rule, not its place.
+2. **How do FHIR and mCODE say it?** FHIR R4's page on versions tells readers to ignore unexpected elements and unrecognized codes, except on a modifier element. Its JSON page lets a reader ignore or refuse unknown properties.
+3. **Who needs it?** Every consumer that publishes BioData's schemas.
+4. **What is optional, what does empty mean?** No field changes.
+5. **Who has to change?** Consumers take seven new numbers with their next move, and fewer later.

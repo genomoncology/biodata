@@ -30,14 +30,6 @@ The same facts are modeled apart. `Cytoband` is checked text with no chromosome,
 4. A place can say whether it contains another: an arm contains its bands, and a band contains its sub-bands. A range of bands on one arm can say whether it contains a band, in either written order. Bands compare digit by digit, so a sub-band such as `.31` lies inside `.3`.
 5. The two shorthand variants that repeat a chromosome and arm share one value for it, with the same JSON. The chromosome there can be unknown, so decide whether that needs a separate type from the reference `Chromosome`, and say why in the report.
 
-**Partial karyotypes**
-
-6. A separate entry point beside `iscn::parse` returns the typed `Karyotype` and, when an observation section such as `.ish`, `.arr` or `.seq` follows, its code and the byte span of the whole unread remainder.
-7. It succeeds only when a complete karyotype comes first. An error inside the karyotype is refused as `iscn::parse` refuses it. A section alone, and unrecognized text after `.`, are refused.
-8. A bare event with no count, sex or breakpoints isn't a karyotype. It stays refused by name, and no breakpoint is ever supplied.
-
-PM decision (2026-12-19): `iscn::parse` still refuses the whole text, so no caller can mistake a partial reading for a complete one.
-
 ## Keeps
 
 - `iscn::parse` and `alteration::parse` give the same outcome, code and span for every input.
@@ -47,7 +39,6 @@ PM decision (2026-12-19): `iscn::parse` still refuses the whole text, so no call
 
 - Integration tests cover autosomes, X and Y, each refusal, and containment for the same arm, the other arm, another chromosome, a sub-band, and a range in both written orders.
 - A test shows that every band `Cytoband` accepts gives typed parts that write the same text.
-- Partial reading is tested with FISH, array and sequence sections, several clones before a section, a broken karyotype, a section alone and unrecognized text. Each success asserts that the unread span covers the rest of the source exactly.
 - Every test string is composed fresh. None may appear in an ISCN edition.
 - `relay ticket check` passes. The handoff lists the source lines deleted and added, and every changed type, path and schema.
 
@@ -55,10 +46,18 @@ PM decision (2026-12-19): `iscn::parse` still refuses the whole text, so no call
 
 Reading the observation sections waits until a consumer needs their values. Consumers delete their own band readers when they move their pin.
 
+## Settled on 2026-12-30, after the first type review said no
+
+- **The shared band keeps every digit.** `Band` stops at 99 (`iscn/types.rs:326`), but `Cytoband` accepts `Yq11.221` and leading zeros (`id/gene.rs:12`). The shared one holds all that `Cytoband` accepts and writes it back unchanged. `iscn::parse` keeps refusing what it refuses today.
+- **The chromosome:** the shared place uses the reference `Chromosome`. The shorthand variants, where it can be unknown, keep their own value and turn into the shared place when it is known. That is one conversion, not a second type of place.
+- **`PanelBands`** (`panel/subject.rs:179`) is already a range of bands with its own comparison (`same.rs:105`). The range of behavior 4 replaces it. There is one range.
+- **ClinGen's `cytoband`** (`clingen.rs:115`) stays text here; the ticket for ClinGen's records decides on it.
+- **Cut off:** reading a karyotype before an unread section. It becomes a ticket of its own when a consumer needs it.
+
 ## Type review
 
-1. **Does BioData have it already?** Yes, several times: `B/iscn` has an arm, `Cytoband` checks its own pattern, and two shorthand variants repeat a chromosome and arm. This makes one of them and adds the whole arm as a value of its own.
-2. **How do FHIR and mCODE say it?** FHIR Genomics Reporting has a cytogenomic location as a coded value with free text beside it, and no separate arm. ISCN decides how a place is written, outside the order of standards. To be checked by whoever answers this review.
+1. **Does BioData have it already?** Yes, several times: `iscn` has an arm and a band, `Cytoband` checks its own pattern, `PanelBands` has a range, and two shorthand variants repeat a chromosome and arm. This leaves one of each.
+2. **How do FHIR and mCODE say it?** FHIR Genomics Reporting 3.0.0 has a cytogenetic location, LOINC 48001-2, as a coded value without a list, such as `1q21.1`, and ISCN text in a component of its own, 81291-7. It has no separate arm. ISCN decides how a place is written, outside the order of standards.
 3. **Who needs it?** A consumer's laboratory reports name whole arms, such as `7q` and `5q`, beside bands such as `17p13.1`.
 4. **What is optional, what does empty mean?** Nothing is optional in an arm or a band. A chromosome that isn't known in the shorthand is said, not left empty.
-5. **Who has to change?** No JSON written today changes. Rust callers that use the copies change an import.
+5. **Who has to change?** Rust callers that match `ArmDeletion` or `ArmCopy`, or import the copies. A band's JSON may hold more digits than before. `schemas/ids.json` keeps the arm and band IDs.
