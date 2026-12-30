@@ -74,6 +74,8 @@ strings! {
     scv: biodata::ScvId => ["SCV000000001", "SCV999999999.4294967295", "SCV000000001.4294967296"];
     cosmic: biodata::CosmicId => ["COSV1", "COSM18446744073709551615", "COSN18446744073709551616"];
     variant_id: biodata::VariantId => ["rs1", "CA000001", "PA1", "VCV000000001.1", "clinvar:1", "COSV1", "ga4gh:VA.abcdefghijklmnopqrstuvwxyzABCDEF", "VCV000000001.4294967296", "clinvar:4294967296"];
+    uniprot_feature_type: biodata::UniprotFeatureTypeCode => ["active_site", "dna_binding_region", "non_consecutive_residues", "signal_peptide", "unsure_residue", "synthetic_feature"];
+    protein_isoform_status: biodata::ProteinIsoformStatus => ["Displayed", "Described", "External", "Not described", "Inferred"];
     uniprot_isoform: biodata::UniProtIsoform => ["P12345", "P12345-2", "P12345-0"];
     amino_acids: biodata::AminoAcids => ["ACDUOX", "B", "Z", "J", ""];
     acmg: biodata::AcmgAmp2015Code => ["pathogenic", "likely_pathogenic", "benign"];
@@ -214,6 +216,11 @@ record!(
     mane,
     biodata::Mane,
     json!({"status":"select","refseq":"NM_000001.1","ensembl":"ENST00000000001.1"})
+);
+record!(
+    protein_isoform,
+    biodata::ProteinIsoform,
+    json!({"ids":["Q13705-2"],"sequence_status":"Not described","direct_sequence":"not_available"})
 );
 record!(
     uniprot_feature,

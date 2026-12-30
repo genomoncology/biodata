@@ -1,6 +1,7 @@
 # 0114 — UniProt's fixed lists of isoform statuses and feature types are whole
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 46615c172aa62b86c049592524ca53dc716ade10
 
 Wave A.
 
@@ -30,3 +31,36 @@ BioData leaves both closed UniProtKB vocabularies from `uniprot.xsd` incomplete,
 5. **Who has to change when it changes?** Converting `ProteinIsoformStatus` to `native_enum!` and removing `unlisted_sequence_status` bumps `biodata.uniprot-isoform-status/1` to `/2` and `biodata.protein-isoform/1` to `/2` (both pin max `1`; no other schema embeds them). Adding a tagged branch to `FrameworkCode` keeps `biodata.framework-code/2` and all embedding schemas at their current numbers; publishes `biodata.uniprot-feature-type-code/1`. Consumers drop `unlisted_sequence_status`, handle `#[non_exhaustive]` `ProteinIsoformStatus`, and attach `uniprot_feature_type` codings on `UniProtFeature`.
 
 Type review: yes, by BioData's PM, December 30, 2026. Both lists are whole, and the second field for an unlisted status goes.
+
+## Where this stands
+
+- Done (2026-12-30): converted `ProteinIsoformStatus` to `native_enum!` with `NotDescribed` (`"Not described"`), `Unknown(SourceText)` and `from_xml_label(&str) -> Self`; removed `ProteinIsoform.unlisted_sequence_status`; added `UniprotFeatureTypeCode` in one 36-row table with `from_xml_label` and `from_json_label` and wired `FrameworkCode::UniprotFeatureType` under `uniprot_feature_type`; updated `sdlc/designs/2026-10-28-reconciliation.md`, `schemas/ids.json`, schemas and TypeScript declarations; merged `origin/main`; verified against `uniprot.xsd`, `uniprot_sprot_human.xml.gz`, `Q13705.json`, `P51587.json` and every part of `make gate`.
+- Not done / open: none in this repository; consumers still need to drop `unlisted_sequence_status`, handle `#[non_exhaustive]` `ProteinIsoformStatus`, and attach `uniprot_feature_type` codings.
+- Assumed / got in the way: `UniprotFeatureTypeCode::from_json_label` uses the exact `features[].type` strings emitted by UniProt REST JSON (`"Signal"` and `"Domain"`, not the result-fields column headings `"Signal peptide"` and `"Domain [FT]"`); `ProteinIsoformStatus::from_xml_label` matches only the four lowercase `uniprot.xsd` spellings and keeps any other input verbatim in `Unknown(SourceText)`.
+
+## Report
+
+**What to doubt first:** `ProteinIsoformStatus` no longer derives `Copy` or `Hash` or implements `FromStr` and `Display` because `native_enum!` holds `SourceText`, and `from_xml_label` is exact lowercase so `"Displayed"` passed to `from_xml_label` lands in `Unknown("Displayed")`. `UniprotFeatureTypeCode::from_json_label` matches exact REST JSON `features[].type` strings (`"Signal"` and `"Domain"`, not result-fields column headings `"Signal peptide"` and `"Domain [FT]"`), and `UniprotFeatureTypeCode` is closed without `#[non_exhaustive]`, so a future feature type stays in `UniProtFeature.kind.label` with empty `codings` until added.
+
+**Counts from the real files (2026-11-04 release, fetched 2026-12-30, CC BY 4.0):**
+
+- `uniprot.xsd`: 4 `isoformType/sequence/@type` values and 36 `featureType/@type` values; all 4 and all 36 map with 0 unmapped, and all 36 XML-to-JSON `features[].type` pairs were checked 1-to-1 against 21 live UniProtKB XML and JSON entry pairs.
+- `uniprot_sprot_human.xml.gz` (20,429 entries): 33,096 isoforms (`described` 22,131, `displayed` 10,683, `external` 232, `not described` 50 across 38 entries; 0 unmapped) and 776,920 features across 34 of 36 XSD types (0 unmapped; `non-consecutive residues` and `unsure residue` have 0 human entries).
+- Number discrepancy: the first 2,171 human entries match the ticket exactly (`described` 2,814, `displayed` 1,280, `external` 33, `not described` 4; 32 of 36 feature types, top `helix` 15,418, `sequence variant` 12,352, `strand` 12,234, `modified residue` 6,867), while the full 2026-11-04 file holds 50 `not described` isoforms across 38 entries rather than the 47 stated in the ticket.
+- REST JSON examples: `Q13705.json` has 2 isoforms (`Displayed`, `Not described`) and 65 features across 15 types including `"Signal"`; `P51587.json` has 225 features across 12 types; 0 unmapped.
+
+**Schemas changed and numbers:**
+
+- Bumped (2): `biodata.uniprot-isoform-status/1` -> `/2` (closed `enum` replaced by open native string schema) and `biodata.protein-isoform/1` -> `/2` (`unlisted_sequence_status` removed and embedded `ProteinIsoformStatus` opened); both rise once past `schemas/pins.json` max `1`, and no other schema embeds them.
+- New (1): `biodata.uniprot-feature-type-code/1` for `UniprotFeatureTypeCode`.
+- Changed in place, same number (22): `biodata.framework-code/2` and the 21 schemas embedding it (`civic-common-statement/3`, `civic-member/3`, `civic-native-claim/3`, `civic-profile/3`, `civic-statement/4`, `clin-gen-validity/2`, `cohort-observation/3`, `curated-implication/3`, `gencc-submission/2`, `gnomad-counts/3`, `gnomad-population/3`, `population-frequency/10`, `predictor-score/3`, `protein-feature/4`, `statement/9`, `subject/3`, `term/2`, `transcript-consequence/4`, `uniprot-feature/3`, `variant-assertion/4`, `variant-ref/3`), because adding a tagged `oneOf` branch cannot make an older reader misread existing records. No rows were added to `schemas/reviews.md`.
+
+**What a consumer has to change:**
+
+- Remove reads and writes of `ProteinIsoform.unlisted_sequence_status`, read unknown statuses from `ProteinIsoformStatus::Unknown(SourceText)` on `sequence_status`, call `ProteinIsoformStatus::from_xml_label` for XML `sequence/@type`, and add wildcard arms for `#[non_exhaustive]` `ProteinIsoformStatus`.
+- Attach `FrameworkCode::UniprotFeatureType` codings on `UniProtFeature.kind` via `UniprotFeatureTypeCode::from_xml_label` or `from_json_label`, leaving `codings` empty when either returns `None`, and handle `FrameworkCode::UniprotFeatureType` where matching `FrameworkCode`.
+
+**What ran and what didn't:**
+
+- Ran and passed: red-first tests before library edits (2 unchanged passed, 3 fails-first failed), focused protein/schema tests (138 passed), full real-file verification script, and every target of `make gate` on the merged tree: `check-reconciliation.py --merged` (856 public items, 0 problems), `check-fixture-provenance.py` (26 files), `make check-schema-majors` (3 pinned commits against 756 schemas), `unittest discover -s scripts` (50 tests), `cargo fmt --all --check`, `cargo clippy --workspace --all-targets --all-features --locked -- -D warnings`, `cargo test --workspace --all-features --locked` (including doctests), `check-macro-callers.py` (`basic`/`serde`/`schema`), `make check-public-schemas` (756 roots, 8,545 descriptions), `make check-crate-alone`, `make check-typescript` (`generate-typescript.py --check` and strict `tsc`), and `make check-dependencies` (`cargo-shear`, no issues).
+- Didn't run: single-shot `make gate` (each target ran in grouped passes) and downstream consumer builds.

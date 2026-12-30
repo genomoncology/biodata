@@ -301,6 +301,11 @@ type Def_FrameworkCode = {
   "code": Def_GenccClassificationCode;
   /** Selects which vocabulary defines the reported code. This branch uses `gencc_classification`. */
   "system": "gencc_classification";
+} | {
+  /** UniProtKB protein sequence feature type. */
+  "code": Def_UniprotFeatureTypeCode;
+  /** Selects which vocabulary defines the reported code. This branch uses `uniprot_feature_type`. */
+  "system": "uniprot_feature_type";
 };
 /** Gene-disease clinical validity classification code used by GenCC. */
 type Def_GenccClassificationCode = (
@@ -802,6 +807,81 @@ type Def_Term = {
 type Def_Text = string;
 /** A RefSeq (NM_, NR_, XM_, XR_) or Ensembl (ENST) transcript with or without its version, or an LRG transcript, which has no version. */
 type Def_TranscriptReference = string;
+/** Feature type code from UniProtKB's uniprot.xsd vocabulary. */
+type Def_UniprotFeatureTypeCode = (
+  /** Amino acid residue directly involved in catalysis. */
+  | "active_site"
+  /** Binding site for any chemical group, such as a ligand or metal ion. */
+  | "binding_site"
+  /** Extent of a polypeptide chain in the mature protein. */
+  | "chain"
+  /** Region predicted or shown to form a coiled-coil structure. */
+  | "coiled_coil_region"
+  /** Region enriched in a particular amino acid or group of amino acids. */
+  | "compositionally_biased_region"
+  /** Covalent linkage between amino acid residues within or between chains. */
+  | "cross_link"
+  /** Cysteine residues participating in an intrachain or interchain disulfide bond. */
+  | "disulfide_bond"
+  /** Position and type of a DNA-binding domain or region. */
+  | "dna_binding_region"
+  /** Position and type of a structural or functional protein domain. */
+  | "domain"
+  /** Residue carrying a covalently attached carbohydrate group. */
+  | "glycosylation_site"
+  /** Helical secondary structure region, such as an alpha, 3(10) or pi helix. */
+  | "helix"
+  /** Cleavage of the N-terminal initiator methionine residue. */
+  | "initiator_methionine"
+  /** Region located in a membrane without crossing it completely. */
+  | "intramembrane_region"
+  /** Residue carrying a covalently attached lipid group. */
+  | "lipid_moiety_binding_region"
+  /** Post-translationally modified amino acid residue other than glycosylation, lipidation or cross-linking. */
+  | "modified_residue"
+  /** Site experimentally mutated to test its effect on biological properties. */
+  | "mutagenesis_site"
+  /** Discontinuity where two adjacent residues in the sequence are not actually contiguous. */
+  | "non_consecutive_residues"
+  /** Occurrence of a non-standard amino acid such as selenocysteine or pyrrolysine. */
+  | "non_standard_amino_acid"
+  /** Sequence end that is incomplete rather than the true N- or C-terminus. */
+  | "non_terminal_residue"
+  /** Extent of an active peptide released from a precursor protein. */
+  | "peptide"
+  /** Part of a protein cleaved during maturation or activation. */
+  | "propeptide"
+  /** Region of biological interest that does not fit a more specific feature type. */
+  | "region_of_interest"
+  /** Repeated sequence motif or repeated domain. */
+  | "repeat"
+  /** Sequence difference reported between independent sources for the same protein. */
+  | "sequence_conflict"
+  /** Natural sequence variation in the protein. */
+  | "sequence_variant"
+  /** Short conserved sequence motif of biological interest. */
+  | "short_sequence_motif"
+  /** N-terminal sequence targeting the protein for secretion or translocation. */
+  | "signal_peptide"
+  /** Interesting single residue or short site not covered by a more specific feature type. */
+  | "site"
+  /** Sequence difference produced by alternative splicing, promoter usage or initiation. */
+  | "splice_variant"
+  /** Beta strand secondary structure region. */
+  | "strand"
+  /** Non-membrane region of a membrane-spanning protein, such as cytoplasmic or extracellular. */
+  | "topological_domain"
+  /** Sequence targeting the protein to an organelle such as a mitochondrion or plastid. */
+  | "transit_peptide"
+  /** Extent of a membrane-spanning region. */
+  | "transmembrane_region"
+  /** Hydrogen-bonded turn secondary structure region. */
+  | "turn"
+  /** Region where the reported amino acid sequence is uncertain. */
+  | "unsure_residue"
+  /** Position and type of a zinc finger region. */
+  | "zinc_finger_region"
+);
 /** Published variant-level identifiers, with each identifier's level retained. */
 type Def_VariantId = string;
 /**  A ClinVar variation accession, possibly a haplotype or compound. */

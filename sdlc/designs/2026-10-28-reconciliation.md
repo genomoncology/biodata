@@ -1124,6 +1124,7 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `is_delins` in `src/sequence.rs` | Ticket 0108: whether trimming equal flanks via `trim_flanks` leaves bases on both sides and not one on each. |
 | `Program` in `src/annotation.rs` | Ticket 0107, growable: a program's name and version when a record was computed rather than attributed to a publisher. |
 | `ProteinState` in `src/annotation.rs` | Ticket 0107, frozen: whether a program predicted a protein change (`known`), could not determine it (`unknown`), had none to name (`absent`), or refused with its own code (`refused`). |
+| `UniprotFeatureTypeCode` in `src/coding/vocab.rs` | Ticket 0114, extension point: UniProtKB's 36 `featureType/@type` values from `uniprot.xsd`. |
 
 ## Approved author namespace removal
 

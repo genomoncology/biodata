@@ -1,0 +1,7 @@
+{
+  "$id": "biodata.uniprot-isoform-status/2",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Native publisher vocabulary; new values are retained unchanged. Known values: Displayed; Described; External; Not described; ",
+  "title": "ProteinIsoformStatus",
+  "type": "string"
+}

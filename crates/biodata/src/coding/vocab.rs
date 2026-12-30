@@ -396,3 +396,94 @@ impl schemars::JsonSchema for ClinvarClassificationCode {
         schemars::json_schema!({"type":"string","enum":["germline","somatic_clinical_impact","oncogenicity"]})
     }
 }
+
+macro_rules! uniprot_feature_types {
+    ($name:ident, $doc:literal { $($(#[doc = $variant_doc:literal])+ $variant:ident => ($code:literal, $xml:literal, $json:literal)),+ $(,)? }) => {
+        codes!($name, $doc { $($(#[doc = $variant_doc])+ $variant => $code),+ });
+        impl $name {
+            /// Map an exact `uniprot.xsd` `featureType/@type` XML label to its checked code.
+            pub fn from_xml_label(label: &str) -> Option<Self> {
+                match label { $($xml => Some(Self::$variant),)+ _ => None }
+            }
+            /// Map an exact UniProt REST JSON feature `type` label to its checked code.
+            pub fn from_json_label(label: &str) -> Option<Self> {
+                match label { $($json => Some(Self::$variant),)+ _ => None }
+            }
+        }
+    };
+}
+
+uniprot_feature_types!(UniprotFeatureTypeCode, "Feature type code from UniProtKB's uniprot.xsd vocabulary." {
+    /// Amino acid residue directly involved in catalysis.
+    ActiveSite => ("active_site", "active site", "Active site"),
+    /// Binding site for any chemical group, such as a ligand or metal ion.
+    BindingSite => ("binding_site", "binding site", "Binding site"),
+    /// Extent of a polypeptide chain in the mature protein.
+    Chain => ("chain", "chain", "Chain"),
+    /// Region predicted or shown to form a coiled-coil structure.
+    CoiledCoilRegion => ("coiled_coil_region", "coiled-coil region", "Coiled coil"),
+    /// Region enriched in a particular amino acid or group of amino acids.
+    CompositionallyBiasedRegion => ("compositionally_biased_region", "compositionally biased region", "Compositional bias"),
+    /// Covalent linkage between amino acid residues within or between chains.
+    CrossLink => ("cross_link", "cross-link", "Cross-link"),
+    /// Cysteine residues participating in an intrachain or interchain disulfide bond.
+    DisulfideBond => ("disulfide_bond", "disulfide bond", "Disulfide bond"),
+    /// Position and type of a DNA-binding domain or region.
+    DnaBindingRegion => ("dna_binding_region", "DNA-binding region", "DNA binding"),
+    /// Position and type of a structural or functional protein domain.
+    Domain => ("domain", "domain", "Domain"),
+    /// Residue carrying a covalently attached carbohydrate group.
+    GlycosylationSite => ("glycosylation_site", "glycosylation site", "Glycosylation"),
+    /// Helical secondary structure region, such as an alpha, 3(10) or pi helix.
+    Helix => ("helix", "helix", "Helix"),
+    /// Cleavage of the N-terminal initiator methionine residue.
+    InitiatorMethionine => ("initiator_methionine", "initiator methionine", "Initiator methionine"),
+    /// Region located in a membrane without crossing it completely.
+    IntramembraneRegion => ("intramembrane_region", "intramembrane region", "Intramembrane"),
+    /// Residue carrying a covalently attached lipid group.
+    LipidMoietyBindingRegion => ("lipid_moiety_binding_region", "lipid moiety-binding region", "Lipidation"),
+    /// Post-translationally modified amino acid residue other than glycosylation, lipidation or cross-linking.
+    ModifiedResidue => ("modified_residue", "modified residue", "Modified residue"),
+    /// Site experimentally mutated to test its effect on biological properties.
+    MutagenesisSite => ("mutagenesis_site", "mutagenesis site", "Mutagenesis"),
+    /// Discontinuity where two adjacent residues in the sequence are not actually contiguous.
+    NonConsecutiveResidues => ("non_consecutive_residues", "non-consecutive residues", "Non-adjacent residues"),
+    /// Occurrence of a non-standard amino acid such as selenocysteine or pyrrolysine.
+    NonStandardAminoAcid => ("non_standard_amino_acid", "non-standard amino acid", "Non-standard residue"),
+    /// Sequence end that is incomplete rather than the true N- or C-terminus.
+    NonTerminalResidue => ("non_terminal_residue", "non-terminal residue", "Non-terminal residue"),
+    /// Extent of an active peptide released from a precursor protein.
+    Peptide => ("peptide", "peptide", "Peptide"),
+    /// Part of a protein cleaved during maturation or activation.
+    Propeptide => ("propeptide", "propeptide", "Propeptide"),
+    /// Region of biological interest that does not fit a more specific feature type.
+    RegionOfInterest => ("region_of_interest", "region of interest", "Region"),
+    /// Repeated sequence motif or repeated domain.
+    Repeat => ("repeat", "repeat", "Repeat"),
+    /// Sequence difference reported between independent sources for the same protein.
+    SequenceConflict => ("sequence_conflict", "sequence conflict", "Sequence conflict"),
+    /// Natural sequence variation in the protein.
+    SequenceVariant => ("sequence_variant", "sequence variant", "Natural variant"),
+    /// Short conserved sequence motif of biological interest.
+    ShortSequenceMotif => ("short_sequence_motif", "short sequence motif", "Motif"),
+    /// N-terminal sequence targeting the protein for secretion or translocation.
+    SignalPeptide => ("signal_peptide", "signal peptide", "Signal"),
+    /// Interesting single residue or short site not covered by a more specific feature type.
+    Site => ("site", "site", "Site"),
+    /// Sequence difference produced by alternative splicing, promoter usage or initiation.
+    SpliceVariant => ("splice_variant", "splice variant", "Alternative sequence"),
+    /// Beta strand secondary structure region.
+    Strand => ("strand", "strand", "Beta strand"),
+    /// Non-membrane region of a membrane-spanning protein, such as cytoplasmic or extracellular.
+    TopologicalDomain => ("topological_domain", "topological domain", "Topological domain"),
+    /// Sequence targeting the protein to an organelle such as a mitochondrion or plastid.
+    TransitPeptide => ("transit_peptide", "transit peptide", "Transit peptide"),
+    /// Extent of a membrane-spanning region.
+    TransmembraneRegion => ("transmembrane_region", "transmembrane region", "Transmembrane"),
+    /// Hydrogen-bonded turn secondary structure region.
+    Turn => ("turn", "turn", "Turn"),
+    /// Region where the reported amino acid sequence is uncertain.
+    UnsureResidue => ("unsure_residue", "unsure residue", "Sequence uncertainty"),
+    /// Position and type of a zinc finger region.
+    ZincFingerRegion => ("zinc_finger_region", "zinc finger region", "Zinc finger"),
+});

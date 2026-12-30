@@ -502,6 +502,25 @@
             "code"
           ],
           "type": "object"
+        },
+        {
+          "description": "UniProtKB protein sequence feature type.",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/UniprotFeatureTypeCode",
+              "description": "UniProtKB protein sequence feature type."
+            },
+            "system": {
+              "const": "uniprot_feature_type",
+              "description": "Selects which vocabulary defines the reported code. This branch uses `uniprot_feature_type`.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "system",
+            "code"
+          ],
+          "type": "object"
         }
       ]
     },
@@ -676,6 +695,86 @@
       "minLength": 1,
       "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
       "type": "string"
+    },
+    "UniprotFeatureTypeCode": {
+      "description": "Feature type code from UniProtKB's uniprot.xsd vocabulary.",
+      "enum": [
+        "active_site",
+        "binding_site",
+        "chain",
+        "coiled_coil_region",
+        "compositionally_biased_region",
+        "cross_link",
+        "disulfide_bond",
+        "dna_binding_region",
+        "domain",
+        "glycosylation_site",
+        "helix",
+        "initiator_methionine",
+        "intramembrane_region",
+        "lipid_moiety_binding_region",
+        "modified_residue",
+        "mutagenesis_site",
+        "non_consecutive_residues",
+        "non_standard_amino_acid",
+        "non_terminal_residue",
+        "peptide",
+        "propeptide",
+        "region_of_interest",
+        "repeat",
+        "sequence_conflict",
+        "sequence_variant",
+        "short_sequence_motif",
+        "signal_peptide",
+        "site",
+        "splice_variant",
+        "strand",
+        "topological_domain",
+        "transit_peptide",
+        "transmembrane_region",
+        "turn",
+        "unsure_residue",
+        "zinc_finger_region"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "Amino acid residue directly involved in catalysis.",
+        "Binding site for any chemical group, such as a ligand or metal ion.",
+        "Extent of a polypeptide chain in the mature protein.",
+        "Region predicted or shown to form a coiled-coil structure.",
+        "Region enriched in a particular amino acid or group of amino acids.",
+        "Covalent linkage between amino acid residues within or between chains.",
+        "Cysteine residues participating in an intrachain or interchain disulfide bond.",
+        "Position and type of a DNA-binding domain or region.",
+        "Position and type of a structural or functional protein domain.",
+        "Residue carrying a covalently attached carbohydrate group.",
+        "Helical secondary structure region, such as an alpha, 3(10) or pi helix.",
+        "Cleavage of the N-terminal initiator methionine residue.",
+        "Region located in a membrane without crossing it completely.",
+        "Residue carrying a covalently attached lipid group.",
+        "Post-translationally modified amino acid residue other than glycosylation, lipidation or cross-linking.",
+        "Site experimentally mutated to test its effect on biological properties.",
+        "Discontinuity where two adjacent residues in the sequence are not actually contiguous.",
+        "Occurrence of a non-standard amino acid such as selenocysteine or pyrrolysine.",
+        "Sequence end that is incomplete rather than the true N- or C-terminus.",
+        "Extent of an active peptide released from a precursor protein.",
+        "Part of a protein cleaved during maturation or activation.",
+        "Region of biological interest that does not fit a more specific feature type.",
+        "Repeated sequence motif or repeated domain.",
+        "Sequence difference reported between independent sources for the same protein.",
+        "Natural sequence variation in the protein.",
+        "Short conserved sequence motif of biological interest.",
+        "N-terminal sequence targeting the protein for secretion or translocation.",
+        "Interesting single residue or short site not covered by a more specific feature type.",
+        "Sequence difference produced by alternative splicing, promoter usage or initiation.",
+        "Beta strand secondary structure region.",
+        "Non-membrane region of a membrane-spanning protein, such as cytoplasmic or extracellular.",
+        "Sequence targeting the protein to an organelle such as a mitochondrion or plastid.",
+        "Extent of a membrane-spanning region.",
+        "Hydrogen-bonded turn secondary structure region.",
+        "Region where the reported amino acid sequence is uncertain.",
+        "Position and type of a zinc finger region."
+      ]
     }
   },
   "$id": "biodata.clin-gen-dosage-assessment/1",

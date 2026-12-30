@@ -4,7 +4,7 @@ pub use vocab::{
     AcmgAmp2015Code, AmpAscoCap2017LevelCode, AmpAscoCap2017TierCode, CivicEvidenceLevelCode,
     ClingenCgcVicc2022Code, ClingenDosageScoreCode, ClingenGeneValidity2017Code,
     ClingenLowPenetrance2024Code, ClinvarClassificationCode, GenccClassificationCode,
-    HpoInheritanceCode, OncokbLevelCode, OncokbOncogenicityCode,
+    HpoInheritanceCode, OncokbLevelCode, OncokbOncogenicityCode, UniprotFeatureTypeCode,
 };
 
 use crate::{EditKind, SoTerm};
@@ -74,6 +74,7 @@ impl crate::FrameworkCode {
             Self::ClingenGeneValidity2017(_) => "clingen_gene_validity_2017",
             Self::ClingenDosageScore(_) => "clingen_dosage_score",
             Self::GenccClassification(_) => "gencc_classification",
+            Self::UniprotFeatureType(_) => "uniprot_feature_type",
         }
     }
 
@@ -96,6 +97,7 @@ impl crate::FrameworkCode {
             Self::ClingenGeneValidity2017(value) => value.code(),
             Self::ClingenDosageScore(value) => value.code(),
             Self::GenccClassification(value) => value.code(),
+            Self::UniprotFeatureType(value) => value.code(),
         }
     }
 
@@ -145,6 +147,9 @@ impl crate::FrameworkCode {
             ),
             "gencc_classification" => Self::GenccClassification(
                 GenccClassificationCode::from_code(code).ok_or(CodingError)?,
+            ),
+            "uniprot_feature_type" => Self::UniprotFeatureType(
+                UniprotFeatureTypeCode::from_code(code).ok_or(CodingError)?,
             ),
             _ => return Err(CodingError),
         };

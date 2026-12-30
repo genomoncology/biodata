@@ -58,6 +58,9 @@ pub enum FrameworkCode {
     /// GenCC assessment of the evidence linking a gene to a condition.
     #[cfg_attr(feature = "serde", serde(rename = "gencc_classification"))]
     GenccClassification(crate::GenccClassificationCode),
+    /// UniProtKB protein sequence feature type.
+    #[cfg_attr(feature = "serde", serde(rename = "uniprot_feature_type"))]
+    UniprotFeatureType(crate::UniprotFeatureTypeCode),
 }
 }
 

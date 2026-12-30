@@ -23,7 +23,7 @@ crate::wire_enum! {
         OneBasedInclusive => "one_based_inclusive"
     }
 }
-crate::wire_enum! {
+crate::native_enum! {
     /// How UniProt identifies a sequence for an alternative isoform.
     ProteinIsoformStatus {
         /// The isoform uses the main sequence displayed in the UniProt entry.
@@ -31,7 +31,22 @@ crate::wire_enum! {
         /// UniProt describes this sequence through alternative sequence features.
         Described => "Described",
         /// UniProt refers to an external sequence entry for this isoform.
-        External => "External"
+        External => "External",
+        /// UniProt names the isoform without describing its sequence difference.
+        NotDescribed => "Not described",
+    }
+}
+
+impl ProteinIsoformStatus {
+    /// Map a UniProtKB XML `isoform/sequence/@type` spelling, keeping any future status verbatim.
+    pub fn from_xml_label(label: &str) -> Self {
+        match label {
+            "displayed" => Self::Displayed,
+            "described" => Self::Described,
+            "external" => Self::External,
+            "not described" => Self::NotDescribed,
+            other => Self::Unknown(other.into()),
+        }
     }
 }
 crate::wire_enum! {

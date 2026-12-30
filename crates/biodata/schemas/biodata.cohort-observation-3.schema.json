@@ -714,6 +714,25 @@
             "code"
           ],
           "type": "object"
+        },
+        {
+          "description": "UniProtKB protein sequence feature type.",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/UniprotFeatureTypeCode",
+              "description": "UniProtKB protein sequence feature type."
+            },
+            "system": {
+              "const": "uniprot_feature_type",
+              "description": "Selects which vocabulary defines the reported code. This branch uses `uniprot_feature_type`.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "system",
+            "code"
+          ],
+          "type": "object"
         }
       ]
     },
@@ -1268,6 +1287,86 @@
       "description": "A RefSeq (NM_, NR_, XM_, XR_) or Ensembl (ENST) transcript with or without its version, or an LRG transcript, which has no version.",
       "pattern": "^(?:(?:N[MR]|X[MR])_(?:[0-9]{6}|(?!000)[0-9]{9})(?:\\.(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0}))?|ENST[0-9]{11}(?:\\.(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0}))?|LRG_0*(?:0|(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0}))t0*(?:0|(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})))$",
       "type": "string"
+    },
+    "UniprotFeatureTypeCode": {
+      "description": "Feature type code from UniProtKB's uniprot.xsd vocabulary.",
+      "enum": [
+        "active_site",
+        "binding_site",
+        "chain",
+        "coiled_coil_region",
+        "compositionally_biased_region",
+        "cross_link",
+        "disulfide_bond",
+        "dna_binding_region",
+        "domain",
+        "glycosylation_site",
+        "helix",
+        "initiator_methionine",
+        "intramembrane_region",
+        "lipid_moiety_binding_region",
+        "modified_residue",
+        "mutagenesis_site",
+        "non_consecutive_residues",
+        "non_standard_amino_acid",
+        "non_terminal_residue",
+        "peptide",
+        "propeptide",
+        "region_of_interest",
+        "repeat",
+        "sequence_conflict",
+        "sequence_variant",
+        "short_sequence_motif",
+        "signal_peptide",
+        "site",
+        "splice_variant",
+        "strand",
+        "topological_domain",
+        "transit_peptide",
+        "transmembrane_region",
+        "turn",
+        "unsure_residue",
+        "zinc_finger_region"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "Amino acid residue directly involved in catalysis.",
+        "Binding site for any chemical group, such as a ligand or metal ion.",
+        "Extent of a polypeptide chain in the mature protein.",
+        "Region predicted or shown to form a coiled-coil structure.",
+        "Region enriched in a particular amino acid or group of amino acids.",
+        "Covalent linkage between amino acid residues within or between chains.",
+        "Cysteine residues participating in an intrachain or interchain disulfide bond.",
+        "Position and type of a DNA-binding domain or region.",
+        "Position and type of a structural or functional protein domain.",
+        "Residue carrying a covalently attached carbohydrate group.",
+        "Helical secondary structure region, such as an alpha, 3(10) or pi helix.",
+        "Cleavage of the N-terminal initiator methionine residue.",
+        "Region located in a membrane without crossing it completely.",
+        "Residue carrying a covalently attached lipid group.",
+        "Post-translationally modified amino acid residue other than glycosylation, lipidation or cross-linking.",
+        "Site experimentally mutated to test its effect on biological properties.",
+        "Discontinuity where two adjacent residues in the sequence are not actually contiguous.",
+        "Occurrence of a non-standard amino acid such as selenocysteine or pyrrolysine.",
+        "Sequence end that is incomplete rather than the true N- or C-terminus.",
+        "Extent of an active peptide released from a precursor protein.",
+        "Part of a protein cleaved during maturation or activation.",
+        "Region of biological interest that does not fit a more specific feature type.",
+        "Repeated sequence motif or repeated domain.",
+        "Sequence difference reported between independent sources for the same protein.",
+        "Natural sequence variation in the protein.",
+        "Short conserved sequence motif of biological interest.",
+        "N-terminal sequence targeting the protein for secretion or translocation.",
+        "Interesting single residue or short site not covered by a more specific feature type.",
+        "Sequence difference produced by alternative splicing, promoter usage or initiation.",
+        "Beta strand secondary structure region.",
+        "Non-membrane region of a membrane-spanning protein, such as cytoplasmic or extracellular.",
+        "Sequence targeting the protein to an organelle such as a mitochondrion or plastid.",
+        "Extent of a membrane-spanning region.",
+        "Hydrogen-bonded turn secondary structure region.",
+        "Region where the reported amino acid sequence is uncertain.",
+        "Position and type of a zinc finger region."
+      ]
     },
     "VariantId": {
       "description": "Published variant-level identifiers, with each identifier's level retained.",

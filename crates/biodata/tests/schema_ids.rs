@@ -331,6 +331,7 @@ fn schema_group_gene_sections() -> BTreeMap<&'static str, serde_json::Value> {
         RnaAbundance,
         RnaUnit,
         TissueNtpm,
+        UniprotFeatureTypeCode,
         WithdrawnGene,
     )
 }

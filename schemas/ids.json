@@ -2287,7 +2287,7 @@
     "schema_name": "ProteinIsoformTranscript",
     "type": "ProteinIsoformTranscript"
   },
-  "biodata.protein-isoform/1": {
+  "biodata.protein-isoform/2": {
     "schema_name": "ProteinIsoform",
     "type": "ProteinIsoform"
   },
@@ -2911,11 +2911,15 @@
     "schema_name": "UniProtAcc",
     "type": "UniProtAcc"
   },
+  "biodata.uniprot-feature-type-code/1": {
+    "schema_name": "UniprotFeatureTypeCode",
+    "type": "UniprotFeatureTypeCode"
+  },
   "biodata.uniprot-feature/3": {
     "schema_name": "UniProtFeature",
     "type": "UniProtFeature"
   },
-  "biodata.uniprot-isoform-status/1": {
+  "biodata.uniprot-isoform-status/2": {
     "schema_name": "ProteinIsoformStatus",
     "type": "ProteinIsoformStatus"
   },

@@ -1,12 +1,7 @@
 {
   "$defs": {
     "ProteinIsoformStatus": {
-      "description": "How UniProt identifies a sequence for an alternative isoform.",
-      "enum": [
-        "Displayed",
-        "Described",
-        "External"
-      ],
+      "description": "Native publisher vocabulary; new values are retained unchanged. Known values: Displayed; Described; External; Not described; ",
       "type": "string"
     },
     "ProteinIsoformTranscript": {
@@ -66,7 +61,7 @@
       "type": "string"
     }
   },
-  "$id": "biodata.protein-isoform/1",
+  "$id": "biodata.protein-isoform/2",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "One source alternative-product row; all stated identifiers stay together.",
   "properties": {
@@ -123,13 +118,6 @@
         "$ref": "#/$defs/ProteinIsoformTranscript"
       },
       "type": "array"
-    },
-    "unlisted_sequence_status": {
-      "description": "Sequence status outside the listed statuses, kept as the source wrote it while\nsequence_status stays empty.",
-      "type": [
-        "string",
-        "null"
-      ]
     }
   },
   "required": [
