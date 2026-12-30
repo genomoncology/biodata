@@ -260,8 +260,8 @@ fn uniprot_feature_retains_sequence_and_uncertain_bounds() {
     let mut feature = UniProtFeature::new(
         protein.clone(),
         UncertainSpan0::new(
-            Bound::new(None, Some(10)).unwrap(),
-            Bound::new(Some(10), None).unwrap(),
+            Some(Bound::new(None, Some(10)).unwrap()),
+            Some(Bound::new(Some(10), None).unwrap()),
         )
         .unwrap(),
         Term::new(Text::new("domain").unwrap()),
@@ -271,7 +271,7 @@ fn uniprot_feature_retains_sequence_and_uncertain_bounds() {
     feature.original = Some(AminoAcids::new("V").unwrap());
     feature.alternative = vec![AminoAcids::new("E").unwrap()];
     feature.evidence = vec![Text::new("ECO:0000269").unwrap()];
-    assert_eq!(feature.span.start().max(), Some(10));
+    assert_eq!(feature.span.start().and_then(Bound::max), Some(10));
     assert_eq!(feature.kind.label.as_str(), "domain");
     assert_eq!(feature.evidence[0].as_str(), "ECO:0000269");
     assert_eq!(feature.protein.as_str(), "P15056-2");

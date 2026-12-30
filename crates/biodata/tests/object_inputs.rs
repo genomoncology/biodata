@@ -124,8 +124,8 @@ witness!(
 witness!(
     uncertain_span,
     biodata::UncertainSpan0,
-    json!({"start":{"min":0,"max":0},"end":{"min":1,"max":1}}),
-    ["start", "end"]
+    json!({"start":{"min":0,"max":0},"end":{"min":1,"max":1},"start_approximate":true,"end_approximate":true}),
+    ["start", "end", "start_approximate", "end_approximate"]
 );
 witness!(
     symbol_gene,

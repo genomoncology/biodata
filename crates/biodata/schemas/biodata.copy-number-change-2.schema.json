@@ -41,6 +41,30 @@
       },
       "type": "object"
     },
+    "CopyChange": {
+      "description": "Relative copy change, using the VRS CopyChange EFO terms.",
+      "enum": [
+        "complete_genomic_loss",
+        "high_level_loss",
+        "low_level_loss",
+        "loss",
+        "regional_base_ploidy",
+        "gain",
+        "low_level_gain",
+        "high_level_gain"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "The source reports no copies of the region.",
+        "Source calls a high-level loss.",
+        "Source calls a low-level loss.",
+        "Source calls a loss without a level.",
+        "Source states the region's base ploidy.",
+        "Source calls a gain without a level.",
+        "Source calls a low-level gain.",
+        "Source calls a high-level gain."
+      ]
+    },
     "UncertainLocation": {
       "additionalProperties": false,
       "description": "A partial span on its source sequence accession.",
@@ -61,42 +85,72 @@
       "type": "object"
     },
     "UncertainSpan0": {
+      "anyOf": [
+        {
+          "required": [
+            "start"
+          ]
+        },
+        {
+          "required": [
+            "end"
+          ]
+        }
+      ],
       "description": "Zero-based interbase span retaining uncertain boundary ranges.",
       "properties": {
         "end": {
-          "$ref": "#/$defs/Bound",
-          "description": "Range for the excluded end boundary in zero-based interbase coordinates."
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Bound"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Range for the excluded end boundary in zero-based interbase coordinates, when known."
+        },
+        "end_approximate": {
+          "description": "Whether the stated single-point end boundary is marked uncertain by the source.",
+          "type": "boolean"
         },
         "start": {
-          "$ref": "#/$defs/Bound",
-          "description": "Range for the included start boundary in zero-based interbase coordinates."
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Bound"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Range for the included start boundary in zero-based interbase coordinates, when known."
+        },
+        "start_approximate": {
+          "description": "Whether the stated single-point start boundary is marked uncertain by the source.",
+          "type": "boolean"
         }
       },
-      "required": [
-        "start",
-        "end"
-      ],
       "type": "object"
     }
   },
-  "$id": "biodata.copy-number-count/1",
+  "$id": "biodata.copy-number-change/2",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
-  "description": "An absolute copy count for a source-stated sequence location.",
+  "description": "A copy change relative to baseline ploidy, as the source states it.",
   "properties": {
-    "copies": {
-      "$ref": "#/$defs/Bound",
-      "description": "Absolute number of copies, possibly bounded."
+    "copy_change": {
+      "$ref": "#/$defs/CopyChange",
+      "description": "Source-stated relative change."
     },
     "location": {
       "$ref": "#/$defs/UncertainLocation",
-      "description": "The sequence and possibly uncertain span being counted."
+      "description": "The sequence and possibly uncertain span."
     }
   },
   "required": [
     "location",
-    "copies"
+    "copy_change"
   ],
-  "title": "CopyNumberCount",
+  "title": "CopyNumberChange",
   "type": "object"
 }

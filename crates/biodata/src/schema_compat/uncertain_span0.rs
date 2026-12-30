@@ -7,21 +7,51 @@ impl JsonSchema for crate::UncertainSpan0 {
     fn json_schema(generator: &mut SchemaGenerator) -> Schema {
         let _ = generator.subschema_for::<crate::Bound>();
         schemars::json_schema!({
+          "anyOf": [
+            {
+              "required": [
+                "start"
+              ]
+            },
+            {
+              "required": [
+                "end"
+              ]
+            }
+          ],
           "description": "Zero-based interbase span retaining uncertain boundary ranges.",
           "properties": {
             "end": {
-              "description": "Range for the excluded end boundary in zero-based interbase coordinates.",
-              "$ref": "#/$defs/Bound"
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bound"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Range for the excluded end boundary in zero-based interbase coordinates, when known."
+            },
+            "end_approximate": {
+              "description": "Whether the stated single-point end boundary is marked uncertain by the source.",
+              "type": "boolean"
             },
             "start": {
-              "description": "Range for the included start boundary in zero-based interbase coordinates.",
-              "$ref": "#/$defs/Bound"
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bound"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Range for the included start boundary in zero-based interbase coordinates, when known."
+            },
+            "start_approximate": {
+              "description": "Whether the stated single-point start boundary is marked uncertain by the source.",
+              "type": "boolean"
             }
           },
-          "required": [
-            "start",
-            "end"
-          ],
           "type": "object"
         })
     }

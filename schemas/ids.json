@@ -687,11 +687,11 @@
     "schema_name": "CopyChange",
     "type": "CopyChange"
   },
-  "biodata.copy-number-change/1": {
+  "biodata.copy-number-change/2": {
     "schema_name": "CopyNumberChange",
     "type": "CopyNumberChange"
   },
-  "biodata.copy-number-count/1": {
+  "biodata.copy-number-count/2": {
     "schema_name": "CopyNumberCount",
     "type": "CopyNumberCount"
   },
@@ -1603,11 +1603,11 @@
     "schema_name": "InteractionEvidence",
     "type": "InteractionEvidence"
   },
-  "biodata.interpro-domain-location/1": {
+  "biodata.interpro-domain-location/2": {
     "schema_name": "ProteinDomainLocation",
     "type": "ProteinDomainLocation"
   },
-  "biodata.interpro-domain-match/2": {
+  "biodata.interpro-domain-match/3": {
     "schema_name": "ProteinDomainMatch",
     "type": "ProteinDomainMatch"
   },
@@ -2251,7 +2251,7 @@
     "schema_name": "ProteinDisease",
     "type": "ProteinDisease"
   },
-  "biodata.protein-domain-fragment/1": {
+  "biodata.protein-domain-fragment/2": {
     "schema_name": "ProteinDomainFragment",
     "type": "ProteinDomainFragment"
   },
@@ -2259,7 +2259,7 @@
     "schema_name": "ProteinEvidence",
     "type": "ProteinEvidence"
   },
-  "biodata.protein-feature/3": {
+  "biodata.protein-feature/4": {
     "schema_name": "ProteinFeature",
     "type": "ProteinFeature"
   },
@@ -2879,11 +2879,11 @@
     "schema_name": "TrialStructuredEligibility",
     "type": "TrialStructuredEligibility"
   },
-  "biodata.uncertain-location/1": {
+  "biodata.uncertain-location/2": {
     "schema_name": "UncertainLocation",
     "type": "UncertainLocation"
   },
-  "biodata.uncertain-span0/1": {
+  "biodata.uncertain-span0/2": {
     "schema_name": "UncertainSpan0",
     "type": "UncertainSpan0"
   },
@@ -2899,7 +2899,7 @@
     "schema_name": "UniProtAcc",
     "type": "UniProtAcc"
   },
-  "biodata.uniprot-feature/2": {
+  "biodata.uniprot-feature/3": {
     "schema_name": "UniProtFeature",
     "type": "UniProtFeature"
   },

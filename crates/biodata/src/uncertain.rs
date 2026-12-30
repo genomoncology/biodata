@@ -41,17 +41,37 @@ impl Bound {
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(try_from = "UncertainSpanFields"))]
 pub struct UncertainSpan0 {
-    start: Bound,
-    end: Bound,
+    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+    start: Option<Bound>,
+    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+    end: Option<Bound>,
+    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "std::ops::Not::not"))]
+    start_approximate: bool,
+    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "std::ops::Not::not"))]
+    end_approximate: bool,
 }
 
 impl UncertainSpan0 {
     /// Convert one-based inclusive source bounds without collapsing uncertainty.
-    pub fn from_inclusive(start: Bound, end: Bound) -> Result<Self, CoordinateError> {
-        if [start.min(), start.max(), end.min(), end.max()].contains(&Some(0)) {
+    pub fn from_inclusive(
+        start: Option<Bound>,
+        end: Option<Bound>,
+    ) -> Result<Self, CoordinateError> {
+        if [
+            start.and_then(Bound::min),
+            start.and_then(Bound::max),
+            end.and_then(Bound::min),
+            end.and_then(Bound::max),
+        ]
+        .contains(&Some(0))
+        {
             return Err(CoordinateError::ZeroPosition);
         }
-        if start.min().zip(end.max()).is_some_and(|(a, b)| a > b) {
+        if start
+            .and_then(Bound::min)
+            .zip(end.and_then(Bound::max))
+            .is_some_and(|(a, b)| a > b)
+        {
             return Err(CoordinateError::ReversedBounds);
         }
         let preceding = |bound: Option<u32>| {
@@ -59,28 +79,68 @@ impl UncertainSpan0 {
                 .map(|value| value.checked_sub(1).ok_or(CoordinateError::ZeroPosition))
                 .transpose()
         };
-        Self::new(
-            Bound::new(preceding(start.min())?, preceding(start.max())?)?,
-            end,
-        )
+        let start = start
+            .map(|bound| Bound::new(preceding(bound.min())?, preceding(bound.max())?))
+            .transpose()?;
+        Self::new(start, end)
     }
 
-    /// Refuse a span whose start must follow its end.
-    pub fn new(start: Bound, end: Bound) -> Result<Self, CoordinateError> {
-        if start.min().zip(end.max()).is_some_and(|(a, b)| a > b) {
+    /// Refuse an empty span or one whose start must follow its end.
+    pub fn new(start: Option<Bound>, end: Option<Bound>) -> Result<Self, CoordinateError> {
+        if start.is_none() && end.is_none() {
+            return Err(CoordinateError::EmptySpan);
+        }
+        if start
+            .and_then(Bound::min)
+            .zip(end.and_then(Bound::max))
+            .is_some_and(|(a, b)| a > b)
+        {
             return Err(CoordinateError::ReversedBounds);
         }
-        Ok(Self { start, end })
+        Ok(Self {
+            start,
+            end,
+            start_approximate: false,
+            end_approximate: false,
+        })
     }
 
-    /// Start boundary range.
-    pub const fn start(self) -> Bound {
+    /// Mark exact point boundaries as approximate while refusing unknown, one-sided or ranged ends.
+    pub fn with_approximate(
+        mut self,
+        start_approximate: bool,
+        end_approximate: bool,
+    ) -> Result<Self, CoordinateError> {
+        let is_point = |bound: Option<Bound>| {
+            bound.is_some_and(|b| matches!((b.min(), b.max()), (Some(a), Some(c)) if a == c))
+        };
+        if (start_approximate && !is_point(self.start)) || (end_approximate && !is_point(self.end))
+        {
+            return Err(CoordinateError::ApproximateNotPoint);
+        }
+        self.start_approximate = start_approximate;
+        self.end_approximate = end_approximate;
+        Ok(self)
+    }
+
+    /// Start boundary range, when known.
+    pub const fn start(self) -> Option<Bound> {
         self.start
     }
 
-    /// End boundary range.
-    pub const fn end(self) -> Bound {
+    /// End boundary range, when known.
+    pub const fn end(self) -> Option<Bound> {
         self.end
+    }
+
+    /// Whether the stated single-point start boundary is marked uncertain.
+    pub const fn start_approximate(self) -> bool {
+        self.start_approximate
+    }
+
+    /// Whether the stated single-point end boundary is marked uncertain.
+    pub const fn end_approximate(self) -> bool {
+        self.end_approximate
     }
 }
 
@@ -134,10 +194,16 @@ impl TryFrom<BoundFields> for Bound {
 }
 
 #[cfg(feature = "serde")]
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", derive(serde::Deserialize))]
 struct UncertainSpanFields {
-    start: Bound,
-    end: Bound,
+    #[cfg_attr(feature = "serde", serde(default))]
+    start: Option<Bound>,
+    #[cfg_attr(feature = "serde", serde(default))]
+    end: Option<Bound>,
+    #[cfg_attr(feature = "serde", serde(default))]
+    start_approximate: bool,
+    #[cfg_attr(feature = "serde", serde(default))]
+    end_approximate: bool,
 }
 
 #[cfg(feature = "serde")]
@@ -145,7 +211,8 @@ impl TryFrom<UncertainSpanFields> for UncertainSpan0 {
     type Error = CoordinateError;
 
     fn try_from(fields: UncertainSpanFields) -> Result<Self, Self::Error> {
-        Self::new(fields.start, fields.end)
+        Self::new(fields.start, fields.end)?
+            .with_approximate(fields.start_approximate, fields.end_approximate)
     }
 }
 

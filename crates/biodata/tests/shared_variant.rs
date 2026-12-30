@@ -9,7 +9,7 @@ fn uncertain_boundaries_keep_partial_ranges_and_refuse_reversed_spans() {
 
     let start = Bound::new(Some(9), Some(11)).unwrap();
     let end = Bound::new(Some(15), None).unwrap();
-    let span = UncertainSpan0::new(start, end).unwrap();
+    let span = UncertainSpan0::new(Some(start), Some(end)).unwrap();
     assert_eq!(start.min(), Some(9));
     assert_eq!(start.max(), Some(11));
     assert_eq!(
@@ -29,8 +29,8 @@ fn uncertain_boundaries_keep_partial_ranges_and_refuse_reversed_spans() {
     );
     assert_eq!(
         UncertainSpan0::new(
-            Bound::new(Some(20), None).unwrap(),
-            Bound::new(None, Some(15)).unwrap(),
+            Some(Bound::new(Some(20), None).unwrap()),
+            Some(Bound::new(None, Some(15)).unwrap()),
         )
         .unwrap_err()
         .code(),

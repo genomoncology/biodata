@@ -733,8 +733,8 @@ fn protein_records() -> Check {
         );
         ProteinComplexMember { id } = bd::ProteinComplexMember::new("synthetic".parse()?, "synthetic".parse()?);
         ProteinDomainFragment { span } = bd::ProteinDomainFragment::new(bd::UncertainSpan0::new(
-            bd::Bound::new(Some(0), Some(0))?,
-            bd::Bound::new(Some(1), Some(1))?
+            Some(bd::Bound::new(Some(0), Some(0))?),
+            Some(bd::Bound::new(Some(1), Some(1))?)
         )?);
         ProteinDomainLocation { fragments } = bd::ProteinDomainLocation::default();
         ProteinDomainMatch { id } = bd::ProteinDomainMatch::new(
@@ -746,8 +746,8 @@ fn protein_records() -> Check {
             bd::UniProtFeature::new(
                 "P00001-1".parse()?,
                 bd::UncertainSpan0::new(
-                    bd::Bound::new(Some(0), Some(0))?,
-                    bd::Bound::new(Some(1), Some(1))?
+                    Some(bd::Bound::new(Some(0), Some(0))?),
+                    Some(bd::Bound::new(Some(1), Some(1))?)
                 )?,
                 bd::Term::new("synthetic".parse()?)
             ),
@@ -960,8 +960,8 @@ fn uniprot_feature_records() -> Check {
         UniProtFeature { protein } = bd::UniProtFeature::new(
             "P00001-1".parse()?,
             bd::UncertainSpan0::new(
-                bd::Bound::new(Some(0), Some(0))?,
-                bd::Bound::new(Some(1), Some(1))?
+                Some(bd::Bound::new(Some(0), Some(0))?),
+                Some(bd::Bound::new(Some(1), Some(1))?)
             )?,
             bd::Term::new("synthetic".parse()?)
         );

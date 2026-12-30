@@ -9,6 +9,10 @@ pub enum CoordinateError {
     EmptyBound,
     /// An uncertain boundary's minimum exceeds its maximum.
     ReversedBound,
+    /// An uncertain span has neither end stated.
+    EmptySpan,
+    /// An approximate flag requires an exact point boundary on that end.
+    ApproximateNotPoint,
     /// A base position must be positive.
     ZeroPosition,
     /// The end precedes the start.
@@ -48,6 +52,8 @@ impl CoordinateError {
         match self {
             Self::EmptyBound => "coord.bound.empty",
             Self::ReversedBound => "coord.bound.order",
+            Self::EmptySpan => "coord.span.empty",
+            Self::ApproximateNotPoint => "coord.span.approximate",
             Self::BuildAbsent => "coord.interval.build_absent",
             Self::StrandAbsent => "coord.interval.strand_absent",
             Self::InvalidSequence => "sequence.base.invalid",

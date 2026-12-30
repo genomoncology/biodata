@@ -1,6 +1,7 @@
 # 0111 — Each of UniProt's five boundary words has one form on UncertainSpan0
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 359ef17e5f7d1740445a091dbbccb51eb2889091
 
 Wave A.
 
@@ -30,3 +31,23 @@ Wave A.
 5. **Who has to change when it changes?** Relaxing `required: ["start","end"]` and adding `*_approximate` (which an older reader dropping it would misread as exact) bumps all 9 schemas embedding `UncertainSpan0` once above `schemas/pins.json`: `biodata.uncertain-span0/1` to `/2`, `biodata.uncertain-location/1` to `/2`, `biodata.uniprot-feature/2` to `/3`, `biodata.protein-feature/3` to `/4`, `biodata.protein-domain-fragment/1` to `/2`, `biodata.interpro-domain-location/1` to `/2`, `biodata.interpro-domain-match/2` to `/3`, `biodata.copy-number-count/1` to `/2`, and `biodata.copy-number-change/1` to `/2`. Rust callers reading `span.start()`/`span.end()` handle `Option<Bound>`.
 
 Type review: yes, by BioData's PM, December 30, 2026. Two of UniProt's five words had no form and one was read as exact; the flags are refused wherever the end already states its uncertainty, so nothing can be said twice.
+
+## Where this stands
+
+Done: `UncertainSpan0` holds `Option<Bound>` ends (refusing `(None, None)` with `CoordinateError::EmptySpan` / `coord.span.empty`) and validated `start_approximate`/`end_approximate` flags (omitted when false, refused with `CoordinateError::ApproximateNotPoint` / `coord.span.approximate` unless that end is an exact point). Updated `schema_compat/uncertain_span0.rs`, regenerated the 9 bumped schemas and TypeScript bindings, added `schemas/reviews.md` rows and parser-only witnesses, updated all in-crate callers and tests, verified counts against Swiss-Prot `2026_01`, and passed `make gate`.
+
+Not done: downstream consumer workspaces were not compiled against this branch.
+
+Assumptions: explicit JSON `null` on one end alongside a non-null other end is accepted by both parser and schema, matching `Bound`'s nullable `min`/`max`.
+
+## Report
+
+**What to doubt first:** Explicit JSON `null` on one end alongside a non-null other end (for example `{"start":null,"end":{"max":1}}`) passes both parser and schema to match `Bound` and `schema_contract`; `{"start":null}` alone passes the schema and is refused only by the parser (`schema_exceptions.rs`). `with_approximate` is a chained method on `UncertainSpan0` rather than extra `new` parameters, so UniProt adapters must call it for `status="uncertain"` ends. `CoordinateError` is exhaustive, so downstream exhaustive matches need `EmptySpan` and `ApproximateNotPoint`.
+
+**Real-file counts:** Scanning UniProt Swiss-Prot `2026_01` (`uniprot_sprot.xml.gz`, CC BY 4.0) across all 20,431 human entries (`<organism>` NCBI Taxonomy `9606`, 740,062 features: 469,435 `<begin>`/`<end>` and 270,627 `<position>`) found 233 `unknown` endpoints (97 `begin`, 136 `end`, 0 both-unknown; ticket listed 224 from an earlier snapshot), 26 `uncertain` endpoints (12 `begin`, 14 `end`, across 24 features including 2 with both ends uncertain on `P28799` `PRO_0000012695` and `PRO_0000012701`, 0 single-residue `<position>`; matches ticket's 26), 414 `greater than` `end` endpoints (ticket listed 412), 45 `less than` `begin` endpoints (matches ticket's 45), and 938,152 `<begin>`/`<end>` plus 270,627 `<position>` `certain` endpoints. Zero anomalies occurred: every `unknown` omitted `position`, every other status carried a positive integer `position`, and zero spans had `begin > end`.
+
+**Schemas changed:** All 9 schemas embedding `UncertainSpan0` bumped once above `schemas/pins.json`: `biodata.uncertain-span0/1` to `/2`, `biodata.uncertain-location/1` to `/2`, `biodata.uniprot-feature/2` to `/3`, `biodata.protein-feature/3` to `/4`, `biodata.protein-domain-fragment/1` to `/2`, `biodata.interpro-domain-location/1` to `/2`, `biodata.interpro-domain-match/2` to `/3`, `biodata.copy-number-count/1` to `/2`, and `biodata.copy-number-change/1` to `/2`. Each bumped because relaxing required `start`/`end` to `anyOf` breaks older readers expecting both ends and dropping `*_approximate` turns an uncertain point into an exact one; `schemas/reviews.md` records all 36 `0111` rows. The other 744 schemas stayed unchanged.
+
+**Consumer changes:** Rust callers pass `Option<Bound>` to `UncertainSpan0::new` and `UncertainSpan0::from_inclusive`, read `Option<Bound>` from `start()`/`end()`, call `with_approximate` for UniProt `status="uncertain"` ends, and handle `CoordinateError::EmptySpan` and `CoordinateError::ApproximateNotPoint`. JSON and TypeScript consumers adopt the 9 bumped schema IDs and handle optional `start`/`end` plus optional `start_approximate`/`end_approximate`. Existing two-ended exact, ranged, and one-sided JSON writes byte-for-byte identical output.
+
+**What ran and didn't:** Ran on 2026-12-30: red-before-code and unchanged-before-code `values_protein_contracts` tests; full `make gate` (`check-reconciliation.py --merged`, `check-fixture-provenance.py`, 50 script unit tests, `cargo fmt --all --check`, `cargo clippy --workspace --all-targets --all-features --locked -- -D warnings`, `cargo test --workspace --all-features --locked`, `check-macro-callers.py`, `check-public-schemas`, `check-crate-alone`, `check-typescript` with `tsc --noEmit --strict`, `check-dependencies` with `cargo-shear`); local `check-schema-majors.py` against all 3 pinned commits in Git history (the remote build copy lacks Git history so history checking ran locally). Did not run: `scripts/check-consumer-workspaces.py` against downstream consumers.

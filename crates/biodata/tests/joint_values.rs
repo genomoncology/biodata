@@ -22,14 +22,14 @@ fn shared_bounds_keep_partial_uncertainty_and_refuse_impossible_ranges() {
         );
     }
     let overlapping = UncertainSpan0::new(
-        Bound::new(Some(20), None).unwrap(),
-        Bound::new(Some(15), None).unwrap(),
+        Some(Bound::new(Some(20), None).unwrap()),
+        Some(Bound::new(Some(15), None).unwrap()),
     );
     assert!(overlapping.is_ok());
     assert!(
         UncertainSpan0::new(
-            Bound::new(Some(20), None).unwrap(),
-            Bound::new(None, Some(15)).unwrap(),
+            Some(Bound::new(Some(20), None).unwrap()),
+            Some(Bound::new(None, Some(15)).unwrap()),
         )
         .is_err()
     );

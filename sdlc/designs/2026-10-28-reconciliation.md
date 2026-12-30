@@ -186,7 +186,7 @@ The PM's 1.0 ruling preserves the frozen schema shapes. Exact scalar and field-s
 |---|---|---|
 | `Span0` | Start does not follow end. | `span_order` |
 | `Bound` | Stated limits are ordered; at least one limit is nonnull; limits fit their integer storage. The last two are retained scalar gaps in the frozen shape. | `bound_order`, `bound_needs_a_nonnull_limit`, `bound_integer_storage_limit` |
-| `UncertainSpan0` | The start and end ranges are compatible. | `uncertain_span_order` |
+| `UncertainSpan0` | The start and end ranges are compatible; at least one end is nonnull; an approximate flag requires an exact single-point bound on that end. | `uncertain_span_order`, `uncertain_span_needs_a_nonnull_end`, `uncertain_span_approximate_requires_point` |
 | `Allele` | The reference length matches the location; at least one allele side is nonempty. | `allele_reference_length`, `allele_needs_a_nonempty_side` |
 | `Expression` | The value follows a supported form and agrees with its declared syntax. | `expression_requires_a_supported_form`, `expression_syntax_matches_value` |
 | `PartialDate` | The day exists in the stated calendar month and year. | `partial_date_schema_differs_only_for_impossible_calendar_days` |

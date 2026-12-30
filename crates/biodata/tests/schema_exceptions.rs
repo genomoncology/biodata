@@ -52,6 +52,16 @@ witness!(
     json!({"start":{"min":2},"end":{"max":1}})
 );
 witness!(
+    uncertain_span_needs_a_nonnull_end,
+    biodata::UncertainSpan0,
+    json!({"start":null})
+);
+witness!(
+    uncertain_span_approximate_requires_point,
+    biodata::UncertainSpan0,
+    json!({"start":{"min":0,"max":0},"end":{"min":117},"end_approximate":true})
+);
+witness!(
     allele_reference_length,
     biodata::Allele,
     json!({"location":{"sequence":"NM_000001.1","span":{"start":0,"end":2}},"reference":"A","alternate":"T"})

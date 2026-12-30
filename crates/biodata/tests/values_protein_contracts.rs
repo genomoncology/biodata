@@ -62,8 +62,8 @@ fn uncertain_feature_bounds_keep_source_ranges() -> Result<(), Box<dyn std::erro
         assert!(serde_json::from_value::<Bound>(bound).is_err());
     }
     let span = UncertainSpan0::from_inclusive(
-        Bound::new(Some(712), Some(714))?,
-        Bound::new(Some(979), Some(979))?,
+        Some(Bound::new(Some(712), Some(714))?),
+        Some(Bound::new(Some(979), Some(979))?),
     )?;
     assert_eq!(
         serde_json::to_value(span)?,
@@ -111,21 +111,29 @@ fn inclusive_conversion_refuses_reversed_or_zero_residues() -> Result<(), Box<dy
 {
     let exact = |n| Bound::new(Some(n), Some(n));
     assert_eq!(
-        UncertainSpan0::from_inclusive(exact(2)?, exact(1)?),
+        UncertainSpan0::from_inclusive(Some(exact(2)?), Some(exact(1)?)),
         Err(biodata::CoordinateError::ReversedBounds)
     );
     assert_eq!(
-        UncertainSpan0::from_inclusive(exact(0)?, exact(1)?),
+        UncertainSpan0::from_inclusive(Some(exact(0)?), Some(exact(1)?)),
         Err(biodata::CoordinateError::ZeroPosition)
     );
     assert_eq!(
-        UncertainSpan0::from_inclusive(exact(1)?, exact(0)?),
+        UncertainSpan0::from_inclusive(Some(exact(1)?), Some(exact(0)?)),
+        Err(biodata::CoordinateError::ZeroPosition)
+    );
+    assert_eq!(
+        UncertainSpan0::from_inclusive(Some(exact(0)?), None),
+        Err(biodata::CoordinateError::ZeroPosition)
+    );
+    assert_eq!(
+        UncertainSpan0::from_inclusive(None, Some(exact(0)?)),
         Err(biodata::CoordinateError::ZeroPosition)
     );
     assert!(
         UncertainSpan0::from_inclusive(
-            Bound::new(Some(2), Some(4))?,
-            Bound::new(Some(1), Some(3))?
+            Some(Bound::new(Some(2), Some(4))?),
+            Some(Bound::new(Some(1), Some(3))?)
         )
         .is_ok()
     );
@@ -148,5 +156,170 @@ fn feature_provenance_and_sequence_availability_use_closed_native_contracts()
     }
     assert!(serde_json::from_value::<ProteinSequenceAvailability>(json!("inferred")).is_err());
     assert!(serde_json::from_value::<ProteinCoordinateConvention>(json!("zero_based")).is_err());
+    Ok(())
+}
+
+#[test]
+fn uniprot_five_boundary_words_roundtrip_on_uncertain_span_and_feature()
+-> Result<(), Box<dyn std::error::Error>> {
+    // All five UniProt positionType/@status values: certain, less than, greater than, uncertain, unknown.
+    // Positions and names of five human entries come from UniProtKB/Swiss-Prot (https://www.uniprot.org),
+    // release 2026_01, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), rewritten as BioData JSON.
+    let cases = [
+        // Q8NFV4 (ABHD11) transit peptide: begin=1 (certain), end=unknown.
+        json!({
+            "protein": "Q8NFV4",
+            "span": {"start": {"min": 0, "max": 0}},
+            "kind": {"label": "Transit peptide"}
+        }),
+        // Q8NFV4 chain PRO_0000281003: begin=unknown, end=306 (certain).
+        json!({
+            "protein": "Q8NFV4",
+            "span": {"end": {"min": 306, "max": 306}},
+            "kind": {"label": "Chain"},
+            "id": "PRO_0000281003"
+        }),
+        // O14514 (ADGRB1) chain PRO_0000441804: begin=31 (certain), end=327 (uncertain).
+        json!({
+            "protein": "O14514",
+            "span": {"start": {"min": 30, "max": 30}, "end": {"min": 327, "max": 327}, "end_approximate": true},
+            "kind": {"label": "Chain"},
+            "id": "PRO_0000441804"
+        }),
+        // Q9Y653 chain PRO_0000423087: begin=383 (uncertain), end=693 (certain).
+        json!({
+            "protein": "Q9Y653",
+            "span": {"start": {"min": 382, "max": 382}, "end": {"min": 693, "max": 693}, "start_approximate": true},
+            "kind": {"label": "Chain"},
+            "id": "PRO_0000423087"
+        }),
+        // P28799 peptide PRO_0000012695: begin=58 (uncertain), end=113 (uncertain).
+        json!({
+            "protein": "P28799",
+            "span": {"start": {"min": 57, "max": 57}, "end": {"min": 113, "max": 113}, "start_approximate": true, "end_approximate": true},
+            "kind": {"label": "Peptide"},
+            "id": "PRO_0000012695"
+        }),
+        // Less-than start and greater-than end (P01742 style).
+        json!({
+            "protein": "P01742",
+            "span": {"start": {"max": 0}, "end": {"min": 117}},
+            "kind": {"label": "Domain"}
+        }),
+    ];
+    for feature in cases {
+        let span = feature["span"].clone();
+        assert_eq!(roundtrip::<UncertainSpan0>(span.clone())?, span);
+        assert_eq!(roundtrip::<UniProtFeature>(feature.clone())?, feature);
+    }
+    let exact = |n| Bound::new(Some(n), Some(n));
+    let transit = UncertainSpan0::from_inclusive(Some(exact(1)?), None)?;
+    assert_eq!(transit.start(), Some(exact(0)?));
+    assert_eq!(transit.end(), None);
+    assert!(!transit.start_approximate() && !transit.end_approximate());
+    assert_eq!(
+        serde_json::to_value(transit)?,
+        json!({"start": {"min": 0, "max": 0}})
+    );
+    let chain = UncertainSpan0::from_inclusive(None, Some(exact(306)?))?;
+    assert_eq!(chain.start(), None);
+    assert_eq!(chain.end(), Some(exact(306)?));
+    assert_eq!(
+        serde_json::to_value(chain)?,
+        json!({"end": {"min": 306, "max": 306}})
+    );
+    let approx = UncertainSpan0::from_inclusive(Some(exact(31)?), Some(exact(327)?))?
+        .with_approximate(false, true)?;
+    assert!(!approx.start_approximate() && approx.end_approximate());
+    assert_eq!(
+        serde_json::to_value(approx)?,
+        json!({"start": {"min": 30, "max": 30}, "end": {"min": 327, "max": 327}, "end_approximate": true})
+    );
+    Ok(())
+}
+
+#[test]
+fn uncertain_span_refuses_empty_and_invalid_approximate_wire_forms() {
+    assert_eq!(
+        Bound::new(None, None).unwrap_err().code(),
+        "coord.bound.empty"
+    );
+    assert_eq!(
+        UncertainSpan0::new(None, None).unwrap_err().code(),
+        "coord.span.empty"
+    );
+    assert_eq!(
+        UncertainSpan0::from_inclusive(None, None)
+            .unwrap_err()
+            .code(),
+        "coord.span.empty"
+    );
+    let point = Bound::new(Some(0), Some(0)).unwrap();
+    let greater = Bound::new(Some(117), None).unwrap();
+    let ranged = Bound::new(Some(320), Some(330)).unwrap();
+    for (start, end, start_approx, end_approx) in [
+        (Some(point), None, false, true),
+        (None, Some(point), true, false),
+        (Some(point), Some(greater), false, true),
+        (Some(point), Some(ranged), false, true),
+        (
+            Some(Bound::new(None, Some(10)).unwrap()),
+            Some(point),
+            true,
+            false,
+        ),
+        (
+            Some(Bound::new(Some(0), Some(5)).unwrap()),
+            Some(ranged),
+            true,
+            false,
+        ),
+    ] {
+        assert_eq!(
+            UncertainSpan0::new(start, end)
+                .unwrap()
+                .with_approximate(start_approx, end_approx)
+                .unwrap_err()
+                .code(),
+            "coord.span.approximate"
+        );
+    }
+    for invalid in [
+        json!({}),
+        json!({"start": null, "end": null}),
+        json!({"start": null}),
+        json!({"end": null}),
+        json!({"start": {"min": 0, "max": 0}, "end_approximate": true}),
+        json!({"end": {"min": 306, "max": 306}, "start_approximate": true}),
+        json!({"start": {"min": 0, "max": 0}, "end": {"min": 117}, "end_approximate": true}),
+        json!({"start": {"min": 0, "max": 0}, "end": {"max": 117}, "end_approximate": true}),
+        json!({"start": {"min": 0, "max": 0}, "end": {"min": 320, "max": 330}, "end_approximate": true}),
+        json!({"start": {"min": 10}, "end": {"min": 327, "max": 327}, "start_approximate": true}),
+        json!({"start": {"max": 10}, "end": {"min": 327, "max": 327}, "start_approximate": true}),
+        json!({"start": {"min": 10, "max": 20}, "end": {"min": 327, "max": 327}, "start_approximate": true}),
+    ] {
+        assert!(
+            serde_json::from_value::<UncertainSpan0>(invalid.clone()).is_err(),
+            "must refuse invalid span: {invalid}"
+        );
+    }
+}
+
+#[test]
+fn existing_two_ended_uncertain_spans_keep_byte_identical_json()
+-> Result<(), Box<dyn std::error::Error>> {
+    for raw in [
+        r#"{"start":{"min":0,"max":0},"end":{"min":10,"max":10}}"#,
+        r#"{"start":{"min":711,"max":713},"end":{"min":979,"max":979}}"#,
+        r#"{"start":{"max":10},"end":{"min":20}}"#,
+        r#"{"start":{"min":5},"end":{"max":25}}"#,
+    ] {
+        let span: UncertainSpan0 = serde_json::from_str(raw)?;
+        assert!(!span.start_approximate() && !span.end_approximate());
+        assert_eq!(serde_json::to_string(&span)?, raw);
+    }
+    assert!(
+        serde_json::from_str::<UncertainSpan0>(r#"{"start":{"min":20},"end":{"max":15}}"#).is_err()
+    );
     Ok(())
 }

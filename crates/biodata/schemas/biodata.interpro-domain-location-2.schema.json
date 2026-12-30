@@ -68,25 +68,55 @@
       "type": "string"
     },
     "UncertainSpan0": {
+      "anyOf": [
+        {
+          "required": [
+            "start"
+          ]
+        },
+        {
+          "required": [
+            "end"
+          ]
+        }
+      ],
       "description": "Zero-based interbase span retaining uncertain boundary ranges.",
       "properties": {
         "end": {
-          "$ref": "#/$defs/Bound",
-          "description": "Range for the excluded end boundary in zero-based interbase coordinates."
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Bound"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Range for the excluded end boundary in zero-based interbase coordinates, when known."
+        },
+        "end_approximate": {
+          "description": "Whether the stated single-point end boundary is marked uncertain by the source.",
+          "type": "boolean"
         },
         "start": {
-          "$ref": "#/$defs/Bound",
-          "description": "Range for the included start boundary in zero-based interbase coordinates."
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Bound"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Range for the included start boundary in zero-based interbase coordinates, when known."
+        },
+        "start_approximate": {
+          "description": "Whether the stated single-point start boundary is marked uncertain by the source.",
+          "type": "boolean"
         }
       },
-      "required": [
-        "start",
-        "end"
-      ],
       "type": "object"
     }
   },
-  "$id": "biodata.interpro-domain-location/1",
+  "$id": "biodata.interpro-domain-location/2",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "One location group from InterPro, including any separated fragments.",
   "properties": {

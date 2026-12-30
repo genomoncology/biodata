@@ -120,6 +120,20 @@ fn construction_failures_have_stable_codes() {
         ),
         (Span0::new(2, 1).unwrap_err(), "coord.span.order"),
         (
+            biodata::UncertainSpan0::new(None, None).unwrap_err(),
+            "coord.span.empty",
+        ),
+        (
+            biodata::UncertainSpan0::new(
+                Some(biodata::Bound::new(Some(0), Some(0)).unwrap()),
+                None,
+            )
+            .unwrap()
+            .with_approximate(false, true)
+            .unwrap_err(),
+            "coord.span.approximate",
+        ),
+        (
             Span0::from_offset_count(u32::MAX, 1).unwrap_err(),
             "coord.span.overflow",
         ),

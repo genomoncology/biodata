@@ -251,21 +251,51 @@
       "type": "string"
     },
     "UncertainSpan0": {
+      "anyOf": [
+        {
+          "required": [
+            "start"
+          ]
+        },
+        {
+          "required": [
+            "end"
+          ]
+        }
+      ],
       "description": "Zero-based interbase span retaining uncertain boundary ranges.",
       "properties": {
         "end": {
-          "$ref": "#/$defs/Bound",
-          "description": "Range for the excluded end boundary in zero-based interbase coordinates."
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Bound"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Range for the excluded end boundary in zero-based interbase coordinates, when known."
+        },
+        "end_approximate": {
+          "description": "Whether the stated single-point end boundary is marked uncertain by the source.",
+          "type": "boolean"
         },
         "start": {
-          "$ref": "#/$defs/Bound",
-          "description": "Range for the included start boundary in zero-based interbase coordinates."
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Bound"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Range for the included start boundary in zero-based interbase coordinates, when known."
+        },
+        "start_approximate": {
+          "description": "Whether the stated single-point start boundary is marked uncertain by the source.",
+          "type": "boolean"
         }
       },
-      "required": [
-        "start",
-        "end"
-      ],
       "type": "object"
     },
     "UniProtIsoform": {
@@ -274,7 +304,7 @@
       "type": "string"
     }
   },
-  "$id": "biodata.interpro-domain-match/2",
+  "$id": "biodata.interpro-domain-match/3",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "InterPro integrated entry matched to a protein. The entry may describe a domain, family or another class.",
   "properties": {

@@ -41,43 +41,92 @@
       },
       "type": "object"
     },
-    "UncertainSpan0": {
-      "description": "Zero-based interbase span retaining uncertain boundary ranges.",
+    "UncertainLocation": {
+      "additionalProperties": false,
+      "description": "A partial span on its source sequence accession.",
       "properties": {
-        "end": {
-          "$ref": "#/$defs/Bound",
-          "description": "Range for the excluded end boundary in zero-based interbase coordinates."
+        "sequence": {
+          "$ref": "#/$defs/Accession",
+          "description": "Versioned source sequence."
         },
-        "start": {
-          "$ref": "#/$defs/Bound",
-          "description": "Range for the included start boundary in zero-based interbase coordinates."
+        "span": {
+          "$ref": "#/$defs/UncertainSpan0",
+          "description": "Zero-based interbase span."
         }
       },
       "required": [
-        "start",
-        "end"
+        "sequence",
+        "span"
       ],
+      "type": "object"
+    },
+    "UncertainSpan0": {
+      "anyOf": [
+        {
+          "required": [
+            "start"
+          ]
+        },
+        {
+          "required": [
+            "end"
+          ]
+        }
+      ],
+      "description": "Zero-based interbase span retaining uncertain boundary ranges.",
+      "properties": {
+        "end": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Bound"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Range for the excluded end boundary in zero-based interbase coordinates, when known."
+        },
+        "end_approximate": {
+          "description": "Whether the stated single-point end boundary is marked uncertain by the source.",
+          "type": "boolean"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Bound"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Range for the included start boundary in zero-based interbase coordinates, when known."
+        },
+        "start_approximate": {
+          "description": "Whether the stated single-point start boundary is marked uncertain by the source.",
+          "type": "boolean"
+        }
+      },
       "type": "object"
     }
   },
-  "$id": "biodata.uncertain-location/1",
+  "$id": "biodata.copy-number-count/2",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
-  "description": "A partial span on its source sequence accession.",
+  "description": "An absolute copy count for a source-stated sequence location.",
   "properties": {
-    "sequence": {
-      "$ref": "#/$defs/Accession",
-      "description": "Versioned source sequence."
+    "copies": {
+      "$ref": "#/$defs/Bound",
+      "description": "Absolute number of copies, possibly bounded."
     },
-    "span": {
-      "$ref": "#/$defs/UncertainSpan0",
-      "description": "Zero-based interbase span."
+    "location": {
+      "$ref": "#/$defs/UncertainLocation",
+      "description": "The sequence and possibly uncertain span being counted."
     }
   },
   "required": [
-    "sequence",
-    "span"
+    "location",
+    "copies"
   ],
-  "title": "UncertainLocation",
+  "title": "CopyNumberCount",
   "type": "object"
 }

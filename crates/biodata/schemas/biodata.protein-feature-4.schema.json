@@ -55,6 +55,108 @@
         "The evidence supports a benign or likely benign classification."
       ]
     },
+    "Attribution": {
+      "description": "Provenance for one source record.",
+      "properties": {
+        "approved": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PublisherDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Date the publisher approved the record, with its supplied calendar precision."
+        },
+        "evaluated": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PublisherDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Date the claim was evaluated by the source, with its supplied calendar precision."
+        },
+        "published": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PublisherDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Date the record was made public, with its supplied calendar precision."
+        },
+        "record": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Identifier of the record in which the publisher made the assertion."
+        },
+        "release": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Release of the publisher's dataset that contained this record."
+        },
+        "source": {
+          "$ref": "#/$defs/Text",
+          "description": "Source responsible for the claim."
+        },
+        "submitter": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source submitter or panel."
+        },
+        "url": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "URL for the published record that supports this attribution.",
+          "format": "uri"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Version identifier assigned to the particular source record."
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "type": "object"
+    },
     "Bound": {
       "anyOf": [
         {
@@ -647,6 +749,46 @@
         "OncoKB has not assigned an oncogenic effect."
       ]
     },
+    "PartialDate": {
+      "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
+      "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
+      "type": "string"
+    },
+    "ProteinCoordinateConvention": {
+      "description": "Coordinate convention used by the publisher for the original protein feature.",
+      "enum": [
+        "one_based_inclusive"
+      ],
+      "type": "string"
+    },
+    "PublisherDate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PartialDate"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Unchanged text that does not read as a date, including a present empty value.",
+          "properties": {
+            "kind": {
+              "const": "source_text",
+              "description": "Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `source_text`.",
+              "type": "string"
+            },
+            "value": {
+              "description": "Unchanged text that does not read as a date, including a present empty value.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read."
+    },
     "SoCode": {
       "enum": [
         "SO:0001819",
@@ -703,20 +845,120 @@
       "type": "string"
     },
     "UncertainSpan0": {
+      "anyOf": [
+        {
+          "required": [
+            "start"
+          ]
+        },
+        {
+          "required": [
+            "end"
+          ]
+        }
+      ],
       "description": "Zero-based interbase span retaining uncertain boundary ranges.",
       "properties": {
         "end": {
-          "$ref": "#/$defs/Bound",
-          "description": "Range for the excluded end boundary in zero-based interbase coordinates."
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Bound"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Range for the excluded end boundary in zero-based interbase coordinates, when known."
+        },
+        "end_approximate": {
+          "description": "Whether the stated single-point end boundary is marked uncertain by the source.",
+          "type": "boolean"
         },
         "start": {
-          "$ref": "#/$defs/Bound",
-          "description": "Range for the included start boundary in zero-based interbase coordinates."
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Bound"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Range for the included start boundary in zero-based interbase coordinates, when known."
+        },
+        "start_approximate": {
+          "description": "Whether the stated single-point start boundary is marked uncertain by the source.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "UniProtFeature": {
+      "description": "Shared native feature contract without source label remapping.",
+      "properties": {
+        "alternative": {
+          "description": "Every stated alternative, without translation.",
+          "items": {
+            "$ref": "#/$defs/AminoAcids"
+          },
+          "type": "array"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Complete source description."
+        },
+        "evidence": {
+          "description": "All original source evidence references.",
+          "items": {
+            "$ref": "#/$defs/Text"
+          },
+          "type": "array"
+        },
+        "id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Native feature identifier."
+        },
+        "kind": {
+          "$ref": "#/$defs/Term",
+          "description": "Source feature label; coding only for documented exact feature types."
+        },
+        "original": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AminoAcids"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source original residues, when supplied."
+        },
+        "protein": {
+          "$ref": "#/$defs/UniProtIsoform",
+          "description": "Exact source sequence identity."
+        },
+        "span": {
+          "$ref": "#/$defs/UncertainSpan0",
+          "description": "Zero-based interbase coordinates retaining uncertain ranges."
         }
       },
       "required": [
-        "start",
-        "end"
+        "protein",
+        "span",
+        "kind"
       ],
       "type": "object"
     },
@@ -726,75 +968,28 @@
       "type": "string"
     }
   },
-  "$id": "biodata.uniprot-feature/2",
+  "$id": "biodata.protein-feature/4",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "Shared native feature contract without source label remapping.",
+  "description": "UniProt feature with source attribution and coordinate provenance.",
   "properties": {
-    "alternative": {
-      "description": "Every stated alternative, without translation.",
-      "items": {
-        "$ref": "#/$defs/AminoAcids"
-      },
-      "type": "array"
+    "attribution": {
+      "$ref": "#/$defs/Attribution",
+      "description": "Source record and release facts."
     },
-    "description": {
-      "anyOf": [
-        {
-          "$ref": "#/$defs/Text"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "description": "Complete source description."
+    "feature": {
+      "$ref": "#/$defs/UniProtFeature",
+      "description": "UniProt feature with the reported label, residue information and feature identity."
     },
-    "evidence": {
-      "description": "All original source evidence references.",
-      "items": {
-        "$ref": "#/$defs/Text"
-      },
-      "type": "array"
-    },
-    "id": {
-      "anyOf": [
-        {
-          "$ref": "#/$defs/Text"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "description": "Native feature identifier."
-    },
-    "kind": {
-      "$ref": "#/$defs/Term",
-      "description": "Source feature label; coding only for documented exact feature types."
-    },
-    "original": {
-      "anyOf": [
-        {
-          "$ref": "#/$defs/AminoAcids"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "description": "Source original residues, when supplied."
-    },
-    "protein": {
-      "$ref": "#/$defs/UniProtIsoform",
-      "description": "Exact source sequence identity."
-    },
-    "span": {
-      "$ref": "#/$defs/UncertainSpan0",
-      "description": "Zero-based interbase coordinates retaining uncertain ranges."
+    "source_coordinates": {
+      "$ref": "#/$defs/ProteinCoordinateConvention",
+      "description": "Convention before mathematical conversion."
     }
   },
   "required": [
-    "protein",
-    "span",
-    "kind"
+    "feature",
+    "attribution",
+    "source_coordinates"
   ],
-  "title": "UniProtFeature",
+  "title": "ProteinFeature",
   "type": "object"
 }
