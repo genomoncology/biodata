@@ -86,6 +86,7 @@ fn schema_group_0() -> BTreeMap<&'static str, serde_json::Value> {
         Build,
         CaId,
         Chromosome,
+        ChromosomeArm,
         ClinVarAlleleId,
         ClinVarVariationId,
         CodingChange,

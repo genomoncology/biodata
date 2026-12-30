@@ -220,6 +220,8 @@ errors! {
     UniProtAccInvalid => "id.uniprot.invalid",
     /// The checked CytobandInvalid value was rejected.
     CytobandInvalid => "cytoband.invalid",
+    /// A chromosome arm was not a nuclear chromosome followed by `p` or `q`.
+    ChromosomeArmInvalid => "chromosome_arm.invalid",
     /// The checked EnsemblGeneIdInvalid value was rejected.
     EnsemblGeneIdInvalid => "id.ensembl_gene.invalid",
     /// The GeneStatusUnknown boundary rejected a value.

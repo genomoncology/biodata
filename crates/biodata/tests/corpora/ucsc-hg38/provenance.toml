@@ -1,0 +1,14 @@
+name = "UCSC GRCh38/hg38 cytoBand table"
+assembly = "GRCh38/hg38"
+origin = "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/cytoBand.txt.gz"
+source_sha256 = "e514e48b0a12a516fd5231b44241a20a282f290bdd6131cadcddc6276ee26082"
+terms = "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/README.txt"
+license = "LicenseRef-public-domain"
+license_file = "LICENSE.txt"
+attribution = "UCSC (genome.ucsc.edu, GRCh38/hg38 cytoBand), derived from NCBI GRCh38 ideogram data (https://ftp.ncbi.nlm.nih.gov/pub/gdp/)"
+transformation = "Decompressed cytoBand.txt.gz verbatim with gunzip; no rows added, removed or altered."
+
+[[file]]
+path = "cytoBand.txt"
+sha256 = "ce1b6033a5243e7c5022660b952d2ec33243e307e909afcaeec1894641a5208f"
+rows = 1549

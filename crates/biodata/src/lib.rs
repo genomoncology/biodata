@@ -30,7 +30,7 @@ mod macros;
 pub mod schema_pattern;
 
 pub use error::Error;
-pub use id::{Cytoband, EnsemblGeneId, UniProtAcc};
+pub use id::{ChromosomeArm, Cytoband, EnsemblGeneId, UniProtAcc};
 
 mod gene;
 pub use gene::GeneSearchRow;

@@ -115,6 +115,7 @@
     ("biodata.cell-line-xref/1", include_str!("biodata.cell-line-xref-1.schema.json")),
     ("biodata.cellosaurus-accession/1", include_str!("biodata.cellosaurus-accession-1.schema.json")),
     ("biodata.chembl-cell-id/1", include_str!("biodata.chembl-cell-id-1.schema.json")),
+    ("biodata.chromosome-arm/1", include_str!("biodata.chromosome-arm-1.schema.json")),
     ("biodata.chromosome/1", include_str!("biodata.chromosome-1.schema.json")),
     ("biodata.cigar/1", include_str!("biodata.cigar-1.schema.json")),
     ("biodata.citation-classification/1", include_str!("biodata.citation-classification-1.schema.json")),

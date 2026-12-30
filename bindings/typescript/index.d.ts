@@ -115,6 +115,7 @@ export type { CellLineXref } from "./cell-line-xref-1";
 export type { CellosaurusAccession } from "./cellosaurus-accession-1";
 export type { ChemblCellId } from "./chembl-cell-id-1";
 export type { Chromosome } from "./chromosome-1";
+export type { ChromosomeArm } from "./chromosome-arm-1";
 export type { Cigar } from "./cigar-1";
 export type { CitationClassification } from "./citation-classification-1";
 export type { CitationContext } from "./citation-context-1";

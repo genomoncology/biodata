@@ -1,7 +1,7 @@
 //! Text tables for keyword value types.
 macro_rules! text_table {
     (frozen $name:ident, $doc:literal, $parser:expr, {$($variant:ident => $text:literal),+ $(,)?}, $case:literal) => {
-        crate::table::text_table!(@define [Hash, PartialOrd, Ord] $name, $doc, $parser, {$($variant => $text),+}, $case);
+        crate::table::text_table!(@define [PartialOrd, Ord] $name, $doc, $parser, {$($variant => $text),+}, $case);
         crate::frozen_api::canonical_extras!($name, AccessionInvalid { $($variant => $text),+ });
         crate::frozen_api::canonical_parse!($name, AccessionInvalid { $($variant => $text),+ });
         crate::table::text_table!(@read $name, AccessionInvalid, {$($variant),+}, $case);
@@ -37,7 +37,7 @@ macro_rules! text_table {
     };
     (@define [$($extra:path),*] $name:ident, $doc:literal, $parser:expr, {$($variant:ident => $text:literal $(| $alias:literal)*),+ $(,)?}, $case:literal) => {
         #[doc = $doc]
-        #[derive(Clone, Copy, Debug, PartialEq, Eq $(, $extra)*)]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash $(, $extra)*)]
         #[cfg_attr(feature = "serde", derive(serde::Serialize), serde(rename_all = $case))]
         #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
         #[cfg_attr(feature = "schema", schemars(transform = crate::schema_pattern::closed_choice))]

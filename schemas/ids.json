@@ -459,6 +459,10 @@
     "schema_name": "ChemblCellId",
     "type": "ChemblCellId"
   },
+  "biodata.chromosome-arm/1": {
+    "schema_name": "ChromosomeArm",
+    "type": "ChromosomeArm"
+  },
   "biodata.chromosome/1": {
     "schema_name": "Chromosome",
     "type": "Chromosome"

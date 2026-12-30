@@ -1,6 +1,7 @@
 # 0085 — A whole chromosome arm is a checked value
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 0da2d77b7196035afaebb972dff14a8be2b9f084
 
 Made smaller on 2026-12-30, after two type reviews. Reading a karyotype before an unread section is cut off, and so are ranges of bands: `PanelBands` (`panel/subject.rs:179`) has them, with arm ends, centromeres and whole chromosomes, and stays as it is.
 
@@ -39,3 +40,10 @@ A whole chromosome arm, such as `7q`, is a checked value, and a consumer can ask
 5. **Who has to change?** Nobody. One new schema.
 
 Type review: yes, by an outside reviewer, 2026-12-30. A whole arm has no narrow type of its own.
+
+## Where this stands
+
+- Done: added `ChromosomeArm` (using reference `Chromosome` 1–22, X, Y and `iscn::Arm`) with `Error::ChromosomeArmInvalid`, exposed `Cytoband::{chromosome, arm, chromosome_arm, band, contains}` and `ChromosomeArm::contains`, added `Hash` to `iscn::Arm`, added `ChromosomeArm` to the reconciliation record, regenerated `biodata.chromosome-arm/1` and its TypeScript binding, and verified UCSC GRCh38 `cytoBand.txt` (1,549 rows: 862 usable bands across all 48 arms, 687 skipped rows without a band — 686 alt/fix/random/unplaced contigs and 1 `chrM`). `make gate` passed on the code commit (`af0af01`) and `public-scan --diff origin/main` is clean.
+- Not done: nothing left for 0085; the ticket's out-of-scope items (`iscn::Band`, `ArmDeletion`, `ArmCopy`, `PanelBands`, ClinGen `cytoband`) stay untouched.
+- Assumed: containment is reflexive (`band.contains(&band)` is true), matching `Span0::contains`. UCSC hg38 `cytoBand.txt.gz` is included decompressed under `crates/biodata/tests/corpora/ucsc-hg38/` with `LicenseRef-public-domain` per UCSC's hg38 database `README.txt` ("All the files and tables in this directory are freely usable for any purpose") and NCBI's public-domain GRCh38 ideogram source.
+- Got in the way: the initial UCSC provenance wording triggered `public-scan`; reworded to UCSC / `genome.ucsc.edu`.

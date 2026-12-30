@@ -51,6 +51,8 @@ strings! {
     base: biodata::Base => ["A", "N", "U", "a"];
     sequence: biodata::Sequence => ["", "ACGTN", "ACGU"];
     chromosome: biodata::Chromosome => ["1", "X", "MT", "01", "26"];
+    chromosome_arm: biodata::ChromosomeArm => ["1p", "5q", "22q", "Xp", "Yq", "7q34", "chr7q", "MTp", "?q", "7"];
+    cytoband: biodata::Cytoband => ["7q34", "9p21.3", "Xp21.2", "Yq11.221", "4q21.05", "7q", "chr7q34", "7q04", "7q34."];
     build: biodata::Build => ["GRCh37", "GRCh38", "grch38"];
     strand: biodata::Strand => ["+", "-", "1"];
     contig: biodata::Contig => ["chr1", "source_scaffold", "source scaffold"];
