@@ -545,6 +545,8 @@ fn schema_group_closing_values() -> BTreeMap<&'static str, serde_json::Value> {
         HgvsNormalizationMessage,
         HgvsTranscriptFit,
         PgxPhenotype,
+        Program,
+        ProteinState,
         SourceLocalTimestampValue,
         SourceReleaseDate,
         SourceReleaseVersion,

@@ -430,9 +430,9 @@ type Def_PublisherDate = Def_PartialDate | {
 };
 /** A numbered exon or intron with its stated total. */
 type Def_Region = {
-  /** Bases along the transcript from the nearest changed base to the exon's or intron's end; an exon's own last base is 0, an intron's is 1 (as in `c.101-1`, so 0 is invalid in an intron), and an insertion counts from its neighbor farther from the end. */
+  /** Bases along the transcript from the nearest changed base to the exon's or intron's end; an exon's own last base is 0, an intron's is 1 (as in `c.101-1`, so 0 is invalid in an intron), and an insertion counts from its neighbor farther from the end. A duplication or a repeat counts from the bases that its name gives, placed as far 3' as HGVS puts it. An insertion's neighbor that lies outside the region isn't counted, and that field is left out. */
   "bases_to_end"?: number | null;
-  /** Bases along the transcript from the exon's or intron's start to the nearest changed base; an exon's own first base is 0, an intron's is 1 (as in `c.100+1`, so 0 is invalid in an intron), and an insertion counts from its neighbor farther from the start. */
+  /** Bases along the transcript from the exon's or intron's start to the nearest changed base; an exon's own first base is 0, an intron's is 1 (as in `c.100+1`, so 0 is invalid in an intron), and an insertion counts from its neighbor farther from the start. A duplication or a repeat counts from the bases that its name gives, placed as far 3' as HGVS puts it. An insertion's neighbor that lies outside the region isn't counted, and that field is left out. */
   "bases_to_start"?: number | null;
   /** Whether the numbered region is an exon or an intron. */
   "kind": Def_RegionKind;
@@ -448,7 +448,7 @@ type Def_RegionKind = (
   /** Intron in transcript order. */
   | "intron"
 );
-type Def_SoCode = "SO:0001819" | "SO:0001624" | "SO:0001574" | "SO:0001575" | "SO:0001630" | "SO:0001627" | "SO:0001623" | "SO:0001587" | "SO:0001583" | "SO:0001822" | "SO:0001821" | "SO:0001589" | "SO:0001578" | "SO:0001619" | "SO:0002012" | "SO:0001818" | "SO:1000002" | "SO:0000159" | "SO:0000667" | "SO:1000035" | "SO:1000036" | "SO:1000032" | "SO:0002073";
+type Def_SoCode = "SO:0001819" | "SO:0001624" | "SO:0001574" | "SO:0001575" | "SO:0001630" | "SO:0001627" | "SO:0001623" | "SO:0001587" | "SO:0001583" | "SO:0001822" | "SO:0001821" | "SO:0001589" | "SO:0001578" | "SO:0001619" | "SO:0002012" | "SO:0001818" | "SO:0001567" | "SO:0001631" | "SO:0001632" | "SO:0001577" | "SO:1000002" | "SO:0000159" | "SO:0000667" | "SO:1000035" | "SO:1000036" | "SO:1000032" | "SO:0002073";
 /** One source concept with its optional ontology identifier. */
 type Def_SourceConcept = {
   /** Source-stated concept identifier. */

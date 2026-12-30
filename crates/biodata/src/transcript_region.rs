@@ -30,10 +30,10 @@ pub struct Region {
     number: Position1,
     /// Total number of exons or introns in the stated series.
     total: Position1,
-    /// Bases along the transcript from the exon's or intron's start to the nearest changed base; an exon's own first base is 0, an intron's is 1 (as in `c.100+1`, so 0 is invalid in an intron), and an insertion counts from its neighbor farther from the start.
+    /// Bases along the transcript from the exon's or intron's start to the nearest changed base; an exon's own first base is 0, an intron's is 1 (as in `c.100+1`, so 0 is invalid in an intron), and an insertion counts from its neighbor farther from the start. A duplication or a repeat counts from the bases that its name gives, placed as far 3' as HGVS puts it. An insertion's neighbor that lies outside the region isn't counted, and that field is left out.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     bases_to_start: Option<u32>,
-    /// Bases along the transcript from the nearest changed base to the exon's or intron's end; an exon's own last base is 0, an intron's is 1 (as in `c.101-1`, so 0 is invalid in an intron), and an insertion counts from its neighbor farther from the end.
+    /// Bases along the transcript from the nearest changed base to the exon's or intron's end; an exon's own last base is 0, an intron's is 1 (as in `c.101-1`, so 0 is invalid in an intron), and an insertion counts from its neighbor farther from the end. A duplication or a repeat counts from the bases that its name gives, placed as far 3' as HGVS puts it. An insertion's neighbor that lies outside the region isn't counted, and that field is left out.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     bases_to_end: Option<u32>,
 }
@@ -53,7 +53,9 @@ impl Region {
     /// Set optional distances to the region's start and end along the transcript.
     ///
     /// An exon's own first and last base are 0; an intron's are 1, so 0 is refused for an intron.
-    /// An insertion counts from its neighbor farther from that end.
+    /// An insertion counts from its neighbor farther from that end. A duplication or a repeat
+    /// counts from the bases that its name gives, placed as far 3' as HGVS puts it. An insertion's
+    /// neighbor that lies outside the region isn't counted, and that field is left out.
     pub const fn with_distances(
         mut self,
         bases_to_start: Option<u32>,

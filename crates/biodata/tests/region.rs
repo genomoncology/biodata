@@ -353,6 +353,84 @@ fn real_variants_match_exon_and_intron_end_distances() -> Check {
     Ok(())
 }
 
+#[test]
+fn duplication_counts_from_3prime_hgvs_bases() -> Check {
+    // BRCA1 NM_007294.4:c.5266dup (exon 19/23, 84 bp): placed as far 3' as HGVS puts it -> 72 and 11.
+    let wire = json!({
+        "kind": "exon",
+        "number": 19,
+        "total": 23,
+        "bases_to_start": 72,
+        "bases_to_end": 11
+    });
+    let parsed = round_trip(wire)?;
+    let built = Region::new(RegionKind::Exon, pos(19)?, pos(23)?)
+        .expect("valid exon")
+        .with_distances(Some(72), Some(11))
+        .expect("valid exon distances");
+    assert_eq!(parsed, built, "duplication distances match constructor");
+    assert_eq!(parsed.bases_to_start(), Some(72), "bases_to_start is 72");
+    assert_eq!(parsed.bases_to_end(), Some(11), "bases_to_end is 11");
+    Ok(())
+}
+
+#[test]
+fn border_insertion_omits_neighbor_outside_region() -> Check {
+    // BRCA2 NM_000059.4:c.7007_7007+1insA lies on the exon 13 / intron 13 border.
+    // In exon 13: the neighbor farther from the start lies in intron 13, so bases_to_start is left out.
+    let in_exon = round_trip(json!({
+        "kind": "exon",
+        "number": 13,
+        "total": 27,
+        "bases_to_end": 0
+    }))?;
+    assert_eq!(
+        in_exon.bases_to_start(),
+        None,
+        "exon border insertion omits bases_to_start"
+    );
+    assert_eq!(
+        in_exon.bases_to_end(),
+        Some(0),
+        "exon border insertion has bases_to_end 0"
+    );
+    assert_eq!(
+        in_exon,
+        Region::new(RegionKind::Exon, pos(13)?, pos(27)?)
+            .expect("valid exon")
+            .with_distances(None, Some(0))
+            .expect("valid exon distance"),
+        "exon border insertion matches constructor"
+    );
+
+    // In intron 13: the neighbor farther from the end lies in exon 13, so bases_to_end is left out.
+    let in_intron = round_trip(json!({
+        "kind": "intron",
+        "number": 13,
+        "total": 26,
+        "bases_to_start": 1
+    }))?;
+    assert_eq!(
+        in_intron.bases_to_start(),
+        Some(1),
+        "intron border insertion has bases_to_start 1"
+    );
+    assert_eq!(
+        in_intron.bases_to_end(),
+        None,
+        "intron border insertion omits bases_to_end"
+    );
+    assert_eq!(
+        in_intron,
+        Region::new(RegionKind::Intron, pos(13)?, pos(26)?)
+            .expect("valid intron")
+            .with_distances(Some(1), None)
+            .expect("valid intron distance"),
+        "intron border insertion matches constructor"
+    );
+    Ok(())
+}
+
 #[cfg(feature = "schema")]
 #[test]
 fn region_schema_keeps_distances_optional_nonnegative_and_documented() -> Check {
@@ -392,6 +470,14 @@ fn region_schema_keeps_distances_optional_nonnegative_and_documented() -> Check 
         assert!(
             description.contains("insertion"),
             "{field} description states insertion rule"
+        );
+        assert!(
+            description.contains("A duplication or a repeat counts from the bases that its name gives, placed as far 3' as HGVS puts it."),
+            "{field} description states duplication/repeat rule"
+        );
+        assert!(
+            description.contains("An insertion's neighbor that lies outside the region isn't counted, and that field is left out."),
+            "{field} description states border insertion rule"
         );
     }
     Ok(())

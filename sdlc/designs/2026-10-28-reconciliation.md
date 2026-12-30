@@ -1120,6 +1120,8 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `ChromosomeArm` in `src/id/gene.rs` | Ticket 0085, frozen: a whole nuclear chromosome arm (reference `Chromosome` 1–22, X, Y and `iscn::Arm`), written as `5q` or `Xp`, with containment over `Cytoband`. |
 | `ClinGenSop` in `src/disease/curation.rs` | Ticket 0106, frozen: checked ClinGen gene-disease clinical validity standard operating procedure version (`SOP` followed by a positive whole number). |
 | `GenccClassificationCode` in `src/coding/vocab.rs` | Ticket 0106, extension point: GenCC's eight active gene-disease clinical validity classification codes (`GENCC:100001` to `GENCC:100006`, `GENCC:100008`, `GENCC:100009`). |
+| `Program` in `src/annotation.rs` | Ticket 0107, growable: a program's name and version when a record was computed rather than attributed to a publisher. |
+| `ProteinState` in `src/annotation.rs` | Ticket 0107, frozen: whether a program predicted a protein change (`known`), could not determine it (`unknown`), had none to name (`absent`), or refused with its own code (`refused`). |
 
 ## Approved author namespace removal
 

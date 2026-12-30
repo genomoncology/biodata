@@ -207,11 +207,14 @@ witness!(
     [
         "transcript",
         "gene",
+        "strand",
         "consequences",
         "coding_hgvs",
         "protein_hgvs",
+        "protein_state",
         "region",
-        "attribution"
+        "attribution",
+        "computed_by"
     ]
 );
 witness!(
@@ -728,6 +731,7 @@ plain_records! {
     PmcRecordVersion => biodata::PmcRecordVersion, json!({"processing_version":null,"manuscript":null}), ["processing_version", "manuscript"];
     PredictorContext => biodata::PredictorContext, json!({"field":"synthetic.field","values":["synthetic text"]}), ["field", "values"];
     PredictorScore => biodata::PredictorScore, json!({"gene":null,"transcript":null,"subject":{"level":"protein","gene":{"label":"SYNTH1"},"label":"p.A1T"},"method":"synthetic text","score":1,"label":null,"attribution":{"approved":null,"published":null,"source":"synthetic text","record":null,"version":null,"release":null,"submitter":null,"evaluated":null,"url":null}}), ["gene", "transcript", "subject", "method", "score", "label", "attribution"];
+    Program => biodata::Program, json!({"name":"example-program","version":"1.4.0"}), ["name", "version"];
     Protein => biodata::Protein, json!({"accession":"P00001","name":null,"length":null,"function":[],"subcellular_locations":[]}), ["accession", "name", "length", "function", "subcellular_locations"];
     ProteinAudit => biodata::ProteinAudit, json!({"entry_version":null,"sequence_version":null,"first_public":null,"last_annotation_update":null,"last_sequence_update":null,"release":null}), ["entry_version", "sequence_version", "first_public", "last_annotation_update", "last_sequence_update", "release"];
     ProteinChemblTarget => biodata::ProteinChemblTarget, json!({"id":"CHEMBL1","name":null,"organism":null,"assay_count":0,"activity_count":0}), ["id", "name", "organism", "assay_count", "activity_count"];

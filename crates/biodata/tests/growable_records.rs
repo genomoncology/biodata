@@ -52,6 +52,14 @@ fn adverse_event_records() -> Check {
 }
 
 #[test]
+fn annotation_records() -> Check {
+    construct_and_match! {
+        Program { name } = bd::Program::new("example-program".parse()?, "1.4.0".parse()?);
+    }
+    Ok(())
+}
+
+#[test]
 fn article_records() -> Check {
     construct_and_match! {
         AbstractPart { label } = bd::AbstractPart::new(bd::Markdown::new("synthetic")?);

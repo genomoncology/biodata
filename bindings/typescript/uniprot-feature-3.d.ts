@@ -295,7 +295,7 @@ type Def_OncokbOncogenicityCode = (
   /** OncoKB has not assigned an oncogenic effect. */
   | "unknown"
 );
-type Def_SoCode = "SO:0001819" | "SO:0001624" | "SO:0001574" | "SO:0001575" | "SO:0001630" | "SO:0001627" | "SO:0001623" | "SO:0001587" | "SO:0001583" | "SO:0001822" | "SO:0001821" | "SO:0001589" | "SO:0001578" | "SO:0001619" | "SO:0002012" | "SO:0001818" | "SO:1000002" | "SO:0000159" | "SO:0000667" | "SO:1000035" | "SO:1000036" | "SO:1000032" | "SO:0002073";
+type Def_SoCode = "SO:0001819" | "SO:0001624" | "SO:0001574" | "SO:0001575" | "SO:0001630" | "SO:0001627" | "SO:0001623" | "SO:0001587" | "SO:0001583" | "SO:0001822" | "SO:0001821" | "SO:0001589" | "SO:0001578" | "SO:0001619" | "SO:0002012" | "SO:0001818" | "SO:0001567" | "SO:0001631" | "SO:0001632" | "SO:0001577" | "SO:1000002" | "SO:0000159" | "SO:0000667" | "SO:1000035" | "SO:1000036" | "SO:1000032" | "SO:0002073";
 /** A source label with explicitly supported codings in source order. */
 type Def_Term = {
   /** Published vocabulary codes that the source explicitly associates with the label. */

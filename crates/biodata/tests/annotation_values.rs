@@ -54,7 +54,7 @@ fn consequence_retains_distinct_source_terms_on_one_transcript() {
     .unwrap();
     assert_eq!(result.transcript(), transcript.accession());
     assert_eq!(result.consequences(), terms);
-    assert_eq!(result.attribution(), &source);
+    assert_eq!(result.attribution(), Some(&source));
     assert_eq!(
         TranscriptConsequence::new(
             transcript.accession(),
@@ -98,6 +98,10 @@ fn sequence_ontology_codes_keep_their_published_identity() {
         (SoTerm::NoncodingTranscript, "SO:0001619"),
         (SoTerm::StartLost, "SO:0002012"),
         (SoTerm::ProteinAltering, "SO:0001818"),
+        (SoTerm::StopRetained, "SO:0001567"),
+        (SoTerm::UpstreamGene, "SO:0001631"),
+        (SoTerm::DownstreamGene, "SO:0001632"),
+        (SoTerm::ComplexTranscript, "SO:0001577"),
     ] {
         assert_eq!((term.system(), term.code()), ("so", code));
     }

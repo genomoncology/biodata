@@ -2215,6 +2215,10 @@
     "schema_name": "ProfileNode",
     "type": "ProfileNode"
   },
+  "biodata.program/1": {
+    "schema_name": "Program",
+    "type": "Program"
+  },
   "biodata.proposition/1": {
     "schema_name": "Proposition",
     "type": "Proposition"
@@ -2298,6 +2302,10 @@
   "biodata.protein-site/2": {
     "schema_name": "ProteinSite",
     "type": "ProteinSite"
+  },
+  "biodata.protein-state/1": {
+    "schema_name": "ProteinState",
+    "type": "ProteinState"
   },
   "biodata.protein-structure-property/1": {
     "schema_name": "ProteinStructureProperty",
@@ -2675,7 +2683,7 @@
     "schema_name": "TissueNtpm",
     "type": "TissueNtpm"
   },
-  "biodata.transcript-consequence/3": {
+  "biodata.transcript-consequence/4": {
     "schema_name": "TranscriptConsequence",
     "type": "TranscriptConsequence"
   },

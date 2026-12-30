@@ -1,6 +1,7 @@
 //! Neutral consequence and gene extent values.
 use crate::{
     Accession, AlleleKey, Attribution, FrameworkCode, GeneRef, GenomicInterval, HgvsText, Region,
+    Strand, Text,
 };
 
 /// A Sequence Ontology term with the fixed `so` coding system.
@@ -40,9 +41,17 @@ pub enum SoTerm {
     StartLost,
     /// Protein altering variant, SO:0001818.
     ProteinAltering,
+    /// Stop retained variant, SO:0001567.
+    StopRetained,
+    /// Upstream gene variant, SO:0001631.
+    UpstreamGene,
+    /// Downstream gene variant, SO:0001632.
+    DownstreamGene,
+    /// Complex transcript variant, SO:0001577.
+    ComplexTranscript,
 }
 impl SoTerm {
-    pub(crate) const ALL: [Self; 16] = [
+    pub(crate) const ALL: [Self; 20] = [
         Self::Synonymous,
         Self::ThreePrimeUtr,
         Self::SpliceAcceptor,
@@ -59,6 +68,10 @@ impl SoTerm {
         Self::NoncodingTranscript,
         Self::StartLost,
         Self::ProteinAltering,
+        Self::StopRetained,
+        Self::UpstreamGene,
+        Self::DownstreamGene,
+        Self::ComplexTranscript,
     ];
     /// Sequence Ontology is the coding system for every value.
     pub const fn system(self) -> &'static str {
@@ -83,6 +96,10 @@ impl SoTerm {
             Self::NoncodingTranscript => "SO:0001619",
             Self::StartLost => "SO:0002012",
             Self::ProteinAltering => "SO:0001818",
+            Self::StopRetained => "SO:0001567",
+            Self::UpstreamGene => "SO:0001631",
+            Self::DownstreamGene => "SO:0001632",
+            Self::ComplexTranscript => "SO:0001577",
         }
     }
 }
@@ -129,34 +146,130 @@ impl Consequence {
     }
 }
 
-/// Source-stated SO consequences for one transcript.
+crate::serde_object::object_record! {
+    /// A program and its version that computed a record.
+    #[derive(Clone, Debug, PartialEq, Eq)]
+    #[cfg_attr(feature = "serde", derive(serde::Serialize))]
+    #[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
+    #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+    pub struct Program {
+        /// Name of the program that computed the value, in the program's own spelling.
+        pub name: Text,
+        /// Version of the program that computed the value, in the program's own spelling.
+        pub version: Text,
+    }
+}
+
+/// Whether a program predicted a protein change, had none to name, or refused to predict one.
+#[derive(Clone, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize))]
+#[cfg_attr(
+    feature = "serde",
+    serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)
+)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+pub enum ProteinState {
+    /// The protein change is predicted.
+    Known,
+    /// There is a protein, and nobody can say what becomes of it.
+    Unknown,
+    /// There is no protein change to name.
+    Absent,
+    /// The program gives no prediction and states its own refusal code.
+    Refused {
+        /// Program-defined refusal code explaining why no prediction was made.
+        code: Text,
+    },
+}
+
+#[cfg(feature = "serde")]
+#[derive(serde::Deserialize)]
+#[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
+enum ProteinStateFields {
+    Known {},
+    Unknown {},
+    Absent {},
+    Refused { code: Text },
+}
+
+#[cfg(feature = "serde")]
+impl From<ProteinStateFields> for ProteinState {
+    fn from(fields: ProteinStateFields) -> Self {
+        match fields {
+            ProteinStateFields::Known {} => Self::Known,
+            ProteinStateFields::Unknown {} => Self::Unknown,
+            ProteinStateFields::Absent {} => Self::Absent,
+            ProteinStateFields::Refused { code } => Self::Refused { code },
+        }
+    }
+}
+
+#[cfg(feature = "serde")]
+crate::serde_object::object_deserialize!(ProteinState, ProteinStateFields);
+
+/// Sequence Ontology consequences for one transcript, stated by a publisher or computed by a program.
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(try_from = "TranscriptConsequenceFields"))]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
-#[cfg_attr(feature = "schema", schemars(!try_from, deny_unknown_fields))]
-pub struct TranscriptConsequence {
+#[cfg_attr(
+    feature = "schema",
+    schemars(with = "TranscriptConsequenceFields", transform = consequence_rules)
+)]
+pub struct TranscriptConsequence(TranscriptConsequenceFields);
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+struct TranscriptConsequenceFields {
     /// Transcript accession, with its version when supplied.
     transcript: Accession,
     /// Gene reference supplied with the transcript.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     gene: Option<GeneRef>,
-    /// Nonempty list of distinct Sequence Ontology consequence codes.
+    /// Strand of the transcript on the reference sequence.
+    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+    strand: Option<Strand>,
+    /// Distinct Sequence Ontology consequence codes; nonempty when attributed to a publisher, and possibly empty when computed by a program.
     consequences: Vec<FrameworkCode>,
-    /// HGVS expression for the coding change as reported by the source.
+    /// HGVS expression for the coding change, when stated or predicted.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     coding_hgvs: Option<HgvsText>,
-    /// HGVS expression for the protein change as reported by the source.
+    /// HGVS expression for the protein change, when stated or predicted.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     protein_hgvs: Option<HgvsText>,
-    /// Source-stated exon or intron number and total.
+    /// Whether a computing program predicted a protein change, had none to name, or refused to predict one; absent on publisher records.
+    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+    protein_state: Option<ProteinState>,
+    /// Exon or intron number, total and optional end distances along the transcript.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     region: Option<Region>,
-    /// Source and record information for the consequence.
-    attribution: Attribution,
+    /// Publisher and record provenance when the consequence is stated by a source; mutually exclusive with `computed_by`.
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            default,
+            deserialize_with = "present",
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
+    #[cfg_attr(feature = "schema", schemars(with = "Attribution"))]
+    attribution: Option<Attribution>,
+    /// Program and version that computed the consequence; mutually exclusive with `attribution`.
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            default,
+            deserialize_with = "present",
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
+    #[cfg_attr(feature = "schema", schemars(with = "Program"))]
+    computed_by: Option<Program>,
 }
 impl TranscriptConsequence {
-    /// Retain a nonempty set of exact SO codes for a checked transcript.
+    /// Retain a nonempty set of exact SO codes for a publisher-attributed transcript consequence.
     pub fn new(
         transcript: Accession,
         gene: Option<GeneRef>,
@@ -166,55 +279,148 @@ impl TranscriptConsequence {
         region: Option<Region>,
         attribution: Attribution,
     ) -> Result<Self, ConsequenceError> {
-        if TranscriptAccession::new(transcript).is_none() {
-            return Err(ConsequenceError::Transcript);
-        }
-        if consequences.is_empty() {
-            return Err(ConsequenceError::Empty);
-        }
-        if consequences
-            .iter()
-            .any(|code| !matches!(code, FrameworkCode::So(crate::SoCode::Consequence(_))))
-        {
-            return Err(ConsequenceError::NotSo);
-        }
-        if consequences.iter().enumerate().any(|(index, code)| {
-            consequences
-                .get(..index)
-                .is_some_and(|prior| prior.contains(code))
-        }) {
-            return Err(ConsequenceError::Duplicate);
-        }
-        Ok(Self {
+        Self::try_from(TranscriptConsequenceFields {
             transcript,
             gene,
+            strand: None,
             consequences,
             coding_hgvs,
             protein_hgvs,
+            protein_state: None,
             region,
-            attribution,
+            attribution: Some(attribution),
+            computed_by: None,
         })
+    }
+
+    /// Retain distinct exact SO codes (possibly empty) for a program-computed transcript consequence.
+    pub fn computed(
+        transcript: Accession,
+        consequences: Vec<FrameworkCode>,
+        computed_by: Program,
+    ) -> Result<Self, ConsequenceError> {
+        Self::try_from(TranscriptConsequenceFields {
+            transcript,
+            gene: None,
+            strand: None,
+            consequences,
+            coding_hgvs: None,
+            protein_hgvs: None,
+            protein_state: None,
+            region: None,
+            attribution: None,
+            computed_by: Some(computed_by),
+        })
+    }
+
+    /// Set the optional gene reference.
+    pub fn with_gene(mut self, gene: Option<GeneRef>) -> Self {
+        self.0.gene = gene;
+        self
+    }
+
+    /// Set the optional transcript strand.
+    pub const fn with_strand(mut self, strand: Option<Strand>) -> Self {
+        self.0.strand = strand;
+        self
+    }
+
+    /// Set the optional coding HGVS expression.
+    pub fn with_coding_hgvs(mut self, coding_hgvs: Option<HgvsText>) -> Self {
+        self.0.coding_hgvs = coding_hgvs;
+        self
+    }
+
+    /// Set the optional protein HGVS expression and protein state together, enforcing the state contract.
+    pub fn with_protein(
+        mut self,
+        protein_hgvs: Option<HgvsText>,
+        protein_state: Option<ProteinState>,
+    ) -> Result<Self, ConsequenceError> {
+        check_protein(
+            self.0.attribution.is_some(),
+            protein_hgvs.as_ref(),
+            protein_state.as_ref(),
+        )?;
+        self.0.protein_hgvs = protein_hgvs;
+        self.0.protein_state = protein_state;
+        Ok(self)
+    }
+
+    /// Set the optional exon or intron region.
+    pub const fn with_region(mut self, region: Option<Region>) -> Self {
+        self.0.region = region;
+        self
     }
 
     /// Versioned source transcript.
     pub const fn transcript(&self) -> Accession {
-        self.transcript
+        self.0.transcript
     }
 
     /// Source gene identity, if stated.
     pub fn gene(&self) -> Option<&GeneRef> {
-        self.gene.as_ref()
+        self.0.gene.as_ref()
+    }
+
+    /// Strand of the transcript on the reference sequence, if stated.
+    pub const fn strand(&self) -> Option<Strand> {
+        self.0.strand
     }
 
     /// Source SO codings, without a severity order.
     pub fn consequences(&self) -> &[FrameworkCode] {
-        &self.consequences
+        &self.0.consequences
     }
 
-    /// Source attribution.
-    pub fn attribution(&self) -> &Attribution {
-        &self.attribution
+    /// Coding HGVS expression, if stated or predicted.
+    pub fn coding_hgvs(&self) -> Option<&HgvsText> {
+        self.0.coding_hgvs.as_ref()
     }
+
+    /// Protein HGVS expression, if stated or predicted.
+    pub fn protein_hgvs(&self) -> Option<&HgvsText> {
+        self.0.protein_hgvs.as_ref()
+    }
+
+    /// Computed protein prediction state, if stated.
+    pub fn protein_state(&self) -> Option<&ProteinState> {
+        self.0.protein_state.as_ref()
+    }
+
+    /// Exon or intron region, if stated.
+    pub const fn region(&self) -> Option<Region> {
+        self.0.region
+    }
+
+    /// Publisher attribution, present when the consequence was stated by a publisher.
+    pub fn attribution(&self) -> Option<&Attribution> {
+        self.0.attribution.as_ref()
+    }
+
+    /// Program and version, present when the consequence was computed by a program.
+    pub fn computed_by(&self) -> Option<&Program> {
+        self.0.computed_by.as_ref()
+    }
+}
+
+fn check_protein(
+    published: bool,
+    protein_hgvs: Option<&HgvsText>,
+    protein_state: Option<&ProteinState>,
+) -> Result<(), ConsequenceError> {
+    let Some(state) = protein_state else {
+        return Ok(());
+    };
+    if published {
+        return Err(ConsequenceError::ProteinState);
+    }
+    let valid = match state {
+        ProteinState::Known => protein_hgvs.is_some(),
+        ProteinState::Unknown => true,
+        ProteinState::Absent | ProteinState::Refused { .. } => protein_hgvs.is_none(),
+    };
+    valid.then_some(()).ok_or(ConsequenceError::ProteinState)
 }
 
 /// A transcript consequence violates its source value contract.
@@ -222,12 +428,16 @@ impl TranscriptConsequence {
 pub enum ConsequenceError {
     /// The accession does not name a transcript.
     Transcript,
-    /// No consequence was supplied.
+    /// No consequence was supplied for a publisher record.
     Empty,
     /// A consequence is outside Sequence Ontology.
     NotSo,
     /// The same SO code occurs twice.
     Duplicate,
+    /// A consequence must carry either `attribution` or `computed_by`, never both or neither.
+    Origin,
+    /// A protein state is forbidden on a publisher record or disagrees with `protein_hgvs`.
+    ProteinState,
 }
 
 impl ConsequenceError {
@@ -238,6 +448,8 @@ impl ConsequenceError {
             Self::Empty => "consequence.list.empty",
             Self::NotSo => "consequence.so.unknown",
             Self::Duplicate => "consequence.list.duplicate",
+            Self::Origin => "consequence.origin.invalid",
+            Self::ProteinState => "consequence.protein_state.invalid",
         }
     }
 }
@@ -250,34 +462,105 @@ impl std::fmt::Display for ConsequenceError {
 
 impl std::error::Error for ConsequenceError {}
 
-#[cfg(feature = "serde")]
-#[cfg_attr(feature = "serde", derive(serde::Deserialize))]
-#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
-struct TranscriptConsequenceFields {
-    transcript: Accession,
-    gene: Option<GeneRef>,
-    consequences: Vec<FrameworkCode>,
-    coding_hgvs: Option<HgvsText>,
-    protein_hgvs: Option<HgvsText>,
-    region: Option<Region>,
-    attribution: Attribution,
-}
-
-#[cfg(feature = "serde")]
 impl TryFrom<TranscriptConsequenceFields> for TranscriptConsequence {
     type Error = ConsequenceError;
 
     fn try_from(fields: TranscriptConsequenceFields) -> Result<Self, Self::Error> {
-        Self::new(
-            fields.transcript,
-            fields.gene,
-            fields.consequences,
-            fields.coding_hgvs,
-            fields.protein_hgvs,
-            fields.region,
-            fields.attribution,
-        )
+        if TranscriptAccession::new(fields.transcript).is_none() {
+            return Err(ConsequenceError::Transcript);
+        }
+        let published = match (fields.attribution.is_some(), fields.computed_by.is_some()) {
+            (true, false) => true,
+            (false, true) => false,
+            (true, true) | (false, false) => return Err(ConsequenceError::Origin),
+        };
+        if published && fields.consequences.is_empty() {
+            return Err(ConsequenceError::Empty);
+        }
+        if fields
+            .consequences
+            .iter()
+            .any(|code| !matches!(code, FrameworkCode::So(crate::SoCode::Consequence(_))))
+        {
+            return Err(ConsequenceError::NotSo);
+        }
+        if fields.consequences.iter().enumerate().any(|(index, code)| {
+            fields
+                .consequences
+                .get(..index)
+                .is_some_and(|prior| prior.contains(code))
+        }) {
+            return Err(ConsequenceError::Duplicate);
+        }
+        check_protein(
+            published,
+            fields.protein_hgvs.as_ref(),
+            fields.protein_state.as_ref(),
+        )?;
+        Ok(Self(fields))
     }
+}
+
+#[cfg(feature = "schema")]
+fn consequence_rules(schema: &mut schemars::Schema) {
+    let rules = schemars::json_schema!({"oneOf": [publisher_rule(), computed_rule()]});
+    if let Some(branches) = rules.get("oneOf") {
+        schema.insert("oneOf".into(), branches.clone());
+    }
+}
+
+#[cfg(feature = "schema")]
+fn publisher_rule() -> schemars::Schema {
+    schemars::json_schema!({
+        "required": ["attribution"],
+        "not": {"anyOf": [
+            {"required": ["computed_by"]},
+            {"properties": {"consequences": {"description": "Empty list, refused on publisher records.", "type": "array", "maxItems": 0}}},
+            {"required": ["protein_state"], "properties": {"protein_state": {"description": "Computed protein prediction state, forbidden on publisher records.", "type": "object"}}}
+        ]}
+    })
+}
+
+#[cfg(feature = "schema")]
+fn computed_rule() -> schemars::Schema {
+    let hgvs = schemars::json_schema!({"description": "Present protein HGVS expression.", "type": "string"});
+    schemars::json_schema!({
+        "required": ["computed_by"],
+        "not": {"anyOf": [
+            {"required": ["attribution"]},
+            {
+                "required": ["protein_state"],
+                "properties": {"protein_state": {
+                    "description": "Known state requires a predicted protein HGVS expression.",
+                    "type": "object",
+                    "required": ["kind"],
+                    "properties": {"kind": {"description": "Selects the known protein prediction state.", "const": "known"}}
+                }},
+                "not": {"required": ["protein_hgvs"], "properties": {"protein_hgvs": hgvs.clone()}}
+            },
+            {
+                "required": ["protein_state", "protein_hgvs"],
+                "properties": {
+                    "protein_state": {
+                        "description": "Absent or refused state forbids a protein HGVS expression.",
+                        "type": "object",
+                        "required": ["kind"],
+                        "properties": {"kind": {"description": "Selects the absent or refused protein prediction state.", "enum": ["absent", "refused"]}}
+                    },
+                    "protein_hgvs": hgvs
+                }
+            }
+        ]}
+    })
+}
+
+#[cfg(feature = "serde")]
+fn present<'de, D, T>(deserializer: D) -> Result<Option<T>, D::Error>
+where
+    D: serde::Deserializer<'de>,
+    T: serde::Deserialize<'de>,
+{
+    T::deserialize(deserializer).map(Some)
 }
 
 /// A caller's named rule set for an NMD escape prediction.

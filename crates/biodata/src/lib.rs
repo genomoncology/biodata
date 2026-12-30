@@ -357,8 +357,8 @@ pub use lift::{LiftFailure, LiftOutcome, Lifted};
 mod annotation;
 
 pub use annotation::{
-    Consequence, ConsequenceError, GeneExtent, NmdEscape, NmdEscapeReason, NmdRuleId, SoTerm,
-    TranscriptAccession, TranscriptConsequence,
+    Consequence, ConsequenceError, GeneExtent, NmdEscape, NmdEscapeReason, NmdRuleId, Program,
+    ProteinState, SoTerm, TranscriptAccession, TranscriptConsequence,
 };
 
 mod uniprot_feature;

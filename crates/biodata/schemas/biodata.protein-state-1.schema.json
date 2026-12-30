@@ -1,0 +1,82 @@
+{
+  "$defs": {
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.protein-state/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Whether a program predicted a protein change, had none to name, or refused to predict one.",
+  "oneOf": [
+    {
+      "additionalProperties": false,
+      "description": "The protein change is predicted.",
+      "properties": {
+        "kind": {
+          "const": "known",
+          "description": "The protein change is predicted.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "There is a protein, and nobody can say what becomes of it.",
+      "properties": {
+        "kind": {
+          "const": "unknown",
+          "description": "There is a protein, and nobody can say what becomes of it.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "There is no protein change to name.",
+      "properties": {
+        "kind": {
+          "const": "absent",
+          "description": "There is no protein change to name.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "The program gives no prediction and states its own refusal code.",
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/Text",
+          "description": "Program-defined refusal code explaining why no prediction was made."
+        },
+        "kind": {
+          "const": "refused",
+          "description": "Selects among the supported values (`absent`, `known`, `refused`, `unknown`). This branch uses `refused`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "code"
+      ],
+      "type": "object"
+    }
+  ],
+  "title": "ProteinState"
+}

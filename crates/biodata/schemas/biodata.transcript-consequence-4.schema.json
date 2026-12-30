@@ -745,6 +745,95 @@
       "minimum": 1,
       "type": "integer"
     },
+    "Program": {
+      "additionalProperties": false,
+      "description": "A program and its version that computed a record.",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/Text",
+          "description": "Name of the program that computed the value, in the program's own spelling."
+        },
+        "version": {
+          "$ref": "#/$defs/Text",
+          "description": "Version of the program that computed the value, in the program's own spelling."
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "type": "object"
+    },
+    "ProteinState": {
+      "description": "Whether a program predicted a protein change, had none to name, or refused to predict one.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "The protein change is predicted.",
+          "properties": {
+            "kind": {
+              "const": "known",
+              "description": "The protein change is predicted.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "There is a protein, and nobody can say what becomes of it.",
+          "properties": {
+            "kind": {
+              "const": "unknown",
+              "description": "There is a protein, and nobody can say what becomes of it.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "There is no protein change to name.",
+          "properties": {
+            "kind": {
+              "const": "absent",
+              "description": "There is no protein change to name.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "The program gives no prediction and states its own refusal code.",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/Text",
+              "description": "Program-defined refusal code explaining why no prediction was made."
+            },
+            "kind": {
+              "const": "refused",
+              "description": "Selects among the supported values (`absent`, `known`, `refused`, `unknown`). This branch uses `refused`.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "code"
+          ],
+          "type": "object"
+        }
+      ]
+    },
     "PublisherDate": {
       "anyOf": [
         {
@@ -778,7 +867,7 @@
       "description": "A numbered exon or intron with its stated total.",
       "properties": {
         "bases_to_end": {
-          "description": "Bases along the transcript from the nearest changed base to the exon's or intron's end; an exon's own last base is 0, an intron's is 1 (as in `c.101-1`, so 0 is invalid in an intron), and an insertion counts from its neighbor farther from the end.",
+          "description": "Bases along the transcript from the nearest changed base to the exon's or intron's end; an exon's own last base is 0, an intron's is 1 (as in `c.101-1`, so 0 is invalid in an intron), and an insertion counts from its neighbor farther from the end. A duplication or a repeat counts from the bases that its name gives, placed as far 3' as HGVS puts it. An insertion's neighbor that lies outside the region isn't counted, and that field is left out.",
           "format": "uint32",
           "minimum": 0,
           "type": [
@@ -787,7 +876,7 @@
           ]
         },
         "bases_to_start": {
-          "description": "Bases along the transcript from the exon's or intron's start to the nearest changed base; an exon's own first base is 0, an intron's is 1 (as in `c.100+1`, so 0 is invalid in an intron), and an insertion counts from its neighbor farther from the start.",
+          "description": "Bases along the transcript from the exon's or intron's start to the nearest changed base; an exon's own first base is 0, an intron's is 1 (as in `c.100+1`, so 0 is invalid in an intron), and an insertion counts from its neighbor farther from the start. A duplication or a repeat counts from the bases that its name gives, placed as far 3' as HGVS puts it. An insertion's neighbor that lies outside the region isn't counted, and that field is left out.",
           "format": "uint32",
           "minimum": 0,
           "type": [
@@ -845,6 +934,10 @@
         "SO:0001619",
         "SO:0002012",
         "SO:0001818",
+        "SO:0001567",
+        "SO:0001631",
+        "SO:0001632",
+        "SO:0001577",
         "SO:1000002",
         "SO:0000159",
         "SO:0000667",
@@ -854,6 +947,19 @@
         "SO:0002073"
       ],
       "type": "string"
+    },
+    "Strand": {
+      "description": "Source-stated forward or reverse strand.",
+      "enum": [
+        "+",
+        "-"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Forward strand.",
+        " Reverse strand."
+      ],
+      "x-enum-open": true
     },
     "SymbolGeneRef": {
       "additionalProperties": false,
@@ -911,14 +1017,123 @@
       "type": "string"
     }
   },
-  "$id": "biodata.transcript-consequence/3",
+  "$id": "biodata.transcript-consequence/4",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
-  "description": "Source-stated SO consequences for one transcript.",
+  "description": "Sequence Ontology consequences for one transcript, stated by a publisher or computed by a program.",
+  "oneOf": [
+    {
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "computed_by"
+            ]
+          },
+          {
+            "properties": {
+              "consequences": {
+                "description": "Empty list, refused on publisher records.",
+                "maxItems": 0,
+                "type": "array"
+              }
+            }
+          },
+          {
+            "properties": {
+              "protein_state": {
+                "description": "Computed protein prediction state, forbidden on publisher records.",
+                "type": "object"
+              }
+            },
+            "required": [
+              "protein_state"
+            ]
+          }
+        ]
+      },
+      "required": [
+        "attribution"
+      ]
+    },
+    {
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "attribution"
+            ]
+          },
+          {
+            "not": {
+              "properties": {
+                "protein_hgvs": {
+                  "description": "Present protein HGVS expression.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "protein_hgvs"
+              ]
+            },
+            "properties": {
+              "protein_state": {
+                "description": "Known state requires a predicted protein HGVS expression.",
+                "properties": {
+                  "kind": {
+                    "const": "known",
+                    "description": "Selects the known protein prediction state."
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "protein_state"
+            ]
+          },
+          {
+            "properties": {
+              "protein_hgvs": {
+                "description": "Present protein HGVS expression.",
+                "type": "string"
+              },
+              "protein_state": {
+                "description": "Absent or refused state forbids a protein HGVS expression.",
+                "properties": {
+                  "kind": {
+                    "description": "Selects the absent or refused protein prediction state.",
+                    "enum": [
+                      "absent",
+                      "refused"
+                    ]
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "protein_state",
+              "protein_hgvs"
+            ]
+          }
+        ]
+      },
+      "required": [
+        "computed_by"
+      ]
+    }
+  ],
   "properties": {
     "attribution": {
       "$ref": "#/$defs/Attribution",
-      "description": "Source and record information for the consequence."
+      "description": "Publisher and record provenance when the consequence is stated by a source; mutually exclusive with `computed_by`."
     },
     "coding_hgvs": {
       "anyOf": [
@@ -929,10 +1144,14 @@
           "type": "null"
         }
       ],
-      "description": "HGVS expression for the coding change as reported by the source."
+      "description": "HGVS expression for the coding change, when stated or predicted."
+    },
+    "computed_by": {
+      "$ref": "#/$defs/Program",
+      "description": "Program and version that computed the consequence; mutually exclusive with `attribution`."
     },
     "consequences": {
-      "description": "Nonempty list of distinct Sequence Ontology consequence codes.",
+      "description": "Distinct Sequence Ontology consequence codes; nonempty when attributed to a publisher, and possibly empty when computed by a program.",
       "items": {
         "$ref": "#/$defs/FrameworkCode"
       },
@@ -958,7 +1177,18 @@
           "type": "null"
         }
       ],
-      "description": "HGVS expression for the protein change as reported by the source."
+      "description": "HGVS expression for the protein change, when stated or predicted."
+    },
+    "protein_state": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ProteinState"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Whether a computing program predicted a protein change, had none to name, or refused to predict one; absent on publisher records."
     },
     "region": {
       "anyOf": [
@@ -969,7 +1199,18 @@
           "type": "null"
         }
       ],
-      "description": "Source-stated exon or intron number and total."
+      "description": "Exon or intron number, total and optional end distances along the transcript."
+    },
+    "strand": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Strand"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Strand of the transcript on the reference sequence."
     },
     "transcript": {
       "$ref": "#/$defs/Accession",
@@ -978,8 +1219,7 @@
   },
   "required": [
     "transcript",
-    "consequences",
-    "attribution"
+    "consequences"
   ],
   "title": "TranscriptConsequence",
   "type": "object"
