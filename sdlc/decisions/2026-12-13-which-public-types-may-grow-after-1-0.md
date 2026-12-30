@@ -6,6 +6,8 @@ Date: 2026-12-13. Ticket 0066. Proposed by the developer and approved as written
 
 Every public type is growable, frozen or an extension point. A growable type may gain optional fields in place after 1.0. A frozen type never changes shape; it grows only through a new sibling type with its own schema ID. An extension point is an enum that will gain members.
 
+**From when (BioData's PM, 2026-12-30):** these rules bind from the first release on. Until then a frozen type may still change, by a ticket with a type review, if everything it reads today gives the same value and the same JSON. Tickets 0107 and 0109 do so for `TranscriptConsequence` and `Region`.
+
 ## Growable records
 
 Every publisher-content record declared with the growable arm of `object_record!`. Explicitly frozen records use its `frozen` arm. That includes `Statement`, `Variant`, `VariantAssertion`, `AssertionDetail`, `SourceReference`, `AssertionObservation`, the CIViC records, `UncheckedRepresentation`, `PublisherRecord`, `Attribution`, `Concept`, `Term`, and the trial, article, drug, gene, disease, phenotype, pathway, protein, cell line, study, diagnostic, adverse event, GWAS and PGx records.

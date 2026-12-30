@@ -6,18 +6,18 @@ Wave A. What two consumers need before they can send an effect that they compute
 
 ## Problem
 
-`TranscriptConsequence` is a publisher's statement: it demands an attribution (`annotation.rs:156`) and at least one consequence term (`:173`). A program that computes the effect of a change on a transcript has no publisher to name, and no term fits a change across several exons or in a promoter. The type is frozen by the decision of 2026-12-13.
+`TranscriptConsequence` is a publisher's statement: it demands an attribution (`annotation.rs:156`) and at least one consequence term (`:173`). A program that computes the effect of a change on a transcript has no publisher to name, and it may name no term. The type is frozen by the decision of 2026-12-13.
 
 ## Wanted
 
-- **A computed effect has a home,** beside `TranscriptConsequence` or in one record that serves both. Decide it in the type review; there may be only one way to say one thing. It holds:
+Where in the transcript the change lies, with the bases to each end, is ticket 0109.
+
+- **A computed effect has a home in `TranscriptConsequence`,** which then has exactly one origin: a publisher, or a program with its version. With a publisher all stays as strict as today. The JSON schema refuses both and neither, as the type does. The record holds:
   - the transcript and its strand (`Strand` exists);
   - the consequence terms, possibly none;
   - the protein's state: `known`, `unknown`, `absent`, `refused`. `absent` means only that there is none, as in an intron. `refused` comes with the program's own code. An unknown one may still have a name, such as `NP_000050.3:p.(Met1?)`;
   - who computed it, with version, instead of a publisher.
-- **Where in the transcript:** `Region` gets the bases to each end, each optional by itself. The rule stands beside the field: in an exon the first and the last base are 0, in an intron they are 1, as in `c.100+1`.
-- `TranscriptRegion` (`transcript_region.rs:19`) and `Region` (`:104`) say the same thing. One stays, with the JSON that `Region` has today.
-- **A word to add:** `SO:0001567`, stop retained (4,391 rows on GRCh38, 4,497 on GRCh37).
+- **Four words to add:** `SO:0001567` stop retained (4,391 rows on GRCh38, 4,497 on GRCh37), `SO:0001631` before the transcript, `SO:0001632` after it, and `SO:0001577` for a deletion or insertion over the border of an exon.
 
 ## Proof
 
