@@ -128,6 +128,8 @@ errors! {
     ProfileMemberDuplicate => "variant.profile.member_duplicate",
     /// A concept identifier lacks a checked prefix or local part.
     CurieInvalid => "concept.curie.invalid",
+    /// A ClinGen SOP version did not match `SOP` followed by a positive whole number.
+    ClinGenSopInvalid => "clingen.sop.invalid",
     /// The shared grammar refused the value.
     AccessionDigitsWidth => "accession.digits.width",
     /// The shared grammar refused the value.

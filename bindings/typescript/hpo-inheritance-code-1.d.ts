@@ -13,4 +13,16 @@ export type HpoInheritanceCode = (
   | "HP:0001427"
   /** Semidominant inheritance. */
   | "HP:0032113"
+  /** Mode of inheritance root term, used when inheritance is unknown or undetermined. */
+  | "HP:0000005"
+  /** X-linked recessive inheritance. */
+  | "HP:0001419"
+  /** X-linked dominant inheritance. */
+  | "HP:0001423"
+  /** Autosomal dominant inheritance with paternal imprinting. */
+  | "HP:0012274"
+  /** Y-linked inheritance. */
+  | "HP:0001450"
+  /** Digenic inheritance. */
+  | "HP:0010984"
 );

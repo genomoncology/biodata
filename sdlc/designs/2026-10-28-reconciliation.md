@@ -1120,6 +1120,8 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `VocabularyRefusal` in `src/vocabulary.rs` | Ticket 0097, frozen: why a list of terms is no vocabulary, as a stable code and the place of the term at fault. |
 | `Segment` in `src/alteration/event.rs` | Ticket 0100, frozen: an antigen-receptor gene segment (`V`, `D`, `J` or `C`) stated in parentheses before a gene event. |
 | `ChromosomeArm` in `src/id/gene.rs` | Ticket 0085, frozen: a whole nuclear chromosome arm (reference `Chromosome` 1–22, X, Y and `iscn::Arm`), written as `5q` or `Xp`, with containment over `Cytoband`. |
+| `ClinGenSop` in `src/disease/curation.rs` | Ticket 0106, frozen: checked ClinGen gene-disease clinical validity standard operating procedure version (`SOP` followed by a positive whole number). |
+| `GenccClassificationCode` in `src/coding/vocab.rs` | Ticket 0106, extension point: GenCC's eight active gene-disease clinical validity classification codes (`GENCC:100001` to `GENCC:100006`, `GENCC:100008`, `GENCC:100009`). |
 
 ## Approved author namespace removal
 

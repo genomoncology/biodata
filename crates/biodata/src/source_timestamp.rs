@@ -162,3 +162,41 @@ fn month_end_leap_minute(date: PartialDate, utc_minute: i16) -> bool {
         _ => false,
     }
 }
+
+/// Check an ISO calendar date or a calendar day followed by a checked clock (`T`, `t` or a space)
+/// and optional time-zone offset (`Z`, `z` or `±HH:MM`), returning the day as written without
+/// converting time zones.
+pub(crate) fn checked_date_or_timestamp(value: &str) -> Option<PartialDate> {
+    if let Ok(date) = value.parse::<PartialDate>() {
+        return Some(date);
+    }
+    if !value.is_ascii() || value.len() < 19 {
+        return None;
+    }
+    let (day, rest) = value.split_at_checked(10)?;
+    let rest = rest.strip_prefix(['T', 't', ' '])?;
+    let date = day.parse::<PartialDate>().ok()?;
+    date.day()?;
+    let has_zone = rest.ends_with(['Z', 'z'])
+        || rest
+            .len()
+            .checked_sub(6)
+            .and_then(|start| rest.as_bytes().get(start))
+            .is_some_and(|&byte| byte == b'+' || byte == b'-');
+    if has_zone {
+        let (clock, offset) = match rest.strip_suffix(['Z', 'z']) {
+            Some(clock) => (clock, 0),
+            None => {
+                let start = rest.len().checked_sub(6)?;
+                (rest.get(..start)?, zone_minutes(rest.get(start..)?).ok()?)
+            }
+        };
+        let (hour, minute, second) = source_clock(clock).ok()?;
+        if second == 60 && !month_end_leap_minute(date, hour * 60 + minute - offset) {
+            return None;
+        }
+    } else {
+        source_clock(rest).ok()?;
+    }
+    Some(date)
+}

@@ -37,6 +37,17 @@ impl PublisherDate {
         }
     }
 
+    /// Read ISO date text (`YYYY`, `YYYY-MM` or `YYYY-MM-DD`) or a calendar day followed by a
+    /// checked clock time (`T`, `t` or a space) and optional time-zone offset, keeping the day as
+    /// written and leaving out the time without converting time zones.
+    /// Any other text is kept unchanged and marked as not read.
+    pub fn from_date_or_timestamp(text: &str) -> Self {
+        match crate::source_timestamp::checked_date_or_timestamp(text) {
+            Some(date) => Self::Date(date),
+            None => Self::SourceText(text.into()),
+        }
+    }
+
     /// Read an E2B date in format 102 (day), 610 (month) or 602 (year).
     /// A missing or unrecognized format keeps the exact source text.
     pub fn from_e2b(text: Box<str>, format: Option<&str>) -> Self {

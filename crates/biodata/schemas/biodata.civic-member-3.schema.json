@@ -549,7 +549,50 @@
             "code"
           ],
           "type": "object"
+        },
+        {
+          "description": "GenCC assessment of the evidence linking a gene to a condition.",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/GenccClassificationCode",
+              "description": "GenCC assessment of the evidence linking a gene to a condition."
+            },
+            "system": {
+              "const": "gencc_classification",
+              "description": "Selects which vocabulary defines the reported code. This branch uses `gencc_classification`.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "system",
+            "code"
+          ],
+          "type": "object"
         }
+      ]
+    },
+    "GenccClassificationCode": {
+      "description": "Gene-disease clinical validity classification code used by GenCC.",
+      "enum": [
+        "GENCC:100001",
+        "GENCC:100002",
+        "GENCC:100003",
+        "GENCC:100004",
+        "GENCC:100005",
+        "GENCC:100006",
+        "GENCC:100008",
+        "GENCC:100009"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "The role of the gene in the disease has been repeatedly demonstrated and has not been contradicted.",
+        "Substantial genetic and experimental evidence supports the gene-disease relationship.",
+        "Moderate evidence supports the gene-disease relationship without reaching the strong category.",
+        "Limited evidence links the gene and disease, with a small evidence base.",
+        "Contradictory evidence calls the reported gene-disease relationship into question.",
+        "Contradictory evidence refutes the reported gene-disease relationship.",
+        "The submitter evaluated the gene and found no convincing evidence linking it to the disease.",
+        "The submitter supports the gene-disease relationship without grading it on a formal validity scale."
       ]
     },
     "GeneRef": {
@@ -620,7 +663,13 @@
         "HP:0000007",
         "HP:0001417",
         "HP:0001427",
-        "HP:0032113"
+        "HP:0032113",
+        "HP:0000005",
+        "HP:0001419",
+        "HP:0001423",
+        "HP:0012274",
+        "HP:0001450",
+        "HP:0010984"
       ],
       "type": "string",
       "x-enum-descriptions": [
@@ -628,7 +677,13 @@
         "Autosomal recessive inheritance.",
         "X-linked inheritance.",
         "Mitochondrial inheritance.",
-        "Semidominant inheritance."
+        "Semidominant inheritance.",
+        "Mode of inheritance root term, used when inheritance is unknown or undetermined.",
+        "X-linked recessive inheritance.",
+        "X-linked dominant inheritance.",
+        "Autosomal dominant inheritance with paternal imprinting.",
+        "Y-linked inheritance.",
+        "Digenic inheritance."
       ]
     },
     "NcbiGeneId": {

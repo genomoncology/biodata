@@ -19,6 +19,16 @@ impl ModeOfInheritance {
     /// The HPO category root, HP:0000005. A source can use it for an
     /// undetermined assertion, but the code alone does not say that.
     pub const MODE_OF_INHERITANCE: Self = Self("HP:0000005");
+    /// X-linked recessive inheritance, HP:0001419.
+    pub const X_LINKED_RECESSIVE: Self = Self("HP:0001419");
+    /// X-linked dominant inheritance, HP:0001423.
+    pub const X_LINKED_DOMINANT: Self = Self("HP:0001423");
+    /// Autosomal dominant inheritance with paternal imprinting, HP:0012274.
+    pub const PATERNAL_IMPRINTING: Self = Self("HP:0012274");
+    /// Y-linked inheritance, HP:0001450.
+    pub const Y_LINKED: Self = Self("HP:0001450");
+    /// Digenic inheritance, HP:0010984.
+    pub const DIGENIC: Self = Self("HP:0010984");
 
     /// Parse one supported HPO term code.
     pub fn from_hpo_code(code: &str) -> Option<Self> {
@@ -29,6 +39,11 @@ impl ModeOfInheritance {
             "HP:0032113" => Some(Self::SEMIDOMINANT),
             "HP:0001417" => Some(Self::X_LINKED),
             "HP:0000005" => Some(Self::MODE_OF_INHERITANCE),
+            "HP:0001419" => Some(Self::X_LINKED_RECESSIVE),
+            "HP:0001423" => Some(Self::X_LINKED_DOMINANT),
+            "HP:0012274" => Some(Self::PATERNAL_IMPRINTING),
+            "HP:0001450" => Some(Self::Y_LINKED),
+            "HP:0010984" => Some(Self::DIGENIC),
             _ => None,
         }
     }

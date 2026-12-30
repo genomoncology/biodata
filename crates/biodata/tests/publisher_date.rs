@@ -100,3 +100,64 @@ fn the_schema_admits_both_forms_and_nothing_else() {
         assert!(!validator.is_valid(&wire), "{wire}");
     }
 }
+
+#[test]
+fn date_or_timestamp_keeps_written_day_and_refuses_non_dates() {
+    for (raw, expected) in [
+        ("2024-08-29T17:00:00.000Z", "2024-08-29"),
+        ("2024-08-29T23:30:00-05:00", "2024-08-29"),
+        ("2024-08-29T00:30:00+05:00", "2024-08-29"),
+        ("2017-02-10T00:00:00", "2017-02-10"),
+        ("2018-03-30 13:31:56", "2018-03-30"),
+        ("2018-10-12T00:00:00.000000Z", "2018-10-12"),
+        ("2026-06-04T07:00:00.000Z", "2026-06-04"),
+        ("2025-12-19", "2025-12-19"),
+        ("2025-12", "2025-12"),
+        ("2025", "2025"),
+    ] {
+        let date = PublisherDate::from_date_or_timestamp(raw);
+        assert_eq!(
+            date,
+            PublisherDate::Date(expected.parse::<PartialDate>().unwrap()),
+            "{raw}"
+        );
+        assert_eq!(
+            serde_json::to_value(&date).unwrap(),
+            json!(expected),
+            "{raw} serializes as {expected}"
+        );
+    }
+
+    for invalid in [
+        "",
+        "not a date",
+        "Spring 2024",
+        " 2024-08-29",
+        "2024-08-29 ",
+        "2024-08-29T17:00:00.000Z ",
+        "2023-02-29T17:00:00.000Z",
+        "2024-02-30T00:00:00Z",
+        "2024-08-29T24:00:00Z",
+        "2024-08-29T17:60:00Z",
+        "2024-08-29T17:00:00+24:00",
+        "2024-08-29T17:00",
+        "2024-08-29T",
+        "2024-08-29 garbage",
+        "2024-08-29T17:00:00Z extra",
+        "2024-08-29  17:00:00",
+        "2024-08T00:00:00Z",
+    ] {
+        let date = PublisherDate::from_date_or_timestamp(invalid);
+        assert_eq!(date, PublisherDate::SourceText(invalid.into()), "{invalid}");
+        assert_eq!(date.date(), None, "{invalid}");
+        assert_eq!(date.source_text(), Some(invalid), "{invalid}");
+        assert!(
+            serde_json::from_value::<PublisherDate>(json!(invalid)).is_err(),
+            "wire must refuse {invalid:?}"
+        );
+    }
+    assert!(
+        serde_json::from_value::<PublisherDate>(json!("2024-08-29T17:00:00.000Z")).is_err(),
+        "wire keeps day only, not unstripped timestamp"
+    );
+}

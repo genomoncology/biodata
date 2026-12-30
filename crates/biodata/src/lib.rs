@@ -164,7 +164,7 @@ pub use article::{
 pub use article::{SupplementCellText, SupplementUrl};
 
 mod disease;
-pub use disease::{ClinGenValidity, GenccSubmission};
+pub use disease::{ClinGenSop, ClinGenValidity, GenccSubmission};
 pub use disease::{
     Disease, DiseaseAssociation, DiseaseAssociationQualifier, DiseaseAssociationReference,
     DiseaseConcept, DiseaseEndpoint, DiseaseRelation, DiseaseStatistic, DiseaseSynonym,
@@ -392,7 +392,7 @@ pub use gene_symbol::GeneSymbol;
 mod coding;
 pub use coding::{
     ClingenDosageScoreCode, ClingenGeneValidity2017Code, ClinvarClassificationCode, CodingError,
-    HpoInheritanceCode, SoCode,
+    GenccClassificationCode, HpoInheritanceCode, SoCode,
 };
 
 mod text_control;

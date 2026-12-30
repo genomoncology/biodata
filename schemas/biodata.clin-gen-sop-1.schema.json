@@ -1,0 +1,8 @@
+{
+  "$id": "biodata.clin-gen-sop/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "ClinGen gene-disease clinical validity standard operating procedure version, such as SOP10.",
+  "pattern": "^SOP[1-9][0-9]*$",
+  "title": "ClinGenSop",
+  "type": "string"
+}

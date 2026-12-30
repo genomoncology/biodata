@@ -80,8 +80,16 @@ fn coding_checks_each_named_system_and_keeps_so_edit_distinct() {
         ("clinvar_allele_origin", "de_novo"),
         ("so", "SO:0001583"),
         ("hpo", "HP:0000006"),
+        ("hpo", "HP:0000005"),
+        ("hpo", "HP:0001419"),
+        ("hpo", "HP:0001423"),
+        ("hpo", "HP:0012274"),
+        ("hpo", "HP:0001450"),
+        ("hpo", "HP:0010984"),
         ("clingen_gene_validity_2017", "definitive"),
         ("clingen_dosage_score", "30"),
+        ("gencc_classification", "GENCC:100001"),
+        ("gencc_classification", "GENCC:100009"),
     ] {
         let coding = FrameworkCode::from_system_code(system, code).unwrap();
         let wire = serde_json::json!({"system": system, "code": code});

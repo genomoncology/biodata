@@ -47,14 +47,19 @@ round_trips! {
         "triplosensitivity":{"score":40},"date":"2026-01-01"});
     clingen_region_dosage: biodata::ClinGenRegionDosage => region_dosage();
     clingen_validity: biodata::ClinGenValidity => json!({"disease":"synthetic disease",
-        "mondo_id":"MONDO:0000001","mode_of_inheritance":"Autosomal dominant","classification":"Definitive",
+        "mondo_id":"MONDO:0000001",
+        "mode_of_inheritance":{"label":"AD","codings":[{"system":"hpo","code":"HP:0000006"}]},
+        "sop":"SOP10",
+        "classification":{"label":"Definitive","codings":[{"system":"clingen_gene_validity_2017","code":"definitive"}]},
         "classification_date":"2026-01-01","expert_panel":"synthetic panel",
         "report_url":"https://example.org/curation/1"});
     gencc_submission: biodata::GenccSubmission => json!({"id":"SUBMISSION-1","version":"1",
-        "disease_id":"MONDO:0000001","disease":"synthetic disease","classification_id":"GENCC:000101",
-        "classification":"Definitive","mode_of_inheritance_id":"HP:0000006",
-        "mode_of_inheritance":"Autosomal dominant","submitter_id":"GENCC:000100",
-        "submitter":"synthetic submitter","evaluated_date":"2026-01-01","submitted_date":"2026-01-02"});
+        "disease_id":"MONDO:0000001","disease":"synthetic disease",
+        "classification":{"label":"Definitive","codings":[{"system":"gencc_classification","code":"GENCC:100001"}]},
+        "mode_of_inheritance":{"label":"Autosomal dominant","codings":[{"system":"hpo","code":"HP:0000006"}]},
+        "submitter_id":"GENCC:000100","submitter":"synthetic submitter",
+        "evaluated_date":"2026-01-01","submitted_date":"2026-01-02",
+        "report_url":"https://example.org/gencc/1"});
     constraint: biodata::Constraint => json!({"pli":0.5,"loeuf":0.25,"oe_lof":0.125,"mis_z":1.5,
         "syn_z":-0.5,"flags":["synthetic flag"],"transcript":"NM_000001","version":"v4"});
     tissue_ntpm: biodata::TissueNtpm => json!({"tissue":"synthetic tissue","ntpm":{"value":12.5,"unit":"nTPM"}});

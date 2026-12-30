@@ -332,7 +332,7 @@ fn gtr_test_version_records() -> Check {
 #[test]
 fn disease_records() -> Check {
     construct_and_match! {
-        ClinGenValidity { disease } = bd::ClinGenValidity::new("MONDO:0000001".parse()?, "synthetic".parse()?);
+        ClinGenValidity { disease } = bd::ClinGenValidity::new("MONDO:0000001".parse()?, bd::Term::new("synthetic".parse()?));
         Disease { concept } = bd::Disease::new(
             bd::DiseaseConcept::default(),
             bd::Attribution::new("synthetic".parse()?)
@@ -370,7 +370,7 @@ fn disease_records() -> Check {
             bd::DiseaseEndpoint::new("TEST:1".parse()?),
             bd::Attribution::new("synthetic".parse()?)
         ));
-        GenccSubmission { id } = bd::GenccSubmission::new("synthetic".parse()?, "synthetic".parse()?);
+        GenccSubmission { id } = bd::GenccSubmission::new("synthetic".parse()?);
         HpoDiseaseMatch { id } = bd::HpoDiseaseMatch::new("TEST:1".parse()?, "synthetic".parse()?, Box::default());
         HpoGeneLink { id } = bd::HpoGeneLink::new(
             "TEST:1".parse()?,

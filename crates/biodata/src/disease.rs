@@ -1,7 +1,7 @@
 mod record;
 pub use record::{Disease, DiseaseConcept};
 mod curation;
-pub use curation::{ClinGenValidity, GenccSubmission};
+pub use curation::{ClinGenSop, ClinGenValidity, GenccSubmission};
 mod epidemiology;
 pub use epidemiology::{OrphanetEpidemiology, OrphanetPrevalence};
 mod hpo;

@@ -3,8 +3,8 @@ mod vocab;
 pub use vocab::{
     AcmgAmp2015Code, AmpAscoCap2017LevelCode, AmpAscoCap2017TierCode, CivicEvidenceLevelCode,
     ClingenCgcVicc2022Code, ClingenDosageScoreCode, ClingenGeneValidity2017Code,
-    ClingenLowPenetrance2024Code, ClinvarClassificationCode, HpoInheritanceCode, OncokbLevelCode,
-    OncokbOncogenicityCode,
+    ClingenLowPenetrance2024Code, ClinvarClassificationCode, GenccClassificationCode,
+    HpoInheritanceCode, OncokbLevelCode, OncokbOncogenicityCode,
 };
 
 use crate::{EditKind, SoTerm};
@@ -73,6 +73,7 @@ impl crate::FrameworkCode {
             Self::Hpo(_) => "hpo",
             Self::ClingenGeneValidity2017(_) => "clingen_gene_validity_2017",
             Self::ClingenDosageScore(_) => "clingen_dosage_score",
+            Self::GenccClassification(_) => "gencc_classification",
         }
     }
 
@@ -94,6 +95,7 @@ impl crate::FrameworkCode {
             Self::Hpo(value) => value.code(),
             Self::ClingenGeneValidity2017(value) => value.code(),
             Self::ClingenDosageScore(value) => value.code(),
+            Self::GenccClassification(value) => value.code(),
         }
     }
 
@@ -140,6 +142,9 @@ impl crate::FrameworkCode {
             ),
             "clingen_dosage_score" => Self::ClingenDosageScore(
                 ClingenDosageScoreCode::from_code(code).ok_or(CodingError)?,
+            ),
+            "gencc_classification" => Self::GenccClassification(
+                GenccClassificationCode::from_code(code).ok_or(CodingError)?,
             ),
             _ => return Err(CodingError),
         };

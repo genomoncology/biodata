@@ -112,6 +112,25 @@ type Def_ClinvarAlleleOriginCode = "germline" | "somatic" | "de_novo" | "inherit
 type Def_ClinvarClassificationCode = "germline" | "somatic_clinical_impact" | "oncogenicity";
 /** Checked ClinVar review status codes. */
 type Def_ClinvarReviewStatusCode = "practice_guideline" | "expert_panel" | "criteria_provided_multiple_submitters_no_conflicts" | "criteria_provided_conflicting_classifications" | "criteria_provided_multiple_submitters" | "criteria_provided_single_submitter" | "no_assertion_criteria_provided" | "no_classification_provided" | "no_classification_for_the_individual_variant" | "flagged_submission" | "no_classifications_from_unflagged_records";
+/** Gene-disease clinical validity classification code used by GenCC. */
+type Def_GenccClassificationCode = (
+  /** The role of the gene in the disease has been repeatedly demonstrated and has not been contradicted. */
+  | "GENCC:100001"
+  /** Substantial genetic and experimental evidence supports the gene-disease relationship. */
+  | "GENCC:100002"
+  /** Moderate evidence supports the gene-disease relationship without reaching the strong category. */
+  | "GENCC:100003"
+  /** Limited evidence links the gene and disease, with a small evidence base. */
+  | "GENCC:100004"
+  /** Contradictory evidence calls the reported gene-disease relationship into question. */
+  | "GENCC:100005"
+  /** Contradictory evidence refutes the reported gene-disease relationship. */
+  | "GENCC:100006"
+  /** The submitter evaluated the gene and found no convincing evidence linking it to the disease. */
+  | "GENCC:100008"
+  /** The submitter supports the gene-disease relationship without grading it on a formal validity scale. */
+  | "GENCC:100009"
+);
 /** Mode of inheritance identified by a Human Phenotype Ontology accession. */
 type Def_HpoInheritanceCode = (
   /** Autosomal dominant inheritance. */
@@ -124,6 +143,18 @@ type Def_HpoInheritanceCode = (
   | "HP:0001427"
   /** Semidominant inheritance. */
   | "HP:0032113"
+  /** Mode of inheritance root term, used when inheritance is unknown or undetermined. */
+  | "HP:0000005"
+  /** X-linked recessive inheritance. */
+  | "HP:0001419"
+  /** X-linked dominant inheritance. */
+  | "HP:0001423"
+  /** Autosomal dominant inheritance with paternal imprinting. */
+  | "HP:0012274"
+  /** Y-linked inheritance. */
+  | "HP:0001450"
+  /** Digenic inheritance. */
+  | "HP:0010984"
 );
 /** Evidence level code used by OncoKB. */
 type Def_OncokbLevelCode = (
@@ -246,4 +277,9 @@ export type FrameworkCode = {
   "code": Def_ClingenDosageScoreCode;
   /** Selects which vocabulary defines the reported code. This branch uses `clingen_dosage_score`. */
   "system": "clingen_dosage_score";
+} | {
+  /** GenCC assessment of the evidence linking a gene to a condition. */
+  "code": Def_GenccClassificationCode;
+  /** Selects which vocabulary defines the reported code. This branch uses `gencc_classification`. */
+  "system": "gencc_classification";
 };

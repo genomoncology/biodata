@@ -55,6 +55,9 @@ pub enum FrameworkCode {
     /// ClinGen evidence score for the effect of losing or gaining a gene copy.
     #[cfg_attr(feature = "serde", serde(rename = "clingen_dosage_score"))]
     ClingenDosageScore(crate::ClingenDosageScoreCode),
+    /// GenCC assessment of the evidence linking a gene to a condition.
+    #[cfg_attr(feature = "serde", serde(rename = "gencc_classification"))]
+    GenccClassification(crate::GenccClassificationCode),
 }
 }
 

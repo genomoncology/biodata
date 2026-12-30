@@ -81,6 +81,9 @@ strings! {
     amp_level: biodata::AmpAscoCap2017LevelCode => ["level_a", "level_d"];
     civic_level: biodata::CivicEvidenceLevelCode => ["a", "e", "A"];
     clingen: biodata::ClingenCgcVicc2022Code => ["oncogenic", "benign"];
+    clingen_sop: biodata::ClinGenSop => ["SOP1", "SOP10", "SOP", "SOP0", "SOP01", "sop10", "10"];
+    gencc_classification: biodata::GenccClassificationCode => ["GENCC:100001", "GENCC:100005", "GENCC:100007", "GENCC:100009"];
+    hpo_inheritance: biodata::HpoInheritanceCode => ["HP:0000005", "HP:0000006", "HP:0001419", "HP:0001423", "HP:0012274", "HP:0001450", "HP:0010984", "HP:0000000"];
     low_penetrance: biodata::ClingenLowPenetrance2024Code => ["pathogenic_low_penetrance", "uncertain_risk_allele"];
     oncokb_level: biodata::OncokbLevelCode => ["level_1", "level_3a", "level_r1"];
     oncokb_oncogenicity: biodata::OncokbOncogenicityCode => ["oncogenic", "resistance", "unknown"];
@@ -214,6 +217,16 @@ record!(
     uniprot_feature,
     biodata::UniProtFeature,
     json!({"protein":"P12345","span":{"start":{"min":0},"end":{"max":1}},"kind":{"label":"source"}})
+);
+record!(
+    clingen_validity,
+    biodata::ClinGenValidity,
+    json!({"mondo_id":"MONDO:0000001","mode_of_inheritance":{"label":"AD","codings":[{"system":"hpo","code":"HP:0000006"}]},"sop":"SOP10","classification":{"label":"Definitive","codings":[{"system":"clingen_gene_validity_2017","code":"definitive"}]},"classification_date":"2024-08-29"})
+);
+record!(
+    gencc_submission,
+    biodata::GenccSubmission,
+    json!({"id":"SGC-1","version":"1","disease_id":"MONDO:0000001","classification":{"label":"Supportive","codings":[{"system":"gencc_classification","code":"GENCC:100009"}]},"mode_of_inheritance":{"label":"Unknown","codings":[{"system":"hpo","code":"HP:0000005"}]},"submitter_id":"GENCC:000112","evaluated_date":"2025-01-28","submitted_date":"2025-07-02","report_url":"https://example.org/report/1"})
 );
 
 #[test]

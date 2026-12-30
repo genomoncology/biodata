@@ -87,6 +87,11 @@ fn hpo_inheritance_codes_round_trip() {
         ModeOfInheritance::SEMIDOMINANT,
         ModeOfInheritance::X_LINKED,
         ModeOfInheritance::MODE_OF_INHERITANCE,
+        ModeOfInheritance::X_LINKED_RECESSIVE,
+        ModeOfInheritance::X_LINKED_DOMINANT,
+        ModeOfInheritance::PATERNAL_IMPRINTING,
+        ModeOfInheritance::Y_LINKED,
+        ModeOfInheritance::DIGENIC,
     ] {
         assert_eq!(
             ModeOfInheritance::from_hpo_code(term.hpo_code()),

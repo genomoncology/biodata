@@ -238,6 +238,18 @@ codes!(HpoInheritanceCode, "Mode of inheritance identified by a Human Phenotype 
     Mitochondrial => "HP:0001427",
     /// Semidominant inheritance.
     Semidominant => "HP:0032113",
+    /// Mode of inheritance root term, used when inheritance is unknown or undetermined.
+    Unknown => "HP:0000005",
+    /// X-linked recessive inheritance.
+    XLinkedRecessive => "HP:0001419",
+    /// X-linked dominant inheritance.
+    XLinkedDominant => "HP:0001423",
+    /// Autosomal dominant inheritance with paternal imprinting.
+    PaternalImprinting => "HP:0012274",
+    /// Y-linked inheritance.
+    YLinked => "HP:0001450",
+    /// Digenic inheritance.
+    Digenic => "HP:0010984",
 });
 codes!(ClingenGeneValidity2017Code, "Gene-disease validity classification code used by ClinGen." {
     /// Strong evidence for the gene-disease relationship has been replicated over time.
@@ -254,6 +266,24 @@ codes!(ClingenGeneValidity2017Code, "Gene-disease validity classification code u
     Refuted => "refuted",
     /// ClinGen has found no convincing reported evidence connecting the gene and disease.
     NoKnownDiseaseRelationship => "no_known_disease_relationship",
+});
+codes!(GenccClassificationCode, "Gene-disease clinical validity classification code used by GenCC." {
+    /// The role of the gene in the disease has been repeatedly demonstrated and has not been contradicted.
+    Definitive => "GENCC:100001",
+    /// Substantial genetic and experimental evidence supports the gene-disease relationship.
+    Strong => "GENCC:100002",
+    /// Moderate evidence supports the gene-disease relationship without reaching the strong category.
+    Moderate => "GENCC:100003",
+    /// Limited evidence links the gene and disease, with a small evidence base.
+    Limited => "GENCC:100004",
+    /// Contradictory evidence calls the reported gene-disease relationship into question.
+    DisputedEvidence => "GENCC:100005",
+    /// Contradictory evidence refutes the reported gene-disease relationship.
+    RefutedEvidence => "GENCC:100006",
+    /// The submitter evaluated the gene and found no convincing evidence linking it to the disease.
+    NoKnownDiseaseRelationship => "GENCC:100008",
+    /// The submitter supports the gene-disease relationship without grading it on a formal validity scale.
+    Supportive => "GENCC:100009",
 });
 codes!(ClingenDosageScoreCode, "Dosage sensitivity score code used by ClinGen." {
     /// No published evidence supports a phenotype caused by losing or gaining a copy, as scored.
