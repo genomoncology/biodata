@@ -12,7 +12,7 @@ Rulings: [decisions](decisions/). Milestones: [milestones](planning/milestones.m
 
 BioData is one Rust crate of typed biomedical values. Its consumers read, check, exchange and write biomedical facts through it, so none of them keeps its own copy of a notation, a vocabulary or a publisher's record ([owner and purpose](decisions/2026-12-19-biodata-has-its-own-pm.md)). BioMCP and three other consumers build on it.
 
-Consumers' adapters map standards such as mCODE, FHIR, HL7 and OMOP to and from BioData's values. BioData ships no readers for them ([ruling](decisions/2026-10-30-clinical-milestone-builds-small-values-only.md)). SDKs in other languages come later.
+Consumers' adapters map standards such as mCODE, FHIR, HL7 and OMOP to and from BioData's values. BioData ships no readers for them. Types for a client's own data get their own crate, `biodata-clinical`, which isn't started ([ruling](decisions/2026-12-24-a-clients-own-data-gets-its-own-crate.md)). SDKs in other languages come later.
 
 ## What 1.0 must keep
 
@@ -53,7 +53,6 @@ Before tagging BioData 1.0 or publishing it externally ([ruling](decisions/2026-
 - Reader compatibility across builds and wire-open extensible enums, rather than requiring every caller to share one pinned revision for public APIs.
 - Stopping cascading schema major bumps caused by inlined shared definitions and additive open-enum values, before cutting the 1.0 schema baseline.
 - Comparing schemas with what a released consumer carries. The check for major IDs uses a snapshot of 2026-12-13, but BioMCP 1.0.3 is released with the set of `537a0cf`, so a structural change since then can keep its ID unnoticed. Changes to the alteration and HGVS schemas did.
-- Deciding clinical record shape ownership across consumers and placing clinical values in their own crate rather than growing the core biomedical value crate into a clinical record model.
 
 ## After 1.0 (cross-project review, 2026-12-13)
 

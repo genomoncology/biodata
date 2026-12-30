@@ -2,6 +2,8 @@
 
 Date: 2026-10-30
 
+**Replaced on 2026-12-24** by [types for a client's own data get a crate of their own](2026-12-24-a-clients-own-data-gets-its-own-crate.md). What the two experiments found still holds.
+
 Decided by the BioData PM, under milestone 3's own rule and Ian's 2026-10-29 ruling that BioData defines the patient data structures for FHIR, OMOP and on-premises work.
 
 ## Ruling
