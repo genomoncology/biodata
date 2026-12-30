@@ -15,17 +15,20 @@ A schema's number goes up only when an older reader could **misread** a record. 
 | Change | Number |
 |---|---|
 | A field removed, renamed or given another meaning; a word given another meaning | up |
-| A required field becomes optional, or a value may now be null | up: generated types in other languages rely on it |
+| A required field becomes optional, an optional one required, or a value may now be null or of another type | up: generated types in other languages rely on it |
+| A word or a kind taken out of a list or choice | up |
+| Another default: a field left out then means something else (`curated.rs:111`) | up |
+| A new kind in an untagged choice, which an older reader may take for an old kind (`source_shapes.rs:128`) | up |
 | A new optional field that turns the record around for whoever drops it, such as `negated` (`disease.rs:128`) | up |
 | Any other new optional field | stays: an older reader ignores it, as FHIR R4 advises, or refuses it |
-| A new word in a list, or a new kind in a tagged choice | stays: an older reader refuses it |
+| A new word in a list, or a new kind in a tagged choice, where the tag names it | stays: an older reader refuses it |
 
-**One number for each joint move.** The check compares with the set of schemas that consumers moved to last, which is kept in one place with its commit (`0ee56420da` now), not with the commit before. However many tickets change a schema between two moves, its number goes up at most once.
+**One number for each joint move.** The check compares with what each consumer carries now, not with the commit before: one list, kept in one place, of the commits that consumers pin (`537a0cf` and `0ee56420da` today). A changed schema needs a number that none of them has for another shape. However many tickets change it between two moves, it goes up at most once.
 
 ## Wanted
 
-- `check-schema-majors.py` knows the rule. A new optional field can't be judged by a program, so the check names each one, and it passes when the ticket's type review has said whether dropping it misreads.
-- Numbers on main that went up since `0ee56420da` without a reason in the table go back. Nobody has moved to them. The ticket lists each number that stays up, with its reason.
+- `check-schema-majors.py` knows the rule. A program can't judge a meaning. So the check names each new optional field, each changed description, word description and default, which it skips today (`:14` to `:18`), and it passes when the ticket's type review has said for each whether an older reader misreads.
+- Numbers on main that no consumer carries and that went up without a reason in the table go back. The seven alteration and HGVS schemas in which an insertion may now be null stay up: a released consumer carries the old shape under the old number. The ticket lists each number that stays up, with its reason.
 - `sdlc/type-review.md`, question 5, asks: could an older reader that drops this field misread the record?
 - `sdlc/decisions/2026-12-13-which-public-types-may-grow-after-1-0.md`, "Document identity and mixed versions", says the rule in two sentences. Consumers still move together.
 

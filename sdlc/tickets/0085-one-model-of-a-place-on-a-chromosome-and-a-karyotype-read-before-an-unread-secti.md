@@ -1,4 +1,4 @@
-# 0085 — One model of a place on a chromosome, and a karyotype read before an unread section
+# 0085 — A whole chromosome arm is a checked value
 
 Status: OPEN.
 
@@ -10,7 +10,7 @@ A whole chromosome arm, such as `7q`, is a checked value, and a consumer can ask
 
 ## Behavior
 
-1. **A whole arm** is its own checked value: a chromosome (1 to 22, X, Y) and an arm. It is written `5q` or `Xp`. It refuses a band, a `chr` prefix, the mitochondrial chromosome, an unknown chromosome and a missing arm. Its JSON is that text.
+1. **A whole arm** is its own checked value: the reference `Chromosome` (1 to 22, X, Y) and an arm. It is written `5q` or `Xp`. It refuses a band, a `chr` prefix, the mitochondrial chromosome, an unknown chromosome and a missing arm. Its JSON is that text.
 2. **`Cytoband` gives its parts:** chromosome, arm, and the band's digits as written. What it accepts, how it is written and its JSON don't change, `Yq11.221` and leading zeros included. `Cytoband` keeps refusing an arm.
 3. **Containment:** an arm contains its bands, and a band contains its sub-bands. The digits compare one by one as text, so `.31` lies inside `.3`, and `.05` isn't `.5`.
 4. **One arm type.** `iscn`'s arm (`iscn/types.rs`) serves here too. No second one.
@@ -27,13 +27,15 @@ A whole chromosome arm, such as `7q`, is a checked value, and a consumer can ask
 ## Proof
 
 - Autosomes, X and Y; each refusal; containment for the same arm, the other arm, another chromosome, and a sub-band.
-- Every band of UCSC's `cytoBand` table for GRCh38, which is public, gives parts that write the same text and lies on exactly one arm.
+- Every band of UCSC's `cytoBand` table for GRCh38, which is public, gives parts that write the same text and lies on exactly one arm. The table's 687 rows without a usable band are skipped and counted.
 - Every test string is composed fresh. None may appear in an ISCN edition.
 
 ## Type review
 
-1. **Does BioData have it already?** Not as a value of its own: `iscn` has an arm without a chromosome, and the shorthand variants carry both inside a change.
+1. **Does BioData have it already?** Not as a value of its own: `iscn` has an arm without a chromosome, and the shorthand variants carry both inside a change. `PanelBands` with equal ends can mean a whole arm (`panel/subject.rs:176`), but it is wider: it also holds ranges, arm ends, centromeres and whole chromosomes, so a consumer that wants an arm couldn't rely on getting one.
 2. **How do FHIR and mCODE say it?** FHIR Genomics Reporting 3.0.0 has a cytogenetic location, LOINC 48001-2, as a coded value without a list, such as `1q21.1`. It has no separate arm. ISCN decides how a place is written, outside the order of standards.
 3. **Who needs it?** A consumer's laboratory reports name whole arms, such as `7q` and `5q`, beside bands such as `17p13.1`.
 4. **What is optional, what does empty mean?** Nothing is optional.
 5. **Who has to change?** Nobody. One new schema.
+
+Type review: yes, by an outside reviewer, 2026-12-30. A whole arm has no narrow type of its own.
