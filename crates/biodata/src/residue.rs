@@ -1,4 +1,6 @@
 //! Amino acid residues shared by protein notations.
+#[cfg(feature = "serde")]
+use crate::hgvs::ProteinCode;
 use crate::parse::{Input, Result, step};
 use std::fmt;
 use winnow::Parser;
@@ -21,6 +23,18 @@ macro_rules! residues {
             }
             fn json_schema(_: &mut schemars::SchemaGenerator) -> schemars::Schema {
                 schemars::json_schema!({ "type": "string", "enum": [$(stringify!($variant)),+] })
+            }
+        }
+        #[cfg(feature = "serde")]
+        impl<'de> serde::Deserialize<'de> for Residue {
+            fn deserialize<D: serde::Deserializer<'de>>(
+                deserializer: D,
+            ) -> std::result::Result<Self, D::Error> {
+                let text = <String as serde::Deserialize>::deserialize(deserializer)?;
+                match text.as_str() {
+                    $(stringify!($variant) => Ok(Self::$variant),)+
+                    _ => Err(serde::de::Error::custom(ProteinCode::ResidueInvalid.name())),
+                }
             }
         }
         impl fmt::Display for Residue {

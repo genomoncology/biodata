@@ -106,6 +106,22 @@ fn variant_leaf_needs_an_identity() {
     parser_only::<biodata::VariantRef>(json!({"level":"protein","gene":{"label":"GENE"}}));
 }
 
+witness!(
+    protein_reference_states_the_change_once,
+    biodata::VariantRef,
+    json!({"level":"protein","gene":{"label":"BRCA2"},"hgvs":"NP_000050.3:p.Arg2336His","change":{"substitution":{"site":{"residue":"Arg","position":2336},"to":"His"}}})
+);
+witness!(
+    protein_substitution_changes_the_residue,
+    biodata::hgvs::ProteinChange,
+    json!({"substitution":{"site":{"residue":"Arg","position":2336},"to":"Arg"}})
+);
+witness!(
+    protein_range_order,
+    biodata::hgvs::ProteinRange,
+    json!({"start":{"residue":"Gly","position":3},"end":{"residue":"Ala","position":2}})
+);
+
 fn haplotype() -> Value {
     json!({"level":"haplotype","kind":"Haplotype","id":"clinvar:1","accession":"VCV000000001","version":"1","number_of_chromosomes":"1","members":[{"id":"clinvar:2","allele_id":"2"}]})
 }

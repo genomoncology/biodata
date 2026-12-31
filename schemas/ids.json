@@ -503,7 +503,7 @@
     "schema_name": "CivicKind",
     "type": "CivicKind"
   },
-  "biodata.civic-member/3": {
+  "biodata.civic-member/4": {
     "schema_name": "CivicMember",
     "type": "CivicMember"
   },
@@ -515,7 +515,7 @@
     "schema_name": "CivicProfileName",
     "type": "CivicProfileName"
   },
-  "biodata.civic-profile/3": {
+  "biodata.civic-profile/4": {
     "schema_name": "CivicProfile",
     "type": "CivicProfile"
   },
@@ -659,7 +659,7 @@
     "schema_name": "CodingChange",
     "type": "CodingChange"
   },
-  "biodata.cohort-observation/3": {
+  "biodata.cohort-observation/4": {
     "schema_name": "CohortObservation",
     "type": "CohortObservation"
   },
@@ -779,7 +779,7 @@
     "schema_name": "TrialUploadTime",
     "type": "TrialUploadTime"
   },
-  "biodata.curated-implication/3": {
+  "biodata.curated-implication/4": {
     "schema_name": "CuratedImplication",
     "type": "CuratedImplication"
   },
@@ -1315,11 +1315,11 @@
     "schema_name": "StudyFileKind",
     "type": "StudyFileKind"
   },
-  "biodata.gnomad-counts/3": {
+  "biodata.gnomad-counts/4": {
     "schema_name": "GnomadCounts",
     "type": "GnomadCounts"
   },
-  "biodata.gnomad-population/3": {
+  "biodata.gnomad-population/4": {
     "schema_name": "GnomadPopulation",
     "type": "GnomadPopulation"
   },
@@ -2211,7 +2211,7 @@
     "schema_name": "PopulationDataType",
     "type": "PopulationDataType"
   },
-  "biodata.population-frequency/10": {
+  "biodata.population-frequency/11": {
     "schema_name": "PopulationFrequency",
     "type": "PopulationFrequency"
   },
@@ -2231,7 +2231,7 @@
     "schema_name": "PredictorContext",
     "type": "PredictorContext"
   },
-  "biodata.predictor-score/3": {
+  "biodata.predictor-score/4": {
     "schema_name": "PredictorScore",
     "type": "PredictorScore"
   },
@@ -2575,7 +2575,7 @@
     "schema_name": "Stated_UniProtAcc",
     "type": "Stated<biodata::UniProtAcc>"
   },
-  "biodata.statement/9": {
+  "biodata.statement/10": {
     "schema_name": "Statement",
     "type": "Statement"
   },
@@ -2659,7 +2659,7 @@
     "schema_name": "Study",
     "type": "Study"
   },
-  "biodata.subject/3": {
+  "biodata.subject/4": {
     "schema_name": "Subject",
     "type": "Subject"
   },
@@ -2983,7 +2983,7 @@
     "schema_name": "VariantId",
     "type": "VariantId"
   },
-  "biodata.variant-ref/3": {
+  "biodata.variant-ref/4": {
     "schema_name": "VariantRef",
     "type": "VariantRef"
   },

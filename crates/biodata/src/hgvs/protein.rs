@@ -70,19 +70,121 @@ pub enum ProteinChange {
     /// No protein product.
     NoProtein,
 }
-/// A numbered reference residue.
-#[derive(Clone, Debug, PartialEq, Eq)]
-#[cfg_attr(feature = "serde", derive(serde::Serialize))]
-#[cfg_attr(
-    feature = "schema",
-    derive(schemars::JsonSchema),
-    schemars(rename = "HgvsProteinSite")
-)]
-pub struct ProteinSite {
-    /// The reference residue.
-    pub residue: Residue,
-    /// The position counted from one.
-    pub position: Position1,
+impl ProteinChange {
+    /// Whether a reader can state this change. The fields are public, so a
+    /// caller can build one that no reader gives, such as `Arg2336Arg`.
+    pub(crate) fn is_valid(&self) -> bool {
+        let fits =
+            |marker, range: &ProteinRange| range.is_ordered() && !stop_misplaced(marker, range);
+        match self {
+            Self::Substitution { site, to } => site.residue != *to && site.residue != Residue::Ter,
+            Self::Deletion(range) => fits(Marker::Deletion, range),
+            Self::Duplication(range) => fits(Marker::Duplication, range),
+            Self::Insertion {
+                after,
+                before,
+                inserted,
+            } => after.residue != Residue::Ter && adjacent(after, before) && is_sequence(inserted),
+            Self::Delins { range, inserted } => {
+                fits(Marker::Delins, range) && is_sequence(inserted)
+            }
+            Self::Frameshift { to, stop, .. } => {
+                *to != Some(Residue::Ter) && !matches!(stop, Some(Distance::Known(0 | 1)))
+            }
+            Self::Extension(Extension::Start { site, upstream, .. }) => {
+                is_initiation(site) && *upstream != Distance::Known(0)
+            }
+            Self::Extension(Extension::Stop { site, stop, .. }) => {
+                is_termination(site) && *stop != Distance::Known(0)
+            }
+            Self::Same(range) => range.as_ref().is_none_or(|range| fits(Marker::Same, range)),
+            Self::Unknown(_) | Self::NoProtein => true,
+        }
+    }
+}
+/// The stored fields of a [`ProteinChange`], before the whole is checked.
+#[cfg(feature = "serde")]
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "snake_case")]
+enum ChangeFields {
+    Substitution {
+        site: ProteinSite,
+        to: Residue,
+    },
+    Deletion(ProteinRange),
+    Duplication(ProteinRange),
+    Insertion {
+        after: ProteinSite,
+        before: ProteinSite,
+        inserted: Vec<Residue>,
+    },
+    Delins {
+        range: ProteinRange,
+        inserted: Vec<Residue>,
+    },
+    Frameshift {
+        site: ProteinSite,
+        to: Option<Residue>,
+        stop: Option<Distance>,
+    },
+    Extension(Extension),
+    Same(Option<LocationFields>),
+    Unknown(Option<ProteinSite>),
+    NoProtein,
+}
+#[cfg(feature = "serde")]
+impl<'de> serde::Deserialize<'de> for ProteinChange {
+    fn deserialize<D: serde::Deserializer<'de>>(
+        deserializer: D,
+    ) -> std::result::Result<Self, D::Error> {
+        use serde::de::Error;
+        let change = match ChangeFields::deserialize(deserializer)? {
+            ChangeFields::Substitution { site, to } => Self::Substitution { site, to },
+            ChangeFields::Deletion(range) => Self::Deletion(range),
+            ChangeFields::Duplication(range) => Self::Duplication(range),
+            ChangeFields::Insertion {
+                after,
+                before,
+                inserted,
+            } => Self::Insertion {
+                after,
+                before,
+                inserted,
+            },
+            ChangeFields::Delins { range, inserted } => Self::Delins { range, inserted },
+            ChangeFields::Frameshift { site, to, stop } => Self::Frameshift { site, to, stop },
+            ChangeFields::Extension(extension) => Self::Extension(extension),
+            ChangeFields::Same(None) => Self::Same(None),
+            ChangeFields::Same(Some(LocationFields::Site(site))) => Self::Same(Some(site.into())),
+            ChangeFields::Same(Some(LocationFields::Range(fields))) => {
+                Self::Same(Some(fields.try_into().map_err(D::Error::custom)?))
+            }
+            ChangeFields::Unknown(site) => Self::Unknown(site),
+            ChangeFields::NoProtein => Self::NoProtein,
+        };
+        if change.is_valid() {
+            Ok(change)
+        } else {
+            Err(D::Error::custom(ProteinCode::EditInvalid.name()))
+        }
+    }
+}
+crate::serde_object::object_record! {
+    frozen
+    /// A numbered reference residue.
+    #[derive(Clone, Debug, PartialEq, Eq)]
+    #[cfg_attr(feature = "serde", derive(serde::Serialize))]
+    #[cfg_attr(
+        feature = "schema",
+        derive(schemars::JsonSchema),
+        schemars(rename = "HgvsProteinSite")
+    )]
+    pub struct ProteinSite {
+        /// The reference residue.
+        pub residue: Residue,
+        /// The position counted from one.
+        pub position: Position1,
+    }
 }
 /// One site or an inclusive range.
 ///
@@ -116,7 +218,31 @@ impl ProteinRange {
             end: Some(end),
         })
     }
+    fn is_ordered(&self) -> bool {
+        self.end
+            .as_ref()
+            .is_none_or(|end| end.position > self.start.position)
+    }
 }
+/// The stored fields of a [`ProteinRange`], before their order is checked.
+#[cfg(feature = "serde")]
+#[derive(serde::Deserialize)]
+struct RangeFields {
+    start: ProteinSite,
+    end: Option<ProteinSite>,
+}
+#[cfg(feature = "serde")]
+impl TryFrom<RangeFields> for ProteinRange {
+    type Error = ProteinRangeError;
+    fn try_from(fields: RangeFields) -> std::result::Result<Self, Self::Error> {
+        match fields.end {
+            Some(end) => Self::new(fields.start, end),
+            None => Ok(fields.start.into()),
+        }
+    }
+}
+#[cfg(feature = "serde")]
+crate::serde_object::object_deserialize!(ProteinRange, RangeFields);
 impl From<ProteinSite> for ProteinRange {
     fn from(start: ProteinSite) -> Self {
         Self { start, end: None }
@@ -146,6 +272,15 @@ enum SameLocation<'a> {
     Range(&'a ProteinRange),
 }
 
+/// An identity's stored location, as [`same_location`] writes it.
+#[cfg(feature = "serde")]
+#[derive(serde::Deserialize)]
+#[serde(untagged)]
+enum LocationFields {
+    Site(ProteinSite),
+    Range(RangeFields),
+}
+
 /// Serialize an identity's location: a one-site range as the bare site,
 /// which keeps the bytes of `p.Ala2=`, and a longer range in full.
 #[cfg(feature = "serde")]
@@ -165,13 +300,14 @@ fn same_location<S: serde::Serializer>(
 }
 /// An extension at the start or stop.
 #[derive(Clone, Debug, PartialEq, Eq)]
-#[cfg_attr(feature = "serde", derive(serde::Serialize))]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub enum Extension {
     /// Extension upstream of the initiation site.
     Start {
         /// The reference site.
+        #[cfg_attr(feature = "serde", serde(deserialize_with = "initiation"))]
         site: ProteinSite,
         /// The replacement, when written.
         #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
@@ -182,6 +318,7 @@ pub enum Extension {
     /// Extension beyond a termination site.
     Stop {
         /// The termination site.
+        #[cfg_attr(feature = "serde", serde(deserialize_with = "termination"))]
         site: ProteinSite,
         /// The replacement residue.
         to: Residue,
@@ -189,16 +326,52 @@ pub enum Extension {
         stop: Distance,
     },
 }
+fn is_initiation(site: &ProteinSite) -> bool {
+    site.residue == Residue::Met && site.position.get() == 1
+}
+fn is_termination(site: &ProteinSite) -> bool {
+    site.residue == Residue::Ter
+}
+#[cfg(feature = "serde")]
+fn site_where<'de, D: serde::Deserializer<'de>>(
+    deserializer: D,
+    fits: fn(&ProteinSite) -> bool,
+) -> std::result::Result<ProteinSite, D::Error> {
+    let site = <ProteinSite as serde::Deserialize>::deserialize(deserializer)?;
+    if fits(&site) {
+        Ok(site)
+    } else {
+        Err(serde::de::Error::custom(ProteinCode::EditInvalid.name()))
+    }
+}
+#[cfg(feature = "serde")]
+fn initiation<'de, D: serde::Deserializer<'de>>(
+    deserializer: D,
+) -> std::result::Result<ProteinSite, D::Error> {
+    site_where(deserializer, is_initiation)
+}
+#[cfg(feature = "serde")]
+fn termination<'de, D: serde::Deserializer<'de>>(
+    deserializer: D,
+) -> std::result::Result<ProteinSite, D::Error> {
+    site_where(deserializer, is_termination)
+}
 /// A positive distance or an unknown distance.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-#[cfg_attr(feature = "serde", derive(serde::Serialize))]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub enum Distance {
     /// The stated distance.
-    Known(u32),
+    Known(#[cfg_attr(feature = "serde", serde(deserialize_with = "known_distance"))] u32),
     /// `?`.
     Unknown,
+}
+#[cfg(feature = "serde")]
+fn known_distance<'de, D: serde::Deserializer<'de>>(
+    deserializer: D,
+) -> std::result::Result<u32, D::Error> {
+    <Position1 as serde::Deserialize>::deserialize(deserializer).map(Position1::get)
 }
 crate::table::codes! {
 /// Refusals from the protein grammar.
@@ -286,15 +459,19 @@ pub(super) fn sequence(input: &mut Input<'_>) -> Result<Vec<Residue>> {
     )))
     .context(RESIDUE)
     .parse_next(input)?;
-    if values
-        .iter()
-        .rev()
-        .skip(1)
-        .any(|value| *value == Residue::Ter)
-    {
+    if !is_sequence(&values) {
         return reject(input, Some(EDIT));
     }
     Ok(values)
+}
+/// Whether residues are stated and only the last may be a stop.
+fn is_sequence(values: &[Residue]) -> bool {
+    values
+        .split_last()
+        .is_some_and(|(_, before)| !before.contains(&Residue::Ter))
+}
+fn adjacent(after: &ProteinSite, before: &ProteinSite) -> bool {
+    after.position.checked_add(1).ok() == Some(before.position)
 }
 #[derive(Clone, Copy)]
 enum Marker {
@@ -389,7 +566,7 @@ fn edit(input: &mut Input<'_>) -> Result<ProteinChange> {
             },
             Marker::Insertion => {
                 let before = required(range.end, input)?;
-                if range.start.position.checked_add(1).ok() != Some(before.position) {
+                if !adjacent(&range.start, &before) {
                     return reject(input, Some(EDIT));
                 }
                 ProteinChange::Insertion {
@@ -445,7 +622,7 @@ fn edit(input: &mut Input<'_>) -> Result<ProteinChange> {
     }
     if opt("ext").parse_next(input)?.is_some() {
         if opt('-').parse_next(input)?.is_some() {
-            if site.residue != Residue::Met || site.position.get() != 1 {
+            if !is_initiation(&site) {
                 return reject(input, Some(EDIT));
             }
             let upstream = distance(input)?;

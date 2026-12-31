@@ -1,6 +1,7 @@
 # 0122 — A prediction for a protein names the protein and the change as checked values
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: e03e422d7d0e406724106b921d8309998ee63aad
 
 ## Problem
 
@@ -28,3 +29,14 @@ Status: OPEN.
 5. **Who has to change when it changes?** An older non-Rust JSON reader of `biodata.variant-ref/3` dropping `"change"` when `"label"` is omitted loses the variant's identity; therefore these rise by one, each at most once above `schemas/pins.json`: `variant-ref/3` to `/4`, `subject/3` to `/4`, `statement/9` to `/10`, `predictor-score/3` to `/4`, `population-frequency/10` to `/11`, `gnomad-counts/3` to `/4`, `gnomad-population/3` to `/4`, `cohort-observation/3` to `/4`, `civic-profile/3` to `/4`, `civic-member/3` to `/4`, `curated-implication/3` to `/4`. Already above the last joint move and not rising again: `variant-assertion/5`, `civic-statement/5`. `statement` and `curated-implication` rise in `0120` too; whichever lands first raises them, the other doesn't. `biodata.hgvs-protein-change/1` keeps its number.
 
 Type review: yes, by BioData's PM, December 30, 2026. Both values exist already; the change stands in one place only, either in the full name or by itself.
+
+## Where this stands
+
+- What changes: a protein change can be read back from its own JSON and from bare text, `VariantRef` can hold it as a checked value, and `PredictorScore` can name the UniProt entry or isoform.
+- What gets deleted: nothing.
+- What will prove it: every kind of protein change, generated and written out, reads back to the same value exactly when the HGVS reader takes its name; the documented AlphaMissense examples; and the unchanged JSON of everything that has no new field.
+- Done: all four points under Wanted. `crates/biodata/tests/protein_change.rs` failed before the change and passes after it.
+- Two everyday forms that strict HGVS refuses are read back too, because the alteration reader can write them: a frameshift that starts at a stop (`Ter394fs`), and an extension at the start with a new residue (`Met1Valext-5`).
+- `VariantRef::protein_change` returns a `Result`, because the public fields of `ProteinChange` let a caller build a change such as `Arg2336Arg`.
+- `ProteinChange::parse` refuses the parentheses of a predicted change, because the change alone cannot say that it is predicted.
+- Open: `peptide::difference` and `peptide::replacement` can give a deletion-insertion whose range ends at the stop, such as `Ala2_Ter4delinsGlyTer`. The HGVS reader refuses that name, so its JSON is refused as well.

@@ -354,8 +354,35 @@ type Def_ClinvarReviewStatusCode = "practice_guideline" | "expert_panel" | "crit
 type Def_Curie = string;
 /** Assessment direction stated by the source. */
 type Def_Direction = "supports" | "disputes" | "neutral";
+/** A positive distance or an unknown distance. */
+type Def_Distance = {
+  /** The stated distance. */
+  "known": number;
+} | "unknown";
 /**  A human Ensembl gene stable identifier with a separately retained version. */
 type Def_EnsemblGeneId = string;
+/** An extension at the start or stop. */
+type Def_Extension = {
+  /** Extension upstream of the initiation site. */
+  "start": {
+    /** The reference site. */
+    "site": Def_HgvsProteinSite;
+    /** The replacement, when written. */
+    "to"?: Def_Residue | null;
+    /** The upstream distance. */
+    "upstream": Def_Distance;
+  };
+} | {
+  /** Extension beyond a termination site. */
+  "stop": {
+    /** The termination site. */
+    "site": Def_HgvsProteinSite;
+    /** The distance to the new termination. */
+    "stop": Def_Distance;
+    /** The replacement residue. */
+    "to": Def_Residue;
+  };
+};
 /** A code in one explicitly named source framework. */
 type Def_FrameworkCode = {
   /** ClinVar publisher review status. */
@@ -498,6 +525,13 @@ type Def_GenomicInterval = {
 };
 /** An HGNC identifier with canonical namespace and positive numeric value. */
 type Def_HgncId = string;
+/** A numbered reference residue. */
+type Def_HgvsProteinSite = {
+  /** The position counted from one. */
+  "position": Def_Position1;
+  /** The reference residue. */
+  "residue": Def_Residue;
+};
 /** Reference-qualified notation with its original text, without a molecular parse. */
 type Def_HgvsText = string;
 /** Mode of inheritance identified by a Human Phenotype Ontology accession. */
@@ -617,6 +651,77 @@ type Def_ProfileNode = {
 };
 /** Domain of a source claim. */
 type Def_Proposition = "pathogenicity" | "oncogenicity" | "clinical_significance" | "therapeutic_response" | "diagnostic" | "prognostic" | "functional_impact" | "gene_disease_validity" | "haploinsufficiency" | "triplosensitivity" | "gene_role";
+/** A protein change with no spelling choices retained. */
+type Def_ProteinChange = {
+  /** A replacement residue. */
+  "substitution": {
+    /** The reference site. */
+    "site": Def_HgvsProteinSite;
+    /** The replacement. */
+    "to": Def_Residue;
+  };
+} | {
+  /** A deleted site or range. */
+  "deletion": Def_ProteinRange;
+} | {
+  /** A duplicated site or range. */
+  "duplication": Def_ProteinRange;
+} | {
+  /** Residues inserted between two sites. */
+  "insertion": {
+    /** The left flank. */
+    "after": Def_HgvsProteinSite;
+    /** The right flank. */
+    "before": Def_HgvsProteinSite;
+    /** The inserted sequence. */
+    "inserted": Array<Def_Residue>;
+  };
+} | {
+  /** A replacement sequence. */
+  "delins": {
+    /** The replacement sequence. */
+    "inserted": Array<Def_Residue>;
+    /** The replaced range. */
+    "range": Def_ProteinRange;
+  };
+} | {
+  /** A shifted reading frame. */
+  "frameshift": {
+    /** The first changed site. */
+    "site": Def_HgvsProteinSite;
+    /** The distance to termination, if specified. */
+    "stop"?: Def_Distance | null;
+    /** The new residue, if specified. */
+    "to"?: Def_Residue | null;
+  };
+} | {
+  /** A longer protein at either end. */
+  "extension": Def_Extension;
+} | {
+  /**
+   * No change at a site, over a range, or across the protein.
+   *
+   * HGVS writes `p.Ala2=`, `p.Ala2_Gly3=` and `p.=`. A one-site
+   * location serializes as the site itself, as it always has; a range
+   * serializes with `start` and `end`, as a deletion's range does.
+   */
+  "same": Def_SameLocation | null;
+} | {
+  /** An unknown change, either at a site or across the protein. */
+  "unknown": Def_HgvsProteinSite | null;
+} | "no_protein";
+/**
+ * One site or an inclusive range.
+ *
+ * A written last site lies after the first. [`ProteinRange::new`] checks
+ * that order, and the parser refuses text that breaks it.
+ */
+type Def_ProteinRange = {
+  /** The last site, when written. */
+  "end"?: Def_HgvsProteinSite | null;
+  /** The first site. */
+  "start": Def_HgvsProteinSite;
+};
 /** A residue or residue interval, without a variant assertion. */
 type Def_ProteinSite = {
   /** Last one-based residue, if a range. */
@@ -659,6 +764,8 @@ type Def_RegionKind = (
   /** Intron in transcript order. */
   | "intron"
 );
+type Def_Residue = "Ala" | "Arg" | "Asn" | "Asp" | "Cys" | "Gln" | "Glu" | "Gly" | "His" | "Ile" | "Leu" | "Lys" | "Met" | "Phe" | "Pro" | "Ser" | "Thr" | "Trp" | "Tyr" | "Val" | "Sec" | "Pyl" | "Ter" | "Asx" | "Glx" | "Xaa";
+type Def_SameLocation = Def_HgvsProteinSite | Def_ProteinRange;
 type Def_SoCode = "SO:0001819" | "SO:0001624" | "SO:0001574" | "SO:0001575" | "SO:0001630" | "SO:0001627" | "SO:0001623" | "SO:0001587" | "SO:0001583" | "SO:0001822" | "SO:0001821" | "SO:0001589" | "SO:0001578" | "SO:0001619" | "SO:0002012" | "SO:0001818" | "SO:0001567" | "SO:0001631" | "SO:0001632" | "SO:0001577" | "SO:1000002" | "SO:0000159" | "SO:0000667" | "SO:1000035" | "SO:1000036" | "SO:1000032" | "SO:0002073";
 /** One source concept with its optional ontology identifier. */
 type Def_SourceConcept = {
@@ -785,6 +892,8 @@ type Def_Subject = {
   /** Selects which kind of variant or genomic subject this object describes. This branch uses `allele`. */
   "level": "allele";
 } | {
+  /** Protein change stated without a reference sequence, such as `R2336H`. Never given together with `hgvs`. */
+  "change"?: Def_ProteinChange | null;
   /** Gene named in the protein-level assertion. */
   "gene": Def_GeneRef;
   /** HGVS expression for the change at the protein level. */
@@ -822,6 +931,8 @@ type Def_Subject = {
     /** Selects which kind of variant or genomic subject this object describes. This branch uses `allele`. */
     "level": "allele";
   } | {
+    /** Protein change stated without a reference sequence, such as `R2336H`. Never given together with `hgvs`. */
+    "change"?: Def_ProteinChange | null;
     /** Gene named in the protein-level assertion. */
     "gene": Def_GeneRef;
     /** HGVS expression for the change at the protein level. */
@@ -851,6 +962,8 @@ type Def_Subject = {
     /** Selects which kind of variant or genomic subject this object describes. This branch uses `allele`. */
     "level": "allele";
   } | {
+    /** Protein change stated without a reference sequence, such as `R2336H`. Never given together with `hgvs`. */
+    "change"?: Def_ProteinChange | null;
     /** Gene named in the protein-level assertion. */
     "gene": Def_GeneRef;
     /** HGVS expression for the change at the protein level. */
@@ -873,6 +986,8 @@ type Def_Subject = {
       /** Selects which kind of variant or genomic subject this object describes. This branch uses `allele`. */
       "level": "allele";
     } | {
+      /** Protein change stated without a reference sequence, such as `R2336H`. Never given together with `hgvs`. */
+      "change"?: Def_ProteinChange | null;
       /** Gene named in the protein-level assertion. */
       "gene": Def_GeneRef;
       /** HGVS expression for the change at the protein level. */

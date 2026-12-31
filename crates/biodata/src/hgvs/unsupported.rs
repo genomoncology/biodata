@@ -72,7 +72,7 @@ fn mixture(text: &str) -> Option<(NaCode, &str)> {
         })
 }
 
-fn protein_form(text: &str) -> Option<RefusalCode> {
+pub(super) fn protein_form(text: &str) -> Option<RefusalCode> {
     if text.contains("(;)")
         && text
             .split("(;)")

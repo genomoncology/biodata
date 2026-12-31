@@ -1,3 +1,4 @@
+use crate::hgvs::ProteinChange;
 use crate::{ClinvarHaplotype, HgvsText, ProfileExpression, SourceGeneRef, Text, VariantId};
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};
@@ -142,8 +143,14 @@ impl TryFrom<Fields> for VariantRef {
             Fields::Allele(AlleleRef { id, hgvs }) if id.is_none() && hgvs.is_none() => {
                 Err(crate::Error::VariantRefInvalid)
             }
-            Fields::Protein(ProteinRef { hgvs, label, .. })
-                if hgvs.is_none() && label.is_none() =>
+            Fields::Protein(ProteinRef {
+                hgvs,
+                change,
+                label,
+                ..
+            }) if (hgvs.is_none() && change.is_none() && label.is_none())
+                || (hgvs.is_some() && change.is_some())
+                || change.as_ref().is_some_and(|change| !change.is_valid()) =>
             {
                 Err(crate::Error::VariantRefInvalid)
             }
@@ -332,6 +339,7 @@ impl VariantRef {
         Self(Fields::Protein(ProteinRef {
             gene,
             hgvs: None,
+            change: None,
             label: Some(label),
         }))
     }
@@ -340,8 +348,32 @@ impl VariantRef {
         Self(Fields::Protein(ProteinRef {
             gene,
             hgvs: Some(hgvs),
+            change: None,
             label,
         }))
+    }
+    /// Reference a protein change that its source states without a reference sequence.
+    ///
+    /// Refused when no reader could state the change, such as `Arg2336Arg`.
+    pub fn protein_change(
+        gene: SourceGeneRef,
+        change: ProteinChange,
+        label: Option<Text>,
+    ) -> Result<Self, crate::Error> {
+        Fields::Protein(ProteinRef {
+            gene,
+            hgvs: None,
+            change: Some(change),
+            label,
+        })
+        .try_into()
+    }
+    /// Borrow the protein change stated without a reference sequence, when present.
+    pub fn protein_change_value(&self) -> Option<&ProteinChange> {
+        match &self.0 {
+            Fields::Protein(v) => v.change.as_ref(),
+            _ => None,
+        }
     }
     /// Keep a compound profile together with the members it lists.
     pub fn profile(record: Text, label: Text, members: Box<[Self]>) -> Result<Self, crate::Error> {
@@ -392,6 +424,12 @@ struct ProteinRef {
         serde(default, skip_serializing_if = "Option::is_none")
     )]
     hgvs: Option<HgvsText>,
+    /// Protein change stated without a reference sequence, such as `R2336H`. Never given together with `hgvs`.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Option::is_none")
+    )]
+    change: Option<ProteinChange>,
     /// Label supplied for the protein change when giving the assertion.
     #[cfg_attr(
         feature = "serde",

@@ -29,7 +29,9 @@ macro_rules! object_deserialize {
     ($value:ty, $fields:ty) => {
         #[cfg(feature = "serde")]
         impl<'de> serde::Deserialize<'de> for $value {
-            fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+            fn deserialize<D: serde::Deserializer<'de>>(
+                deserializer: D,
+            ) -> std::result::Result<Self, D::Error> {
                 let fields = crate::serde_object::deserialize::<$fields, D>(deserializer)?;
                 Self::try_from(fields).map_err(serde::de::Error::custom)
             }
@@ -157,7 +159,7 @@ macro_rules! object_record {
         #[cfg(feature = "serde")]
         impl<'de $(, $($generic: serde::Deserialize<'de> $(+ $bound)?),*)?> serde::Deserialize<'de>
             for $name $(<$($generic),*>)? {
-            fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+            fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> std::result::Result<Self, D::Error> {
                 $(#[$meta])*
                 #[derive(serde::Deserialize)]
                 struct $name $(<$($generic $(= $default)?),*>)? {

@@ -20,6 +20,12 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub transcript: Option<crate::TranscriptId>,
+        /// UniProt entry or isoform that the source scored, which numbers a protein change. Absent when the source states none.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub protein: Option<crate::UniProtIsoform>,
         /// Exact source-qualified subject.
         pub subject: VariantRef,
         /// Published component field path.

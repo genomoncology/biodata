@@ -66,6 +66,60 @@ fn strict_value(text: &str) -> Outcome<Hgvs> {
     outcome
 }
 
+impl ProteinChange {
+    /// Parses one protein change without a reference sequence, such as
+    /// `R2336H`, `Arg2336His` or `p.Arg2336His`.
+    ///
+    /// A predicted change in parentheses is refused, because the change alone
+    /// cannot say that it is predicted; [`parse`] reads it.
+    pub fn parse(text: &str) -> Parsed<Self> {
+        let mut parsed = crate::parse::run(text, |input| {
+            opt("p.").parse_next(input)?;
+            cut_err(protein::body)
+                .context(protein::EDIT)
+                .parse_next(input)
+        });
+        if let Outcome::Parsed(change) = &parsed.outcome {
+            if let Some((code, start, end)) = change.spelling_error(text) {
+                parsed.outcome = Outcome::Invalid(spelling_refusal(code, start, end));
+            }
+        } else if let Outcome::Invalid(_) = parsed.outcome
+            && let Some(code) = unsupported::protein_form(text.strip_prefix("p.").unwrap_or(text))
+        {
+            parsed.outcome = Outcome::Unsupported(Refusal {
+                code,
+                span: None,
+                expected: None,
+            });
+        }
+        parsed
+    }
+
+    /// Where a complete description departs from strict spelling.
+    fn spelling_error(&self, change: &str) -> Option<(HgvsCode, usize, usize)> {
+        if let Some(i) = single_x(change) {
+            Some((HgvsCode::SingleXInvalid, i, i + 1))
+        } else if matches!(self, Self::Extension(Extension::Start { to: Some(_), .. })) {
+            let (site_and_to, _) = change.split_once("ext-")?;
+            let i = site_and_to.rfind(|c: char| c.is_ascii_digit())? + 1;
+            Some((HgvsCode::StartExtensionInvalid, i, site_and_to.len()))
+        } else {
+            None
+        }
+    }
+}
+
+fn spelling_refusal(code: HgvsCode, start: usize, end: usize) -> Refusal {
+    Refusal {
+        code: RefusalCode::Hgvs(code),
+        span: Some(Span {
+            start: start as u32,
+            end: end as u32,
+        }),
+        expected: None,
+    }
+}
+
 fn single_x(text: &str) -> Option<usize> {
     text.match_indices('X')
         .find_map(|(i, _)| (!text.get(i..)?.starts_with("Xaa")).then_some(i))
@@ -77,22 +131,8 @@ impl Hgvs {
         let offset = text.len() - change.len();
         let (code, start, end) = match &self.change {
             Change::Protein(protein) => {
-                if let Some(i) = single_x(change) {
-                    (HgvsCode::SingleXInvalid, offset + i, offset + i + 1)
-                } else if matches!(
-                    protein,
-                    ProteinChange::Extension(Extension::Start { to: Some(_), .. })
-                ) {
-                    let (site_and_to, _) = change.split_once("ext-")?;
-                    let i = site_and_to.rfind(|c: char| c.is_ascii_digit())? + 1;
-                    (
-                        HgvsCode::StartExtensionInvalid,
-                        offset + i,
-                        offset + site_and_to.len(),
-                    )
-                } else {
-                    return None;
-                }
+                let (code, start, end) = protein.spelling_error(change)?;
+                (code, offset + start, offset + end)
             }
             Change::Nucleotide(na) if na.molecule == Molecule::Coding => {
                 let reference = self.reference.as_ref()?;
@@ -117,14 +157,7 @@ impl Hgvs {
             }
             Change::Nucleotide(_) => return None,
         };
-        Some(Refusal {
-            code: RefusalCode::Hgvs(code),
-            span: Some(Span {
-                start: start as u32,
-                end: end as u32,
-            }),
-            expected: None,
-        })
+        Some(spelling_refusal(code, start, end))
     }
 }
 

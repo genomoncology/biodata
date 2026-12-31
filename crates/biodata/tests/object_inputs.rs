@@ -52,6 +52,12 @@ fn interval() -> Value {
 }
 
 witness!(
+    hgvs_protein_range,
+    biodata::hgvs::ProteinRange,
+    json!({"start":{"residue":"Ala","position":2},"end":{"residue":"Gly","position":3}}),
+    ["start", "end"]
+);
+witness!(
     iscn_band,
     biodata::iscn::Band,
     json!({"region":2,"band":2,"sub":1}),
@@ -737,7 +743,7 @@ plain_records! {
     PmaIdentity => biodata::PmaIdentity, json!({"pma_number":"P000001","supplement_number":null}), ["pma_number", "supplement_number"];
     PmcRecordVersion => biodata::PmcRecordVersion, json!({"processing_version":null,"manuscript":null}), ["processing_version", "manuscript"];
     PredictorContext => biodata::PredictorContext, json!({"field":"synthetic.field","values":["synthetic text"]}), ["field", "values"];
-    PredictorScore => biodata::PredictorScore, json!({"gene":null,"transcript":null,"subject":{"level":"protein","gene":{"label":"SYNTH1"},"label":"p.A1T"},"method":"synthetic text","score":1,"label":null,"attribution":{"approved":null,"published":null,"source":"synthetic text","record":null,"version":null,"release":null,"submitter":null,"evaluated":null,"url":null}}), ["gene", "transcript", "subject", "method", "score", "label", "attribution"];
+    PredictorScore => biodata::PredictorScore, json!({"gene":null,"transcript":null,"protein":null,"subject":{"level":"protein","gene":{"label":"SYNTH1"},"label":"p.A1T"},"method":"synthetic text","score":1,"label":null,"attribution":{"approved":null,"published":null,"source":"synthetic text","record":null,"version":null,"release":null,"submitter":null,"evaluated":null,"url":null}}), ["gene", "transcript", "protein", "subject", "method", "score", "label", "attribution"];
     Program => biodata::Program, json!({"name":"example-program","version":"1.4.0"}), ["name", "version"];
     Protein => biodata::Protein, json!({"accession":"P00001","name":null,"length":null,"function":[],"subcellular_locations":[]}), ["accession", "name", "length", "function", "subcellular_locations"];
     ProteinAudit => biodata::ProteinAudit, json!({"entry_version":null,"sequence_version":null,"first_public":null,"last_annotation_update":null,"last_sequence_update":null,"release":null}), ["entry_version", "sequence_version", "first_public", "last_annotation_update", "last_sequence_update", "release"];
@@ -757,6 +763,7 @@ plain_records! {
     ProteinIsoform => biodata::ProteinIsoform, json!({"ids":[],"name":null,"synonyms":[],"sequence_status":"Not described","sequence_ids":[],"direct_sequence":"not_checked","transcripts":[]}), ["ids", "name", "synonyms", "sequence_status", "sequence_ids", "direct_sequence", "transcripts"];
     ProteinMemberSignature => biodata::ProteinMemberSignature, json!({"namespace":"synthetic text","id":"synthetic text","name":null}), ["namespace", "id", "name"];
     ProteinSequence => biodata::ProteinSequence, json!({"accession":"P00001","sequence":"AC","length":1,"crc64":null,"md5":null,"audit":{"entry_version":null,"sequence_version":null,"first_public":null,"last_annotation_update":null,"last_sequence_update":null,"release":null}}), ["accession", "sequence", "length", "crc64", "md5", "audit"];
+    ProteinSite => biodata::hgvs::ProteinSite, json!({"residue":"Arg","position":2336}), ["residue", "position"];
     ProteinStructureProperty => biodata::ProteinStructureProperty, json!({"key":"synthetic text","value":"synthetic text"}), ["key", "value"];
     ProteinStructureRef => biodata::ProteinStructureRef, json!({"namespace":"synthetic text","id":"synthetic text","url":null,"properties":[]}), ["namespace", "id", "url", "properties"];
     PublicationRelation => biodata::PublicationRelation, json!({"kind": "erratum", "relation": "notice", "raw_relation": "ErratumIn", "pmid": "2"}), ["kind", "relation", "raw_relation", "pmid"];
