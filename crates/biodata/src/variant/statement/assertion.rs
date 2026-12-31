@@ -1,6 +1,6 @@
 //! ClinVar and ClinGen assertion rows kept at their native record and domain boundaries.
 use super::{AssertionCondition, AssertionDetail, Attribution, Statement, Term};
-use crate::{ClassificationType, ClinvarClassificationCode, PublisherDate, Text, VcvId};
+use crate::{ClassificationType, PublisherDate, Text, VcvId};
 #[cfg(feature = "serde")]
 use serde::Serialize;
 
@@ -120,8 +120,8 @@ crate::serde_object::object_record! {
     #[cfg_attr(feature = "serde", derive(Serialize))]
     #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
     pub struct ClinvarSummaryClassification {
-        /// Whether ClinVar reports germline significance, somatic clinical impact or oncogenicity.
-        pub domain: ClinvarClassificationCode,
+        /// ClinVar classification type this summary sits under, including unclassified when no classification was supplied. A type ClinVar adds later keeps its element name.
+        pub domain: ClassificationType,
         /// Conclusion in ClinVar's own words.
         pub classification: Text,
         /// Review status wording that accompanies this conclusion, with its `clinvar_review_status` code when known.

@@ -242,7 +242,8 @@
       "enum": [
         "germline",
         "somatic_clinical_impact",
-        "oncogenicity"
+        "oncogenicity",
+        "unclassified"
       ],
       "type": "string"
     },

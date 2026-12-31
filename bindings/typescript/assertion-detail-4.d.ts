@@ -178,7 +178,7 @@ type Def_ClingenLowPenetrance2024Code = (
 );
 /** Checked ClinVar allele origin codes. */
 type Def_ClinvarAlleleOriginCode = "germline" | "somatic" | "de_novo" | "inherited" | "maternal" | "paternal" | "biparental" | "uniparental" | "not_provided" | "unknown" | "not_applicable" | "not_reported" | "tested_inconclusive" | "experimentally_generated";
-type Def_ClinvarClassificationCode = "germline" | "somatic_clinical_impact" | "oncogenicity";
+type Def_ClinvarClassificationCode = "germline" | "somatic_clinical_impact" | "oncogenicity" | "unclassified";
 /** A ClinVar somatic clinical impact pairing its assertion kind with the significance that belongs to it. */
 type Def_ClinvarClinicalImpact = {
   /** Kind of somatic clinical impact ClinVar states, such as therapeutic, diagnostic or prognostic. */

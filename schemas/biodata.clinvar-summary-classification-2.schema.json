@@ -68,6 +68,10 @@
         "An association inferred indirectly from results that did not directly test the claim."
       ]
     },
+    "ClassificationType": {
+      "description": "Native publisher vocabulary; new values are retained unchanged. Known values: germline; somatic_clinical_impact; oncogenicity; unclassified; ",
+      "type": "string"
+    },
     "ClingenCgcVicc2022Code": {
       "description": "Somatic variant classification code from the 2022 ClinGen/CGC/VICC guidelines.",
       "enum": [
@@ -172,7 +176,8 @@
       "enum": [
         "germline",
         "somatic_clinical_impact",
-        "oncogenicity"
+        "oncogenicity",
+        "unclassified"
       ],
       "type": "string"
     },
@@ -811,8 +816,8 @@
       "description": "Conclusion in ClinVar's own words."
     },
     "domain": {
-      "$ref": "#/$defs/ClinvarClassificationCode",
-      "description": "Whether ClinVar reports germline significance, somatic clinical impact or oncogenicity."
+      "$ref": "#/$defs/ClassificationType",
+      "description": "ClinVar classification type this summary sits under, including unclassified when no classification was supplied. A type ClinVar adds later keeps its element name."
     },
     "evaluated": {
       "anyOf": [

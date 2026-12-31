@@ -111,7 +111,7 @@ type Def_ClingenLowPenetrance2024Code = (
 );
 /** Checked ClinVar allele origin codes. */
 type Def_ClinvarAlleleOriginCode = "germline" | "somatic" | "de_novo" | "inherited" | "maternal" | "paternal" | "biparental" | "uniparental" | "not_provided" | "unknown" | "not_applicable" | "not_reported" | "tested_inconclusive" | "experimentally_generated";
-type Def_ClinvarClassificationCode = "germline" | "somatic_clinical_impact" | "oncogenicity";
+type Def_ClinvarClassificationCode = "germline" | "somatic_clinical_impact" | "oncogenicity" | "unclassified";
 /** Checked ClinVar review status codes. */
 type Def_ClinvarReviewStatusCode = "practice_guideline" | "expert_panel" | "criteria_provided_multiple_submitters_no_conflicts" | "criteria_provided_conflicting_classifications" | "criteria_provided_multiple_submitters" | "criteria_provided_single_submitter" | "no_assertion_criteria_provided" | "no_classification_provided" | "no_classification_for_the_individual_variant" | "flagged_submission" | "no_classifications_from_unflagged_records";
 /** A code in one explicitly named source framework. */

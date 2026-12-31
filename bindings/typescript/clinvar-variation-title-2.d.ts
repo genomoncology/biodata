@@ -49,6 +49,8 @@ type Def_CivicEvidenceLevelCode = (
   /** An association inferred indirectly from results that did not directly test the claim. */
   | "e"
 );
+/** Native publisher vocabulary; new values are retained unchanged. Known values: germline; somatic_clinical_impact; oncogenicity; unclassified; */
+type Def_ClassificationType = string;
 /** Somatic variant classification code from the 2022 ClinGen/CGC/VICC guidelines. */
 type Def_ClingenCgcVicc2022Code = (
   /** The evidence meets the framework's threshold for a cancer-promoting effect. */
@@ -111,15 +113,15 @@ type Def_ClingenLowPenetrance2024Code = (
 );
 /** Checked ClinVar allele origin codes. */
 type Def_ClinvarAlleleOriginCode = "germline" | "somatic" | "de_novo" | "inherited" | "maternal" | "paternal" | "biparental" | "uniparental" | "not_provided" | "unknown" | "not_applicable" | "not_reported" | "tested_inconclusive" | "experimentally_generated";
-type Def_ClinvarClassificationCode = "germline" | "somatic_clinical_impact" | "oncogenicity";
+type Def_ClinvarClassificationCode = "germline" | "somatic_clinical_impact" | "oncogenicity" | "unclassified";
 /** Checked ClinVar review status codes. */
 type Def_ClinvarReviewStatusCode = "practice_guideline" | "expert_panel" | "criteria_provided_multiple_submitters_no_conflicts" | "criteria_provided_conflicting_classifications" | "criteria_provided_multiple_submitters" | "criteria_provided_single_submitter" | "no_assertion_criteria_provided" | "no_classification_provided" | "no_classification_for_the_individual_variant" | "flagged_submission" | "no_classifications_from_unflagged_records";
 /** One classification from a ClinVar variation summary. */
 type Def_ClinvarSummaryClassification = {
   /** Conclusion in ClinVar's own words. */
   "classification": Def_Text;
-  /** Whether ClinVar reports germline significance, somatic clinical impact or oncogenicity. */
-  "domain": Def_ClinvarClassificationCode;
+  /** ClinVar classification type this summary sits under, including unclassified when no classification was supplied. A type ClinVar adds later keeps its element name. */
+  "domain": Def_ClassificationType;
   /** Date ClinVar gives for the last evaluation of this conclusion. */
   "evaluated"?: Def_PublisherDate | null;
   /** Review status wording that accompanies this conclusion, with its `clinvar_review_status` code when known. */

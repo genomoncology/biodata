@@ -1,6 +1,8 @@
-//! ClinVar summaries and UniProt comments. All examples are synthetic (MIT).
+//! ClinVar summaries and UniProt comments. Cases here are synthetic (MIT) except public ClinVar
+//! accession VCV004507303 (NCBI public domain).
 use biodata::{
-    ClinvarVariationTitle, ProteinDiseaseComment, ProteinIsoform, ProteinIsoformTranscript,
+    ClassificationType, ClinvarSummaryClassification, ClinvarVariationTitle, ProteinDiseaseComment,
+    ProteinIsoform, ProteinIsoformTranscript,
 };
 use serde::{Serialize, de::DeserializeOwned};
 use serde_json::{Value, json};
@@ -26,6 +28,69 @@ fn title_keeps_each_classification_with_its_own_review() -> Result<(), serde_jso
             {"domain":"oncogenicity","classification":"Third label","evaluated":"2024"}
         ]
     }))
+}
+
+#[test]
+fn unclassified_summary_reads_vcv004507303_and_round_trips() -> Result<(), serde_json::Error> {
+    let wire = json!({
+        "domain":"unclassified",
+        "classification":"evidence_only"
+    });
+    let summary: ClinvarSummaryClassification = serde_json::from_value(wire.clone())?;
+    assert_eq!(summary.domain, ClassificationType::NoClassification);
+    assert_eq!(summary.classification.as_str(), "evidence_only");
+    assert_eq!(serde_json::to_value(summary)?, wire);
+
+    round_trip::<ClinvarVariationTitle>(json!({
+        "label":"VCV004507303",
+        "classifications":[wire]
+    }))
+}
+
+#[test]
+fn future_clinvar_domain_summary_round_trips() -> Result<(), serde_json::Error> {
+    let wire = json!({
+        "domain":"SomaticPredispositionClassification",
+        "classification":"predisposing"
+    });
+    let summary: ClinvarSummaryClassification = serde_json::from_value(wire.clone())?;
+    assert!(summary.domain.is_unknown());
+    assert_eq!(
+        summary.domain,
+        ClassificationType::Unknown("SomaticPredispositionClassification".into())
+    );
+    assert_eq!(summary.classification.as_str(), "predisposing");
+    assert_eq!(serde_json::to_value(summary)?, wire);
+    Ok(())
+}
+
+#[test]
+fn empty_summary_classification_is_refused() {
+    for domain in [
+        "germline",
+        "unclassified",
+        "SomaticPredispositionClassification",
+    ] {
+        assert!(
+            serde_json::from_value::<ClinvarSummaryClassification>(json!({
+                "domain": domain,
+                "classification": ""
+            }))
+            .is_err(),
+            "empty classification must be refused for domain {domain}"
+        );
+    }
+}
+
+#[test]
+fn known_domain_summaries_stay_unchanged() -> Result<(), serde_json::Error> {
+    for domain in ["germline", "somatic_clinical_impact", "oncogenicity"] {
+        round_trip::<ClinvarSummaryClassification>(json!({
+            "domain": domain,
+            "classification": "Pathogenic"
+        }))?;
+    }
+    Ok(())
 }
 
 #[test]
@@ -120,13 +185,47 @@ fn refuses<T: DeserializeOwned + schemars::JsonSchema>(
 
 #[cfg(feature = "schema")]
 #[test]
+fn summary_schemas_accept_unclassified_and_future_domains() -> Result<(), Box<dyn std::error::Error>>
+{
+    for (id, wire) in [
+        (
+            "biodata.clinvar-summary-classification/2",
+            json!({"domain":"unclassified","classification":"evidence_only"}),
+        ),
+        (
+            "biodata.clinvar-summary-classification/2",
+            json!({"domain":"SomaticPredispositionClassification","classification":"predisposing"}),
+        ),
+        (
+            "biodata.clinvar-variation-title/2",
+            json!({
+                "label":"VCV004507303",
+                "classifications":[{"domain":"unclassified","classification":"evidence_only"}]
+            }),
+        ),
+    ] {
+        let (_, document) = biodata::schema::published()
+            .iter()
+            .find(|(published_id, _)| *published_id == id)
+            .ok_or_else(|| format!("{id} must be published"))?;
+        let schema: Value = serde_json::from_str(document)?;
+        assert!(
+            jsonschema::is_valid(&schema, &wire),
+            "{id} must accept {wire}"
+        );
+    }
+    Ok(())
+}
+
+#[cfg(feature = "schema")]
+#[test]
 fn readers_and_schemas_refuse_incomplete_rows() -> Result<(), Box<dyn std::error::Error>> {
     refuses::<biodata::ClinvarSummaryClassification>(&[
         json!({}),
         json!({"domain":"germline"}),
         json!({"classification":"Example"}),
-        json!({"domain":"unclassified","classification":"Example"}),
         json!({"domain":"germline","classification":""}),
+        json!({"domain":"unclassified","classification":""}),
     ])?;
     refuses::<ProteinIsoformTranscript>(&[
         json!({}),

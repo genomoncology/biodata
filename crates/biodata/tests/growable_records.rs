@@ -1056,7 +1056,7 @@ fn variant_statement_records() -> Check {
         ClinvarHaplotypeMember { id } = bd::ClinvarHaplotypeMember::new(bd::ClinVarVariationId::new(1)?, "1".parse()?);
         ClinvarIncluded { record } = bd::ClinvarIncluded::new("VCV000000001".parse()?, Box::default());
         ClinvarSummaryClassification { domain } = bd::ClinvarSummaryClassification::new(
-            bd::ClinvarClassificationCode::GERMLINE, "synthetic".parse()?
+            bd::ClassificationType::Germline, "synthetic".parse()?
         );
         ClinvarVariationTitle { label } = bd::ClinvarVariationTitle::default();
         SourceConcept { id } = bd::SourceConcept::new("synthetic".parse()?);

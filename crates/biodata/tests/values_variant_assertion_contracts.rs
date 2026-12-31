@@ -136,6 +136,7 @@ fn the_shared_classification_code_and_the_type_use_one_spelling() {
         biodata::ClinvarClassificationCode::GERMLINE,
         biodata::ClinvarClassificationCode::SOMATIC_CLINICAL_IMPACT,
         biodata::ClinvarClassificationCode::ONCOGENICITY,
+        biodata::ClinvarClassificationCode::UNCLASSIFIED,
     ] {
         let domain = code.classification_type();
         assert!(!domain.is_unknown());
@@ -145,10 +146,94 @@ fn the_shared_classification_code_and_the_type_use_one_spelling() {
             Ok(code)
         );
     }
-    assert!(
-        biodata::ClinvarClassificationCode::try_from(biodata::ClassificationType::NoClassification)
-            .is_err()
+    assert_eq!(
+        biodata::ClinvarClassificationCode::try_from(biodata::ClassificationType::NoClassification),
+        Ok(biodata::ClinvarClassificationCode::UNCLASSIFIED)
     );
+}
+
+#[test]
+fn unclassified_clinvar_classification_code_is_accepted_and_unknown_is_refused()
+-> Result<(), Box<dyn std::error::Error>> {
+    let coding =
+        biodata::FrameworkCode::from_system_code("clinvar_classification_type", "unclassified")?;
+    assert_eq!(coding.system(), "clinvar_classification_type");
+    assert_eq!(coding.code(), "unclassified");
+    assert_eq!(
+        coding,
+        biodata::FrameworkCode::ClinvarClassificationType(
+            biodata::ClinvarClassificationCode::UNCLASSIFIED
+        )
+    );
+    round_trip::<biodata::FrameworkCode>(json!({
+        "system": "clinvar_classification_type",
+        "code": "unclassified"
+    }))?;
+
+    let code = biodata::ClinvarClassificationCode::try_from(
+        biodata::ClassificationType::NoClassification,
+    )?;
+    assert_eq!(code, biodata::ClinvarClassificationCode::UNCLASSIFIED);
+    assert_eq!(code.code(), "unclassified");
+    assert_eq!(
+        code.classification_type(),
+        biodata::ClassificationType::NoClassification
+    );
+
+    let future =
+        biodata::ClassificationType::from("SomaticPredispositionClassification".to_owned());
+    assert!(
+        biodata::ClinvarClassificationCode::try_from(future).is_err(),
+        "an unlisted domain has no shared classification code"
+    );
+    assert!(
+        biodata::FrameworkCode::from_system_code(
+            "clinvar_classification_type",
+            "SomaticPredispositionClassification"
+        )
+        .is_err(),
+        "an unlisted domain code is refused"
+    );
+
+    let uncoded = biodata::Term::new("SomaticPredispositionClassification".parse()?);
+    assert!(
+        uncoded.codings.is_empty(),
+        "an unknown domain leaves Term.codings empty"
+    );
+    let mut coded = biodata::Term::new("no classification".parse()?);
+    coded.codings = Box::new([coding]);
+    let coded_wire = json!({
+        "label": "no classification",
+        "codings": [{"system": "clinvar_classification_type", "code": "unclassified"}]
+    });
+    assert_eq!(serde_json::to_value(&coded)?, coded_wire);
+    round_trip::<biodata::Term>(coded_wire)?;
+    Ok(())
+}
+
+#[cfg(feature = "schema")]
+#[test]
+fn clinvar_classification_code_schema_accepts_unclassified_and_refuses_unknown()
+-> Result<(), Box<dyn std::error::Error>> {
+    let (_, document) = biodata::schema::published()
+        .iter()
+        .find(|(id, _)| *id == "biodata.clinvar-classification-code/1")
+        .ok_or("biodata.clinvar-classification-code/1 must be published")?;
+    let schema: Value = serde_json::from_str(document)?;
+    let validator = jsonschema::validator_for(&schema)?;
+    for valid in [
+        "germline",
+        "somatic_clinical_impact",
+        "oncogenicity",
+        "unclassified",
+    ] {
+        assert!(validator.is_valid(&json!(valid)), "schema accepts {valid}");
+    }
+    assert!(
+        !validator.is_valid(&json!("SomaticPredispositionClassification")),
+        "closed code schema refuses unlisted domain"
+    );
+    Ok(())
 }
 
 #[test]

@@ -179,7 +179,7 @@ codes!(frozen OncokbOncogenicityCode, "Oncogenicity code used by OncoKB." {
     /// OncoKB has not assigned an oncogenic effect.
     Unknown => "unknown",
 });
-/// A ClinVar classification type that carries an actual classification.
+/// A known ClinVar classification type code, including unclassified.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct ClinvarClassificationCode(Classified);
 
@@ -189,6 +189,7 @@ enum Classified {
     Germline,
     Somatic,
     Oncogenicity,
+    Unclassified,
 }
 
 impl ClinvarClassificationCode {
@@ -198,6 +199,8 @@ impl ClinvarClassificationCode {
     pub const SOMATIC_CLINICAL_IMPACT: Self = Self(Classified::Somatic);
     /// Oncogenicity classification.
     pub const ONCOGENICITY: Self = Self(Classified::Oncogenicity);
+    /// Publisher states that no classification was supplied.
+    pub const UNCLASSIFIED: Self = Self(Classified::Unclassified);
 
     /// Published code text, the same spelling `ClassificationType` uses.
     pub const fn code(self) -> &'static str {
@@ -205,6 +208,7 @@ impl ClinvarClassificationCode {
             Classified::Germline => "germline",
             Classified::Somatic => "somatic_clinical_impact",
             Classified::Oncogenicity => "oncogenicity",
+            Classified::Unclassified => "unclassified",
         }
     }
 
@@ -213,6 +217,7 @@ impl ClinvarClassificationCode {
             Self::GERMLINE,
             Self::SOMATIC_CLINICAL_IMPACT,
             Self::ONCOGENICITY,
+            Self::UNCLASSIFIED,
         ]
         .into_iter()
         .find(|value| value.code() == code)
@@ -224,6 +229,7 @@ impl ClinvarClassificationCode {
             Classified::Germline => ClassificationType::Germline,
             Classified::Somatic => ClassificationType::Somatic,
             Classified::Oncogenicity => ClassificationType::Oncogenicity,
+            Classified::Unclassified => ClassificationType::NoClassification,
         }
     }
 }
@@ -367,9 +373,8 @@ impl TryFrom<ClassificationType> for ClinvarClassificationCode {
             ClassificationType::Germline => Ok(Self::GERMLINE),
             ClassificationType::Somatic => Ok(Self::SOMATIC_CLINICAL_IMPACT),
             ClassificationType::Oncogenicity => Ok(Self::ONCOGENICITY),
-            ClassificationType::NoClassification | ClassificationType::Unknown(_) => {
-                Err(super::CodingError)
-            }
+            ClassificationType::NoClassification => Ok(Self::UNCLASSIFIED),
+            ClassificationType::Unknown(_) => Err(super::CodingError),
         }
     }
 }
@@ -393,7 +398,7 @@ impl schemars::JsonSchema for ClinvarClassificationCode {
         "ClinvarClassificationCode".into()
     }
     fn json_schema(_: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        schemars::json_schema!({"type":"string","enum":["germline","somatic_clinical_impact","oncogenicity"]})
+        schemars::json_schema!({"type":"string","enum":["germline","somatic_clinical_impact","oncogenicity","unclassified"]})
     }
 }
 
