@@ -136,6 +136,7 @@
     ("biodata.civic-status/1", include_str!("biodata.civic-status-1.schema.json")),
     ("biodata.civic-therapy-interaction-type/1", include_str!("biodata.civic-therapy-interaction-type-1.schema.json")),
     ("biodata.civic-therapy/2", include_str!("biodata.civic-therapy-2.schema.json")),
+    ("biodata.civic-variant-origin-code/1", include_str!("biodata.civic-variant-origin-code-1.schema.json")),
     ("biodata.clin-gen-actionability-pair/1", include_str!("biodata.clin-gen-actionability-pair-1.schema.json")),
     ("biodata.clin-gen-actionability-row/1", include_str!("biodata.clin-gen-actionability-row-1.schema.json")),
     ("biodata.clin-gen-dosage-assessment/1", include_str!("biodata.clin-gen-dosage-assessment-1.schema.json")),

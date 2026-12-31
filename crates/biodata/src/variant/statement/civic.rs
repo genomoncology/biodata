@@ -413,7 +413,27 @@ crate::native_enum! {
     }
 }
 
+impl CivicStatus {
+    /// Read a CIViC nightly TSV curation status such as `accepted`; any other spelling is kept as published.
+    pub fn from_tsv(value: &str) -> Self {
+        match value {
+            "accepted" => Self::Accepted,
+            "submitted" => Self::Submitted,
+            "rejected" => Self::Rejected,
+            other => Self::Unknown(other.to_owned().into()),
+        }
+    }
+}
 impl CivicDirection {
+    /// Read a CIViC nightly TSV direction such as `Does Not Support`; any other spelling is kept as published.
+    pub fn from_tsv(value: &str) -> Self {
+        match value {
+            "Supports" => Self::Supports,
+            "Does Not Support" => Self::DoesNotSupport,
+            "N/A" => Self::NotApplicable,
+            other => Self::Unknown(other.to_owned().into()),
+        }
+    }
     /// Read an assertion direction, whose vocabulary has no NA member.
     pub fn from_assertion(value: String) -> Self {
         match Self::from(value.clone()) {
@@ -421,8 +441,27 @@ impl CivicDirection {
             known => known,
         }
     }
+    /// Read a CIViC nightly TSV assertion direction, whose vocabulary has no N/A member.
+    pub fn from_assertion_tsv(value: &str) -> Self {
+        match Self::from_tsv(value) {
+            Self::NotApplicable => Self::Unknown(value.to_owned().into()),
+            known => known,
+        }
+    }
 }
 impl CivicKind {
+    /// Read a CIViC nightly TSV evidence or assertion type such as `Predictive`; any other spelling is kept as published.
+    pub fn from_tsv(value: &str) -> Self {
+        match value {
+            "Diagnostic" => Self::Diagnostic,
+            "Prognostic" => Self::Prognostic,
+            "Predictive" => Self::Predictive,
+            "Predisposing" => Self::Predisposing,
+            "Functional" => Self::Functional,
+            "Oncogenic" => Self::Oncogenic,
+            other => Self::Unknown(other.to_owned().into()),
+        }
+    }
     /// Read an assertion type, whose vocabulary has no FUNCTIONAL member.
     pub fn from_assertion(value: String) -> Self {
         match Self::from(value.clone()) {
@@ -430,12 +469,57 @@ impl CivicKind {
             known => known,
         }
     }
+    /// Read a CIViC nightly TSV assertion type, whose vocabulary has no Functional member.
+    pub fn from_assertion_tsv(value: &str) -> Self {
+        match Self::from_tsv(value) {
+            Self::Functional => Self::Unknown(value.to_owned().into()),
+            known => known,
+        }
+    }
 }
 impl CivicSignificance {
+    /// Read a CIViC nightly TSV significance such as `Sensitivity/Response`; any other spelling is kept as published.
+    pub fn from_tsv(value: &str) -> Self {
+        match value {
+            "Sensitivity/Response" => Self::SensitivityResponse,
+            "Resistance" => Self::Resistance,
+            "Better Outcome" => Self::BetterOutcome,
+            "Poor Outcome" => Self::PoorOutcome,
+            "Positive" => Self::Positive,
+            "Negative" => Self::Negative,
+            "N/A" => Self::NotApplicable,
+            "Adverse Response" => Self::AdverseResponse,
+            "Pathogenic" => Self::Pathogenic,
+            "Likely Pathogenic" => Self::LikelyPathogenic,
+            "Benign" => Self::Benign,
+            "Likely Benign" => Self::LikelyBenign,
+            "Uncertain Significance" => Self::UncertainSignificance,
+            "Reduced Sensitivity" => Self::ReducedSensitivity,
+            "Gain of Function" => Self::GainOfFunction,
+            "Loss of Function" => Self::LossOfFunction,
+            "Unaltered Function" => Self::UnalteredFunction,
+            "Neomorphic" => Self::Neomorphic,
+            "Unknown" => Self::UnknownFunction,
+            "Dominant Negative" => Self::DominantNegative,
+            "Predisposition" => Self::Predisposition,
+            "Protectiveness" => Self::Protectiveness,
+            "Oncogenicity" => Self::Oncogenicity,
+            "Likely Oncogenic" => Self::LikelyOncogenic,
+            "Oncogenic" => Self::Oncogenic,
+            other => Self::Unknown(other.to_owned().into()),
+        }
+    }
     /// Read an evidence significance, whose vocabulary has no ONCOGENIC member.
     pub fn from_evidence(value: String) -> Self {
         match Self::from(value.clone()) {
             Self::Oncogenic => Self::Unknown(value.into()),
+            known => known,
+        }
+    }
+    /// Read a CIViC nightly TSV evidence significance, whose vocabulary has no Oncogenic member.
+    pub fn from_evidence_tsv(value: &str) -> Self {
+        match Self::from_tsv(value) {
+            Self::Oncogenic => Self::Unknown(value.to_owned().into()),
             known => known,
         }
     }
@@ -452,6 +536,32 @@ impl CivicSignificance {
             | Self::Protectiveness
             | Self::Oncogenicity => Self::Unknown(value.into()),
             known => known,
+        }
+    }
+    /// Read a CIViC nightly TSV assertion significance, whose vocabulary lacks the functional and predisposition members.
+    pub fn from_assertion_tsv(value: &str) -> Self {
+        match Self::from_tsv(value) {
+            Self::GainOfFunction
+            | Self::LossOfFunction
+            | Self::UnalteredFunction
+            | Self::Neomorphic
+            | Self::UnknownFunction
+            | Self::DominantNegative
+            | Self::Predisposition
+            | Self::Protectiveness
+            | Self::Oncogenicity => Self::Unknown(value.to_owned().into()),
+            known => known,
+        }
+    }
+}
+impl CivicTherapyInteractionType {
+    /// Read a CIViC nightly TSV therapy interaction type such as `Combination`; any other spelling is kept as published.
+    pub fn from_tsv(value: &str) -> Self {
+        match value {
+            "Combination" => Self::Combination,
+            "Substitutes" => Self::Substitutes,
+            "Sequential" => Self::Sequential,
+            other => Self::Unknown(other.to_owned().into()),
         }
     }
 }

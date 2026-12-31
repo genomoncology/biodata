@@ -1,0 +1,25 @@
+{
+  "$id": "biodata.civic-variant-origin-code/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Variant origin code used by CIViC.",
+  "enum": [
+    "somatic",
+    "rare_germline",
+    "common_germline",
+    "unknown",
+    "combined",
+    "mixed",
+    "not_applicable"
+  ],
+  "title": "CivicVariantOriginCode",
+  "type": "string",
+  "x-enum-descriptions": [
+    "Variant found only in somatic or tumor cells and not inherited through the germline.",
+    "Inherited germline variant thought to occur in less than 1% of the relevant population.",
+    "Inherited germline variant thought to occur in at least 1% of the relevant population.",
+    "Variant origin is uncertain from the available evidence.",
+    "Complex molecular profile whose member variants have heterogeneous origins.",
+    "Evidence item or assertion covers a patient population with both somatic and germline variants.",
+    "Variant origin does not apply to this variant type, such as an expression variant."
+  ]
+}

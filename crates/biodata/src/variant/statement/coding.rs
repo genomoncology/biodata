@@ -64,6 +64,9 @@ pub enum FrameworkCode {
     /// ClinVar-specific variant classification term outside the four guideline vocabularies.
     #[cfg_attr(feature = "serde", serde(rename = "clinvar_classification"))]
     ClinvarClassification(crate::ClinvarClassificationTermCode),
+    /// CIViC variant origin describing somatic, germline, mixed or combined origin.
+    #[cfg_attr(feature = "serde", serde(rename = "civic_variant_origin"))]
+    CivicVariantOrigin(crate::CivicVariantOriginCode),
 }
 }
 

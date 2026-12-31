@@ -82,6 +82,7 @@ strings! {
     amp_tier: biodata::AmpAscoCap2017TierCode => ["tier_i", "tier_iv"];
     amp_level: biodata::AmpAscoCap2017LevelCode => ["level_a", "level_d"];
     civic_level: biodata::CivicEvidenceLevelCode => ["a", "e", "A"];
+    civic_variant_origin: biodata::CivicVariantOriginCode => ["somatic", "rare_germline", "common_germline", "unknown", "combined", "mixed", "not_applicable", "germline", "de_novo"];
     clingen: biodata::ClingenCgcVicc2022Code => ["oncogenic", "benign"];
     clingen_dosage_score: biodata::ClingenDosageScoreCode => ["0", "1", "2", "3", "30", "40", "not_yet_evaluated", "-1", "5"];
     clingen_sop: biodata::ClinGenSop => ["SOP1", "SOP10", "SOP", "SOP0", "SOP01", "sop10", "10"];

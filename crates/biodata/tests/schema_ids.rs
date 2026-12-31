@@ -480,6 +480,7 @@ fn schema_group_civic_curated() -> BTreeMap<&'static str, serde_json::Value> {
         CivicStatus,
         CivicTherapy,
         CivicTherapyInteractionType,
+        CivicVariantOriginCode,
         CuratedImplication,
         CuratedVariant,
         DrugConcept,

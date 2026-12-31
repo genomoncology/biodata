@@ -581,3 +581,36 @@ impl ClinvarClassificationTermCode {
             .map(|(_, code)| code)
     }
 }
+
+codes!(CivicVariantOriginCode, "Variant origin code used by CIViC." {
+    /// Variant found only in somatic or tumor cells and not inherited through the germline.
+    Somatic => "somatic",
+    /// Inherited germline variant thought to occur in less than 1% of the relevant population.
+    RareGermline => "rare_germline",
+    /// Inherited germline variant thought to occur in at least 1% of the relevant population.
+    CommonGermline => "common_germline",
+    /// Variant origin is uncertain from the available evidence.
+    Unknown => "unknown",
+    /// Complex molecular profile whose member variants have heterogeneous origins.
+    Combined => "combined",
+    /// Evidence item or assertion covers a patient population with both somatic and germline variants.
+    Mixed => "mixed",
+    /// Variant origin does not apply to this variant type, such as an expression variant.
+    NotApplicable => "not_applicable",
+});
+
+impl CivicVariantOriginCode {
+    /// Map a CIViC GraphQL enum spelling or nightly TSV display spelling to its checked code.
+    pub fn from_source_label(label: &str) -> Option<Self> {
+        match label {
+            "SOMATIC" | "Somatic" => Some(Self::Somatic),
+            "RARE_GERMLINE" | "Rare Germline" => Some(Self::RareGermline),
+            "COMMON_GERMLINE" | "Common Germline" => Some(Self::CommonGermline),
+            "UNKNOWN" | "Unknown" => Some(Self::Unknown),
+            "COMBINED" | "Combined" => Some(Self::Combined),
+            "MIXED" | "Mixed" => Some(Self::Mixed),
+            "NA" | "N/A" => Some(Self::NotApplicable),
+            _ => None,
+        }
+    }
+}

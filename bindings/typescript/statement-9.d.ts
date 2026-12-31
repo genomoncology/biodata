@@ -96,6 +96,23 @@ type Def_CivicEvidenceLevelCode = (
   /** An association inferred indirectly from results that did not directly test the claim. */
   | "e"
 );
+/** Variant origin code used by CIViC. */
+type Def_CivicVariantOriginCode = (
+  /** Variant found only in somatic or tumor cells and not inherited through the germline. */
+  | "somatic"
+  /** Inherited germline variant thought to occur in less than 1% of the relevant population. */
+  | "rare_germline"
+  /** Inherited germline variant thought to occur in at least 1% of the relevant population. */
+  | "common_germline"
+  /** Variant origin is uncertain from the available evidence. */
+  | "unknown"
+  /** Complex molecular profile whose member variants have heterogeneous origins. */
+  | "combined"
+  /** Evidence item or assertion covers a patient population with both somatic and germline variants. */
+  | "mixed"
+  /** Variant origin does not apply to this variant type, such as an expression variant. */
+  | "not_applicable"
+);
 /**  An allele identifier inside a ClinVar record, not a variant identifier. */
 type Def_ClinVarAlleleId = string;
 /**  A ClinVar variation record, which may represent a compound. */
@@ -311,6 +328,11 @@ type Def_FrameworkCode = {
   "code": Def_ClinvarClassificationTermCode;
   /** Selects which vocabulary defines the reported code. This branch uses `clinvar_classification`. */
   "system": "clinvar_classification";
+} | {
+  /** CIViC variant origin describing somatic, germline, mixed or combined origin. */
+  "code": Def_CivicVariantOriginCode;
+  /** Selects which vocabulary defines the reported code. This branch uses `civic_variant_origin`. */
+  "system": "civic_variant_origin";
 };
 /** Gene-disease clinical validity classification code used by GenCC. */
 type Def_GenccClassificationCode = (

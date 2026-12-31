@@ -1130,6 +1130,7 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `ClinvarClinicalImpact` in `src/clinvar_value.rs` | Ticket 0116: checked ClinVar somatic clinical impact pair (`assertion_type` and optional `significance`), refusing a pair only when both words are known and do not belong together; replaces `impact_assertion_type` and `impact_clinical_significance` on `AssertionDetail`. |
 | `ClinvarClassificationTermCode` in `src/coding/vocab.rs` | Ticket 0118, extension point: the 19 ClinVar-specific single classification terms outside the four guideline vocabularies (`clinvar_classification` on `FrameworkCode`), with ASCII case-insensitive `from_source_label`. |
 | `CivicRating` in `src/civic_rating.rs` | Ticket 0119, frozen: checked CIViC curator star rating (`u8` constrained to `1..=5`, refusing `0` and `> 5` with `civic.rating.range`). |
+| `CivicVariantOriginCode` in `src/coding/vocab.rs` | Ticket 0121, extension point: CIViC's seven variant origin codes (`civic_variant_origin` on `FrameworkCode`), with `from_source_label` reading GraphQL and nightly TSV spellings. |
 
 ## Approved author namespace removal
 

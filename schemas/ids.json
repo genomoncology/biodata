@@ -543,6 +543,10 @@
     "schema_name": "CivicTherapy",
     "type": "CivicTherapy"
   },
+  "biodata.civic-variant-origin-code/1": {
+    "schema_name": "CivicVariantOriginCode",
+    "type": "CivicVariantOriginCode"
+  },
   "biodata.clin-gen-actionability-pair/1": {
     "schema_name": "ClinGenActionabilityPair",
     "type": "ClinGenActionabilityPair"

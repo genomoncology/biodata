@@ -135,6 +135,7 @@ export type { CivicStatement } from "./civic-statement-5";
 export type { CivicStatus } from "./civic-status-1";
 export type { CivicTherapy } from "./civic-therapy-2";
 export type { CivicTherapyInteractionType } from "./civic-therapy-interaction-type-1";
+export type { CivicVariantOriginCode } from "./civic-variant-origin-code-1";
 export type { ClinGenActionabilityPair } from "./clin-gen-actionability-pair-1";
 export type { ClinGenActionabilityRow } from "./clin-gen-actionability-row-1";
 export type { ClinGenDosage } from "./clin-gen-dosage-2";

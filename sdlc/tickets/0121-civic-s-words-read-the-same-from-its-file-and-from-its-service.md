@@ -1,6 +1,7 @@
 # 0121 — CIViC's words read the same from its file and from its service
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 3efb56497b2ecc5e11a483c818742cd08f4fe16c
 
 ## Problem
 
@@ -28,3 +29,51 @@ CIViC's native enums (`CivicStatus`, `CivicKind`, `CivicSignificance`, plus `Civ
 5. **Who has to change when it changes?** Zero schema major bumps: `from_tsv` methods are pure Rust constructors, and adding a tagged branch to `FrameworkCode` keeps `biodata.framework-code/2`, `biodata.statement/9`, `biodata.civic-statement/5` and all parent schemas at their current numbers; publishes `biodata.civic-variant-origin-code/1`. Consumers drop local CIViC spelling tables and attach `civic_variant_origin` codings on `Term`.
 
 Type review: yes, by BioData's PM, December 30, 2026. One spelling on the wire, two that can be read; CIViC's origins aren't folded into ClinVar's, because they don't mean the same.
+
+## Where this stands
+
+- Done: added `from_tsv` on `CivicStatus`, `CivicKind`, `CivicSignificance`, `CivicDirection`, and `CivicTherapyInteractionType`, plus `CivicKind::from_assertion_tsv`, `CivicDirection::from_assertion_tsv`, `CivicSignificance::from_evidence_tsv`, and `CivicSignificance::from_assertion_tsv` in `crates/biodata/src/variant/statement/civic.rs`; added `CivicVariantOriginCode` (with `from_source_label`) in `crates/biodata/src/coding/vocab.rs` and `FrameworkCode::CivicVariantOrigin` (`system: "civic_variant_origin"`) in `crates/biodata/src/variant/statement/coding.rs` and `crates/biodata/src/coding/mod.rs`; registered `biodata.civic-variant-origin-code/1` and regenerated all affected schemas and TypeScript bindings; passed `make gate`, full-history `check-schema-majors.py`, and `public-scan --diff origin/main`.
+- Not done / not proved: downstream consumers have not yet migrated to drop local CIViC spelling tables or emit `civic_variant_origin` codings.
+- Assumed: `from_tsv` matches exact CIViC TSV display spellings (keeping GraphQL uppercase and unrecognized strings verbatim in `Unknown`), `CivicVariantOriginCode::from_source_label` matches exact CIViC GraphQL and TSV spellings (not lowercase wire codes), and JSON serialization/deserialization stays strictly on GraphQL spellings for the five native enums and lowercase snake_case codes for `CivicVariantOriginCode`.
+- Got in the way: nothing after clarifying that `coding/vocab.rs` and `FrameworkCode` were free to edit tonight.
+
+## Report
+
+**What to doubt first:** CIViC's `evidence_significance_type.rb` defines `value "LIKELY_ONCOGENIC", "Likely Oncogenic"` (passing `"Likely Oncogenic"` as the GraphQL description rather than `value:`), while `models/constants.rb` (`Constants::SIGNIFICANCES`) holds `"Likely Oncogenic"` as the database and TSV value. Live CIViC currently has 0 evidence rows with `LIKELY_ONCOGENIC`, `BENIGN`, or `LIKELY_BENIGN`, and 0 assertion rows with `ADVERSE_RESPONSE`, `REDUCED_SENSITIVITY`, `NA`, or `NEGATIVE`; all seven mappings come directly from `models/constants.rb` and CIViC's GraphQL enum types with no guesswork.
+
+**Counts from CIViC CC0 nightly TSV summaries (downloaded 2026-12-30/31 UTC):**
+
+- `nightly-ClinicalEvidenceSummaries.tsv`: 5,072 accepted rows (0 unknown, 0 unmapped):
+  - `evidence_status` (1 distinct): `accepted` (5,072).
+  - `evidence_type` (6 distinct): `Predictive` (2,951), `Predisposing` (681), `Prognostic` (571), `Diagnostic` (506), `Functional` (183), `Oncogenic` (180).
+  - `evidence_direction` (3 distinct): `Supports` (4,512), `Does Not Support` (543), `N/A` (17).
+  - `significance` (18 distinct): `Sensitivity/Response` (1,869), `Resistance` (1,056), `Predisposition` (541), `Positive` (497), `Poor Outcome` (403), `Oncogenicity` (179), `Better Outcome` (127), `Uncertain Significance` (122), `Dominant Negative` (83), `N/A` (58), `Gain of Function` (57), `Loss of Function` (30), `Reduced Sensitivity` (16), `Adverse Response` (10), `Negative` (9), `Neomorphic` (9), `Unaltered Function` (4), `Protectiveness` (2).
+  - `therapy_interaction_type` (3 non-empty + 4,359 empty): `Combination` (365), `Substitutes` (336), `Sequential` (12), empty (4,359).
+  - `variant_origin` (7 distinct): `Somatic` (3,790), `Rare Germline` (752), `N/A` (385), `Common Germline` (65), `Unknown` (64), `Mixed` (14), `Combined` (2).
+- `nightly-AssertionSummaries.tsv`: 235 accepted rows (0 unknown, 0 unmapped; no `status`, `variant_origin`, or `therapy_interaction_type` columns in this TSV):
+  - `assertion_type` (5 distinct): `Diagnostic` (95), `Oncogenic` (93), `Predictive` (37), `Predisposing` (5), `Prognostic` (5).
+  - `assertion_direction` (1 distinct): `Supports` (235).
+  - `significance` (11 distinct): `Positive` (95), `Uncertain Significance` (36), `Sensitivity/Response` (33), `Oncogenic` (24), `Likely Oncogenic` (16), `Likely Benign` (11), `Benign` (7), `Poor Outcome` (5), `Resistance` (4), `Pathogenic` (3), `Likely Pathogenic` (1).
+
+**Counts from CIViC live GraphQL API (`https://civicdb.org/api/graphql`, CC0-1.0, queried sequentially one page at a time on 2026-12-30/31 UTC):**
+
+- `evidenceItems(status: ALL)` (12,307 items across 124 pages; 0 unknown, 0 unmapped):
+  - `status` (3 distinct): `SUBMITTED` (6,802), `ACCEPTED` (5,072), `REJECTED` (433).
+  - `evidenceType` (6 distinct): `PREDICTIVE` (6,063; accepted 2,951), `PREDISPOSING` (3,059; accepted 681), `PROGNOSTIC` (851; accepted 571), `FUNCTIONAL` (798; accepted 183), `DIAGNOSTIC` (795; accepted 506), `ONCOGENIC` (741; accepted 180).
+  - `evidenceDirection` (3 distinct): `SUPPORTS` (10,603; accepted 4,512), `DOES_NOT_SUPPORT` (854; accepted 543), `NA` (850; accepted 17).
+  - `significance` (21 distinct; accepted subset matches the 18 TSV values identically): `SENSITIVITYRESPONSE` (3,975), `RESISTANCE` (2,030), `PREDISPOSITION` (1,537), `NA` (924), `POSITIVE` (766), `ONCOGENICITY` (739), `UNCERTAIN_SIGNIFICANCE` (660), `POOR_OUTCOME` (617), `LOSS_OF_FUNCTION` (318), `GAIN_OF_FUNCTION` (267), `BETTER_OUTCOME` (185), `DOMINANT_NEGATIVE` (148), `UNALTERED_FUNCTION` (42), `REDUCED_SENSITIVITY` (27), `ADVERSE_RESPONSE` (19), `NEOMORPHIC` (19), `NEGATIVE` (17), `PATHOGENIC` (6), `LIKELY_PATHOGENIC` (4), `UNKNOWN` (4), `PROTECTIVENESS` (3).
+  - `variantOrigin` (7 distinct): `SOMATIC` (8,030; accepted 3,790), `RARE_GERMLINE` (3,118; accepted 752), `NA` (646; accepted 385), `UNKNOWN` (375; accepted 64), `COMMON_GERMLINE` (92; accepted 65), `MIXED` (23; accepted 14), `COMBINED` (23; accepted 2).
+  - `therapyInteractionType` (3 non-null + 11,034 null): `COMBINATION` (689; accepted 365), `SUBSTITUTES` (548; accepted 336), `SEQUENTIAL` (36; accepted 12), `null` (11,034; accepted 4,359).
+- `assertions(status: ALL)` (397 items across 4 pages; 0 unknown, 0 unmapped):
+  - `status` (3 distinct): `ACCEPTED` (235), `SUBMITTED` (144), `REJECTED` (18).
+  - `assertionType` (5 distinct): `ONCOGENIC` (161; accepted 93), `DIAGNOSTIC` (117; accepted 95), `PREDICTIVE` (100; accepted 37), `PROGNOSTIC` (13; accepted 5), `PREDISPOSING` (6; accepted 5).
+  - `assertionDirection` (2 distinct): `SUPPORTS` (396; accepted 235), `DOES_NOT_SUPPORT` (1; accepted 0).
+  - `significance` (12 distinct; accepted subset matches the 11 TSV values identically): `POSITIVE` (117), `SENSITIVITYRESPONSE` (87), `UNCERTAIN_SIGNIFICANCE` (52), `ONCOGENIC` (47), `LIKELY_ONCOGENIC` (28), `LIKELY_BENIGN` (20), `BENIGN` (15), `RESISTANCE` (13), `POOR_OUTCOME` (12), `PATHOGENIC` (4), `LIKELY_PATHOGENIC` (1), `BETTER_OUTCOME` (1).
+  - `variantOrigin` (5 distinct): `SOMATIC` (371; accepted 222), `MIXED` (10; accepted 4), `UNKNOWN` (7; accepted 4), `RARE_GERMLINE` (6; accepted 5), `COMBINED` (3; accepted 0).
+  - `therapyInteractionType` (3 non-null + 380 null): `COMBINATION` (13; accepted 4), `SUBSTITUTES` (3; accepted 1), `SEQUENTIAL` (1; accepted 0), `null` (380; accepted 230).
+
+**Schemas changed:** 1 new schema (`biodata.civic-variant-origin-code/1`) and 29 existing schemas updated in place (`biodata.framework-code/2` and the 28 parent schemas that inline `FrameworkCode`, adding the tagged `civic_variant_origin` branch with 0 major bumps), plus `schemas/ids.json`, `crates/biodata/schemas/published.rs`, `crates/biodata/schemas/`, and `bindings/typescript/`.
+
+**What a consumer has to change:** Drop local CIViC TSV-to-GraphQL spelling tables in favor of `from_tsv` / `from_evidence_tsv` / `from_assertion_tsv`, and attach `FrameworkCode::CivicVariantOrigin` (`civic_variant_origin`) codings on `allele_origin` `Term` values via `CivicVariantOriginCode::from_source_label`.
+
+**What ran and what didn't:** Before production code, `crates/biodata/tests/civic_words.rs` failed red with 39 compile errors for the missing `from_tsv` / membership methods, `CivicVariantOriginCode`, and `FrameworkCode::CivicVariantOrigin`. After implementation and `make update-schemas` + `make update-typescript`, `--no-default-features` and `--no-default-features --features serde` checked cleanly, `make gate` passed in full (`check-reconciliation.py --merged`: 864 public items, 0 problems; `check-fixture-provenance.py`: 27 data files; 51 script unittests; `cargo fmt --all --check`; `cargo clippy --workspace --all-targets --all-features --locked -- -D warnings`; `cargo test --workspace --all-features --locked` including 10/10 `civic_words` and 11/11 `civic_statement`; `check-macro-callers.py`; `check-public-schemas`: 763 roots, 8,814 properties; `check-crate-alone`; `check-typescript`: 763 roots + `tsc --strict`; `cargo-shear`: 0 issues), full-history `check-schema-majors.py` checked 3 pinned commits against 763 schemas, every row across both nightly TSVs (5,307 rows) and live GraphQL (12,704 items across all statuses) was cross-checked with 0 unknowns, and `public-scan --diff origin/main` reported 0 findings. Downstream consumer migrations were not run.
