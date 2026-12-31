@@ -145,12 +145,25 @@ pub fn difference(
 }
 
 /// Describe a bounded peptide replacement after callers have selected its policy window.
+///
+/// HGVS places every such change before the stop. So where the window ends with the
+/// original's stop, `inserted` must end with one too, and the residues that both end
+/// with are not part of the change. Without that stop, the change is refused.
 pub fn replacement(
     original: &[Residue],
     first: usize,
-    end: usize,
-    inserted: Vec<Residue>,
+    mut end: usize,
+    mut inserted: Vec<Residue>,
 ) -> Result<ProteinChange, PeptideError> {
+    if first < end && original.get(end - 1) == Some(&Residue::Ter) {
+        if inserted.last() != Some(&Residue::Ter) {
+            return Err(PeptideError::Unsupported);
+        }
+        while first < end && original.get(end - 1) == inserted.last() {
+            inserted.pop();
+            end -= 1;
+        }
+    }
     if first > end || end > original.len() || (first == end && (first == 0 || inserted.is_empty()))
     {
         return Err(PeptideError::Input);

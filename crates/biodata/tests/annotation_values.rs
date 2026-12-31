@@ -355,6 +355,179 @@ fn peptide_replacement_refuses_invalid_public_spans() {
     ));
 }
 
+fn peptide(letters: &str) -> Vec<Residue> {
+    letters
+        .chars()
+        .map(|letter| match letter {
+            'M' => Residue::Met,
+            'A' => Residue::Ala,
+            'G' => Residue::Gly,
+            'K' => Residue::Lys,
+            _ => Residue::Ter,
+        })
+        .collect()
+}
+
+/// Whether both readers give the change back from its own name and JSON.
+fn reads_back(change: &ProteinChange) -> bool {
+    let text = biodata::hgvs::parse(&format!("p.{change}")).outcome;
+    let wire = serde_json::to_string(change);
+    matches!(text, biodata::Outcome::Parsed(name)
+        if name.change == biodata::hgvs::Change::Protein(change.clone()))
+        && wire
+            .and_then(|wire| serde_json::from_str::<ProteinChange>(&wire))
+            .is_ok_and(|read| read == *change)
+}
+
+// Protein delins page: a change "between the translation initiation (start) and
+// termination (stop) codon". Substitution page: one amino acid for one other.
+// https://hgvs-nomenclature.org/stable/recommendations/protein/delins/
+#[test]
+fn a_stop_that_both_sides_end_with_is_not_part_of_the_change() {
+    for (original, new, name) in [
+        ("MAG*", "MK*", "Ala2_Gly3delinsLys"),
+        ("MAG*", "MKG*", "Ala2Lys"),
+        ("MAG*", "MG*", "Ala2del"),
+        ("MAG*", "MKAG*", "Met1_Ala2insLys"),
+        ("MAG*", "MAAG*", "Ala2dup"),
+    ] {
+        let (original, new) = (peptide(original), peptide(new));
+        let first = original
+            .iter()
+            .zip(&new)
+            .take_while(|(a, b)| a == b)
+            .count();
+        let (end, stop) = (original.len(), new.len() - 1);
+        for change in [
+            replacement(&original, first, end, new[first..].to_vec()),
+            difference(&original, &new, first..end, 0, Frame::Terminated(stop)),
+        ] {
+            let change = change.unwrap();
+            assert_eq!(change.to_string(), name);
+            assert!(reads_back(&change), "{name}");
+        }
+    }
+    let original = peptide("MAG*");
+    let named = |first, end, inserted| {
+        replacement(&original, first, end, peptide(inserted)).map(|change| change.to_string())
+    };
+    assert_eq!(named(3, 4, "K*").unwrap(), "Gly3_Ter4insLys");
+    assert_eq!(named(1, 4, "*").unwrap(), "Ala2_Gly3del");
+    // Nothing but the stop itself, for a stop: no change to name.
+    assert_eq!(named(3, 4, "*"), Err(PeptideError::Input));
+    // The stop is lost, and what follows it isn't known here.
+    for lost in ["K", ""] {
+        assert_eq!(named(1, 4, lost), Err(PeptideError::Unsupported));
+    }
+    // A new stop inside the protein stays in the name.
+    assert_eq!(named(1, 3, "K*").unwrap(), "Ala2_Gly3delinsLysTer");
+}
+
+/// The new peptide up to its first stop, or nothing for a change that doesn't state it whole.
+fn applied(original: &[Residue], change: &ProteinChange) -> Option<Vec<Residue>> {
+    let index = |site: &biodata::hgvs::ProteinSite| site.position.get() as usize - 1;
+    let span = |range: &biodata::hgvs::ProteinRange| {
+        index(&range.start)..index(range.end.as_ref().unwrap_or(&range.start)) + 1
+    };
+    let (replaced, inserted) = match change {
+        ProteinChange::Same(_) => (0..0, Vec::new()),
+        ProteinChange::Substitution { site, to } => (index(site)..index(site) + 1, vec![*to]),
+        ProteinChange::Deletion(range) => (span(range), Vec::new()),
+        ProteinChange::Duplication(range) => {
+            let end = span(range).end;
+            (end..end, original.get(span(range))?.to_vec())
+        }
+        ProteinChange::Insertion {
+            before, inserted, ..
+        } => (index(before)..index(before), inserted.clone()),
+        ProteinChange::Delins { range, inserted } => (span(range), inserted.clone()),
+        _ => return None,
+    };
+    let mut new = original.to_vec();
+    new.splice(replaced, inserted);
+    Some(to_first_stop(&new))
+}
+
+fn to_first_stop(peptide: &[Residue]) -> Vec<Residue> {
+    let stop = peptide.iter().position(|aa| *aa == Residue::Ter);
+    let length = stop.map_or(peptide.len(), |stop| stop + 1);
+    peptide.iter().take(length).copied().collect()
+}
+
+/// All peptides of three to five amino acids out of three, each with and without a stop.
+fn short_peptides() -> Vec<Vec<Residue>> {
+    let mut all = Vec::new();
+    let mut grown = vec![Vec::new()];
+    for length in 1..=5 {
+        grown = grown
+            .iter()
+            .flat_map(|start: &Vec<Residue>| {
+                [Residue::Ala, Residue::Gly, Residue::Lys]
+                    .map(|next| [start.as_slice(), &[next]].concat())
+            })
+            .collect();
+        if length >= 3 {
+            all.extend(grown.iter().cloned());
+            all.extend(
+                grown
+                    .iter()
+                    .map(|p| [p.as_slice(), &[Residue::Ter]].concat()),
+            );
+        }
+    }
+    all
+}
+
+#[test]
+fn every_change_between_short_peptides_reads_back_and_gives_the_new_peptide() {
+    let peptides = short_peptides();
+    let mut read = std::collections::HashSet::new();
+    let (mut pairs, mut named) = (0, 0);
+    for original in &peptides {
+        for new in &peptides {
+            pairs += 1;
+            let first = original.iter().zip(new).take_while(|(a, b)| a == b).count();
+            let stops = |peptide: &[Residue]| peptide.last() == Some(&Residue::Ter);
+            let whole = replacement(original, first, original.len(), new[first..].to_vec());
+            // No name without a site before the change, a site after it, or a stop that was there.
+            let nameless = original == new
+                || first == 0 && whole.is_err()
+                || first == original.len()
+                || stops(original) && !stops(new);
+            assert!(whole.is_ok() || nameless, "{original:?} {new:?} {whole:?}");
+            let length = new.len() as i64;
+            let mut changes = vec![
+                whole,
+                difference(original, new, first..first, length, Frame::Preserved),
+            ];
+            if stops(new) {
+                let frame = Frame::Terminated(new.len() - 1);
+                if stops(original) {
+                    // A range up to the stop is named as the two peptides compared to their ends.
+                    let range = first..original.len();
+                    assert_eq!(difference(original, new, range, length, frame), changes[1]);
+                }
+                changes.extend(
+                    (first..=original.len())
+                        .map(|end| difference(original, new, first..end, length, frame)),
+                );
+            }
+            for change in changes.into_iter().flatten() {
+                if let Some(applied) = applied(original, &change) {
+                    named += 1;
+                    let same = matches!(change, ProteinChange::Same(_));
+                    assert!(same || applied == *new, "{original:?} {new:?} {change}");
+                }
+                if read.insert(change.to_string()) {
+                    assert!(reads_back(&change), "{original:?} {new:?} {change}");
+                }
+            }
+        }
+    }
+    assert_eq!(pairs, 702 * 702);
+    assert!(named > pairs, "{named}");
+}
+
 fn check_clinvar_word<T>(
     word: &str,
     code: &str,
