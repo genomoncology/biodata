@@ -23,16 +23,16 @@ Consumers' adapters map standards such as mCODE, FHIR, HL7 and OMOP to and from 
 
 ## Order
 
-Narrowed on 2026-12-19, when Ian paused one consumer at a clean point: land what was built, then hold. That work has landed. A held ticket starts when a consumer that is still moving needs it now, or when Ian lifts the pause.
+Reopened on 2026-12-28. First, what BioData states about a fact is finished for the sources its consumers read today: repeats, chromosome arms, gene and dosage validity, computed effects, frequencies without a count, protein features, and the fixed words of ClinVar, CIViC and UniProt. Then its consumers move together.
 
-For the consumer that is still moving, each piece starts with a page in [`specs/`](../specs/README.md) that people read and the tests run. [Alteration names](../specs/alteration-names.md) and [vocabularies](../specs/vocabularies.md) have theirs. The next one starts when that consumer needs it.
+A ticket needs a consumer that holds the same fact today. A type nobody asked for isn't filed.
 
-Held:
+Order:
 
-1. Held: one model of a place on a chromosome, with the karyotype read before an unread section (0085).
-2. Held: one public type per fact and one meaning per name (0086). It breaks consumers' code, so it lands after 0085, and after BioMCP's 1.0 landings and the second consumer's next build.
-3. Held: HGVS repeats and unmeasured intronic positions (0087).
-4. Two consumers move together, straight to `de94893`. The Report in ticket 0088 lists every change from `3d2e7d1`, the commit they pin, to `419b1cc`. The Report in ticket 0091 lists the rest. BioMCP will ask for the same list when it plans to move. It pins `537a0cf`, which already has 0074 and 0075, so leave those two out. They prove each move with their own checks. The others join in the one move that carries the breaking names change.
+1. The open tickets in [`tickets/`](tickets/), one after another where they share files.
+2. One joint move of all consumers to that commit. Each landed ticket's Report says what a consumer has to change; the older lists stand in the Reports of tickets 0088 and 0091 (in the history of `sdlc/tickets/`, 0088 at `419b1cc`). Each consumer proves its move with its own checks.
+3. Held: one public type per fact and one meaning per name (0086). It renames what the others touch, so it lands last.
+4. Held: positions at an unknown distance in an intron (0087), and a list that may grow keeps an unknown word (0105).
 5. LOINC answer codes may go on values BioData owns once a person has compared the current license ([ruling](decisions/2026-12-19-loinc-codes-may-sit-on-biodata-values.md)).
 6. Settle the architecture items below. With Ian's approval, cut the 1.0 schema baseline and tag `1.0.0`. Until then consumers pin exact commits ([ruling](decisions/2026-12-14-biodata-stays-unpublicized-for-now.md)).
 
