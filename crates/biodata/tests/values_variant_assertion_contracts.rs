@@ -60,7 +60,8 @@ fn detail() -> Value {
         "references":[{"role":"classification_support","system":"pubmed","id":"1"},
             {"role":"method","method":"clinical testing","system":"pubmed","id":"2"}],
         "summary":"synthetic summary",
-        "unmet_criteria":["BA1"],"met_criteria":["PM2"],"gene_context":{"label":"SYNTH1"},
+        "unmet_criteria":[{"rule":{"label":"BA1","codings":[{"system":"acmg_amp_2015_criterion","code":"BA1"}]}}],
+        "met_criteria":[{"rule":{"label":"PM2","codings":[{"system":"acmg_amp_2015_criterion","code":"PM2"}]},"strength":"supporting"}],"gene_context":{"label":"SYNTH1"},
         "published":"2026-01","approved":"2026","document":document(),"versions":["1","2"]})
 }
 

@@ -136,6 +136,10 @@ errors! {
     ClinGenSopInvalid => "clingen.sop.invalid",
     /// A CIViC evidence star rating was outside the inclusive range 1 to 5.
     CivicRatingRange => "civic.rating.range",
+    /// An evidence criterion has an empty rule or an empty strength.
+    CriterionPartEmpty => "criterion.part.empty",
+    /// An evidence criterion's known strength belongs only to rules of the opposite direction.
+    CriterionStrengthMismatch => "criterion.strength.mismatch",
     /// The shared grammar refused the value.
     AccessionDigitsWidth => "accession.digits.width",
     /// The shared grammar refused the value.

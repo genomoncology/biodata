@@ -145,9 +145,39 @@
         "label": "Von Hippel-Lindau Disease"
       },
       "criteria": [
-        "PM1",
-        "PM2",
-        "PP4"
+        {
+          "rule": {
+            "label": "PM1",
+            "codings": [
+              {
+                "system": "acmg_amp_2015_criterion",
+                "code": "PM1"
+              }
+            ]
+          }
+        },
+        {
+          "rule": {
+            "label": "PM2",
+            "codings": [
+              {
+                "system": "acmg_amp_2015_criterion",
+                "code": "PM2"
+              }
+            ]
+          }
+        },
+        {
+          "rule": {
+            "label": "PP4",
+            "codings": [
+              {
+                "system": "acmg_amp_2015_criterion",
+                "code": "PP4"
+              }
+            ]
+          }
+        }
       ],
       "attribution": {
         "source": "CIViC",

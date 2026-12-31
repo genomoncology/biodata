@@ -67,6 +67,9 @@ pub enum FrameworkCode {
     /// CIViC variant origin describing somatic, germline, mixed or combined origin.
     #[cfg_attr(feature = "serde", serde(rename = "civic_variant_origin"))]
     CivicVariantOrigin(crate::CivicVariantOriginCode),
+    /// 2015 ACMG/AMP evidence criterion, such as PM3, without any strength that was changed.
+    #[cfg_attr(feature = "serde", serde(rename = "acmg_amp_2015_criterion"))]
+    AcmgAmp2015Criterion(crate::AcmgAmp2015CriterionCode),
 }
 }
 

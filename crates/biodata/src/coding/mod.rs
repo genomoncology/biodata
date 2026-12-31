@@ -1,8 +1,8 @@
 //! A coding carries one checked code from a named published vocabulary.
 mod vocab;
 pub use vocab::{
-    AcmgAmp2015Code, AmpAscoCap2017LevelCode, AmpAscoCap2017TierCode, CivicEvidenceLevelCode,
-    CivicVariantOriginCode, ClingenCgcVicc2022Code, ClingenDosageScoreCode,
+    AcmgAmp2015Code, AcmgAmp2015CriterionCode, AmpAscoCap2017LevelCode, AmpAscoCap2017TierCode,
+    CivicEvidenceLevelCode, CivicVariantOriginCode, ClingenCgcVicc2022Code, ClingenDosageScoreCode,
     ClingenGeneValidity2017Code, ClingenLowPenetrance2024Code, ClinvarClassificationCode,
     ClinvarClassificationTermCode, GenccClassificationCode, HpoInheritanceCode, OncokbLevelCode,
     OncokbOncogenicityCode, UniprotFeatureTypeCode,
@@ -78,6 +78,7 @@ impl crate::FrameworkCode {
             Self::UniprotFeatureType(_) => "uniprot_feature_type",
             Self::ClinvarClassification(_) => "clinvar_classification",
             Self::CivicVariantOrigin(_) => "civic_variant_origin",
+            Self::AcmgAmp2015Criterion(_) => "acmg_amp_2015_criterion",
         }
     }
 
@@ -103,6 +104,7 @@ impl crate::FrameworkCode {
             Self::UniprotFeatureType(value) => value.code(),
             Self::ClinvarClassification(value) => value.code(),
             Self::CivicVariantOrigin(value) => value.code(),
+            Self::AcmgAmp2015Criterion(value) => value.code(),
         }
     }
 
@@ -161,6 +163,9 @@ impl crate::FrameworkCode {
             ),
             "civic_variant_origin" => Self::CivicVariantOrigin(
                 CivicVariantOriginCode::from_code(code).ok_or(CodingError)?,
+            ),
+            "acmg_amp_2015_criterion" => Self::AcmgAmp2015Criterion(
+                AcmgAmp2015CriterionCode::from_code(code).ok_or(CodingError)?,
             ),
             _ => return Err(CodingError),
         };

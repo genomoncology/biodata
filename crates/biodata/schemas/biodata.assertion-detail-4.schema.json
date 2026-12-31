@@ -18,6 +18,70 @@
         "The evidence supports that the variant does not cause the stated condition."
       ]
     },
+    "AcmgAmp2015CriterionCode": {
+      "description": "Evidence criterion code from the 2015 ACMG/AMP guidelines.",
+      "enum": [
+        "PVS1",
+        "PS1",
+        "PS2",
+        "PS3",
+        "PS4",
+        "PM1",
+        "PM2",
+        "PM3",
+        "PM4",
+        "PM5",
+        "PM6",
+        "PP1",
+        "PP2",
+        "PP3",
+        "PP4",
+        "PP5",
+        "BA1",
+        "BS1",
+        "BS2",
+        "BS3",
+        "BS4",
+        "BP1",
+        "BP2",
+        "BP3",
+        "BP4",
+        "BP5",
+        "BP6",
+        "BP7"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "A variant expected to abolish the gene product, in a gene where loss of function is a known cause of the disease.",
+        "The same amino acid change as an established pathogenic variant, made by a different nucleotide change.",
+        "Arose de novo in a patient with the disease and no family history, with both parents confirmed.",
+        "Well-established functional studies show a damaging effect.",
+        "Significantly more common in affected people than in controls.",
+        "Lies in a mutational hot spot or a critical functional domain without benign variation.",
+        "Absent from population controls, or extremely rare for a recessive condition.",
+        "Found in trans with a pathogenic variant, for a recessive condition.",
+        "Changes the protein's length through an in-frame change outside a repeat or the loss of the stop codon.",
+        "A new missense change at a residue where a different missense change is pathogenic.",
+        "Assumed to have arisen de novo, without confirmation of both parents.",
+        "Segregates with the disease in several affected family members.",
+        "A missense variant in a gene where benign missense variants are rare and missense variants commonly cause disease.",
+        "Several lines of computational evidence support a damaging effect.",
+        "The patient's phenotype or family history is highly specific for a disease with a single genetic cause.",
+        "A reputable source reports the variant as pathogenic without evidence that can be evaluated independently.",
+        "Allele frequency in population databases is above 5%.",
+        "Allele frequency is greater than expected for the disorder.",
+        "Observed in a healthy adult although the disorder should be fully penetrant at an early age.",
+        "Well-established functional studies show no damaging effect.",
+        "Doesn't segregate with the disease in affected family members.",
+        "A missense variant in a gene where mainly truncating variants cause disease.",
+        "Found in trans with a pathogenic variant for a fully penetrant dominant condition, or in cis with one for any condition.",
+        "An in-frame insertion or deletion in a repeat without a known function.",
+        "Several lines of computational evidence suggest no effect.",
+        "Found in a case whose disease has another molecular cause.",
+        "A reputable source reports the variant as benign without evidence that can be evaluated independently.",
+        "A synonymous variant with no predicted effect on splicing, at a position that isn't highly conserved."
+      ]
+    },
     "AmpAscoCap2017LevelCode": {
       "description": "Evidence level code from the 2017 AMP/ASCO/CAP guidelines.",
       "enum": [
@@ -49,6 +113,124 @@
         "The available evidence leaves the variant's clinical significance uncertain.",
         "The evidence supports a benign or likely benign classification."
       ]
+    },
+    "AppliedCriterion": {
+      "description": "An evidence criterion as a publisher applied it, with the strength only where the publisher changed it.",
+      "not": {
+        "anyOf": [
+          {
+            "properties": {
+              "strength": {
+                "description": "A blank strength, which is refused.",
+                "pattern": "^\\s*$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "strength"
+            ]
+          },
+          {
+            "properties": {
+              "rule": {
+                "description": "A rule with a known code.",
+                "properties": {
+                  "codings": {
+                    "contains": {
+                      "properties": {
+                        "code": {
+                          "description": "A pathogenic criterion.",
+                          "pattern": "^P"
+                        },
+                        "system": {
+                          "const": "acmg_amp_2015_criterion",
+                          "description": "2015 ACMG/AMP evidence criteria."
+                        }
+                      },
+                      "required": [
+                        "system",
+                        "code"
+                      ]
+                    },
+                    "description": "Codes that include one of the direction refused here."
+                  }
+                },
+                "required": [
+                  "codings"
+                ]
+              },
+              "strength": {
+                "const": "stand_alone",
+                "description": "Strength that only a benign criterion can have."
+              }
+            },
+            "required": [
+              "rule",
+              "strength"
+            ]
+          },
+          {
+            "properties": {
+              "rule": {
+                "description": "A rule with a known code.",
+                "properties": {
+                  "codings": {
+                    "contains": {
+                      "properties": {
+                        "code": {
+                          "description": "A benign criterion.",
+                          "pattern": "^B"
+                        },
+                        "system": {
+                          "const": "acmg_amp_2015_criterion",
+                          "description": "2015 ACMG/AMP evidence criteria."
+                        }
+                      },
+                      "required": [
+                        "system",
+                        "code"
+                      ]
+                    },
+                    "description": "Codes that include one of the direction refused here."
+                  }
+                },
+                "required": [
+                  "codings"
+                ]
+              },
+              "strength": {
+                "const": "very_strong",
+                "description": "Strength that only a pathogenic criterion can have."
+              }
+            },
+            "required": [
+              "rule",
+              "strength"
+            ]
+          }
+        ]
+      },
+      "properties": {
+        "rule": {
+          "$ref": "#/$defs/Term",
+          "description": "Rule as the publisher names it, with its `acmg_amp_2015_criterion` code when known."
+        },
+        "strength": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EvidenceStrength"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Strength the publisher applied in place of the rule's own; absent when the publisher states none, never filled in."
+        }
+      },
+      "required": [
+        "rule"
+      ],
+      "type": "object"
     },
     "AssertionAssessment": {
       "description": "One criterion assessment in an evidence-repository document; its labels and identifiers stay independent.",
@@ -661,6 +843,10 @@
       "pattern": "^ENSG[0-9]{11}(\\.(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0}))?$",
       "type": "string"
     },
+    "EvidenceStrength": {
+      "description": "Native publisher vocabulary; new values are retained unchanged. Known values: stand_alone; very_strong; strong; moderate; supporting; ",
+      "type": "string"
+    },
     "FrameworkCode": {
       "description": "A code in one explicitly named source framework.",
       "oneOf": [
@@ -1016,6 +1202,25 @@
             "system": {
               "const": "civic_variant_origin",
               "description": "Selects which vocabulary defines the reported code. This branch uses `civic_variant_origin`.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "system",
+            "code"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "2015 ACMG/AMP evidence criterion, such as PM3, without any strength that was changed.",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/AcmgAmp2015CriterionCode",
+              "description": "2015 ACMG/AMP evidence criterion, such as PM3, without any strength that was changed."
+            },
+            "system": {
+              "const": "acmg_amp_2015_criterion",
+              "description": "Selects which vocabulary defines the reported code. This branch uses `acmg_amp_2015_criterion`.",
               "type": "string"
             }
           },
@@ -1552,7 +1757,7 @@
     "met_criteria": {
       "description": "Criteria the publisher marks as met, kept here when no shared statement can carry them.",
       "items": {
-        "$ref": "#/$defs/Text"
+        "$ref": "#/$defs/AppliedCriterion"
       },
       "type": "array"
     },
@@ -1602,7 +1807,7 @@
     "unmet_criteria": {
       "description": "Criteria the publisher explicitly marks as not met.",
       "items": {
-        "$ref": "#/$defs/Text"
+        "$ref": "#/$defs/AppliedCriterion"
       },
       "type": "array"
     },

@@ -1,5 +1,5 @@
 //! Publisher detail of a ClinVar or ClinGen assertion that the shared statement cannot hold.
-use super::{Curie, SourceConcept, Term};
+use super::{AppliedCriterion, Curie, SourceConcept, Term};
 use crate::{ClinvarClinicalImpact, Pmid, PublisherDate, SourceGeneRef, SourceText, Text};
 #[cfg(feature = "serde")]
 use serde::Serialize;
@@ -72,13 +72,13 @@ crate::serde_object::object_record! {
             feature = "serde",
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
-        pub unmet_criteria: Box<[Text]>,
+        pub unmet_criteria: Box<[AppliedCriterion]>,
         /// Criteria the publisher marks as met, kept here when no shared statement can carry them.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
-        pub met_criteria: Box<[Text]>,
+        pub met_criteria: Box<[AppliedCriterion]>,
         /// Gene the publisher limits the assessment to, kept here when the conclusion has no shared statement.
         #[cfg_attr(
             feature = "serde",

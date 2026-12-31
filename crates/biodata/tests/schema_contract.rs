@@ -83,6 +83,7 @@ strings! {
     amp_level: biodata::AmpAscoCap2017LevelCode => ["level_a", "level_d"];
     civic_level: biodata::CivicEvidenceLevelCode => ["a", "e", "A"];
     civic_variant_origin: biodata::CivicVariantOriginCode => ["somatic", "rare_germline", "common_germline", "unknown", "combined", "mixed", "not_applicable", "germline", "de_novo"];
+    acmg_criterion: biodata::AcmgAmp2015CriterionCode => ["PVS1", "PM3", "BA1", "BP7", "PM7", "pm3", "PM3_Strong"];
     clingen: biodata::ClingenCgcVicc2022Code => ["oncogenic", "benign"];
     clingen_dosage_score: biodata::ClingenDosageScoreCode => ["0", "1", "2", "3", "30", "40", "not_yet_evaluated", "-1", "5"];
     clingen_sop: biodata::ClinGenSop => ["SOP1", "SOP10", "SOP", "SOP0", "SOP01", "sop10", "10"];
@@ -235,6 +236,11 @@ record!(
     clinvar_clinical_impact,
     biodata::ClinvarClinicalImpact,
     json!({"assertion_type":"therapeutic","significance":"sensitivity_response"})
+);
+record!(
+    applied_criterion,
+    biodata::AppliedCriterion,
+    json!({"rule":{"label":"PM3","codings":[{"system":"acmg_amp_2015_criterion","code":"PM3"}]},"strength":"strong"})
 );
 record!(
     clingen_dosage_assessment,

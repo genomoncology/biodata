@@ -1,6 +1,7 @@
 # 0120 — Evidence criteria carry a typed rule and the strength that was changed
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 01fb70183da7e0bf2ba4ffcb9f670a31e9e85456
 
 ## Problem
 
@@ -30,3 +31,22 @@ Status: OPEN.
 5. **Who has to change when it changes?** Changing `Box<[Text]>` to `Box<[AppliedCriterion]>` bumps `biodata.statement/9` to `/10` and `biodata.curated-implication/3` to `/4`; `biodata.assertion-detail/4`, `biodata.variant-assertion/5` and `biodata.civic-statement/5` have already risen since the last joint move and don't rise again (each at most once above `schemas/pins.json`); publishes `biodata.applied-criterion/1`, `biodata.evidence-strength/1` and `biodata.acmg-amp2015-criterion-code/1`. Consumers writing criteria on `Statement` or `AssertionDetail` construct `AppliedCriterion`.
 
 Type review: yes, by BioData's PM, December 30, 2026. The rule and its changed strength stand apart, an unknown strength is kept and never guessed, and only pairs known to contradict are refused.
+
+## Report
+
+**Doubts first**
+
+- A rule and a suffix that are both unknown stay one label with no strength (`ACMG4_X1`), as the proof asks. So `ACMG4_PointBased` also reads as "no changed strength stated", although the word is there in the label. ClinGen's file has no such case.
+- `EvidenceStrength::Unknown` holding a known JSON word, such as `strong`, becomes that word in `AppliedCriterion::new`. Without that, Rust and JSON would read the same record differently. So `PM3_stand_alone` is refused as a contradiction.
+- A contradiction is judged only from an `acmg_amp_2015_criterion` coding. A rule labelled `PM3` without its code can carry `stand_alone`.
+- JSON that puts an unknown code under `acmg_amp_2015_criterion` is refused, as in every other coding system (held ticket 0105). An unknown rule belongs in the label, without a code.
+
+**What changed:** `AppliedCriterion`, `EvidenceStrength` and `AcmgAmp2015CriterionCode` are new, with one new branch on `FrameworkCode`. The four criteria lists hold `AppliedCriterion`; plain strings there no longer read. Three new schemas; no existing major number rose, and the check against the pinned commits passes.
+
+**ClinGen's whole file** (CC0, read 2026-12-31): 14,379 rows, 134,097 criteria (44,635 met, 89,462 not met), 0 unknown, 0 refused, and every one reads back from its JSON. It has 74 spellings, not 68: the ticket counted the first 5,904 rows, which do hold 68. The six more are `BP4_Stand Alone`, `BP4_Strong`, `BP5_Stand Alone`, `PM2_Strong`, `PP2_Moderate` and `PS3_Very Strong`. The test holds all 74.
+
+**Proof:** the new test file didn't compile against main's code, for the missing types. Now 880 tests pass, with formatting, lint, public schemas, reconciliation, fixture provenance and TypeScript generation. Ten planted faults were each caught by `applied_criterion.rs`. The CIViC fixture's three criteria took the new shape, with the same codes.
+
+**Not run:** the full gate, and with it the macro callers, the crate alone, the unused-dependency check and the TypeScript compiler.
+
+**A consumer has to** build these lists with `AppliedCriterion::parse_clingen`, or `new` for other sources, after splitting ClinGen's cell at its commas and not at spaces.

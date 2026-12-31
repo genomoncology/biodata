@@ -518,6 +518,8 @@ fn schema_group_variant_other() -> BTreeMap<&'static str, serde_json::Value> {
 
 fn schema_group_variant_assertions() -> BTreeMap<&'static str, serde_json::Value> {
     group!(
+        AcmgAmp2015CriterionCode,
+        AppliedCriterion,
         AssertionAssessment,
         AssertionCondition,
         AssertionConditionRelationship,
@@ -532,6 +534,7 @@ fn schema_group_variant_assertions() -> BTreeMap<&'static str, serde_json::Value
         ClinvarImpactSignificance,
         ClinvarIncluded,
         ClinvarVariationTitle,
+        EvidenceStrength,
         SourceReference,
         SourceReferenceRole,
         SourceReferenceSystem,

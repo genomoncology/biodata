@@ -15,6 +15,10 @@
     "schema_name": "AcmgAmp2015Code",
     "type": "AcmgAmp2015Code"
   },
+  "biodata.acmg-amp2015-criterion-code/1": {
+    "schema_name": "AcmgAmp2015CriterionCode",
+    "type": "AcmgAmp2015CriterionCode"
+  },
   "biodata.adverse-event-report-summary/1": {
     "schema_name": "AdverseEventReportSummary",
     "type": "AdverseEventReportSummary"
@@ -214,6 +218,10 @@
   "biodata.annotation-kind/1": {
     "schema_name": "AnnotationKind",
     "type": "AnnotationKind"
+  },
+  "biodata.applied-criterion/1": {
+    "schema_name": "AppliedCriterion",
+    "type": "AppliedCriterion"
   },
   "biodata.article-access/1": {
     "schema_name": "ArticleAccess",
@@ -1114,6 +1122,10 @@
   "biodata.europepmc-id/2": {
     "schema_name": "EuropePmcId",
     "type": "EuropePmcId"
+  },
+  "biodata.evidence-strength/1": {
+    "schema_name": "EvidenceStrength",
+    "type": "EvidenceStrength"
   },
   "biodata.expected-count/1": {
     "schema_name": "ExpectedCount",

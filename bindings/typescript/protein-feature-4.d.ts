@@ -14,6 +14,65 @@ type Def_AcmgAmp2015Code = (
   /** The evidence supports that the variant does not cause the stated condition. */
   | "benign"
 );
+/** Evidence criterion code from the 2015 ACMG/AMP guidelines. */
+type Def_AcmgAmp2015CriterionCode = (
+  /** A variant expected to abolish the gene product, in a gene where loss of function is a known cause of the disease. */
+  | "PVS1"
+  /** The same amino acid change as an established pathogenic variant, made by a different nucleotide change. */
+  | "PS1"
+  /** Arose de novo in a patient with the disease and no family history, with both parents confirmed. */
+  | "PS2"
+  /** Well-established functional studies show a damaging effect. */
+  | "PS3"
+  /** Significantly more common in affected people than in controls. */
+  | "PS4"
+  /** Lies in a mutational hot spot or a critical functional domain without benign variation. */
+  | "PM1"
+  /** Absent from population controls, or extremely rare for a recessive condition. */
+  | "PM2"
+  /** Found in trans with a pathogenic variant, for a recessive condition. */
+  | "PM3"
+  /** Changes the protein's length through an in-frame change outside a repeat or the loss of the stop codon. */
+  | "PM4"
+  /** A new missense change at a residue where a different missense change is pathogenic. */
+  | "PM5"
+  /** Assumed to have arisen de novo, without confirmation of both parents. */
+  | "PM6"
+  /** Segregates with the disease in several affected family members. */
+  | "PP1"
+  /** A missense variant in a gene where benign missense variants are rare and missense variants commonly cause disease. */
+  | "PP2"
+  /** Several lines of computational evidence support a damaging effect. */
+  | "PP3"
+  /** The patient's phenotype or family history is highly specific for a disease with a single genetic cause. */
+  | "PP4"
+  /** A reputable source reports the variant as pathogenic without evidence that can be evaluated independently. */
+  | "PP5"
+  /** Allele frequency in population databases is above 5%. */
+  | "BA1"
+  /** Allele frequency is greater than expected for the disorder. */
+  | "BS1"
+  /** Observed in a healthy adult although the disorder should be fully penetrant at an early age. */
+  | "BS2"
+  /** Well-established functional studies show no damaging effect. */
+  | "BS3"
+  /** Doesn't segregate with the disease in affected family members. */
+  | "BS4"
+  /** A missense variant in a gene where mainly truncating variants cause disease. */
+  | "BP1"
+  /** Found in trans with a pathogenic variant for a fully penetrant dominant condition, or in cis with one for any condition. */
+  | "BP2"
+  /** An in-frame insertion or deletion in a repeat without a known function. */
+  | "BP3"
+  /** Several lines of computational evidence suggest no effect. */
+  | "BP4"
+  /** Found in a case whose disease has another molecular cause. */
+  | "BP5"
+  /** A reputable source reports the variant as benign without evidence that can be evaluated independently. */
+  | "BP6"
+  /** A synonymous variant with no predicted effect on splicing, at a position that isn't highly conserved. */
+  | "BP7"
+);
 /** Nonempty uppercase standard residues plus U, O and X. */
 type Def_AminoAcids = string;
 /** Evidence level code from the 2017 AMP/ASCO/CAP guidelines. */
@@ -302,6 +361,11 @@ type Def_FrameworkCode = {
   "code": Def_CivicVariantOriginCode;
   /** Selects which vocabulary defines the reported code. This branch uses `civic_variant_origin`. */
   "system": "civic_variant_origin";
+} | {
+  /** 2015 ACMG/AMP evidence criterion, such as PM3, without any strength that was changed. */
+  "code": Def_AcmgAmp2015CriterionCode;
+  /** Selects which vocabulary defines the reported code. This branch uses `acmg_amp_2015_criterion`. */
+  "system": "acmg_amp_2015_criterion";
 };
 /** Gene-disease clinical validity classification code used by GenCC. */
 type Def_GenccClassificationCode = (

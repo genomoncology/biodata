@@ -7,6 +7,7 @@
 //! and the [risk allele categories](https://doi.org/10.1016/j.gim.2023.101036).
 //! The [ClinGen/CGC/VICC recommendations](https://pmc.ncbi.nlm.nih.gov/articles/PMC9081216/)
 //! define the somatic oncogenicity classifications.
+//! [Richards et al. 2015](https://pubmed.ncbi.nlm.nih.gov/25741868/) defines the 28 evidence criteria.
 use crate::{AlleleOrigin, ClassificationType, ReviewStatus};
 
 macro_rules! codes {
@@ -612,5 +613,71 @@ impl CivicVariantOriginCode {
             "NA" | "N/A" => Some(Self::NotApplicable),
             _ => None,
         }
+    }
+}
+
+codes!(AcmgAmp2015CriterionCode, "Evidence criterion code from the 2015 ACMG/AMP guidelines." {
+    /// A variant expected to abolish the gene product, in a gene where loss of function is a known cause of the disease.
+    Pvs1 => "PVS1",
+    /// The same amino acid change as an established pathogenic variant, made by a different nucleotide change.
+    Ps1 => "PS1",
+    /// Arose de novo in a patient with the disease and no family history, with both parents confirmed.
+    Ps2 => "PS2",
+    /// Well-established functional studies show a damaging effect.
+    Ps3 => "PS3",
+    /// Significantly more common in affected people than in controls.
+    Ps4 => "PS4",
+    /// Lies in a mutational hot spot or a critical functional domain without benign variation.
+    Pm1 => "PM1",
+    /// Absent from population controls, or extremely rare for a recessive condition.
+    Pm2 => "PM2",
+    /// Found in trans with a pathogenic variant, for a recessive condition.
+    Pm3 => "PM3",
+    /// Changes the protein's length through an in-frame change outside a repeat or the loss of the stop codon.
+    Pm4 => "PM4",
+    /// A new missense change at a residue where a different missense change is pathogenic.
+    Pm5 => "PM5",
+    /// Assumed to have arisen de novo, without confirmation of both parents.
+    Pm6 => "PM6",
+    /// Segregates with the disease in several affected family members.
+    Pp1 => "PP1",
+    /// A missense variant in a gene where benign missense variants are rare and missense variants commonly cause disease.
+    Pp2 => "PP2",
+    /// Several lines of computational evidence support a damaging effect.
+    Pp3 => "PP3",
+    /// The patient's phenotype or family history is highly specific for a disease with a single genetic cause.
+    Pp4 => "PP4",
+    /// A reputable source reports the variant as pathogenic without evidence that can be evaluated independently.
+    Pp5 => "PP5",
+    /// Allele frequency in population databases is above 5%.
+    Ba1 => "BA1",
+    /// Allele frequency is greater than expected for the disorder.
+    Bs1 => "BS1",
+    /// Observed in a healthy adult although the disorder should be fully penetrant at an early age.
+    Bs2 => "BS2",
+    /// Well-established functional studies show no damaging effect.
+    Bs3 => "BS3",
+    /// Doesn't segregate with the disease in affected family members.
+    Bs4 => "BS4",
+    /// A missense variant in a gene where mainly truncating variants cause disease.
+    Bp1 => "BP1",
+    /// Found in trans with a pathogenic variant for a fully penetrant dominant condition, or in cis with one for any condition.
+    Bp2 => "BP2",
+    /// An in-frame insertion or deletion in a repeat without a known function.
+    Bp3 => "BP3",
+    /// Several lines of computational evidence suggest no effect.
+    Bp4 => "BP4",
+    /// Found in a case whose disease has another molecular cause.
+    Bp5 => "BP5",
+    /// A reputable source reports the variant as benign without evidence that can be evaluated independently.
+    Bp6 => "BP6",
+    /// A synonymous variant with no predicted effect on splicing, at a position that isn't highly conserved.
+    Bp7 => "BP7",
+});
+
+impl AcmgAmp2015CriterionCode {
+    /// Whether the criterion counts toward a pathogenic classification; the others count toward a benign one.
+    pub(crate) fn is_pathogenic(self) -> bool {
+        self.code().starts_with('P')
     }
 }

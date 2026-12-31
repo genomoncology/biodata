@@ -55,7 +55,11 @@ fn source_claim_and_counts_keep_stated_qualifiers() {
     let mut method = Method::new(Text::new("SOP").unwrap());
     method.version = Some(Text::new("11").unwrap());
     statement.method = Some(method);
-    statement.criteria_not_met = Box::new([Text::new("criterion B").unwrap()]);
+    statement.criteria_not_met = Box::new([biodata::AppliedCriterion::new(
+        Term::new(Text::new("criterion B").unwrap()),
+        None,
+    )
+    .unwrap()]);
     statement.mode_of_inheritance = Some(Term::new(Text::new("autosomal dominant").unwrap()));
     statement.status = Some(Term::new(Text::new("flagged").unwrap()));
     statement.predicate = Some(Predicate::IsCausalFor);
@@ -67,7 +71,10 @@ fn source_claim_and_counts_keep_stated_qualifiers() {
     assert_eq!(wire["subject"]["level"], "gene");
     assert_eq!(wire["method"]["version"], "11");
     assert_eq!(wire["attribution"]["approved"], "2024-03-01");
-    assert_eq!(wire["criteria_not_met"], serde_json::json!(["criterion B"]));
+    assert_eq!(
+        wire["criteria_not_met"],
+        serde_json::json!([{"rule":{"label":"criterion B"}}])
+    );
     assert_eq!(wire["predicate"], "is_causal_for");
     assert_eq!(wire["citations"], serde_json::json!(["123456"]));
     assert_eq!(wire["condition"]["id"], "MONDO:0005105");

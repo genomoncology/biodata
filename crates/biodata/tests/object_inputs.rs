@@ -110,6 +110,12 @@ witness!(
     ["assertion_type", "significance"]
 );
 witness!(
+    applied_criterion,
+    biodata::AppliedCriterion,
+    json!({"rule":{"label":"PM3"},"strength":"strong"}),
+    ["rule", "strength"]
+);
+witness!(
     protein_disease_comment,
     biodata::ProteinDiseaseComment,
     json!({"notes":[{"text":"synthetic"}]}),

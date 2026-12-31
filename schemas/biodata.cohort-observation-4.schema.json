@@ -23,6 +23,70 @@
         "The evidence supports that the variant does not cause the stated condition."
       ]
     },
+    "AcmgAmp2015CriterionCode": {
+      "description": "Evidence criterion code from the 2015 ACMG/AMP guidelines.",
+      "enum": [
+        "PVS1",
+        "PS1",
+        "PS2",
+        "PS3",
+        "PS4",
+        "PM1",
+        "PM2",
+        "PM3",
+        "PM4",
+        "PM5",
+        "PM6",
+        "PP1",
+        "PP2",
+        "PP3",
+        "PP4",
+        "PP5",
+        "BA1",
+        "BS1",
+        "BS2",
+        "BS3",
+        "BS4",
+        "BP1",
+        "BP2",
+        "BP3",
+        "BP4",
+        "BP5",
+        "BP6",
+        "BP7"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "A variant expected to abolish the gene product, in a gene where loss of function is a known cause of the disease.",
+        "The same amino acid change as an established pathogenic variant, made by a different nucleotide change.",
+        "Arose de novo in a patient with the disease and no family history, with both parents confirmed.",
+        "Well-established functional studies show a damaging effect.",
+        "Significantly more common in affected people than in controls.",
+        "Lies in a mutational hot spot or a critical functional domain without benign variation.",
+        "Absent from population controls, or extremely rare for a recessive condition.",
+        "Found in trans with a pathogenic variant, for a recessive condition.",
+        "Changes the protein's length through an in-frame change outside a repeat or the loss of the stop codon.",
+        "A new missense change at a residue where a different missense change is pathogenic.",
+        "Assumed to have arisen de novo, without confirmation of both parents.",
+        "Segregates with the disease in several affected family members.",
+        "A missense variant in a gene where benign missense variants are rare and missense variants commonly cause disease.",
+        "Several lines of computational evidence support a damaging effect.",
+        "The patient's phenotype or family history is highly specific for a disease with a single genetic cause.",
+        "A reputable source reports the variant as pathogenic without evidence that can be evaluated independently.",
+        "Allele frequency in population databases is above 5%.",
+        "Allele frequency is greater than expected for the disorder.",
+        "Observed in a healthy adult although the disorder should be fully penetrant at an early age.",
+        "Well-established functional studies show no damaging effect.",
+        "Doesn't segregate with the disease in affected family members.",
+        "A missense variant in a gene where mainly truncating variants cause disease.",
+        "Found in trans with a pathogenic variant for a fully penetrant dominant condition, or in cis with one for any condition.",
+        "An in-frame insertion or deletion in a repeat without a known function.",
+        "Several lines of computational evidence suggest no effect.",
+        "Found in a case whose disease has another molecular cause.",
+        "A reputable source reports the variant as benign without evidence that can be evaluated independently.",
+        "A synonymous variant with no predicted effect on splicing, at a position that isn't highly conserved."
+      ]
+    },
     "AmpAscoCap2017LevelCode": {
       "description": "Evidence level code from the 2017 AMP/ASCO/CAP guidelines.",
       "enum": [
@@ -937,6 +1001,25 @@
             "system": {
               "const": "civic_variant_origin",
               "description": "Selects which vocabulary defines the reported code. This branch uses `civic_variant_origin`.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "system",
+            "code"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "2015 ACMG/AMP evidence criterion, such as PM3, without any strength that was changed.",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/AcmgAmp2015CriterionCode",
+              "description": "2015 ACMG/AMP evidence criterion, such as PM3, without any strength that was changed."
+            },
+            "system": {
+              "const": "acmg_amp_2015_criterion",
+              "description": "Selects which vocabulary defines the reported code. This branch uses `acmg_amp_2015_criterion`.",
               "type": "string"
             }
           },

@@ -24,6 +24,8 @@ pub use assertion_detail::{
 };
 mod record;
 pub use record::PublisherRecord;
+mod criterion;
+pub use criterion::{AppliedCriterion, EvidenceStrength};
 mod civic;
 pub use civic::{
     CivicDirection, CivicFeatureType, CivicKind, CivicMember, CivicNativeClaim, CivicProfile,
@@ -56,7 +58,7 @@ crate::serde_object::object_record! {
             feature = "serde",
             serde(default, skip_serializing_if = "<[_]>::is_empty")
         )]
-        pub criteria_not_met: Box<[Text]>,
+        pub criteria_not_met: Box<[AppliedCriterion]>,
         /// Publication or review state assigned by the source. Withdrawal of a variant assertion belongs in VariantAssertion.retracted, never here.
         #[cfg_attr(
             feature = "serde",
@@ -111,12 +113,12 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub gene_context: Option<SourceGeneRef>,
-        /// Source criterion labels in source order.
+        /// Criteria met, in source order, each with the strength the source changed.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "<[ _ ]>::is_empty")
         )]
-        pub criteria: Box<[Text]>,
+        pub criteria: Box<[AppliedCriterion]>,
         /// PubMed identifiers cited in support of this statement.
         #[cfg_attr(
             feature = "serde",

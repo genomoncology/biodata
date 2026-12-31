@@ -1,0 +1,7 @@
+{
+  "$id": "biodata.evidence-strength/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Native publisher vocabulary; new values are retained unchanged. Known values: stand_alone; very_strong; strong; moderate; supporting; ",
+  "title": "EvidenceStrength",
+  "type": "string"
+}

@@ -400,9 +400,9 @@ pub use gene_symbol::GeneSymbol;
 
 mod coding;
 pub use coding::{
-    CivicVariantOriginCode, ClingenDosageScoreCode, ClingenGeneValidity2017Code,
-    ClinvarClassificationCode, ClinvarClassificationTermCode, CodingError, GenccClassificationCode,
-    HpoInheritanceCode, SoCode, UniprotFeatureTypeCode,
+    AcmgAmp2015CriterionCode, CivicVariantOriginCode, ClingenDosageScoreCode,
+    ClingenGeneValidity2017Code, ClinvarClassificationCode, ClinvarClassificationTermCode,
+    CodingError, GenccClassificationCode, HpoInheritanceCode, SoCode, UniprotFeatureTypeCode,
 };
 
 mod text_control;
@@ -412,7 +412,7 @@ pub mod schema;
 #[cfg(feature = "schema")]
 mod schema_compat;
 
-pub use variant::{Category, VariantRefError};
+pub use variant::{AppliedCriterion, Category, EvidenceStrength, VariantRefError};
 
 mod alteration_reference;
 pub use alteration_reference::AlterationReferenceError;

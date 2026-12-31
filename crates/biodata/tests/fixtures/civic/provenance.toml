@@ -3,4 +3,4 @@ origin = "CIViC (Clinical Interpretation of Variants in Cancer, https://civicdb.
 
 [[file]]
 path = "statements.json"
-sha256 = "efd1a2f0c5175083a73334d77ccdb847d96e3fedda634fae78a2ff4739aa7a2e"
+sha256 = "914983dbd46c79e1ab0d3734e58b8f8bdcb2513cc25db8ad90dc2e7c8060a6dc"

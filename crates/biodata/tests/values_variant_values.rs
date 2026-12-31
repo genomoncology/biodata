@@ -409,7 +409,16 @@ fn shared_clinvar_and_clingen_fixture_rows_become_statements() -> Check {
         } else {
             statement["attribution"]["version"] = row["version"].clone();
             statement["condition"] = row["condition"].clone();
-            statement["criteria"] = row["criteria"].clone();
+            statement["criteria"] = row["criteria"]
+                .as_array()
+                .ok_or("criteria")?
+                .iter()
+                .map(|text| {
+                    let read =
+                        biodata::AppliedCriterion::parse_clingen(text.as_str().unwrap_or_default());
+                    Ok(serde_json::to_value(read?)?)
+                })
+                .collect::<Result<_, Box<dyn std::error::Error>>>()?;
         }
         let parsed: Statement = serde_json::from_value(statement.clone())?;
         assert_eq!(serde_json::to_value(parsed)?, statement);

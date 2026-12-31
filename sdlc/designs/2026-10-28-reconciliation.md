@@ -1131,6 +1131,9 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `ClinvarClassificationTermCode` in `src/coding/vocab.rs` | Ticket 0118, extension point: the 19 ClinVar-specific single classification terms outside the four guideline vocabularies (`clinvar_classification` on `FrameworkCode`), with ASCII case-insensitive `from_source_label`. |
 | `CivicRating` in `src/civic_rating.rs` | Ticket 0119, frozen: checked CIViC curator star rating (`u8` constrained to `1..=5`, refusing `0` and `> 5` with `civic.rating.range`). |
 | `CivicVariantOriginCode` in `src/coding/vocab.rs` | Ticket 0121, extension point: CIViC's seven variant origin codes (`civic_variant_origin` on `FrameworkCode`), with `from_source_label` reading GraphQL and nightly TSV spellings. |
+| `AcmgAmp2015CriterionCode` in `src/coding/vocab.rs` | Ticket 0120, extension point: the 28 evidence criterion codes of the 2015 ACMG/AMP guidelines (`acmg_amp_2015_criterion` on `FrameworkCode`). |
+| `EvidenceStrength` in `src/variant/statement/criterion.rs` | Ticket 0120: the five ACMG/AMP strengths a rule can be applied at; any other word is kept unchanged in `Unknown(SourceText)`. |
+| `AppliedCriterion` in `src/variant/statement/criterion.rs` | Ticket 0120: a rule with the strength the publisher changed, replacing plain text in the criteria lists of `Statement` and `AssertionDetail`. Refuses an empty part and a strength known to contradict its rule; `parse_clingen` reads the Evidence Repository's spelling. |
 
 ## Approved author namespace removal
 
