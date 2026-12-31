@@ -140,6 +140,47 @@ type Def_ClingenLowPenetrance2024Code = (
 /** Checked ClinVar allele origin codes. */
 type Def_ClinvarAlleleOriginCode = "germline" | "somatic" | "de_novo" | "inherited" | "maternal" | "paternal" | "biparental" | "uniparental" | "not_provided" | "unknown" | "not_applicable" | "not_reported" | "tested_inconclusive" | "experimentally_generated";
 type Def_ClinvarClassificationCode = "germline" | "somatic_clinical_impact" | "oncogenicity" | "unclassified";
+/** ClinVar-specific variant classification code outside the four guideline vocabularies. */
+type Def_ClinvarClassificationTermCode = (
+  /** Variant of uncertain significance near the upper end of the uncertain range in ClinVar's three-tier VUS scale. */
+  | "vus_high"
+  /** Variant of uncertain significance in the middle of ClinVar's three-tier VUS scale. */
+  | "vus_mid"
+  /** Variant of uncertain significance near the lower end of the uncertain range in ClinVar's three-tier VUS scale. */
+  | "vus_low"
+  /** Variant affects a non-disease phenotype or biological function. */
+  | "affects"
+  /** Variant is associated with a condition or trait, typically from a genome-wide association study. */
+  | "association"
+  /** Variant confers increased sensitivity to a drug or agent. */
+  | "confers_sensitivity"
+  /** Variant affects a patient's response to a drug. */
+  | "drug_response"
+  /** Variant is associated with reduced risk of a condition. */
+  | "protective"
+  /** Submitter assigned a classification not covered by ClinVar's named terms. */
+  | "other"
+  /** Submitter did not provide a classification for the variant. */
+  | "not_provided"
+  /** Legacy ClinVar term for a variant reported as a risk factor for a condition. */
+  | "risk_factor"
+  /** Legacy ClinVar term reporting that no association was found between the variant and the condition. */
+  | "association_not_found"
+  /** Legacy ClinVar term reporting conflicting data among submitters. */
+  | "conflicting_data_from_submitters"
+  /** Legacy ClinVar term stating that the variant has no known pathogenicity. */
+  | "no_known_pathogenicity"
+  /** Aggregate ClinVar classification when contributing germline submissions conflict on pathogenicity. */
+  | "conflicting_classifications_of_pathogenicity"
+  /** Aggregate ClinVar classification when contributing somatic submissions conflict on oncogenicity. */
+  | "conflicting_classifications_of_oncogenicity"
+  /** Aggregate ClinVar classification when only flagged submissions exist for the variant. */
+  | "no_classifications_from_unflagged_records"
+  /** Aggregate ClinVar classification when the variant is classified only as part of a haplotype or genotype. */
+  | "no_classification_for_the_single_variant"
+  /** ClinVar description on a NoClassification record that carries supporting evidence without a classification. */
+  | "evidence_only"
+);
 /** Checked ClinVar review status codes. */
 type Def_ClinvarReviewStatusCode = "practice_guideline" | "expert_panel" | "criteria_provided_multiple_submitters_no_conflicts" | "criteria_provided_conflicting_classifications" | "criteria_provided_multiple_submitters" | "criteria_provided_single_submitter" | "no_assertion_criteria_provided" | "no_classification_provided" | "no_classification_for_the_individual_variant" | "flagged_submission" | "no_classifications_from_unflagged_records";
 /** Checked prefix:local ontology identifier. */
@@ -237,6 +278,11 @@ type Def_FrameworkCode = {
   "code": Def_UniprotFeatureTypeCode;
   /** Selects which vocabulary defines the reported code. This branch uses `uniprot_feature_type`. */
   "system": "uniprot_feature_type";
+} | {
+  /** ClinVar-specific variant classification term outside the four guideline vocabularies. */
+  "code": Def_ClinvarClassificationTermCode;
+  /** Selects which vocabulary defines the reported code. This branch uses `clinvar_classification`. */
+  "system": "clinvar_classification";
 };
 /** Gene-disease clinical validity classification code used by GenCC. */
 type Def_GenccClassificationCode = (

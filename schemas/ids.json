@@ -599,6 +599,10 @@
     "schema_name": "ClinvarClassificationCode",
     "type": "ClinvarClassificationCode"
   },
+  "biodata.clinvar-classification-term-code/1": {
+    "schema_name": "ClinvarClassificationTermCode",
+    "type": "ClinvarClassificationTermCode"
+  },
   "biodata.clinvar-classification-type/2": {
     "schema_name": "ClassificationType",
     "type": "ClassificationType"

@@ -94,6 +94,7 @@ strings! {
     allele_origin: biodata::AlleleOrigin => ["germline", "de_novo", "tested_inconclusive", "experimentally_generated", "tested-inconclusive", "de novo"];
     clinvar_impact_assertion_type: biodata::ClinvarImpactAssertionType => ["therapeutic", "diagnostic", "prognostic", "predictive"];
     clinvar_impact_significance: biodata::ClinvarImpactSignificance => ["sensitivity_response", "resistance", "reduced_sensitivity", "supports_diagnosis", "excludes_diagnosis", "better_outcome", "poor_outcome", "partial sensitivity"];
+    clinvar_classification_term: biodata::ClinvarClassificationTermCode => ["vus_high", "drug_response", "conflicting_classifications_of_oncogenicity", "no_classification_for_the_single_variant", "evidence_only", "pathogenic", "synthetic_term"];
     mane_status: biodata::ManeStatus => ["select", "plus_clinical"];
     no_count_reason: biodata::NoCountReason => ["kind_not_in_data_set", "not_covered", "not_in_data_set", "seen", "zero"];
 }

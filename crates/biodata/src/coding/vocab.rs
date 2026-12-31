@@ -492,3 +492,92 @@ uniprot_feature_types!(UniprotFeatureTypeCode, "Feature type code from UniProtKB
     /// Position and type of a zinc finger region.
     ZincFingerRegion => ("zinc_finger_region", "zinc finger region", "Zinc finger"),
 });
+
+codes!(ClinvarClassificationTermCode, "ClinVar-specific variant classification code outside the four guideline vocabularies." {
+    /// Variant of uncertain significance near the upper end of the uncertain range in ClinVar's three-tier VUS scale.
+    VusHigh => "vus_high",
+    /// Variant of uncertain significance in the middle of ClinVar's three-tier VUS scale.
+    VusMid => "vus_mid",
+    /// Variant of uncertain significance near the lower end of the uncertain range in ClinVar's three-tier VUS scale.
+    VusLow => "vus_low",
+    /// Variant affects a non-disease phenotype or biological function.
+    Affects => "affects",
+    /// Variant is associated with a condition or trait, typically from a genome-wide association study.
+    Association => "association",
+    /// Variant confers increased sensitivity to a drug or agent.
+    ConfersSensitivity => "confers_sensitivity",
+    /// Variant affects a patient's response to a drug.
+    DrugResponse => "drug_response",
+    /// Variant is associated with reduced risk of a condition.
+    Protective => "protective",
+    /// Submitter assigned a classification not covered by ClinVar's named terms.
+    Other => "other",
+    /// Submitter did not provide a classification for the variant.
+    NotProvided => "not_provided",
+    /// Legacy ClinVar term for a variant reported as a risk factor for a condition.
+    RiskFactor => "risk_factor",
+    /// Legacy ClinVar term reporting that no association was found between the variant and the condition.
+    AssociationNotFound => "association_not_found",
+    /// Legacy ClinVar term reporting conflicting data among submitters.
+    ConflictingDataFromSubmitters => "conflicting_data_from_submitters",
+    /// Legacy ClinVar term stating that the variant has no known pathogenicity.
+    NoKnownPathogenicity => "no_known_pathogenicity",
+    /// Aggregate ClinVar classification when contributing germline submissions conflict on pathogenicity.
+    ConflictingClassificationsOfPathogenicity => "conflicting_classifications_of_pathogenicity",
+    /// Aggregate ClinVar classification when contributing somatic submissions conflict on oncogenicity.
+    ConflictingClassificationsOfOncogenicity => "conflicting_classifications_of_oncogenicity",
+    /// Aggregate ClinVar classification when only flagged submissions exist for the variant.
+    NoClassificationsFromUnflaggedRecords => "no_classifications_from_unflagged_records",
+    /// Aggregate ClinVar classification when the variant is classified only as part of a haplotype or genotype.
+    NoClassificationForTheSingleVariant => "no_classification_for_the_single_variant",
+    /// ClinVar description on a NoClassification record that carries supporting evidence without a classification.
+    EvidenceOnly => "evidence_only",
+});
+
+impl ClinvarClassificationTermCode {
+    /// Map a ClinVar classification label to its checked code, ignoring ASCII capitals.
+    ///
+    /// Returns `None` for guideline terms, compound aggregate labels, and unlisted labels.
+    pub fn from_source_label(label: &str) -> Option<Self> {
+        let labels = [
+            ("VUS-high", Self::VusHigh),
+            ("VUS-mid", Self::VusMid),
+            ("VUS-low", Self::VusLow),
+            ("affects", Self::Affects),
+            ("association", Self::Association),
+            ("confers sensitivity", Self::ConfersSensitivity),
+            ("drug response", Self::DrugResponse),
+            ("protective", Self::Protective),
+            ("other", Self::Other),
+            ("not provided", Self::NotProvided),
+            ("risk factor", Self::RiskFactor),
+            ("association not found", Self::AssociationNotFound),
+            (
+                "conflicting data from submitters",
+                Self::ConflictingDataFromSubmitters,
+            ),
+            ("no known pathogenicity", Self::NoKnownPathogenicity),
+            (
+                "Conflicting classifications of pathogenicity",
+                Self::ConflictingClassificationsOfPathogenicity,
+            ),
+            (
+                "Conflicting classifications of oncogenicity",
+                Self::ConflictingClassificationsOfOncogenicity,
+            ),
+            (
+                "no classifications from unflagged records",
+                Self::NoClassificationsFromUnflaggedRecords,
+            ),
+            (
+                "no classification for the single variant",
+                Self::NoClassificationForTheSingleVariant,
+            ),
+            ("evidence_only", Self::EvidenceOnly),
+        ];
+        labels
+            .into_iter()
+            .find(|(source, _)| source.eq_ignore_ascii_case(label))
+            .map(|(_, code)| code)
+    }
+}

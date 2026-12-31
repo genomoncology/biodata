@@ -1128,6 +1128,7 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `ClinvarImpactAssertionType` in `src/clinvar_value.rs` | Ticket 0116: ClinVar somatic clinical impact assertion type (`therapeutic`, `diagnostic`, `prognostic`); any unlisted word is kept unchanged in `Unknown(SourceText)`. |
 | `ClinvarImpactSignificance` in `src/clinvar_value.rs` | Ticket 0116: ClinVar somatic clinical impact significance (`sensitivity_response`, `resistance`, `reduced_sensitivity`, `supports_diagnosis`, `excludes_diagnosis`, `better_outcome`, `poor_outcome`); `from_source_label` maps XML spellings and keeps any unlisted word in `Unknown(SourceText)`. |
 | `ClinvarClinicalImpact` in `src/clinvar_value.rs` | Ticket 0116: checked ClinVar somatic clinical impact pair (`assertion_type` and optional `significance`), refusing a pair only when both words are known and do not belong together; replaces `impact_assertion_type` and `impact_clinical_significance` on `AssertionDetail`. |
+| `ClinvarClassificationTermCode` in `src/coding/vocab.rs` | Ticket 0118, extension point: the 19 ClinVar-specific single classification terms outside the four guideline vocabularies (`clinvar_classification` on `FrameworkCode`), with ASCII case-insensitive `from_source_label`. |
 
 ## Approved author namespace removal
 

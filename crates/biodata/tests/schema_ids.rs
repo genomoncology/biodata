@@ -524,6 +524,7 @@ fn schema_group_variant_assertions() -> BTreeMap<&'static str, serde_json::Value
         AssertionKind,
         AssertionObservation,
         ClassificationType,
+        ClinvarClassificationTermCode,
         ClinvarClinicalImpact,
         ClinvarImpactAssertionType,
         ClinvarImpactSignificance,

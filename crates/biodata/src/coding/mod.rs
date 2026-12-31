@@ -3,8 +3,9 @@ mod vocab;
 pub use vocab::{
     AcmgAmp2015Code, AmpAscoCap2017LevelCode, AmpAscoCap2017TierCode, CivicEvidenceLevelCode,
     ClingenCgcVicc2022Code, ClingenDosageScoreCode, ClingenGeneValidity2017Code,
-    ClingenLowPenetrance2024Code, ClinvarClassificationCode, GenccClassificationCode,
-    HpoInheritanceCode, OncokbLevelCode, OncokbOncogenicityCode, UniprotFeatureTypeCode,
+    ClingenLowPenetrance2024Code, ClinvarClassificationCode, ClinvarClassificationTermCode,
+    GenccClassificationCode, HpoInheritanceCode, OncokbLevelCode, OncokbOncogenicityCode,
+    UniprotFeatureTypeCode,
 };
 
 use crate::{EditKind, SoTerm};
@@ -75,6 +76,7 @@ impl crate::FrameworkCode {
             Self::ClingenDosageScore(_) => "clingen_dosage_score",
             Self::GenccClassification(_) => "gencc_classification",
             Self::UniprotFeatureType(_) => "uniprot_feature_type",
+            Self::ClinvarClassification(_) => "clinvar_classification",
         }
     }
 
@@ -98,6 +100,7 @@ impl crate::FrameworkCode {
             Self::ClingenDosageScore(value) => value.code(),
             Self::GenccClassification(value) => value.code(),
             Self::UniprotFeatureType(value) => value.code(),
+            Self::ClinvarClassification(value) => value.code(),
         }
     }
 
@@ -150,6 +153,9 @@ impl crate::FrameworkCode {
             ),
             "uniprot_feature_type" => Self::UniprotFeatureType(
                 UniprotFeatureTypeCode::from_code(code).ok_or(CodingError)?,
+            ),
+            "clinvar_classification" => Self::ClinvarClassification(
+                ClinvarClassificationTermCode::from_code(code).ok_or(CodingError)?,
             ),
             _ => return Err(CodingError),
         };

@@ -397,8 +397,9 @@ pub use gene_symbol::GeneSymbol;
 
 mod coding;
 pub use coding::{
-    ClingenDosageScoreCode, ClingenGeneValidity2017Code, ClinvarClassificationCode, CodingError,
-    GenccClassificationCode, HpoInheritanceCode, SoCode, UniprotFeatureTypeCode,
+    ClingenDosageScoreCode, ClingenGeneValidity2017Code, ClinvarClassificationCode,
+    ClinvarClassificationTermCode, CodingError, GenccClassificationCode, HpoInheritanceCode,
+    SoCode, UniprotFeatureTypeCode,
 };
 
 mod text_control;

@@ -149,6 +149,7 @@ export type { ClinPgxAccession } from "./clinpgx-accession-1";
 export type { ClinVarAlleleId } from "./clinvar-allele-id-2";
 export type { ClinvarAlleleOriginCode } from "./clinvar-allele-origin-2";
 export type { ClinvarClassificationCode } from "./clinvar-classification-code-1";
+export type { ClinvarClassificationTermCode } from "./clinvar-classification-term-code-1";
 export type { ClassificationType } from "./clinvar-classification-type-2";
 export type { ClinvarClinicalImpact } from "./clinvar-clinical-impact-1";
 export type { ClinvarHaplotype } from "./clinvar-haplotype-1";

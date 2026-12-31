@@ -150,6 +150,7 @@
     ("biodata.clinvar-allele-id/2", include_str!("biodata.clinvar-allele-id-2.schema.json")),
     ("biodata.clinvar-allele-origin/2", include_str!("biodata.clinvar-allele-origin-2.schema.json")),
     ("biodata.clinvar-classification-code/1", include_str!("biodata.clinvar-classification-code-1.schema.json")),
+    ("biodata.clinvar-classification-term-code/1", include_str!("biodata.clinvar-classification-term-code-1.schema.json")),
     ("biodata.clinvar-classification-type/2", include_str!("biodata.clinvar-classification-type-2.schema.json")),
     ("biodata.clinvar-clinical-impact/1", include_str!("biodata.clinvar-clinical-impact-1.schema.json")),
     ("biodata.clinvar-haplotype-member/1", include_str!("biodata.clinvar-haplotype-member-1.schema.json")),

@@ -61,6 +61,9 @@ pub enum FrameworkCode {
     /// UniProtKB protein sequence feature type.
     #[cfg_attr(feature = "serde", serde(rename = "uniprot_feature_type"))]
     UniprotFeatureType(crate::UniprotFeatureTypeCode),
+    /// ClinVar-specific variant classification term outside the four guideline vocabularies.
+    #[cfg_attr(feature = "serde", serde(rename = "clinvar_classification"))]
+    ClinvarClassification(crate::ClinvarClassificationTermCode),
 }
 }
 

@@ -208,6 +208,52 @@
       ],
       "type": "string"
     },
+    "ClinvarClassificationTermCode": {
+      "description": "ClinVar-specific variant classification code outside the four guideline vocabularies.",
+      "enum": [
+        "vus_high",
+        "vus_mid",
+        "vus_low",
+        "affects",
+        "association",
+        "confers_sensitivity",
+        "drug_response",
+        "protective",
+        "other",
+        "not_provided",
+        "risk_factor",
+        "association_not_found",
+        "conflicting_data_from_submitters",
+        "no_known_pathogenicity",
+        "conflicting_classifications_of_pathogenicity",
+        "conflicting_classifications_of_oncogenicity",
+        "no_classifications_from_unflagged_records",
+        "no_classification_for_the_single_variant",
+        "evidence_only"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "Variant of uncertain significance near the upper end of the uncertain range in ClinVar's three-tier VUS scale.",
+        "Variant of uncertain significance in the middle of ClinVar's three-tier VUS scale.",
+        "Variant of uncertain significance near the lower end of the uncertain range in ClinVar's three-tier VUS scale.",
+        "Variant affects a non-disease phenotype or biological function.",
+        "Variant is associated with a condition or trait, typically from a genome-wide association study.",
+        "Variant confers increased sensitivity to a drug or agent.",
+        "Variant affects a patient's response to a drug.",
+        "Variant is associated with reduced risk of a condition.",
+        "Submitter assigned a classification not covered by ClinVar's named terms.",
+        "Submitter did not provide a classification for the variant.",
+        "Legacy ClinVar term for a variant reported as a risk factor for a condition.",
+        "Legacy ClinVar term reporting that no association was found between the variant and the condition.",
+        "Legacy ClinVar term reporting conflicting data among submitters.",
+        "Legacy ClinVar term stating that the variant has no known pathogenicity.",
+        "Aggregate ClinVar classification when contributing germline submissions conflict on pathogenicity.",
+        "Aggregate ClinVar classification when contributing somatic submissions conflict on oncogenicity.",
+        "Aggregate ClinVar classification when only flagged submissions exist for the variant.",
+        "Aggregate ClinVar classification when the variant is classified only as part of a haplotype or genotype.",
+        "ClinVar description on a NoClassification record that carries supporting evidence without a classification."
+      ]
+    },
     "ClinvarReviewStatusCode": {
       "description": "Checked ClinVar review status codes.",
       "enum": [
@@ -547,6 +593,25 @@
             "system": {
               "const": "uniprot_feature_type",
               "description": "Selects which vocabulary defines the reported code. This branch uses `uniprot_feature_type`.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "system",
+            "code"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "ClinVar-specific variant classification term outside the four guideline vocabularies.",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/ClinvarClassificationTermCode",
+              "description": "ClinVar-specific variant classification term outside the four guideline vocabularies."
+            },
+            "system": {
+              "const": "clinvar_classification",
+              "description": "Selects which vocabulary defines the reported code. This branch uses `clinvar_classification`.",
               "type": "string"
             }
           },
