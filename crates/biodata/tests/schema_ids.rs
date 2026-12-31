@@ -474,6 +474,7 @@ fn schema_group_civic_curated() -> BTreeMap<&'static str, serde_json::Value> {
         CivicNativeClaim,
         CivicProfile,
         CivicProfileName,
+        CivicRating,
         CivicSignificance,
         CivicStatement,
         CivicStatus,

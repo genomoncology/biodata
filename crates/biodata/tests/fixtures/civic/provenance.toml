@@ -1,0 +1,6 @@
+license = "CC0-1.0"
+origin = "CIViC (Clinical Interpretation of Variants in Cancer, https://civicdb.org), nightly accepted summaries https://civicdb.org/downloads/nightly/nightly-ClinicalEvidenceSummaries.tsv and https://civicdb.org/downloads/nightly/nightly-AssertionSummaries.tsv (entries EID7066, EID2232 and AID41, CC0-1.0), and live GraphQL API https://civicdb.org/api/graphql (entry AID103 verbatim with paragraph line breaks, CC0-1.0)."
+
+[[file]]
+path = "statements.json"
+sha256 = "efd1a2f0c5175083a73334d77ccdb847d96e3fedda634fae78a2ff4739aa7a2e"

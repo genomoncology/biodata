@@ -352,6 +352,18 @@ fn numeric_shared_values_match_frozen_boundary_schemas() {
         json!("1"),
         Value::Null,
     ]);
+    numeric_contract::<biodata::CivicRating>(&[
+        json!(-1),
+        json!(0),
+        json!(1),
+        json!(3),
+        json!(5),
+        json!(6),
+        json!(256),
+        json!(1.5),
+        json!("4"),
+        Value::Null,
+    ]);
     numeric_contract::<biodata::FiniteNumber>(&[
         json!(-1.25),
         json!(0),

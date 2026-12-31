@@ -117,6 +117,8 @@ type Def_CivicNativeClaim = {
   /** The claim's therapies, in CIViC's order. */
   "therapies"?: Array<Def_CivicTherapy>;
 };
+/** CIViC curator star rating for an evidence item, from 1 to 5. */
+type Def_CivicRating = number;
 /** Native publisher vocabulary; new values are retained unchanged. Known values: SENSITIVITYRESPONSE; RESISTANCE; BETTER_OUTCOME; POOR_OUTCOME; POSITIVE; NEGATIVE; NA; ADVERSE_RESPONSE; PATHOGENIC; LIKELY_PATHOGENIC; BENIGN; LIKELY_BENIGN; UNCERTAIN_SIGNIFICANCE; REDUCED_SENSITIVITY; GAIN_OF_FUNCTION; LOSS_OF_FUNCTION; UNALTERED_FUNCTION; NEOMORPHIC; UNKNOWN; DOMINANT_NEGATIVE; PREDISPOSITION; PROTECTIVENESS; ONCOGENICITY; LIKELY_ONCOGENIC; ONCOGENIC; */
 type Def_CivicSignificance = string;
 /** Native publisher vocabulary; new values are retained unchanged. Known values: ACCEPTED; SUBMITTED; REJECTED; */
@@ -425,6 +427,8 @@ type Def_HpoInheritanceCode = (
   /** Digenic inheritance. */
   | "HP:0010984"
 );
+/** Nonempty source Markdown retains LF, CR and tab formatting; unsafe controls use visible escapes. The parser additionally rejects whitespace-only values. */
+type Def_Markdown = string;
 /** Source-stated method or guideline. */
 type Def_Method = {
   /** Source method label. */
@@ -936,12 +940,18 @@ type Def_VcvId = string;
 export type CivicStatement = {
   /** CIViC's AMP/ASCO/CAP level as spelled, including NA. */
   "amp_level"?: Def_Text | null;
+  /** CIViC curator prose for the evidence statement or assertion description, keeping paragraph line breaks. */
+  "description"?: Def_Markdown | null;
   /** CIViC's direction as spelled; DOES_NOT_SUPPORT never implies the opposite effect. */
   "direction"?: Def_CivicDirection | null;
+  /** Whether CIViC has an open curator flag on the claim; absent means not stated, false means explicitly unflagged. */
+  "flagged"?: boolean | null;
   /** Evidence or assertion type CIViC states. */
   "kind"?: Def_CivicKind | null;
   /** The claim's facts as CIViC gives them, when no common statement holds them. */
   "native"?: Def_CivicNativeClaim | null;
+  /** CIViC curator star rating (1 to 5) for an evidence item; absent on assertions and unrated evidence. */
+  "rating"?: Def_CivicRating | null;
   /** CIViC's evidence or assertion identifier and link. */
   "record": Def_PublisherRecord;
   /**

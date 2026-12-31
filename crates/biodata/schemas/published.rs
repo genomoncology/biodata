@@ -130,6 +130,7 @@
     ("biodata.civic-native-claim/3", include_str!("biodata.civic-native-claim-3.schema.json")),
     ("biodata.civic-profile-name/1", include_str!("biodata.civic-profile-name-1.schema.json")),
     ("biodata.civic-profile/3", include_str!("biodata.civic-profile-3.schema.json")),
+    ("biodata.civic-rating/1", include_str!("biodata.civic-rating-1.schema.json")),
     ("biodata.civic-significance/1", include_str!("biodata.civic-significance-1.schema.json")),
     ("biodata.civic-statement/5", include_str!("biodata.civic-statement-5.schema.json")),
     ("biodata.civic-status/1", include_str!("biodata.civic-status-1.schema.json")),

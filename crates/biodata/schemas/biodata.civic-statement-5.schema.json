@@ -292,6 +292,13 @@
       ],
       "type": "object"
     },
+    "CivicRating": {
+      "description": "CIViC curator star rating for an evidence item, from 1 to 5.",
+      "format": "uint8",
+      "maximum": 5,
+      "minimum": 1,
+      "type": "integer"
+    },
     "CivicSignificance": {
       "description": "Native publisher vocabulary; new values are retained unchanged. Known values: SENSITIVITYRESPONSE; RESISTANCE; BETTER_OUTCOME; POOR_OUTCOME; POSITIVE; NEGATIVE; NA; ADVERSE_RESPONSE; PATHOGENIC; LIKELY_PATHOGENIC; BENIGN; LIKELY_BENIGN; UNCERTAIN_SIGNIFICANCE; REDUCED_SENSITIVITY; GAIN_OF_FUNCTION; LOSS_OF_FUNCTION; UNALTERED_FUNCTION; NEOMORPHIC; UNKNOWN; DOMINANT_NEGATIVE; PREDISPOSITION; PROTECTIVENESS; ONCOGENICITY; LIKELY_ONCOGENIC; ONCOGENIC; ",
       "type": "string"
@@ -1080,6 +1087,14 @@
         "Y-linked inheritance.",
         "Digenic inheritance."
       ]
+    },
+    "Markdown": {
+      "description": "Nonempty source Markdown retains LF, CR and tab formatting; unsafe controls use visible escapes. The parser additionally rejects whitespace-only values.",
+      "format": "markdown",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
     },
     "Method": {
       "additionalProperties": false,
@@ -2703,6 +2718,17 @@
       ],
       "description": "CIViC's AMP/ASCO/CAP level as spelled, including NA."
     },
+    "description": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Markdown"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "CIViC curator prose for the evidence statement or assertion description, keeping paragraph line breaks."
+    },
     "direction": {
       "anyOf": [
         {
@@ -2713,6 +2739,13 @@
         }
       ],
       "description": "CIViC's direction as spelled; DOES_NOT_SUPPORT never implies the opposite effect."
+    },
+    "flagged": {
+      "description": "Whether CIViC has an open curator flag on the claim; absent means not stated, false means explicitly unflagged.",
+      "type": [
+        "boolean",
+        "null"
+      ]
     },
     "kind": {
       "anyOf": [
@@ -2735,6 +2768,17 @@
         }
       ],
       "description": "The claim's facts as CIViC gives them, when no common statement holds them."
+    },
+    "rating": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CivicRating"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "CIViC curator star rating (1 to 5) for an evidence item; absent on assertions and unrated evidence."
     },
     "record": {
       "$ref": "#/$defs/PublisherRecord",

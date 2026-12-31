@@ -997,7 +997,7 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `CivicProfile` in `src/variant/statement/civic.rs` | Ticket 0041: a CIViC molecular profile with its name, raw expression, subject, complex flag and every member variant, without its claims. |
 | `CivicProfileName` in `src/variant/statement/civic.rs` | Ticket 0041: a CIViC profile named by its identifier, name and complex flag only. |
 | `CivicMember` in `src/variant/statement/civic.rs` | Ticket 0041: one CIViC variant in a profile, with its feature, feature type, HGVS descriptions, subject and stated reference build. |
-| `CivicStatement` in `src/variant/statement/civic.rs` | Ticket 0041: one CIViC evidence item or assertion: its common statement or CIViC facts, identifier, type, status, direction, significance, AMP level and therapy relationship. Ticket 0061 adds `references`, every source CIViC cites with its system and original ID. Ticket 0112 stores `Statement` directly in `statement` and types `direction` and `therapy_interaction_type`. |
+| `CivicStatement` in `src/variant/statement/civic.rs` | Ticket 0041: one CIViC evidence item or assertion: its common statement or CIViC facts, identifier, type, status, direction, significance, AMP level and therapy relationship. Ticket 0061 adds `references`, every source CIViC cites with its system and original ID. Ticket 0112 stores `Statement` directly in `statement` and types `direction` and `therapy_interaction_type`. Ticket 0119 adds optional `rating`, `flagged` and `description`. |
 | `CivicNativeClaim` in `src/variant/statement/civic.rs` | Ticket 0041: a CIViC claim's facts when no common statement holds them; its disease is a `DiseaseConcept`. |
 | `CivicTherapy` in `src/variant/statement/civic.rs` | Ticket 0041: one therapy a CIViC claim names, with an optional numeric CIViC identifier. |
 | `CivicStatus` in `src/variant/statement/civic.rs` | Ticket 0041: CIViC's curation status; a status added later is kept as published. |
@@ -1129,6 +1129,7 @@ The PM's 2026-11-01 ruling adds caller-safe macro implementations and compile-ti
 | `ClinvarImpactSignificance` in `src/clinvar_value.rs` | Ticket 0116: ClinVar somatic clinical impact significance (`sensitivity_response`, `resistance`, `reduced_sensitivity`, `supports_diagnosis`, `excludes_diagnosis`, `better_outcome`, `poor_outcome`); `from_source_label` maps XML spellings and keeps any unlisted word in `Unknown(SourceText)`. |
 | `ClinvarClinicalImpact` in `src/clinvar_value.rs` | Ticket 0116: checked ClinVar somatic clinical impact pair (`assertion_type` and optional `significance`), refusing a pair only when both words are known and do not belong together; replaces `impact_assertion_type` and `impact_clinical_significance` on `AssertionDetail`. |
 | `ClinvarClassificationTermCode` in `src/coding/vocab.rs` | Ticket 0118, extension point: the 19 ClinVar-specific single classification terms outside the four guideline vocabularies (`clinvar_classification` on `FrameworkCode`), with ASCII case-insensitive `from_source_label`. |
+| `CivicRating` in `src/civic_rating.rs` | Ticket 0119, frozen: checked CIViC curator star rating (`u8` constrained to `1..=5`, refusing `0` and `> 5` with `civic.rating.range`). |
 
 ## Approved author namespace removal
 

@@ -1,0 +1,10 @@
+{
+  "$id": "biodata.civic-rating/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "CIViC curator star rating for an evidence item, from 1 to 5.",
+  "format": "uint8",
+  "maximum": 5,
+  "minimum": 1,
+  "title": "CivicRating",
+  "type": "integer"
+}

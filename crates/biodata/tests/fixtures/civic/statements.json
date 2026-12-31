@@ -1,0 +1,217 @@
+{
+  "eid7066": {
+    "statement": {
+      "subject": {
+        "level": "categorical",
+        "gene": {
+          "label": "RET"
+        },
+        "category": "fusion",
+        "label": "RET Fusion"
+      },
+      "proposition": "therapeutic_response",
+      "predicate": "predicts_sensitivity_to",
+      "direction": "supports",
+      "classification": {
+        "label": "SENSITIVITYRESPONSE"
+      },
+      "strength": {
+        "label": "B",
+        "codings": [
+          {
+            "system": "civic_evidence_level",
+            "code": "b"
+          }
+        ]
+      },
+      "condition": {
+        "id": "DOID:3908",
+        "label": "Lung Non-small Cell Carcinoma"
+      },
+      "therapies": [
+        {
+          "label": "Selpercatinib"
+        }
+      ],
+      "allele_origin": {
+        "label": "SOMATIC"
+      },
+      "attribution": {
+        "source": "CIViC",
+        "record": "EID7066",
+        "url": "https://civicdb.org/links/evidence_items/7066"
+      }
+    },
+    "record": {
+      "namespace": "CIViC",
+      "id": "EID7066",
+      "url": "https://civicdb.org/links/evidence_items/7066"
+    },
+    "references": [
+      {
+        "role": "classification_support",
+        "system": "other",
+        "system_name": "ASCO",
+        "id": "102"
+      }
+    ],
+    "kind": "PREDICTIVE",
+    "status": "ACCEPTED",
+    "direction": "SUPPORTS",
+    "significance": "SENSITIVITYRESPONSE",
+    "rating": 4,
+    "flagged": false,
+    "description": "In this phase 1 trial, 57 patients with RET fusion- or mutation positive cancers were treated in 7 dose levels. Among patients with RET-Fusion positive NSCLC, objective response rates were 65% (n = 17/26). Responses occurred independent of fusion partner (9/13 KIF5B vs 7/9 non-KIF5B) and included 3 pts w/ baseline brain metastases."
+  },
+  "eid2232": {
+    "statement": {
+      "subject": {
+        "level": "protein",
+        "gene": {
+          "label": "KRAS"
+        },
+        "label": "KRAS G12V"
+      },
+      "proposition": "therapeutic_response",
+      "predicate": "predicts_resistance_to",
+      "direction": "supports",
+      "classification": {
+        "label": "RESISTANCE"
+      },
+      "strength": {
+        "label": "C",
+        "codings": [
+          {
+            "system": "civic_evidence_level",
+            "code": "c"
+          }
+        ]
+      },
+      "condition": {
+        "id": "DOID:9256",
+        "label": "Colorectal Cancer"
+      },
+      "therapies": [
+        {
+          "label": "Panitumumab"
+        }
+      ],
+      "allele_origin": {
+        "label": "SOMATIC"
+      },
+      "citations": [
+        "18316791"
+      ],
+      "attribution": {
+        "source": "CIViC",
+        "record": "EID2232",
+        "url": "https://civicdb.org/links/evidence_items/2232"
+      }
+    },
+    "record": {
+      "namespace": "CIViC",
+      "id": "EID2232",
+      "url": "https://civicdb.org/links/evidence_items/2232"
+    },
+    "kind": "PREDICTIVE",
+    "status": "ACCEPTED",
+    "direction": "SUPPORTS",
+    "significance": "RESISTANCE",
+    "flagged": false,
+    "description": "In a retrospective study of 427 metastatic colorectal patients, KRAS mutations were observed in 43% of the tumor samples. Patients with mutations in codon 12 or 13 of KRAS were associated with reduced response to panitumumab compared to wildtype KRAS (HR:0.99, 95% CI:0.73-1.36 vs. HR:0.45, 95% CI:0.34-0.59; P<0.0001). Additionally, patients with KRAS mutations showed no significant improvement between treatment with panitumumab and best supportive care alone (PFS: 7.4 wk vs 7.3 wk)."
+  },
+  "aid41": {
+    "statement": {
+      "subject": {
+        "level": "protein",
+        "gene": {
+          "label": "VHL"
+        },
+        "label": "VHL L184P (c.551T>C)"
+      },
+      "proposition": "pathogenicity",
+      "direction": "supports",
+      "classification": {
+        "label": "UNCERTAIN_SIGNIFICANCE",
+        "codings": [
+          {
+            "system": "acmg_amp_2015",
+            "code": "uncertain_significance"
+          }
+        ]
+      },
+      "condition": {
+        "id": "DOID:14175",
+        "label": "Von Hippel-Lindau Disease"
+      },
+      "criteria": [
+        "PM1",
+        "PM2",
+        "PP4"
+      ],
+      "attribution": {
+        "source": "CIViC",
+        "record": "AID41",
+        "url": "https://civicdb.org/links/assertions/41"
+      }
+    },
+    "record": {
+      "namespace": "CIViC",
+      "id": "AID41",
+      "url": "https://civicdb.org/links/assertions/41"
+    },
+    "kind": "PREDISPOSING",
+    "status": "ACCEPTED",
+    "direction": "SUPPORTS",
+    "significance": "UNCERTAIN_SIGNIFICANCE",
+    "flagged": true,
+    "description": "The L184P variant is not found in the general population in the gnomAD exomes (v2.0.2) supporting ACMG code PM2. The variant occurs within a functional domain, disrupting VHL binding to elongin C (ACMG code PM1). This variant has been found to have patient phenotypes that are highly specific for VHL disease. ACMG code PP4: [civic.eid:8491], [civic.eid:6119], [civic.eid:5055], [civic.eid:4943]."
+  },
+  "aid103": {
+    "statement": {
+      "subject": {
+        "level": "categorical",
+        "gene": {
+          "label": "TPR"
+        },
+        "category": "fusion",
+        "partner": {
+          "label": "NTRK1"
+        },
+        "label": "TPR::NTRK1 Fusion"
+      },
+      "proposition": "oncogenicity",
+      "predicate": "is_oncogenic_for",
+      "direction": "supports",
+      "classification": {
+        "label": "ONCOGENIC",
+        "codings": [
+          {
+            "system": "clingen_cgc_vicc_2022",
+            "code": "oncogenic"
+          }
+        ]
+      },
+      "condition": {
+        "id": "DOID:162",
+        "label": "Cancer"
+      },
+      "attribution": {
+        "source": "CIViC",
+        "record": "AID103",
+        "url": "https://civicdb.org/links/assertions/103"
+      }
+    },
+    "record": {
+      "namespace": "CIViC",
+      "id": "AID103",
+      "url": "https://civicdb.org/links/assertions/103"
+    },
+    "kind": "ONCOGENIC",
+    "status": "ACCEPTED",
+    "direction": "SUPPORTS",
+    "significance": "ONCOGENIC",
+    "flagged": false,
+    "description": "TPR::NTRK1 was seen in a pediatric patient with a lipofibromatosis-like tumor. NTRK1 was the 3 prime partner (FG1), contained the full kinase domain (FG2), and was in frame (FG3) in the tumor cells (civic.EID:11704).\n\nThe TPR::NTRK1 fusion has subsequently been in observed in over 5 tumors (CA1) including mesenchymal tumors, spindle cell neoplasms, thyroid cancer, and glioma. \n\nA case study showed considerable response to larotrectinib (CV) in a TPR::NTRK1 positive microsattelite instability-high colorectal cancer patient (civic.EID:11706).\n\nThe listed evidence indicates the fusion to be oncogenic utilizing the ClinGen NTRK Fusion Somatic Cancer Variant Curation Expert Panel criteria (FG1+FG2+FG3+CA1+CV)."
+  }
+}

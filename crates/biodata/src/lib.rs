@@ -118,6 +118,9 @@ pub use variant::{
     SourceReferenceSystem, UnmappedAssertion, VariantAssertion,
 };
 
+mod civic_rating;
+pub use civic_rating::CivicRating;
+
 pub use variant::{
     CivicDirection, CivicFeatureType, CivicKind, CivicMember, CivicNativeClaim, CivicProfile,
     CivicProfileName, CivicSignificance, CivicStatement, CivicStatus, CivicTherapy,

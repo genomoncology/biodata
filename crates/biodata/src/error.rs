@@ -134,6 +134,8 @@ errors! {
     CurieInvalid => "concept.curie.invalid",
     /// A ClinGen SOP version did not match `SOP` followed by a positive whole number.
     ClinGenSopInvalid => "clingen.sop.invalid",
+    /// A CIViC evidence star rating was outside the inclusive range 1 to 5.
+    CivicRatingRange => "civic.rating.range",
     /// The shared grammar refused the value.
     AccessionDigitsWidth => "accession.digits.width",
     /// The shared grammar refused the value.

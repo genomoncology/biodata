@@ -3,7 +3,7 @@
 //! Field meanings follow CIViC's GraphQL schema:
 //! https://github.com/griffithlab/civic-v2/tree/main/server/app/graphql/types
 use super::{Attribution, Curie, PublisherRecord, SourceReference, Statement, Term, VariantRef};
-use crate::{DiseaseConcept, Pmid, SourceIdentifier, Text};
+use crate::{CivicRating, DiseaseConcept, Markdown, Pmid, SourceIdentifier, Text};
 #[cfg(feature = "serde")]
 use serde::Serialize;
 
@@ -205,6 +205,24 @@ crate::serde_object::object_record! {
             serde(default, skip_serializing_if = "Option::is_none")
         )]
         pub therapy_interaction_type: Option<CivicTherapyInteractionType>,
+        /// CIViC curator star rating (1 to 5) for an evidence item; absent on assertions and unrated evidence.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub rating: Option<CivicRating>,
+        /// Whether CIViC has an open curator flag on the claim; absent means not stated, false means explicitly unflagged.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub flagged: Option<bool>,
+        /// CIViC curator prose for the evidence statement or assertion description, keeping paragraph line breaks.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        pub description: Option<Markdown>,
     }
 }
 

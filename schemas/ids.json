@@ -519,6 +519,10 @@
     "schema_name": "CivicProfile",
     "type": "CivicProfile"
   },
+  "biodata.civic-rating/1": {
+    "schema_name": "CivicRating",
+    "type": "CivicRating"
+  },
   "biodata.civic-significance/1": {
     "schema_name": "CivicSignificance",
     "type": "CivicSignificance"

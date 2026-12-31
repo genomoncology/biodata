@@ -129,6 +129,7 @@ export type { CivicMember } from "./civic-member-3";
 export type { CivicNativeClaim } from "./civic-native-claim-3";
 export type { CivicProfile } from "./civic-profile-3";
 export type { CivicProfileName } from "./civic-profile-name-1";
+export type { CivicRating } from "./civic-rating-1";
 export type { CivicSignificance } from "./civic-significance-1";
 export type { CivicStatement } from "./civic-statement-5";
 export type { CivicStatus } from "./civic-status-1";
